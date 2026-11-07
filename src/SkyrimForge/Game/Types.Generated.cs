@@ -10820,7 +10820,7 @@ public readonly partial struct BSAnimNoteReceiver : IAddressable, IEquatable<BSA
 }
 
 /// <summary>A view over RE::BSAnimationGraphChannel. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct BSAnimationGraphChannel : IBSIntrusiveRefCounted, IEquatable<BSAnimationGraphChannel>
+public readonly partial struct BSAnimationGraphChannel : IAddressable, IEquatable<BSAnimationGraphChannel>
 {
     private readonly nint address;
 
@@ -10846,9 +10846,6 @@ public readonly partial struct BSAnimationGraphChannel : IBSIntrusiveRefCounted,
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(BSAnimationGraphChannel left, BSAnimationGraphChannel right) => left.address != right.address;
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(BSAnimationGraphChannel view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(BSAnimationGraphChannel other) => address == other.address;
@@ -15219,9 +15216,6 @@ public readonly partial struct BSMemStorage : IBSMemStorage, IEquatable<BSMemSto
     /// <summary>Converts <paramref name="view"/> to the <see cref="BSStorage"/> it derives from, at the same address.</summary>
     public static implicit operator BSStorage(BSMemStorage view) => BSStorage.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(BSMemStorage view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(BSMemStorage other) => address == other.address;
 
@@ -15991,7 +15985,7 @@ public readonly partial struct BSMusicManager : IAddressable, IEquatable<BSMusic
 }
 
 /// <summary>A view over RE::BSNavmesh. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct BSNavmesh : IBSIntrusiveRefCounted, IEquatable<BSNavmesh>
+public readonly partial struct BSNavmesh : IAddressable, IEquatable<BSNavmesh>
 {
     private readonly nint address;
 
@@ -16017,9 +16011,6 @@ public readonly partial struct BSNavmesh : IBSIntrusiveRefCounted, IEquatable<BS
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(BSNavmesh left, BSNavmesh right) => left.address != right.address;
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(BSNavmesh view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(BSNavmesh other) => address == other.address;
@@ -17346,7 +17337,7 @@ public readonly partial struct BSParticleSystemManager : INiNode, IEquatable<BSP
 }
 
 /// <summary>A view over RE::BSPathingCell. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct BSPathingCell : IBSIntrusiveRefCounted, IEquatable<BSPathingCell>
+public readonly partial struct BSPathingCell : IAddressable, IEquatable<BSPathingCell>
 {
     private readonly nint address;
 
@@ -17373,9 +17364,6 @@ public readonly partial struct BSPathingCell : IBSIntrusiveRefCounted, IEquatabl
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(BSPathingCell left, BSPathingCell right) => left.address != right.address;
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(BSPathingCell view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(BSPathingCell other) => address == other.address;
 
@@ -17387,7 +17375,7 @@ public readonly partial struct BSPathingCell : IBSIntrusiveRefCounted, IEquatabl
 }
 
 /// <summary>A view over RE::BSPathingDoor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct BSPathingDoor : IBSIntrusiveRefCounted, IEquatable<BSPathingDoor>
+public readonly partial struct BSPathingDoor : IAddressable, IEquatable<BSPathingDoor>
 {
     private readonly nint address;
 
@@ -17413,9 +17401,6 @@ public readonly partial struct BSPathingDoor : IBSIntrusiveRefCounted, IEquatabl
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(BSPathingDoor left, BSPathingDoor right) => left.address != right.address;
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(BSPathingDoor view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(BSPathingDoor other) => address == other.address;
@@ -18863,9 +18848,6 @@ public readonly partial struct BSShaderMaterial : IBSShaderMaterial, IEquatable<
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(BSShaderMaterial left, BSShaderMaterial right) => left.address != right.address;
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(BSShaderMaterial view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(BSShaderMaterial other) => address == other.address;
 
@@ -19824,9 +19806,6 @@ public readonly partial struct BSStorage : IBSStorage, IEquatable<BSStorage>
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(BSStorage left, BSStorage right) => left.address != right.address;
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(BSStorage view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(BSStorage other) => address == other.address;
@@ -21248,9 +21227,6 @@ public readonly partial struct BSWaterShaderMaterial : IBSShaderMaterial, IEquat
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="BSShaderMaterial"/> it derives from, at the same address.</summary>
     public static implicit operator BSShaderMaterial(BSWaterShaderMaterial view) => BSShaderMaterial.FromAddress(view.address);
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(BSWaterShaderMaterial view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(BSWaterShaderMaterial other) => address == other.address;
@@ -23891,9 +23867,6 @@ public readonly partial struct ClickHandler : IMenuEventHandler, IEquatable<Clic
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(ClickHandler view) => MenuEventHandler.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(ClickHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(ClickHandler other) => address == other.address;
 
@@ -26195,9 +26168,6 @@ public readonly partial struct ConsoleOpenHandler : IMenuEventHandler, IEquatabl
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(ConsoleOpenHandler view) => MenuEventHandler.FromAddress(view.address);
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(ConsoleOpenHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(ConsoleOpenHandler other) => address == other.address;
@@ -28764,9 +28734,6 @@ public readonly partial struct DirectionHandler : IMenuEventHandler, IEquatable<
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(DirectionHandler view) => MenuEventHandler.FromAddress(view.address);
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(DirectionHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(DirectionHandler other) => address == other.address;
@@ -38890,9 +38857,6 @@ public readonly partial struct FavoritesHandler : IMenuEventHandler, IEquatable<
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(FavoritesHandler view) => MenuEventHandler.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(FavoritesHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(FavoritesHandler other) => address == other.address;
 
@@ -40322,7 +40286,7 @@ public readonly partial struct GFxExternalInterface : IGFxExternalInterface, IEq
 }
 
 /// <summary>A view over RE::GFxFileConstants. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct GFxFileConstants : IGFxFileConstants, IEquatable<GFxFileConstants>
+public readonly partial struct GFxFileConstants : IAddressable, IEquatable<GFxFileConstants>
 {
     private readonly nint address;
 
@@ -40507,9 +40471,6 @@ public readonly partial struct GFxLoader : IGFxStateBag, IEquatable<GFxLoader>
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="GFxStateBag"/> it derives from, at the same address.</summary>
     public static implicit operator GFxStateBag(GFxLoader view) => GFxStateBag.FromAddress(view.address);
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="GFxFileConstants"/> it derives from, at the same address.</summary>
-    public static implicit operator GFxFileConstants(GFxLoader view) => GFxFileConstants.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(GFxLoader other) => address == other.address;
@@ -41234,9 +41195,6 @@ public readonly partial struct GFxStateBag : IGFxStateBag, IEquatable<GFxStateBa
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(GFxStateBag left, GFxStateBag right) => left.address != right.address;
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="GFxFileConstants"/> it derives from, at the same address.</summary>
-    public static implicit operator GFxFileConstants(GFxStateBag view) => GFxFileConstants.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(GFxStateBag other) => address == other.address;
@@ -44967,7 +44925,7 @@ public interface IBSShader : INiRefObject
 /// Implemented by every view over RE::BSShaderMaterial and its subtypes.
 /// The generated BSShaderMaterial members extend it.
 /// </summary>
-public interface IBSShaderMaterial : IBSIntrusiveRefCounted
+public interface IBSShaderMaterial : IAddressable
 {
 }
 
@@ -44991,7 +44949,7 @@ public interface IBSShadowLight : IBSLight
 /// Implemented by every view over RE::BSStorage and its subtypes.
 /// The generated BSStorage members extend it.
 /// </summary>
-public interface IBSStorage : IBSIntrusiveRefCounted
+public interface IBSStorage : IAddressable
 {
 }
 
@@ -45307,14 +45265,6 @@ public interface IGFxExternalInterface : IGFxState
 }
 
 /// <summary>
-/// Implemented by every view over RE::GFxFileConstants and its subtypes.
-/// The generated GFxFileConstants members extend it.
-/// </summary>
-public interface IGFxFileConstants : IAddressable
-{
-}
-
-/// <summary>
 /// Implemented by every view over RE::GFxImageLoader and its subtypes.
 /// The generated GFxImageLoader members extend it.
 /// </summary>
@@ -45358,7 +45308,7 @@ public interface IGFxState : IAddressable
 /// Implemented by every view over RE::GFxStateBag and its subtypes.
 /// The generated GFxStateBag members extend it.
 /// </summary>
-public interface IGFxStateBag : IGFxFileConstants
+public interface IGFxStateBag : IAddressable
 {
 }
 
@@ -45379,7 +45329,7 @@ public interface IGSysAllocBase : IAddressable
 }
 
 /// <summary>A view over RE::IGiftMenuScriptCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct IGiftMenuScriptCallback : IBSIntrusiveRefCounted, IEquatable<IGiftMenuScriptCallback>
+public readonly partial struct IGiftMenuScriptCallback : IAddressable, IEquatable<IGiftMenuScriptCallback>
 {
     private readonly nint address;
 
@@ -45405,9 +45355,6 @@ public readonly partial struct IGiftMenuScriptCallback : IBSIntrusiveRefCounted,
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(IGiftMenuScriptCallback left, IGiftMenuScriptCallback right) => left.address != right.address;
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(IGiftMenuScriptCallback view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(IGiftMenuScriptCallback other) => address == other.address;
@@ -45746,7 +45693,7 @@ public readonly partial struct IMenu : IMenu_, IEquatable<IMenu>
 /// Implemented by every view over RE::MenuEventHandler and its subtypes.
 /// The generated MenuEventHandler members extend it.
 /// </summary>
-public interface IMenuEventHandler : IBSIntrusiveRefCounted
+public interface IMenuEventHandler : IAddressable
 {
 }
 
@@ -45759,7 +45706,7 @@ public interface IMenu_ : IFxDelegateHandler
 }
 
 /// <summary>A view over RE::IMessageBoxCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct IMessageBoxCallback : IBSIntrusiveRefCounted, IEquatable<IMessageBoxCallback>
+public readonly partial struct IMessageBoxCallback : IAddressable, IEquatable<IMessageBoxCallback>
 {
     private readonly nint address;
 
@@ -45785,9 +45732,6 @@ public readonly partial struct IMessageBoxCallback : IBSIntrusiveRefCounted, IEq
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(IMessageBoxCallback left, IMessageBoxCallback right) => left.address != right.address;
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(IMessageBoxCallback view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(IMessageBoxCallback other) => address == other.address;
@@ -46753,7 +46697,7 @@ public interface IStaggerEffect : IActiveMagicEffect
 /// Implemented by every view over RE::SyncQueueObj and its subtypes.
 /// The generated SyncQueueObj members extend it.
 /// </summary>
-public interface ISyncQueueObj : IBSIntrusiveRefCounted
+public interface ISyncQueueObj : IAddressable
 {
 }
 
@@ -46804,7 +46748,7 @@ public interface ITESCamera : IAddressable
 /// Implemented by every view over RE::TESCameraState and its subtypes.
 /// The generated TESCameraState members extend it.
 /// </summary>
-public interface ITESCameraState : IBSIntrusiveRefCounted
+public interface ITESCameraState : IAddressable
 {
 }
 
@@ -49479,7 +49423,7 @@ public readonly partial struct InterfaceStrings : IAddressable, IEquatable<Inter
 }
 
 /// <summary>A view over RE::Inventory3DManager. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct Inventory3DManager : IAddressable, IEquatable<Inventory3DManager>
+public readonly partial struct Inventory3DManager : IMenuEventHandler, IEquatable<Inventory3DManager>
 {
     private readonly nint address;
 
@@ -49505,6 +49449,9 @@ public readonly partial struct Inventory3DManager : IAddressable, IEquatable<Inv
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(Inventory3DManager left, Inventory3DManager right) => left.address != right.address;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
+    public static implicit operator MenuEventHandler(Inventory3DManager view) => MenuEventHandler.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(Inventory3DManager other) => address == other.address;
@@ -50960,9 +50907,6 @@ public readonly partial struct LoadStorageWrapper : IBSMemStorage, IEquatable<Lo
     /// <summary>Converts <paramref name="view"/> to the <see cref="BSStorage"/> it derives from, at the same address.</summary>
     public static implicit operator BSStorage(LoadStorageWrapper view) => BSStorage.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(LoadStorageWrapper view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(LoadStorageWrapper other) => address == other.address;
 
@@ -51332,9 +51276,6 @@ public readonly partial struct LocalMapCamera : ITESCamera, IEquatable<LocalMapC
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="TESCameraState"/> it derives from, at the same address.</summary>
         public static implicit operator TESCameraState(DefaultState view) => TESCameraState.FromAddress(view.address);
-
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(DefaultState view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
         /// <inheritdoc/>
         public bool Equals(DefaultState other) => address == other.address;
@@ -53328,9 +53269,6 @@ public readonly partial struct MapInputHandler : IMapInputHandler, IEquatable<Ma
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(MapInputHandler view) => MenuEventHandler.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(MapInputHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(MapInputHandler other) => address == other.address;
 
@@ -53374,9 +53312,6 @@ public readonly partial struct MapLookHandler : IMapInputHandler, IEquatable<Map
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(MapLookHandler view) => MenuEventHandler.FromAddress(view.address);
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(MapLookHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(MapLookHandler other) => address == other.address;
@@ -53714,9 +53649,6 @@ public readonly partial struct MapMoveHandler : IMapInputHandler, IEquatable<Map
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(MapMoveHandler view) => MenuEventHandler.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(MapMoveHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(MapMoveHandler other) => address == other.address;
 
@@ -53760,9 +53692,6 @@ public readonly partial struct MapZoomHandler : IMapInputHandler, IEquatable<Map
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(MapZoomHandler view) => MenuEventHandler.FromAddress(view.address);
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(MapZoomHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(MapZoomHandler other) => address == other.address;
@@ -54147,9 +54076,6 @@ public readonly partial struct MenuEventHandler : IMenuEventHandler, IEquatable<
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(MenuEventHandler left, MenuEventHandler right) => left.address != right.address;
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(MenuEventHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(MenuEventHandler other) => address == other.address;
 
@@ -54240,9 +54166,6 @@ public readonly partial struct MenuOpenHandler : IMenuEventHandler, IEquatable<M
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(MenuOpenHandler view) => MenuEventHandler.FromAddress(view.address);
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(MenuOpenHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(MenuOpenHandler other) => address == other.address;
@@ -64597,9 +64520,6 @@ public readonly partial struct QuickSaveLoadHandler : IMenuEventHandler, IEquata
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(QuickSaveLoadHandler view) => MenuEventHandler.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(QuickSaveLoadHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(QuickSaveLoadHandler other) => address == other.address;
 
@@ -66458,9 +66378,6 @@ public readonly partial struct RefrInteraction : ISyncQueueObj, IEquatable<RefrI
     /// <summary>Converts <paramref name="view"/> to the <see cref="SyncQueueObj"/> it derives from, at the same address.</summary>
     public static implicit operator SyncQueueObj(RefrInteraction view) => SyncQueueObj.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(RefrInteraction view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(RefrInteraction other) => address == other.address;
 
@@ -67089,9 +67006,6 @@ public readonly partial struct SaveStorageWrapper : IBSMemStorage, IEquatable<Sa
     /// <summary>Converts <paramref name="view"/> to the <see cref="BSStorage"/> it derives from, at the same address.</summary>
     public static implicit operator BSStorage(SaveStorageWrapper view) => BSStorage.FromAddress(view.address);
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(SaveStorageWrapper view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(SaveStorageWrapper other) => address == other.address;
 
@@ -67549,9 +67463,6 @@ public readonly partial struct ScreenshotHandler : IMenuEventHandler, IEquatable
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(ScreenshotHandler view) => MenuEventHandler.FromAddress(view.address);
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(ScreenshotHandler view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(ScreenshotHandler other) => address == other.address;
@@ -69135,7 +69046,7 @@ public readonly partial struct SkySound : IAddressable, IEquatable<SkySound>
 }
 
 /// <summary>A view over RE::SkyrimVM. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct SkyrimVM : IAddressable, IEquatable<SkyrimVM>
+public readonly partial struct SkyrimVM : BSScript.IFreezeQuery_, IEquatable<SkyrimVM>
 {
     private readonly nint address;
 
@@ -69161,6 +69072,9 @@ public readonly partial struct SkyrimVM : IAddressable, IEquatable<SkyrimVM>
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(SkyrimVM left, SkyrimVM right) => left.address != right.address;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IFreezeQuery"/> it derives from, at the same address.</summary>
+    public static implicit operator BSScript.IFreezeQuery(SkyrimVM view) => BSScript.IFreezeQuery.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(SkyrimVM other) => address == other.address;
@@ -70745,9 +70659,6 @@ public readonly partial struct SyncQueueObj : ISyncQueueObj, IEquatable<SyncQueu
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(SyncQueueObj left, SyncQueueObj right) => left.address != right.address;
 
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(SyncQueueObj view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
     /// <inheritdoc/>
     public bool Equals(SyncQueueObj other) => address == other.address;
 
@@ -71425,9 +71336,6 @@ public readonly partial struct TESCameraState : ITESCameraState, IEquatable<TESC
 
     /// <summary>Whether the views are over different addresses.</summary>
     public static bool operator !=(TESCameraState left, TESCameraState right) => left.address != right.address;
-
-    /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-    public static implicit operator BSIntrusiveRefCounted(TESCameraState view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
     /// <inheritdoc/>
     public bool Equals(TESCameraState other) => address == other.address;

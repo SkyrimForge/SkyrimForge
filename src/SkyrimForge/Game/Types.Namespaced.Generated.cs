@@ -2254,7 +2254,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IFreezeQuery. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFreezeQuery : IAddressable, IEquatable<IFreezeQuery>
+    public readonly partial struct IFreezeQuery : BSScript.IFreezeQuery_, IEquatable<IFreezeQuery>
     {
         private readonly nint address;
 
@@ -2291,8 +2291,16 @@ namespace SkyrimForge.Game.BSScript
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>
+    /// Implemented by every view over RE::BSScript::IFreezeQuery and its subtypes.
+    /// The generated BSScript.IFreezeQuery members extend it.
+    /// </summary>
+    public interface IFreezeQuery_ : IAddressable
+    {
+    }
+
     /// <summary>A view over RE::BSScript::IFunction. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFunction : IBSIntrusiveRefCounted, IEquatable<IFunction>
+    public readonly partial struct IFunction : IAddressable, IEquatable<IFunction>
     {
         private readonly nint address;
 
@@ -2318,9 +2326,6 @@ namespace SkyrimForge.Game.BSScript
 
         /// <summary>Whether the views are over different addresses.</summary>
         public static bool operator !=(IFunction left, IFunction right) => left.address != right.address;
-
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(IFunction view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
         /// <inheritdoc/>
         public bool Equals(IFunction other) => address == other.address;
@@ -2712,7 +2717,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IStackCallbackFunctor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IStackCallbackFunctor : IBSIntrusiveRefCounted, IEquatable<IStackCallbackFunctor>
+    public readonly partial struct IStackCallbackFunctor : IAddressable, IEquatable<IStackCallbackFunctor>
     {
         private readonly nint address;
 
@@ -2738,9 +2743,6 @@ namespace SkyrimForge.Game.BSScript
 
         /// <summary>Whether the views are over different addresses.</summary>
         public static bool operator !=(IStackCallbackFunctor left, IStackCallbackFunctor right) => left.address != right.address;
-
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(IStackCallbackFunctor view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
         /// <inheritdoc/>
         public bool Equals(IStackCallbackFunctor other) => address == other.address;
@@ -2822,9 +2824,6 @@ namespace SkyrimForge.Game.BSScript
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSStorage"/> it derives from, at the same address.</summary>
         public static implicit operator BSStorage(IStore view) => BSStorage.FromAddress(view.address);
-
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(IStore view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
         /// <inheritdoc/>
         public bool Equals(IStore other) => address == other.address;
@@ -3024,9 +3023,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Whether the views are over different addresses.</summary>
         public static bool operator !=(IVirtualMachine left, IVirtualMachine right) => left.address != right.address;
 
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(IVirtualMachine view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
         /// <inheritdoc/>
         public bool Equals(IVirtualMachine other) => address == other.address;
 
@@ -3041,7 +3037,7 @@ namespace SkyrimForge.Game.BSScript
     /// Implemented by every view over RE::BSScript::IVirtualMachine and its subtypes.
     /// The generated BSScript.IVirtualMachine members extend it.
     /// </summary>
-    public interface IVirtualMachine_ : IBSIntrusiveRefCounted
+    public interface IVirtualMachine_ : IAddressable
     {
     }
 
@@ -4274,9 +4270,6 @@ namespace SkyrimForge.Game.BSScript.Internal
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.Internal.IFuncCallQuery"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.Internal.IFuncCallQuery(CodeTasklet view) => BSScript.Internal.IFuncCallQuery.FromAddress(view.address);
 
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(CodeTasklet view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
         /// <inheritdoc/>
         public bool Equals(CodeTasklet other) => address == other.address;
 
@@ -4378,9 +4371,6 @@ namespace SkyrimForge.Game.BSScript.Internal
         /// <summary>Whether the views are over different addresses.</summary>
         public static bool operator !=(IFuncCallQuery left, IFuncCallQuery right) => left.address != right.address;
 
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(IFuncCallQuery view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
         /// <inheritdoc/>
         public bool Equals(IFuncCallQuery other) => address == other.address;
 
@@ -4395,7 +4385,7 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// Implemented by every view over RE::BSScript::Internal::IFuncCallQuery and its subtypes.
     /// The generated BSScript.Internal.IFuncCallQuery members extend it.
     /// </summary>
-    public interface IFuncCallQuery_ : IBSIntrusiveRefCounted
+    public interface IFuncCallQuery_ : IAddressable
     {
     }
 
@@ -4471,9 +4461,6 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IVirtualMachine"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IVirtualMachine(VirtualMachine view) => BSScript.IVirtualMachine.FromAddress(view.address);
-
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(VirtualMachine view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
         /// <inheritdoc/>
         public bool Equals(VirtualMachine other) => address == other.address;
@@ -5280,7 +5267,7 @@ namespace SkyrimForge.Game.REFREventCallbacks
     /// <summary>
     /// A view over RE::REFREventCallbacks::IEventCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct IEventCallback : IBSIntrusiveRefCounted, IEquatable<IEventCallback>
+    public readonly partial struct IEventCallback : IAddressable, IEquatable<IEventCallback>
     {
         private readonly nint address;
 
@@ -5306,9 +5293,6 @@ namespace SkyrimForge.Game.REFREventCallbacks
 
         /// <summary>Whether the views are over different addresses.</summary>
         public static bool operator !=(IEventCallback left, IEventCallback right) => left.address != right.address;
-
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(IEventCallback view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
         /// <inheritdoc/>
         public bool Equals(IEventCallback other) => address == other.address;
@@ -5697,9 +5681,6 @@ namespace SkyrimForge.Game.SkyrimScript
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSStorage"/> it derives from, at the same address.</summary>
         public static implicit operator BSStorage(Store view) => BSStorage.FromAddress(view.address);
-
-        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
-        public static implicit operator BSIntrusiveRefCounted(Store view) => BSIntrusiveRefCounted.FromAddress(view.address);
 
         /// <inheritdoc/>
         public bool Equals(Store other) => address == other.address;

@@ -25,4 +25,9 @@ public static class BSScript__IFreezeQueryCasts
     {
         public SkyrimVM? AsSkyrimVM() => SkyrimVM.OrNull(NativeBindings.SF_BSScript__IFreezeQueryCast_SkyrimVM(self.Address));
     }
+
+    extension<T>(T self) where T : SkyrimForge.Game.BSScript.IFreezeQuery_
+    {
+        public SkyrimForge.Game.BSScript.IFreezeQuery AsBSScriptIFreezeQuery() => SkyrimForge.Game.BSScript.IFreezeQuery.FromAddress(self.Address);
+    }
 }

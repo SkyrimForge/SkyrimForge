@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSScript__IFreezeQueryBindings
 {
-    extension(BSScript.IFreezeQuery self)
+    extension<T>(T self) where T : BSScript.IFreezeQuery_
     {
         public bool GetIsFrozen() => NativeBindings.SF_BSScript__IFreezeQuery_GetIsFrozen(self.Address);
     }

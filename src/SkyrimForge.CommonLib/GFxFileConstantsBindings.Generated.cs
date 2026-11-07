@@ -7,13 +7,6 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class GFxFileConstantsBindings
 {
-    extension(GFxFileConstants)
-    {
-        /// <summary>Allocates RE::GFxFileConstants on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
-        public static GFxFileConstants New() => GFxFileConstants.FromAddress(NativeBindings.SF_GFxFileConstants_New());
-    }
-
     extension(GFxFileConstants self)
     {
         /// <summary>Frees this object on the game's heap.</summary>
@@ -22,5 +15,12 @@ public static class GFxFileConstantsBindings
         /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
         /// </remarks>
         public void Delete() => NativeBindings.SF_GFxFileConstants_Delete(self.Address);
+    }
+
+    extension(GFxFileConstants)
+    {
+        /// <summary>Allocates RE::GFxFileConstants on the game's heap.</summary>
+        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        public static GFxFileConstants New() => GFxFileConstants.FromAddress(NativeBindings.SF_GFxFileConstants_New());
     }
 }

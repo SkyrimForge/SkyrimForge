@@ -179,6 +179,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSTempEffectParticle(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSTempEffectSimpleDecal(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSTempNodeManager(nint self);
 
     [LibraryImport(library)]
@@ -404,6 +407,18 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_TESObjectREFR(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_TESWaterDisplacement(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_TESWaterNormals(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_TESWaterObject(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_TESWaterReflections(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkCharacterController(nint self);
 
     [LibraryImport(library)]
@@ -592,6 +607,7 @@ public static class NiRefObjectCasts
     extension(BSTempEffect self)
     {
         public BSTempEffectParticle? AsBSTempEffectParticle() => BSTempEffectParticle.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectParticle(self.Address));
+        public BSTempEffectSimpleDecal? AsBSTempEffectSimpleDecal() => BSTempEffectSimpleDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSimpleDecal(self.Address));
         public ModelReferenceEffect? AsModelReferenceEffect() => ModelReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ModelReferenceEffect(self.Address));
         public ReferenceEffect? AsReferenceEffect() => ReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ReferenceEffect(self.Address));
         public ShaderReferenceEffect? AsShaderReferenceEffect() => ShaderReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ShaderReferenceEffect(self.Address));
@@ -811,6 +827,7 @@ public static class NiRefObjectCasts
         public BSSubIndexTriShape? AsBSSubIndexTriShape() => BSSubIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSSubIndexTriShape(self.Address));
         public BSTempEffect? AsBSTempEffect() => BSTempEffect.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffect(self.Address));
         public BSTempEffectParticle? AsBSTempEffectParticle() => BSTempEffectParticle.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectParticle(self.Address));
+        public BSTempEffectSimpleDecal? AsBSTempEffectSimpleDecal() => BSTempEffectSimpleDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSimpleDecal(self.Address));
         public BSTempNodeManager? AsBSTempNodeManager() => BSTempNodeManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempNodeManager(self.Address));
         public BSTextureSet? AsBSTextureSet() => BSTextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BSTextureSet(self.Address));
         public BSTreeNode? AsBSTreeNode() => BSTreeNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSTreeNode(self.Address));
@@ -1020,6 +1037,7 @@ public static class NiRefObjectCasts
         public BSSubIndexTriShape? AsBSSubIndexTriShape() => BSSubIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSSubIndexTriShape(self.Address));
         public BSTempEffect? AsBSTempEffect() => BSTempEffect.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffect(self.Address));
         public BSTempEffectParticle? AsBSTempEffectParticle() => BSTempEffectParticle.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectParticle(self.Address));
+        public BSTempEffectSimpleDecal? AsBSTempEffectSimpleDecal() => BSTempEffectSimpleDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSimpleDecal(self.Address));
         public BSTempNodeManager? AsBSTempNodeManager() => BSTempNodeManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempNodeManager(self.Address));
         public BSTextureSet? AsBSTextureSet() => BSTextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BSTextureSet(self.Address));
         public BSTreeNode? AsBSTreeNode() => BSTreeNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSTreeNode(self.Address));
@@ -1095,6 +1113,10 @@ public static class NiRefObjectCasts
         public ShadowSceneNode? AsShadowSceneNode() => ShadowSceneNode.OrNull(NativeBindings.SF_NiRefObjectCast_ShadowSceneNode(self.Address));
         public SummonPlacementEffect? AsSummonPlacementEffect() => SummonPlacementEffect.OrNull(NativeBindings.SF_NiRefObjectCast_SummonPlacementEffect(self.Address));
         public ObjectReference? AsObjectReference() => ObjectReference.OrNull(NativeBindings.SF_NiRefObjectCast_TESObjectREFR(self.Address));
+        public TESWaterDisplacement? AsTESWaterDisplacement() => TESWaterDisplacement.OrNull(NativeBindings.SF_NiRefObjectCast_TESWaterDisplacement(self.Address));
+        public TESWaterNormals? AsTESWaterNormals() => TESWaterNormals.OrNull(NativeBindings.SF_NiRefObjectCast_TESWaterNormals(self.Address));
+        public TESWaterObject? AsTESWaterObject() => TESWaterObject.OrNull(NativeBindings.SF_NiRefObjectCast_TESWaterObject(self.Address));
+        public TESWaterReflections? AsTESWaterReflections() => TESWaterReflections.OrNull(NativeBindings.SF_NiRefObjectCast_TESWaterReflections(self.Address));
         public bhkCharacterController? AsbhkCharacterController() => bhkCharacterController.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterController(self.Address));
         public bhkCollisionObject? AsbhkCollisionObject() => bhkCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCollisionObject(self.Address));
         public bhkEntity? AsbhkEntity() => bhkEntity.OrNull(NativeBindings.SF_NiRefObjectCast_bhkEntity(self.Address));

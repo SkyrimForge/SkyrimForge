@@ -24,7 +24,14 @@ public static class CombatStateBindings
         /// </summary>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CheckShouldHide() => NativeBindings.SF_CombatState_CheckShouldHide(self.Address);
+        public RemoveOnlyGameList<CombatThreat> CombatThreats => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_CombatState_CombatThreats(address, ref first, capacity), CombatThreat.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_CombatState_CombatThreats), static address => NativeBindings.SF_CombatState_CombatThreats_Clear(address), static (address, index) => NativeBindings.SF_CombatState_CombatThreats_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_CombatState_CombatThreats(address, ref first, capacity), CombatThreat.OrNull) };
         public float ConfidenceModifier { get => NativeBindings.SF_CombatState_ConfidenceModifier_Get(self.Address); set => NativeBindings.SF_CombatState_ConfidenceModifier_Set(self.Address, value); }
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_CombatState_Delete(self.Address);
         public AITimer FleeDialogueTimer => AITimer.FromAddress(NativeBindings.SF_CombatState_FleeDialogueTimer_Get(self.Address));
         public bool IsDetected { get => NativeBindings.SF_CombatState_IsDetected_Get(self.Address); set => NativeBindings.SF_CombatState_IsDetected_Set(self.Address, value); }
         public bool IsFleeing { get => NativeBindings.SF_CombatState_IsFleeing_Get(self.Address); set => NativeBindings.SF_CombatState_IsFleeing_Set(self.Address, value); }
@@ -42,5 +49,12 @@ public static class CombatStateBindings
         public AITimer ThreatUpdateTimer => AITimer.FromAddress(NativeBindings.SF_CombatState_ThreatUpdateTimer_Get(self.Address));
         public float ThreatValue { get => NativeBindings.SF_CombatState_ThreatValue_Get(self.Address); set => NativeBindings.SF_CombatState_ThreatValue_Set(self.Address, value); }
         public GameList<UnreachableLocation> UnreachableLocations => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_CombatState_UnreachableLocations(address, ref first, capacity), UnreachableLocation.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_CombatState_UnreachableLocations), static (address, value) => NativeBindings.SF_CombatState_UnreachableLocations_PushBack(address, value.Address), static address => NativeBindings.SF_CombatState_UnreachableLocations_Clear(address), static (address, index) => NativeBindings.SF_CombatState_UnreachableLocations_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_CombatState_UnreachableLocations(address, ref first, capacity), UnreachableLocation.OrNull) };
+    }
+
+    extension(CombatState)
+    {
+        /// <summary>Allocates RE::CombatState on the game's heap.</summary>
+        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        public static CombatState New() => CombatState.FromAddress(NativeBindings.SF_CombatState_New());
     }
 }

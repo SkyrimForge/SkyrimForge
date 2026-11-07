@@ -9,6 +9,7 @@ public static class SkyrimVM__VR_RUNTIME_DATABindings
 {
     extension(SkyrimVM.VR_RUNTIME_DATA self)
     {
+        public RemoveOnlyGameList<SkyrimVM.MenuOpenClose> RegisteredMenuEvents => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEvents(address, ref first, capacity), SkyrimVM.MenuOpenClose.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEvents), static address => NativeBindings.SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEvents_Clear(address), static (address, index) => NativeBindings.SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEvents_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEvents(address, ref first, capacity), SkyrimVM.MenuOpenClose.OrNull) };
         public BSSpinLock RegisteredMenuEventsLock => BSSpinLock.FromAddress(NativeBindings.SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEventsLock_Get(self.Address));
         public BSSpinLock RegisteredSleepEventsLock => BSSpinLock.FromAddress(NativeBindings.SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredSleepEventsLock_Get(self.Address));
     }

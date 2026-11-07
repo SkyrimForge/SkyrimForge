@@ -12,6 +12,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSISoundDescriptorCast_BGSSoundDescriptorForm(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSISoundDescriptorCast_BGSStandardSoundDef(nint self);
 }
 
 /// <summary>
@@ -24,14 +27,32 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BSISoundDescriptorCasts
 {
+    extension(BGSSoundDescriptor self)
+    {
+        public BGSStandardSoundDef? AsBGSStandardSoundDef() => BGSStandardSoundDef.OrNull(NativeBindings.SF_BSISoundDescriptorCast_BGSStandardSoundDef(self.Address));
+    }
+
     extension(BSISoundDescriptor self)
     {
         public BGSSoundDescriptor? AsBGSSoundDescriptor() => BGSSoundDescriptor.OrNull(NativeBindings.SF_BSISoundDescriptorCast_BGSSoundDescriptor(self.Address));
         public SoundDescriptor? AsSoundDescriptor() => SoundDescriptor.OrNull(NativeBindings.SF_BSISoundDescriptorCast_BGSSoundDescriptorForm(self.Address));
+        public BGSStandardSoundDef? AsBGSStandardSoundDef() => BGSStandardSoundDef.OrNull(NativeBindings.SF_BSISoundDescriptorCast_BGSStandardSoundDef(self.Address));
     }
 
     extension<T>(T self) where T : IBSISoundDescriptor
     {
         public BSISoundDescriptor AsBSISoundDescriptor() => BSISoundDescriptor.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBGSSoundDescriptor, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BGSSoundDescriptorCasts
+{
+    extension<T>(T self) where T : IBGSSoundDescriptor
+    {
+        public BGSSoundDescriptor AsBGSSoundDescriptor() => BGSSoundDescriptor.FromAddress(self.Address);
     }
 }

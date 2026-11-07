@@ -893,6 +893,44 @@ namespace SkyrimForge.Game.BSGraphics
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>A view over RE::BSGraphics::OcclusionQuery. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct OcclusionQuery : IAddressable, IEquatable<OcclusionQuery>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private OcclusionQuery(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use BSGraphics.OcclusionQuery.New(), which allocates one on the game's heap.", error: true)]
+        public OcclusionQuery() => address = 0;
+
+        internal static OcclusionQuery FromAddress(nint address) => new OcclusionQuery(address);
+
+        internal static OcclusionQuery? OrNull(nint address) => address != 0 ? new OcclusionQuery(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(OcclusionQuery left, OcclusionQuery right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(OcclusionQuery left, OcclusionQuery right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(OcclusionQuery other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is OcclusionQuery other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
     /// <summary>A view over RE::BSGraphics::PixelShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
     public readonly partial struct PixelShader : IAddressable, IEquatable<PixelShader>
     {
@@ -6261,6 +6299,44 @@ namespace SkyrimForge.Game.W32
 
         /// <inheritdoc/>
         public override bool Equals(object? obj) => obj is ID3D11PixelShader other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over REX::W32::ID3D11Query. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct ID3D11Query : IAddressable, IEquatable<ID3D11Query>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ID3D11Query(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public ID3D11Query() => address = 0;
+
+        internal static ID3D11Query FromAddress(nint address) => new ID3D11Query(address);
+
+        internal static ID3D11Query? OrNull(nint address) => address != 0 ? new ID3D11Query(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(ID3D11Query left, ID3D11Query right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(ID3D11Query left, ID3D11Query right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(ID3D11Query other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is ID3D11Query other && address == other.address;
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();

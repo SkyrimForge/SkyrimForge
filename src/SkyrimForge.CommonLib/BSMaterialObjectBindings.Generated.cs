@@ -11,5 +11,6 @@ public static class BSMaterialObjectBindings
     {
         public BSMaterialObject.DIRECTIONAL_DATA DirectionalData => BSMaterialObject.DIRECTIONAL_DATA.FromAddress(NativeBindings.SF_BSMaterialObject_DirectionalData_Get(self.Address));
         public void EnsureLoaded() => NativeBindings.SF_BSMaterialObject_EnsureLoaded(self.Address);
+        public RemoveOnlyGameList<NiProperty> Properties => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSMaterialObject_Properties(address, ref first, capacity), NiProperty.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSMaterialObject_Properties), static address => NativeBindings.SF_BSMaterialObject_Properties_Clear(address), static (address, index) => NativeBindings.SF_BSMaterialObject_Properties_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSMaterialObject_Properties(address, ref first, capacity), NiProperty.OrNull) };
     }
 }

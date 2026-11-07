@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BGSSoundDescriptorBindings
 {
-    extension(BGSSoundDescriptor self)
+    extension<T>(T self) where T : IBGSSoundDescriptor
     {
         public uint AlternateSoundFormID { get => NativeBindings.SF_BGSSoundDescriptor_AlternateSoundFormID_Get(self.Address); set => NativeBindings.SF_BGSSoundDescriptor_AlternateSoundFormID_Set(self.Address, value); }
         public SoundCategory? Category { get => SoundCategory.OrNull(NativeBindings.SF_BGSSoundDescriptor_Category_Get(self.Address)); set => NativeBindings.SF_BGSSoundDescriptor_Category_Set(self.Address, value?.Address ?? 0); }

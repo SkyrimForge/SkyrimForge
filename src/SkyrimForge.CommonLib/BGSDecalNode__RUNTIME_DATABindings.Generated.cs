@@ -9,6 +9,7 @@ public static class BGSDecalNode__RUNTIME_DATABindings
 {
     extension(BGSDecalNode.RUNTIME_DATA self)
     {
+        public RemoveOnlyGameList<BSTempEffect> Decals => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSDecalNode__RUNTIME_DATA_Decals(address, ref first, capacity), BSTempEffect.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSDecalNode__RUNTIME_DATA_Decals), static address => NativeBindings.SF_BGSDecalNode__RUNTIME_DATA_Decals_Clear(address), static (address, index) => NativeBindings.SF_BGSDecalNode__RUNTIME_DATA_Decals_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSDecalNode__RUNTIME_DATA_Decals(address, ref first, capacity), BSTempEffect.OrNull) };
         public bool IsSkinned { get => NativeBindings.SF_BGSDecalNode__RUNTIME_DATA_IsSkinned_Get(self.Address); set => NativeBindings.SF_BGSDecalNode__RUNTIME_DATA_IsSkinned_Set(self.Address, value); }
     }
 }

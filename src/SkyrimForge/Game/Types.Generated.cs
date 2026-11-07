@@ -9299,7 +9299,7 @@ public readonly partial struct BGSSkinForm : IBaseFormComponent, IEquatable<BGSS
 }
 
 /// <summary>A view over RE::BGSSoundDescriptor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial struct BGSSoundDescriptor : IBSISoundDescriptor, IEquatable<BGSSoundDescriptor>
+public readonly partial struct BGSSoundDescriptor : IBGSSoundDescriptor, IEquatable<BGSSoundDescriptor>
 {
     private readonly nint address;
 
@@ -9598,6 +9598,145 @@ public readonly partial struct BGSSoundOutput : IForm, IEquatable<BGSSoundOutput
     {
         kUsesHRTF = 0,
         kDefinedSpeakerOutput = 1
+    }
+
+}
+
+/// <summary>A view over RE::BGSStandardSoundDef. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial struct BGSStandardSoundDef : IBGSSoundDescriptor, IEquatable<BGSStandardSoundDef>
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private BGSStandardSoundDef(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public BGSStandardSoundDef() => address = 0;
+
+    internal static BGSStandardSoundDef FromAddress(nint address) => new BGSStandardSoundDef(address);
+
+    internal static BGSStandardSoundDef? OrNull(nint address) => address != 0 ? new BGSStandardSoundDef(address) : null;
+
+    /// <summary>Whether both views are over one address.</summary>
+    public static bool operator ==(BGSStandardSoundDef left, BGSStandardSoundDef right) => left.address == right.address;
+
+    /// <summary>Whether the views are over different addresses.</summary>
+    public static bool operator !=(BGSStandardSoundDef left, BGSStandardSoundDef right) => left.address != right.address;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="BGSSoundDescriptor"/> it derives from, at the same address.</summary>
+    public static implicit operator BGSSoundDescriptor(BGSStandardSoundDef view) => BGSSoundDescriptor.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="BSISoundDescriptor"/> it derives from, at the same address.</summary>
+    public static implicit operator BSISoundDescriptor(BGSStandardSoundDef view) => BSISoundDescriptor.FromAddress(view.address);
+
+    /// <inheritdoc/>
+    public bool Equals(BGSStandardSoundDef other) => address == other.address;
+
+    /// <inheritdoc/>
+    public override bool Equals(object? obj) => obj is BGSStandardSoundDef other && address == other.address;
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => address.GetHashCode();
+
+    /// <summary>
+    /// A view over RE::BGSStandardSoundDef::LengthCharacteristics. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct LengthCharacteristics : IAddressable, IEquatable<LengthCharacteristics>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private LengthCharacteristics(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public LengthCharacteristics() => address = 0;
+
+        internal static LengthCharacteristics FromAddress(nint address) => new LengthCharacteristics(address);
+
+        internal static LengthCharacteristics? OrNull(nint address) => address != 0 ? new LengthCharacteristics(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(LengthCharacteristics left, LengthCharacteristics right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(LengthCharacteristics left, LengthCharacteristics right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(LengthCharacteristics other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is LengthCharacteristics other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>Mirrors RE::BGSStandardSoundDef::LengthCharacteristics::Looping.</summary>
+        [Flags]
+        public enum Looping : int
+        {
+            kNone = 0,
+            kLoop = 8,
+            kEnvelopeFast = 16,
+            kEnvelopeSlow = 32
+        }
+
+    }
+
+    /// <summary>
+    /// A view over RE::BGSStandardSoundDef::SoundPlaybackCharacteristics. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct SoundPlaybackCharacteristics : BSISoundDescriptor.IBSIPlaybackCharacteristics, IEquatable<SoundPlaybackCharacteristics>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private SoundPlaybackCharacteristics(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public SoundPlaybackCharacteristics() => address = 0;
+
+        internal static SoundPlaybackCharacteristics FromAddress(nint address) => new SoundPlaybackCharacteristics(address);
+
+        internal static SoundPlaybackCharacteristics? OrNull(nint address) => address != 0 ? new SoundPlaybackCharacteristics(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(SoundPlaybackCharacteristics left, SoundPlaybackCharacteristics right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(SoundPlaybackCharacteristics left, SoundPlaybackCharacteristics right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSISoundDescriptor.BSIPlaybackCharacteristics"/> it derives from, at the same address.</summary>
+        public static implicit operator BSISoundDescriptor.BSIPlaybackCharacteristics(SoundPlaybackCharacteristics view) => BSISoundDescriptor.BSIPlaybackCharacteristics.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(SoundPlaybackCharacteristics other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is SoundPlaybackCharacteristics other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -13613,7 +13752,7 @@ public readonly partial struct BSISoundDescriptor : IBSISoundDescriptor, IEquata
     /// <summary>
     /// A view over RE::BSISoundDescriptor::BSIPlaybackCharacteristics. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct BSIPlaybackCharacteristics : IAddressable, IEquatable<BSIPlaybackCharacteristics>
+    public readonly partial struct BSIPlaybackCharacteristics : BSISoundDescriptor.IBSIPlaybackCharacteristics, IEquatable<BSIPlaybackCharacteristics>
     {
         private readonly nint address;
 
@@ -13648,6 +13787,14 @@ public readonly partial struct BSISoundDescriptor : IBSISoundDescriptor, IEquata
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::BSISoundDescriptor::BSIPlaybackCharacteristics and its subtypes.
+    /// The generated BSISoundDescriptor.BSIPlaybackCharacteristics members extend it.
+    /// </summary>
+    public interface IBSIPlaybackCharacteristics : IAddressable
+    {
     }
 
     /// <summary>A view over RE::BSISoundDescriptor::Resolution. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -20179,6 +20326,53 @@ public readonly partial struct BSTempEffectParticle : IBSTempEffect, IEquatable<
     public override int GetHashCode() => address.GetHashCode();
 }
 
+/// <summary>A view over RE::BSTempEffectSimpleDecal. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial struct BSTempEffectSimpleDecal : IBSTempEffect, IEquatable<BSTempEffectSimpleDecal>
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private BSTempEffectSimpleDecal(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public BSTempEffectSimpleDecal() => address = 0;
+
+    internal static BSTempEffectSimpleDecal FromAddress(nint address) => new BSTempEffectSimpleDecal(address);
+
+    internal static BSTempEffectSimpleDecal? OrNull(nint address) => address != 0 ? new BSTempEffectSimpleDecal(address) : null;
+
+    /// <summary>Whether both views are over one address.</summary>
+    public static bool operator ==(BSTempEffectSimpleDecal left, BSTempEffectSimpleDecal right) => left.address == right.address;
+
+    /// <summary>Whether the views are over different addresses.</summary>
+    public static bool operator !=(BSTempEffectSimpleDecal left, BSTempEffectSimpleDecal right) => left.address != right.address;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="BSTempEffect"/> it derives from, at the same address.</summary>
+    public static implicit operator BSTempEffect(BSTempEffectSimpleDecal view) => BSTempEffect.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiObject(BSTempEffectSimpleDecal view) => NiObject.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiRefObject(BSTempEffectSimpleDecal view) => NiRefObject.FromAddress(view.address);
+
+    /// <inheritdoc/>
+    public bool Equals(BSTempEffectSimpleDecal other) => address == other.address;
+
+    /// <inheritdoc/>
+    public override bool Equals(object? obj) => obj is BSTempEffectSimpleDecal other && address == other.address;
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => address.GetHashCode();
+}
+
 /// <summary>A view over RE::BSTempNodeManager. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial struct BSTempNodeManager : INiNode, IEquatable<BSTempNodeManager>
 {
@@ -24751,7 +24945,7 @@ public readonly partial struct CombatInventory : IAddressable, IEquatable<Combat
     private CombatInventory(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use CombatInventory.New(), which allocates one on the game's heap.", error: true)]
     public CombatInventory() => address = 0;
 
     internal static CombatInventory FromAddress(nint address) => new CombatInventory(address);
@@ -25125,7 +25319,7 @@ public readonly partial struct CombatState : IAddressable, IEquatable<CombatStat
     private CombatState(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use CombatState.New(), which allocates one on the game's heap.", error: true)]
     public CombatState() => address = 0;
 
     internal static CombatState FromAddress(nint address) => new CombatState(address);
@@ -44608,6 +44802,14 @@ public interface IBGSSaveGameBuffer : IAddressable
 /// The generated BGSSceneAction members extend it.
 /// </summary>
 public interface IBGSSceneAction : IAddressable
+{
+}
+
+/// <summary>
+/// Implemented by every view over RE::BGSSoundDescriptor and its subtypes.
+/// The generated BGSSoundDescriptor members extend it.
+/// </summary>
+public interface IBGSSoundDescriptor : IBSISoundDescriptor
 {
 }
 
@@ -69128,6 +69330,104 @@ public readonly partial struct SkyrimVM : BSScript.IFreezeQuery_, IEquatable<Sky
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>A view over RE::SkyrimVM::LOSDataEvent. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct LOSDataEvent : IBSIntrusiveRefCounted, IEquatable<LOSDataEvent>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private LOSDataEvent(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use SkyrimVM.LOSDataEvent.New(), which allocates one on the game's heap.", error: true)]
+        public LOSDataEvent() => address = 0;
+
+        internal static LOSDataEvent FromAddress(nint address) => new LOSDataEvent(address);
+
+        internal static LOSDataEvent? OrNull(nint address) => address != 0 ? new LOSDataEvent(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(LOSDataEvent left, LOSDataEvent right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(LOSDataEvent left, LOSDataEvent right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
+        public static implicit operator BSIntrusiveRefCounted(LOSDataEvent view) => BSIntrusiveRefCounted.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(LOSDataEvent other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is LOSDataEvent other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>Mirrors RE::SkyrimVM::LOSDataEvent::LOSEventType.</summary>
+        public enum LOSEventType : int
+        {
+            kGain = 0,
+            kLost = 1,
+            kBoth = 2
+        }
+
+        /// <summary>Mirrors RE::SkyrimVM::LOSDataEvent::PreviousLOS.</summary>
+        public enum PreviousLOS : int
+        {
+            kLOS = 1,
+            kNoLOS = 2
+        }
+
+    }
+
+    /// <summary>A view over RE::SkyrimVM::MenuOpenClose. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct MenuOpenClose : IBSIntrusiveRefCounted, IEquatable<MenuOpenClose>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private MenuOpenClose(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use SkyrimVM.MenuOpenClose.New(), which allocates one on the game's heap.", error: true)]
+        public MenuOpenClose() => address = 0;
+
+        internal static MenuOpenClose FromAddress(nint address) => new MenuOpenClose(address);
+
+        internal static MenuOpenClose? OrNull(nint address) => address != 0 ? new MenuOpenClose(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(MenuOpenClose left, MenuOpenClose right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(MenuOpenClose left, MenuOpenClose right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
+        public static implicit operator BSIntrusiveRefCounted(MenuOpenClose view) => BSIntrusiveRefCounted.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(MenuOpenClose other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is MenuOpenClose other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
     /// <summary>A view over RE::SkyrimVM::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
     public readonly partial struct RUNTIME_DATA : IAddressable, IEquatable<RUNTIME_DATA>
     {
@@ -69202,6 +69502,55 @@ public readonly partial struct SkyrimVM : BSScript.IFreezeQuery_, IEquatable<Sky
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::SkyrimVM::UpdateDataEvent. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct UpdateDataEvent : IBSIntrusiveRefCounted, IEquatable<UpdateDataEvent>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private UpdateDataEvent(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use SkyrimVM.UpdateDataEvent.New(), which allocates one on the game's heap.", error: true)]
+        public UpdateDataEvent() => address = 0;
+
+        internal static UpdateDataEvent FromAddress(nint address) => new UpdateDataEvent(address);
+
+        internal static UpdateDataEvent? OrNull(nint address) => address != 0 ? new UpdateDataEvent(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(UpdateDataEvent left, UpdateDataEvent right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(UpdateDataEvent left, UpdateDataEvent right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
+        public static implicit operator BSIntrusiveRefCounted(UpdateDataEvent view) => BSIntrusiveRefCounted.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(UpdateDataEvent other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is UpdateDataEvent other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>Mirrors RE::SkyrimVM::UpdateDataEvent::UpdateType.</summary>
+        public enum UpdateType : byte
+        {
+            kRepeat = 0,
+            kNoRepeat = 1
+        }
+
     }
 
     /// <summary>A view over RE::SkyrimVM::VM_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -74431,6 +74780,47 @@ public readonly partial struct TESValueForm : IBaseFormComponent, IEquatable<TES
     public override int GetHashCode() => address.GetHashCode();
 }
 
+/// <summary>A view over RE::TESWaterDisplacement. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial struct TESWaterDisplacement : INiRefObject, IEquatable<TESWaterDisplacement>
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private TESWaterDisplacement(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public TESWaterDisplacement() => address = 0;
+
+    internal static TESWaterDisplacement FromAddress(nint address) => new TESWaterDisplacement(address);
+
+    internal static TESWaterDisplacement? OrNull(nint address) => address != 0 ? new TESWaterDisplacement(address) : null;
+
+    /// <summary>Whether both views are over one address.</summary>
+    public static bool operator ==(TESWaterDisplacement left, TESWaterDisplacement right) => left.address == right.address;
+
+    /// <summary>Whether the views are over different addresses.</summary>
+    public static bool operator !=(TESWaterDisplacement left, TESWaterDisplacement right) => left.address != right.address;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiRefObject(TESWaterDisplacement view) => NiRefObject.FromAddress(view.address);
+
+    /// <inheritdoc/>
+    public bool Equals(TESWaterDisplacement other) => address == other.address;
+
+    /// <inheritdoc/>
+    public override bool Equals(object? obj) => obj is TESWaterDisplacement other && address == other.address;
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => address.GetHashCode();
+}
+
 /// <summary>A view over RE::TESWaterForm. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial struct TESWaterForm : IForm, IEquatable<TESWaterForm>
 {
@@ -74482,6 +74872,187 @@ public readonly partial struct TESWaterForm : IForm, IEquatable<TESWaterForm>
         kCauseDamage = 1,
         kEnableFlowmap = 8,
         kBlendNormals = 16
+    }
+
+}
+
+/// <summary>A view over RE::TESWaterNormals. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial struct TESWaterNormals : INiRefObject, IEquatable<TESWaterNormals>
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private TESWaterNormals(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public TESWaterNormals() => address = 0;
+
+    internal static TESWaterNormals FromAddress(nint address) => new TESWaterNormals(address);
+
+    internal static TESWaterNormals? OrNull(nint address) => address != 0 ? new TESWaterNormals(address) : null;
+
+    /// <summary>Whether both views are over one address.</summary>
+    public static bool operator ==(TESWaterNormals left, TESWaterNormals right) => left.address == right.address;
+
+    /// <summary>Whether the views are over different addresses.</summary>
+    public static bool operator !=(TESWaterNormals left, TESWaterNormals right) => left.address != right.address;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiRefObject(TESWaterNormals view) => NiRefObject.FromAddress(view.address);
+
+    /// <inheritdoc/>
+    public bool Equals(TESWaterNormals other) => address == other.address;
+
+    /// <inheritdoc/>
+    public override bool Equals(object? obj) => obj is TESWaterNormals other && address == other.address;
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => address.GetHashCode();
+}
+
+/// <summary>A view over RE::TESWaterObject. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial struct TESWaterObject : INiRefObject, IEquatable<TESWaterObject>
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private TESWaterObject(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public TESWaterObject() => address = 0;
+
+    internal static TESWaterObject FromAddress(nint address) => new TESWaterObject(address);
+
+    internal static TESWaterObject? OrNull(nint address) => address != 0 ? new TESWaterObject(address) : null;
+
+    /// <summary>Whether both views are over one address.</summary>
+    public static bool operator ==(TESWaterObject left, TESWaterObject right) => left.address == right.address;
+
+    /// <summary>Whether the views are over different addresses.</summary>
+    public static bool operator !=(TESWaterObject left, TESWaterObject right) => left.address != right.address;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiRefObject(TESWaterObject view) => NiRefObject.FromAddress(view.address);
+
+    /// <inheritdoc/>
+    public bool Equals(TESWaterObject other) => address == other.address;
+
+    /// <inheritdoc/>
+    public override bool Equals(object? obj) => obj is TESWaterObject other && address == other.address;
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => address.GetHashCode();
+}
+
+/// <summary>A view over RE::TESWaterReflections. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial struct TESWaterReflections : INiRefObject, IEquatable<TESWaterReflections>
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private TESWaterReflections(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public TESWaterReflections() => address = 0;
+
+    internal static TESWaterReflections FromAddress(nint address) => new TESWaterReflections(address);
+
+    internal static TESWaterReflections? OrNull(nint address) => address != 0 ? new TESWaterReflections(address) : null;
+
+    /// <summary>Whether both views are over one address.</summary>
+    public static bool operator ==(TESWaterReflections left, TESWaterReflections right) => left.address == right.address;
+
+    /// <summary>Whether the views are over different addresses.</summary>
+    public static bool operator !=(TESWaterReflections left, TESWaterReflections right) => left.address != right.address;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiRefObject(TESWaterReflections view) => NiRefObject.FromAddress(view.address);
+
+    /// <inheritdoc/>
+    public bool Equals(TESWaterReflections other) => address == other.address;
+
+    /// <inheritdoc/>
+    public override bool Equals(object? obj) => obj is TESWaterReflections other && address == other.address;
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => address.GetHashCode();
+
+    /// <summary>A view over RE::TESWaterReflections::CubeMapSide. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct CubeMapSide : IAddressable, IEquatable<CubeMapSide>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private CubeMapSide(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use TESWaterReflections.CubeMapSide.New(), which allocates one on the game's heap.", error: true)]
+        public CubeMapSide() => address = 0;
+
+        internal static CubeMapSide FromAddress(nint address) => new CubeMapSide(address);
+
+        internal static CubeMapSide? OrNull(nint address) => address != 0 ? new CubeMapSide(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(CubeMapSide left, CubeMapSide right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(CubeMapSide left, CubeMapSide right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(CubeMapSide other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is CubeMapSide other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>Mirrors RE::TESWaterReflections::Flags.</summary>
+    [Flags]
+    public enum Flags : ushort
+    {
+        kDirty = 1,
+        kStaticCubemap = 2,
+        kDynamicCubemap = 4,
+        kInterior = 8,
+        kSilhouette = 16,
+        kLODScene = 32,
+        kFullScene = 64,
+        kLand = 128,
+        kSky = 256,
+        kExplosions = 512,
+        kSelective = 1024,
+        kDontUpdate = 2048,
+        kWorldOrigin = 4096
     }
 
 }

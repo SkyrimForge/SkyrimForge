@@ -138,7 +138,7 @@ struct SF_Entry_uint_Form { unsigned int key; RE::TESForm * value; };
 struct SF_Entry_uint_Location { unsigned int key; RE::BGSLocation * value; };
 struct SF_Entry_uint_NavMeshInfo { unsigned int key; RE::NavMeshInfo * value; };
 struct SF_Entry_uint_NiAVObject { unsigned int key; RE::NiAVObject* value; };
-struct SF_Entry_uint_ObjectReference { unsigned int key; RE::TESObjectREFR * value; };
+struct SF_Entry_uint_ObjectReference { unsigned int key; RE::TESObjectREFR* value; };
 struct SF_Entry_uint_byte { unsigned int key; unsigned char value; };
 struct SF_Entry_uint_string { unsigned int key; const char* value; };
 struct SF_Entry_uint_uint { unsigned int key; unsigned int value; };
@@ -317,7 +317,40 @@ extern "C" __declspec(dllexport) unsigned int SF_BGSDecalManager_DecalCount_Get(
 extern "C" __declspec(dllexport) void SF_BGSDecalManager_DecalCount_Set(RE::BGSDecalManager* self, unsigned int value) { self->decalCount = value; }
 extern "C" __declspec(dllexport) unsigned int SF_BGSDecalManager_DecalCountCurrentFrame_Get(RE::BGSDecalManager* self) { return self->decalCountCurrentFrame; }
 extern "C" __declspec(dllexport) void SF_BGSDecalManager_DecalCountCurrentFrame_Set(RE::BGSDecalManager* self, unsigned int value) { self->decalCountCurrentFrame = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BGSDecalManager_DecalNodes(RE::BGSDecalManager* self, RE::BGSDecalNode** buffer, std::int32_t capacity) {
+    auto&& container = self->decalNodes;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BGSDecalManager_DecalNodes_Clear(RE::BGSDecalManager* self) { self->decalNodes.clear(); }
+extern "C" __declspec(dllexport) bool SF_BGSDecalManager_DecalNodes_RemoveAt(RE::BGSDecalManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->decalNodes.size()) { self->decalNodes.erase(self->decalNodes.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_BGSDecalManager_Decals(RE::BGSDecalManager* self, RE::BSTempEffect** buffer, std::int32_t capacity) {
+    auto&& container = self->decals;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BGSDecalManager_Decals_Clear(RE::BGSDecalManager* self) { self->decals.clear(); }
+extern "C" __declspec(dllexport) bool SF_BGSDecalManager_Decals_RemoveAt(RE::BGSDecalManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->decals.size()) { self->decals.erase(self->decals.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSShaderAccumulator* SF_BGSDecalManager_ShaderAccumulator_Get(RE::BGSDecalManager* self) { return self->shaderAccumulator.get(); }
+extern "C" __declspec(dllexport) std::int32_t SF_BGSDecalManager_SimpleDecals(RE::BGSDecalManager* self, RE::BSTempEffectSimpleDecal** buffer, std::int32_t capacity) {
+    auto&& container = self->simpleDecals;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BGSDecalManager_SimpleDecals_Clear(RE::BGSDecalManager* self) { self->simpleDecals.clear(); }
+extern "C" __declspec(dllexport) bool SF_BGSDecalManager_SimpleDecals_RemoveAt(RE::BGSDecalManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->simpleDecals.size()) { self->simpleDecals.erase(self->simpleDecals.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) unsigned int SF_BGSDecalManager_SkinDecalCount_Get(RE::BGSDecalManager* self) { return self->skinDecalCount; }
 extern "C" __declspec(dllexport) void SF_BGSDecalManager_SkinDecalCount_Set(RE::BGSDecalManager* self, unsigned int value) { self->skinDecalCount = value; }
 extern "C" __declspec(dllexport) unsigned int SF_BGSDecalManager_SkinDecalCountCurrentFrame_Get(RE::BGSDecalManager* self) { return self->skinDecalCountCurrentFrame; }
@@ -771,6 +804,7 @@ extern "C" __declspec(dllexport) void SF_BSGraphics__State_ScreenHeight_Set(RE::
 extern "C" __declspec(dllexport) unsigned int SF_BSGraphics__State_ScreenWidth_Get(RE::BSGraphics::State* self) { return self->screenWidth; }
 extern "C" __declspec(dllexport) void SF_BSGraphics__State_ScreenWidth_Set(RE::BSGraphics::State* self, unsigned int value) { self->screenWidth = value; }
 extern "C" __declspec(dllexport) void SF_BSGraphics__State_SetCameraData(RE::BSGraphics::State* self, const RE::NiCamera* a0, unsigned int a1) { self->SetCameraData(a0, a1); }
+extern "C" __declspec(dllexport) bool SF_BSISoundDescriptor_DoResolve(RE::BSISoundDescriptor* self, RE::BSISoundDescriptor::Resolution& a0) { return self->DoResolve(a0); }
 extern "C" __declspec(dllexport) void SF_BSInputDeviceManager_CreateInputDevices(RE::BSInputDeviceManager* self) { self->CreateInputDevices(); }
 extern "C" __declspec(dllexport) void SF_BSInputDeviceManager_DestroyInputDevices(RE::BSInputDeviceManager* self) { self->DestroyInputDevices(); }
 extern "C" __declspec(dllexport) std::int32_t SF_BSInputDeviceManager_Devices(RE::BSInputDeviceManager* self, RE::BSIInputDevice ** buffer, std::int32_t capacity) {
@@ -896,6 +930,17 @@ extern "C" __declspec(dllexport) void SF_BSTimer_Update(RE::BSTimer* self, int a
 extern "C" __declspec(dllexport) bool SF_BSTimer_UseGlobalTimeMultiplierTarget_Get(RE::BSTimer* self) { return self->useGlobalTimeMultiplierTarget; }
 extern "C" __declspec(dllexport) void SF_BSTimer_UseGlobalTimeMultiplierTarget_Set(RE::BSTimer* self, bool value) { self->useGlobalTimeMultiplierTarget = value; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_BSTreeManager_BranchLock_Get(RE::BSTreeManager* self) { return &self->branchLock; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSTreeManager_Branches(RE::BSTreeManager* self, RE::BSLeafAnimNode** buffer, std::int32_t capacity) {
+    auto&& container = self->branches;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSTreeManager_Branches_Clear(RE::BSTreeManager* self) { self->branches.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSTreeManager_Branches_RemoveAt(RE::BSTreeManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->branches.size()) { self->branches.erase(self->branches.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSTreeManager::IQueryCullingCamera* SF_BSTreeManager_CullingCamera_Get(RE::BSTreeManager* self) { return self->cullingCamera; }
 extern "C" __declspec(dllexport) void SF_BSTreeManager_CullingCamera_Set(RE::BSTreeManager* self, RE::BSTreeManager::IQueryCullingCamera* value) { self->cullingCamera = value; }
 extern "C" __declspec(dllexport) bool SF_BSTreeManager_EnableTreeAnims_Get(RE::BSTreeManager* self) { return self->enableTreeAnims; }
@@ -904,6 +949,17 @@ extern "C" __declspec(dllexport) bool SF_BSTreeManager_EnableTrees_Get(RE::BSTre
 extern "C" __declspec(dllexport) void SF_BSTreeManager_EnableTrees_Set(RE::BSTreeManager* self, bool value) { self->enableTrees = value; }
 extern "C" __declspec(dllexport) bool SF_BSTreeManager_ForceFullDetail_Get(RE::BSTreeManager* self) { return self->forceFullDetail; }
 extern "C" __declspec(dllexport) void SF_BSTreeManager_ForceFullDetail_Set(RE::BSTreeManager* self, bool value) { self->forceFullDetail = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSTreeManager_LoadedTrees(RE::BSTreeManager* self, RE::BSTreeNode** buffer, std::int32_t capacity) {
+    auto&& container = self->loadedTrees;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSTreeManager_LoadedTrees_Clear(RE::BSTreeManager* self) { self->loadedTrees.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSTreeManager_LoadedTrees_RemoveAt(RE::BSTreeManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->loadedTrees.size()) { self->loadedTrees.erase(self->loadedTrees.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) float SF_BSTreeManager_MidLODSwitchDist_Get(RE::BSTreeManager* self) { return self->midLODSwitchDist; }
 extern "C" __declspec(dllexport) void SF_BSTreeManager_MidLODSwitchDist_Set(RE::BSTreeManager* self, float value) { self->midLODSwitchDist = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_BSTreeManager_SkinnedTrees(RE::BSTreeManager* self, RE::BSTreeNode ** buffer, std::int32_t capacity) {
@@ -2020,6 +2076,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_ForEachShaderEffec
 }
 extern "C" __declspec(dllexport) float SF_ProcessLists_GetSystemTimeClock(RE::ProcessLists* self) { return self->GetSystemTimeClock(); }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_ProcessLists_GlobalEffectsLock_Get(RE::ProcessLists* self) { return &self->globalEffectsLock; }
+extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_GlobalTempEffects(RE::ProcessLists* self, RE::BSTempEffect** buffer, std::int32_t capacity) {
+    auto&& container = self->globalTempEffects;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ProcessLists_GlobalTempEffects_Clear(RE::ProcessLists* self) { self->globalTempEffects.clear(); }
+extern "C" __declspec(dllexport) bool SF_ProcessLists_GlobalTempEffects_RemoveAt(RE::ProcessLists* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->globalTempEffects.size()) { self->globalTempEffects.erase(self->globalTempEffects.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_HighActorHandles(RE::ProcessLists* self, RE::Actor** buffer, std::int32_t capacity) {
     auto&& container = self->highActorHandles;
     std::int32_t total = 0;
@@ -2062,6 +2129,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_InitPackageLocatio
 extern "C" __declspec(dllexport) void SF_ProcessLists_InitPackageLocationsQueue_Clear(RE::ProcessLists* self) { self->initPackageLocationsQueue.clear(); }
 extern "C" __declspec(dllexport) bool SF_ProcessLists_InitPackageLocationsQueue_RemoveAt(RE::ProcessLists* self, std::int32_t index) { auto& container = self->initPackageLocationsQueue; std::int32_t position = 0; for (auto entry = container.begin(); entry != container.end(); ++entry) { if ([](const auto& handle) { return handle.get().get(); }(*entry)) { if (position == index) { container.erase(entry); return true; } ++position; } } return false; }
 extern "C" __declspec(dllexport) void SF_ProcessLists_InitPackageLocationsQueue_PushBack(RE::ProcessLists* self, RE::Actor* value) { if (value) { self->initPackageLocationsQueue.emplace_back(value); } }
+extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_InterfaceEffects(RE::ProcessLists* self, RE::BSTempEffect** buffer, std::int32_t capacity) {
+    auto&& container = self->interfaceEffects;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ProcessLists_InterfaceEffects_Clear(RE::ProcessLists* self) { self->interfaceEffects.clear(); }
+extern "C" __declspec(dllexport) bool SF_ProcessLists_InterfaceEffects_RemoveAt(RE::ProcessLists* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->interfaceEffects.size()) { self->interfaceEffects.erase(self->interfaceEffects.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_ProcessLists_InterfaceEffectsLock_Get(RE::ProcessLists* self) { return &self->interfaceEffectsLock; }
 extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_LowActorHandles(RE::ProcessLists* self, RE::Actor** buffer, std::int32_t capacity) {
     auto&& container = self->lowActorHandles;
@@ -2077,6 +2155,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_LowActorHandles(RE
 extern "C" __declspec(dllexport) void SF_ProcessLists_LowActorHandles_Clear(RE::ProcessLists* self) { self->lowActorHandles.clear(); }
 extern "C" __declspec(dllexport) bool SF_ProcessLists_LowActorHandles_RemoveAt(RE::ProcessLists* self, std::int32_t index) { auto& container = self->lowActorHandles; std::int32_t position = 0; for (auto entry = container.begin(); entry != container.end(); ++entry) { if ([](const auto& handle) { return handle.get().get(); }(*entry)) { if (position == index) { container.erase(entry); return true; } ++position; } } return false; }
 extern "C" __declspec(dllexport) void SF_ProcessLists_LowActorHandles_PushBack(RE::ProcessLists* self, RE::Actor* value) { if (value) { self->lowActorHandles.emplace_back(value); } }
+extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_MagicEffects(RE::ProcessLists* self, RE::BSTempEffect** buffer, std::int32_t capacity) {
+    auto&& container = self->magicEffects;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ProcessLists_MagicEffects_Clear(RE::ProcessLists* self) { self->magicEffects.clear(); }
+extern "C" __declspec(dllexport) bool SF_ProcessLists_MagicEffects_RemoveAt(RE::ProcessLists* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->magicEffects.size()) { self->magicEffects.erase(self->magicEffects.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_ProcessLists_MagicEffectsLock_Get(RE::ProcessLists* self) { return &self->magicEffectsLock; }
 extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_MiddleHighActorHandles(RE::ProcessLists* self, RE::Actor** buffer, std::int32_t capacity) {
     auto&& container = self->middleHighActorHandles;
@@ -2143,6 +2232,17 @@ extern "C" __declspec(dllexport) RE::Actor* SF_ProcessLists_Statdetect_Get(RE::P
 extern "C" __declspec(dllexport) void SF_ProcessLists_Statdetect_Set(RE::ProcessLists* self, RE::Actor* value) { self->statdetect = value != nullptr ? std::remove_cvref_t<decltype(self->statdetect)>(value) : std::remove_cvref_t<decltype(self->statdetect)>(); }
 extern "C" __declspec(dllexport) void SF_ProcessLists_StopAllMagicEffects(RE::ProcessLists* self, RE::TESObjectREFR& a0) { self->StopAllMagicEffects(a0); }
 extern "C" __declspec(dllexport) void SF_ProcessLists_StopCombatAndAlarmOnActor(RE::ProcessLists* self, RE::Actor* a0, bool a1) { self->StopCombatAndAlarmOnActor(a0, a1); }
+extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_SyncPositionQueue(RE::ProcessLists* self, RE::SyncQueueObj** buffer, std::int32_t capacity) {
+    auto&& container = self->syncPositionQueue;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ProcessLists_SyncPositionQueue_Clear(RE::ProcessLists* self) { self->syncPositionQueue.clear(); }
+extern "C" __declspec(dllexport) bool SF_ProcessLists_SyncPositionQueue_RemoveAt(RE::ProcessLists* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->syncPositionQueue.size()) { self->syncPositionQueue.erase(self->syncPositionQueue.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) std::int32_t SF_ProcessLists_TempShouldMoves(RE::ProcessLists* self, RE::TESObjectREFR** buffer, std::int32_t capacity) {
     auto&& container = self->tempShouldMoves;
     std::int32_t total = 0;
@@ -2374,6 +2474,28 @@ extern "C" __declspec(dllexport) bool SF_Sky_SkyStaticRefData_RemoveAt(RE::Sky* 
 extern "C" __declspec(dllexport) void SF_Sky_SkyStaticRefData_PushBack(RE::Sky* self, const RE::Sky::SkyStaticRefData* value) { if (value) { self->skyStaticRefData.push_back(*value); } }
 extern "C" __declspec(dllexport) RE::Stars* SF_Sky_Stars_Get(RE::Sky* self) { return self->stars; }
 extern "C" __declspec(dllexport) void SF_Sky_Stars_Set(RE::Sky* self, RE::Stars* value) { self->stars = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_Sky_StoredCloudTextures(RE::Sky* self, RE::NiTexture** buffer, std::int32_t capacity) {
+    auto&& container = self->storedCloudTextures;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_Sky_StoredCloudTextures_Clear(RE::Sky* self) { self->storedCloudTextures.clear(); }
+extern "C" __declspec(dllexport) bool SF_Sky_StoredCloudTextures_RemoveAt(RE::Sky* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->storedCloudTextures.size()) { self->storedCloudTextures.erase(self->storedCloudTextures.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_Sky_StoredWorldMapCloudTextures(RE::Sky* self, RE::NiTexture** buffer, std::int32_t capacity) {
+    auto&& container = self->storedWorldMapCloudTextures;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_Sky_StoredWorldMapCloudTextures_Clear(RE::Sky* self) { self->storedWorldMapCloudTextures.clear(); }
+extern "C" __declspec(dllexport) bool SF_Sky_StoredWorldMapCloudTextures_RemoveAt(RE::Sky* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->storedWorldMapCloudTextures.size()) { self->storedWorldMapCloudTextures.erase(self->storedWorldMapCloudTextures.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::Sun* SF_Sky_Sun_Get(RE::Sky* self) { return self->sun; }
 extern "C" __declspec(dllexport) void SF_Sky_Sun_Set(RE::Sky* self, RE::Sun* value) { self->sun = value; }
 extern "C" __declspec(dllexport) float SF_Sky_WindAngle_Get(RE::Sky* self) { return self->windAngle; }
@@ -2542,8 +2664,52 @@ extern "C" __declspec(dllexport) std::int32_t SF_TESWaterSystem_WadingWaterData(
     }
     return total;
 }
+extern "C" __declspec(dllexport) std::int32_t SF_TESWaterSystem_WaterDisplacement(RE::TESWaterSystem* self, RE::TESWaterDisplacement** buffer, std::int32_t capacity) {
+    auto&& container = self->waterDisplacement;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_TESWaterSystem_WaterDisplacement_Clear(RE::TESWaterSystem* self) { self->waterDisplacement.clear(); }
+extern "C" __declspec(dllexport) bool SF_TESWaterSystem_WaterDisplacement_RemoveAt(RE::TESWaterSystem* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->waterDisplacement.size()) { self->waterDisplacement.erase(self->waterDisplacement.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_TESWaterSystem_WaterNormals(RE::TESWaterSystem* self, RE::TESWaterNormals** buffer, std::int32_t capacity) {
+    auto&& container = self->waterNormals;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_TESWaterSystem_WaterNormals_Clear(RE::TESWaterSystem* self) { self->waterNormals.clear(); }
+extern "C" __declspec(dllexport) bool SF_TESWaterSystem_WaterNormals_RemoveAt(RE::TESWaterSystem* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->waterNormals.size()) { self->waterNormals.erase(self->waterNormals.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_TESWaterSystem_WaterObjects(RE::TESWaterSystem* self, RE::TESWaterObject** buffer, std::int32_t capacity) {
+    auto&& container = self->waterObjects;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_TESWaterSystem_WaterObjects_Clear(RE::TESWaterSystem* self) { self->waterObjects.clear(); }
+extern "C" __declspec(dllexport) bool SF_TESWaterSystem_WaterObjects_RemoveAt(RE::TESWaterSystem* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->waterObjects.size()) { self->waterObjects.erase(self->waterObjects.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) bool SF_TESWaterSystem_WaterRadiusState_Get(RE::TESWaterSystem* self) { return self->waterRadiusState; }
 extern "C" __declspec(dllexport) void SF_TESWaterSystem_WaterRadiusState_Set(RE::TESWaterSystem* self, bool value) { self->waterRadiusState = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_TESWaterSystem_WaterReflections(RE::TESWaterSystem* self, RE::TESWaterReflections** buffer, std::int32_t capacity) {
+    auto&& container = self->waterReflections;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_TESWaterSystem_WaterReflections_Clear(RE::TESWaterSystem* self) { self->waterReflections.clear(); }
+extern "C" __declspec(dllexport) bool SF_TESWaterSystem_WaterReflections_RemoveAt(RE::TESWaterSystem* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->waterReflections.size()) { self->waterReflections.erase(self->waterReflections.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::NiNode* SF_TESWaterSystem_WaterRoot_Get(RE::TESWaterSystem* self) { return self->waterRoot.get(); }
 extern "C" __declspec(dllexport) RE::TESWorldSpace* SF_TESWaterSystem_WorldSpace_Get(RE::TESWaterSystem* self) { return self->worldSpace; }
 extern "C" __declspec(dllexport) void SF_TESWaterSystem_WorldSpace_Set(RE::TESWaterSystem* self, RE::TESWorldSpace* value) { self->worldSpace = value; }
@@ -2582,6 +2748,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_UI_MenuMap(RE::UI* self, SF_Ent
     }
     return total;
 }
+extern "C" __declspec(dllexport) std::int32_t SF_UI_MenuStack(RE::UI* self, RE::IMenu** buffer, std::int32_t capacity) {
+    auto&& container = self->menuStack;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_UI_MenuStack_Clear(RE::UI* self) { self->menuStack.clear(); }
+extern "C" __declspec(dllexport) bool SF_UI_MenuStack_RemoveAt(RE::UI* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->menuStack.size()) { self->menuStack.erase(self->menuStack.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) bool SF_UI_MenuSystemVisible_Get(RE::UI* self) { return self->menuSystemVisible; }
 extern "C" __declspec(dllexport) void SF_UI_MenuSystemVisible_Set(RE::UI* self, bool value) { self->menuSystemVisible = value; }
 extern "C" __declspec(dllexport) bool SF_UI_Modal_Get(RE::UI* self) { return self->modal; }
@@ -3334,6 +3511,17 @@ extern "C" __declspec(dllexport) bool SF_BGSDecalGroup_PendingDecals_RemoveAt(RE
 extern "C" __declspec(dllexport) void SF_BGSDecalGroup_PendingDecals_PushBack(RE::BGSDecalGroup* self, RE::DECAL_CREATION_DATA * value) { self->pendingDecals.push_back(value); }
 extern "C" __declspec(dllexport) bool SF_BGSDecalGroup_PermanentGroup_Get(RE::BGSDecalGroup* self) { return self->permanentGroup; }
 extern "C" __declspec(dllexport) void SF_BGSDecalGroup_PermanentGroup_Set(RE::BGSDecalGroup* self, bool value) { self->permanentGroup = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BGSDecalNode__RUNTIME_DATA_Decals(RE::BGSDecalNode::RUNTIME_DATA* self, RE::BSTempEffect** buffer, std::int32_t capacity) {
+    auto&& container = self->decals;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BGSDecalNode__RUNTIME_DATA_Decals_Clear(RE::BGSDecalNode::RUNTIME_DATA* self) { self->decals.clear(); }
+extern "C" __declspec(dllexport) bool SF_BGSDecalNode__RUNTIME_DATA_Decals_RemoveAt(RE::BGSDecalNode::RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->decals.size()) { self->decals.erase(self->decals.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) bool SF_BGSDecalNode__RUNTIME_DATA_IsSkinned_Get(RE::BGSDecalNode::RUNTIME_DATA* self) { return self->isSkinned; }
 extern "C" __declspec(dllexport) void SF_BGSDecalNode__RUNTIME_DATA_IsSkinned_Set(RE::BGSDecalNode::RUNTIME_DATA* self, bool value) { self->isSkinned = value; }
 extern "C" __declspec(dllexport) void SF_BGSDirectionalAmbientLightingColors_Delete(RE::BGSDirectionalAmbientLightingColors* self) { SF_DeleteOnGameHeap(self); }
@@ -3886,6 +4074,10 @@ extern "C" __declspec(dllexport) std::int32_t SF_BGSSoundOutput__SpeakerArrays_C
 }
 extern "C" __declspec(dllexport) void SF_BGSSoundOutput__SpeakerArrays_Delete(RE::BGSSoundOutput::SpeakerArrays* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BGSSoundOutput::SpeakerArrays* SF_BGSSoundOutput__SpeakerArrays_New() { return SF_NewOnGameHeap<RE::BGSSoundOutput::SpeakerArrays>(); }
+extern "C" __declspec(dllexport) unsigned char SF_BGSStandardSoundDef__LengthCharacteristics_Looping_Get(RE::BGSStandardSoundDef::LengthCharacteristics* self) { return self->looping.underlying(); }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef__LengthCharacteristics_Looping_Set(RE::BGSStandardSoundDef::LengthCharacteristics* self, unsigned char value) { self->looping = static_cast<decltype(self->looping)::enum_type>(value); }
+extern "C" __declspec(dllexport) unsigned char SF_BGSStandardSoundDef__LengthCharacteristics_RumbleSendValue_Get(RE::BGSStandardSoundDef::LengthCharacteristics* self) { return self->rumbleSendValue; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef__LengthCharacteristics_RumbleSendValue_Set(RE::BGSStandardSoundDef::LengthCharacteristics* self, unsigned char value) { self->rumbleSendValue = value; }
 extern "C" __declspec(dllexport) void SF_BGSStoryEvent_Delete(RE::BGSStoryEvent* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned int SF_BGSStoryEvent_Id_Get(RE::BGSStoryEvent* self) { return self->id; }
 extern "C" __declspec(dllexport) void SF_BGSStoryEvent_Id_Set(RE::BGSStoryEvent* self, unsigned int value) { self->id = value; }
@@ -3979,7 +4171,51 @@ extern "C" __declspec(dllexport) unsigned int SF_BIPED_MODEL_ArmorType_Get(RE::B
 extern "C" __declspec(dllexport) void SF_BIPED_MODEL_ArmorType_Set(RE::BIPED_MODEL* self, unsigned int value) { self->armorType = static_cast<decltype(self->armorType)::enum_type>(value); }
 extern "C" __declspec(dllexport) unsigned int SF_BIPED_MODEL_BipedObjectSlots_Get(RE::BIPED_MODEL* self) { return self->bipedObjectSlots.underlying(); }
 extern "C" __declspec(dllexport) void SF_BIPED_MODEL_BipedObjectSlots_Set(RE::BIPED_MODEL* self, unsigned int value) { self->bipedObjectSlots = static_cast<decltype(self->bipedObjectSlots)::enum_type>(value); }
+extern "C" __declspec(dllexport) std::int32_t SF_BSAnimationGraphManager_BoundChannels(RE::BSAnimationGraphManager* self, RE::BSAnimationGraphChannel** buffer, std::int32_t capacity) {
+    auto&& container = self->boundChannels;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSAnimationGraphManager_BoundChannels_Clear(RE::BSAnimationGraphManager* self) { self->boundChannels.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSAnimationGraphManager_BoundChannels_RemoveAt(RE::BSAnimationGraphManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->boundChannels.size()) { self->boundChannels.erase(self->boundChannels.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSAnimationGraphManager_BumpedChannels(RE::BSAnimationGraphManager* self, RE::BSAnimationGraphChannel** buffer, std::int32_t capacity) {
+    auto&& container = self->bumpedChannels;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSAnimationGraphManager_BumpedChannels_Clear(RE::BSAnimationGraphManager* self) { self->bumpedChannels.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSAnimationGraphManager_BumpedChannels_RemoveAt(RE::BSAnimationGraphManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->bumpedChannels.size()) { self->bumpedChannels.erase(self->bumpedChannels.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSAnimationGraphManager_Graphs(RE::BSAnimationGraphManager* self, RE::BShkbAnimationGraph** buffer, std::int32_t capacity) {
+    auto&& container = self->graphs;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSAnimationGraphManager_Graphs_Clear(RE::BSAnimationGraphManager* self) { self->graphs.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSAnimationGraphManager_Graphs_RemoveAt(RE::BSAnimationGraphManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->graphs.size()) { self->graphs.erase(self->graphs.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSAnimationGraphManager::RUNTIME_DATA& SF_BSAnimationGraphManager_GetRuntimeData(RE::BSAnimationGraphManager* self) { return self->GetRuntimeData(); }
+extern "C" __declspec(dllexport) std::int32_t SF_BSAnimationGraphManager_SubManagers(RE::BSAnimationGraphManager* self, RE::BSAnimationGraphManager** buffer, std::int32_t capacity) {
+    auto&& container = self->subManagers;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSAnimationGraphManager_SubManagers_Clear(RE::BSAnimationGraphManager* self) { self->subManagers.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSAnimationGraphManager_SubManagers_RemoveAt(RE::BSAnimationGraphManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->subManagers.size()) { self->subManagers.erase(self->subManagers.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSAnimationGraphVariableCache* SF_BSAnimationGraphManager_VariableCache_Get(RE::BSAnimationGraphManager* self) { return &self->variableCache; }
 extern "C" __declspec(dllexport) void SF_BSAnimationUpdateData_Delete(RE::BSAnimationUpdateData* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) float SF_BSAnimationUpdateData_DeltaTime_Get(RE::BSAnimationUpdateData* self) { return self->deltaTime; }
@@ -4447,7 +4683,28 @@ extern "C" __declspec(dllexport) bool SF_BSISoundCategory_Matches(RE::BSISoundCa
 extern "C" __declspec(dllexport) void SF_BSISoundCategory_SetCategoryAttenuation(RE::BSISoundCategory* self, unsigned short a0) { self->SetCategoryAttenuation(a0); }
 extern "C" __declspec(dllexport) void SF_BSISoundCategory_SetCategoryFrequency(RE::BSISoundCategory* self, float a0) { self->SetCategoryFrequency(a0); }
 extern "C" __declspec(dllexport) void SF_BSISoundCategory_SetCategoryVolume(RE::BSISoundCategory* self, float a0) { self->SetCategoryVolume(a0); }
-extern "C" __declspec(dllexport) bool SF_BSISoundDescriptor_DoResolve(RE::BSISoundDescriptor* self, RE::BSISoundDescriptor::Resolution& a0) { return self->DoResolve(a0); }
+extern "C" __declspec(dllexport) unsigned int SF_BSISoundDescriptor__Resolution_AlternateFormID_Get(RE::BSISoundDescriptor::Resolution* self) { return self->alternateFormID; }
+extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_AlternateFormID_Set(RE::BSISoundDescriptor::Resolution* self, unsigned int value) { self->alternateFormID = value; }
+extern "C" __declspec(dllexport) unsigned int SF_BSISoundDescriptor__Resolution_Flags_Get(RE::BSISoundDescriptor::Resolution* self) { return self->flags; }
+extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_Flags_Set(RE::BSISoundDescriptor::Resolution* self, unsigned int value) { self->flags = value; }
+extern "C" __declspec(dllexport) unsigned int SF_BSISoundDescriptor__Resolution_FormID_Get(RE::BSISoundDescriptor::Resolution* self) { return self->formID; }
+extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_FormID_Set(RE::BSISoundDescriptor::Resolution* self, unsigned int value) { self->formID = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSISoundDescriptor__Resolution_MonitorRequests(RE::BSISoundDescriptor::Resolution* self, const RE::BSAudioMonitor::Request** buffer, std::int32_t capacity) {
+    auto&& container = self->monitorRequests;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = &entry; }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) RE::BSISoundOutputModel* SF_BSISoundDescriptor__Resolution_OutputModel_Get(RE::BSISoundDescriptor::Resolution* self) { return self->outputModel; }
+extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_OutputModel_Set(RE::BSISoundDescriptor::Resolution* self, RE::BSISoundOutputModel* value) { self->outputModel = value; }
+extern "C" __declspec(dllexport) RE::BSISoundDescriptor::BSIPlaybackCharacteristics* SF_BSISoundDescriptor__Resolution_PlaybackCharacteristics_Get(RE::BSISoundDescriptor::Resolution* self) { return self->playbackCharacteristics; }
+extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_PlaybackCharacteristics_Set(RE::BSISoundDescriptor::Resolution* self, RE::BSISoundDescriptor::BSIPlaybackCharacteristics* value) { self->playbackCharacteristics = value; }
+extern "C" __declspec(dllexport) RE::BSResource::ID* SF_BSISoundDescriptor__Resolution_ResourceID_Get(RE::BSISoundDescriptor::Resolution* self) { return &self->resourceID; }
+extern "C" __declspec(dllexport) RE::BSISoundCategory* SF_BSISoundDescriptor__Resolution_SoundCategory_Get(RE::BSISoundDescriptor::Resolution* self) { return self->soundCategory; }
+extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_SoundCategory_Set(RE::BSISoundDescriptor::Resolution* self, RE::BSISoundCategory* value) { self->soundCategory = value; }
 extern "C" __declspec(dllexport) bool SF_BSISoundOutputModel_DoGetAttenuatesWithDistance(RE::BSISoundOutputModel* self) { return self->DoGetAttenuatesWithDistance(); }
 extern "C" __declspec(dllexport) const RE::BSISoundOutputModel::BSIAttenuationCharacteristics* SF_BSISoundOutputModel_DoGetAttenuation(RE::BSISoundOutputModel* self) { return self->DoGetAttenuation(); }
 extern "C" __declspec(dllexport) bool SF_BSISoundOutputModel_DoGetAudibility(RE::BSISoundOutputModel* self, float a0) { return self->DoGetAudibility(a0); }
@@ -4534,6 +4791,17 @@ extern "C" __declspec(dllexport) float SF_BSLensFlareRenderData_FadeDistRadiusSc
 extern "C" __declspec(dllexport) void SF_BSLensFlareRenderData_FadeDistRadiusScale_Set(RE::BSLensFlareRenderData* self, float value) { self->fadeDistRadiusScale = value; }
 extern "C" __declspec(dllexport) bool SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_DestroyWhenNotInUse_Get(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self) { return self->destroyWhenNotInUse; }
 extern "C" __declspec(dllexport) void SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_DestroyWhenNotInUse_Set(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self, bool value) { self->destroyWhenNotInUse = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_EmitterObjs(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->emitterObjs;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_EmitterObjs_Clear(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self) { self->emitterObjs.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_EmitterObjs_RemoveAt(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->emitterObjs.size()) { self->emitterObjs.erase(self->emitterObjs.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) int SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_Index_Get(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self) { return self->index; }
 extern "C" __declspec(dllexport) void SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_Index_Set(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self, int value) { self->index = value; }
 extern "C" __declspec(dllexport) unsigned short SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_MaxEmitterObj_Get(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self) { return self->maxEmitterObj; }
@@ -4554,6 +4822,17 @@ extern "C" __declspec(dllexport) bool SF_BSMasterParticleSystem__MASTER_PARTICLE
 extern "C" __declspec(dllexport) void SF_BSMasterParticleSystem__MASTER_PARTICLE_SYSTEM_RUNTIME_DATA_Particles_PushBack(RE::BSMasterParticleSystem::MASTER_PARTICLE_SYSTEM_RUNTIME_DATA* self, RE::NiParticles * value) { self->particles.push_back(value); }
 extern "C" __declspec(dllexport) RE::BSMaterialObject::DIRECTIONAL_DATA* SF_BSMaterialObject_DirectionalData_Get(RE::BSMaterialObject* self) { return &self->directionalData; }
 extern "C" __declspec(dllexport) void SF_BSMaterialObject_EnsureLoaded(RE::BSMaterialObject* self) { self->EnsureLoaded(); }
+extern "C" __declspec(dllexport) std::int32_t SF_BSMaterialObject_Properties(RE::BSMaterialObject* self, RE::NiProperty** buffer, std::int32_t capacity) {
+    auto&& container = self->properties;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSMaterialObject_Properties_Clear(RE::BSMaterialObject* self) { self->properties.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSMaterialObject_Properties_RemoveAt(RE::BSMaterialObject* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->properties.size()) { self->properties.erase(self->properties.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) std::int32_t SF_BSMeshLODTriShape__MESH_LOD_TRISHAPE_RUNTIME_DATA_LodTriangleCounts(RE::BSMeshLODTriShape::MESH_LOD_TRISHAPE_RUNTIME_DATA* self, unsigned int* buffer, std::int32_t capacity) {
     auto&& container = self->lodTriangleCounts;
     std::int32_t total = 0;
@@ -10358,6 +10637,39 @@ extern "C" __declspec(dllexport) unsigned int SF_ShadowSceneNode__LIGHT_CREATE_P
 extern "C" __declspec(dllexport) void SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_SceneGraphIndex_Set(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self, unsigned int value) { self->sceneGraphIndex = value; }
 extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_ShadowLight_Get(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self) { return self->shadowLight; }
 extern "C" __declspec(dllexport) void SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_ShadowLight_Set(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self, bool value) { self->shadowLight = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_ShadowSceneNode__RUNTIME_DATA_ActiveLights(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::BSLight** buffer, std::int32_t capacity) {
+    auto&& container = self->activeLights;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_ActiveLights_Clear(RE::ShadowSceneNode::RUNTIME_DATA* self) { self->activeLights.clear(); }
+extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__RUNTIME_DATA_ActiveLights_RemoveAt(RE::ShadowSceneNode::RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->activeLights.size()) { self->activeLights.erase(self->activeLights.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_ShadowSceneNode__RUNTIME_DATA_ActiveShadowLights(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::BSShadowLight** buffer, std::int32_t capacity) {
+    auto&& container = self->activeShadowLights;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_ActiveShadowLights_Clear(RE::ShadowSceneNode::RUNTIME_DATA* self) { self->activeShadowLights.clear(); }
+extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__RUNTIME_DATA_ActiveShadowLights_RemoveAt(RE::ShadowSceneNode::RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->activeShadowLights.size()) { self->activeShadowLights.erase(self->activeShadowLights.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_ShadowSceneNode__RUNTIME_DATA_ActorRootNodes(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->actorRootNodes;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_ActorRootNodes_Clear(RE::ShadowSceneNode::RUNTIME_DATA* self) { self->actorRootNodes.clear(); }
+extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__RUNTIME_DATA_ActorRootNodes_RemoveAt(RE::ShadowSceneNode::RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->actorRootNodes.size()) { self->actorRootNodes.erase(self->actorRootNodes.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ShadowSceneNode__RUNTIME_DATA_CameraPos_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return self->cameraPos; }
 extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_CameraPos_Set(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::NiPoint3 value) { self->cameraPos = value; }
 extern "C" __declspec(dllexport) RE::BSLight* SF_ShadowSceneNode__RUNTIME_DATA_CloudLight_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return self->cloudLight; }
@@ -10367,12 +10679,56 @@ extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_DisableLi
 extern "C" __declspec(dllexport) unsigned int SF_ShadowSceneNode__RUNTIME_DATA_FirstPersonShadowMask_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return self->firstPersonShadowMask; }
 extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_FirstPersonShadowMask_Set(RE::ShadowSceneNode::RUNTIME_DATA* self, unsigned int value) { self->firstPersonShadowMask = value; }
 extern "C" __declspec(dllexport) RE::BSFogProperty* SF_ShadowSceneNode__RUNTIME_DATA_FogProperty_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return self->fogProperty.get(); }
+extern "C" __declspec(dllexport) std::int32_t SF_ShadowSceneNode__RUNTIME_DATA_LightQueueAdd(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::BSLight** buffer, std::int32_t capacity) {
+    auto&& container = self->lightQueueAdd;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_LightQueueAdd_Clear(RE::ShadowSceneNode::RUNTIME_DATA* self) { self->lightQueueAdd.clear(); }
+extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__RUNTIME_DATA_LightQueueAdd_RemoveAt(RE::ShadowSceneNode::RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->lightQueueAdd.size()) { self->lightQueueAdd.erase(self->lightQueueAdd.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_ShadowSceneNode__RUNTIME_DATA_LightQueueLock_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return &self->lightQueueLock; }
+extern "C" __declspec(dllexport) std::int32_t SF_ShadowSceneNode__RUNTIME_DATA_LightQueueRemove(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::BSLight** buffer, std::int32_t capacity) {
+    auto&& container = self->lightQueueRemove;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_LightQueueRemove_Clear(RE::ShadowSceneNode::RUNTIME_DATA* self) { self->lightQueueRemove.clear(); }
+extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__RUNTIME_DATA_LightQueueRemove_RemoveAt(RE::ShadowSceneNode::RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->lightQueueRemove.size()) { self->lightQueueRemove.erase(self->lightQueueRemove.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ShadowSceneNode__RUNTIME_DATA_LightingOffset_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return self->lightingOffset; }
 extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_LightingOffset_Set(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::NiPoint3 value) { self->lightingOffset = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_ShadowSceneNode__RUNTIME_DATA_LitGeometry(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->litGeometry;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_LitGeometry_Clear(RE::ShadowSceneNode::RUNTIME_DATA* self) { self->litGeometry.clear(); }
+extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__RUNTIME_DATA_LitGeometry_RemoveAt(RE::ShadowSceneNode::RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->litGeometry.size()) { self->litGeometry.erase(self->litGeometry.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_ShadowSceneNode__RUNTIME_DATA_ObjectListLock_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return &self->objectListLock; }
 extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__RUNTIME_DATA_OpaqueWireframe_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return self->opaqueWireframe; }
 extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_OpaqueWireframe_Set(RE::ShadowSceneNode::RUNTIME_DATA* self, bool value) { self->opaqueWireframe = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_ShadowSceneNode__RUNTIME_DATA_ParticleNodes(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->particleNodes;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_ParticleNodes_Clear(RE::ShadowSceneNode::RUNTIME_DATA* self) { self->particleNodes.clear(); }
+extern "C" __declspec(dllexport) bool SF_ShadowSceneNode__RUNTIME_DATA_ParticleNodes_RemoveAt(RE::ShadowSceneNode::RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->particleNodes.size()) { self->particleNodes.erase(self->particleNodes.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSPortalGraph* SF_ShadowSceneNode__RUNTIME_DATA_PortalGraph_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return self->portalGraph; }
 extern "C" __declspec(dllexport) void SF_ShadowSceneNode__RUNTIME_DATA_PortalGraph_Set(RE::ShadowSceneNode::RUNTIME_DATA* self, RE::BSPortalGraph* value) { self->portalGraph = value; }
 extern "C" __declspec(dllexport) unsigned char SF_ShadowSceneNode__RUNTIME_DATA_SceneGraphIndex_Get(RE::ShadowSceneNode::RUNTIME_DATA* self) { return self->sceneGraphIndex; }
@@ -10492,7 +10848,40 @@ extern "C" __declspec(dllexport) RE::BSScript::SimpleAllocMemoryPagePolicy* SF_S
 extern "C" __declspec(dllexport) RE::SkyrimScript::ObjectBindPolicy* SF_SkyrimVM__VM_RUNTIME_DATA_ObjectBindPolicy_Get(RE::SkyrimVM::VM_RUNTIME_DATA* self) { return &self->objectBindPolicy; }
 extern "C" __declspec(dllexport) RE::SkyrimScript::Profiler* SF_SkyrimVM__VM_RUNTIME_DATA_Profiler_Get(RE::SkyrimVM::VM_RUNTIME_DATA* self) { return &self->profiler; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_SkyrimVM__VM_RUNTIME_DATA_QueuedLOSEventCheckLock_Get(RE::SkyrimVM::VM_RUNTIME_DATA* self) { return &self->queuedLOSEventCheckLock; }
+extern "C" __declspec(dllexport) std::int32_t SF_SkyrimVM__VM_RUNTIME_DATA_QueuedLOSEventChecks(RE::SkyrimVM::VM_RUNTIME_DATA* self, RE::SkyrimVM::LOSDataEvent** buffer, std::int32_t capacity) {
+    auto&& container = self->queuedLOSEventChecks;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_SkyrimVM__VM_RUNTIME_DATA_QueuedLOSEventChecks_Clear(RE::SkyrimVM::VM_RUNTIME_DATA* self) { self->queuedLOSEventChecks.clear(); }
+extern "C" __declspec(dllexport) bool SF_SkyrimVM__VM_RUNTIME_DATA_QueuedLOSEventChecks_RemoveAt(RE::SkyrimVM::VM_RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->queuedLOSEventChecks.size()) { self->queuedLOSEventChecks.erase(self->queuedLOSEventChecks.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_SkyrimVM__VM_RUNTIME_DATA_QueuedOnUpdateEventLock_Get(RE::SkyrimVM::VM_RUNTIME_DATA* self) { return &self->queuedOnUpdateEventLock; }
+extern "C" __declspec(dllexport) std::int32_t SF_SkyrimVM__VM_RUNTIME_DATA_QueuedOnUpdateEvents(RE::SkyrimVM::VM_RUNTIME_DATA* self, RE::SkyrimVM::UpdateDataEvent** buffer, std::int32_t capacity) {
+    auto&& container = self->queuedOnUpdateEvents;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_SkyrimVM__VM_RUNTIME_DATA_QueuedOnUpdateEvents_Clear(RE::SkyrimVM::VM_RUNTIME_DATA* self) { self->queuedOnUpdateEvents.clear(); }
+extern "C" __declspec(dllexport) bool SF_SkyrimVM__VM_RUNTIME_DATA_QueuedOnUpdateEvents_RemoveAt(RE::SkyrimVM::VM_RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->queuedOnUpdateEvents.size()) { self->queuedOnUpdateEvents.erase(self->queuedOnUpdateEvents.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_SkyrimVM__VM_RUNTIME_DATA_QueuedOnUpdateGameEvents(RE::SkyrimVM::VM_RUNTIME_DATA* self, RE::SkyrimVM::UpdateDataEvent** buffer, std::int32_t capacity) {
+    auto&& container = self->queuedOnUpdateGameEvents;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_SkyrimVM__VM_RUNTIME_DATA_QueuedOnUpdateGameEvents_Clear(RE::SkyrimVM::VM_RUNTIME_DATA* self) { self->queuedOnUpdateGameEvents.clear(); }
+extern "C" __declspec(dllexport) bool SF_SkyrimVM__VM_RUNTIME_DATA_QueuedOnUpdateGameEvents_RemoveAt(RE::SkyrimVM::VM_RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->queuedOnUpdateGameEvents.size()) { self->queuedOnUpdateGameEvents.erase(self->queuedOnUpdateGameEvents.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) std::int32_t SF_SkyrimVM__VM_RUNTIME_DATA_QueuedWaitCalls(RE::SkyrimVM::VM_RUNTIME_DATA* self, const RE::SkyrimVM::WaitCall** buffer, std::int32_t capacity) {
     auto&& container = self->queuedWaitCalls;
     std::int32_t total = 0;
@@ -10535,6 +10924,17 @@ extern "C" __declspec(dllexport) void SF_SkyrimVM__VM_RUNTIME_DATA_SaveLoadInter
 extern "C" __declspec(dllexport) RE::SkyrimScript::SavePatcher* SF_SkyrimVM__VM_RUNTIME_DATA_SavePatcher_Get(RE::SkyrimVM::VM_RUNTIME_DATA* self) { return &self->savePatcher; }
 extern "C" __declspec(dllexport) RE::BSScript::CompiledScriptLoader* SF_SkyrimVM__VM_RUNTIME_DATA_ScriptLoader_Get(RE::SkyrimVM::VM_RUNTIME_DATA* self) { return &self->scriptLoader; }
 extern "C" __declspec(dllexport) RE::SkyrimScript::Store* SF_SkyrimVM__VM_RUNTIME_DATA_ScriptStore_Get(RE::SkyrimVM::VM_RUNTIME_DATA* self) { return self->scriptStore.get(); }
+extern "C" __declspec(dllexport) std::int32_t SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEvents(RE::SkyrimVM::VR_RUNTIME_DATA* self, RE::SkyrimVM::MenuOpenClose** buffer, std::int32_t capacity) {
+    auto&& container = self->registeredMenuEvents;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEvents_Clear(RE::SkyrimVM::VR_RUNTIME_DATA* self) { self->registeredMenuEvents.clear(); }
+extern "C" __declspec(dllexport) bool SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEvents_RemoveAt(RE::SkyrimVM::VR_RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->registeredMenuEvents.size()) { self->registeredMenuEvents.erase(self->registeredMenuEvents.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredMenuEventsLock_Get(RE::SkyrimVM::VR_RUNTIME_DATA* self) { return &self->registeredMenuEventsLock; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_SkyrimVM__VR_RUNTIME_DATA_RegisteredSleepEventsLock_Get(RE::SkyrimVM::VR_RUNTIME_DATA* self) { return &self->registeredSleepEventsLock; }
 extern "C" __declspec(dllexport) bool SF_SleepWaitMenu__RUNTIME_DATA_IsActive_Get(RE::SleepWaitMenu::RUNTIME_DATA* self) { return self->isActive; }
@@ -12599,6 +12999,10 @@ extern "C" __declspec(dllexport) REX::W32::ID3D11ShaderResourceView* SF_BSGraphi
 extern "C" __declspec(dllexport) void SF_BSGraphics__CubemapRenderTargetData_SRV_Set(RE::BSGraphics::CubemapRenderTargetData* self, REX::W32::ID3D11ShaderResourceView* value) { self->SRV = value; }
 extern "C" __declspec(dllexport) REX::W32::ID3D11Texture2D* SF_BSGraphics__CubemapRenderTargetData_Texture_Get(RE::BSGraphics::CubemapRenderTargetData* self) { return self->texture; }
 extern "C" __declspec(dllexport) void SF_BSGraphics__CubemapRenderTargetData_Texture_Set(RE::BSGraphics::CubemapRenderTargetData* self, REX::W32::ID3D11Texture2D* value) { self->texture = value; }
+extern "C" __declspec(dllexport) void SF_BSGraphics__OcclusionQuery_Delete(RE::BSGraphics::OcclusionQuery* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::BSGraphics::OcclusionQuery* SF_BSGraphics__OcclusionQuery_New() { return SF_NewOnGameHeap<RE::BSGraphics::OcclusionQuery>(); }
+extern "C" __declspec(dllexport) REX::W32::ID3D11Query* SF_BSGraphics__OcclusionQuery_Query_Get(RE::BSGraphics::OcclusionQuery* self) { return self->query; }
+extern "C" __declspec(dllexport) void SF_BSGraphics__OcclusionQuery_Query_Set(RE::BSGraphics::OcclusionQuery* self, REX::W32::ID3D11Query* value) { self->query = value; }
 extern "C" __declspec(dllexport) void SF_BSGraphics__Texture_Delete(RE::BSGraphics::Texture* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned char SF_BSGraphics__Texture_Format_Get(RE::BSGraphics::Texture* self) { return self->format; }
 extern "C" __declspec(dllexport) void SF_BSGraphics__Texture_Format_Set(RE::BSGraphics::Texture* self, unsigned char value) { self->format = value; }
@@ -12646,28 +13050,11 @@ extern "C" __declspec(dllexport) void SF_BSIRagdollDriver_SetRagdollConstraintsF
 extern "C" __declspec(dllexport) void SF_BSIRagdollDriver_SetWorld(RE::BSIRagdollDriver* self, RE::bhkWorld* a0) { self->SetWorld(a0); }
 extern "C" __declspec(dllexport) void SF_BSIRagdollDriver_ToggleConstraints(RE::BSIRagdollDriver* self, bool a0) { self->ToggleConstraints(a0); }
 extern "C" __declspec(dllexport) void SF_BSIRagdollDriver_ToggleSyncOnUpdate(RE::BSIRagdollDriver* self, bool a0) { self->ToggleSyncOnUpdate(a0); }
-extern "C" __declspec(dllexport) unsigned int SF_BSISoundDescriptor__Resolution_AlternateFormID_Get(RE::BSISoundDescriptor::Resolution* self) { return self->alternateFormID; }
-extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_AlternateFormID_Set(RE::BSISoundDescriptor::Resolution* self, unsigned int value) { self->alternateFormID = value; }
-extern "C" __declspec(dllexport) unsigned int SF_BSISoundDescriptor__Resolution_Flags_Get(RE::BSISoundDescriptor::Resolution* self) { return self->flags; }
-extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_Flags_Set(RE::BSISoundDescriptor::Resolution* self, unsigned int value) { self->flags = value; }
-extern "C" __declspec(dllexport) unsigned int SF_BSISoundDescriptor__Resolution_FormID_Get(RE::BSISoundDescriptor::Resolution* self) { return self->formID; }
-extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_FormID_Set(RE::BSISoundDescriptor::Resolution* self, unsigned int value) { self->formID = value; }
-extern "C" __declspec(dllexport) std::int32_t SF_BSISoundDescriptor__Resolution_MonitorRequests(RE::BSISoundDescriptor::Resolution* self, const RE::BSAudioMonitor::Request** buffer, std::int32_t capacity) {
-    auto&& container = self->monitorRequests;
-    std::int32_t total = 0;
-    for (const auto& entry : container) {
-        if (total < capacity) { buffer[total] = &entry; }
-        ++total;
-    }
-    return total;
-}
-extern "C" __declspec(dllexport) RE::BSISoundOutputModel* SF_BSISoundDescriptor__Resolution_OutputModel_Get(RE::BSISoundDescriptor::Resolution* self) { return self->outputModel; }
-extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_OutputModel_Set(RE::BSISoundDescriptor::Resolution* self, RE::BSISoundOutputModel* value) { self->outputModel = value; }
-extern "C" __declspec(dllexport) RE::BSISoundDescriptor::BSIPlaybackCharacteristics* SF_BSISoundDescriptor__Resolution_PlaybackCharacteristics_Get(RE::BSISoundDescriptor::Resolution* self) { return self->playbackCharacteristics; }
-extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_PlaybackCharacteristics_Set(RE::BSISoundDescriptor::Resolution* self, RE::BSISoundDescriptor::BSIPlaybackCharacteristics* value) { self->playbackCharacteristics = value; }
-extern "C" __declspec(dllexport) RE::BSResource::ID* SF_BSISoundDescriptor__Resolution_ResourceID_Get(RE::BSISoundDescriptor::Resolution* self) { return &self->resourceID; }
-extern "C" __declspec(dllexport) RE::BSISoundCategory* SF_BSISoundDescriptor__Resolution_SoundCategory_Get(RE::BSISoundDescriptor::Resolution* self) { return self->soundCategory; }
-extern "C" __declspec(dllexport) void SF_BSISoundDescriptor__Resolution_SoundCategory_Set(RE::BSISoundDescriptor::Resolution* self, RE::BSISoundCategory* value) { self->soundCategory = value; }
+extern "C" __declspec(dllexport) unsigned char SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetDBVariance(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetDBVariance(); }
+extern "C" __declspec(dllexport) unsigned char SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetFrequencyShift(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetFrequencyShift(); }
+extern "C" __declspec(dllexport) unsigned char SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetFrequencyVariance(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetFrequencyVariance(); }
+extern "C" __declspec(dllexport) unsigned char SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetPriority(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetPriority(); }
+extern "C" __declspec(dllexport) unsigned short SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetStaticAttenuation(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetStaticAttenuation(); }
 extern "C" __declspec(dllexport) unsigned int SF_BSIntrusiveRefCounted_DecRef(RE::BSIntrusiveRefCounted* self) { return self->DecRef(); }
 extern "C" __declspec(dllexport) void SF_BSIntrusiveRefCounted_Delete(RE::BSIntrusiveRefCounted* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned int SF_BSIntrusiveRefCounted_IncRef(RE::BSIntrusiveRefCounted* self) { return self->IncRef(); }
@@ -15117,6 +15504,12 @@ extern "C" __declspec(dllexport) RE::BGSSoundDescriptorForm* SF_TESTopicInfo__TE
 extern "C" __declspec(dllexport) void SF_TESTopicInfo__TESResponse_Sound_Set(RE::TESTopicInfo::TESResponse* self, RE::BGSSoundDescriptorForm* value) { self->sound = value; }
 extern "C" __declspec(dllexport) RE::TESIdleForm* SF_TESTopicInfo__TESResponse_SpeakerIdle_Get(RE::TESTopicInfo::TESResponse* self) { return self->speakerIdle; }
 extern "C" __declspec(dllexport) void SF_TESTopicInfo__TESResponse_SpeakerIdle_Set(RE::TESTopicInfo::TESResponse* self, RE::TESIdleForm* value) { self->speakerIdle = value; }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections__CubeMapSide_Delete(RE::TESWaterReflections::CubeMapSide* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) unsigned int SF_TESWaterReflections__CubeMapSide_Idx_Get(RE::TESWaterReflections::CubeMapSide* self) { return self->idx; }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections__CubeMapSide_Idx_Set(RE::TESWaterReflections::CubeMapSide* self, unsigned int value) { self->idx = value; }
+extern "C" __declspec(dllexport) RE::TESWaterReflections::CubeMapSide* SF_TESWaterReflections__CubeMapSide_New() { return SF_NewOnGameHeap<RE::TESWaterReflections::CubeMapSide>(); }
+extern "C" __declspec(dllexport) float SF_TESWaterReflections__CubeMapSide_RenderTime_Get(RE::TESWaterReflections::CubeMapSide* self) { return self->renderTime; }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections__CubeMapSide_RenderTime_Set(RE::TESWaterReflections::CubeMapSide* self, float value) { self->renderTime = value; }
 extern "C" __declspec(dllexport) unsigned char SF_TESWeather__Data__Color3_Blue_Get(RE::TESWeather::Data::Color3* self) { return self->blue; }
 extern "C" __declspec(dllexport) void SF_TESWeather__Data__Color3_Blue_Set(RE::TESWeather::Data::Color3* self, unsigned char value) { self->blue = value; }
 extern "C" __declspec(dllexport) unsigned char SF_TESWeather__Data__Color3_Green_Get(RE::TESWeather::Data::Color3* self) { return self->green; }
@@ -15585,11 +15978,6 @@ extern "C" __declspec(dllexport) void SF_BSGraphics__VertexBuffer_ByteWidth_Set(
 extern "C" __declspec(dllexport) void* SF_BSGraphics__VertexBuffer_Data_Get(RE::BSGraphics::VertexBuffer* self) { return self->m_data; }
 extern "C" __declspec(dllexport) void SF_BSGraphics__VertexBuffer_Delete(RE::BSGraphics::VertexBuffer* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BSGraphics::VertexBuffer* SF_BSGraphics__VertexBuffer_New() { return SF_NewOnGameHeap<RE::BSGraphics::VertexBuffer>(); }
-extern "C" __declspec(dllexport) unsigned char SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetDBVariance(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetDBVariance(); }
-extern "C" __declspec(dllexport) unsigned char SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetFrequencyShift(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetFrequencyShift(); }
-extern "C" __declspec(dllexport) unsigned char SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetFrequencyVariance(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetFrequencyVariance(); }
-extern "C" __declspec(dllexport) unsigned char SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetPriority(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetPriority(); }
-extern "C" __declspec(dllexport) unsigned short SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetStaticAttenuation(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return self->GetStaticAttenuation(); }
 extern "C" __declspec(dllexport) const char* SF_BSImagespaceShader__ShaderMacro_Definition_Get(RE::BSImagespaceShader::ShaderMacro* self) { return self->definition; }
 extern "C" __declspec(dllexport) void SF_BSImagespaceShader__ShaderMacro_Delete(RE::BSImagespaceShader::ShaderMacro* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) const char* SF_BSImagespaceShader__ShaderMacro_Name_Get(RE::BSImagespaceShader::ShaderMacro* self) { return self->name; }
@@ -15810,6 +16198,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_BSShadowLight__RUNTIME_DATA_Foc
 }
 extern "C" __declspec(dllexport) unsigned int SF_BSShadowLight__RUNTIME_DATA_MaskIndex_Get(RE::BSShadowLight* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData().maskIndex : self->GetRuntimeData().maskIndex); }
 extern "C" __declspec(dllexport) void SF_BSShadowLight__RUNTIME_DATA_MaskIndex_Set(RE::BSShadowLight* self, unsigned int value) { (REL::Module::IsVR() ? self->GetVRRuntimeData().maskIndex : self->GetRuntimeData().maskIndex) = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSShadowLight__RUNTIME_DATA_SceneAccumArray(RE::BSShadowLight* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = (REL::Module::IsVR() ? self->GetVRRuntimeData().sceneAccumArray : self->GetRuntimeData().sceneAccumArray);
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSShadowLight__RUNTIME_DATA_SceneAccumArray_Clear(RE::BSShadowLight* self) { (REL::Module::IsVR() ? self->GetVRRuntimeData().sceneAccumArray : self->GetRuntimeData().sceneAccumArray).clear(); }
+extern "C" __declspec(dllexport) bool SF_BSShadowLight__RUNTIME_DATA_SceneAccumArray_RemoveAt(RE::BSShadowLight* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < (REL::Module::IsVR() ? self->GetVRRuntimeData().sceneAccumArray : self->GetRuntimeData().sceneAccumArray).size()) { (REL::Module::IsVR() ? self->GetVRRuntimeData().sceneAccumArray : self->GetRuntimeData().sceneAccumArray).erase((REL::Module::IsVR() ? self->GetVRRuntimeData().sceneAccumArray : self->GetRuntimeData().sceneAccumArray).begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) unsigned int SF_BSShadowLight__RUNTIME_DATA_SceneGraphIndex_Get(RE::BSShadowLight* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData().sceneGraphIndex : self->GetRuntimeData().sceneGraphIndex); }
 extern "C" __declspec(dllexport) void SF_BSShadowLight__RUNTIME_DATA_SceneGraphIndex_Set(RE::BSShadowLight* self, unsigned int value) { (REL::Module::IsVR() ? self->GetVRRuntimeData().sceneGraphIndex : self->GetRuntimeData().sceneGraphIndex) = value; }
 extern "C" __declspec(dllexport) float SF_BSShadowLight__RUNTIME_DATA_ShadowBiasScale_Get(RE::BSShadowLight* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData().shadowBiasScale : self->GetRuntimeData().shadowBiasScale); }
@@ -15841,6 +16240,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_BSShadowLight__RUNTIME_DATA_VR_
 }
 extern "C" __declspec(dllexport) unsigned int SF_BSShadowLight__RUNTIME_DATA_VR_MaskIndex_Get(RE::BSShadowLight::RUNTIME_DATA_VR* self) { return self->maskIndex; }
 extern "C" __declspec(dllexport) void SF_BSShadowLight__RUNTIME_DATA_VR_MaskIndex_Set(RE::BSShadowLight::RUNTIME_DATA_VR* self, unsigned int value) { self->maskIndex = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSShadowLight__RUNTIME_DATA_VR_SceneAccumArray(RE::BSShadowLight::RUNTIME_DATA_VR* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->sceneAccumArray;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSShadowLight__RUNTIME_DATA_VR_SceneAccumArray_Clear(RE::BSShadowLight::RUNTIME_DATA_VR* self) { self->sceneAccumArray.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSShadowLight__RUNTIME_DATA_VR_SceneAccumArray_RemoveAt(RE::BSShadowLight::RUNTIME_DATA_VR* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->sceneAccumArray.size()) { self->sceneAccumArray.erase(self->sceneAccumArray.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) unsigned int SF_BSShadowLight__RUNTIME_DATA_VR_SceneGraphIndex_Get(RE::BSShadowLight::RUNTIME_DATA_VR* self) { return self->sceneGraphIndex; }
 extern "C" __declspec(dllexport) void SF_BSShadowLight__RUNTIME_DATA_VR_SceneGraphIndex_Set(RE::BSShadowLight::RUNTIME_DATA_VR* self, unsigned int value) { self->sceneGraphIndex = value; }
 extern "C" __declspec(dllexport) float SF_BSShadowLight__RUNTIME_DATA_VR_ShadowBiasScale_Get(RE::BSShadowLight::RUNTIME_DATA_VR* self) { return self->shadowBiasScale; }
@@ -16094,6 +16504,7 @@ extern "C" __declspec(dllexport) float SF_CombatInventory_ActorCollisionExtents_
 extern "C" __declspec(dllexport) void SF_CombatInventory_ActorCollisionExtents_Set(RE::CombatInventory* self, float value) { self->actorCollisionExtents = value; }
 extern "C" __declspec(dllexport) float SF_CombatInventory_ActorExtents_Get(RE::CombatInventory* self) { return self->actorExtents; }
 extern "C" __declspec(dllexport) void SF_CombatInventory_ActorExtents_Set(RE::CombatInventory* self, float value) { self->actorExtents = value; }
+extern "C" __declspec(dllexport) void SF_CombatInventory_Delete(RE::CombatInventory* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) bool SF_CombatInventory_Dirty_Get(RE::CombatInventory* self) { return self->dirty; }
 extern "C" __declspec(dllexport) void SF_CombatInventory_Dirty_Set(RE::CombatInventory* self, bool value) { self->dirty = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_CombatInventory_EquippedItems(RE::CombatInventory* self, const RE::CombatEquippedItem** buffer, std::int32_t capacity) {
@@ -16109,6 +16520,16 @@ extern "C" __declspec(dllexport) void SF_CombatInventory_EquippedItems_Clear(RE:
 extern "C" __declspec(dllexport) bool SF_CombatInventory_EquippedItems_RemoveAt(RE::CombatInventory* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->equippedItems.size()) { self->equippedItems.erase(self->equippedItems.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_CombatInventory_EquippedItems_PushBack(RE::CombatInventory* self, const RE::CombatEquippedItem* value) { if (value) { self->equippedItems.push_back(*value); } }
 extern "C" __declspec(dllexport) RE::AITimer* SF_CombatInventory_EquippedTimer_Get(RE::CombatInventory* self) { return &self->equippedTimer; }
+extern "C" __declspec(dllexport) std::int32_t SF_CombatInventory_InventoryItems(RE::CombatInventory* self, std::int32_t a0, RE::CombatInventoryItem** buffer, std::int32_t capacity) {
+    if (a0 < 0 || a0 >= 7) { return 0; }
+    auto&& container = self->inventoryItems[a0];
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
 extern "C" __declspec(dllexport) float SF_CombatInventory_MaximumEffectiveDistance_Get(RE::CombatInventory* self) { return self->maximumEffectiveDistance; }
 extern "C" __declspec(dllexport) void SF_CombatInventory_MaximumEffectiveDistance_Set(RE::CombatInventory* self, float value) { self->maximumEffectiveDistance = value; }
 extern "C" __declspec(dllexport) float SF_CombatInventory_MaximumRange_Get(RE::CombatInventory* self) { return self->maximumRange; }
@@ -16117,6 +16538,7 @@ extern "C" __declspec(dllexport) float SF_CombatInventory_MinimumEffectiveDistan
 extern "C" __declspec(dllexport) void SF_CombatInventory_MinimumEffectiveDistance_Set(RE::CombatInventory* self, float value) { self->minimumEffectiveDistance = value; }
 extern "C" __declspec(dllexport) float SF_CombatInventory_MinimumRange_Get(RE::CombatInventory* self) { return self->minimumRange; }
 extern "C" __declspec(dllexport) void SF_CombatInventory_MinimumRange_Set(RE::CombatInventory* self, float value) { self->minimumRange = value; }
+extern "C" __declspec(dllexport) RE::CombatInventory* SF_CombatInventory_New() { return SF_NewOnGameHeap<RE::CombatInventory>(); }
 extern "C" __declspec(dllexport) float SF_CombatInventory_OptimalRange_Get(RE::CombatInventory* self) { return self->optimalRange; }
 extern "C" __declspec(dllexport) void SF_CombatInventory_OptimalRange_Set(RE::CombatInventory* self, float value) { self->optimalRange = value; }
 extern "C" __declspec(dllexport) RE::CombatController* SF_CombatInventory_ParentController_Get(RE::CombatInventory* self) { return self->parentController; }
@@ -16137,14 +16559,27 @@ extern "C" __declspec(dllexport) RE::AITimer* SF_CombatState_AttackDialogueTimer
 extern "C" __declspec(dllexport) RE::AITimer* SF_CombatState_BleedOutDialogueTimer_Get(RE::CombatState* self) { return &self->bleedOutDialogueTimer; }
 extern "C" __declspec(dllexport) bool SF_CombatState_CheckShouldFlee(RE::CombatState* self) { return self->CheckShouldFlee(); }
 extern "C" __declspec(dllexport) bool SF_CombatState_CheckShouldHide(RE::CombatState* self) { return self->CheckShouldHide(); }
+extern "C" __declspec(dllexport) std::int32_t SF_CombatState_CombatThreats(RE::CombatState* self, RE::CombatThreat** buffer, std::int32_t capacity) {
+    auto&& container = self->combatThreats;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_CombatState_CombatThreats_Clear(RE::CombatState* self) { self->combatThreats.clear(); }
+extern "C" __declspec(dllexport) bool SF_CombatState_CombatThreats_RemoveAt(RE::CombatState* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->combatThreats.size()) { self->combatThreats.erase(self->combatThreats.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) float SF_CombatState_ConfidenceModifier_Get(RE::CombatState* self) { return self->confidenceModifier; }
 extern "C" __declspec(dllexport) void SF_CombatState_ConfidenceModifier_Set(RE::CombatState* self, float value) { self->confidenceModifier = value; }
+extern "C" __declspec(dllexport) void SF_CombatState_Delete(RE::CombatState* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::AITimer* SF_CombatState_FleeDialogueTimer_Get(RE::CombatState* self) { return &self->fleeDialogueTimer; }
 extern "C" __declspec(dllexport) bool SF_CombatState_IsDetected_Get(RE::CombatState* self) { return self->isDetected; }
 extern "C" __declspec(dllexport) void SF_CombatState_IsDetected_Set(RE::CombatState* self, bool value) { self->isDetected = value; }
 extern "C" __declspec(dllexport) bool SF_CombatState_IsFleeing_Get(RE::CombatState* self) { return self->isFleeing; }
 extern "C" __declspec(dllexport) void SF_CombatState_IsFleeing_Set(RE::CombatState* self, bool value) { self->isFleeing = value; }
 extern "C" __declspec(dllexport) RE::AITimeStamp* SF_CombatState_LastAttackTimeStamp_Get(RE::CombatState* self) { return &self->lastAttackTimeStamp; }
+extern "C" __declspec(dllexport) RE::CombatState* SF_CombatState_New() { return SF_NewOnGameHeap<RE::CombatState>(); }
 extern "C" __declspec(dllexport) bool SF_CombatState_QTargetLost(RE::CombatState* self) { return self->QTargetLost(); }
 extern "C" __declspec(dllexport) RE::AITimer* SF_CombatState_StrengthUpdateTimer_Get(RE::CombatState* self) { return &self->strengthUpdateTimer; }
 extern "C" __declspec(dllexport) bool SF_CombatState_TargetLost_Get(RE::CombatState* self) { return self->targetLost; }
@@ -17768,6 +18203,16 @@ extern "C" __declspec(dllexport) unsigned int SF_BSScript__UnlinkedTypes__Instru
 extern "C" __declspec(dllexport) void SF_BSScript__UnlinkedTypes__InstructionStream_FunctionCodeSize_Set(RE::BSScript::UnlinkedTypes::InstructionStream* self, unsigned int value) { self->functionCodeSize = value; }
 extern "C" __declspec(dllexport) RE::ScrapHeap* SF_BSScript__UnlinkedTypes__InstructionStream_ThreadScrapHeap_Get(RE::BSScript::UnlinkedTypes::InstructionStream* self) { return self->threadScrapHeap; }
 extern "C" __declspec(dllexport) void SF_BSScript__UnlinkedTypes__InstructionStream_ThreadScrapHeap_Set(RE::BSScript::UnlinkedTypes::InstructionStream* self, RE::ScrapHeap* value) { self->threadScrapHeap = value; }
+extern "C" __declspec(dllexport) RE::ActorValue SF_CombatInventoryItemResource_ActorValue_Get(RE::CombatInventoryItemResource* self) { return self->actorValue; }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItemResource_ActorValue_Set(RE::CombatInventoryItemResource* self, RE::ActorValue value) { self->actorValue = value; }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItemResource_Delete(RE::CombatInventoryItemResource* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::CombatInventoryItemResource* SF_CombatInventoryItemResource_New() { return SF_NewOnGameHeap<RE::CombatInventoryItemResource>(); }
+extern "C" __declspec(dllexport) float SF_CombatInventoryItemResource_Value_Get(RE::CombatInventoryItemResource* self) { return self->value; }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItemResource_Value_Set(RE::CombatInventoryItemResource* self, float value) { self->value = value; }
+extern "C" __declspec(dllexport) RE::BGSEquipSlot* SF_CombatInventoryItemSlot_EquipSlot_Get(RE::CombatInventoryItemSlot* self) { return self->equipSlot; }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItemSlot_EquipSlot_Set(RE::CombatInventoryItemSlot* self, RE::BGSEquipSlot* value) { self->equipSlot = value; }
+extern "C" __declspec(dllexport) unsigned int SF_CombatInventoryItemSlot_Slot_Get(RE::CombatInventoryItemSlot* self) { return self->slot; }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItemSlot_Slot_Set(RE::CombatInventoryItemSlot* self, unsigned int value) { self->slot = value; }
 extern "C" __declspec(dllexport) unsigned char SF_GColor__RGB32_Alpha_Get(RE::GColor::RGB32* self) { return self->alpha; }
 extern "C" __declspec(dllexport) void SF_GColor__RGB32_Alpha_Set(RE::GColor::RGB32* self, unsigned char value) { self->alpha = value; }
 extern "C" __declspec(dllexport) unsigned char SF_GColor__RGB32_Blue_Get(RE::GColor::RGB32* self) { return self->blue; }
@@ -17916,16 +18361,6 @@ extern "C" __declspec(dllexport) float SF_hkpSolverInfo__DeactivationInfo_Relati
 extern "C" __declspec(dllexport) void SF_hkpSolverInfo__DeactivationInfo_RelativeSleepVelocityThreshold_Set(RE::hkpSolverInfo::DeactivationInfo* self, float value) { self->relativeSleepVelocityThreshold = value; }
 extern "C" __declspec(dllexport) float SF_hkpSolverInfo__DeactivationInfo_SlowObjectVelocityMultiplier_Get(RE::hkpSolverInfo::DeactivationInfo* self) { return self->slowObjectVelocityMultiplier; }
 extern "C" __declspec(dllexport) void SF_hkpSolverInfo__DeactivationInfo_SlowObjectVelocityMultiplier_Set(RE::hkpSolverInfo::DeactivationInfo* self, float value) { self->slowObjectVelocityMultiplier = value; }
-extern "C" __declspec(dllexport) RE::ActorValue SF_CombatInventoryItemResource_ActorValue_Get(RE::CombatInventoryItemResource* self) { return self->actorValue; }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItemResource_ActorValue_Set(RE::CombatInventoryItemResource* self, RE::ActorValue value) { self->actorValue = value; }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItemResource_Delete(RE::CombatInventoryItemResource* self) { SF_DeleteOnGameHeap(self); }
-extern "C" __declspec(dllexport) RE::CombatInventoryItemResource* SF_CombatInventoryItemResource_New() { return SF_NewOnGameHeap<RE::CombatInventoryItemResource>(); }
-extern "C" __declspec(dllexport) float SF_CombatInventoryItemResource_Value_Get(RE::CombatInventoryItemResource* self) { return self->value; }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItemResource_Value_Set(RE::CombatInventoryItemResource* self, float value) { self->value = value; }
-extern "C" __declspec(dllexport) RE::BGSEquipSlot* SF_CombatInventoryItemSlot_EquipSlot_Get(RE::CombatInventoryItemSlot* self) { return self->equipSlot; }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItemSlot_EquipSlot_Set(RE::CombatInventoryItemSlot* self, RE::BGSEquipSlot* value) { self->equipSlot = value; }
-extern "C" __declspec(dllexport) unsigned int SF_CombatInventoryItemSlot_Slot_Get(RE::CombatInventoryItemSlot* self) { return self->slot; }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItemSlot_Slot_Set(RE::CombatInventoryItemSlot* self, unsigned int value) { self->slot = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_hkbAssetBundleStringData_AssetNames(RE::hkbAssetBundleStringData* self, const RE::hkStringPtr** buffer, std::int32_t capacity) {
     auto&& container = self->assetNames;
     std::int32_t total = 0;
@@ -18160,6 +18595,14 @@ extern "C" __declspec(dllexport) float SF_BGSSceneActionTimer_TimerSeconds_Get(R
 extern "C" __declspec(dllexport) void SF_BGSSceneActionTimer_TimerSeconds_Set(RE::BGSSceneActionTimer* self, float value) { self->timerSeconds = value; }
 extern "C" __declspec(dllexport) RE::TESObjectARMO* SF_BGSSkinForm_Skin_Get(RE::BGSSkinForm* self) { return self->skin; }
 extern "C" __declspec(dllexport) void SF_BGSSkinForm_Skin_Set(RE::BGSSkinForm* self, RE::TESObjectARMO* value) { self->skin = value; }
+extern "C" __declspec(dllexport) unsigned int SF_BGSSoundDescriptor_AlternateSoundFormID_Get(RE::BGSSoundDescriptor* self) { return self->alternateSoundFormID; }
+extern "C" __declspec(dllexport) void SF_BGSSoundDescriptor_AlternateSoundFormID_Set(RE::BGSSoundDescriptor* self, unsigned int value) { self->alternateSoundFormID = value; }
+extern "C" __declspec(dllexport) RE::BGSSoundCategory* SF_BGSSoundDescriptor_Category_Get(RE::BGSSoundDescriptor* self) { return self->category; }
+extern "C" __declspec(dllexport) void SF_BGSSoundDescriptor_Category_Set(RE::BGSSoundDescriptor* self, RE::BGSSoundCategory* value) { self->category = value; }
+extern "C" __declspec(dllexport) float SF_BGSSoundDescriptor_GetMaxAudibleDistance(RE::BGSSoundDescriptor* self) { return self->GetMaxAudibleDistance(); }
+extern "C" __declspec(dllexport) unsigned int SF_BGSSoundDescriptor_GetType(RE::BGSSoundDescriptor* self) { return self->GetType(); }
+extern "C" __declspec(dllexport) void SF_BGSSoundDescriptor_InitSound(RE::BGSSoundDescriptor* self, RE::TESForm* a0) { self->InitSound(a0); }
+extern "C" __declspec(dllexport) bool SF_BGSSoundDescriptor_LoadSound(RE::BGSSoundDescriptor* self, RE::TESFile* a0) { return self->LoadSound(a0); }
 extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMachine_AllRunningStacks(RE::BSScript::Internal::VirtualMachine* self, SF_Entry_uint_BSScript_Stack* buffer, std::int32_t capacity) {
     auto&& container = self->allRunningStacks;
     std::int32_t total = 0;
@@ -18180,6 +18623,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMach
     }
     return total;
 }
+extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMachine_Arrays(RE::BSScript::Internal::VirtualMachine* self, RE::BSScript::Array** buffer, std::int32_t capacity) {
+    auto&& container = self->arrays;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSScript__Internal__VirtualMachine_Arrays_Clear(RE::BSScript::Internal::VirtualMachine* self) { self->arrays.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSScript__Internal__VirtualMachine_Arrays_RemoveAt(RE::BSScript::Internal::VirtualMachine* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->arrays.size()) { self->arrays.erase(self->arrays.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_BSScript__Internal__VirtualMachine_ArraysLock_Get(RE::BSScript::Internal::VirtualMachine* self) { return &self->arraysLock; }
 extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMachine_AttachedScripts(RE::BSScript::Internal::VirtualMachine* self, SF_Entry_ulong_BSScript_Internal_AttachedScript* buffer, std::int32_t capacity) {
     auto&& container = self->attachedScripts;
@@ -18299,6 +18753,28 @@ extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMach
     }
     return total;
 }
+extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMachine_ObjectsAwaitingCleanup(RE::BSScript::Internal::VirtualMachine* self, RE::BSScript::Object** buffer, std::int32_t capacity) {
+    auto&& container = self->objectsAwaitingCleanup;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSScript__Internal__VirtualMachine_ObjectsAwaitingCleanup_Clear(RE::BSScript::Internal::VirtualMachine* self) { self->objectsAwaitingCleanup.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSScript__Internal__VirtualMachine_ObjectsAwaitingCleanup_RemoveAt(RE::BSScript::Internal::VirtualMachine* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->objectsAwaitingCleanup.size()) { self->objectsAwaitingCleanup.erase(self->objectsAwaitingCleanup.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMachine_ObjectsAwaitingReset(RE::BSScript::Internal::VirtualMachine* self, RE::BSScript::Object** buffer, std::int32_t capacity) {
+    auto&& container = self->objectsAwaitingReset;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSScript__Internal__VirtualMachine_ObjectsAwaitingReset_Clear(RE::BSScript::Internal::VirtualMachine* self) { self->objectsAwaitingReset.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSScript__Internal__VirtualMachine_ObjectsAwaitingReset_RemoveAt(RE::BSScript::Internal::VirtualMachine* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->objectsAwaitingReset.size()) { self->objectsAwaitingReset.erase(self->objectsAwaitingReset.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMachine_OverflowFuncMsgs(RE::BSScript::Internal::VirtualMachine* self, const RE::BSScript::Internal::FunctionMessage** buffer, std::int32_t capacity) {
     auto&& container = self->overflowFuncMsgs;
     std::int32_t total = 0;
@@ -18406,6 +18882,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMach
     return total;
 }
 extern "C" __declspec(dllexport) RE::BSSpinLock* SF_BSScript__Internal__VirtualMachine_TypeInfoLock_Get(RE::BSScript::Internal::VirtualMachine* self) { return &self->typeInfoLock; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSScript__Internal__VirtualMachine_TypesToUnload(RE::BSScript::Internal::VirtualMachine* self, RE::BSScript::ObjectTypeInfo** buffer, std::int32_t capacity) {
+    auto&& container = self->typesToUnload;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSScript__Internal__VirtualMachine_TypesToUnload_Clear(RE::BSScript::Internal::VirtualMachine* self) { self->typesToUnload.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSScript__Internal__VirtualMachine_TypesToUnload_RemoveAt(RE::BSScript::Internal::VirtualMachine* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->typesToUnload.size()) { self->typesToUnload.erase(self->typesToUnload.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) unsigned int SF_BSScript__Internal__VirtualMachine_UiWaitingFunctionMessages_Get(RE::BSScript::Internal::VirtualMachine* self) { return self->uiWaitingFunctionMessages; }
 extern "C" __declspec(dllexport) void SF_BSScript__Internal__VirtualMachine_UiWaitingFunctionMessages_Set(RE::BSScript::Internal::VirtualMachine* self, unsigned int value) { self->uiWaitingFunctionMessages = value; }
 extern "C" __declspec(dllexport) void SF_BSScript__Internal__VirtualMachine_UnbindObject(RE::BSScript::Internal::VirtualMachine* self, RE::BSScript::Object* a0) { RE::BSTSmartPointer<RE::BSScript::Object> local0; if (a0) { local0 = RE::BSTSmartPointer<RE::BSScript::Object>(a0); } self->UnbindObject(local0); }
@@ -19915,15 +20402,17 @@ extern "C" __declspec(dllexport) void SF_BGSPackageDataNameMap_NameMap_PushBack(
 extern "C" __declspec(dllexport) RE::BGSPackageDataNameMap* SF_BGSPackageDataNameMap_New() { return SF_NewOnGameHeap<RE::BGSPackageDataNameMap>(); }
 extern "C" __declspec(dllexport) RE::TESForm* SF_BGSSaveFormBuffer_Form_Get(RE::BGSSaveFormBuffer* self) { return self->form; }
 extern "C" __declspec(dllexport) void SF_BGSSaveFormBuffer_Form_Set(RE::BGSSaveFormBuffer* self, RE::TESForm* value) { self->form = value; }
-extern "C" __declspec(dllexport) unsigned int SF_BGSSoundDescriptor_AlternateSoundFormID_Get(RE::BGSSoundDescriptor* self) { return self->alternateSoundFormID; }
-extern "C" __declspec(dllexport) void SF_BGSSoundDescriptor_AlternateSoundFormID_Set(RE::BGSSoundDescriptor* self, unsigned int value) { self->alternateSoundFormID = value; }
-extern "C" __declspec(dllexport) RE::BGSSoundCategory* SF_BGSSoundDescriptor_Category_Get(RE::BGSSoundDescriptor* self) { return self->category; }
-extern "C" __declspec(dllexport) void SF_BGSSoundDescriptor_Category_Set(RE::BGSSoundDescriptor* self, RE::BGSSoundCategory* value) { self->category = value; }
-extern "C" __declspec(dllexport) float SF_BGSSoundDescriptor_GetMaxAudibleDistance(RE::BGSSoundDescriptor* self) { return self->GetMaxAudibleDistance(); }
-extern "C" __declspec(dllexport) unsigned int SF_BGSSoundDescriptor_GetType(RE::BGSSoundDescriptor* self) { return self->GetType(); }
-extern "C" __declspec(dllexport) void SF_BGSSoundDescriptor_InitSound(RE::BGSSoundDescriptor* self, RE::TESForm* a0) { self->InitSound(a0); }
-extern "C" __declspec(dllexport) bool SF_BGSSoundDescriptor_LoadSound(RE::BGSSoundDescriptor* self, RE::TESFile* a0) { return self->LoadSound(a0); }
 extern "C" __declspec(dllexport) RE::BGSSoundOutput::DynamicAttenuationCharacteristics::DataType* SF_BGSSoundOutput__DynamicAttenuationCharacteristics_Data_Get(RE::BGSSoundOutput::DynamicAttenuationCharacteristics* self) { return &self->data; }
+extern "C" __declspec(dllexport) unsigned char SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_DbVariance_Get(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self) { return self->dbVariance; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_DbVariance_Set(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self, unsigned char value) { self->dbVariance = value; }
+extern "C" __declspec(dllexport) unsigned char SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_FrequencyShift_Get(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self) { return self->frequencyShift; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_FrequencyShift_Set(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self, unsigned char value) { self->frequencyShift = value; }
+extern "C" __declspec(dllexport) unsigned char SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_FrequencyVariance_Get(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self) { return self->frequencyVariance; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_FrequencyVariance_Set(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self, unsigned char value) { self->frequencyVariance = value; }
+extern "C" __declspec(dllexport) unsigned char SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_Priority_Get(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self) { return self->priority; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_Priority_Set(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self, unsigned char value) { self->priority = value; }
+extern "C" __declspec(dllexport) unsigned short SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_StaticAttenuation_Get(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self) { return self->staticAttenuation; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef__SoundPlaybackCharacteristics_StaticAttenuation_Set(RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* self, unsigned short value) { self->staticAttenuation = value; }
 extern "C" __declspec(dllexport) bool SF_BSCullingProcess_AddShared(RE::BSCullingProcess* self, RE::NiAVObject* a0) { return self->AddShared(a0); }
 extern "C" __declspec(dllexport) int SF_BSCullingProcess_AlphaGroupIndex_Get(RE::BSCullingProcess* self) { return self->alphaGroupIndex; }
 extern "C" __declspec(dllexport) void SF_BSCullingProcess_AlphaGroupIndex_Set(RE::BSCullingProcess* self, int value) { self->alphaGroupIndex = value; }
@@ -19937,6 +20426,17 @@ extern "C" __declspec(dllexport) unsigned int SF_BSCullingProcess_CullModeStackI
 extern "C" __declspec(dllexport) void SF_BSCullingProcess_CullModeStackIndex_Set(RE::BSCullingProcess* self, unsigned int value) { self->cullModeStackIndex = value; }
 extern "C" __declspec(dllexport) bool SF_BSCullingProcess_IsGroupingAlphas_Get(RE::BSCullingProcess* self) { return self->isGroupingAlphas; }
 extern "C" __declspec(dllexport) void SF_BSCullingProcess_IsGroupingAlphas_Set(RE::BSCullingProcess* self, bool value) { self->isGroupingAlphas = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSCullingProcess_ObjectArray(RE::BSCullingProcess* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->objectArray;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSCullingProcess_ObjectArray_Clear(RE::BSCullingProcess* self) { self->objectArray.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSCullingProcess_ObjectArray_RemoveAt(RE::BSCullingProcess* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->objectArray.size()) { self->objectArray.erase(self->objectArray.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSPortalGraphEntry* SF_BSCullingProcess_PortalGraphEntry_Get(RE::BSCullingProcess* self) { return self->portalGraphEntry; }
 extern "C" __declspec(dllexport) void SF_BSCullingProcess_PortalGraphEntry_Set(RE::BSCullingProcess* self, RE::BSPortalGraphEntry* value) { self->portalGraphEntry = value; }
 extern "C" __declspec(dllexport) void SF_BSCullingProcess_Process(RE::BSCullingProcess::CullingContext& a0) { RE::BSCullingProcess::Process(a0); }
@@ -20027,10 +20527,65 @@ extern "C" __declspec(dllexport) bool SF_BSLight_SetLight(RE::BSLight* self, RE:
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSLight_WorldTranslate_Get(RE::BSLight* self) { return self->worldTranslate; }
 extern "C" __declspec(dllexport) void SF_BSLight_WorldTranslate_Set(RE::BSLight* self, RE::NiPoint3 value) { self->worldTranslate = value; }
 extern "C" __declspec(dllexport) RE::BSPCGamepadDeviceHandler::RUNTIME_DATA& SF_BSPCGamepadDeviceHandler_GetRuntimeData(RE::BSPCGamepadDeviceHandler* self) { return self->GetRuntimeData(); }
+extern "C" __declspec(dllexport) std::int32_t SF_BSPortalGraph_AlwaysRenderChildren(RE::BSPortalGraph* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->alwaysRenderChildren;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSPortalGraph_AlwaysRenderChildren_Clear(RE::BSPortalGraph* self) { self->alwaysRenderChildren.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSPortalGraph_AlwaysRenderChildren_RemoveAt(RE::BSPortalGraph* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->alwaysRenderChildren.size()) { self->alwaysRenderChildren.erase(self->alwaysRenderChildren.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) unsigned int SF_BSPortalGraph_CellID_Get(RE::BSPortalGraph* self) { return self->cellID; }
 extern "C" __declspec(dllexport) void SF_BSPortalGraph_CellID_Set(RE::BSPortalGraph* self, unsigned int value) { self->cellID = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSPortalGraph_CellNodes(RE::BSPortalGraph* self, RE::NiNode** buffer, std::int32_t capacity) {
+    auto&& container = self->cellNodes;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSPortalGraph_CellNodes_Clear(RE::BSPortalGraph* self) { self->cellNodes.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSPortalGraph_CellNodes_RemoveAt(RE::BSPortalGraph* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->cellNodes.size()) { self->cellNodes.erase(self->cellNodes.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) bool SF_BSPortalGraph_IsCompatibleEntry(RE::BSPortalGraph* self, const RE::BSPortalGraphEntry* a0) { return self->IsCompatibleEntry(a0); }
+extern "C" __declspec(dllexport) std::int32_t SF_BSPortalGraph_PendingAlwaysRenderAdds(RE::BSPortalGraph* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->pendingAlwaysRenderAdds;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSPortalGraph_PendingAlwaysRenderAdds_Clear(RE::BSPortalGraph* self) { self->pendingAlwaysRenderAdds.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSPortalGraph_PendingAlwaysRenderAdds_RemoveAt(RE::BSPortalGraph* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->pendingAlwaysRenderAdds.size()) { self->pendingAlwaysRenderAdds.erase(self->pendingAlwaysRenderAdds.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSPortalGraph_PendingAlwaysRenderRemoves(RE::BSPortalGraph* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->pendingAlwaysRenderRemoves;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSPortalGraph_PendingAlwaysRenderRemoves_Clear(RE::BSPortalGraph* self) { self->pendingAlwaysRenderRemoves.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSPortalGraph_PendingAlwaysRenderRemoves_RemoveAt(RE::BSPortalGraph* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->pendingAlwaysRenderRemoves.size()) { self->pendingAlwaysRenderRemoves.erase(self->pendingAlwaysRenderRemoves.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::NiNode* SF_BSPortalGraph_PortalSharedNode_Get(RE::BSPortalGraph* self) { return self->portalSharedNode.get(); }
+extern "C" __declspec(dllexport) std::int32_t SF_BSPortalGraph_Rooms(RE::BSPortalGraph* self, RE::BSMultiBoundRoom** buffer, std::int32_t capacity) {
+    auto&& container = self->rooms;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSPortalGraph_Rooms_Clear(RE::BSPortalGraph* self) { self->rooms.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSPortalGraph_Rooms_RemoveAt(RE::BSPortalGraph* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->rooms.size()) { self->rooms.erase(self->rooms.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) unsigned int SF_BSResource__ID_Dir_Get(RE::BSResource::ID* self) { return self->dir; }
 extern "C" __declspec(dllexport) void SF_BSResource__ID_Dir_Set(RE::BSResource::ID* self, unsigned int value) { self->dir = value; }
 extern "C" __declspec(dllexport) void SF_BSResource__ID_GenerateFromPath(RE::BSResource::ID* self, const char* a0) { self->GenerateFromPath(a0); }
@@ -20700,6 +21255,69 @@ extern "C" __declspec(dllexport) RE::BSTriShape* SF_Sun_SunGlare_Get(RE::Sun* se
 extern "C" __declspec(dllexport) RE::NiBillboardNode* SF_Sun_SunGlareNode_Get(RE::Sun* self) { return self->sunGlareNode.get(); }
 extern "C" __declspec(dllexport) RE::BSTriShape* SF_Sun_SunQuery_Get(RE::Sun* self) { return self->sunQuery.get(); }
 extern "C" __declspec(dllexport) void SF_Sun_UpdateOcclusionQueries(RE::Sun* self) { self->UpdateOcclusionQueries(); }
+extern "C" __declspec(dllexport) RE::NiAVObject* SF_TESWaterDisplacement_DisplacementGeometry_Get(RE::TESWaterDisplacement* self) { return self->displacementGeometry.get(); }
+extern "C" __declspec(dllexport) unsigned int SF_TESWaterDisplacement_Flags_Get(RE::TESWaterDisplacement* self) { return self->flags; }
+extern "C" __declspec(dllexport) void SF_TESWaterDisplacement_Flags_Set(RE::TESWaterDisplacement* self, unsigned int value) { self->flags = value; }
+extern "C" __declspec(dllexport) float SF_TESWaterDisplacement_WaterHeight_Get(RE::TESWaterDisplacement* self) { return self->waterHeight; }
+extern "C" __declspec(dllexport) void SF_TESWaterDisplacement_WaterHeight_Set(RE::TESWaterDisplacement* self, float value) { self->waterHeight = value; }
+extern "C" __declspec(dllexport) RE::TESWaterForm* SF_TESWaterDisplacement_WaterType_Get(RE::TESWaterDisplacement* self) { return self->waterType; }
+extern "C" __declspec(dllexport) void SF_TESWaterDisplacement_WaterType_Set(RE::TESWaterDisplacement* self, RE::TESWaterForm* value) { self->waterType = value; }
+extern "C" __declspec(dllexport) unsigned char SF_TESWaterNormals_Flags_Get(RE::TESWaterNormals* self) { return self->flags; }
+extern "C" __declspec(dllexport) void SF_TESWaterNormals_Flags_Set(RE::TESWaterNormals* self, unsigned char value) { self->flags = value; }
+extern "C" __declspec(dllexport) RE::NiSourceTexture* SF_TESWaterNormals_NoiseLayer0_Get(RE::TESWaterNormals* self) { return self->noiseLayer0.get(); }
+extern "C" __declspec(dllexport) RE::NiSourceTexture* SF_TESWaterNormals_NoiseLayer1_Get(RE::TESWaterNormals* self) { return self->noiseLayer1.get(); }
+extern "C" __declspec(dllexport) RE::NiSourceTexture* SF_TESWaterNormals_NoiseLayer2_Get(RE::TESWaterNormals* self) { return self->noiseLayer2.get(); }
+extern "C" __declspec(dllexport) RE::NiSourceTexture* SF_TESWaterNormals_NoiseLayer3_Get(RE::TESWaterNormals* self) { return self->noiseLayer3.get(); }
+extern "C" __declspec(dllexport) RE::BSWaterShaderMaterial* SF_TESWaterNormals_WaterMaterial_Get(RE::TESWaterNormals* self) { return self->waterMaterial; }
+extern "C" __declspec(dllexport) void SF_TESWaterNormals_WaterMaterial_Set(RE::TESWaterNormals* self, RE::BSWaterShaderMaterial* value) { self->waterMaterial = value; }
+extern "C" __declspec(dllexport) RE::TESWaterForm* SF_TESWaterNormals_WaterType_Get(RE::TESWaterNormals* self) { return self->waterType; }
+extern "C" __declspec(dllexport) void SF_TESWaterNormals_WaterType_Set(RE::TESWaterNormals* self, RE::TESWaterForm* value) { self->waterType = value; }
+extern "C" __declspec(dllexport) RE::TESWaterDisplacement* SF_TESWaterObject_Displacement_Get(RE::TESWaterObject* self) { return self->displacement.get(); }
+extern "C" __declspec(dllexport) unsigned char SF_TESWaterObject_Flags_Get(RE::TESWaterObject* self) { return self->flags; }
+extern "C" __declspec(dllexport) void SF_TESWaterObject_Flags_Set(RE::TESWaterObject* self, unsigned char value) { self->flags = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_TESWaterObject_MultiBounds(RE::TESWaterObject* self, RE::BSMultiBoundAABB** buffer, std::int32_t capacity) {
+    auto&& container = self->multiBounds;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_TESWaterObject_MultiBounds_Clear(RE::TESWaterObject* self) { self->multiBounds.clear(); }
+extern "C" __declspec(dllexport) bool SF_TESWaterObject_MultiBounds_RemoveAt(RE::TESWaterObject* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->multiBounds.size()) { self->multiBounds.erase(self->multiBounds.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) RE::TESWaterNormals* SF_TESWaterObject_Normals_Get(RE::TESWaterObject* self) { return self->normals.get(); }
+extern "C" __declspec(dllexport) RE::NiPlane* SF_TESWaterObject_Plane_Get(RE::TESWaterObject* self) { return &self->plane; }
+extern "C" __declspec(dllexport) RE::TESWaterReflections* SF_TESWaterObject_Reflections_Get(RE::TESWaterObject* self) { return self->reflections.get(); }
+extern "C" __declspec(dllexport) RE::BSTriShape* SF_TESWaterObject_Shape_Get(RE::TESWaterObject* self) { return self->shape.get(); }
+extern "C" __declspec(dllexport) RE::NiAVObject* SF_TESWaterObject_WaterRippleObject_Get(RE::TESWaterObject* self) { return self->waterRippleObject.get(); }
+extern "C" __declspec(dllexport) RE::TESWaterForm* SF_TESWaterObject_WaterType_Get(RE::TESWaterObject* self) { return self->waterType; }
+extern "C" __declspec(dllexport) void SF_TESWaterObject_WaterType_Set(RE::TESWaterObject* self, RE::TESWaterForm* value) { self->waterType = value; }
+extern "C" __declspec(dllexport) bool SF_TESWaterReflections_ActiveThisFrame_Get(RE::TESWaterReflections* self) { return self->activeThisFrame; }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections_ActiveThisFrame_Set(RE::TESWaterReflections* self, bool value) { self->activeThisFrame = value; }
+extern "C" __declspec(dllexport) RE::BSCubeMapCamera* SF_TESWaterReflections_CubeMapCamera_Get(RE::TESWaterReflections* self) { return self->cubeMapCamera.get(); }
+extern "C" __declspec(dllexport) std::int32_t SF_TESWaterReflections_CubeMapSides(RE::TESWaterReflections* self, const RE::TESWaterReflections::CubeMapSide** buffer, std::int32_t capacity) {
+    auto&& container = self->cubeMapSides;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = &entry; }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) RE::BSCullingProcess* SF_TESWaterReflections_CullingProcess_Get(RE::TESWaterReflections* self) { return self->cullingProcess; }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections_CullingProcess_Set(RE::TESWaterReflections* self, RE::BSCullingProcess* value) { self->cullingProcess = value; }
+extern "C" __declspec(dllexport) unsigned int SF_TESWaterReflections_CurrentCubeMapFace_Get(RE::TESWaterReflections* self) { return self->currentCubeMapFace; }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections_CurrentCubeMapFace_Set(RE::TESWaterReflections* self, unsigned int value) { self->currentCubeMapFace = value; }
+extern "C" __declspec(dllexport) unsigned short SF_TESWaterReflections_Flags_Get(RE::TESWaterReflections* self) { return self->flags.underlying(); }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections_Flags_Set(RE::TESWaterReflections* self, unsigned short value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
+extern "C" __declspec(dllexport) RE::NiPlane* SF_TESWaterReflections_ReflectPlane_Get(RE::TESWaterReflections* self) { return &self->reflectPlane; }
+extern "C" __declspec(dllexport) float SF_TESWaterReflections_ReflectionUpdateTimer_Get(RE::TESWaterReflections* self) { return self->reflectionUpdateTimer; }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections_ReflectionUpdateTimer_Set(RE::TESWaterReflections* self, float value) { self->reflectionUpdateTimer = value; }
+extern "C" __declspec(dllexport) RE::BSShaderAccumulator* SF_TESWaterReflections_Sorter_Get(RE::TESWaterReflections* self) { return self->sorter.get(); }
+extern "C" __declspec(dllexport) bool SF_TESWaterReflections_UpdateActor(RE::TESWaterReflections* self) { return self->UpdateActor(); }
+extern "C" __declspec(dllexport) RE::BSWaterShaderMaterial* SF_TESWaterReflections_WaterMaterial_Get(RE::TESWaterReflections* self) { return self->waterMaterial; }
+extern "C" __declspec(dllexport) void SF_TESWaterReflections_WaterMaterial_Set(RE::TESWaterReflections* self, RE::BSWaterShaderMaterial* value) { self->waterMaterial = value; }
 extern "C" __declspec(dllexport) float SF_bhkCharacterController_Acrobatics_Get(RE::bhkCharacterController* self) { return self->acrobatics; }
 extern "C" __declspec(dllexport) void SF_bhkCharacterController_Acrobatics_Set(RE::bhkCharacterController* self, float value) { self->acrobatics = value; }
 extern "C" __declspec(dllexport) float SF_bhkCharacterController_ActorHeight_Get(RE::bhkCharacterController* self) { return self->actorHeight; }
@@ -20980,6 +21598,17 @@ extern "C" __declspec(dllexport) void SF_BSPortalGraphEntry_ClearVisibility(RE::
 extern "C" __declspec(dllexport) RE::BSCompoundFrustum* SF_BSPortalGraphEntry_CompoundFrustum_Get(RE::BSPortalGraphEntry* self) { return &self->compoundFrustum; }
 extern "C" __declspec(dllexport) bool SF_BSPortalGraphEntry_EnableAccumulation_Get(RE::BSPortalGraphEntry* self) { return self->enableAccumulation; }
 extern "C" __declspec(dllexport) void SF_BSPortalGraphEntry_EnableAccumulation_Set(RE::BSPortalGraphEntry* self, bool value) { self->enableAccumulation = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSPortalGraphEntry_MultiBoundRoomAccumList(RE::BSPortalGraphEntry* self, RE::BSMultiBoundRoom** buffer, std::int32_t capacity) {
+    auto&& container = self->multiBoundRoomAccumList;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSPortalGraphEntry_MultiBoundRoomAccumList_Clear(RE::BSPortalGraphEntry* self) { self->multiBoundRoomAccumList.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSPortalGraphEntry_MultiBoundRoomAccumList_RemoveAt(RE::BSPortalGraphEntry* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->multiBoundRoomAccumList.size()) { self->multiBoundRoomAccumList.erase(self->multiBoundRoomAccumList.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::BSMultiBoundRoom* SF_BSPortalGraphEntry_MultiBoundRoomRoot_Get(RE::BSPortalGraphEntry* self) { return self->multiBoundRoomRoot.get(); }
 extern "C" __declspec(dllexport) RE::BSPortalGraph* SF_BSPortalGraphEntry_PortalGraph_Get(RE::BSPortalGraphEntry* self) { return self->portalGraph; }
 extern "C" __declspec(dllexport) void SF_BSPortalGraphEntry_SetPortalGraph(RE::BSPortalGraphEntry* self, RE::BSPortalGraph* a0) { self->SetPortalGraph(a0); }
@@ -21188,6 +21817,31 @@ extern "C" __declspec(dllexport) std::int32_t SF_SkyrimVM__InventoryEventFilterL
     return total;
 }
 extern "C" __declspec(dllexport) RE::SkyrimVM::InventoryEventFilterLists* SF_SkyrimVM__InventoryEventFilterLists_New() { return SF_NewOnGameHeap<RE::SkyrimVM::InventoryEventFilterLists>(); }
+extern "C" __declspec(dllexport) unsigned int SF_SkyrimVM__LOSDataEvent_AkTargetFormID_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->akTargetFormID; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__LOSDataEvent_AkTargetFormID_Set(RE::SkyrimVM::LOSDataEvent* self, unsigned int value) { self->akTargetFormID = value; }
+extern "C" __declspec(dllexport) unsigned int SF_SkyrimVM__LOSDataEvent_AkViewerFormID_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->akViewerFormID; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__LOSDataEvent_AkViewerFormID_Set(RE::SkyrimVM::LOSDataEvent* self, unsigned int value) { self->akViewerFormID = value; }
+extern "C" __declspec(dllexport) unsigned long long SF_SkyrimVM__LOSDataEvent_Handle_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->handle; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__LOSDataEvent_Handle_Set(RE::SkyrimVM::LOSDataEvent* self, unsigned long long value) { self->handle = value; }
+extern "C" __declspec(dllexport) RE::SkyrimVM::LOSDataEvent::PreviousLOS SF_SkyrimVM__LOSDataEvent_LastLOSCheckResult_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->lastLOSCheckResult; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__LOSDataEvent_LastLOSCheckResult_Set(RE::SkyrimVM::LOSDataEvent* self, RE::SkyrimVM::LOSDataEvent::PreviousLOS value) { self->lastLOSCheckResult = value; }
+extern "C" __declspec(dllexport) RE::SkyrimVM::LOSDataEvent::LOSEventType SF_SkyrimVM__LOSDataEvent_LosEventType_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->losEventType; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__LOSDataEvent_LosEventType_Set(RE::SkyrimVM::LOSDataEvent* self, RE::SkyrimVM::LOSDataEvent::LOSEventType value) { self->losEventType = value; }
+extern "C" __declspec(dllexport) RE::SkyrimVM::LOSDataEvent* SF_SkyrimVM__LOSDataEvent_New() { return SF_NewOnGameHeap<RE::SkyrimVM::LOSDataEvent>(); }
+extern "C" __declspec(dllexport) unsigned long long SF_SkyrimVM__MenuOpenClose_Handle_Get(RE::SkyrimVM::MenuOpenClose* self) { return self->handle; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__MenuOpenClose_Handle_Set(RE::SkyrimVM::MenuOpenClose* self, unsigned long long value) { self->handle = value; }
+extern "C" __declspec(dllexport) const char* SF_SkyrimVM__MenuOpenClose_MenuName_Get(RE::SkyrimVM::MenuOpenClose* self) { return self->menuName.c_str(); }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__MenuOpenClose_MenuName_Set(RE::SkyrimVM::MenuOpenClose* self, const char* value) { self->menuName = value != nullptr ? value : ""; }
+extern "C" __declspec(dllexport) RE::SkyrimVM::MenuOpenClose* SF_SkyrimVM__MenuOpenClose_New() { return SF_NewOnGameHeap<RE::SkyrimVM::MenuOpenClose>(); }
+extern "C" __declspec(dllexport) unsigned long long SF_SkyrimVM__UpdateDataEvent_Handle_Get(RE::SkyrimVM::UpdateDataEvent* self) { return self->handle; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__UpdateDataEvent_Handle_Set(RE::SkyrimVM::UpdateDataEvent* self, unsigned long long value) { self->handle = value; }
+extern "C" __declspec(dllexport) RE::SkyrimVM::UpdateDataEvent* SF_SkyrimVM__UpdateDataEvent_New() { return SF_NewOnGameHeap<RE::SkyrimVM::UpdateDataEvent>(); }
+extern "C" __declspec(dllexport) unsigned int SF_SkyrimVM__UpdateDataEvent_TimeToSendEvent_Get(RE::SkyrimVM::UpdateDataEvent* self) { return self->timeToSendEvent; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__UpdateDataEvent_TimeToSendEvent_Set(RE::SkyrimVM::UpdateDataEvent* self, unsigned int value) { self->timeToSendEvent = value; }
+extern "C" __declspec(dllexport) unsigned int SF_SkyrimVM__UpdateDataEvent_UpdateTime_Get(RE::SkyrimVM::UpdateDataEvent* self) { return self->updateTime; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__UpdateDataEvent_UpdateTime_Set(RE::SkyrimVM::UpdateDataEvent* self, unsigned int value) { self->updateTime = value; }
+extern "C" __declspec(dllexport) RE::SkyrimVM::UpdateDataEvent::UpdateType SF_SkyrimVM__UpdateDataEvent_UpdateType_Get(RE::SkyrimVM::UpdateDataEvent* self) { return self->updateType; }
+extern "C" __declspec(dllexport) void SF_SkyrimVM__UpdateDataEvent_UpdateType_Set(RE::SkyrimVM::UpdateDataEvent* self, RE::SkyrimVM::UpdateDataEvent::UpdateType value) { self->updateType = value; }
 extern "C" __declspec(dllexport) RE::TESTexture* SF_TESRegionDataLandscape_Icon_Get(RE::TESRegionDataLandscape* self) { return self->icon; }
 extern "C" __declspec(dllexport) void SF_TESRegionDataLandscape_Icon_Set(RE::TESRegionDataLandscape* self, RE::TESTexture* value) { self->icon = value; }
 extern "C" __declspec(dllexport) bool SF_TESRegionDataLandscape_LoadIconA(RE::TESRegionDataLandscape* self, RE::TESFile* a0) { return self->LoadIconA(a0); }
@@ -22078,6 +22732,24 @@ extern "C" __declspec(dllexport) RE::BGSSoundOutput::SpeakerArrays* SF_BGSSoundO
 extern "C" __declspec(dllexport) void SF_BGSSoundOutput_SpeakerOutputs_Set(RE::BGSSoundOutput* self, RE::BGSSoundOutput::SpeakerArrays* value) { self->speakerOutputs = value; }
 extern "C" __declspec(dllexport) unsigned int SF_BGSSoundOutput_Type_Get(RE::BGSSoundOutput* self) { return self->type.underlying(); }
 extern "C" __declspec(dllexport) void SF_BGSSoundOutput_Type_Set(RE::BGSSoundOutput* self, unsigned int value) { self->type = static_cast<decltype(self->type)::enum_type>(value); }
+extern "C" __declspec(dllexport) RE::TESCondition* SF_BGSStandardSoundDef_Conditions_Get(RE::BGSStandardSoundDef* self) { return self->conditions; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef_Conditions_Set(RE::BGSStandardSoundDef* self, RE::TESCondition* value) { self->conditions = value; }
+extern "C" __declspec(dllexport) RE::BGSStandardSoundDef::LengthCharacteristics* SF_BGSStandardSoundDef_LengthCharacteristics_Get(RE::BGSStandardSoundDef* self) { return &self->lengthCharacteristics; }
+extern "C" __declspec(dllexport) RE::BGSSoundOutput* SF_BGSStandardSoundDef_OutputModel_Get(RE::BGSStandardSoundDef* self) { return self->outputModel; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef_OutputModel_Set(RE::BGSStandardSoundDef* self, RE::BGSSoundOutput* value) { self->outputModel = value; }
+extern "C" __declspec(dllexport) RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* SF_BGSStandardSoundDef_SoundCharacteristics_Get(RE::BGSStandardSoundDef* self) { return &self->soundCharacteristics; }
+extern "C" __declspec(dllexport) std::int32_t SF_BGSStandardSoundDef_SoundFiles(RE::BGSStandardSoundDef* self, const RE::BSResource::ID** buffer, std::int32_t capacity) {
+    auto&& container = self->soundFiles;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = &entry; }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef_SoundFiles_Clear(RE::BGSStandardSoundDef* self) { self->soundFiles.clear(); }
+extern "C" __declspec(dllexport) bool SF_BGSStandardSoundDef_SoundFiles_RemoveAt(RE::BGSStandardSoundDef* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->soundFiles.size()) { self->soundFiles.erase(self->soundFiles.begin() + index); return true; } return false; }
+extern "C" __declspec(dllexport) void SF_BGSStandardSoundDef_SoundFiles_PushBack(RE::BGSStandardSoundDef* self, const RE::BSResource::ID* value) { if (value) { self->soundFiles.push_back(*value); } }
 extern "C" __declspec(dllexport) RE::BGSStoryManagerTreeForm* SF_BGSStoryManagerTreeForm_GetChild(RE::BGSStoryManagerTreeForm* self, unsigned int a0) { return self->GetChild(a0); }
 extern "C" __declspec(dllexport) unsigned int SF_BGSStoryManagerTreeForm_LastVisitorID_Get(RE::BGSStoryManagerTreeForm* self) { return self->lastVisitorID; }
 extern "C" __declspec(dllexport) void SF_BGSStoryManagerTreeForm_LastVisitorID_Set(RE::BGSStoryManagerTreeForm* self, unsigned int value) { self->lastVisitorID = value; }
@@ -23383,6 +24055,19 @@ extern "C" __declspec(dllexport) void SF_TESWorldSpace_EditorID_Set(RE::TESWorld
 extern "C" __declspec(dllexport) RE::BGSEncounterZone* SF_TESWorldSpace_EncounterZone_Get(RE::TESWorldSpace* self) { return self->encounterZone; }
 extern "C" __declspec(dllexport) void SF_TESWorldSpace_EncounterZone_Set(RE::TESWorldSpace* self, RE::BGSEncounterZone* value) { self->encounterZone = value; }
 extern "C" __declspec(dllexport) RE::TESWorldSpace::ShortPoint* SF_TESWorldSpace_FixedCenter_Get(RE::TESWorldSpace* self) { return &self->fixedCenter; }
+extern "C" __declspec(dllexport) std::int32_t SF_TESWorldSpace_FixedPersistentRefMap(RE::TESWorldSpace* self, SF_Entry_uint_ObjectReference* buffer, std::int32_t capacity) {
+    auto&& container = self->fixedPersistentRefMap;
+    std::int32_t total = 0;
+    for (const auto& outer : container) {
+        if (outer.second) {
+            for (const auto& entry : *outer.second) {
+                if (total < capacity) { buffer[total] = { outer.first, entry.get() }; }
+                ++total;
+            }
+        }
+    }
+    return total;
+}
 extern "C" __declspec(dllexport) unsigned char SF_TESWorldSpace_Flags_Get(RE::TESWorldSpace* self) { return self->flags.underlying(); }
 extern "C" __declspec(dllexport) void SF_TESWorldSpace_Flags_Set(RE::TESWorldSpace* self, unsigned char value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
 extern "C" __declspec(dllexport) float SF_TESWorldSpace_GetDefaultWaterHeight(RE::TESWorldSpace* self) { return self->GetDefaultWaterHeight(); }
@@ -23411,6 +24096,17 @@ extern "C" __declspec(dllexport) float SF_TESWorldSpace_LodWaterHeight_Get(RE::T
 extern "C" __declspec(dllexport) void SF_TESWorldSpace_LodWaterHeight_Set(RE::TESWorldSpace* self, float value) { self->lodWaterHeight = value; }
 extern "C" __declspec(dllexport) RE::NiPoint2* SF_TESWorldSpace_MaximumCoords_Get(RE::TESWorldSpace* self) { return &self->maximumCoords; }
 extern "C" __declspec(dllexport) RE::NiPoint2* SF_TESWorldSpace_MinimumCoords_Get(RE::TESWorldSpace* self) { return &self->minimumCoords; }
+extern "C" __declspec(dllexport) std::int32_t SF_TESWorldSpace_MobilePersistentRefs(RE::TESWorldSpace* self, RE::TESObjectREFR** buffer, std::int32_t capacity) {
+    auto&& container = self->mobilePersistentRefs;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_TESWorldSpace_MobilePersistentRefs_Clear(RE::TESWorldSpace* self) { self->mobilePersistentRefs.clear(); }
+extern "C" __declspec(dllexport) bool SF_TESWorldSpace_MobilePersistentRefs_RemoveAt(RE::TESWorldSpace* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->mobilePersistentRefs.size()) { self->mobilePersistentRefs.erase(self->mobilePersistentRefs.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) RE::NiNode* SF_TESWorldSpace_MultiBoundNode_Get(RE::TESWorldSpace* self) { return self->multiBoundNode.get(); }
 extern "C" __declspec(dllexport) RE::BGSMusicType* SF_TESWorldSpace_MusicType_Get(RE::TESWorldSpace* self) { return self->musicType; }
 extern "C" __declspec(dllexport) void SF_TESWorldSpace_MusicType_Set(RE::TESWorldSpace* self, RE::BGSMusicType* value) { self->musicType = value; }
@@ -24751,6 +25447,27 @@ extern "C" __declspec(dllexport) RE::hkpShapeType SF_hkpShape_Type_Get(RE::hkpSh
 extern "C" __declspec(dllexport) void SF_hkpShape_Type_Set(RE::hkpShape* self, RE::hkpShapeType value) { self->type = value; }
 extern "C" __declspec(dllexport) RE::bhkShape* SF_hkpShape_UserData_Get(RE::hkpShape* self) { return self->userData; }
 extern "C" __declspec(dllexport) void SF_hkpShape_UserData_Set(RE::hkpShape* self, RE::bhkShape* value) { self->userData = value; }
+extern "C" __declspec(dllexport) float SF_CombatInventoryItem_CalculateScore(RE::CombatInventoryItem* self, RE::CombatController* a0) { return self->CalculateScore(a0); }
+extern "C" __declspec(dllexport) bool SF_CombatInventoryItem_CheckBusy(RE::CombatInventoryItem* self, RE::CombatController* a0) { return self->CheckBusy(a0); }
+extern "C" __declspec(dllexport) bool SF_CombatInventoryItem_CheckShouldEquip(RE::CombatInventoryItem* self, RE::CombatController* a0) { return self->CheckShouldEquip(a0); }
+extern "C" __declspec(dllexport) RE::CombatInventoryItem* SF_CombatInventoryItem_Clone(RE::CombatInventoryItem* self) { return self->Clone(); }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItem_Equip(RE::CombatInventoryItem* self, RE::CombatController* a0) { self->Equip(a0); }
+extern "C" __declspec(dllexport) RE::CombatInventoryItem::CATEGORY SF_CombatInventoryItem_GetCategory(RE::CombatInventoryItem* self) { return self->GetCategory(); }
+extern "C" __declspec(dllexport) RE::CombatInventoryItem::TYPE SF_CombatInventoryItem_GetType(RE::CombatInventoryItem* self) { return self->GetType(); }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItem_GetDescription(RE::CombatInventoryItem* self, const char* a0, unsigned int a1) { self->GetDescription(a0, a1); }
+extern "C" __declspec(dllexport) float SF_CombatInventoryItem_GetEquipRange(RE::CombatInventoryItem* self) { return self->GetEquipRange(); }
+extern "C" __declspec(dllexport) RE::CombatInventoryItem::TYPE SF_CombatInventoryItem_GetEquipType(RE::CombatInventoryItem* self, RE::BGSEquipSlot* a0) { return self->GetEquipType(a0); }
+extern "C" __declspec(dllexport) float SF_CombatInventoryItem_GetMaxRange(RE::CombatInventoryItem* self) { return self->GetMaxRange(); }
+extern "C" __declspec(dllexport) float SF_CombatInventoryItem_GetMinRange(RE::CombatInventoryItem* self) { return self->GetMinRange(); }
+extern "C" __declspec(dllexport) float SF_CombatInventoryItem_GetOptimalRange(RE::CombatInventoryItem* self) { return self->GetOptimalRange(); }
+extern "C" __declspec(dllexport) bool SF_CombatInventoryItem_GetResource(RE::CombatInventoryItem* self, RE::CombatInventoryItemResource& a0) { return self->GetResource(a0); }
+extern "C" __declspec(dllexport) bool SF_CombatInventoryItem_IsValid(RE::CombatInventoryItem* self) { return self->IsValid(); }
+extern "C" __declspec(dllexport) RE::TESForm* SF_CombatInventoryItem_Item_Get(RE::CombatInventoryItem* self) { return self->item; }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItem_Item_Set(RE::CombatInventoryItem* self, RE::TESForm* value) { self->item = value; }
+extern "C" __declspec(dllexport) float SF_CombatInventoryItem_ItemScore_Get(RE::CombatInventoryItem* self) { return self->itemScore; }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItem_ItemScore_Set(RE::CombatInventoryItem* self, float value) { self->itemScore = value; }
+extern "C" __declspec(dllexport) RE::CombatInventoryItemSlot* SF_CombatInventoryItem_ItemSlot_Get(RE::CombatInventoryItem* self) { return &self->itemSlot; }
+extern "C" __declspec(dllexport) void SF_CombatInventoryItem_Unequip(RE::CombatInventoryItem* self, RE::CombatController* a0) { self->Unequip(a0); }
 extern "C" __declspec(dllexport) RE::hkLocalFrameGroup* SF_hkLocalFrame_GetGroup(RE::hkLocalFrame* self) { return self->GetGroup(); }
 extern "C" __declspec(dllexport) void SF_hkLocalFrame_GetOrigin(RE::hkLocalFrame* self, RE::hkVector4& a0) { self->GetOrigin(a0); }
 extern "C" __declspec(dllexport) RE::hkLocalFrame* SF_hkLocalFrame_GetParentFrame(RE::hkLocalFrame* self) { return self->GetParentFrame(); }
@@ -25182,27 +25899,6 @@ extern "C" __declspec(dllexport) bool SF_hkpWorldCinfo_UseKdTree_Get(RE::hkpWorl
 extern "C" __declspec(dllexport) void SF_hkpWorldCinfo_UseKdTree_Set(RE::hkpWorldCinfo* self, bool value) { self->useKdTree = value; }
 extern "C" __declspec(dllexport) bool SF_hkpWorldCinfo_UseMultipleTree_Get(RE::hkpWorldCinfo* self) { return self->useMultipleTree; }
 extern "C" __declspec(dllexport) void SF_hkpWorldCinfo_UseMultipleTree_Set(RE::hkpWorldCinfo* self, bool value) { self->useMultipleTree = value; }
-extern "C" __declspec(dllexport) float SF_CombatInventoryItem_CalculateScore(RE::CombatInventoryItem* self, RE::CombatController* a0) { return self->CalculateScore(a0); }
-extern "C" __declspec(dllexport) bool SF_CombatInventoryItem_CheckBusy(RE::CombatInventoryItem* self, RE::CombatController* a0) { return self->CheckBusy(a0); }
-extern "C" __declspec(dllexport) bool SF_CombatInventoryItem_CheckShouldEquip(RE::CombatInventoryItem* self, RE::CombatController* a0) { return self->CheckShouldEquip(a0); }
-extern "C" __declspec(dllexport) RE::CombatInventoryItem* SF_CombatInventoryItem_Clone(RE::CombatInventoryItem* self) { return self->Clone(); }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItem_Equip(RE::CombatInventoryItem* self, RE::CombatController* a0) { self->Equip(a0); }
-extern "C" __declspec(dllexport) RE::CombatInventoryItem::CATEGORY SF_CombatInventoryItem_GetCategory(RE::CombatInventoryItem* self) { return self->GetCategory(); }
-extern "C" __declspec(dllexport) RE::CombatInventoryItem::TYPE SF_CombatInventoryItem_GetType(RE::CombatInventoryItem* self) { return self->GetType(); }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItem_GetDescription(RE::CombatInventoryItem* self, const char* a0, unsigned int a1) { self->GetDescription(a0, a1); }
-extern "C" __declspec(dllexport) float SF_CombatInventoryItem_GetEquipRange(RE::CombatInventoryItem* self) { return self->GetEquipRange(); }
-extern "C" __declspec(dllexport) RE::CombatInventoryItem::TYPE SF_CombatInventoryItem_GetEquipType(RE::CombatInventoryItem* self, RE::BGSEquipSlot* a0) { return self->GetEquipType(a0); }
-extern "C" __declspec(dllexport) float SF_CombatInventoryItem_GetMaxRange(RE::CombatInventoryItem* self) { return self->GetMaxRange(); }
-extern "C" __declspec(dllexport) float SF_CombatInventoryItem_GetMinRange(RE::CombatInventoryItem* self) { return self->GetMinRange(); }
-extern "C" __declspec(dllexport) float SF_CombatInventoryItem_GetOptimalRange(RE::CombatInventoryItem* self) { return self->GetOptimalRange(); }
-extern "C" __declspec(dllexport) bool SF_CombatInventoryItem_GetResource(RE::CombatInventoryItem* self, RE::CombatInventoryItemResource& a0) { return self->GetResource(a0); }
-extern "C" __declspec(dllexport) bool SF_CombatInventoryItem_IsValid(RE::CombatInventoryItem* self) { return self->IsValid(); }
-extern "C" __declspec(dllexport) RE::TESForm* SF_CombatInventoryItem_Item_Get(RE::CombatInventoryItem* self) { return self->item; }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItem_Item_Set(RE::CombatInventoryItem* self, RE::TESForm* value) { self->item = value; }
-extern "C" __declspec(dllexport) float SF_CombatInventoryItem_ItemScore_Get(RE::CombatInventoryItem* self) { return self->itemScore; }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItem_ItemScore_Set(RE::CombatInventoryItem* self, float value) { self->itemScore = value; }
-extern "C" __declspec(dllexport) RE::CombatInventoryItemSlot* SF_CombatInventoryItem_ItemSlot_Get(RE::CombatInventoryItem* self) { return &self->itemSlot; }
-extern "C" __declspec(dllexport) void SF_CombatInventoryItem_Unequip(RE::CombatInventoryItem* self, RE::CombatController* a0) { self->Unequip(a0); }
 extern "C" __declspec(dllexport) RE::hkStringPtr* SF_hkLocalFrameGroup_Name_Get(RE::hkLocalFrameGroup* self) { return &self->name; }
 extern "C" __declspec(dllexport) std::int32_t SF_hkbCharacterStringData_AnimationBundleFilenameData(RE::hkbCharacterStringData* self, const RE::hkbAssetBundleStringData** buffer, std::int32_t capacity) {
     auto&& container = self->animationBundleFilenameData;
@@ -26228,6 +26924,51 @@ extern "C" __declspec(dllexport) RE::BSTempEffectParticle* SF_BSTempEffectPartic
 extern "C" __declspec(dllexport) RE::BSTempEffectParticle* SF_BSTempEffectParticle_Spawn_2(RE::TESObjectCELL* a0, float a1, const char* a2, RE::NiPoint3 a3, RE::NiPoint3 a4, float a5, unsigned int a6, RE::NiAVObject* a7) { return RE::BSTempEffectParticle::Spawn(a0, a1, a2, a3, a4, a5, a6, a7); }
 extern "C" __declspec(dllexport) RE::NiAVObject* SF_BSTempEffectParticle_SpawnNode_Get(RE::BSTempEffectParticle* self) { return self->spawnNode.get(); }
 extern "C" __declspec(dllexport) RE::NiTransform* SF_BSTempEffectParticle_SpawnNodeTransform_Get(RE::BSTempEffectParticle* self) { return &self->spawnNodeTransform; }
+extern "C" __declspec(dllexport) bool SF_BSTempEffectSimpleDecal_AlphaBlending_Get(RE::BSTempEffectSimpleDecal* self) { return self->alphaBlending; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_AlphaBlending_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->alphaBlending = value; }
+extern "C" __declspec(dllexport) RE::BSTriShape* SF_BSTempEffectSimpleDecal_AvShape_Get(RE::BSTempEffectSimpleDecal* self) { return self->avShape.get(); }
+extern "C" __declspec(dllexport) RE::NiColor SF_BSTempEffectSimpleDecal_Color_Get(RE::BSTempEffectSimpleDecal* self) { return self->color; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Color_Set(RE::BSTempEffectSimpleDecal* self, RE::NiColor value) { self->color = value; }
+extern "C" __declspec(dllexport) RE::BGSDecalNode* SF_BSTempEffectSimpleDecal_DecalNode_Get(RE::BSTempEffectSimpleDecal* self) { return self->decalNode.get(); }
+extern "C" __declspec(dllexport) float SF_BSTempEffectSimpleDecal_Depth_Get(RE::BSTempEffectSimpleDecal* self) { return self->depth; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Depth_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->depth = value; }
+extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSTempEffectSimpleDecal_Direction1_Get(RE::BSTempEffectSimpleDecal* self) { return self->direction1; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Direction1_Set(RE::BSTempEffectSimpleDecal* self, RE::NiPoint3 value) { self->direction1 = value; }
+extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSTempEffectSimpleDecal_Direction2_Get(RE::BSTempEffectSimpleDecal* self) { return self->direction2; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Direction2_Set(RE::BSTempEffectSimpleDecal* self, RE::NiPoint3 value) { self->direction2 = value; }
+extern "C" __declspec(dllexport) RE::BSGeometry* SF_BSTempEffectSimpleDecal_Effect3D_Get(RE::BSTempEffectSimpleDecal* self) { return self->effect3D.get(); }
+extern "C" __declspec(dllexport) RE::NiMatrix3* SF_BSTempEffectSimpleDecal_EmitterRotation_Get(RE::BSTempEffectSimpleDecal* self) { return &self->emitterRotation; }
+extern "C" __declspec(dllexport) bool SF_BSTempEffectSimpleDecal_EnableBlending_Get(RE::BSTempEffectSimpleDecal* self) { return self->enableBlending; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_EnableBlending_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->enableBlending = value; }
+extern "C" __declspec(dllexport) float SF_BSTempEffectSimpleDecal_Height_Get(RE::BSTempEffectSimpleDecal* self) { return self->height; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Height_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->height = value; }
+extern "C" __declspec(dllexport) RE::BSGraphics::OcclusionQuery* SF_BSTempEffectSimpleDecal_OcclusionQuery_Get(RE::BSTempEffectSimpleDecal* self) { return self->occlusionQuery; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_OcclusionQuery_Set(RE::BSTempEffectSimpleDecal* self, RE::BSGraphics::OcclusionQuery* value) { self->occlusionQuery = value; }
+extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSTempEffectSimpleDecal_Origin1_Get(RE::BSTempEffectSimpleDecal* self) { return self->origin1; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Origin1_Set(RE::BSTempEffectSimpleDecal* self, RE::NiPoint3 value) { self->origin1 = value; }
+extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSTempEffectSimpleDecal_Origin2_Get(RE::BSTempEffectSimpleDecal* self) { return self->origin2; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Origin2_Set(RE::BSTempEffectSimpleDecal* self, RE::NiPoint3 value) { self->origin2 = value; }
+extern "C" __declspec(dllexport) bool SF_BSTempEffectSimpleDecal_ParallaxOcc_Get(RE::BSTempEffectSimpleDecal* self) { return self->parallaxOcc; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_ParallaxOcc_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->parallaxOcc = value; }
+extern "C" __declspec(dllexport) unsigned char SF_BSTempEffectSimpleDecal_ParallaxPasses_Get(RE::BSTempEffectSimpleDecal* self) { return self->parallaxPasses; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_ParallaxPasses_Set(RE::BSTempEffectSimpleDecal* self, unsigned char value) { self->parallaxPasses = value; }
+extern "C" __declspec(dllexport) float SF_BSTempEffectSimpleDecal_ParallaxScale_Get(RE::BSTempEffectSimpleDecal* self) { return self->parallaxScale; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_ParallaxScale_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->parallaxScale = value; }
+extern "C" __declspec(dllexport) bool SF_BSTempEffectSimpleDecal_Permanent_Get(RE::BSTempEffectSimpleDecal* self) { return self->permanent; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Permanent_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->permanent = value; }
+extern "C" __declspec(dllexport) RE::NiFrustumPlanes* SF_BSTempEffectSimpleDecal_Planes_Get(RE::BSTempEffectSimpleDecal* self) { return &self->planes; }
+extern "C" __declspec(dllexport) float SF_BSTempEffectSimpleDecal_Shininess_Get(RE::BSTempEffectSimpleDecal* self) { return self->shininess; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Shininess_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->shininess = value; }
+extern "C" __declspec(dllexport) unsigned int SF_BSTempEffectSimpleDecal_State_Get(RE::BSTempEffectSimpleDecal* self) { return self->state; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_State_Set(RE::BSTempEffectSimpleDecal* self, unsigned int value) { self->state = value; }
+extern "C" __declspec(dllexport) unsigned char SF_BSTempEffectSimpleDecal_SubTextureIndex_Get(RE::BSTempEffectSimpleDecal* self) { return self->subTextureIndex; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_SubTextureIndex_Set(RE::BSTempEffectSimpleDecal* self, unsigned char value) { self->subTextureIndex = value; }
+extern "C" __declspec(dllexport) RE::BGSTextureSet* SF_BSTempEffectSimpleDecal_TextureSet_Get(RE::BSTempEffectSimpleDecal* self) { return self->textureSet; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_TextureSet_Set(RE::BSTempEffectSimpleDecal* self, RE::BGSTextureSet* value) { self->textureSet = value; }
+extern "C" __declspec(dllexport) bool SF_BSTempEffectSimpleDecal_TwoSided_Get(RE::BSTempEffectSimpleDecal* self) { return self->twoSided; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_TwoSided_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->twoSided = value; }
+extern "C" __declspec(dllexport) float SF_BSTempEffectSimpleDecal_Width_Get(RE::BSTempEffectSimpleDecal* self) { return self->width; }
+extern "C" __declspec(dllexport) void SF_BSTempEffectSimpleDecal_Width_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->width = value; }
 extern "C" __declspec(dllexport) RE::TESImageSpaceModifier* SF_ImageSpaceModifierInstanceForm_Imod_Get(RE::ImageSpaceModifierInstanceForm* self) { return self->imod; }
 extern "C" __declspec(dllexport) void SF_ImageSpaceModifierInstanceForm_Imod_Set(RE::ImageSpaceModifierInstanceForm* self, RE::TESImageSpaceModifier* value) { self->imod = value; }
 extern "C" __declspec(dllexport) bool SF_ImageSpaceModifierInstanceForm_SetTarget(RE::ImageSpaceModifierInstanceForm* self, RE::TESImageSpaceModifier* a0, float a1, float a2, RE::NiAVObject* a3) { return self->SetTarget(a0, a1, a2, a3); }
@@ -26306,6 +27047,9 @@ extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSBound_Center_Get(RE::BSBound*
 extern "C" __declspec(dllexport) void SF_BSBound_Center_Set(RE::BSBound* self, RE::NiPoint3 value) { self->center = value; }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSBound_Extents_Get(RE::BSBound* self) { return self->extents; }
 extern "C" __declspec(dllexport) void SF_BSBound_Extents_Set(RE::BSBound* self, RE::NiPoint3 value) { self->extents = value; }
+extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSMultiBoundAABB_Center_Get(RE::BSMultiBoundAABB* self) { return self->center; }
+extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSMultiBoundAABB_Size_Get(RE::BSMultiBoundAABB* self) { return self->size; }
+extern "C" __declspec(dllexport) void SF_BSMultiBoundAABB_Size_Set(RE::BSMultiBoundAABB* self, RE::NiPoint3 value) { self->size = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_BSOcclusionPlane_Corners(RE::BSOcclusionPlane* self, RE::NiPoint3* buffer, std::int32_t capacity) {
     auto&& container = self->corners;
     std::int32_t total = 0;
@@ -26396,9 +27140,6 @@ extern "C" __declspec(dllexport) RE::hkpWorld* SF_bhkSerializable_GetWorld1(RE::
 extern "C" __declspec(dllexport) RE::ahkpWorld* SF_bhkSerializable_GetWorld2(RE::bhkSerializable* self) { return self->GetWorld2(); }
 extern "C" __declspec(dllexport) void SF_bhkSerializable_MoveToWorld(RE::bhkSerializable* self, RE::bhkWorld* a0) { self->MoveToWorld(a0); }
 extern "C" __declspec(dllexport) void SF_bhkSerializable_RemoveFromCurrentWorld(RE::bhkSerializable* self) { self->RemoveFromCurrentWorld(); }
-extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSMultiBoundAABB_Center_Get(RE::BSMultiBoundAABB* self) { return self->center; }
-extern "C" __declspec(dllexport) RE::NiPoint3 SF_BSMultiBoundAABB_Size_Get(RE::BSMultiBoundAABB* self) { return self->size; }
-extern "C" __declspec(dllexport) void SF_BSMultiBoundAABB_Size_Set(RE::BSMultiBoundAABB* self, RE::NiPoint3 value) { self->size = value; }
 extern "C" __declspec(dllexport) float SF_ImageSpaceModifierInstanceTemp_Duration_Get(RE::ImageSpaceModifierInstanceTemp* self) { return self->duration; }
 extern "C" __declspec(dllexport) void SF_ImageSpaceModifierInstanceTemp_Duration_Set(RE::ImageSpaceModifierInstanceTemp* self, float value) { self->duration = value; }
 extern "C" __declspec(dllexport) RE::NiBlendInterpolator* SF_NiInterpController_CreateBlendInterpolator(RE::NiInterpController* self, unsigned short a0, bool a1, bool a2, float a3, unsigned char a4) { return self->CreateBlendInterpolator(a0, a1, a2, a3, a4); }
@@ -27011,6 +27752,17 @@ extern "C" __declspec(dllexport) RE::NiColor SF_NiFogProperty_NearColor_Get(RE::
 extern "C" __declspec(dllexport) void SF_NiFogProperty_NearColor_Set(RE::NiFogProperty* self, RE::NiColor value) { self->nearColor = value; }
 extern "C" __declspec(dllexport) float SF_ShaderReferenceEffect_AddonAlpha_Get(RE::ShaderReferenceEffect* self) { return self->addonAlpha; }
 extern "C" __declspec(dllexport) void SF_ShaderReferenceEffect_AddonAlpha_Set(RE::ShaderReferenceEffect* self, float value) { self->addonAlpha = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_ShaderReferenceEffect_AddonObjects(RE::ShaderReferenceEffect* self, RE::NiAVObject** buffer, std::int32_t capacity) {
+    auto&& container = self->addonObjects;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_ShaderReferenceEffect_AddonObjects_Clear(RE::ShaderReferenceEffect* self) { self->addonObjects.clear(); }
+extern "C" __declspec(dllexport) bool SF_ShaderReferenceEffect_AddonObjects_RemoveAt(RE::ShaderReferenceEffect* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->addonObjects.size()) { self->addonObjects.erase(self->addonObjects.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) float SF_ShaderReferenceEffect_AddonScale_Get(RE::ShaderReferenceEffect* self) { return self->addonScale; }
 extern "C" __declspec(dllexport) void SF_ShaderReferenceEffect_AddonScale_Set(RE::ShaderReferenceEffect* self, float value) { self->addonScale = value; }
 extern "C" __declspec(dllexport) float SF_ShaderReferenceEffect_AlphaTimer_Get(RE::ShaderReferenceEffect* self) { return self->alphaTimer; }
@@ -27761,6 +28513,17 @@ extern "C" __declspec(dllexport) float SF_BSParticleShaderProperty_IntialVelocit
 extern "C" __declspec(dllexport) void SF_BSParticleShaderProperty_IntialVelocity3_Set(RE::BSParticleShaderProperty* self, float value) { self->intialVelocity3 = value; }
 extern "C" __declspec(dllexport) RE::BSParticleShaderEmitter* SF_BSParticleShaderProperty_ParticleEmitter_Get(RE::BSParticleShaderProperty* self) { return self->particleEmitter; }
 extern "C" __declspec(dllexport) void SF_BSParticleShaderProperty_ParticleEmitter_Set(RE::BSParticleShaderProperty* self, RE::BSParticleShaderEmitter* value) { self->particleEmitter = value; }
+extern "C" __declspec(dllexport) std::int32_t SF_BSParticleShaderProperty_ParticleEmitters(RE::BSParticleShaderProperty* self, RE::BSParticleShaderEmitter** buffer, std::int32_t capacity) {
+    auto&& container = self->particleEmitters;
+    std::int32_t total = 0;
+    for (const auto& entry : container) {
+        if (total < capacity) { buffer[total] = entry.get(); }
+        ++total;
+    }
+    return total;
+}
+extern "C" __declspec(dllexport) void SF_BSParticleShaderProperty_ParticleEmitters_Clear(RE::BSParticleShaderProperty* self) { self->particleEmitters.clear(); }
+extern "C" __declspec(dllexport) bool SF_BSParticleShaderProperty_ParticleEmitters_RemoveAt(RE::BSParticleShaderProperty* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->particleEmitters.size()) { self->particleEmitters.erase(self->particleEmitters.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) bool SF_BSParticleShaderProperty_ParticleGreyscaleAlpha_Get(RE::BSParticleShaderProperty* self) { return self->particleGreyscaleAlpha; }
 extern "C" __declspec(dllexport) void SF_BSParticleShaderProperty_ParticleGreyscaleAlpha_Set(RE::BSParticleShaderProperty* self, bool value) { self->particleGreyscaleAlpha = value; }
 extern "C" __declspec(dllexport) float SF_BSParticleShaderProperty_ParticleLifetime_Get(RE::BSParticleShaderProperty* self) { return self->particleLifetime; }
@@ -28415,6 +29178,10 @@ extern "C" __declspec(dllexport) RE::BGSSoundCategory* SF_BSISoundCategoryCast_B
 // Casts from RE::BSISoundDescriptor. skyrim_cast returns null unless the object is the target type or derives from it.
 extern "C" __declspec(dllexport) RE::BGSSoundDescriptor* SF_BSISoundDescriptorCast_BGSSoundDescriptor(RE::BSISoundDescriptor* self) { return skyrim_cast<RE::BGSSoundDescriptor*>(self); }
 extern "C" __declspec(dllexport) RE::BGSSoundDescriptorForm* SF_BSISoundDescriptorCast_BGSSoundDescriptorForm(RE::BSISoundDescriptor* self) { return skyrim_cast<RE::BGSSoundDescriptorForm*>(self); }
+extern "C" __declspec(dllexport) RE::BGSStandardSoundDef* SF_BSISoundDescriptorCast_BGSStandardSoundDef(RE::BSISoundDescriptor* self) { return skyrim_cast<RE::BGSStandardSoundDef*>(self); }
+
+// Casts from RE::BSISoundDescriptor::BSIPlaybackCharacteristics. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSStandardSoundDef::SoundPlaybackCharacteristics* SF_BSISoundDescriptor__BSIPlaybackCharacteristicsCast_BGSStandardSoundDef__SoundPlaybackCharacteristics(RE::BSISoundDescriptor::BSIPlaybackCharacteristics* self) { return skyrim_cast<RE::BGSStandardSoundDef::SoundPlaybackCharacteristics*>(self); }
 
 // Casts from RE::BSISoundOutputModel. skyrim_cast returns null unless the object is the target type or derives from it.
 extern "C" __declspec(dllexport) RE::BGSSoundOutput* SF_BSISoundOutputModelCast_BGSSoundOutput(RE::BSISoundOutputModel* self) { return skyrim_cast<RE::BGSSoundOutput*>(self); }
@@ -28679,6 +29446,7 @@ extern "C" __declspec(dllexport) RE::BSStripParticleSystem* SF_NiRefObjectCast_B
 extern "C" __declspec(dllexport) RE::BSSubIndexTriShape* SF_NiRefObjectCast_BSSubIndexTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSSubIndexTriShape*>(self); }
 extern "C" __declspec(dllexport) RE::BSTempEffect* SF_NiRefObjectCast_BSTempEffect(RE::NiRefObject* self) { return skyrim_cast<RE::BSTempEffect*>(self); }
 extern "C" __declspec(dllexport) RE::BSTempEffectParticle* SF_NiRefObjectCast_BSTempEffectParticle(RE::NiRefObject* self) { return skyrim_cast<RE::BSTempEffectParticle*>(self); }
+extern "C" __declspec(dllexport) RE::BSTempEffectSimpleDecal* SF_NiRefObjectCast_BSTempEffectSimpleDecal(RE::NiRefObject* self) { return skyrim_cast<RE::BSTempEffectSimpleDecal*>(self); }
 extern "C" __declspec(dllexport) RE::BSTempNodeManager* SF_NiRefObjectCast_BSTempNodeManager(RE::NiRefObject* self) { return skyrim_cast<RE::BSTempNodeManager*>(self); }
 extern "C" __declspec(dllexport) RE::BSTextureSet* SF_NiRefObjectCast_BSTextureSet(RE::NiRefObject* self) { return skyrim_cast<RE::BSTextureSet*>(self); }
 extern "C" __declspec(dllexport) RE::BSTreeNode* SF_NiRefObjectCast_BSTreeNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSTreeNode*>(self); }
@@ -28754,6 +29522,10 @@ extern "C" __declspec(dllexport) RE::ShaderReferenceEffect* SF_NiRefObjectCast_S
 extern "C" __declspec(dllexport) RE::ShadowSceneNode* SF_NiRefObjectCast_ShadowSceneNode(RE::NiRefObject* self) { return skyrim_cast<RE::ShadowSceneNode*>(self); }
 extern "C" __declspec(dllexport) RE::SummonPlacementEffect* SF_NiRefObjectCast_SummonPlacementEffect(RE::NiRefObject* self) { return skyrim_cast<RE::SummonPlacementEffect*>(self); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_NiRefObjectCast_TESObjectREFR(RE::NiRefObject* self) { return skyrim_cast<RE::TESObjectREFR*>(self); }
+extern "C" __declspec(dllexport) RE::TESWaterDisplacement* SF_NiRefObjectCast_TESWaterDisplacement(RE::NiRefObject* self) { return skyrim_cast<RE::TESWaterDisplacement*>(self); }
+extern "C" __declspec(dllexport) RE::TESWaterNormals* SF_NiRefObjectCast_TESWaterNormals(RE::NiRefObject* self) { return skyrim_cast<RE::TESWaterNormals*>(self); }
+extern "C" __declspec(dllexport) RE::TESWaterObject* SF_NiRefObjectCast_TESWaterObject(RE::NiRefObject* self) { return skyrim_cast<RE::TESWaterObject*>(self); }
+extern "C" __declspec(dllexport) RE::TESWaterReflections* SF_NiRefObjectCast_TESWaterReflections(RE::NiRefObject* self) { return skyrim_cast<RE::TESWaterReflections*>(self); }
 extern "C" __declspec(dllexport) RE::bhkCharacterController* SF_NiRefObjectCast_bhkCharacterController(RE::NiRefObject* self) { return skyrim_cast<RE::bhkCharacterController*>(self); }
 extern "C" __declspec(dllexport) RE::bhkCollisionObject* SF_NiRefObjectCast_bhkCollisionObject(RE::NiRefObject* self) { return skyrim_cast<RE::bhkCollisionObject*>(self); }
 extern "C" __declspec(dllexport) RE::bhkEntity* SF_NiRefObjectCast_bhkEntity(RE::NiRefObject* self) { return skyrim_cast<RE::bhkEntity*>(self); }
@@ -28879,6 +29651,7 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSCameraShot() { retur
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSCollisionLayer() { return REL::Relocation<void*>{ RE::BGSCollisionLayer::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSColorForm() { return REL::Relocation<void*>{ RE::BGSColorForm::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSDebris() { return REL::Relocation<void*>{ RE::BGSDebris::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSDecalNode() { return REL::Relocation<void*>{ RE::BGSDecalNode::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSDestructibleObjectForm() { return REL::Relocation<void*>{ RE::BGSDestructibleObjectForm::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSDialogueBranch() { return REL::Relocation<void*>{ RE::BGSDialogueBranch::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSDualCastData() { return REL::Relocation<void*>{ RE::BGSDualCastData::RTTI }.get(); }
@@ -28925,6 +29698,8 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSSkillPerkTreeNode() 
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSSoundCategory() { return REL::Relocation<void*>{ RE::BGSSoundCategory::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSSoundDescriptor() { return REL::Relocation<void*>{ RE::BGSSoundDescriptor::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSSoundDescriptorForm() { return REL::Relocation<void*>{ RE::BGSSoundDescriptorForm::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSSoundOutput() { return REL::Relocation<void*>{ RE::BGSSoundOutput::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSStandardSoundDef__SoundPlaybackCharacteristics() { return REL::Relocation<void*>{ RE::BGSStandardSoundDef::SoundPlaybackCharacteristics::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSStoryManagerBranchNode() { return REL::Relocation<void*>{ RE::BGSStoryManagerBranchNode::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSStoryManagerNodeBase() { return REL::Relocation<void*>{ RE::BGSStoryManagerNodeBase::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSStoryManagerQuestNode() { return REL::Relocation<void*>{ RE::BGSStoryManagerQuestNode::RTTI }.get(); }
@@ -28934,12 +29709,14 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSVoiceType() { return
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSVolumetricLighting() { return REL::Relocation<void*>{ RE::BGSVolumetricLighting::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BGSWaterCollisionManager__bhkPlaceableWater() { return REL::Relocation<void*>{ RE::BGSWaterCollisionManager::bhkPlaceableWater::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSAnimNote() { return REL::Relocation<void*>{ RE::BSAnimNote::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSAnimationGraphChannel() { return REL::Relocation<void*>{ RE::BSAnimationGraphChannel::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSAnimationGraphManager() { return REL::Relocation<void*>{ RE::BSAnimationGraphManager::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSAudioListener() { return REL::Relocation<void*>{ RE::BSAudioListener::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSAudioManagerThread() { return REL::Relocation<void*>{ RE::BSAudioManagerThread::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSBatchRenderer() { return REL::Relocation<void*>{ RE::BSBatchRenderer::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSBound() { return REL::Relocation<void*>{ RE::BSBound::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSComputeShader() { return REL::Relocation<void*>{ RE::BSComputeShader::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSCubeMapCamera() { return REL::Relocation<void*>{ RE::BSCubeMapCamera::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSCullingProcess() { return REL::Relocation<void*>{ RE::BSCullingProcess::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSDynamicTriShape() { return REL::Relocation<void*>{ RE::BSDynamicTriShape::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSExtraData() { return REL::Relocation<void*>{ RE::BSExtraData::RTTI }.get(); }
@@ -28964,6 +29741,7 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSLeafAnimNode() { retu
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSLight() { return REL::Relocation<void*>{ RE::BSLight::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSLightingShaderProperty() { return REL::Relocation<void*>{ RE::BSLightingShaderProperty::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSMultiBound() { return REL::Relocation<void*>{ RE::BSMultiBound::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSMultiBoundAABB() { return REL::Relocation<void*>{ RE::BSMultiBoundAABB::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSMultiBoundNode() { return REL::Relocation<void*>{ RE::BSMultiBoundNode::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSMultiBoundShape() { return REL::Relocation<void*>{ RE::BSMultiBoundShape::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSMultiIndexTriShape() { return REL::Relocation<void*>{ RE::BSMultiIndexTriShape::RTTI }.get(); }
@@ -29016,6 +29794,7 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSShadowLight() { retur
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSSmallBlockAllocator() { return REL::Relocation<void*>{ RE::BSSmallBlockAllocator::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSSubIndexTriShape() { return REL::Relocation<void*>{ RE::BSSubIndexTriShape::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSTempEffect() { return REL::Relocation<void*>{ RE::BSTempEffect::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSTempEffectSimpleDecal() { return REL::Relocation<void*>{ RE::BSTempEffectSimpleDecal::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSTempNodeManager() { return REL::Relocation<void*>{ RE::BSTempNodeManager::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSTreeManager__IQueryCullingCamera() { return REL::Relocation<void*>{ RE::BSTreeManager::IQueryCullingCamera::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_BSTreeNode() { return REL::Relocation<void*>{ RE::BSTreeNode::RTTI }.get(); }
@@ -29173,6 +29952,7 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_StandardItemData() { re
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_Stars() { return REL::Relocation<void*>{ RE::Stars::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_SummonPlacementEffect() { return REL::Relocation<void*>{ RE::SummonPlacementEffect::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_Sun() { return REL::Relocation<void*>{ RE::Sun::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_SyncQueueObj() { return REL::Relocation<void*>{ RE::SyncQueueObj::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESActorBase() { return REL::Relocation<void*>{ RE::TESActorBase::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESAmmo() { return REL::Relocation<void*>{ RE::TESAmmo::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESBoundObject() { return REL::Relocation<void*>{ RE::TESBoundObject::RTTI }.get(); }
@@ -29228,7 +30008,11 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESTexture() { return R
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESTexture1024() { return REL::Relocation<void*>{ RE::TESTexture1024::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESTopic() { return REL::Relocation<void*>{ RE::TESTopic::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESTopicInfo() { return REL::Relocation<void*>{ RE::TESTopicInfo::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESWaterDisplacement() { return REL::Relocation<void*>{ RE::TESWaterDisplacement::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESWaterForm() { return REL::Relocation<void*>{ RE::TESWaterForm::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESWaterNormals() { return REL::Relocation<void*>{ RE::TESWaterNormals::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESWaterObject() { return REL::Relocation<void*>{ RE::TESWaterObject::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESWaterReflections() { return REL::Relocation<void*>{ RE::TESWaterReflections::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESWeather() { return REL::Relocation<void*>{ RE::TESWeather::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESWordOfPower() { return REL::Relocation<void*>{ RE::TESWordOfPower::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_TESWorldSpace() { return REL::Relocation<void*>{ RE::TESWorldSpace::RTTI }.get(); }

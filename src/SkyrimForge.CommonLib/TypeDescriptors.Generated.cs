@@ -109,6 +109,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BGSDebris();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BGSDecalNode();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BGSDestructibleObjectForm();
 
     [LibraryImport(library)]
@@ -247,6 +250,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BGSSoundDescriptorForm();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BGSSoundOutput();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BGSStandardSoundDef__SoundPlaybackCharacteristics();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BGSStoryManagerBranchNode();
 
     [LibraryImport(library)]
@@ -274,6 +283,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BSAnimNote();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSAnimationGraphChannel();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSAnimationGraphManager();
 
     [LibraryImport(library)]
@@ -290,6 +302,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSComputeShader();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSCubeMapCamera();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSCullingProcess();
@@ -362,6 +377,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSMultiBound();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSMultiBoundAABB();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSMultiBoundNode();
@@ -518,6 +536,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSTempEffect();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSTempEffectSimpleDecal();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSTempNodeManager();
@@ -991,6 +1012,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_Sun();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_SyncQueueObj();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_TESActorBase();
 
     [LibraryImport(library)]
@@ -1156,7 +1180,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_TESTopicInfo();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_TESWaterDisplacement();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_TESWaterForm();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_TESWaterNormals();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_TESWaterObject();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_TESWaterReflections();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_TESWeather();

@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSISoundDescriptor__BSIPlaybackCharacteristicsBindings
 {
-    extension(BSISoundDescriptor.BSIPlaybackCharacteristics self)
+    extension<T>(T self) where T : BSISoundDescriptor.IBSIPlaybackCharacteristics
     {
         public byte GetDBVariance() => NativeBindings.SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetDBVariance(self.Address);
         public byte GetFrequencyShift() => NativeBindings.SF_BSISoundDescriptor__BSIPlaybackCharacteristics_GetFrequencyShift(self.Address);

@@ -1841,7 +1841,6 @@ public static class FormCasts
 
 /// <summary>
 /// The casts declared on every view implementing IActor, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class ActorCasts
@@ -1854,7 +1853,6 @@ public static class ActorCasts
 
 /// <summary>
 /// The casts declared on every view implementing IKeyword, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class KeywordCasts
@@ -1867,7 +1865,6 @@ public static class KeywordCasts
 
 /// <summary>
 /// The casts declared on every view implementing IBGSStoryManagerBranchNode, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BGSStoryManagerBranchNodeCasts
@@ -1880,7 +1877,6 @@ public static class BGSStoryManagerBranchNodeCasts
 
 /// <summary>
 /// The casts declared on every view implementing IBGSStoryManagerNodeBase, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BGSStoryManagerNodeBaseCasts
@@ -1893,7 +1889,6 @@ public static class BGSStoryManagerNodeBaseCasts
 
 /// <summary>
 /// The casts declared on every view implementing IBGSStoryManagerTreeForm, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BGSStoryManagerTreeFormCasts
@@ -1905,34 +1900,7 @@ public static class BGSStoryManagerTreeFormCasts
 }
 
 /// <summary>
-/// The casts declared on every view implementing IBSIMusicTrack, each certain for those views.
-/// FormCasts declares the rest.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class BSIMusicTrackCasts
-{
-    extension<T>(T self) where T : IBSIMusicTrack
-    {
-        public BSIMusicTrack AsBSIMusicTrack() => BSIMusicTrack.FromAddress(self.Address);
-    }
-}
-
-/// <summary>
-/// The casts declared on every view implementing IBSISoundDescriptor, each certain for those views.
-/// FormCasts declares the rest.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class BSISoundDescriptorCasts
-{
-    extension<T>(T self) where T : IBSISoundDescriptor
-    {
-        public BSISoundDescriptor AsBSISoundDescriptor() => BSISoundDescriptor.FromAddress(self.Address);
-    }
-}
-
-/// <summary>
 /// The casts declared on every view implementing ICharacter, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class CharacterCasts
@@ -1944,34 +1912,7 @@ public static class CharacterCasts
 }
 
 /// <summary>
-/// The casts declared on every view implementing IAnimationGraphManagerHolder_, each certain for those views.
-/// FormCasts declares the rest.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class IAnimationGraphManagerHolderCasts
-{
-    extension<T>(T self) where T : IAnimationGraphManagerHolder_
-    {
-        public IAnimationGraphManagerHolder AsIAnimationGraphManagerHolder() => IAnimationGraphManagerHolder.FromAddress(self.Address);
-    }
-}
-
-/// <summary>
-/// The casts declared on every view implementing IMagicCaster, each certain for those views.
-/// FormCasts declares the rest.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class MagicCasterCasts
-{
-    extension<T>(T self) where T : IMagicCaster
-    {
-        public MagicCaster AsMagicCaster() => MagicCaster.FromAddress(self.Address);
-    }
-}
-
-/// <summary>
 /// The casts declared on every view implementing IMagicItem, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class MagicItemCasts
@@ -1986,7 +1927,6 @@ public static class MagicItemCasts
 
 /// <summary>
 /// The casts declared on every view implementing IMissileProjectile, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class MissileProjectileCasts
@@ -1999,7 +1939,6 @@ public static class MissileProjectileCasts
 
 /// <summary>
 /// The casts declared on every view implementing ISpell, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class SpellCasts
@@ -2015,7 +1954,6 @@ public static class SpellCasts
 
 /// <summary>
 /// The casts declared on every view implementing ITESActorBase, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class TESActorBaseCasts
@@ -2038,7 +1976,6 @@ public static class TESActorBaseCasts
 
 /// <summary>
 /// The casts declared on every view implementing ITESBoundAnimObject, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class TESBoundAnimObjectCasts
@@ -2051,7 +1988,6 @@ public static class TESBoundAnimObjectCasts
 
 /// <summary>
 /// The casts declared on every view implementing ITESBoundObject, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class TESBoundObjectCasts
@@ -2064,7 +2000,6 @@ public static class TESBoundObjectCasts
 
 /// <summary>
 /// The casts declared on every view implementing ITESFullName, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class TESFullNameCasts
@@ -2077,7 +2012,6 @@ public static class TESFullNameCasts
 
 /// <summary>
 /// The casts declared on every view implementing ITESModel, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class TESModelCasts
@@ -2090,7 +2024,6 @@ public static class TESModelCasts
 
 /// <summary>
 /// The casts declared on every view implementing ITESObject, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class TESObjectCasts
@@ -2103,7 +2036,6 @@ public static class TESObjectCasts
 
 /// <summary>
 /// The casts declared on every view implementing ITESObjectACTI, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class TESObjectACTICasts
@@ -2122,7 +2054,6 @@ public static class TESObjectACTICasts
 
 /// <summary>
 /// The casts declared on every view implementing IMiscObject, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class MiscObjectCasts
@@ -2146,7 +2077,6 @@ public static class MiscObjectCasts
 
 /// <summary>
 /// The casts declared on every view implementing IObjectReference, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class ObjectReferenceCasts
@@ -2161,7 +2091,6 @@ public static class ObjectReferenceCasts
 
 /// <summary>
 /// The casts declared on every view implementing IPackage, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class PackageCasts
@@ -2174,7 +2103,6 @@ public static class PackageCasts
 
 /// <summary>
 /// The casts declared on every view implementing ITESTexture, each certain for those views.
-/// FormCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class TESTextureCasts

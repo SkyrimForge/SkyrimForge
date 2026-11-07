@@ -67,7 +67,6 @@ public static class WorldObjectCasts
 
 /// <summary>
 /// The casts declared on every view implementing IhkpEntity, each certain for those views.
-/// WorldObjectCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class hkpEntityCasts
@@ -80,7 +79,6 @@ public static class hkpEntityCasts
 
 /// <summary>
 /// The casts declared on every view implementing IhkpPhantom, each certain for those views.
-/// WorldObjectCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class hkpPhantomCasts
@@ -93,7 +91,6 @@ public static class hkpPhantomCasts
 
 /// <summary>
 /// The casts declared on every view implementing IhkpShapePhantom, each certain for those views.
-/// WorldObjectCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class hkpShapePhantomCasts

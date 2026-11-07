@@ -11,7 +11,7 @@ public static class BGSKeywordFormBindings
     extension(BGSKeywordForm self)
     {
         public bool AddKeyword<TKeyword>(TKeyword keyword) where TKeyword : IKeyword => NativeBindings.SF_BGSKeywordForm_AddKeyword(self.Address, keyword.Address);
-        public bool AddKeywords(IReadOnlyList<Keyword> keywords) => NativeBindings.SF_BGSKeywordForm_AddKeywords(self.Address, BindingUtility.GetAddresses(keywords), keywords.Count);
+        public bool AddKeywords(IReadOnlyList<Keyword> keywords) => NativeBindings.SF_BGSKeywordForm_AddKeywords(self.Address, keywords.Addresses, keywords.Count);
         public bool ContainsKeywordString(string editorID) => NativeBindings.SF_BGSKeywordForm_ContainsKeywordString(self.Address, editorID ?? throw new System.ArgumentNullException(nameof(editorID)));
         public Keyword? GetDefaultKeyword() => Keyword.OrNull(NativeBindings.SF_BGSKeywordForm_GetDefaultKeyword(self.Address));
         public Keyword? GetKeywordAt(uint idx) => Keyword.OrNull(NativeBindings.SF_BGSKeywordForm_GetKeywordAt(self.Address, idx));
@@ -24,6 +24,6 @@ public static class BGSKeywordFormBindings
         public uint NumKeywords => NativeBindings.SF_BGSKeywordForm_NumKeywords_Get(self.Address);
         public bool RemoveKeyword<TKeyword>(TKeyword keyword) where TKeyword : IKeyword => NativeBindings.SF_BGSKeywordForm_RemoveKeyword(self.Address, keyword.Address);
         public bool RemoveKeyword(uint index) => NativeBindings.SF_BGSKeywordForm_RemoveKeyword_2(self.Address, index);
-        public bool RemoveKeywords(IReadOnlyList<Keyword> keywords) => NativeBindings.SF_BGSKeywordForm_RemoveKeywords(self.Address, BindingUtility.GetAddresses(keywords), keywords.Count);
+        public bool RemoveKeywords(IReadOnlyList<Keyword> keywords) => NativeBindings.SF_BGSKeywordForm_RemoveKeywords(self.Address, keywords.Addresses, keywords.Count);
     }
 }

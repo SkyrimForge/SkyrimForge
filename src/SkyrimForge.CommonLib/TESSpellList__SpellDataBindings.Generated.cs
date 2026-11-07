@@ -11,11 +11,11 @@ public static class TESSpellList__SpellDataBindings
     extension(TESSpellList.SpellData self)
     {
         public bool AddLevSpell(LeveledSpell levSpell) => NativeBindings.SF_TESSpellList__SpellData_AddLevSpell(self.Address, levSpell.Address);
-        public bool AddLevSpells(IReadOnlyList<LeveledSpell> levSpells) => NativeBindings.SF_TESSpellList__SpellData_AddLevSpells(self.Address, BindingUtility.GetAddresses(levSpells), levSpells.Count);
+        public bool AddLevSpells(IReadOnlyList<LeveledSpell> levSpells) => NativeBindings.SF_TESSpellList__SpellData_AddLevSpells(self.Address, levSpells.Addresses, levSpells.Count);
         public bool AddShout(Shout shout) => NativeBindings.SF_TESSpellList__SpellData_AddShout(self.Address, shout.Address);
-        public bool AddShouts(IReadOnlyList<Shout> shouts) => NativeBindings.SF_TESSpellList__SpellData_AddShouts(self.Address, BindingUtility.GetAddresses(shouts), shouts.Count);
+        public bool AddShouts(IReadOnlyList<Shout> shouts) => NativeBindings.SF_TESSpellList__SpellData_AddShouts(self.Address, shouts.Addresses, shouts.Count);
         public bool AddSpell<TSpell>(TSpell spell) where TSpell : ISpell => NativeBindings.SF_TESSpellList__SpellData_AddSpell(self.Address, spell.Address);
-        public bool AddSpells(IReadOnlyList<Spell> spells) => NativeBindings.SF_TESSpellList__SpellData_AddSpells(self.Address, BindingUtility.GetAddresses(spells), spells.Count);
+        public bool AddSpells(IReadOnlyList<Spell> spells) => NativeBindings.SF_TESSpellList__SpellData_AddSpells(self.Address, spells.Addresses, spells.Count);
         /// <summary>Frees this object on the game's heap.</summary>
         /// <remarks>
         /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
@@ -28,11 +28,11 @@ public static class TESSpellList__SpellDataBindings
         public uint NumSpells => NativeBindings.SF_TESSpellList__SpellData_NumSpells_Get(self.Address);
         public uint NumlevSpells => NativeBindings.SF_TESSpellList__SpellData_NumlevSpells_Get(self.Address);
         public bool RemoveLevSpell(LeveledSpell levSpell) => NativeBindings.SF_TESSpellList__SpellData_RemoveLevSpell(self.Address, levSpell.Address);
-        public bool RemoveLevSpells(IReadOnlyList<LeveledSpell> levSpells) => NativeBindings.SF_TESSpellList__SpellData_RemoveLevSpells(self.Address, BindingUtility.GetAddresses(levSpells), levSpells.Count);
+        public bool RemoveLevSpells(IReadOnlyList<LeveledSpell> levSpells) => NativeBindings.SF_TESSpellList__SpellData_RemoveLevSpells(self.Address, levSpells.Addresses, levSpells.Count);
         public bool RemoveShout(Shout shout) => NativeBindings.SF_TESSpellList__SpellData_RemoveShout(self.Address, shout.Address);
-        public bool RemoveShouts(IReadOnlyList<Shout> shouts) => NativeBindings.SF_TESSpellList__SpellData_RemoveShouts(self.Address, BindingUtility.GetAddresses(shouts), shouts.Count);
+        public bool RemoveShouts(IReadOnlyList<Shout> shouts) => NativeBindings.SF_TESSpellList__SpellData_RemoveShouts(self.Address, shouts.Addresses, shouts.Count);
         public bool RemoveSpell<TSpell>(TSpell spell) where TSpell : ISpell => NativeBindings.SF_TESSpellList__SpellData_RemoveSpell(self.Address, spell.Address);
-        public bool RemoveSpells(IReadOnlyList<Spell> spells) => NativeBindings.SF_TESSpellList__SpellData_RemoveSpells(self.Address, BindingUtility.GetAddresses(spells), spells.Count);
+        public bool RemoveSpells(IReadOnlyList<Spell> spells) => NativeBindings.SF_TESSpellList__SpellData_RemoveSpells(self.Address, spells.Addresses, spells.Count);
         public ReplaceableGameList<Shout> Shouts => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESSpellList__SpellData_Shouts(address, ref first, capacity), Shout.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESSpellList__SpellData_Shouts), static (address, entries) => NativeBindings.SF_TESSpellList__SpellData_Shouts_Set(address, [.. System.Linq.Enumerable.Select(entries, entry => entry.Address)], entries.Count)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESSpellList__SpellData_Shouts(address, ref first, capacity), Shout.OrNull) };
         public ReplaceableGameList<Spell> Spells => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESSpellList__SpellData_Spells(address, ref first, capacity), Spell.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESSpellList__SpellData_Spells), static (address, entries) => NativeBindings.SF_TESSpellList__SpellData_Spells_Set(address, [.. System.Linq.Enumerable.Select(entries, entry => entry.Address)], entries.Count)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESSpellList__SpellData_Spells(address, ref first, capacity), Spell.OrNull) };
     }

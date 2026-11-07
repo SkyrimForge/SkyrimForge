@@ -38,7 +38,7 @@ public static class GFxValueBindings
         public bool GotoAndStop(string frame) => NativeBindings.SF_GFxValue_GotoAndStop(self.Address, frame ?? throw new System.ArgumentNullException(nameof(frame)));
         public bool HasMember(string name) => NativeBindings.SF_GFxValue_HasMember(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)));
         public bool Invoke(string name, GFxValue? result = null) => NativeBindings.SF_GFxValue_Invoke(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)), result?.Address ?? 0);
-        public bool Invoke(string name, GFxValue? result, IReadOnlyList<GFxValue> args) => NativeBindings.SF_GFxValue_Invoke_2(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)), result?.Address ?? 0, BindingUtility.GetAddresses(args, value => value.Address), args.Count);
+        public bool Invoke(string name, GFxValue? result, IReadOnlyList<GFxValue> args) => NativeBindings.SF_GFxValue_Invoke_2(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)), result?.Address ?? 0, args.Addresses, args.Count);
         public bool IsArray() => NativeBindings.SF_GFxValue_IsArray(self.Address);
         public bool IsBool() => NativeBindings.SF_GFxValue_IsBool(self.Address);
         public bool IsDisplayObject() => NativeBindings.SF_GFxValue_IsDisplayObject(self.Address);

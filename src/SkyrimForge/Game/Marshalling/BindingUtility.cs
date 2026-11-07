@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 
@@ -8,16 +7,6 @@ namespace SkyrimForge.Game;
 internal static class BindingUtility
 {
     private const string nullStringMessage = "The game returned a null pointer for a string expected to be non-null.";
-
-    internal static nint[] GetAddresses<T>(IEnumerable<T> items) where T : IAddressable
-    {
-        return [.. items.Select(item => item.Address)];
-    }
-
-    internal static nint[] GetAddresses<T>(IEnumerable<T> items, Func<T, nint> address)
-    {
-        return [.. items.Select(address)];
-    }
 
     internal static string? CopyString(nint address, int length)
     {

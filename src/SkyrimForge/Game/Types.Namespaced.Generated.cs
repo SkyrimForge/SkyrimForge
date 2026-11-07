@@ -7,11 +7,13 @@ namespace SkyrimForge.Game.ActiveEffectFactory
     /// <summary>
     /// A view over RE::ActiveEffectFactory::CheckTargetArgs. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CheckTargetArgs : IEquatable<CheckTargetArgs>
+    public readonly partial struct CheckTargetArgs : IAddressable, IEquatable<CheckTargetArgs>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -70,11 +72,13 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
     /// <summary>
     /// A view over RE::BGSWaterCollisionManager::BGSWaterUpdateI. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct BGSWaterUpdateI : IEquatable<BGSWaterUpdateI>
+    public readonly partial struct BGSWaterUpdateI : IAddressable, IEquatable<BGSWaterUpdateI>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -122,6 +126,8 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -130,8 +136,6 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public bhkPlaceableWater() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static bhkPlaceableWater FromAddress(nint address) => new bhkPlaceableWater(address);
 
@@ -178,6 +182,8 @@ namespace SkyrimForge.Game.BSAttachTechniques
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -186,8 +192,6 @@ namespace SkyrimForge.Game.BSAttachTechniques
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public AttachTechniqueInput() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static AttachTechniqueInput FromAddress(nint address) => new AttachTechniqueInput(address);
 
@@ -222,11 +226,13 @@ namespace SkyrimForge.Game.BSAttachTechniques
 namespace SkyrimForge.Game.BSAudioMonitor
 {
     /// <summary>A view over RE::BSAudioMonitor::Request. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Request : IEquatable<Request>
+    public readonly partial struct Request : IAddressable, IEquatable<Request>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -262,11 +268,13 @@ namespace SkyrimForge.Game.BSAudioMonitor
 namespace SkyrimForge.Game.BSCurrent
 {
     /// <summary>A view over RE::BSCurrent::Action. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Action : IEquatable<Action>
+    public readonly partial struct Action : IAddressable, IEquatable<Action>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -298,11 +306,13 @@ namespace SkyrimForge.Game.BSCurrent
     }
 
     /// <summary>A view over RE::BSCurrent::ActionArray. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ActionArray : IEquatable<ActionArray>
+    public readonly partial struct ActionArray : IAddressable, IEquatable<ActionArray>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -340,11 +350,13 @@ namespace SkyrimForge.Game.BSExternalAudioIO
     /// <summary>
     /// A view over RE::BSExternalAudioIO::ExternalIOInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct ExternalIOInterface : IEquatable<ExternalIOInterface>
+    public readonly partial struct ExternalIOInterface : IAddressable, IEquatable<ExternalIOInterface>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -382,11 +394,13 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::CAMERASTATE_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CAMERASTATE_RUNTIME_DATA : IEquatable<CAMERASTATE_RUNTIME_DATA>
+    public readonly partial struct CAMERASTATE_RUNTIME_DATA : IAddressable, IEquatable<CAMERASTATE_RUNTIME_DATA>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -418,11 +432,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::CameraStateData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct CameraStateData : IEquatable<CameraStateData>
+    public readonly partial struct CameraStateData : IAddressable, IEquatable<CameraStateData>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -454,11 +470,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::ComputeShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ComputeShader : IEquatable<ComputeShader>
+    public readonly partial struct ComputeShader : IAddressable, IEquatable<ComputeShader>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -490,11 +508,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::ConstantGroup. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ConstantGroup : IEquatable<ConstantGroup>
+    public readonly partial struct ConstantGroup : IAddressable, IEquatable<ConstantGroup>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -541,11 +561,13 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::CubeMapRenderTargetProperties. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CubeMapRenderTargetProperties : IEquatable<CubeMapRenderTargetProperties>
+    public readonly partial struct CubeMapRenderTargetProperties : IAddressable, IEquatable<CubeMapRenderTargetProperties>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -579,11 +601,13 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::CubemapRenderTargetData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CubemapRenderTargetData : IEquatable<CubemapRenderTargetData>
+    public readonly partial struct CubemapRenderTargetData : IAddressable, IEquatable<CubemapRenderTargetData>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -629,11 +653,13 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::DepthStencilRuntimeData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct DepthStencilRuntimeData : IEquatable<DepthStencilRuntimeData>
+    public readonly partial struct DepthStencilRuntimeData : IAddressable, IEquatable<DepthStencilRuntimeData>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -667,11 +693,13 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::DepthStencilTargetProperties. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct DepthStencilTargetProperties : IEquatable<DepthStencilTargetProperties>
+    public readonly partial struct DepthStencilTargetProperties : IAddressable, IEquatable<DepthStencilTargetProperties>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -828,11 +856,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::IndexBuffer. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IndexBuffer : IEquatable<IndexBuffer>
+    public readonly partial struct IndexBuffer : IAddressable, IEquatable<IndexBuffer>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -864,11 +894,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::PixelShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct PixelShader : IEquatable<PixelShader>
+    public readonly partial struct PixelShader : IAddressable, IEquatable<PixelShader>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -900,11 +932,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::RenderTargetManager. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct RenderTargetManager : IEquatable<RenderTargetManager>
+    public readonly partial struct RenderTargetManager : IAddressable, IEquatable<RenderTargetManager>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -938,11 +972,13 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::RenderTargetProperties. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct RenderTargetProperties : IEquatable<RenderTargetProperties>
+    public readonly partial struct RenderTargetProperties : IAddressable, IEquatable<RenderTargetProperties>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -974,11 +1010,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::Renderer. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Renderer : IEquatable<Renderer>
+    public readonly partial struct Renderer : IAddressable, IEquatable<Renderer>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1010,11 +1048,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::RendererData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct RendererData : IEquatable<RendererData>
+    public readonly partial struct RendererData : IAddressable, IEquatable<RendererData>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1046,11 +1086,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::RendererData2. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct RendererData2 : IEquatable<RendererData2>
+    public readonly partial struct RendererData2 : IAddressable, IEquatable<RendererData2>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1082,11 +1124,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::RendererWindow. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct RendererWindow : IEquatable<RendererWindow>
+    public readonly partial struct RendererWindow : IAddressable, IEquatable<RendererWindow>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1130,11 +1174,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::State. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct State : IEquatable<State>
+    public readonly partial struct State : IAddressable, IEquatable<State>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1167,11 +1213,13 @@ namespace SkyrimForge.Game.BSGraphics
         /// <summary>
         /// A view over RE::BSGraphics::State::FRAME_STATE_1799. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct FRAME_STATE_1799 : IEquatable<FRAME_STATE_1799>
+        public readonly partial struct FRAME_STATE_1799 : IAddressable, IEquatable<FRAME_STATE_1799>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -1205,11 +1253,13 @@ namespace SkyrimForge.Game.BSGraphics
         /// <summary>
         /// A view over RE::BSGraphics::State::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct RUNTIME_DATA : IEquatable<RUNTIME_DATA>
+        public readonly partial struct RUNTIME_DATA : IAddressable, IEquatable<RUNTIME_DATA>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -1243,11 +1293,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::Texture. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Texture : IEquatable<Texture>
+    public readonly partial struct Texture : IAddressable, IEquatable<Texture>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1279,11 +1331,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::Texture3DTargetData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Texture3DTargetData : IEquatable<Texture3DTargetData>
+    public readonly partial struct Texture3DTargetData : IAddressable, IEquatable<Texture3DTargetData>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1345,11 +1399,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::TriShape. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct TriShape : IEquatable<TriShape>
+    public readonly partial struct TriShape : IAddressable, IEquatable<TriShape>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1418,11 +1474,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::VertexBuffer. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct VertexBuffer : IEquatable<VertexBuffer>
+    public readonly partial struct VertexBuffer : IAddressable, IEquatable<VertexBuffer>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1454,11 +1512,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::VertexDesc. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct VertexDesc : IEquatable<VertexDesc>
+    public readonly partial struct VertexDesc : IAddressable, IEquatable<VertexDesc>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1490,11 +1550,13 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::VertexShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct VertexShader : IEquatable<VertexShader>
+    public readonly partial struct VertexShader : IAddressable, IEquatable<VertexShader>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1534,11 +1596,13 @@ namespace SkyrimForge.Game.BSModelDB
         /// <summary>
         /// A view over RE::BSModelDB::DBTraits::ArgsType. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct ArgsType : IEquatable<ArgsType>
+        public readonly partial struct ArgsType : IAddressable, IEquatable<ArgsType>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -1582,6 +1646,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -1590,8 +1656,6 @@ namespace SkyrimForge.Game.BSResource
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public AsyncStream() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static AsyncStream FromAddress(nint address) => new AsyncStream(address);
 
@@ -1637,6 +1701,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -1645,8 +1711,6 @@ namespace SkyrimForge.Game.BSResource
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. Use BSResource.FileID.New(), which allocates one on the game's heap.", error: true)]
         public FileID() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static FileID FromAddress(nint address) => new FileID(address);
 
@@ -1675,6 +1739,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -1683,8 +1749,6 @@ namespace SkyrimForge.Game.BSResource
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. Use BSResource.ID.New(), which allocates one on the game's heap.", error: true)]
         public ID() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static ID FromAddress(nint address) => new ID(address);
 
@@ -1726,11 +1790,13 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::Info. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Info : IEquatable<Info>
+    public readonly partial struct Info : IAddressable, IEquatable<Info>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1762,11 +1828,13 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::Location. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Location : IEquatable<Location>
+    public readonly partial struct Location : IAddressable, IEquatable<Location>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1798,11 +1866,13 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::LocationTraverser. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct LocationTraverser : IEquatable<LocationTraverser>
+    public readonly partial struct LocationTraverser : IAddressable, IEquatable<LocationTraverser>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -1848,6 +1918,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -1856,8 +1928,6 @@ namespace SkyrimForge.Game.BSResource
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public Stream() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static Stream FromAddress(nint address) => new Stream(address);
 
@@ -1889,6 +1959,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -1897,8 +1969,6 @@ namespace SkyrimForge.Game.BSResource
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public StreamBase() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static StreamBase FromAddress(nint address) => new StreamBase(address);
 
@@ -1922,11 +1992,13 @@ namespace SkyrimForge.Game.BSResource
         /// <summary>
         /// A view over RE::BSResource::StreamBase::AE_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct AE_RUNTIME_DATA : IEquatable<AE_RUNTIME_DATA>
+        public readonly partial struct AE_RUNTIME_DATA : IAddressable, IEquatable<AE_RUNTIME_DATA>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -1970,6 +2042,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -1978,8 +2052,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. Use BSScript.Array_.New(), which allocates one on the game's heap.", error: true)]
         public Array_() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static Array_ FromAddress(nint address) => new Array_(address);
 
@@ -2011,6 +2083,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2019,8 +2093,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public CompiledScriptLoader() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static CompiledScriptLoader FromAddress(nint address) => new CompiledScriptLoader(address);
 
@@ -2052,6 +2124,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2060,8 +2134,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public ErrorLogger() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static ErrorLogger FromAddress(nint address) => new ErrorLogger(address);
 
@@ -2085,11 +2157,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ErrorLogger::PerThreadErrorCounts. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct PerThreadErrorCounts : IEquatable<PerThreadErrorCounts>
+        public readonly partial struct PerThreadErrorCounts : IAddressable, IEquatable<PerThreadErrorCounts>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -2142,11 +2216,13 @@ namespace SkyrimForge.Game.BSScript
     /// <summary>
     /// A view over RE::BSScript::IForEachScriptObjectFunctor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct IForEachScriptObjectFunctor : IEquatable<IForEachScriptObjectFunctor>
+    public readonly partial struct IForEachScriptObjectFunctor : IAddressable, IEquatable<IForEachScriptObjectFunctor>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -2178,11 +2254,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IFreezeQuery. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFreezeQuery : IEquatable<IFreezeQuery>
+    public readonly partial struct IFreezeQuery : IAddressable, IEquatable<IFreezeQuery>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -2220,6 +2298,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2228,8 +2308,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IFunction() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IFunction FromAddress(nint address) => new IFunction(address);
 
@@ -2274,11 +2352,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IFunctionArguments. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFunctionArguments : IEquatable<IFunctionArguments>
+    public readonly partial struct IFunctionArguments : IAddressable, IEquatable<IFunctionArguments>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -2316,6 +2396,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2324,8 +2406,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IHandleReaderWriter() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IHandleReaderWriter FromAddress(nint address) => new IHandleReaderWriter(address);
 
@@ -2362,6 +2442,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2370,8 +2452,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public ILoader() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static ILoader FromAddress(nint address) => new ILoader(address);
 
@@ -2408,6 +2488,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2416,8 +2498,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IMemoryPagePolicy() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IMemoryPagePolicy FromAddress(nint address) => new IMemoryPagePolicy(address);
 
@@ -2454,6 +2534,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2462,8 +2544,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IObjectHandlePolicy() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IObjectHandlePolicy FromAddress(nint address) => new IObjectHandlePolicy(address);
 
@@ -2500,6 +2580,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2508,8 +2590,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IObjectProcessor() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IObjectProcessor FromAddress(nint address) => new IObjectProcessor(address);
 
@@ -2546,6 +2626,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2554,8 +2636,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IProfilePolicy() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IProfilePolicy FromAddress(nint address) => new IProfilePolicy(address);
 
@@ -2592,6 +2672,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2600,8 +2682,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public ISavePatcherInterface() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static ISavePatcherInterface FromAddress(nint address) => new ISavePatcherInterface(address);
 
@@ -2638,6 +2718,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2646,8 +2728,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IStackCallbackFunctor() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IStackCallbackFunctor FromAddress(nint address) => new IStackCallbackFunctor(address);
 
@@ -2675,11 +2755,13 @@ namespace SkyrimForge.Game.BSScript
     /// <summary>
     /// A view over RE::BSScript::IStackCallbackSaveInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct IStackCallbackSaveInterface : IEquatable<IStackCallbackSaveInterface>
+    public readonly partial struct IStackCallbackSaveInterface : IAddressable, IEquatable<IStackCallbackSaveInterface>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -2717,6 +2799,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2725,8 +2809,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IStore() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IStore FromAddress(nint address) => new IStore(address);
 
@@ -2763,11 +2845,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::ITypeLinkedCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ITypeLinkedCallback : IEquatable<ITypeLinkedCallback>
+    public readonly partial struct ITypeLinkedCallback : IAddressable, IEquatable<ITypeLinkedCallback>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -2799,11 +2883,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IVMDebugInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IVMDebugInterface : IEquatable<IVMDebugInterface>
+    public readonly partial struct IVMDebugInterface : IAddressable, IEquatable<IVMDebugInterface>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -2835,11 +2921,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IVMObjectBindInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IVMObjectBindInterface : IEquatable<IVMObjectBindInterface>
+    public readonly partial struct IVMObjectBindInterface : IAddressable, IEquatable<IVMObjectBindInterface>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -2871,11 +2959,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IVMSaveLoadInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IVMSaveLoadInterface : IEquatable<IVMSaveLoadInterface>
+    public readonly partial struct IVMSaveLoadInterface : IAddressable, IEquatable<IVMSaveLoadInterface>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -2913,6 +3003,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2921,8 +3013,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IVirtualMachine() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IVirtualMachine FromAddress(nint address) => new IVirtualMachine(address);
 
@@ -2962,6 +3052,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -2970,8 +3062,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public LinkerProcessor() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static LinkerProcessor FromAddress(nint address) => new LinkerProcessor(address);
 
@@ -2997,11 +3087,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::ObjectBindPolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ObjectBindPolicy : IEquatable<ObjectBindPolicy>
+    public readonly partial struct ObjectBindPolicy : IAddressable, IEquatable<ObjectBindPolicy>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3039,6 +3131,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -3047,8 +3141,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. Use BSScript.ObjectTypeInfo.New(), which allocates one on the game's heap.", error: true)]
         public ObjectTypeInfo() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static ObjectTypeInfo FromAddress(nint address) => new ObjectTypeInfo(address);
 
@@ -3075,11 +3167,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::GlobalFuncInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct GlobalFuncInfo : IEquatable<GlobalFuncInfo>
+        public readonly partial struct GlobalFuncInfo : IAddressable, IEquatable<GlobalFuncInfo>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3113,11 +3207,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::InitialValueInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct InitialValueInfo : IEquatable<InitialValueInfo>
+        public readonly partial struct InitialValueInfo : IAddressable, IEquatable<InitialValueInfo>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3160,11 +3256,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::MemberFuncInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct MemberFuncInfo : IEquatable<MemberFuncInfo>
+        public readonly partial struct MemberFuncInfo : IAddressable, IEquatable<MemberFuncInfo>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3198,11 +3296,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::NamedStateInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct NamedStateInfo : IEquatable<NamedStateInfo>
+        public readonly partial struct NamedStateInfo : IAddressable, IEquatable<NamedStateInfo>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3236,11 +3336,13 @@ namespace SkyrimForge.Game.BSScript
             /// A view over RE::BSScript::ObjectTypeInfo::NamedStateInfo::Func. It stores only the address, so it is valid until the game frees the object.
             /// Its members are extensions.
             /// </summary>
-            public readonly partial struct Func : IEquatable<Func>
+            public readonly partial struct Func : IAddressable, IEquatable<Func>
             {
                 private readonly nint address;
 
                 internal nint Address => Addresses.Check(address);
+
+                nint IAddressable.Address => Address;
 
                 /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
                 public bool Exists => Addresses.CouldBeAddress(address);
@@ -3276,11 +3378,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::PropertyInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct PropertyInfo : IEquatable<PropertyInfo>
+        public readonly partial struct PropertyInfo : IAddressable, IEquatable<PropertyInfo>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3315,11 +3419,13 @@ namespace SkyrimForge.Game.BSScript
         /// A view over RE::BSScript::ObjectTypeInfo::UnlinkedNativeFunction. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct UnlinkedNativeFunction : IEquatable<UnlinkedNativeFunction>
+        public readonly partial struct UnlinkedNativeFunction : IAddressable, IEquatable<UnlinkedNativeFunction>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3353,11 +3459,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::UserFlagInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct UserFlagInfo : IEquatable<UserFlagInfo>
+        public readonly partial struct UserFlagInfo : IAddressable, IEquatable<UserFlagInfo>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3391,11 +3499,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::VariableInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct VariableInfo : IEquatable<VariableInfo>
+        public readonly partial struct VariableInfo : IAddressable, IEquatable<VariableInfo>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3429,11 +3539,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::Object. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Object_ : IEquatable<Object_>
+    public readonly partial struct Object_ : IAddressable, IEquatable<Object_>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3465,11 +3577,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::PropertyTypeInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct PropertyTypeInfo : IEquatable<PropertyTypeInfo>
+    public readonly partial struct PropertyTypeInfo : IAddressable, IEquatable<PropertyTypeInfo>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3501,11 +3615,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::ReadableStringTable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ReadableStringTable : IEquatable<ReadableStringTable>
+    public readonly partial struct ReadableStringTable : IAddressable, IEquatable<ReadableStringTable>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3538,11 +3654,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ReadableStringTable::StringEntry. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct StringEntry : IEquatable<StringEntry>
+        public readonly partial struct StringEntry : IAddressable, IEquatable<StringEntry>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3584,6 +3702,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -3592,8 +3712,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public SimpleAllocMemoryPagePolicy() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static SimpleAllocMemoryPagePolicy FromAddress(nint address) => new SimpleAllocMemoryPagePolicy(address);
 
@@ -3625,6 +3743,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -3633,8 +3753,6 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. Use BSScript.Stack.New(), which allocates one on the game's heap.", error: true)]
         public Stack() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static Stack FromAddress(nint address) => new Stack(address);
 
@@ -3669,11 +3787,13 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::Stack::MemoryPageData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct MemoryPageData : IEquatable<MemoryPageData>
+        public readonly partial struct MemoryPageData : IAddressable, IEquatable<MemoryPageData>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -3729,11 +3849,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::StackFrame. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct StackFrame : IEquatable<StackFrame>
+    public readonly partial struct StackFrame : IAddressable, IEquatable<StackFrame>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3765,11 +3887,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::StringChunk. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct StringChunk : IEquatable<StringChunk>
+    public readonly partial struct StringChunk : IAddressable, IEquatable<StringChunk>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3808,11 +3932,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::TypeInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct TypeInfo : IEquatable<TypeInfo>
+    public readonly partial struct TypeInfo : IAddressable, IEquatable<TypeInfo>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3863,11 +3989,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::Variable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Variable : IEquatable<Variable>
+    public readonly partial struct Variable : IAddressable, IEquatable<Variable>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3899,11 +4027,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::WritableStringArray. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct WritableStringArray : IEquatable<WritableStringArray>
+    public readonly partial struct WritableStringArray : IAddressable, IEquatable<WritableStringArray>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3935,11 +4065,13 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::WritableStringTable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct WritableStringTable : IEquatable<WritableStringTable>
+    public readonly partial struct WritableStringTable : IAddressable, IEquatable<WritableStringTable>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -3975,11 +4107,13 @@ namespace SkyrimForge.Game.BSScript
 namespace SkyrimForge.Game.BSScript.ByteCode
 {
     /// <summary>A view over RE::BSScript::ByteCode::Argument. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Argument : IEquatable<Argument>
+    public readonly partial struct Argument : IAddressable, IEquatable<Argument>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4026,11 +4160,13 @@ namespace SkyrimForge.Game.BSScript.ByteCode
         /// A view over RE::BSScript::ByteCode::Argument::Value. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// It is a union: one member is live at a time, and its owner states which.
         /// </summary>
-        public readonly partial struct Value : IEquatable<Value>
+        public readonly partial struct Value : IAddressable, IEquatable<Value>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -4070,11 +4206,13 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// <summary>
     /// A view over RE::BSScript::Internal::AttachedScript. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct AttachedScript : IEquatable<AttachedScript>
+    public readonly partial struct AttachedScript : IAddressable, IEquatable<AttachedScript>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4112,6 +4250,8 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -4120,8 +4260,6 @@ namespace SkyrimForge.Game.BSScript.Internal
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public CodeTasklet() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static CodeTasklet FromAddress(nint address) => new CodeTasklet(address);
 
@@ -4164,11 +4302,13 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// <summary>
     /// A view over RE::BSScript::Internal::FunctionMessage. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct FunctionMessage : IEquatable<FunctionMessage>
+    public readonly partial struct FunctionMessage : IAddressable, IEquatable<FunctionMessage>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4217,6 +4357,8 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -4225,8 +4367,6 @@ namespace SkyrimForge.Game.BSScript.Internal
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IFuncCallQuery() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IFuncCallQuery FromAddress(nint address) => new IFuncCallQuery(address);
 
@@ -4262,11 +4402,13 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// <summary>
     /// A view over RE::BSScript::Internal::SuspendedStack. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct SuspendedStack : IEquatable<SuspendedStack>
+    public readonly partial struct SuspendedStack : IAddressable, IEquatable<SuspendedStack>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4306,6 +4448,8 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -4314,8 +4458,6 @@ namespace SkyrimForge.Game.BSScript.Internal
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. Use GameTarget.PapyrusVirtualMachine, which returns the instance the game creates.", error: true)]
         public VirtualMachine() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static VirtualMachine FromAddress(nint address) => new VirtualMachine(address);
 
@@ -4354,11 +4496,13 @@ namespace SkyrimForge.Game.BSScript.Internal
         /// A view over RE::BSScript::Internal::VirtualMachine::QueuedUnbindRefs. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct QueuedUnbindRefs : IEquatable<QueuedUnbindRefs>
+        public readonly partial struct QueuedUnbindRefs : IAddressable, IEquatable<QueuedUnbindRefs>
         {
             private readonly nint address;
 
             internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
 
             /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
             public bool Exists => Addresses.CouldBeAddress(address);
@@ -4398,11 +4542,13 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
     /// <summary>
     /// A view over RE::BSScript::UnlinkedTypes::Function. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct Function : IEquatable<Function>
+    public readonly partial struct Function : IAddressable, IEquatable<Function>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4436,11 +4582,13 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
     /// <summary>
     /// A view over RE::BSScript::UnlinkedTypes::FunctionDebugInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct FunctionDebugInfo : IEquatable<FunctionDebugInfo>
+    public readonly partial struct FunctionDebugInfo : IAddressable, IEquatable<FunctionDebugInfo>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4474,11 +4622,13 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
     /// <summary>
     /// A view over RE::BSScript::UnlinkedTypes::InstructionStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct InstructionStream : IEquatable<InstructionStream>
+    public readonly partial struct InstructionStream : IAddressable, IEquatable<InstructionStream>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4510,11 +4660,13 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
     }
 
     /// <summary>A view over RE::BSScript::UnlinkedTypes::Object. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Object_ : IEquatable<Object_>
+    public readonly partial struct Object_ : IAddressable, IEquatable<Object_>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4548,11 +4700,13 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
     /// <summary>
     /// A view over RE::BSScript::UnlinkedTypes::Property. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct Property : IEquatable<Property>
+    public readonly partial struct Property : IAddressable, IEquatable<Property>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4590,11 +4744,13 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
     /// <summary>
     /// A view over RE::BSSmallBlockAllocatorUtil::BlockPage. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct BlockPage : IEquatable<BlockPage>
+    public readonly partial struct BlockPage : IAddressable, IEquatable<BlockPage>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4628,11 +4784,13 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
     /// <summary>
     /// A view over RE::BSSmallBlockAllocatorUtil::FreeBlock. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct FreeBlock : IEquatable<FreeBlock>
+    public readonly partial struct FreeBlock : IAddressable, IEquatable<FreeBlock>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4678,6 +4836,8 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -4686,8 +4846,6 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. Use BSSmallBlockAllocatorUtil.Pool.New(), which allocates one on the game's heap.", error: true)]
         public Pool() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static Pool FromAddress(nint address) => new Pool(address);
 
@@ -4744,11 +4902,13 @@ namespace SkyrimForge.Game.ColorUtil
 namespace SkyrimForge.Game.CompactingStore
 {
     /// <summary>A view over RE::CompactingStore::BlockHeader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct BlockHeader : IEquatable<BlockHeader>
+    public readonly partial struct BlockHeader : IAddressable, IEquatable<BlockHeader>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4780,11 +4940,13 @@ namespace SkyrimForge.Game.CompactingStore
     }
 
     /// <summary>A view over RE::CompactingStore::FreeBlock. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct FreeBlock : IEquatable<FreeBlock>
+    public readonly partial struct FreeBlock : IAddressable, IEquatable<FreeBlock>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4822,6 +4984,8 @@ namespace SkyrimForge.Game.CompactingStore
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -4830,8 +4994,6 @@ namespace SkyrimForge.Game.CompactingStore
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public Store() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static Store FromAddress(nint address) => new Store(address);
 
@@ -4857,11 +5019,13 @@ namespace SkyrimForge.Game.CompactingStore
     }
 
     /// <summary>A view over RE::CompactingStore::StoreBlock. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct StoreBlock : IEquatable<StoreBlock>
+    public readonly partial struct StoreBlock : IAddressable, IEquatable<StoreBlock>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -4905,6 +5069,8 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -4913,8 +5079,6 @@ namespace SkyrimForge.Game.CraftingSubMenus
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public CraftingSubMenu() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static CraftingSubMenu FromAddress(nint address) => new CraftingSubMenu(address);
 
@@ -5034,11 +5198,13 @@ namespace SkyrimForge.Game.MagicSystem
 namespace SkyrimForge.Game.Movement
 {
     /// <summary>A view over RE::Movement::MaxSpeeds. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct MaxSpeeds : IEquatable<MaxSpeeds>
+    public readonly partial struct MaxSpeeds : IAddressable, IEquatable<MaxSpeeds>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5070,11 +5236,13 @@ namespace SkyrimForge.Game.Movement
     }
 
     /// <summary>A view over RE::Movement::TypeData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct TypeData : IEquatable<TypeData>
+    public readonly partial struct TypeData : IAddressable, IEquatable<TypeData>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5118,6 +5286,8 @@ namespace SkyrimForge.Game.REFREventCallbacks
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -5126,8 +5296,6 @@ namespace SkyrimForge.Game.REFREventCallbacks
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public IEventCallback() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static IEventCallback FromAddress(nint address) => new IEventCallback(address);
 
@@ -5165,6 +5333,8 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -5173,8 +5343,6 @@ namespace SkyrimForge.Game.SkyrimScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public BaseHandleReaderWriter() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static BaseHandleReaderWriter FromAddress(nint address) => new BaseHandleReaderWriter(address);
 
@@ -5200,11 +5368,13 @@ namespace SkyrimForge.Game.SkyrimScript
     }
 
     /// <summary>A view over RE::SkyrimScript::FragmentSystem. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct FragmentSystem : IEquatable<FragmentSystem>
+    public readonly partial struct FragmentSystem : IAddressable, IEquatable<FragmentSystem>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5242,6 +5412,8 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -5250,8 +5422,6 @@ namespace SkyrimForge.Game.SkyrimScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public HandlePolicy() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static HandlePolicy FromAddress(nint address) => new HandlePolicy(address);
 
@@ -5291,6 +5461,8 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -5299,8 +5471,6 @@ namespace SkyrimForge.Game.SkyrimScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public Logger() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static Logger FromAddress(nint address) => new Logger(address);
 
@@ -5326,11 +5496,13 @@ namespace SkyrimForge.Game.SkyrimScript
     }
 
     /// <summary>A view over RE::SkyrimScript::ObjectBindPolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ObjectBindPolicy : IEquatable<ObjectBindPolicy>
+    public readonly partial struct ObjectBindPolicy : IAddressable, IEquatable<ObjectBindPolicy>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5371,6 +5543,8 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -5379,8 +5553,6 @@ namespace SkyrimForge.Game.SkyrimScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public Profiler() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static Profiler FromAddress(nint address) => new Profiler(address);
 
@@ -5414,6 +5586,8 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -5422,8 +5596,6 @@ namespace SkyrimForge.Game.SkyrimScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public SaveFileHandleReaderWriter() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static SaveFileHandleReaderWriter FromAddress(nint address) => new SaveFileHandleReaderWriter(address);
 
@@ -5458,6 +5630,8 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -5466,8 +5640,6 @@ namespace SkyrimForge.Game.SkyrimScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public SavePatcher() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static SavePatcher FromAddress(nint address) => new SavePatcher(address);
 
@@ -5499,6 +5671,8 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal nint Address => Addresses.Check(address);
 
+        nint IAddressable.Address => Address;
+
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
 
@@ -5507,8 +5681,6 @@ namespace SkyrimForge.Game.SkyrimScript
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
         [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
         public Store() => address = 0;
-
-        nint IAddressable.Address => Address;
 
         internal static Store FromAddress(nint address) => new Store(address);
 
@@ -5544,11 +5716,13 @@ namespace SkyrimForge.Game.SkyrimScript
 namespace SkyrimForge.Game.W32
 {
     /// <summary>A view over REX::W32::CRITICAL_SECTION. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct CRITICAL_SECTION : IEquatable<CRITICAL_SECTION>
+    public readonly partial struct CRITICAL_SECTION : IAddressable, IEquatable<CRITICAL_SECTION>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5580,11 +5754,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::D3DXMatrix. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct D3DXMatrix : IEquatable<D3DXMatrix>
+    public readonly partial struct D3DXMatrix : IAddressable, IEquatable<D3DXMatrix>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5616,11 +5792,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::D3D_SHADER_MACRO. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct D3D_SHADER_MACRO : IEquatable<D3D_SHADER_MACRO>
+    public readonly partial struct D3D_SHADER_MACRO : IAddressable, IEquatable<D3D_SHADER_MACRO>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5652,11 +5830,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::DIMOUSESTATE2. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DIMOUSESTATE2 : IEquatable<DIMOUSESTATE2>
+    public readonly partial struct DIMOUSESTATE2 : IAddressable, IEquatable<DIMOUSESTATE2>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5688,11 +5868,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::DXGI_MODE_SCALING. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DXGI_MODE_SCALING : IEquatable<DXGI_MODE_SCALING>
+    public readonly partial struct DXGI_MODE_SCALING : IAddressable, IEquatable<DXGI_MODE_SCALING>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5724,11 +5906,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::DXGI_MODE_SCANLINE_ORDER. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DXGI_MODE_SCANLINE_ORDER : IEquatable<DXGI_MODE_SCANLINE_ORDER>
+    public readonly partial struct DXGI_MODE_SCANLINE_ORDER : IAddressable, IEquatable<DXGI_MODE_SCANLINE_ORDER>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5760,11 +5944,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::DXGI_RATIONAL. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DXGI_RATIONAL : IEquatable<DXGI_RATIONAL>
+    public readonly partial struct DXGI_RATIONAL : IAddressable, IEquatable<DXGI_RATIONAL>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5796,11 +5982,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::GUID. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct GUID : IEquatable<GUID>
+    public readonly partial struct GUID : IAddressable, IEquatable<GUID>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5832,11 +6020,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::HINSTANCE__. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct HINSTANCE__ : IEquatable<HINSTANCE__>
+    public readonly partial struct HINSTANCE__ : IAddressable, IEquatable<HINSTANCE__>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5868,11 +6058,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::HWND__. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct HWND__ : IEquatable<HWND__>
+    public readonly partial struct HWND__ : IAddressable, IEquatable<HWND__>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5904,11 +6096,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11Buffer. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Buffer : IEquatable<ID3D11Buffer>
+    public readonly partial struct ID3D11Buffer : IAddressable, IEquatable<ID3D11Buffer>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5940,11 +6134,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11ComputeShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11ComputeShader : IEquatable<ID3D11ComputeShader>
+    public readonly partial struct ID3D11ComputeShader : IAddressable, IEquatable<ID3D11ComputeShader>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -5976,11 +6172,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11Device. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Device : IEquatable<ID3D11Device>
+    public readonly partial struct ID3D11Device : IAddressable, IEquatable<ID3D11Device>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6012,11 +6210,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11DeviceContext. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11DeviceContext : IEquatable<ID3D11DeviceContext>
+    public readonly partial struct ID3D11DeviceContext : IAddressable, IEquatable<ID3D11DeviceContext>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6048,11 +6248,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11PixelShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11PixelShader : IEquatable<ID3D11PixelShader>
+    public readonly partial struct ID3D11PixelShader : IAddressable, IEquatable<ID3D11PixelShader>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6084,11 +6286,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11RenderTargetView. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11RenderTargetView : IEquatable<ID3D11RenderTargetView>
+    public readonly partial struct ID3D11RenderTargetView : IAddressable, IEquatable<ID3D11RenderTargetView>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6120,11 +6324,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11RenderTargetView1. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11RenderTargetView1 : IEquatable<ID3D11RenderTargetView1>
+    public readonly partial struct ID3D11RenderTargetView1 : IAddressable, IEquatable<ID3D11RenderTargetView1>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6156,11 +6362,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11Resource. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Resource : IEquatable<ID3D11Resource>
+    public readonly partial struct ID3D11Resource : IAddressable, IEquatable<ID3D11Resource>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6192,11 +6400,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11ShaderResourceView. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11ShaderResourceView : IEquatable<ID3D11ShaderResourceView>
+    public readonly partial struct ID3D11ShaderResourceView : IAddressable, IEquatable<ID3D11ShaderResourceView>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6228,11 +6438,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11ShaderResourceView1. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11ShaderResourceView1 : IEquatable<ID3D11ShaderResourceView1>
+    public readonly partial struct ID3D11ShaderResourceView1 : IAddressable, IEquatable<ID3D11ShaderResourceView1>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6264,11 +6476,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11Texture2D. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Texture2D : IEquatable<ID3D11Texture2D>
+    public readonly partial struct ID3D11Texture2D : IAddressable, IEquatable<ID3D11Texture2D>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6300,11 +6514,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11UnorderedAccessView. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11UnorderedAccessView : IEquatable<ID3D11UnorderedAccessView>
+    public readonly partial struct ID3D11UnorderedAccessView : IAddressable, IEquatable<ID3D11UnorderedAccessView>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6336,11 +6552,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::ID3D11VertexShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11VertexShader : IEquatable<ID3D11VertexShader>
+    public readonly partial struct ID3D11VertexShader : IAddressable, IEquatable<ID3D11VertexShader>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6372,11 +6590,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::IDXGISwapChain. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IDXGISwapChain : IEquatable<IDXGISwapChain>
+    public readonly partial struct IDXGISwapChain : IAddressable, IEquatable<IDXGISwapChain>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6408,11 +6628,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::IDirectInput8A. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IDirectInput8A : IEquatable<IDirectInput8A>
+    public readonly partial struct IDirectInput8A : IAddressable, IEquatable<IDirectInput8A>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6444,11 +6666,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::IDirectInputDevice8A. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IDirectInputDevice8A : IEquatable<IDirectInputDevice8A>
+    public readonly partial struct IDirectInputDevice8A : IAddressable, IEquatable<IDirectInputDevice8A>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);
@@ -6480,11 +6704,13 @@ namespace SkyrimForge.Game.W32
     }
 
     /// <summary>A view over REX::W32::XMFLOAT4X4. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct XMFLOAT4X4 : IEquatable<XMFLOAT4X4>
+    public readonly partial struct XMFLOAT4X4 : IAddressable, IEquatable<XMFLOAT4X4>
     {
         private readonly nint address;
 
         internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
 
         /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
         public bool Exists => Addresses.CouldBeAddress(address);

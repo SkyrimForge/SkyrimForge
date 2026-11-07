@@ -27869,7 +27869,7 @@ extern "C" __declspec(dllexport) float SF_TESHavokUtilities_GetDamageForImpact(f
 extern "C" __declspec(dllexport) float SF_TESHavokUtilities_ScaleGameplayImpulseForce(float a0, RE::bhkRigidBody* a1, bool a2) { return RE::TESHavokUtilities::ScaleGameplayImpulseForce(a0, a1, a2); }
 extern "C" __declspec(dllexport) RE::IUIMessageData* SF_UIMessageDataFactory_Create(const char* a0) { return RE::UIMessageDataFactory::Create(RE::BSFixedString(a0)); }
 
-// Checked downcasts: skyrim_cast returns null unless the form is the target type.
+// Casts from RE::TESForm. skyrim_cast returns null unless the object is the target type or derives from it.
 extern "C" __declspec(dllexport) RE::Actor* SF_Cast_Actor(RE::TESForm* self) { return skyrim_cast<RE::Actor*>(self); }
 extern "C" __declspec(dllexport) RE::ActorValueInfo* SF_Cast_ActorValueInfo(RE::TESForm* self) { return skyrim_cast<RE::ActorValueInfo*>(self); }
 extern "C" __declspec(dllexport) RE::AlchemyItem* SF_Cast_AlchemyItem(RE::TESForm* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
@@ -28069,7 +28069,7 @@ extern "C" __declspec(dllexport) RE::hkpRayCollidableFilter* SF_Cast_hkpRayColli
 extern "C" __declspec(dllexport) RE::hkpRayShapeCollectionFilter* SF_Cast_hkpRayShapeCollectionFilter(RE::TESForm* self) { return skyrim_cast<RE::hkpRayShapeCollectionFilter*>(self); }
 extern "C" __declspec(dllexport) RE::hkpShapeCollectionFilter* SF_Cast_hkpShapeCollectionFilter(RE::TESForm* self) { return skyrim_cast<RE::hkpShapeCollectionFilter*>(self); }
 
-// Checked downcasts: skyrim_cast returns null unless the extra data is the target type.
+// Casts from RE::BSExtraData. skyrim_cast returns null unless the object is the target type or derives from it.
 extern "C" __declspec(dllexport) RE::ExtraAction* SF_ExtraCast_ExtraAction(RE::BSExtraData* self) { return skyrim_cast<RE::ExtraAction*>(self); }
 extern "C" __declspec(dllexport) RE::ExtraActivateLoopSound* SF_ExtraCast_ExtraActivateLoopSound(RE::BSExtraData* self) { return skyrim_cast<RE::ExtraActivateLoopSound*>(self); }
 extern "C" __declspec(dllexport) RE::ExtraActivateRef* SF_ExtraCast_ExtraActivateRef(RE::BSExtraData* self) { return skyrim_cast<RE::ExtraActivateRef*>(self); }
@@ -28238,7 +28238,7 @@ extern "C" __declspec(dllexport) RE::MultiBoundMarkerData* SF_ExtraCast_MultiBou
 extern "C" __declspec(dllexport) RE::NonActorMagicCaster* SF_ExtraCast_NonActorMagicCaster(RE::BSExtraData* self) { return skyrim_cast<RE::NonActorMagicCaster*>(self); }
 extern "C" __declspec(dllexport) RE::NonActorMagicTarget* SF_ExtraCast_NonActorMagicTarget(RE::BSExtraData* self) { return skyrim_cast<RE::NonActorMagicTarget*>(self); }
 
-// Checked downcasts: skyrim_cast returns null unless the menu is the target type.
+// Casts from RE::IMenu. skyrim_cast returns null unless the object is the target type or derives from it.
 extern "C" __declspec(dllexport) RE::BarterMenu* SF_MenuCast_BarterMenu(RE::IMenu* self) { return skyrim_cast<RE::BarterMenu*>(self); }
 extern "C" __declspec(dllexport) RE::BookMenu* SF_MenuCast_BookMenu(RE::IMenu* self) { return skyrim_cast<RE::BookMenu*>(self); }
 extern "C" __declspec(dllexport) RE::CalibrationOptionMenu* SF_MenuCast_CalibrationOptionMenu(RE::IMenu* self) { return skyrim_cast<RE::CalibrationOptionMenu*>(self); }
@@ -28277,20 +28277,572 @@ extern "C" __declspec(dllexport) RE::TutorialMenu* SF_MenuCast_TutorialMenu(RE::
 extern "C" __declspec(dllexport) RE::TweenMenu* SF_MenuCast_TweenMenu(RE::IMenu* self) { return skyrim_cast<RE::TweenMenu*>(self); }
 extern "C" __declspec(dllexport) RE::WSActivateRollover* SF_MenuCast_WSActivateRollover(RE::IMenu* self) { return skyrim_cast<RE::WSActivateRollover*>(self); }
 
-// Checked downcasts: skyrim_cast returns null unless the package data is the target type.
+// Casts from RE::TESPackageData. skyrim_cast returns null unless the object is the target type or derives from it.
 extern "C" __declspec(dllexport) RE::TESCustomPackageData* SF_PackageDataCast_TESCustomPackageData(RE::TESPackageData* self) { return skyrim_cast<RE::TESCustomPackageData*>(self); }
 
-// Checked downcasts: skyrim_cast returns null unless the scene action is the target type.
+// Casts from RE::BGSSceneAction. skyrim_cast returns null unless the object is the target type or derives from it.
 extern "C" __declspec(dllexport) RE::BGSSceneActionDialogue* SF_SceneActionCast_BGSSceneActionDialogue(RE::BGSSceneAction* self) { return skyrim_cast<RE::BGSSceneActionDialogue*>(self); }
 extern "C" __declspec(dllexport) RE::BGSSceneActionPackage* SF_SceneActionCast_BGSSceneActionPackage(RE::BGSSceneAction* self) { return skyrim_cast<RE::BGSSceneActionPackage*>(self); }
 extern "C" __declspec(dllexport) RE::BGSSceneActionTimer* SF_SceneActionCast_BGSSceneActionTimer(RE::BGSSceneAction* self) { return skyrim_cast<RE::BGSSceneActionTimer*>(self); }
 
-// Checked downcasts: skyrim_cast returns null unless the Havok world object is the target type.
+// Casts from RE::hkpWorldObject. skyrim_cast returns null unless the object is the target type or derives from it.
 extern "C" __declspec(dllexport) RE::hkpEntity* SF_WorldObjectCast_hkpEntity(RE::hkpWorldObject* self) { return skyrim_cast<RE::hkpEntity*>(self); }
 extern "C" __declspec(dllexport) RE::hkpPhantom* SF_WorldObjectCast_hkpPhantom(RE::hkpWorldObject* self) { return skyrim_cast<RE::hkpPhantom*>(self); }
 extern "C" __declspec(dllexport) RE::hkpRigidBody* SF_WorldObjectCast_hkpRigidBody(RE::hkpWorldObject* self) { return skyrim_cast<RE::hkpRigidBody*>(self); }
 extern "C" __declspec(dllexport) RE::hkpShapePhantom* SF_WorldObjectCast_hkpShapePhantom(RE::hkpWorldObject* self) { return skyrim_cast<RE::hkpShapePhantom*>(self); }
 extern "C" __declspec(dllexport) RE::hkpSimpleShapePhantom* SF_WorldObjectCast_hkpSimpleShapePhantom(RE::hkpWorldObject* self) { return skyrim_cast<RE::hkpSimpleShapePhantom*>(self); }
+
+// Casts from RE::ActionInput. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSActionData* SF_ActionInputCast_BGSActionData(RE::ActionInput* self) { return skyrim_cast<RE::BGSActionData*>(self); }
+
+// Casts from RE::ActiveEffect. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::AbsorbEffect* SF_ActiveEffectCast_AbsorbEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::AbsorbEffect*>(self); }
+extern "C" __declspec(dllexport) RE::AccumulatingValueModifierEffect* SF_ActiveEffectCast_AccumulatingValueModifierEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::AccumulatingValueModifierEffect*>(self); }
+extern "C" __declspec(dllexport) RE::BanishEffect* SF_ActiveEffectCast_BanishEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::BanishEffect*>(self); }
+extern "C" __declspec(dllexport) RE::BoundItemEffect* SF_ActiveEffectCast_BoundItemEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::BoundItemEffect*>(self); }
+extern "C" __declspec(dllexport) RE::CalmEffect* SF_ActiveEffectCast_CalmEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::CalmEffect*>(self); }
+extern "C" __declspec(dllexport) RE::CloakEffect* SF_ActiveEffectCast_CloakEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::CloakEffect*>(self); }
+extern "C" __declspec(dllexport) RE::CommandEffect* SF_ActiveEffectCast_CommandEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::CommandEffect*>(self); }
+extern "C" __declspec(dllexport) RE::CommandSummonedEffect* SF_ActiveEffectCast_CommandSummonedEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::CommandSummonedEffect*>(self); }
+extern "C" __declspec(dllexport) RE::ConcussionEffect* SF_ActiveEffectCast_ConcussionEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::ConcussionEffect*>(self); }
+extern "C" __declspec(dllexport) RE::CureEffect* SF_ActiveEffectCast_CureEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::CureEffect*>(self); }
+extern "C" __declspec(dllexport) RE::DarknessEffect* SF_ActiveEffectCast_DarknessEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::DarknessEffect*>(self); }
+extern "C" __declspec(dllexport) RE::DemoralizeEffect* SF_ActiveEffectCast_DemoralizeEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::DemoralizeEffect*>(self); }
+extern "C" __declspec(dllexport) RE::DetectLifeEffect* SF_ActiveEffectCast_DetectLifeEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::DetectLifeEffect*>(self); }
+extern "C" __declspec(dllexport) RE::DisarmEffect* SF_ActiveEffectCast_DisarmEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::DisarmEffect*>(self); }
+extern "C" __declspec(dllexport) RE::DisguiseEffect* SF_ActiveEffectCast_DisguiseEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::DisguiseEffect*>(self); }
+extern "C" __declspec(dllexport) RE::DispelEffect* SF_ActiveEffectCast_DispelEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::DispelEffect*>(self); }
+extern "C" __declspec(dllexport) RE::DualValueModifierEffect* SF_ActiveEffectCast_DualValueModifierEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::DualValueModifierEffect*>(self); }
+extern "C" __declspec(dllexport) RE::EnhanceWeaponEffect* SF_ActiveEffectCast_EnhanceWeaponEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::EnhanceWeaponEffect*>(self); }
+extern "C" __declspec(dllexport) RE::EtherealizationEffect* SF_ActiveEffectCast_EtherealizationEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::EtherealizationEffect*>(self); }
+extern "C" __declspec(dllexport) RE::FrenzyEffect* SF_ActiveEffectCast_FrenzyEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::FrenzyEffect*>(self); }
+extern "C" __declspec(dllexport) RE::GrabActorEffect* SF_ActiveEffectCast_GrabActorEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::GrabActorEffect*>(self); }
+extern "C" __declspec(dllexport) RE::GuideEffect* SF_ActiveEffectCast_GuideEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::GuideEffect*>(self); }
+extern "C" __declspec(dllexport) RE::InvisibilityEffect* SF_ActiveEffectCast_InvisibilityEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::InvisibilityEffect*>(self); }
+extern "C" __declspec(dllexport) RE::LightEffect* SF_ActiveEffectCast_LightEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::LightEffect*>(self); }
+extern "C" __declspec(dllexport) RE::LockEffect* SF_ActiveEffectCast_LockEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::LockEffect*>(self); }
+extern "C" __declspec(dllexport) RE::NightEyeEffect* SF_ActiveEffectCast_NightEyeEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::NightEyeEffect*>(self); }
+extern "C" __declspec(dllexport) RE::OpenEffect* SF_ActiveEffectCast_OpenEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::OpenEffect*>(self); }
+extern "C" __declspec(dllexport) RE::ParalysisEffect* SF_ActiveEffectCast_ParalysisEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::ParalysisEffect*>(self); }
+extern "C" __declspec(dllexport) RE::PeakValueModifierEffect* SF_ActiveEffectCast_PeakValueModifierEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::PeakValueModifierEffect*>(self); }
+extern "C" __declspec(dllexport) RE::RallyEffect* SF_ActiveEffectCast_RallyEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::RallyEffect*>(self); }
+extern "C" __declspec(dllexport) RE::ReanimateEffect* SF_ActiveEffectCast_ReanimateEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::ReanimateEffect*>(self); }
+extern "C" __declspec(dllexport) RE::ScriptEffect* SF_ActiveEffectCast_ScriptEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::ScriptEffect*>(self); }
+extern "C" __declspec(dllexport) RE::ScriptedRefEffect* SF_ActiveEffectCast_ScriptedRefEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::ScriptedRefEffect*>(self); }
+extern "C" __declspec(dllexport) RE::SlowTimeEffect* SF_ActiveEffectCast_SlowTimeEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::SlowTimeEffect*>(self); }
+extern "C" __declspec(dllexport) RE::SoulTrapEffect* SF_ActiveEffectCast_SoulTrapEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::SoulTrapEffect*>(self); }
+extern "C" __declspec(dllexport) RE::SpawnHazardEffect* SF_ActiveEffectCast_SpawnHazardEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::SpawnHazardEffect*>(self); }
+extern "C" __declspec(dllexport) RE::StaggerEffect* SF_ActiveEffectCast_StaggerEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::StaggerEffect*>(self); }
+extern "C" __declspec(dllexport) RE::SummonCreatureEffect* SF_ActiveEffectCast_SummonCreatureEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::SummonCreatureEffect*>(self); }
+extern "C" __declspec(dllexport) RE::TargetValueModifierEffect* SF_ActiveEffectCast_TargetValueModifierEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::TargetValueModifierEffect*>(self); }
+extern "C" __declspec(dllexport) RE::TelekinesisEffect* SF_ActiveEffectCast_TelekinesisEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::TelekinesisEffect*>(self); }
+extern "C" __declspec(dllexport) RE::TurnUndeadEffect* SF_ActiveEffectCast_TurnUndeadEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::TurnUndeadEffect*>(self); }
+extern "C" __declspec(dllexport) RE::ValueAndConditionsEffect* SF_ActiveEffectCast_ValueAndConditionsEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::ValueAndConditionsEffect*>(self); }
+extern "C" __declspec(dllexport) RE::ValueModifierEffect* SF_ActiveEffectCast_ValueModifierEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::ValueModifierEffect*>(self); }
+extern "C" __declspec(dllexport) RE::VampireLordEffect* SF_ActiveEffectCast_VampireLordEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::VampireLordEffect*>(self); }
+extern "C" __declspec(dllexport) RE::WerewolfEffect* SF_ActiveEffectCast_WerewolfEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::WerewolfEffect*>(self); }
+extern "C" __declspec(dllexport) RE::WerewolfFeedEffect* SF_ActiveEffectCast_WerewolfFeedEffect(RE::ActiveEffect* self) { return skyrim_cast<RE::WerewolfFeedEffect*>(self); }
+
+// Casts from RE::ActorValueOwner. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::Actor* SF_ActorValueOwnerCast_Actor(RE::ActorValueOwner* self) { return skyrim_cast<RE::Actor*>(self); }
+extern "C" __declspec(dllexport) RE::Character* SF_ActorValueOwnerCast_Character(RE::ActorValueOwner* self) { return skyrim_cast<RE::Character*>(self); }
+extern "C" __declspec(dllexport) RE::PlayerCharacter* SF_ActorValueOwnerCast_PlayerCharacter(RE::ActorValueOwner* self) { return skyrim_cast<RE::PlayerCharacter*>(self); }
+extern "C" __declspec(dllexport) RE::TESActorBase* SF_ActorValueOwnerCast_TESActorBase(RE::ActorValueOwner* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+extern "C" __declspec(dllexport) RE::TESNPC* SF_ActorValueOwnerCast_TESNPC(RE::ActorValueOwner* self) { return skyrim_cast<RE::TESNPC*>(self); }
+
+// Casts from RE::BGSBaseAlias. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSLocAlias* SF_BGSBaseAliasCast_BGSLocAlias(RE::BGSBaseAlias* self) { return skyrim_cast<RE::BGSLocAlias*>(self); }
+extern "C" __declspec(dllexport) RE::BGSRefAlias* SF_BGSBaseAliasCast_BGSRefAlias(RE::BGSBaseAlias* self) { return skyrim_cast<RE::BGSRefAlias*>(self); }
+
+// Casts from RE::BGSEntryPointFunctionData. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSEntryPointFunctionDataActivateChoice* SF_BGSEntryPointFunctionDataCast_BGSEntryPointFunctionDataActivateChoice(RE::BGSEntryPointFunctionData* self) { return skyrim_cast<RE::BGSEntryPointFunctionDataActivateChoice*>(self); }
+extern "C" __declspec(dllexport) RE::BGSEntryPointFunctionDataOneValue* SF_BGSEntryPointFunctionDataCast_BGSEntryPointFunctionDataOneValue(RE::BGSEntryPointFunctionData* self) { return skyrim_cast<RE::BGSEntryPointFunctionDataOneValue*>(self); }
+extern "C" __declspec(dllexport) RE::BGSEntryPointFunctionDataSpellItem* SF_BGSEntryPointFunctionDataCast_BGSEntryPointFunctionDataSpellItem(RE::BGSEntryPointFunctionData* self) { return skyrim_cast<RE::BGSEntryPointFunctionDataSpellItem*>(self); }
+extern "C" __declspec(dllexport) RE::BGSEntryPointFunctionDataText* SF_BGSEntryPointFunctionDataCast_BGSEntryPointFunctionDataText(RE::BGSEntryPointFunctionData* self) { return skyrim_cast<RE::BGSEntryPointFunctionDataText*>(self); }
+
+// Casts from RE::BGSLoadGameBuffer. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSLoadFormBuffer* SF_BGSLoadGameBufferCast_BGSLoadFormBuffer(RE::BGSLoadGameBuffer* self) { return skyrim_cast<RE::BGSLoadFormBuffer*>(self); }
+
+// Casts from RE::BGSOpenCloseForm. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSTalkingActivator* SF_BGSOpenCloseFormCast_BGSTalkingActivator(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::BGSTalkingActivator*>(self); }
+extern "C" __declspec(dllexport) RE::TESFlora* SF_BGSOpenCloseFormCast_TESFlora(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::TESFlora*>(self); }
+extern "C" __declspec(dllexport) RE::TESFurniture* SF_BGSOpenCloseFormCast_TESFurniture(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::TESFurniture*>(self); }
+extern "C" __declspec(dllexport) RE::TESObjectACTI* SF_BGSOpenCloseFormCast_TESObjectACTI(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::TESObjectACTI*>(self); }
+extern "C" __declspec(dllexport) RE::TESObjectCONT* SF_BGSOpenCloseFormCast_TESObjectCONT(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::TESObjectCONT*>(self); }
+extern "C" __declspec(dllexport) RE::TESObjectDOOR* SF_BGSOpenCloseFormCast_TESObjectDOOR(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::TESObjectDOOR*>(self); }
+
+// Casts from RE::BGSPerkEntry. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSAbilityPerkEntry* SF_BGSPerkEntryCast_BGSAbilityPerkEntry(RE::BGSPerkEntry* self) { return skyrim_cast<RE::BGSAbilityPerkEntry*>(self); }
+extern "C" __declspec(dllexport) RE::BGSEntryPointPerkEntry* SF_BGSPerkEntryCast_BGSEntryPointPerkEntry(RE::BGSPerkEntry* self) { return skyrim_cast<RE::BGSEntryPointPerkEntry*>(self); }
+
+// Casts from RE::BGSSaveGameBuffer. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSSaveFormBuffer* SF_BGSSaveGameBufferCast_BGSSaveFormBuffer(RE::BGSSaveGameBuffer* self) { return skyrim_cast<RE::BGSSaveFormBuffer*>(self); }
+
+// Casts from RE::BSAttachTechniques::AttachTechniqueInput. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::RefAttachTechniqueInput* SF_BSAttachTechniques__AttachTechniqueInputCast_RefAttachTechniqueInput(RE::BSAttachTechniques::AttachTechniqueInput* self) { return skyrim_cast<RE::RefAttachTechniqueInput*>(self); }
+
+// Casts from RE::BSFaceGenKeyframe. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSFaceGenKeyframeMultiple* SF_BSFaceGenKeyframeCast_BSFaceGenKeyframeMultiple(RE::BSFaceGenKeyframe* self) { return skyrim_cast<RE::BSFaceGenKeyframeMultiple*>(self); }
+
+// Casts from RE::BSIInputDevice. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSGamepadDevice* SF_BSIInputDeviceCast_BSGamepadDevice(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSGamepadDevice*>(self); }
+extern "C" __declspec(dllexport) RE::BSInputDevice* SF_BSIInputDeviceCast_BSInputDevice(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSInputDevice*>(self); }
+extern "C" __declspec(dllexport) RE::BSKeyboardDevice* SF_BSIInputDeviceCast_BSKeyboardDevice(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSKeyboardDevice*>(self); }
+extern "C" __declspec(dllexport) RE::BSMouseDevice* SF_BSIInputDeviceCast_BSMouseDevice(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSMouseDevice*>(self); }
+extern "C" __declspec(dllexport) RE::BSPCGamepadDeviceDelegate* SF_BSIInputDeviceCast_BSPCGamepadDeviceDelegate(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSPCGamepadDeviceDelegate*>(self); }
+extern "C" __declspec(dllexport) RE::BSPCGamepadDeviceHandler* SF_BSIInputDeviceCast_BSPCGamepadDeviceHandler(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSPCGamepadDeviceHandler*>(self); }
+extern "C" __declspec(dllexport) RE::BSVirtualKeyboardDevice* SF_BSIInputDeviceCast_BSVirtualKeyboardDevice(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSVirtualKeyboardDevice*>(self); }
+extern "C" __declspec(dllexport) RE::BSWin32KeyboardDevice* SF_BSIInputDeviceCast_BSWin32KeyboardDevice(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSWin32KeyboardDevice*>(self); }
+extern "C" __declspec(dllexport) RE::BSWin32MouseDevice* SF_BSIInputDeviceCast_BSWin32MouseDevice(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSWin32MouseDevice*>(self); }
+extern "C" __declspec(dllexport) RE::BSWin32VirtualKeyboardDevice* SF_BSIInputDeviceCast_BSWin32VirtualKeyboardDevice(RE::BSIInputDevice* self) { return skyrim_cast<RE::BSWin32VirtualKeyboardDevice*>(self); }
+
+// Casts from RE::BSIMusicTrack. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSMusicTrack* SF_BSIMusicTrackCast_BGSMusicTrack(RE::BSIMusicTrack* self) { return skyrim_cast<RE::BGSMusicTrack*>(self); }
+extern "C" __declspec(dllexport) RE::BGSMusicTrackFormWrapper* SF_BSIMusicTrackCast_BGSMusicTrackFormWrapper(RE::BSIMusicTrack* self) { return skyrim_cast<RE::BGSMusicTrackFormWrapper*>(self); }
+
+// Casts from RE::BSIMusicType. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSMusicType* SF_BSIMusicTypeCast_BGSMusicType(RE::BSIMusicType* self) { return skyrim_cast<RE::BGSMusicType*>(self); }
+
+// Casts from RE::BSIRagdollDriver. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BShkbAnimationGraph* SF_BSIRagdollDriverCast_BShkbAnimationGraph(RE::BSIRagdollDriver* self) { return skyrim_cast<RE::BShkbAnimationGraph*>(self); }
+
+// Casts from RE::BSIReverbType. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSReverbParameters* SF_BSIReverbTypeCast_BGSReverbParameters(RE::BSIReverbType* self) { return skyrim_cast<RE::BGSReverbParameters*>(self); }
+
+// Casts from RE::BSISoundCategory. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSSoundCategory* SF_BSISoundCategoryCast_BGSSoundCategory(RE::BSISoundCategory* self) { return skyrim_cast<RE::BGSSoundCategory*>(self); }
+
+// Casts from RE::BSISoundDescriptor. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSSoundDescriptor* SF_BSISoundDescriptorCast_BGSSoundDescriptor(RE::BSISoundDescriptor* self) { return skyrim_cast<RE::BGSSoundDescriptor*>(self); }
+extern "C" __declspec(dllexport) RE::BGSSoundDescriptorForm* SF_BSISoundDescriptorCast_BGSSoundDescriptorForm(RE::BSISoundDescriptor* self) { return skyrim_cast<RE::BGSSoundDescriptorForm*>(self); }
+
+// Casts from RE::BSISoundOutputModel. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSSoundOutput* SF_BSISoundOutputModelCast_BGSSoundOutput(RE::BSISoundOutputModel* self) { return skyrim_cast<RE::BGSSoundOutput*>(self); }
+
+// Casts from RE::BSMaterialObject. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSMaterialObject* SF_BSMaterialObjectCast_BGSMaterialObject(RE::BSMaterialObject* self) { return skyrim_cast<RE::BGSMaterialObject*>(self); }
+
+// Casts from RE::BSNavmesh. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::NavMesh* SF_BSNavmeshCast_NavMesh(RE::BSNavmesh* self) { return skyrim_cast<RE::NavMesh*>(self); }
+
+// Casts from RE::BSNavmeshInfoMap. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::NavMeshInfoMap* SF_BSNavmeshInfoMapCast_NavMeshInfoMap(RE::BSNavmeshInfoMap* self) { return skyrim_cast<RE::NavMeshInfoMap*>(self); }
+
+// Casts from RE::BSReloadShaderI. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSComputeShader* SF_BSReloadShaderICast_BSComputeShader(RE::BSReloadShaderI* self) { return skyrim_cast<RE::BSComputeShader*>(self); }
+extern "C" __declspec(dllexport) RE::BSImagespaceShader* SF_BSReloadShaderICast_BSImagespaceShader(RE::BSReloadShaderI* self) { return skyrim_cast<RE::BSImagespaceShader*>(self); }
+extern "C" __declspec(dllexport) RE::BSShader* SF_BSReloadShaderICast_BSShader(RE::BSReloadShaderI* self) { return skyrim_cast<RE::BSShader*>(self); }
+
+// Casts from RE::BSResource::StreamBase. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSResource::Stream* SF_BSResource__StreamBaseCast_BSResource__Stream(RE::BSResource::StreamBase* self) { return skyrim_cast<RE::BSResource::Stream*>(self); }
+
+// Casts from RE::BSSaveDataSystemUtility. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSWin32SaveDataSystemUtility* SF_BSSaveDataSystemUtilityCast_BSWin32SaveDataSystemUtility(RE::BSSaveDataSystemUtility* self) { return skyrim_cast<RE::BSWin32SaveDataSystemUtility*>(self); }
+
+// Casts from RE::BSScript::ErrorLogger. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::SkyrimScript::Logger* SF_BSScript__ErrorLoggerCast_SkyrimScript__Logger(RE::BSScript::ErrorLogger* self) { return skyrim_cast<RE::SkyrimScript::Logger*>(self); }
+
+// Casts from RE::BSScript::IFreezeQuery. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::SkyrimVM* SF_BSScript__IFreezeQueryCast_SkyrimVM(RE::BSScript::IFreezeQuery* self) { return skyrim_cast<RE::SkyrimVM*>(self); }
+
+// Casts from RE::BSScript::IHandleReaderWriter. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::SkyrimScript::BaseHandleReaderWriter* SF_BSScript__IHandleReaderWriterCast_SkyrimScript__BaseHandleReaderWriter(RE::BSScript::IHandleReaderWriter* self) { return skyrim_cast<RE::SkyrimScript::BaseHandleReaderWriter*>(self); }
+extern "C" __declspec(dllexport) RE::SkyrimScript::SaveFileHandleReaderWriter* SF_BSScript__IHandleReaderWriterCast_SkyrimScript__SaveFileHandleReaderWriter(RE::BSScript::IHandleReaderWriter* self) { return skyrim_cast<RE::SkyrimScript::SaveFileHandleReaderWriter*>(self); }
+
+// Casts from RE::BSScript::ILoader. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScript::CompiledScriptLoader* SF_BSScript__ILoaderCast_BSScript__CompiledScriptLoader(RE::BSScript::ILoader* self) { return skyrim_cast<RE::BSScript::CompiledScriptLoader*>(self); }
+
+// Casts from RE::BSScript::IMemoryPagePolicy. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScript::SimpleAllocMemoryPagePolicy* SF_BSScript__IMemoryPagePolicyCast_BSScript__SimpleAllocMemoryPagePolicy(RE::BSScript::IMemoryPagePolicy* self) { return skyrim_cast<RE::BSScript::SimpleAllocMemoryPagePolicy*>(self); }
+
+// Casts from RE::BSScript::IObjectHandlePolicy. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::SkyrimScript::HandlePolicy* SF_BSScript__IObjectHandlePolicyCast_SkyrimScript__HandlePolicy(RE::BSScript::IObjectHandlePolicy* self) { return skyrim_cast<RE::SkyrimScript::HandlePolicy*>(self); }
+
+// Casts from RE::BSScript::IObjectProcessor. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScript::LinkerProcessor* SF_BSScript__IObjectProcessorCast_BSScript__LinkerProcessor(RE::BSScript::IObjectProcessor* self) { return skyrim_cast<RE::BSScript::LinkerProcessor*>(self); }
+
+// Casts from RE::BSScript::IProfilePolicy. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::SkyrimScript::Profiler* SF_BSScript__IProfilePolicyCast_SkyrimScript__Profiler(RE::BSScript::IProfilePolicy* self) { return skyrim_cast<RE::SkyrimScript::Profiler*>(self); }
+
+// Casts from RE::BSScript::ISavePatcherInterface. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::SkyrimScript::SavePatcher* SF_BSScript__ISavePatcherInterfaceCast_SkyrimScript__SavePatcher(RE::BSScript::ISavePatcherInterface* self) { return skyrim_cast<RE::SkyrimScript::SavePatcher*>(self); }
+
+// Casts from RE::BSScript::IVMDebugInterface. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScript::Internal::VirtualMachine* SF_BSScript__IVMDebugInterfaceCast_BSScript__Internal__VirtualMachine(RE::BSScript::IVMDebugInterface* self) { return skyrim_cast<RE::BSScript::Internal::VirtualMachine*>(self); }
+
+// Casts from RE::BSScript::IVMObjectBindInterface. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScript::Internal::VirtualMachine* SF_BSScript__IVMObjectBindInterfaceCast_BSScript__Internal__VirtualMachine(RE::BSScript::IVMObjectBindInterface* self) { return skyrim_cast<RE::BSScript::Internal::VirtualMachine*>(self); }
+
+// Casts from RE::BSScript::IVMSaveLoadInterface. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScript::Internal::VirtualMachine* SF_BSScript__IVMSaveLoadInterfaceCast_BSScript__Internal__VirtualMachine(RE::BSScript::IVMSaveLoadInterface* self) { return skyrim_cast<RE::BSScript::Internal::VirtualMachine*>(self); }
+
+// Casts from RE::BSScript::IVirtualMachine. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScript::Internal::VirtualMachine* SF_BSScript__IVirtualMachineCast_BSScript__Internal__VirtualMachine(RE::BSScript::IVirtualMachine* self) { return skyrim_cast<RE::BSScript::Internal::VirtualMachine*>(self); }
+
+// Casts from RE::BSScript::Internal::IFuncCallQuery. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScript::Internal::CodeTasklet* SF_BSScript__Internal__IFuncCallQueryCast_BSScript__Internal__CodeTasklet(RE::BSScript::Internal::IFuncCallQuery* self) { return skyrim_cast<RE::BSScript::Internal::CodeTasklet*>(self); }
+
+// Casts from RE::BSShaderMaterial. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSWaterShaderMaterial* SF_BSShaderMaterialCast_BSWaterShaderMaterial(RE::BSShaderMaterial* self) { return skyrim_cast<RE::BSWaterShaderMaterial*>(self); }
+
+// Casts from RE::BSStorage. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSMemStorage* SF_BSStorageCast_BSMemStorage(RE::BSStorage* self) { return skyrim_cast<RE::BSMemStorage*>(self); }
+extern "C" __declspec(dllexport) RE::BSScript::IStore* SF_BSStorageCast_BSScript__IStore(RE::BSStorage* self) { return skyrim_cast<RE::BSScript::IStore*>(self); }
+extern "C" __declspec(dllexport) RE::LoadStorageWrapper* SF_BSStorageCast_LoadStorageWrapper(RE::BSStorage* self) { return skyrim_cast<RE::LoadStorageWrapper*>(self); }
+extern "C" __declspec(dllexport) RE::SaveStorageWrapper* SF_BSStorageCast_SaveStorageWrapper(RE::BSStorage* self) { return skyrim_cast<RE::SaveStorageWrapper*>(self); }
+extern "C" __declspec(dllexport) RE::SkyrimScript::Store* SF_BSStorageCast_SkyrimScript__Store(RE::BSStorage* self) { return skyrim_cast<RE::SkyrimScript::Store*>(self); }
+
+// Casts from RE::BSTask. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::AddCellGrassTask* SF_BSTaskCast_AddCellGrassTask(RE::BSTask* self) { return skyrim_cast<RE::AddCellGrassTask*>(self); }
+extern "C" __declspec(dllexport) RE::IOTask* SF_BSTaskCast_IOTask(RE::BSTask* self) { return skyrim_cast<RE::IOTask*>(self); }
+extern "C" __declspec(dllexport) RE::QueuedFile* SF_BSTaskCast_QueuedFile(RE::BSTask* self) { return skyrim_cast<RE::QueuedFile*>(self); }
+
+// Casts from RE::BSThread. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSSaveLoadManager::Thread* SF_BSThreadCast_BGSSaveLoadManager__Thread(RE::BSThread* self) { return skyrim_cast<RE::BGSSaveLoadManager::Thread*>(self); }
+extern "C" __declspec(dllexport) RE::BSAudioManagerThread* SF_BSThreadCast_BSAudioManagerThread(RE::BSThread* self) { return skyrim_cast<RE::BSAudioManagerThread*>(self); }
+
+// Casts from RE::GFxState. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSScaleformImageLoader* SF_GFxStateCast_BSScaleformImageLoader(RE::GFxState* self) { return skyrim_cast<RE::BSScaleformImageLoader*>(self); }
+extern "C" __declspec(dllexport) RE::BSScaleformTranslator* SF_GFxStateCast_BSScaleformTranslator(RE::GFxState* self) { return skyrim_cast<RE::BSScaleformTranslator*>(self); }
+extern "C" __declspec(dllexport) RE::FxDelegate* SF_GFxStateCast_FxDelegate(RE::GFxState* self) { return skyrim_cast<RE::FxDelegate*>(self); }
+extern "C" __declspec(dllexport) RE::GFxExternalInterface* SF_GFxStateCast_GFxExternalInterface(RE::GFxState* self) { return skyrim_cast<RE::GFxExternalInterface*>(self); }
+extern "C" __declspec(dllexport) RE::GFxImageLoader* SF_GFxStateCast_GFxImageLoader(RE::GFxState* self) { return skyrim_cast<RE::GFxImageLoader*>(self); }
+extern "C" __declspec(dllexport) RE::GFxTranslator* SF_GFxStateCast_GFxTranslator(RE::GFxState* self) { return skyrim_cast<RE::GFxTranslator*>(self); }
+
+// Casts from RE::GSysAllocBase. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::GSysAllocPaged* SF_GSysAllocBaseCast_GSysAllocPaged(RE::GSysAllocBase* self) { return skyrim_cast<RE::GSysAllocPaged*>(self); }
+
+// Casts from RE::GridArray. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::GridCellArray* SF_GridArrayCast_GridCellArray(RE::GridArray* self) { return skyrim_cast<RE::GridCellArray*>(self); }
+
+// Casts from RE::HUDObject. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::ActorValueMeter* SF_HUDObjectCast_ActorValueMeter(RE::HUDObject* self) { return skyrim_cast<RE::ActorValueMeter*>(self); }
+extern "C" __declspec(dllexport) RE::HUDMeter* SF_HUDObjectCast_HUDMeter(RE::HUDObject* self) { return skyrim_cast<RE::HUDMeter*>(self); }
+extern "C" __declspec(dllexport) RE::ShoutMeter* SF_HUDObjectCast_ShoutMeter(RE::HUDObject* self) { return skyrim_cast<RE::ShoutMeter*>(self); }
+
+// Casts from RE::IAIWorldLocationHandle. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::PackageLocation* SF_IAIWorldLocationHandleCast_PackageLocation(RE::IAIWorldLocationHandle* self) { return skyrim_cast<RE::PackageLocation*>(self); }
+
+// Casts from RE::IAnimationGraphManagerHolder. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::Actor* SF_IAnimationGraphManagerHolderCast_Actor(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::Actor*>(self); }
+extern "C" __declspec(dllexport) RE::ActorMagicCaster* SF_IAnimationGraphManagerHolderCast_ActorMagicCaster(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::ActorMagicCaster*>(self); }
+extern "C" __declspec(dllexport) RE::ArrowProjectile* SF_IAnimationGraphManagerHolderCast_ArrowProjectile(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::ArrowProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::BarrierProjectile* SF_IAnimationGraphManagerHolderCast_BarrierProjectile(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::BarrierProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::BeamProjectile* SF_IAnimationGraphManagerHolderCast_BeamProjectile(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::BeamProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::ChainExplosion* SF_IAnimationGraphManagerHolderCast_ChainExplosion(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::ChainExplosion*>(self); }
+extern "C" __declspec(dllexport) RE::Character* SF_IAnimationGraphManagerHolderCast_Character(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::Character*>(self); }
+extern "C" __declspec(dllexport) RE::ConeProjectile* SF_IAnimationGraphManagerHolderCast_ConeProjectile(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::ConeProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::FlameProjectile* SF_IAnimationGraphManagerHolderCast_FlameProjectile(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::FlameProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::GrenadeProjectile* SF_IAnimationGraphManagerHolderCast_GrenadeProjectile(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::GrenadeProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::Hazard* SF_IAnimationGraphManagerHolderCast_Hazard(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::Hazard*>(self); }
+extern "C" __declspec(dllexport) RE::MissileProjectile* SF_IAnimationGraphManagerHolderCast_MissileProjectile(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::MissileProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::ModelReferenceEffect* SF_IAnimationGraphManagerHolderCast_ModelReferenceEffect(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::ModelReferenceEffect*>(self); }
+extern "C" __declspec(dllexport) RE::PlayerCharacter* SF_IAnimationGraphManagerHolderCast_PlayerCharacter(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::PlayerCharacter*>(self); }
+extern "C" __declspec(dllexport) RE::SimpleAnimationGraphManagerHolder* SF_IAnimationGraphManagerHolderCast_SimpleAnimationGraphManagerHolder(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::SimpleAnimationGraphManagerHolder*>(self); }
+extern "C" __declspec(dllexport) RE::SummonPlacementEffect* SF_IAnimationGraphManagerHolderCast_SummonPlacementEffect(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::SummonPlacementEffect*>(self); }
+extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_IAnimationGraphManagerHolderCast_TESObjectREFR(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::TESObjectREFR*>(self); }
+extern "C" __declspec(dllexport) RE::WeaponAnimationGraphManagerHolder* SF_IAnimationGraphManagerHolderCast_WeaponAnimationGraphManagerHolder(RE::IAnimationGraphManagerHolder* self) { return skyrim_cast<RE::WeaponAnimationGraphManagerHolder*>(self); }
+
+// Casts from RE::ICellAttachDetachEventSource. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::TES* SF_ICellAttachDetachEventSourceCast_TES(RE::ICellAttachDetachEventSource* self) { return skyrim_cast<RE::TES*>(self); }
+
+// Casts from RE::IMemoryStoreBase. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSSmallBlockAllocator* SF_IMemoryStoreBaseCast_BSSmallBlockAllocator(RE::IMemoryStoreBase* self) { return skyrim_cast<RE::BSSmallBlockAllocator*>(self); }
+extern "C" __declspec(dllexport) RE::CompactingStore::Store* SF_IMemoryStoreBaseCast_CompactingStore__Store(RE::IMemoryStoreBase* self) { return skyrim_cast<RE::CompactingStore::Store*>(self); }
+extern "C" __declspec(dllexport) RE::IMemoryHeap* SF_IMemoryStoreBaseCast_IMemoryHeap(RE::IMemoryStoreBase* self) { return skyrim_cast<RE::IMemoryHeap*>(self); }
+extern "C" __declspec(dllexport) RE::IMemoryStore* SF_IMemoryStoreBaseCast_IMemoryStore(RE::IMemoryStoreBase* self) { return skyrim_cast<RE::IMemoryStore*>(self); }
+extern "C" __declspec(dllexport) RE::ScrapHeap* SF_IMemoryStoreBaseCast_ScrapHeap(RE::IMemoryStoreBase* self) { return skyrim_cast<RE::ScrapHeap*>(self); }
+
+// Casts from RE::IMovementControllerRegisterInterface. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::MovementControllerAI* SF_IMovementControllerRegisterInterfaceCast_MovementControllerAI(RE::IMovementControllerRegisterInterface* self) { return skyrim_cast<RE::MovementControllerAI*>(self); }
+extern "C" __declspec(dllexport) RE::MovementControllerNPC* SF_IMovementControllerRegisterInterfaceCast_MovementControllerNPC(RE::IMovementControllerRegisterInterface* self) { return skyrim_cast<RE::MovementControllerNPC*>(self); }
+
+// Casts from RE::IMovementInterface. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::Actor* SF_IMovementInterfaceCast_Actor(RE::IMovementInterface* self) { return skyrim_cast<RE::Actor*>(self); }
+extern "C" __declspec(dllexport) RE::Character* SF_IMovementInterfaceCast_Character(RE::IMovementInterface* self) { return skyrim_cast<RE::Character*>(self); }
+extern "C" __declspec(dllexport) RE::IMovementState* SF_IMovementInterfaceCast_IMovementState(RE::IMovementInterface* self) { return skyrim_cast<RE::IMovementState*>(self); }
+extern "C" __declspec(dllexport) RE::MovementControllerNPC* SF_IMovementInterfaceCast_MovementControllerNPC(RE::IMovementInterface* self) { return skyrim_cast<RE::MovementControllerNPC*>(self); }
+extern "C" __declspec(dllexport) RE::PlayerCharacter* SF_IMovementInterfaceCast_PlayerCharacter(RE::IMovementInterface* self) { return skyrim_cast<RE::PlayerCharacter*>(self); }
+
+// Casts from RE::INISettingCollection. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::INIPrefSettingCollection* SF_INISettingCollectionCast_INIPrefSettingCollection(RE::INISettingCollection* self) { return skyrim_cast<RE::INIPrefSettingCollection*>(self); }
+
+// Casts from RE::IUIMessageData. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSUIMessageData* SF_IUIMessageDataCast_BSUIMessageData(RE::IUIMessageData* self) { return skyrim_cast<RE::BSUIMessageData*>(self); }
+extern "C" __declspec(dllexport) RE::HUDData* SF_IUIMessageDataCast_HUDData(RE::IUIMessageData* self) { return skyrim_cast<RE::HUDData*>(self); }
+extern "C" __declspec(dllexport) RE::MessageBoxData* SF_IUIMessageDataCast_MessageBoxData(RE::IUIMessageData* self) { return skyrim_cast<RE::MessageBoxData*>(self); }
+
+// Casts from RE::ImageSpaceEffect. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSImagespaceShader* SF_ImageSpaceEffectCast_BSImagespaceShader(RE::ImageSpaceEffect* self) { return skyrim_cast<RE::BSImagespaceShader*>(self); }
+
+// Casts from RE::ImageSpaceEffectParam. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::ImageSpaceShaderParam* SF_ImageSpaceEffectParamCast_ImageSpaceShaderParam(RE::ImageSpaceEffectParam* self) { return skyrim_cast<RE::ImageSpaceShaderParam*>(self); }
+
+// Casts from RE::InputEvent. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::DeviceConnectEvent* SF_InputEventCast_DeviceConnectEvent(RE::InputEvent* self) { return skyrim_cast<RE::DeviceConnectEvent*>(self); }
+extern "C" __declspec(dllexport) RE::KinectEvent* SF_InputEventCast_KinectEvent(RE::InputEvent* self) { return skyrim_cast<RE::KinectEvent*>(self); }
+
+// Casts from RE::MagicCaster. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::ActorMagicCaster* SF_MagicCasterCast_ActorMagicCaster(RE::MagicCaster* self) { return skyrim_cast<RE::ActorMagicCaster*>(self); }
+extern "C" __declspec(dllexport) RE::ExtraMagicCaster* SF_MagicCasterCast_ExtraMagicCaster(RE::MagicCaster* self) { return skyrim_cast<RE::ExtraMagicCaster*>(self); }
+extern "C" __declspec(dllexport) RE::NonActorMagicCaster* SF_MagicCasterCast_NonActorMagicCaster(RE::MagicCaster* self) { return skyrim_cast<RE::NonActorMagicCaster*>(self); }
+
+// Casts from RE::MagicTarget. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::Actor* SF_MagicTargetCast_Actor(RE::MagicTarget* self) { return skyrim_cast<RE::Actor*>(self); }
+extern "C" __declspec(dllexport) RE::Character* SF_MagicTargetCast_Character(RE::MagicTarget* self) { return skyrim_cast<RE::Character*>(self); }
+extern "C" __declspec(dllexport) RE::NonActorMagicTarget* SF_MagicTargetCast_NonActorMagicTarget(RE::MagicTarget* self) { return skyrim_cast<RE::NonActorMagicTarget*>(self); }
+extern "C" __declspec(dllexport) RE::PlayerCharacter* SF_MagicTargetCast_PlayerCharacter(RE::MagicTarget* self) { return skyrim_cast<RE::PlayerCharacter*>(self); }
+
+// Casts from RE::MenuEventHandler. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::CalibrationOptionMenu* SF_MenuEventHandlerCast_CalibrationOptionMenu(RE::MenuEventHandler* self) { return skyrim_cast<RE::CalibrationOptionMenu*>(self); }
+extern "C" __declspec(dllexport) RE::ClickHandler* SF_MenuEventHandlerCast_ClickHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::ClickHandler*>(self); }
+extern "C" __declspec(dllexport) RE::ConsoleOpenHandler* SF_MenuEventHandlerCast_ConsoleOpenHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::ConsoleOpenHandler*>(self); }
+extern "C" __declspec(dllexport) RE::CraftingMenu* SF_MenuEventHandlerCast_CraftingMenu(RE::MenuEventHandler* self) { return skyrim_cast<RE::CraftingMenu*>(self); }
+extern "C" __declspec(dllexport) RE::DirectionHandler* SF_MenuEventHandlerCast_DirectionHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::DirectionHandler*>(self); }
+extern "C" __declspec(dllexport) RE::FavoritesHandler* SF_MenuEventHandlerCast_FavoritesHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::FavoritesHandler*>(self); }
+extern "C" __declspec(dllexport) RE::JournalMenu* SF_MenuEventHandlerCast_JournalMenu(RE::MenuEventHandler* self) { return skyrim_cast<RE::JournalMenu*>(self); }
+extern "C" __declspec(dllexport) RE::LockpickingMenu* SF_MenuEventHandlerCast_LockpickingMenu(RE::MenuEventHandler* self) { return skyrim_cast<RE::LockpickingMenu*>(self); }
+extern "C" __declspec(dllexport) RE::MapInputHandler* SF_MenuEventHandlerCast_MapInputHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::MapInputHandler*>(self); }
+extern "C" __declspec(dllexport) RE::MapMoveHandler* SF_MenuEventHandlerCast_MapMoveHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::MapMoveHandler*>(self); }
+extern "C" __declspec(dllexport) RE::MapZoomHandler* SF_MenuEventHandlerCast_MapZoomHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::MapZoomHandler*>(self); }
+extern "C" __declspec(dllexport) RE::MenuOpenHandler* SF_MenuEventHandlerCast_MenuOpenHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::MenuOpenHandler*>(self); }
+extern "C" __declspec(dllexport) RE::QuickSaveLoadHandler* SF_MenuEventHandlerCast_QuickSaveLoadHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::QuickSaveLoadHandler*>(self); }
+extern "C" __declspec(dllexport) RE::ScreenshotHandler* SF_MenuEventHandlerCast_ScreenshotHandler(RE::MenuEventHandler* self) { return skyrim_cast<RE::ScreenshotHandler*>(self); }
+
+// Casts from RE::NiBinaryStream. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSFile* SF_NiBinaryStreamCast_BSFile(RE::NiBinaryStream* self) { return skyrim_cast<RE::BSFile*>(self); }
+extern "C" __declspec(dllexport) RE::NiFile* SF_NiBinaryStreamCast_NiFile(RE::NiBinaryStream* self) { return skyrim_cast<RE::NiFile*>(self); }
+
+// Casts from RE::NiBoneMatrixSetterI. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSImagespaceShader* SF_NiBoneMatrixSetterICast_BSImagespaceShader(RE::NiBoneMatrixSetterI* self) { return skyrim_cast<RE::BSImagespaceShader*>(self); }
+extern "C" __declspec(dllexport) RE::BSShader* SF_NiBoneMatrixSetterICast_BSShader(RE::NiBoneMatrixSetterI* self) { return skyrim_cast<RE::BSShader*>(self); }
+
+// Casts from RE::NiCullingProcess. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BSCullingProcess* SF_NiCullingProcessCast_BSCullingProcess(RE::NiCullingProcess* self) { return skyrim_cast<RE::BSCullingProcess*>(self); }
+extern "C" __declspec(dllexport) RE::BSGeometryListCullingProcess* SF_NiCullingProcessCast_BSGeometryListCullingProcess(RE::NiCullingProcess* self) { return skyrim_cast<RE::BSGeometryListCullingProcess*>(self); }
+
+// Casts from RE::NiRefObject. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::Actor* SF_NiRefObjectCast_Actor(RE::NiRefObject* self) { return skyrim_cast<RE::Actor*>(self); }
+extern "C" __declspec(dllexport) RE::ArrowProjectile* SF_NiRefObjectCast_ArrowProjectile(RE::NiRefObject* self) { return skyrim_cast<RE::ArrowProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::BGSAttackData* SF_NiRefObjectCast_BGSAttackData(RE::NiRefObject* self) { return skyrim_cast<RE::BGSAttackData*>(self); }
+extern "C" __declspec(dllexport) RE::BGSAttackDataMap* SF_NiRefObjectCast_BGSAttackDataMap(RE::NiRefObject* self) { return skyrim_cast<RE::BGSAttackDataMap*>(self); }
+extern "C" __declspec(dllexport) RE::BGSDecalNode* SF_NiRefObjectCast_BGSDecalNode(RE::NiRefObject* self) { return skyrim_cast<RE::BGSDecalNode*>(self); }
+extern "C" __declspec(dllexport) RE::BGSTextureSet* SF_NiRefObjectCast_BGSTextureSet(RE::NiRefObject* self) { return skyrim_cast<RE::BGSTextureSet*>(self); }
+extern "C" __declspec(dllexport) RE::BSAnimNote* SF_NiRefObjectCast_BSAnimNote(RE::NiRefObject* self) { return skyrim_cast<RE::BSAnimNote*>(self); }
+extern "C" __declspec(dllexport) RE::BSBound* SF_NiRefObjectCast_BSBound(RE::NiRefObject* self) { return skyrim_cast<RE::BSBound*>(self); }
+extern "C" __declspec(dllexport) RE::BSComputeShader* SF_NiRefObjectCast_BSComputeShader(RE::NiRefObject* self) { return skyrim_cast<RE::BSComputeShader*>(self); }
+extern "C" __declspec(dllexport) RE::BSCubeMapCamera* SF_NiRefObjectCast_BSCubeMapCamera(RE::NiRefObject* self) { return skyrim_cast<RE::BSCubeMapCamera*>(self); }
+extern "C" __declspec(dllexport) RE::BSDynamicTriShape* SF_NiRefObjectCast_BSDynamicTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSDynamicTriShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSFaceGenAnimationData* SF_NiRefObjectCast_BSFaceGenAnimationData(RE::NiRefObject* self) { return skyrim_cast<RE::BSFaceGenAnimationData*>(self); }
+extern "C" __declspec(dllexport) RE::BSFaceGenModel* SF_NiRefObjectCast_BSFaceGenModel(RE::NiRefObject* self) { return skyrim_cast<RE::BSFaceGenModel*>(self); }
+extern "C" __declspec(dllexport) RE::BSFaceGenNiNode* SF_NiRefObjectCast_BSFaceGenNiNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSFaceGenNiNode*>(self); }
+extern "C" __declspec(dllexport) RE::BSFadeNode* SF_NiRefObjectCast_BSFadeNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSFadeNode*>(self); }
+extern "C" __declspec(dllexport) RE::BSFlattenedBoneTree* SF_NiRefObjectCast_BSFlattenedBoneTree(RE::NiRefObject* self) { return skyrim_cast<RE::BSFlattenedBoneTree*>(self); }
+extern "C" __declspec(dllexport) RE::BSFogProperty* SF_NiRefObjectCast_BSFogProperty(RE::NiRefObject* self) { return skyrim_cast<RE::BSFogProperty*>(self); }
+extern "C" __declspec(dllexport) RE::BSGeometry* SF_NiRefObjectCast_BSGeometry(RE::NiRefObject* self) { return skyrim_cast<RE::BSGeometry*>(self); }
+extern "C" __declspec(dllexport) RE::BSHandleRefObject* SF_NiRefObjectCast_BSHandleRefObject(RE::NiRefObject* self) { return skyrim_cast<RE::BSHandleRefObject*>(self); }
+extern "C" __declspec(dllexport) RE::BSImagespaceShader* SF_NiRefObjectCast_BSImagespaceShader(RE::NiRefObject* self) { return skyrim_cast<RE::BSImagespaceShader*>(self); }
+extern "C" __declspec(dllexport) RE::BSInstanceTriShape* SF_NiRefObjectCast_BSInstanceTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSInstanceTriShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSLODTriShape* SF_NiRefObjectCast_BSLODTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSLODTriShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSLeafAnimNode* SF_NiRefObjectCast_BSLeafAnimNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSLeafAnimNode*>(self); }
+extern "C" __declspec(dllexport) RE::BSLight* SF_NiRefObjectCast_BSLight(RE::NiRefObject* self) { return skyrim_cast<RE::BSLight*>(self); }
+extern "C" __declspec(dllexport) RE::BSLightingShaderProperty* SF_NiRefObjectCast_BSLightingShaderProperty(RE::NiRefObject* self) { return skyrim_cast<RE::BSLightingShaderProperty*>(self); }
+extern "C" __declspec(dllexport) RE::BSMasterParticleSystem* SF_NiRefObjectCast_BSMasterParticleSystem(RE::NiRefObject* self) { return skyrim_cast<RE::BSMasterParticleSystem*>(self); }
+extern "C" __declspec(dllexport) RE::BSMeshLODTriShape* SF_NiRefObjectCast_BSMeshLODTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSMeshLODTriShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSMultiBound* SF_NiRefObjectCast_BSMultiBound(RE::NiRefObject* self) { return skyrim_cast<RE::BSMultiBound*>(self); }
+extern "C" __declspec(dllexport) RE::BSMultiBoundAABB* SF_NiRefObjectCast_BSMultiBoundAABB(RE::NiRefObject* self) { return skyrim_cast<RE::BSMultiBoundAABB*>(self); }
+extern "C" __declspec(dllexport) RE::BSMultiBoundNode* SF_NiRefObjectCast_BSMultiBoundNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSMultiBoundNode*>(self); }
+extern "C" __declspec(dllexport) RE::BSMultiBoundRoom* SF_NiRefObjectCast_BSMultiBoundRoom(RE::NiRefObject* self) { return skyrim_cast<RE::BSMultiBoundRoom*>(self); }
+extern "C" __declspec(dllexport) RE::BSMultiBoundShape* SF_NiRefObjectCast_BSMultiBoundShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSMultiBoundShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSMultiIndexTriShape* SF_NiRefObjectCast_BSMultiIndexTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSMultiIndexTriShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSMultiStreamInstanceTriShape* SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSMultiStreamInstanceTriShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSNiNode* SF_NiRefObjectCast_BSNiNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSNiNode*>(self); }
+extern "C" __declspec(dllexport) RE::BSOcclusionPlane* SF_NiRefObjectCast_BSOcclusionPlane(RE::NiRefObject* self) { return skyrim_cast<RE::BSOcclusionPlane*>(self); }
+extern "C" __declspec(dllexport) RE::BSOcclusionShape* SF_NiRefObjectCast_BSOcclusionShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSOcclusionShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSOrderedNode* SF_NiRefObjectCast_BSOrderedNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSOrderedNode*>(self); }
+extern "C" __declspec(dllexport) RE::BSParticleShaderCubeEmitter* SF_NiRefObjectCast_BSParticleShaderCubeEmitter(RE::NiRefObject* self) { return skyrim_cast<RE::BSParticleShaderCubeEmitter*>(self); }
+extern "C" __declspec(dllexport) RE::BSParticleShaderEmitter* SF_NiRefObjectCast_BSParticleShaderEmitter(RE::NiRefObject* self) { return skyrim_cast<RE::BSParticleShaderEmitter*>(self); }
+extern "C" __declspec(dllexport) RE::BSParticleShaderObjectEmitter* SF_NiRefObjectCast_BSParticleShaderObjectEmitter(RE::NiRefObject* self) { return skyrim_cast<RE::BSParticleShaderObjectEmitter*>(self); }
+extern "C" __declspec(dllexport) RE::BSParticleShaderProperty* SF_NiRefObjectCast_BSParticleShaderProperty(RE::NiRefObject* self) { return skyrim_cast<RE::BSParticleShaderProperty*>(self); }
+extern "C" __declspec(dllexport) RE::BSParticleSystemManager* SF_NiRefObjectCast_BSParticleSystemManager(RE::NiRefObject* self) { return skyrim_cast<RE::BSParticleSystemManager*>(self); }
+extern "C" __declspec(dllexport) RE::BSPortal* SF_NiRefObjectCast_BSPortal(RE::NiRefObject* self) { return skyrim_cast<RE::BSPortal*>(self); }
+extern "C" __declspec(dllexport) RE::BSPortalGraph* SF_NiRefObjectCast_BSPortalGraph(RE::NiRefObject* self) { return skyrim_cast<RE::BSPortalGraph*>(self); }
+extern "C" __declspec(dllexport) RE::BSPortalGraphEntry* SF_NiRefObjectCast_BSPortalGraphEntry(RE::NiRefObject* self) { return skyrim_cast<RE::BSPortalGraphEntry*>(self); }
+extern "C" __declspec(dllexport) RE::BSPortalSharedNode* SF_NiRefObjectCast_BSPortalSharedNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSPortalSharedNode*>(self); }
+extern "C" __declspec(dllexport) RE::BSSceneGraph* SF_NiRefObjectCast_BSSceneGraph(RE::NiRefObject* self) { return skyrim_cast<RE::BSSceneGraph*>(self); }
+extern "C" __declspec(dllexport) RE::BSShader* SF_NiRefObjectCast_BSShader(RE::NiRefObject* self) { return skyrim_cast<RE::BSShader*>(self); }
+extern "C" __declspec(dllexport) RE::BSShaderAccumulator* SF_NiRefObjectCast_BSShaderAccumulator(RE::NiRefObject* self) { return skyrim_cast<RE::BSShaderAccumulator*>(self); }
+extern "C" __declspec(dllexport) RE::BSShaderProperty* SF_NiRefObjectCast_BSShaderProperty(RE::NiRefObject* self) { return skyrim_cast<RE::BSShaderProperty*>(self); }
+extern "C" __declspec(dllexport) RE::BSShadowDirectionalLight* SF_NiRefObjectCast_BSShadowDirectionalLight(RE::NiRefObject* self) { return skyrim_cast<RE::BSShadowDirectionalLight*>(self); }
+extern "C" __declspec(dllexport) RE::BSShadowLight* SF_NiRefObjectCast_BSShadowLight(RE::NiRefObject* self) { return skyrim_cast<RE::BSShadowLight*>(self); }
+extern "C" __declspec(dllexport) RE::BSStripParticleSystem* SF_NiRefObjectCast_BSStripParticleSystem(RE::NiRefObject* self) { return skyrim_cast<RE::BSStripParticleSystem*>(self); }
+extern "C" __declspec(dllexport) RE::BSSubIndexTriShape* SF_NiRefObjectCast_BSSubIndexTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSSubIndexTriShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSTempEffect* SF_NiRefObjectCast_BSTempEffect(RE::NiRefObject* self) { return skyrim_cast<RE::BSTempEffect*>(self); }
+extern "C" __declspec(dllexport) RE::BSTempEffectParticle* SF_NiRefObjectCast_BSTempEffectParticle(RE::NiRefObject* self) { return skyrim_cast<RE::BSTempEffectParticle*>(self); }
+extern "C" __declspec(dllexport) RE::BSTempNodeManager* SF_NiRefObjectCast_BSTempNodeManager(RE::NiRefObject* self) { return skyrim_cast<RE::BSTempNodeManager*>(self); }
+extern "C" __declspec(dllexport) RE::BSTextureSet* SF_NiRefObjectCast_BSTextureSet(RE::NiRefObject* self) { return skyrim_cast<RE::BSTextureSet*>(self); }
+extern "C" __declspec(dllexport) RE::BSTreeNode* SF_NiRefObjectCast_BSTreeNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSTreeNode*>(self); }
+extern "C" __declspec(dllexport) RE::BSTriShape* SF_NiRefObjectCast_BSTriShape(RE::NiRefObject* self) { return skyrim_cast<RE::BSTriShape*>(self); }
+extern "C" __declspec(dllexport) RE::BSValueNode* SF_NiRefObjectCast_BSValueNode(RE::NiRefObject* self) { return skyrim_cast<RE::BSValueNode*>(self); }
+extern "C" __declspec(dllexport) RE::BarrierProjectile* SF_NiRefObjectCast_BarrierProjectile(RE::NiRefObject* self) { return skyrim_cast<RE::BarrierProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::BeamProjectile* SF_NiRefObjectCast_BeamProjectile(RE::NiRefObject* self) { return skyrim_cast<RE::BeamProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::CellMopp* SF_NiRefObjectCast_CellMopp(RE::NiRefObject* self) { return skyrim_cast<RE::CellMopp*>(self); }
+extern "C" __declspec(dllexport) RE::ChainExplosion* SF_NiRefObjectCast_ChainExplosion(RE::NiRefObject* self) { return skyrim_cast<RE::ChainExplosion*>(self); }
+extern "C" __declspec(dllexport) RE::Character* SF_NiRefObjectCast_Character(RE::NiRefObject* self) { return skyrim_cast<RE::Character*>(self); }
+extern "C" __declspec(dllexport) RE::CombatAimController* SF_NiRefObjectCast_CombatAimController(RE::NiRefObject* self) { return skyrim_cast<RE::CombatAimController*>(self); }
+extern "C" __declspec(dllexport) RE::CombatInventoryItem* SF_NiRefObjectCast_CombatInventoryItem(RE::NiRefObject* self) { return skyrim_cast<RE::CombatInventoryItem*>(self); }
+extern "C" __declspec(dllexport) RE::CombatObject* SF_NiRefObjectCast_CombatObject(RE::NiRefObject* self) { return skyrim_cast<RE::CombatObject*>(self); }
+extern "C" __declspec(dllexport) RE::ConeProjectile* SF_NiRefObjectCast_ConeProjectile(RE::NiRefObject* self) { return skyrim_cast<RE::ConeProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::DetectionListener* SF_NiRefObjectCast_DetectionListener(RE::NiRefObject* self) { return skyrim_cast<RE::DetectionListener*>(self); }
+extern "C" __declspec(dllexport) RE::FlameProjectile* SF_NiRefObjectCast_FlameProjectile(RE::NiRefObject* self) { return skyrim_cast<RE::FlameProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::GrenadeProjectile* SF_NiRefObjectCast_GrenadeProjectile(RE::NiRefObject* self) { return skyrim_cast<RE::GrenadeProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::Hazard* SF_NiRefObjectCast_Hazard(RE::NiRefObject* self) { return skyrim_cast<RE::Hazard*>(self); }
+extern "C" __declspec(dllexport) RE::ImageSpaceModifierInstance* SF_NiRefObjectCast_ImageSpaceModifierInstance(RE::NiRefObject* self) { return skyrim_cast<RE::ImageSpaceModifierInstance*>(self); }
+extern "C" __declspec(dllexport) RE::ImageSpaceModifierInstanceDOF* SF_NiRefObjectCast_ImageSpaceModifierInstanceDOF(RE::NiRefObject* self) { return skyrim_cast<RE::ImageSpaceModifierInstanceDOF*>(self); }
+extern "C" __declspec(dllexport) RE::ImageSpaceModifierInstanceForm* SF_NiRefObjectCast_ImageSpaceModifierInstanceForm(RE::NiRefObject* self) { return skyrim_cast<RE::ImageSpaceModifierInstanceForm*>(self); }
+extern "C" __declspec(dllexport) RE::ImageSpaceModifierInstanceTemp* SF_NiRefObjectCast_ImageSpaceModifierInstanceTemp(RE::NiRefObject* self) { return skyrim_cast<RE::ImageSpaceModifierInstanceTemp*>(self); }
+extern "C" __declspec(dllexport) RE::LoadedAreaBound* SF_NiRefObjectCast_LoadedAreaBound(RE::NiRefObject* self) { return skyrim_cast<RE::LoadedAreaBound*>(self); }
+extern "C" __declspec(dllexport) RE::MissileProjectile* SF_NiRefObjectCast_MissileProjectile(RE::NiRefObject* self) { return skyrim_cast<RE::MissileProjectile*>(self); }
+extern "C" __declspec(dllexport) RE::ModelReferenceEffect* SF_NiRefObjectCast_ModelReferenceEffect(RE::NiRefObject* self) { return skyrim_cast<RE::ModelReferenceEffect*>(self); }
+extern "C" __declspec(dllexport) RE::NiAVObject* SF_NiRefObjectCast_NiAVObject(RE::NiRefObject* self) { return skyrim_cast<RE::NiAVObject*>(self); }
+extern "C" __declspec(dllexport) RE::NiAVObjectPalette* SF_NiRefObjectCast_NiAVObjectPalette(RE::NiRefObject* self) { return skyrim_cast<RE::NiAVObjectPalette*>(self); }
+extern "C" __declspec(dllexport) RE::NiAccumulator* SF_NiRefObjectCast_NiAccumulator(RE::NiRefObject* self) { return skyrim_cast<RE::NiAccumulator*>(self); }
+extern "C" __declspec(dllexport) RE::NiAlphaAccumulator* SF_NiRefObjectCast_NiAlphaAccumulator(RE::NiRefObject* self) { return skyrim_cast<RE::NiAlphaAccumulator*>(self); }
+extern "C" __declspec(dllexport) RE::NiAlphaProperty* SF_NiRefObjectCast_NiAlphaProperty(RE::NiRefObject* self) { return skyrim_cast<RE::NiAlphaProperty*>(self); }
+extern "C" __declspec(dllexport) RE::NiBackToFrontAccumulator* SF_NiRefObjectCast_NiBackToFrontAccumulator(RE::NiRefObject* self) { return skyrim_cast<RE::NiBackToFrontAccumulator*>(self); }
+extern "C" __declspec(dllexport) RE::NiBillboardNode* SF_NiRefObjectCast_NiBillboardNode(RE::NiRefObject* self) { return skyrim_cast<RE::NiBillboardNode*>(self); }
+extern "C" __declspec(dllexport) RE::NiCamera* SF_NiRefObjectCast_NiCamera(RE::NiRefObject* self) { return skyrim_cast<RE::NiCamera*>(self); }
+extern "C" __declspec(dllexport) RE::NiCollisionObject* SF_NiRefObjectCast_NiCollisionObject(RE::NiRefObject* self) { return skyrim_cast<RE::NiCollisionObject*>(self); }
+extern "C" __declspec(dllexport) RE::NiColorData* SF_NiRefObjectCast_NiColorData(RE::NiRefObject* self) { return skyrim_cast<RE::NiColorData*>(self); }
+extern "C" __declspec(dllexport) RE::NiColorInterpolator* SF_NiRefObjectCast_NiColorInterpolator(RE::NiRefObject* self) { return skyrim_cast<RE::NiColorInterpolator*>(self); }
+extern "C" __declspec(dllexport) RE::NiControllerSequence* SF_NiRefObjectCast_NiControllerSequence(RE::NiRefObject* self) { return skyrim_cast<RE::NiControllerSequence*>(self); }
+extern "C" __declspec(dllexport) RE::NiDefaultAVObjectPalette* SF_NiRefObjectCast_NiDefaultAVObjectPalette(RE::NiRefObject* self) { return skyrim_cast<RE::NiDefaultAVObjectPalette*>(self); }
+extern "C" __declspec(dllexport) RE::NiDirectionalLight* SF_NiRefObjectCast_NiDirectionalLight(RE::NiRefObject* self) { return skyrim_cast<RE::NiDirectionalLight*>(self); }
+extern "C" __declspec(dllexport) RE::NiExtraData* SF_NiRefObjectCast_NiExtraData(RE::NiRefObject* self) { return skyrim_cast<RE::NiExtraData*>(self); }
+extern "C" __declspec(dllexport) RE::NiFloatData* SF_NiRefObjectCast_NiFloatData(RE::NiRefObject* self) { return skyrim_cast<RE::NiFloatData*>(self); }
+extern "C" __declspec(dllexport) RE::NiFloatInterpolator* SF_NiRefObjectCast_NiFloatInterpolator(RE::NiRefObject* self) { return skyrim_cast<RE::NiFloatInterpolator*>(self); }
+extern "C" __declspec(dllexport) RE::NiFogProperty* SF_NiRefObjectCast_NiFogProperty(RE::NiRefObject* self) { return skyrim_cast<RE::NiFogProperty*>(self); }
+extern "C" __declspec(dllexport) RE::NiGeometryData* SF_NiRefObjectCast_NiGeometryData(RE::NiRefObject* self) { return skyrim_cast<RE::NiGeometryData*>(self); }
+extern "C" __declspec(dllexport) RE::NiInterpController* SF_NiRefObjectCast_NiInterpController(RE::NiRefObject* self) { return skyrim_cast<RE::NiInterpController*>(self); }
+extern "C" __declspec(dllexport) RE::NiInterpolator* SF_NiRefObjectCast_NiInterpolator(RE::NiRefObject* self) { return skyrim_cast<RE::NiInterpolator*>(self); }
+extern "C" __declspec(dllexport) RE::NiKeyBasedInterpolator* SF_NiRefObjectCast_NiKeyBasedInterpolator(RE::NiRefObject* self) { return skyrim_cast<RE::NiKeyBasedInterpolator*>(self); }
+extern "C" __declspec(dllexport) RE::NiLight* SF_NiRefObjectCast_NiLight(RE::NiRefObject* self) { return skyrim_cast<RE::NiLight*>(self); }
+extern "C" __declspec(dllexport) RE::NiMeshParticleSystem* SF_NiRefObjectCast_NiMeshParticleSystem(RE::NiRefObject* self) { return skyrim_cast<RE::NiMeshParticleSystem*>(self); }
+extern "C" __declspec(dllexport) RE::NiNode* SF_NiRefObjectCast_NiNode(RE::NiRefObject* self) { return skyrim_cast<RE::NiNode*>(self); }
+extern "C" __declspec(dllexport) RE::NiObject* SF_NiRefObjectCast_NiObject(RE::NiRefObject* self) { return skyrim_cast<RE::NiObject*>(self); }
+extern "C" __declspec(dllexport) RE::NiObjectNET* SF_NiRefObjectCast_NiObjectNET(RE::NiRefObject* self) { return skyrim_cast<RE::NiObjectNET*>(self); }
+extern "C" __declspec(dllexport) RE::NiPSysData* SF_NiRefObjectCast_NiPSysData(RE::NiRefObject* self) { return skyrim_cast<RE::NiPSysData*>(self); }
+extern "C" __declspec(dllexport) RE::NiPSysModifier* SF_NiRefObjectCast_NiPSysModifier(RE::NiRefObject* self) { return skyrim_cast<RE::NiPSysModifier*>(self); }
+extern "C" __declspec(dllexport) RE::NiParticleSystem* SF_NiRefObjectCast_NiParticleSystem(RE::NiRefObject* self) { return skyrim_cast<RE::NiParticleSystem*>(self); }
+extern "C" __declspec(dllexport) RE::NiParticles* SF_NiRefObjectCast_NiParticles(RE::NiRefObject* self) { return skyrim_cast<RE::NiParticles*>(self); }
+extern "C" __declspec(dllexport) RE::NiParticlesData* SF_NiRefObjectCast_NiParticlesData(RE::NiRefObject* self) { return skyrim_cast<RE::NiParticlesData*>(self); }
+extern "C" __declspec(dllexport) RE::NiPointLight* SF_NiRefObjectCast_NiPointLight(RE::NiRefObject* self) { return skyrim_cast<RE::NiPointLight*>(self); }
+extern "C" __declspec(dllexport) RE::NiProperty* SF_NiRefObjectCast_NiProperty(RE::NiRefObject* self) { return skyrim_cast<RE::NiProperty*>(self); }
+extern "C" __declspec(dllexport) RE::NiShadeProperty* SF_NiRefObjectCast_NiShadeProperty(RE::NiRefObject* self) { return skyrim_cast<RE::NiShadeProperty*>(self); }
+extern "C" __declspec(dllexport) RE::NiSkinData* SF_NiRefObjectCast_NiSkinData(RE::NiRefObject* self) { return skyrim_cast<RE::NiSkinData*>(self); }
+extern "C" __declspec(dllexport) RE::NiSkinInstance* SF_NiRefObjectCast_NiSkinInstance(RE::NiRefObject* self) { return skyrim_cast<RE::NiSkinInstance*>(self); }
+extern "C" __declspec(dllexport) RE::NiSkinPartition* SF_NiRefObjectCast_NiSkinPartition(RE::NiRefObject* self) { return skyrim_cast<RE::NiSkinPartition*>(self); }
+extern "C" __declspec(dllexport) RE::NiSourceTexture* SF_NiRefObjectCast_NiSourceTexture(RE::NiRefObject* self) { return skyrim_cast<RE::NiSourceTexture*>(self); }
+extern "C" __declspec(dllexport) RE::NiSwitchNode* SF_NiRefObjectCast_NiSwitchNode(RE::NiRefObject* self) { return skyrim_cast<RE::NiSwitchNode*>(self); }
+extern "C" __declspec(dllexport) RE::NiTexture* SF_NiRefObjectCast_NiTexture(RE::NiRefObject* self) { return skyrim_cast<RE::NiTexture*>(self); }
+extern "C" __declspec(dllexport) RE::NiTimeController* SF_NiRefObjectCast_NiTimeController(RE::NiRefObject* self) { return skyrim_cast<RE::NiTimeController*>(self); }
+extern "C" __declspec(dllexport) RE::NiTriBasedGeometry* SF_NiRefObjectCast_NiTriBasedGeometry(RE::NiRefObject* self) { return skyrim_cast<RE::NiTriBasedGeometry*>(self); }
+extern "C" __declspec(dllexport) RE::PlayerCharacter* SF_NiRefObjectCast_PlayerCharacter(RE::NiRefObject* self) { return skyrim_cast<RE::PlayerCharacter*>(self); }
+extern "C" __declspec(dllexport) RE::ReferenceEffect* SF_NiRefObjectCast_ReferenceEffect(RE::NiRefObject* self) { return skyrim_cast<RE::ReferenceEffect*>(self); }
+extern "C" __declspec(dllexport) RE::SceneGraph* SF_NiRefObjectCast_SceneGraph(RE::NiRefObject* self) { return skyrim_cast<RE::SceneGraph*>(self); }
+extern "C" __declspec(dllexport) RE::ShaderReferenceEffect* SF_NiRefObjectCast_ShaderReferenceEffect(RE::NiRefObject* self) { return skyrim_cast<RE::ShaderReferenceEffect*>(self); }
+extern "C" __declspec(dllexport) RE::ShadowSceneNode* SF_NiRefObjectCast_ShadowSceneNode(RE::NiRefObject* self) { return skyrim_cast<RE::ShadowSceneNode*>(self); }
+extern "C" __declspec(dllexport) RE::SummonPlacementEffect* SF_NiRefObjectCast_SummonPlacementEffect(RE::NiRefObject* self) { return skyrim_cast<RE::SummonPlacementEffect*>(self); }
+extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_NiRefObjectCast_TESObjectREFR(RE::NiRefObject* self) { return skyrim_cast<RE::TESObjectREFR*>(self); }
+extern "C" __declspec(dllexport) RE::bhkCharacterController* SF_NiRefObjectCast_bhkCharacterController(RE::NiRefObject* self) { return skyrim_cast<RE::bhkCharacterController*>(self); }
+extern "C" __declspec(dllexport) RE::bhkCollisionObject* SF_NiRefObjectCast_bhkCollisionObject(RE::NiRefObject* self) { return skyrim_cast<RE::bhkCollisionObject*>(self); }
+extern "C" __declspec(dllexport) RE::bhkEntity* SF_NiRefObjectCast_bhkEntity(RE::NiRefObject* self) { return skyrim_cast<RE::bhkEntity*>(self); }
+extern "C" __declspec(dllexport) RE::bhkNiCollisionObject* SF_NiRefObjectCast_bhkNiCollisionObject(RE::NiRefObject* self) { return skyrim_cast<RE::bhkNiCollisionObject*>(self); }
+extern "C" __declspec(dllexport) RE::bhkRefObject* SF_NiRefObjectCast_bhkRefObject(RE::NiRefObject* self) { return skyrim_cast<RE::bhkRefObject*>(self); }
+extern "C" __declspec(dllexport) RE::bhkRigidBody* SF_NiRefObjectCast_bhkRigidBody(RE::NiRefObject* self) { return skyrim_cast<RE::bhkRigidBody*>(self); }
+extern "C" __declspec(dllexport) RE::bhkSerializable* SF_NiRefObjectCast_bhkSerializable(RE::NiRefObject* self) { return skyrim_cast<RE::bhkSerializable*>(self); }
+extern "C" __declspec(dllexport) RE::bhkShape* SF_NiRefObjectCast_bhkShape(RE::NiRefObject* self) { return skyrim_cast<RE::bhkShape*>(self); }
+extern "C" __declspec(dllexport) RE::bhkWorld* SF_NiRefObjectCast_bhkWorld(RE::NiRefObject* self) { return skyrim_cast<RE::bhkWorld*>(self); }
+extern "C" __declspec(dllexport) RE::bhkWorldObject* SF_NiRefObjectCast_bhkWorldObject(RE::NiRefObject* self) { return skyrim_cast<RE::bhkWorldObject*>(self); }
+
+// Casts from RE::PlayerInputHandler. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::ActivateHandler* SF_PlayerInputHandlerCast_ActivateHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::ActivateHandler*>(self); }
+extern "C" __declspec(dllexport) RE::AttackBlockHandler* SF_PlayerInputHandlerCast_AttackBlockHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::AttackBlockHandler*>(self); }
+extern "C" __declspec(dllexport) RE::AutoMoveHandler* SF_PlayerInputHandlerCast_AutoMoveHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::AutoMoveHandler*>(self); }
+extern "C" __declspec(dllexport) RE::HeldStateHandler* SF_PlayerInputHandlerCast_HeldStateHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::HeldStateHandler*>(self); }
+extern "C" __declspec(dllexport) RE::JumpHandler* SF_PlayerInputHandlerCast_JumpHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::JumpHandler*>(self); }
+extern "C" __declspec(dllexport) RE::LookHandler* SF_PlayerInputHandlerCast_LookHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::LookHandler*>(self); }
+extern "C" __declspec(dllexport) RE::MovementHandler* SF_PlayerInputHandlerCast_MovementHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::MovementHandler*>(self); }
+extern "C" __declspec(dllexport) RE::ReadyWeaponHandler* SF_PlayerInputHandlerCast_ReadyWeaponHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::ReadyWeaponHandler*>(self); }
+extern "C" __declspec(dllexport) RE::RunHandler* SF_PlayerInputHandlerCast_RunHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::RunHandler*>(self); }
+extern "C" __declspec(dllexport) RE::ShoutHandler* SF_PlayerInputHandlerCast_ShoutHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::ShoutHandler*>(self); }
+extern "C" __declspec(dllexport) RE::SneakHandler* SF_PlayerInputHandlerCast_SneakHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::SneakHandler*>(self); }
+extern "C" __declspec(dllexport) RE::SprintHandler* SF_PlayerInputHandlerCast_SprintHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::SprintHandler*>(self); }
+extern "C" __declspec(dllexport) RE::TogglePOVHandler* SF_PlayerInputHandlerCast_TogglePOVHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::TogglePOVHandler*>(self); }
+extern "C" __declspec(dllexport) RE::ToggleRunHandler* SF_PlayerInputHandlerCast_ToggleRunHandler(RE::PlayerInputHandler* self) { return skyrim_cast<RE::ToggleRunHandler*>(self); }
+
+// Casts from RE::ReferenceEffectController. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::ActiveEffectReferenceEffectController* SF_ReferenceEffectControllerCast_ActiveEffectReferenceEffectController(RE::ReferenceEffectController* self) { return skyrim_cast<RE::ActiveEffectReferenceEffectController*>(self); }
+extern "C" __declspec(dllexport) RE::SkyEffectController* SF_ReferenceEffectControllerCast_SkyEffectController(RE::ReferenceEffectController* self) { return skyrim_cast<RE::SkyEffectController*>(self); }
+
+// Casts from RE::SkyObject. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::Atmosphere* SF_SkyObjectCast_Atmosphere(RE::SkyObject* self) { return skyrim_cast<RE::Atmosphere*>(self); }
+extern "C" __declspec(dllexport) RE::Clouds* SF_SkyObjectCast_Clouds(RE::SkyObject* self) { return skyrim_cast<RE::Clouds*>(self); }
+extern "C" __declspec(dllexport) RE::Moon* SF_SkyObjectCast_Moon(RE::SkyObject* self) { return skyrim_cast<RE::Moon*>(self); }
+extern "C" __declspec(dllexport) RE::Stars* SF_SkyObjectCast_Stars(RE::SkyObject* self) { return skyrim_cast<RE::Stars*>(self); }
+extern "C" __declspec(dllexport) RE::Sun* SF_SkyObjectCast_Sun(RE::SkyObject* self) { return skyrim_cast<RE::Sun*>(self); }
+
+// Casts from RE::SyncQueueObj. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::RefrInteraction* SF_SyncQueueObjCast_RefrInteraction(RE::SyncQueueObj* self) { return skyrim_cast<RE::RefrInteraction*>(self); }
+
+// Casts from RE::TESCamera. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::LocalMapCamera* SF_TESCameraCast_LocalMapCamera(RE::TESCamera* self) { return skyrim_cast<RE::LocalMapCamera*>(self); }
+extern "C" __declspec(dllexport) RE::MapCamera* SF_TESCameraCast_MapCamera(RE::TESCamera* self) { return skyrim_cast<RE::MapCamera*>(self); }
+extern "C" __declspec(dllexport) RE::PlayerCamera* SF_TESCameraCast_PlayerCamera(RE::TESCamera* self) { return skyrim_cast<RE::PlayerCamera*>(self); }
+extern "C" __declspec(dllexport) RE::RaceSexCamera* SF_TESCameraCast_RaceSexCamera(RE::TESCamera* self) { return skyrim_cast<RE::RaceSexCamera*>(self); }
+
+// Casts from RE::TESCameraState. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::LocalMapCamera::DefaultState* SF_TESCameraStateCast_LocalMapCamera__DefaultState(RE::TESCameraState* self) { return skyrim_cast<RE::LocalMapCamera::DefaultState*>(self); }
+
+// Casts from RE::TESChildCell. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::NavMesh* SF_TESChildCellCast_NavMesh(RE::TESChildCell* self) { return skyrim_cast<RE::NavMesh*>(self); }
+extern "C" __declspec(dllexport) RE::TESObjectLAND* SF_TESChildCellCast_TESObjectLAND(RE::TESChildCell* self) { return skyrim_cast<RE::TESObjectLAND*>(self); }
+
+// Casts from RE::TESRegionData. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::TESRegionDataLandscape* SF_TESRegionDataCast_TESRegionDataLandscape(RE::TESRegionData* self) { return skyrim_cast<RE::TESRegionDataLandscape*>(self); }
+extern "C" __declspec(dllexport) RE::TESRegionDataMap* SF_TESRegionDataCast_TESRegionDataMap(RE::TESRegionData* self) { return skyrim_cast<RE::TESRegionDataMap*>(self); }
+extern "C" __declspec(dllexport) RE::TESRegionDataSound* SF_TESRegionDataCast_TESRegionDataSound(RE::TESRegionData* self) { return skyrim_cast<RE::TESRegionDataSound*>(self); }
+extern "C" __declspec(dllexport) RE::TESRegionDataWeather* SF_TESRegionDataCast_TESRegionDataWeather(RE::TESRegionData* self) { return skyrim_cast<RE::TESRegionDataWeather*>(self); }
+
+// Casts from RE::hkpCollidableCollidableFilter. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::bhkCollisionFilter* SF_hkpCollidableCollidableFilterCast_bhkCollisionFilter(RE::hkpCollidableCollidableFilter* self) { return skyrim_cast<RE::bhkCollisionFilter*>(self); }
+extern "C" __declspec(dllexport) RE::hkpCollisionFilter* SF_hkpCollidableCollidableFilterCast_hkpCollisionFilter(RE::hkpCollidableCollidableFilter* self) { return skyrim_cast<RE::hkpCollisionFilter*>(self); }
+
+// Casts from RE::hkpContactListener. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::FOCollisionListener* SF_hkpContactListenerCast_FOCollisionListener(RE::hkpContactListener* self) { return skyrim_cast<RE::FOCollisionListener*>(self); }
+extern "C" __declspec(dllexport) RE::bhkBackfaceContactListener* SF_hkpContactListenerCast_bhkBackfaceContactListener(RE::hkpContactListener* self) { return skyrim_cast<RE::bhkBackfaceContactListener*>(self); }
+extern "C" __declspec(dllexport) RE::bhkContactListener* SF_hkpContactListenerCast_bhkContactListener(RE::hkpContactListener* self) { return skyrim_cast<RE::bhkContactListener*>(self); }
+
+// Casts from RE::hkpEntityListener. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::BGSAcousticSpaceListener* SF_hkpEntityListenerCast_BGSAcousticSpaceListener(RE::hkpEntityListener* self) { return skyrim_cast<RE::BGSAcousticSpaceListener*>(self); }
+extern "C" __declspec(dllexport) RE::bhkEntityListener* SF_hkpEntityListenerCast_bhkEntityListener(RE::hkpEntityListener* self) { return skyrim_cast<RE::bhkEntityListener*>(self); }
+
+// Casts from RE::hkpRayCollidableFilter. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::bhkCollisionFilter* SF_hkpRayCollidableFilterCast_bhkCollisionFilter(RE::hkpRayCollidableFilter* self) { return skyrim_cast<RE::bhkCollisionFilter*>(self); }
+extern "C" __declspec(dllexport) RE::hkpCollisionFilter* SF_hkpRayCollidableFilterCast_hkpCollisionFilter(RE::hkpRayCollidableFilter* self) { return skyrim_cast<RE::hkpCollisionFilter*>(self); }
+
+// Casts from RE::hkpRayHitCollector. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::hkpAllRayHitCollector* SF_hkpRayHitCollectorCast_hkpAllRayHitCollector(RE::hkpRayHitCollector* self) { return skyrim_cast<RE::hkpAllRayHitCollector*>(self); }
+extern "C" __declspec(dllexport) RE::hkpAllRayHitTempCollector* SF_hkpRayHitCollectorCast_hkpAllRayHitTempCollector(RE::hkpRayHitCollector* self) { return skyrim_cast<RE::hkpAllRayHitTempCollector*>(self); }
+extern "C" __declspec(dllexport) RE::hkpClosestRayHitCollector* SF_hkpRayHitCollectorCast_hkpClosestRayHitCollector(RE::hkpRayHitCollector* self) { return skyrim_cast<RE::hkpClosestRayHitCollector*>(self); }
+
+// Casts from RE::hkpRayShapeCollectionFilter. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::bhkCollisionFilter* SF_hkpRayShapeCollectionFilterCast_bhkCollisionFilter(RE::hkpRayShapeCollectionFilter* self) { return skyrim_cast<RE::bhkCollisionFilter*>(self); }
+extern "C" __declspec(dllexport) RE::hkpCollisionFilter* SF_hkpRayShapeCollectionFilterCast_hkpCollisionFilter(RE::hkpRayShapeCollectionFilter* self) { return skyrim_cast<RE::hkpCollisionFilter*>(self); }
+
+// Casts from RE::hkpShapeCollectionFilter. skyrim_cast returns null unless the object is the target type or derives from it.
+extern "C" __declspec(dllexport) RE::bhkCollisionFilter* SF_hkpShapeCollectionFilterCast_bhkCollisionFilter(RE::hkpShapeCollectionFilter* self) { return skyrim_cast<RE::bhkCollisionFilter*>(self); }
+extern "C" __declspec(dllexport) RE::hkpCollisionFilter* SF_hkpShapeCollectionFilterCast_hkpCollisionFilter(RE::hkpShapeCollectionFilter* self) { return skyrim_cast<RE::hkpCollisionFilter*>(self); }
 
 // The type descriptors a test outside this repository compares with the RTTI of the objects that fields and accessors return.
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_ActivateHandler() { return REL::Relocation<void*>{ RE::ActivateHandler::RTTI }.get(); }

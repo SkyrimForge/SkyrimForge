@@ -48,7 +48,7 @@ public static class FormBindings
         public string? GetTextForParsedSubTag(string tag) => Marshal.PtrToStringUTF8(NativeBindings.SF_TESForm_GetTextForParsedSubTag(self.Address, tag ?? throw new System.ArgumentNullException(nameof(tag))));
         public float GetWeight() => NativeBindings.SF_TESForm_GetWeight(self.Address);
         public bool HasKeywordByEditorID(string editorID) => NativeBindings.SF_TESForm_HasKeywordByEditorID(self.Address, editorID ?? throw new System.ArgumentNullException(nameof(editorID)));
-        public bool HasKeywordInArray(IReadOnlyList<Keyword> keywords, bool matchAll) => NativeBindings.SF_TESForm_HasKeywordInArray(self.Address, BindingUtility.GetAddresses(keywords), keywords.Count, matchAll);
+        public bool HasKeywordInArray(IReadOnlyList<Keyword> keywords, bool matchAll) => NativeBindings.SF_TESForm_HasKeywordInArray(self.Address, keywords.Addresses, keywords.Count, matchAll);
         public bool HasKeywordInList(FormList keywordList, bool matchAll) => NativeBindings.SF_TESForm_HasKeywordInList(self.Address, keywordList.Address, matchAll);
         public bool HasVMAD() => NativeBindings.SF_TESForm_HasVMAD(self.Address);
         public bool HasWorldModel() => NativeBindings.SF_TESForm_HasWorldModel(self.Address);

@@ -30,7 +30,7 @@ public static class GFxMovieViewBindings
         public GFxMovieView.HEResult HandleEvent(GFxEvent @event) => NativeBindings.SF_GFxMovieView_HandleEvent(self.Address, @event.Address);
         public bool HitTest(float x, float y, GFxMovieView.HitTestType testCond = GFxMovieView.HitTestType.kShapes, uint controllerIdx = 0) => NativeBindings.SF_GFxMovieView_HitTest(self.Address, x, y, testCond, controllerIdx);
         public bool HitTest3D(GPoint3F ptOut, float x, float y, uint controllerIdx = 0) => NativeBindings.SF_GFxMovieView_HitTest3D(self.Address, ptOut.Address, x, y, controllerIdx);
-        public void InvokeNoReturn(string methodName, IReadOnlyList<GFxValue> args) => NativeBindings.SF_GFxMovieView_InvokeNoReturn(self.Address, methodName ?? throw new System.ArgumentNullException(nameof(methodName)), BindingUtility.GetAddresses(args, value => value.Address), args.Count);
+        public void InvokeNoReturn(string methodName, IReadOnlyList<GFxValue> args) => NativeBindings.SF_GFxMovieView_InvokeNoReturn(self.Address, methodName ?? throw new System.ArgumentNullException(nameof(methodName)), args.Addresses, args.Count);
         public bool IsMovieFocused() => NativeBindings.SF_GFxMovieView_IsMovieFocused(self.Address);
         public bool IsPaused() => NativeBindings.SF_GFxMovieView_IsPaused(self.Address);
         public void NotifyMouseState(float x, float y, uint buttons, uint mouseIndex = 0) => NativeBindings.SF_GFxMovieView_NotifyMouseState(self.Address, x, y, buttons, mouseIndex);

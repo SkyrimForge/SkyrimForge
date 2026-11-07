@@ -10,6 +10,6 @@ public static class GFxExternalInterfaceBindings
 {
     extension<T>(T self) where T : IGFxExternalInterface
     {
-        public void Callback(GFxMovieView movieView, string methodName, IReadOnlyList<GFxValue> args) => NativeBindings.SF_GFxExternalInterface_Callback(self.Address, movieView.Address, methodName ?? throw new System.ArgumentNullException(nameof(methodName)), BindingUtility.GetAddresses(args, value => value.Address), args.Count);
+        public void Callback(GFxMovieView movieView, string methodName, IReadOnlyList<GFxValue> args) => NativeBindings.SF_GFxExternalInterface_Callback(self.Address, movieView.Address, methodName ?? throw new System.ArgumentNullException(nameof(methodName)), args.Addresses, args.Count);
     }
 }

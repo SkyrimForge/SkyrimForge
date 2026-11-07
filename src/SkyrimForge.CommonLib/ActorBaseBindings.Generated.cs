@@ -11,7 +11,7 @@ public static class ActorBaseBindings
     extension(ActorBase self)
     {
         public bool AddPerk(Perk perk, sbyte rank) => NativeBindings.SF_TESNPC_AddPerk(self.Address, perk.Address, rank);
-        public bool AddPerks(IReadOnlyList<Perk> perks, sbyte rank) => NativeBindings.SF_TESNPC_AddPerks(self.Address, BindingUtility.GetAddresses(perks), perks.Count, rank);
+        public bool AddPerks(IReadOnlyList<Perk> perks, sbyte rank) => NativeBindings.SF_TESNPC_AddPerks(self.Address, perks.Addresses, perks.Count, rank);
         public Color BodyTintColor { get => NativeBindings.SF_TESNPC_BodyTintColor_Get(self.Address); set => NativeBindings.SF_TESNPC_BodyTintColor_Set(self.Address, value); }
         public void ChangeHeadPart(HeadPart target) => NativeBindings.SF_TESNPC_ChangeHeadPart(self.Address, target.Address);
         public CombatStyle? CombatStyle => CombatStyle.OrNull(NativeBindings.SF_TESNPC_CombatStyle_Get(self.Address));
@@ -51,7 +51,7 @@ public static class ActorBaseBindings
         public ActorBase.Skills PlayerSkills => ActorBase.Skills.FromAddress(NativeBindings.SF_TESNPC_PlayerSkills_Get(self.Address));
         public ReadableGameList<BGSRelationship> Relationships => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESNPC_Relationships(address, ref first, capacity), BGSRelationship.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESNPC_Relationships)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESNPC_Relationships(address, ref first, capacity), BGSRelationship.OrNull) };
         public bool RemovePerk(Perk perk) => NativeBindings.SF_TESNPC_RemovePerk(self.Address, perk.Address);
-        public bool RemovePerks(IReadOnlyList<Perk> perks) => NativeBindings.SF_TESNPC_RemovePerks(self.Address, BindingUtility.GetAddresses(perks), perks.Count);
+        public bool RemovePerks(IReadOnlyList<Perk> perks) => NativeBindings.SF_TESNPC_RemovePerks(self.Address, perks.Addresses, perks.Count);
         public bool SetDefaultOutfit(Outfit outfit) => NativeBindings.SF_TESNPC_SetDefaultOutfit(self.Address, outfit.Address);
         public void SetFaceTexture(TextureSet textureSet) => NativeBindings.SF_TESNPC_SetFaceTexture(self.Address, textureSet.Address);
         public void SetHairColor(ColorForm hairColor) => NativeBindings.SF_TESNPC_SetHairColor(self.Address, hairColor.Address);

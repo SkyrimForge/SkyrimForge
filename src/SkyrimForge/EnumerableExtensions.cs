@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SkyrimForge.Game;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -30,5 +31,10 @@ public static class EnumerableExtensions
         /// <summary>Returns the first entry <paramref name="predicate"/> accepts, or <c>null</c> if it accepts none.</summary>
         /// <exception cref="ArgumentNullException"><paramref name="predicate"/> is <c>null</c>.</exception>
         public T? FirstOrNull(Func<T, bool> predicate) => source.Where(predicate).FirstOrNull();
+    }
+
+    extension<T>(IEnumerable<T> source) where T : IAddressable
+    {
+        internal nint[] Addresses => [.. source.Select(item => item.Address)];
     }
 }

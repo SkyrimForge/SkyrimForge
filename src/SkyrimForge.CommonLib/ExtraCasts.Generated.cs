@@ -709,7 +709,6 @@ public static class ExtraCasts
 
 /// <summary>
 /// The casts declared on every view implementing IExtraLight, each certain for those views.
-/// ExtraCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class ExtraLightCasts
@@ -722,7 +721,6 @@ public static class ExtraLightCasts
 
 /// <summary>
 /// The casts declared on every view implementing IExtraMagicCaster, each certain for those views.
-/// ExtraCasts declares the rest.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class ExtraMagicCasterCasts

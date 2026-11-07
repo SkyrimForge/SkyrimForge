@@ -23,5 +23,5 @@ internal static class GameHeap
     }
 
     internal static nint GetVTable(string type) =>
-        NativeRuntime.SF_Hook_VTable(type) is var vtable and not 0 ? vtable : throw new InvalidOperationException($"The game has no virtual table for {type}.");
+        NativeRuntime.SF_Hook_VTable(type, 0) is var vtable and not 0 ? vtable : throw new InvalidOperationException($"The game has no virtual table for {type}.");
 }

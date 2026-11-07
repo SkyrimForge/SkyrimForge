@@ -61,7 +61,7 @@ bool SF_Papyrus_DeclaredClassSafely(RE::BSScript::Internal::VirtualMachine* mach
 
 void SF_AttachGeneratedEventSinks(bool dataLoaded);
 
-std::uintptr_t SF_VTable_Lookup(const char* name);
+std::uintptr_t SF_VTable_Lookup(const char* name, std::uint32_t table);
 
 void SF_Lifecycle_Forward(SKSE::MessagingInterface::Message* message);
 

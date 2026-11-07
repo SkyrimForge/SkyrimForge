@@ -13,5 +13,5 @@ internal static partial class NativeRuntime
     internal static partial nint SF_Hook_FunctionAddress(ulong se, ulong ae, ulong vr);
 
     [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial nint SF_Hook_VTable(string name);
+    internal static partial nint SF_Hook_VTable(string name, uint table);
 }

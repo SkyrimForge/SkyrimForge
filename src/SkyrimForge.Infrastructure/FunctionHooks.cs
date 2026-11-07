@@ -10,25 +10,30 @@ internal sealed class FunctionHooks(string owner) : IFrameworkFunctionHooks
     internal static string? ConflictOwner => Marshal.PtrToStringUTF8(NativeGlobals.SF_Hook_ConflictOwner()) is { Length: > 0 } name ? name : null;
 
     /// <inheritdoc/>
-    public nint ReplaceVirtualTableEntry(string typeName, int index, nint replacement)
+    public nint ReplaceVirtualTableEntry(string typeName, int index, nint replacement) => ReplaceVirtualTableEntry(typeName, 0, index, replacement);
+
+    /// <inheritdoc/>
+    public nint ReplaceVirtualTableEntry(string typeName, int table, int index, nint replacement)
     {
         ArgumentNullException.ThrowIfNull(typeName);
+        ArgumentOutOfRangeException.ThrowIfNegative(table);
         ArgumentOutOfRangeException.ThrowIfZero(replacement);
         // The native side reads the entry before validating it, and an unmapped address faults.
         ArgumentOutOfRangeException.ThrowIfNegative(index);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(index, 0x1000);
-        nint vtable = NativeRuntime.SF_Hook_VTable(typeName);
+        string tableName = $"VTABLE_{typeName}[{table}]";
+        nint vtable = NativeRuntime.SF_Hook_VTable(typeName, (uint)table);
         if (vtable == 0)
         {
             throw new InvalidOperationException(
-                $"No virtual method table address is known for {typeName}. CommonLib declares no table under that name, or the running game version has no address for it.");
+                $"No virtual method table address is known for {tableName}. CommonLib declares no such table, or the running game version has no address for it.");
         }
         nint displacedAddress = NativeGlobals.SF_Hook_WriteVirtual(vtable, (uint)index, replacement, owner);
         if (displacedAddress == 0)
         {
             throw new InvalidOperationException(NativeGlobals.SF_Hook_Fault() == PatchFault.Overlap
-                ? $"Entry 0x{index:X} of {typeName} overlaps memory {ConflictOwner} already changed. Nothing was written."
-                : $"Entry 0x{index:X} of {typeName} does not address code in a loaded module, and no earlier hook replaced it. The index may be past the table's end. Nothing was written.");
+                ? $"Entry 0x{index:X} of {tableName} overlaps memory {ConflictOwner} already changed. Nothing was written."
+                : $"Entry 0x{index:X} of {tableName} does not address code in a loaded module, and no earlier hook replaced it. The index may be past the table's end. Nothing was written.");
         }
         return displacedAddress;
     }

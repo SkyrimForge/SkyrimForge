@@ -83,9 +83,9 @@ extern "C" __declspec(dllexport) bool SF_AddressLibrary_Names(std::uint64_t se, 
 	return identifier != 0 && IsAddressLibraryIdentifier(identifier);
 }
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_VTable(const char* name)
+extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_VTable(const char* name, std::uint32_t table)
 {
-	return SF_VTable_Lookup(name);
+	return SF_VTable_Lookup(name, table);
 }
 
 // Valid until this thread's next hook.
@@ -95,7 +95,7 @@ extern "C" __declspec(dllexport) PatchFault SF_Hook_Fault()
 }
 
 // An entry an earlier hook replaced is replaced again, and the earlier replacement is returned.
-// Otherwise the entry must address code, which an index past the table's end rarely does.
+// Otherwise the entry must address code. An index past the table's end can address an entry of the next table, which passes this test.
 extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteVirtual(std::uintptr_t vtable, std::uint32_t index, std::uintptr_t replacement, const char* owner)
 {
 	SF_Code_ClearConflictOwner();

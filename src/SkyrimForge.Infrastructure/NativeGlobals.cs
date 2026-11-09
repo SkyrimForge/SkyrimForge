@@ -67,6 +67,9 @@ internal static partial class NativeGlobals
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial nint SF_Hook_WriteCall(nint site, nint replacement, string owner);
 
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_Hook_WriteJump(nint site, nint replacement, string owner);
+
     [LibraryImport(library)]
     internal static partial PatchFault SF_Hook_Fault();
 

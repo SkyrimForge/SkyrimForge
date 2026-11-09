@@ -24,6 +24,6 @@ internal enum PatchFault
     BranchWithinMoved,
     HookNotWritten,
     HookNotRemoved,
-    NotCall,
+    NotBranch,
     NotCode
 }

@@ -36,19 +36,62 @@ namespace
 			std::memcmp(reinterpret_cast<const void*>(address), absoluteJump, sizeof(absoluteJump)) == 0;
 	}
 
-	// The target must lie in the site's own section or be an absolute jump stub, so a data byte equal to E8 at a wrong offset is rarely accepted as a call.
-	// A call that a recorded hook or patch wrote at the site is accepted with any target.
-	std::uintptr_t GetCallTarget(std::uintptr_t site, bool recorded)
+	// Requiring a target in the site's section or an absolute jump stub rejects most data bytes that equal the opcode.
+	// A jump into a listed function part, past its first byte, is rejected.
+	std::uintptr_t GetBranchTarget(std::uintptr_t site, std::uint8_t opcode, bool recorded)
 	{
 		std::uintptr_t sectionBegin = 0;
 		std::uintptr_t sectionEnd = 0;
-		if (!SF_Code_FindCodeSection(site, &sectionBegin, &sectionEnd) || site + branchLength > sectionEnd ||
-			*reinterpret_cast<const std::uint8_t*>(site) != callOpcode)
+		if (!SF_Code_FindCodeSection(site, &sectionBegin, &sectionEnd) || site + branchLength > sectionEnd || *reinterpret_cast<const std::uint8_t*>(site) != opcode)
 		{
 			return 0;
 		}
-		const std::uintptr_t callTarget = (site + branchLength) + *reinterpret_cast<const std::int32_t*>(site + 1);
-		return recorded || (callTarget >= sectionBegin && callTarget < sectionEnd) || IsTrampolineStub(callTarget) ? callTarget : 0;
+		const std::uintptr_t target = (site + branchLength) + *reinterpret_cast<const std::int32_t*>(site + 1);
+		if (recorded)
+		{
+			return target;
+		}
+		if (target >= sectionBegin && target < sectionEnd)
+		{
+			std::uintptr_t functionBegin = 0;
+			std::uintptr_t functionEnd = 0;
+			return opcode == jumpOpcode && SF_Code_FunctionBounds(target, &functionBegin, &functionEnd) && functionBegin != target ? 0 : target;
+		}
+		return IsTrampolineStub(target) ? target : 0;
+	}
+
+	// Returns the displaced target, which for a branch an earlier hook replaced is that hook's. The stub is written whole before the branch changes.
+	std::uintptr_t WriteBranch(std::uint8_t opcode, std::uintptr_t site, std::uintptr_t replacement, const char* owner)
+	{
+		SF_Code_ClearConflictOwner();
+		t_hookFault = PatchFault::None;
+		std::scoped_lock lock{ g_codeWritesLock };
+		if (const PatchFault fault = SF_Code_CheckImage(site, branchLength); fault != PatchFault::None)
+		{
+			return Fail(fault);
+		}
+		if (SF_Code_OverlapsWriteNotAt(site, branchLength))
+		{
+			return Fail(PatchFault::Overlap);
+		}
+		// HasWriteAt names the recorded write's owner, which the Overlap below reports.
+		const bool replaced = SF_Code_HasWriteAt(site);
+		const std::uintptr_t displaced = GetBranchTarget(site, opcode, replaced);
+		if (displaced == 0)
+		{
+			return Fail(replaced ? PatchFault::Overlap : PatchFault::NotBranch);
+		}
+		SF_Code_ClearConflictOwner();
+		const std::uintptr_t stub = SF_Code_AllocateJump(site, replacement);
+		if (stub == 0)
+		{
+			return Fail(PatchFault::NoNearMemory);
+		}
+		const std::vector<std::uint8_t> branch = SF_Code_MakeBranch(opcode, site, stub, branchLength);
+		REL::safe_write(site, branch.data(), branch.size());
+		FlushInstructionCache(GetCurrentProcess(), reinterpret_cast<void*>(site), branch.size());
+		SF_Code_RecordWrite(site, branchLength, owner, opcode == callOpcode ? "replaced the call" : "replaced the jump");
+		return displaced;
 	}
 
 	// An unconditional jump with a 32-bit displacement, or one through an address, which SafetyHook moves whole.
@@ -131,7 +174,7 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FindCall(std::uintptr_t 
 	for (std::size_t offset = 0; offset < searchLength; ++offset)
 	{
 		const std::uintptr_t candidate = caller + offset;
-		if (GetCallTarget(candidate, false) == callee && matchCount++ == occurrence)
+		if (GetBranchTarget(candidate, callOpcode, false) == callee && matchCount++ == occurrence)
 		{
 			return candidate;
 		}
@@ -144,42 +187,17 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_CallAt(std::uintptr_t fu
 {
 	const std::uint32_t offset = REL::Relocate(seOffset, aeOffset, vrOffset);
 	const std::uintptr_t site = function + offset;
-	return GetCallTarget(site, false) != 0 ? site : 0;
+	return GetBranchTarget(site, callOpcode, false) != 0 ? site : 0;
 }
 
-// A call an earlier hook replaced is replaced again, and the earlier hook's target is returned.
-// The call reaches the replacement through an absolute jump stub, written whole before the call is changed.
 extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteCall(std::uintptr_t site, std::uintptr_t replacement, const char* owner)
 {
-	SF_Code_ClearConflictOwner();
-	t_hookFault = PatchFault::None;
-	std::scoped_lock lock{ g_codeWritesLock };
-	if (const PatchFault fault = SF_Code_CheckImage(site, branchLength); fault != PatchFault::None)
-	{
-		return Fail(fault);
-	}
-	if (SF_Code_OverlapsWriteNotAt(site, branchLength))
-	{
-		return Fail(PatchFault::Overlap);
-	}
-	// HasWriteAt names the recorded write's owner, which the Overlap below reports.
-	const bool replaced = SF_Code_HasWriteAt(site);
-	const std::uintptr_t displaced = GetCallTarget(site, replaced);
-	if (displaced == 0)
-	{
-		return Fail(replaced ? PatchFault::Overlap : PatchFault::NotCall);
-	}
-	SF_Code_ClearConflictOwner();
-	const std::uintptr_t stub = SF_Code_AllocateJump(site, replacement);
-	if (stub == 0)
-	{
-		return Fail(PatchFault::NoNearMemory);
-	}
-	const std::vector<std::uint8_t> call = SF_Code_MakeBranch(callOpcode, site, stub, branchLength);
-	REL::safe_write(site, call.data(), call.size());
-	FlushInstructionCache(GetCurrentProcess(), reinterpret_cast<void*>(site), call.size());
-	SF_Code_RecordWrite(site, branchLength, owner, "replaced the call");
-	return displaced;
+	return WriteBranch(callOpcode, site, replacement, owner);
+}
+
+extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteJump(std::uintptr_t site, std::uintptr_t replacement, const char* owner)
+{
+	return WriteBranch(jumpOpcode, site, replacement, owner);
 }
 
 // SafetyHook moves the instructions its jump overwrites to the trampoline returned. A jump an earlier hook or another module wrote at the entry is moved the same way,

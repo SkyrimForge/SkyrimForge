@@ -1,6 +1,6 @@
 ﻿namespace SkyrimForge.Hooks;
 
-/// <summary>Hooks a game function at a virtual method table entry, a call instruction, or the function's entry.</summary>
+/// <summary>Hooks a game function at a virtual method table entry, a call or jump instruction, or the function's entry.</summary>
 /// <remarks>
 /// <para>
 /// A replacement is the address of a static method marked <c>UnmanagedCallersOnly</c> whose parameters match the game function's.
@@ -12,8 +12,9 @@
 /// An exception that reaches game code ends the process. Install a hook while no thread runs the code it redirects, as during a plugin's Start for most functions.
 /// </para>
 /// <para>
-/// A hook remains until the process exits. A hook is chained to an earlier hook at the same table entry, call, or function entry, to a call patch at a call,
-/// and to a jump patch or an instruction hook at a function's entry: calling the displaced address runs the earlier one, so the hook installed last runs first.
+/// A hook remains until the process exits. A hook is chained to an earlier hook at the same site, to a call patch at a call, to a code patch's jump at a jump,
+/// and to a jump patch or an instruction hook at a function's entry.
+/// Calling the displaced address runs the earlier one, so the hook installed last runs first.
 /// Any other overlap with a recorded hook or patch throws.
 /// SkyrimForge.Runtime.log records each hook and its owner. Once the game's data has loaded, it also records each hook another module has overwritten.
 /// </para>
@@ -87,6 +88,24 @@ public interface IFunctionHooks
     /// no earlier hook replaced the call and its target is neither code in the same section nor an absolute jump stub, or no memory within reach of the call could be allocated.
     /// </exception>
     nint ReplaceCallTarget(nint callSite, nint replacement);
+
+    /// <summary>
+    /// Replaces the target of the tail call at <paramref name="jumpSite"/>, a jump that ends a function by entering another, with <paramref name="replacement"/>
+    /// and returns the target it displaced.
+    /// </summary>
+    /// <remarks>
+    /// The replacement receives the arguments the jump passes and returns to the caller of the function that contains the jump.
+    /// A jump an earlier hook replaced, through this service, a code patch, or SKSE's trampoline in another SKSE plugin, can be replaced again.
+    /// Calling the displaced target then runs that hook's replacement.
+    /// </remarks>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="jumpSite"/> or <paramref name="replacement"/> is 0.</exception>
+    /// <exception cref="System.InvalidOperationException">
+    /// The address is not a jump with a 32-bit displacement in the executable code of a module SkyrimForge patches, the jump overlaps a recorded hook or patch at another address,
+    /// no earlier hook replaced the jump and its target is neither code in the same section nor an absolute jump stub,
+    /// no earlier hook replaced the jump and its target lies past the first byte of a function part the module's exception directory lists,
+    /// or no memory within reach of the jump could be allocated.
+    /// </exception>
+    nint ReplaceJumpTarget(nint jumpSite, nint replacement);
 
     /// <summary>
     /// Detours the entry of <paramref name="function"/>, so every call to it reaches <paramref name="replacement"/>,

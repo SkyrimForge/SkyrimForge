@@ -42,8 +42,9 @@ enum class PatchFault : std::int32_t
 	BranchWithinMoved,
 	HookNotWritten,
 	HookNotRemoved,
-	// The address contains no call, or the call's target is neither code in the same section nor an absolute jump.
-	NotCall,
+	// The address contains no branch of the kind requested, or the branch's target is neither code in the same section nor an absolute jump,
+	// or the branch is a jump whose target lies past the first byte of a function part the exception directory lists.
+	NotBranch,
 	// A virtual method table entry addresses no executable section of a loaded module.
 	NotCode
 };

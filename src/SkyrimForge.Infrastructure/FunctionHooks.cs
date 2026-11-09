@@ -72,19 +72,17 @@ internal sealed class FunctionHooks(string owner) : IFrameworkFunctionHooks
     {
         ArgumentOutOfRangeException.ThrowIfZero(callSite);
         ArgumentOutOfRangeException.ThrowIfZero(replacement);
-        nint displacedAddress = NativeGlobals.SF_Hook_WriteCall(callSite, replacement, owner);
-        if (displacedAddress == 0)
-        {
-            string reason = NativeGlobals.SF_Hook_Fault() switch
-            {
-                PatchFault.Overlap => $"overlaps code {ConflictOwner} already changed, other than a call replaced at the same address",
-                PatchFault.NoImage or PatchFault.ExcludedImage or PatchFault.NotExecutable => "does not lie in the executable code of a module SkyrimForge patches",
-                PatchFault.NoNearMemory => "lies farther than a 32-bit displacement from any memory that could be allocated for the stub the call reaches",
-                _ => "does not contain a call to code in the same section or to an absolute jump stub"
-            };
-            throw new InvalidOperationException($"The address 0x{callSite:X} {reason}. Nothing was written.");
-        }
-        return displacedAddress;
+        return ThrowIfNotReplaced(NativeGlobals.SF_Hook_WriteCall(callSite, replacement, owner), callSite, "call",
+            "does not contain a call to code in the same section or to an absolute jump stub");
+    }
+
+    /// <inheritdoc/>
+    public nint ReplaceJumpTarget(nint jumpSite, nint replacement)
+    {
+        ArgumentOutOfRangeException.ThrowIfZero(jumpSite);
+        ArgumentOutOfRangeException.ThrowIfZero(replacement);
+        return ThrowIfNotReplaced(NativeGlobals.SF_Hook_WriteJump(jumpSite, replacement, owner), jumpSite, "jump",
+            "does not contain a jump to code in the same section or to an absolute jump stub, or contains a jump whose target lies past the first byte of a function");
     }
 
     /// <inheritdoc/>
@@ -110,6 +108,22 @@ internal sealed class FunctionHooks(string owner) : IFrameworkFunctionHooks
             throw new InvalidOperationException($"The function at 0x{entry:X} was not detoured. {reason}");
         }
         return trampoline;
+    }
+
+    private static nint ThrowIfNotReplaced(nint displacedAddress, nint site, string branch, string notBranchReason)
+    {
+        if (displacedAddress != 0)
+        {
+            return displacedAddress;
+        }
+        string reason = NativeGlobals.SF_Hook_Fault() switch
+        {
+            PatchFault.Overlap => $"overlaps code {ConflictOwner} already changed, other than a {branch} written at the same address",
+            PatchFault.NoImage or PatchFault.ExcludedImage or PatchFault.NotExecutable => "does not lie in the executable code of a module SkyrimForge patches",
+            PatchFault.NoNearMemory => $"lies farther than a 32-bit displacement from any memory that could be allocated for the stub the {branch} reaches",
+            _ => notBranchReason
+        };
+        throw new InvalidOperationException($"The address 0x{site:X} {reason}. Nothing was written.");
     }
 
     private static nint GetAddress(GameFunction function) => NativeRuntime.GetAddress(function) is var address and not 0

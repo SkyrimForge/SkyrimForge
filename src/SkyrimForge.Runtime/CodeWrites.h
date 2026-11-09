@@ -87,10 +87,14 @@ bool SF_Code_ContainsWriteTarget(std::uintptr_t begin, std::size_t length);
 // Called with g_codeWritesLock held. SF_Hook_ConflictOwner then returns the owner of the write whose guarded bytes contain the address, or an empty string if this returns false.
 bool SF_Code_IsInsideWrite(std::uintptr_t address);
 
+// Takes no lock, since entries are complete before they are published and never change.
+// Tests for a write that begins at the address and replaced a call or jump to the target.
+bool SF_Code_HasDisplacedTarget(std::uintptr_t address, std::uintptr_t target);
+
 // Called with g_codeWritesLock held, once the write is done or the memory allocated.
 // An instruction hook passes the bytes it moved, as they were before it was written, and its slot if a later hook at its address can share it.
 void SF_Code_RecordWrite(std::uintptr_t begin, std::size_t length, const char* owner, std::string_view description, CodeWriteKind kind = CodeWriteKind::Write,
-	std::uintptr_t target = 0, std::span<const std::uint8_t> movedBytes = {}, std::optional<std::uint32_t> slot = std::nullopt);
+	std::uintptr_t target = 0, std::span<const std::uint8_t> movedBytes = {}, std::optional<std::uint32_t> slot = std::nullopt, std::uintptr_t displaced = 0);
 
 // Returns a jump or call at the site to the target, padded with NOPs to the length. Callers confirm the displacement fits.
 std::vector<std::uint8_t> SF_Code_MakeBranch(std::uint8_t opcode, std::uintptr_t site, std::uintptr_t target, std::size_t length);

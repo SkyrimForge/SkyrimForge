@@ -60,7 +60,10 @@ public interface IFunctionHooks
     /// Returns the address of a call from <paramref name="caller"/> to <paramref name="callee"/> in the first <paramref name="searchLength"/> bytes of the caller,
     /// where <paramref name="occurrence"/> is the zero-based index among those calls.
     /// </summary>
-    /// <remarks>A call whose target is already replaced is not found. <see cref="FindCallSite(GameFunction, GameOffset)"/> finds it.</remarks>
+    /// <remarks>
+    /// A call that <see cref="ReplaceCallTarget"/> replaced is found as well, unless a call patch or another SKSE plugin replaced it first.
+    /// <see cref="FindCallSite(GameFunction, GameOffset)"/> finds a call another SKSE plugin replaced through SKSE's trampoline.
+    /// </remarks>
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="occurrence"/> is negative, or <paramref name="searchLength"/> is less than 1 or greater than 0x2000.
     /// </exception>

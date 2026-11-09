@@ -32,6 +32,8 @@ namespace
 		// An instruction hook's slot, set only where a later hook at its address can share it, and the bytes the hook moved, as they were before it was written.
 		std::optional<std::uint32_t> slot;
 		std::vector<std::uint8_t> movedBytes;
+		// The target a replaced call or jump had before the write, or 0 for any other write.
+		std::uintptr_t displaced;
 		const CodeWrite* previous;
 	};
 
@@ -163,15 +165,20 @@ bool SF_Code_IsInsideWrite(std::uintptr_t address)
 	return FindConflict([address](const CodeWrite& write) { return IsGuardedInterior(write, address); });
 }
 
+bool SF_Code_HasDisplacedTarget(std::uintptr_t address, std::uintptr_t target)
+{
+	return FindWrite([address, target](const CodeWrite& write) { return write.begin == address && write.displaced == target; }) != nullptr;
+}
+
 void SF_Code_RecordWrite(std::uintptr_t begin, std::size_t length, const char* owner, std::string_view description, CodeWriteKind kind,
-	std::uintptr_t target, std::span<const std::uint8_t> movedBytes, std::optional<std::uint32_t> slot)
+	std::uintptr_t target, std::span<const std::uint8_t> movedBytes, std::optional<std::uint32_t> slot, std::uintptr_t displaced)
 {
 	// Never deleted, since SF_Code_InteriorOwner returns a pointer into its owner string.
 	const auto* bytes = reinterpret_cast<const std::uint8_t*>(begin);
 	std::vector<std::uint8_t> written = kind == CodeWriteKind::Write ? std::vector<std::uint8_t>{ bytes, bytes + length } : std::vector<std::uint8_t>{};
 	const std::size_t guardedLength = movedBytes.empty() ? length : movedBytes.size();
 	const auto* write = new CodeWrite{ begin, length, guardedLength, owner, kind, target, std::move(written), slot, { movedBytes.begin(), movedBytes.end() },
-		g_lastCodeWrite.load(std::memory_order_relaxed) };
+		displaced, g_lastCodeWrite.load(std::memory_order_relaxed) };
 	g_lastCodeWrite.store(write, std::memory_order_release);
 	spdlog::info("{} {} at {}.", owner, description, SF_Faults_DescribeAddress(reinterpret_cast<const void*>(begin)));
 }

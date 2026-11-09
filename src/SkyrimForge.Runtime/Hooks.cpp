@@ -90,7 +90,7 @@ namespace
 		const std::vector<std::uint8_t> branch = SF_Code_MakeBranch(opcode, site, stub, branchLength);
 		REL::safe_write(site, branch.data(), branch.size());
 		FlushInstructionCache(GetCurrentProcess(), reinterpret_cast<void*>(site), branch.size());
-		SF_Code_RecordWrite(site, branchLength, owner, opcode == callOpcode ? "replaced the call" : "replaced the jump");
+		SF_Code_RecordWrite(site, branchLength, owner, opcode == callOpcode ? "replaced the call" : "replaced the jump", CodeWriteKind::Write, 0, {}, std::nullopt, displaced);
 		return displaced;
 	}
 
@@ -164,6 +164,7 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteVirtual(std::uintpt
 }
 
 // A data byte equal to E8 is decoded as a call too, and is rejected unless its computed target is the callee.
+// A call SF_Hook_WriteCall replaced is found if one of its replacements displaced the callee, as the first does unless another patch changed the call before it.
 extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FindCall(std::uintptr_t caller, std::uintptr_t callee, std::uint32_t occurrence, std::uint32_t searchLength)
 {
 	if (caller == 0 || callee == 0)
@@ -174,7 +175,8 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FindCall(std::uintptr_t 
 	for (std::size_t offset = 0; offset < searchLength; ++offset)
 	{
 		const std::uintptr_t candidate = caller + offset;
-		if (GetBranchTarget(candidate, callOpcode, false) == callee && matchCount++ == occurrence)
+		const std::uintptr_t target = GetBranchTarget(candidate, callOpcode, false);
+		if ((target == callee || (target != 0 && SF_Code_HasDisplacedTarget(candidate, callee))) && matchCount++ == occurrence)
 		{
 			return candidate;
 		}

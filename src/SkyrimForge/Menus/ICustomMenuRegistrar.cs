@@ -1,5 +1,6 @@
 ﻿using SkyrimForge.Game;
 using System;
+using System.Collections.Generic;
 
 namespace SkyrimForge.Menus;
 
@@ -30,8 +31,16 @@ public interface ICustomMenuRegistrar
     /// <param name="flags">The effects the menu has on the game while it is open, such as pausing the game or capturing the cursor.</param>
     /// <param name="depth">The menu's rank against the others. A higher rank is nearer the front. The game's HUD is 2, its console 12, and its cursor 13.</param>
     /// <param name="context">Which control mapping is in force while the menu is open.</param>
+    /// <param name="calls">
+    /// The handler for each name the movie passes to <c>gfx.io.GameDelegate.call</c>, including calls in the movie's first frame. A handler may call the game.
+    /// </param>
     /// <exception cref="ArgumentNullException"><paramref name="name"/> or <paramref name="handler"/> is <c>null</c>.</exception>
-    /// <exception cref="ArgumentException"><paramref name="name"/> is empty, or the game already registers a menu under it.</exception>
-    /// <exception cref="InvalidOperationException">The game has no interface yet, or 32 custom menus are already registered.</exception>
-    void Register(string name, Func<UI_MESSAGE_TYPE, UI_MESSAGE_RESULTS> handler, string? movieFile = null, UI_MENU_FLAGS flags = UI_MENU_FLAGS.kNone, sbyte depth = 3, UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID context = UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID.kMenuMode);
+    /// <exception cref="ArgumentException">
+    /// <paramref name="name"/> is empty, the game already registers a menu under it, or <paramref name="calls"/> contains an empty name or a <c>null</c> handler.
+    /// </exception>
+    /// <exception cref="InvalidOperationException">
+    /// The game has no interface yet, 32 custom menus are already registered, or the custom menus would have more than 256 calls in all.
+    /// </exception>
+    void Register(string name, Func<UI_MESSAGE_TYPE, UI_MESSAGE_RESULTS> handler, string? movieFile = null, UI_MENU_FLAGS flags = UI_MENU_FLAGS.kNone, sbyte depth = 3,
+        UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID context = UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID.kMenuMode, IReadOnlyDictionary<string, Action<FxDelegateArgs>>? calls = null);
 }

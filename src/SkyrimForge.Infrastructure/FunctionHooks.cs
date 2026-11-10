@@ -25,8 +25,7 @@ internal sealed class FunctionHooks(string owner) : IFrameworkFunctionHooks
         nint vtable = NativeRuntime.SF_Hook_VTable(typeName, (uint)table);
         if (vtable == 0)
         {
-            throw new InvalidOperationException(
-                $"No virtual method table address is known for {tableName}. CommonLib declares no such table, or the running game version has no address for it.");
+            throw new InvalidOperationException(VirtualTables.CreateNoAddressMessage(typeName, table));
         }
         nint displacedAddress = NativeGlobals.SF_Hook_WriteVirtual(vtable, (uint)index, replacement, owner);
         if (displacedAddress == 0)

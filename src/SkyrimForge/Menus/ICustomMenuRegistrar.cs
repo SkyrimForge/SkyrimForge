@@ -39,7 +39,7 @@ public interface ICustomMenuRegistrar
     /// <paramref name="name"/> is empty, the game already registers a menu under it, or <paramref name="calls"/> contains an empty name or a <c>null</c> handler.
     /// </exception>
     /// <exception cref="InvalidOperationException">
-    /// The game has no interface yet, 32 custom menus are already registered, or the custom menus would have more than 256 calls in all.
+    /// The game has no interface yet, 32 custom menus are already registered, or the calls registered with menus would number more than 256.
     /// </exception>
     void Register(string name, Func<UI_MESSAGE_TYPE, UI_MESSAGE_RESULTS> handler, string? movieFile = null, UI_MENU_FLAGS flags = UI_MENU_FLAGS.kNone, sbyte depth = 3,
         UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID context = UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID.kMenuMode, IReadOnlyDictionary<string, Action<FxDelegateArgs>>? calls = null);

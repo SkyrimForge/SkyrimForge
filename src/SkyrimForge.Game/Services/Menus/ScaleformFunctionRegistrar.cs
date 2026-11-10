@@ -1,4 +1,5 @@
 ﻿using SkyrimForge.Events;
+using SkyrimForge.Hooks;
 using SkyrimForge.Menus;
 using System;
 using System.Collections.Concurrent;
@@ -35,6 +36,31 @@ internal sealed class ScaleformFunctionRegistrar(ILog log) : IScaleformFunctionR
             functionHandlersByToken.TryRemove(token, out _);
         }
         throw new InvalidOperationException($"The Scaleform object rejected a member named \"{name}\".");
+    }
+
+    public void RegisterMenuCall(string typeName, string name, Action<FxDelegateArgs, Action> handler)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(typeName);
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        ArgumentNullException.ThrowIfNull(handler);
+
+        // Recorded before the native call, since the game can build the menu's movie at once.
+        int token = MenuCallRegistry.Add(handler, log);
+        int status = NativeSupplements.SF_UI_RegisterMenuCall(typeName, name, token);
+        if (status == 0)
+        {
+            return;
+        }
+
+        MenuCallRegistry.Remove(token);
+        throw new InvalidOperationException(status switch
+        {
+            1 => VirtualTables.CreateNoAddressMessage(typeName, 0),
+            2 => $"VTABLE_{typeName}[0] is not the table of an FxDelegateHandler at the start of {typeName}'s objects, so it has no Accept entry to replace.",
+            3 => "The calls registered with menus number 256, which is the most there can be.",
+            4 => $"The Accept entry of VTABLE_{typeName}[0] could not be replaced.",
+            _ => $"Registering the call \"{name}\" with {typeName} returned the unrecognized status {status}."
+        });
     }
 
     public unsafe IGameEvent<ScaleformMovieCreatedEventArgs> OnMovieCreated
@@ -101,4 +127,7 @@ internal static unsafe partial class NativeSupplements
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_Scaleform_SetMovieHandler(delegate* unmanaged<nint, nint, void> handler);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial int SF_UI_RegisterMenuCall(string typeName, string name, int token);
 }

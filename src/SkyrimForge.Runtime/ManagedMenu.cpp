@@ -1,9 +1,12 @@
 ﻿// Neither the factory signature IMenu*() nor the call signature void(const FxDelegateArgs&) passes a registration, so a template instantiates one function for each.
-#include <RE/Skyrim.h>
+#include "Shared.h"
 
+#include <algorithm>
 #include <array>
+#include <bitset>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <mutex>
 #include <span>
 #include <string>
@@ -14,6 +17,7 @@ namespace
 {
 	constexpr std::size_t registrationCount = 32;
 	constexpr std::size_t callCapacity = 256;
+	constexpr std::uint32_t acceptIndex = 1;
 
 	struct MenuRegistration
 	{
@@ -30,10 +34,23 @@ namespace
 	{
 		std::int32_t token = 0;
 		std::string name;
+		// The primary virtual table of the game's FxDelegateHandler type the call is registered with, or 0 for a call of a custom menu.
+		std::uintptr_t handlerTable = 0;
+		// The handler this one displaced when an object of that type last registered its calls, or null.
+		RE::FxDelegateHandler::CallbackFn* displaced = nullptr;
+	};
+
+	using AcceptFunction = void(RE::FxDelegateHandler*, RE::FxDelegateHandler::CallbackProcessor*);
+
+	struct HookedHandler
+	{
+		std::uintptr_t handlerTable = 0;
+		AcceptFunction* displaced = nullptr;
 	};
 
 	std::array<MenuRegistration, registrationCount> g_registrations{};
 	std::array<CallRegistration, callCapacity> g_calls{};
+	std::vector<HookedHandler> g_hookedHandlers;
 
 	// Plugins may register from any thread.
 	std::mutex g_registrationMutex;
@@ -43,7 +60,7 @@ namespace
 	using MessageHandler = std::int32_t (*)(std::int32_t, std::uint32_t);
 	MessageHandler g_messageHandler = nullptr;
 
-	using CallHandler = void (*)(std::int32_t, const RE::FxDelegateArgs*);
+	using CallHandler = void (*)(std::int32_t, const RE::FxDelegateArgs*, RE::FxDelegateHandler::CallbackFn*);
 	CallHandler g_callHandler = nullptr;
 
 	template <std::size_t Index>
@@ -51,7 +68,7 @@ namespace
 	{
 		if (g_callHandler != nullptr)
 		{
-			g_callHandler(g_calls[Index].token, &a_args);
+			g_callHandler(g_calls[Index].token, &a_args, g_calls[Index].displaced);
 		}
 	}
 
@@ -140,6 +157,81 @@ namespace
 
 	const std::array<RE::UI::Create_t*, registrationCount> g_factories = MakeFactories(std::make_index_sequence<registrationCount>{});
 
+	// Puts the calls registered for a hooked type and a name in front of the handler an object of the type registers for the name.
+	class MenuCallProxy : public RE::FxDelegateHandler::CallbackProcessor
+	{
+	public:
+		MenuCallProxy(CallbackProcessor* a_inner, std::uintptr_t a_handlerTable, std::size_t a_callCount) :
+			inner(a_inner),
+			handlerTable(a_handlerTable),
+			callCount(a_callCount)
+		{}
+
+		// Each call displaces the handler before it, so the call registered last runs first.
+		void Process(const RE::GString& a_name, RE::FxDelegateHandler::CallbackFn* a_method) override
+		{
+			RE::FxDelegateHandler::CallbackFn* method = a_method;
+			for (std::size_t i = 0; i < callCount; ++i)
+			{
+				CallRegistration& call = g_calls[i];
+				if (call.handlerTable == handlerTable && call.name == a_name.c_str())
+				{
+					call.displaced = method;
+					method = g_callFunctions[i];
+					processed.set(i);
+				}
+			}
+			inner->Process(a_name, method);
+		}
+
+		void ProcessRemaining()
+		{
+			for (std::size_t i = 0; i < callCount; ++i)
+			{
+				if (g_calls[i].handlerTable == handlerTable && !processed.test(i))
+				{
+					Process(RE::GString(g_calls[i].name.c_str()), nullptr);
+				}
+			}
+		}
+
+	private:
+		CallbackProcessor* inner;
+		std::uintptr_t handlerTable;
+		std::size_t callCount;
+		std::bitset<callCapacity> processed;
+	};
+
+	// Lies only in hooked types' tables, so g_hookedHandlers always has the handler's table.
+	void AcceptMenuCalls(RE::FxDelegateHandler* a_handler, RE::FxDelegateHandler::CallbackProcessor* a_processor)
+	{
+		const std::uintptr_t handlerTable = *reinterpret_cast<const std::uintptr_t*>(a_handler);
+		AcceptFunction* displaced = nullptr;
+		std::size_t callCount = 0;
+		{
+			std::scoped_lock lock(g_registrationMutex);
+			displaced = std::ranges::find(g_hookedHandlers, handlerTable, &HookedHandler::handlerTable)->displaced;
+			callCount = g_usedCallCount;
+		}
+		MenuCallProxy proxy{ a_processor, handlerTable, callCount };
+		displaced(a_handler, &proxy);
+		proxy.ProcessRemaining();
+	}
+
+	// Whether FxDelegateHandler begins the type's objects at this table, so its second entry is Accept. The mangled name is the same on every runtime.
+	bool BeginsWithDelegateHandler(std::uintptr_t handlerTable)
+	{
+		const auto* locator = *reinterpret_cast<const RE::RTTI::CompleteObjectLocator* const*>(handlerTable - sizeof(void*));
+		const RE::RTTI::ClassHierarchyDescriptor* hierarchy = locator->classDescriptor.get();
+		// CommonLib declares the base class array as one descriptor. It is an array of offsets from the image base, one for each base.
+		const auto* bases = reinterpret_cast<const std::uint32_t*>(hierarchy->baseClassArray.get());
+		const std::uintptr_t imageBase = REL::Module::get().base();
+		return locator->offset == 0 && std::any_of(bases, bases + hierarchy->numBaseClasses, [imageBase](std::uint32_t base) {
+			const auto* descriptor = reinterpret_cast<const RE::RTTI::BaseClassDescriptor*>(imageBase + base);
+			return descriptor->pmd.mDisp == 0 && std::strcmp(descriptor->typeDescriptor->mangled_name(), ".?AVFxDelegateHandler@@") == 0;
+		});
+	}
+
 	// The first value is the response ID, which FxDelegateArgs::Respond writes.
 	class ResponseValues : public RE::FxResponseArgsBase
 	{
@@ -165,12 +257,16 @@ namespace
 	};
 }
 
-// Both handlers run on the game's interface thread with the game stopped, so they may call the game directly.
-extern "C" __declspec(dllexport) void SF_ManagedMenu_SetHandlers(std::int32_t (*messageHandler)(std::int32_t, std::uint32_t),
-	void (*callHandler)(std::int32_t, const RE::FxDelegateArgs*))
+// The handler runs on the game's interface thread with the game stopped, so it may call the game directly.
+extern "C" __declspec(dllexport) void SF_ManagedMenu_SetHandler(std::int32_t (*handler)(std::int32_t, std::uint32_t))
 {
-	g_messageHandler = messageHandler;
-	g_callHandler = callHandler;
+	g_messageHandler = handler;
+}
+
+// The handler runs on the game's interface thread with the game stopped, so it may call the game directly.
+extern "C" __declspec(dllexport) void SF_MenuCall_SetHandler(void (*handler)(std::int32_t, const RE::FxDelegateArgs*, RE::FxDelegateHandler::CallbackFn*))
+{
+	g_callHandler = handler;
 }
 
 extern "C" __declspec(dllexport) std::int32_t SF_UI_RegisterManagedMenu(const char* name, std::int32_t token, const char* movieFile, std::uint32_t flags, std::int8_t depth,
@@ -215,6 +311,37 @@ extern "C" __declspec(dllexport) std::int32_t SF_UI_RegisterManagedMenu(const ch
 		.callCount = callCount
 	};
 	ui->Register(name, g_factories[i]);
+	return 0;
+}
+
+// The replacement of a type's Accept entry remains until the process exits.
+extern "C" __declspec(dllexport) std::int32_t SF_UI_RegisterMenuCall(const char* handlerType, const char* name, std::int32_t token)
+{
+	const std::uintptr_t handlerTable = SF_VTable_Lookup(handlerType, 0);
+	if (handlerTable == 0)
+	{
+		return 1;
+	}
+	if (!BeginsWithDelegateHandler(handlerTable))
+	{
+		return 2;
+	}
+
+	std::scoped_lock lock(g_registrationMutex);
+	if (g_usedCallCount == callCapacity)
+	{
+		return 3;
+	}
+	if (std::ranges::find(g_hookedHandlers, handlerTable, &HookedHandler::handlerTable) == g_hookedHandlers.end())
+	{
+		const std::uintptr_t displaced = SF_Hook_WriteVirtual(handlerTable, acceptIndex, reinterpret_cast<std::uintptr_t>(&AcceptMenuCalls), "SkyrimForge");
+		if (displaced == 0)
+		{
+			return 4;
+		}
+		g_hookedHandlers.push_back(HookedHandler{ .handlerTable = handlerTable, .displaced = reinterpret_cast<AcceptFunction*>(displaced) });
+	}
+	g_calls[g_usedCallCount++] = CallRegistration{ .token = token, .name = name, .handlerTable = handlerTable };
 	return 0;
 }
 

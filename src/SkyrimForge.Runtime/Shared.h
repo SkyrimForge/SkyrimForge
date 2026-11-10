@@ -31,6 +31,8 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteCall(std::uintptr_t
 
 extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteEntry(std::uintptr_t target, std::uintptr_t replacement, const char* owner);
 
+extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteVirtual(std::uintptr_t vtable, std::uint32_t index, std::uintptr_t replacement, const char* owner);
+
 extern "C" __declspec(dllexport) std::uint32_t SF_Code_VerifyWrites();
 
 extern "C" __declspec(dllexport) bool SF_Code_FunctionBounds(std::uintptr_t address, std::uintptr_t* begin, std::uintptr_t* end);

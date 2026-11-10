@@ -34,6 +34,33 @@ public interface IScaleformFunctionRegistrar
     /// <exception cref="InvalidOperationException">Setting the member on <paramref name="target"/> returned false.</exception>
     void Register(IGFxMovie movie, GFxValue target, string name, Action<GFxFunctionHandler.Params> handler);
 
+    /// <summary>
+    /// Handles the calls a game menu's movie makes through <c>gfx.io.GameDelegate.call</c> under <paramref name="name"/>,
+    /// in place of the handler the game registers for the name, if it registers one.
+    /// </summary>
+    /// <param name="typeName">
+    /// The CommonLib name of the type that registers the name, which a view's summary states after <c>RE::</c>.
+    /// It is usually the menu's, as "InventoryMenu", and is the tab's for a name a journal tab registers, as "Journal_SystemTab".
+    /// </param>
+    /// <param name="name">The name the movie passes.</param>
+    /// <param name="handler">
+    /// The delegate that runs for each call. Its second argument runs the handler this delegate displaced, which is the delegate registered before it for the same name
+    /// and type, or else the game's handler, which another plugin may have replaced. The second argument does nothing if neither exists,
+    /// and is valid only while the delegate runs.
+    /// </param>
+    /// <remarks>
+    /// It applies to each movie the game builds for the menu afterward. The game builds a menu's movie each time the menu opens.
+    /// For a name the type does not register, the menu gains the name. Naming the menu's type for a name a tab registers therefore gives the name a second handler,
+    /// and the game runs only one of the two.
+    /// </remarks>
+    /// <exception cref="ArgumentNullException"><paramref name="typeName"/>, <paramref name="name"/>, or <paramref name="handler"/> is <c>null</c>.</exception>
+    /// <exception cref="ArgumentException"><paramref name="typeName"/> or <paramref name="name"/> is empty.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// No virtual method table of the type has an address in the running game version, the type's first table is not that of an FxDelegateHandler at the start of its objects,
+    /// the calls registered with menus would number more than 256, or the type's Accept entry could not be replaced.
+    /// </exception>
+    void RegisterMenuCall(string typeName, string name, Action<FxDelegateArgs, Action> handler);
+
     /// <summary>Raised as the game finishes each movie.</summary>
     /// <remarks>
     /// The game builds a menu's movie each time the menu opens, so a function is registered again on each one.

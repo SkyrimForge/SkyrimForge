@@ -10,7 +10,23 @@ public static class ExtraAttachedArrows3DBindings
     extension(ExtraAttachedArrows3D self)
     {
         public GameList<ExtraAttachedArrows3D.DataItem> Data => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraAttachedArrows3D_Data(address, ref first, capacity), ExtraAttachedArrows3D.DataItem.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraAttachedArrows3D_Data), static (address, value) => NativeBindings.SF_ExtraAttachedArrows3D_Data_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraAttachedArrows3D_Data_Clear(address), static (address, index) => NativeBindings.SF_ExtraAttachedArrows3D_Data_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraAttachedArrows3D_Data(address, ref first, capacity), ExtraAttachedArrows3D.DataItem.OrNull) };
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraAttachedArrows3D_Delete(self.Address);
         public ushort NextStorage { get => NativeBindings.SF_ExtraAttachedArrows3D_NextStorage_Get(self.Address); set => NativeBindings.SF_ExtraAttachedArrows3D_NextStorage_Set(self.Address, value); }
         public ushort OldestStorage { get => NativeBindings.SF_ExtraAttachedArrows3D_OldestStorage_Get(self.Address); set => NativeBindings.SF_ExtraAttachedArrows3D_OldestStorage_Set(self.Address, value); }
+    }
+
+    extension(ExtraAttachedArrows3D)
+    {
+        /// <summary>Allocates RE::ExtraAttachedArrows3D on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraAttachedArrows3D New() => ExtraAttachedArrows3D.FromAddress(NativeBindings.SF_ExtraAttachedArrows3D_New());
     }
 }

@@ -9,6 +9,22 @@ public static class ExtraGuardedRefDataBindings
 {
     extension(ExtraGuardedRefData self)
     {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraGuardedRefData_Delete(self.Address);
         public GameList<ExtraGuardedRefData.GuardInfo> Guards => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraGuardedRefData_Guards(address, ref first, capacity), ExtraGuardedRefData.GuardInfo.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraGuardedRefData_Guards), static (address, value) => NativeBindings.SF_ExtraGuardedRefData_Guards_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraGuardedRefData_Guards_Clear(address), static (address, index) => NativeBindings.SF_ExtraGuardedRefData_Guards_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraGuardedRefData_Guards(address, ref first, capacity), ExtraGuardedRefData.GuardInfo.OrNull) };
+    }
+
+    extension(ExtraGuardedRefData)
+    {
+        /// <summary>Allocates RE::ExtraGuardedRefData on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraGuardedRefData New() => ExtraGuardedRefData.FromAddress(NativeBindings.SF_ExtraGuardedRefData_New());
     }
 }

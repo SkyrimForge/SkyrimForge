@@ -9,6 +9,22 @@ public static class ExtraNorthRotationBindings
 {
     extension(ExtraNorthRotation self)
     {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraNorthRotation_Delete(self.Address);
         public float NorthRot { get => NativeBindings.SF_ExtraNorthRotation_NorthRot_Get(self.Address); set => NativeBindings.SF_ExtraNorthRotation_NorthRot_Set(self.Address, value); }
+    }
+
+    extension(ExtraNorthRotation)
+    {
+        /// <summary>Allocates RE::ExtraNorthRotation on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraNorthRotation New() => ExtraNorthRotation.FromAddress(NativeBindings.SF_ExtraNorthRotation_New());
     }
 }

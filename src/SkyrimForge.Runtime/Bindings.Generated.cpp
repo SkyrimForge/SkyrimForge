@@ -32,12 +32,18 @@ template <class T, class Site>
 template <class T>
 [[nodiscard]] static T* SF_NewOnGameHeap()
 {
-	constexpr bool overAligned = alignof(T) > alignof(std::max_align_t);
-	void* memory = overAligned ? RE::aligned_alloc(alignof(T), sizeof(T)) : RE::malloc(sizeof(T));
-	if (!memory) {
-		SKSE::stl::report_and_fail("out of memory");
+	// A polymorphic type's constructor needs CommonLib's own virtual table, which does not link where CommonLib declares a virtual without defining it.
+	// So an extra data type is built as BSExtraData::Create builds one: zeroed, with the game's virtual table.
+	if constexpr (std::is_base_of_v<RE::BSExtraData, T>) {
+		return RE::BSExtraData::Create<T>();
+	} else {
+		constexpr bool overAligned = alignof(T) > alignof(std::max_align_t);
+		void* memory = overAligned ? RE::aligned_alloc(alignof(T), sizeof(T)) : RE::malloc(sizeof(T));
+		if (!memory) {
+			SKSE::stl::report_and_fail("out of memory");
+		}
+		return ::new (memory) T();
 	}
-	return ::new (memory) T();
 }
 
 template <class T>
@@ -19658,18 +19664,32 @@ extern "C" __declspec(dllexport) bool SF_ValueModifierEffect_ShouldModifyOnStart
 extern "C" __declspec(dllexport) bool SF_ValueModifierEffect_ShouldModifyOnUpdate(RE::ValueModifierEffect* self) { return self->ShouldModifyOnUpdate(); }
 extern "C" __declspec(dllexport) float SF_ValueModifierEffect_Value_Get(RE::ValueModifierEffect* self) { return self->value; }
 extern "C" __declspec(dllexport) void SF_ValueModifierEffect_Value_Set(RE::ValueModifierEffect* self, float value) { self->value = value; }
+extern "C" __declspec(dllexport) void SF_ExtraFlags_Delete(RE::ExtraFlags* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraFlags_Flags_Get(RE::ExtraFlags* self) { return self->flags.underlying(); }
 extern "C" __declspec(dllexport) void SF_ExtraFlags_Flags_Set(RE::ExtraFlags* self, unsigned int value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
 extern "C" __declspec(dllexport) bool SF_ExtraFlags_IsActivationBlocked(RE::ExtraFlags* self) { return self->IsActivationBlocked(); }
+extern "C" __declspec(dllexport) RE::ExtraFlags* SF_ExtraFlags_New() { return SF_NewOnGameHeap<RE::ExtraFlags>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLevCreaModifier_Delete(RE::ExtraLevCreaModifier* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraLevCreaModifier_Modifier_Get(RE::ExtraLevCreaModifier* self) { return self->modifier.underlying(); }
 extern "C" __declspec(dllexport) void SF_ExtraLevCreaModifier_Modifier_Set(RE::ExtraLevCreaModifier* self, unsigned int value) { self->modifier = static_cast<decltype(self->modifier)::enum_type>(value); }
+extern "C" __declspec(dllexport) RE::ExtraLevCreaModifier* SF_ExtraLevCreaModifier_New() { return SF_NewOnGameHeap<RE::ExtraLevCreaModifier>(); }
+extern "C" __declspec(dllexport) void SF_ExtraWorn_Delete(RE::ExtraWorn* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraWorn* SF_ExtraWorn_New() { return SF_NewOnGameHeap<RE::ExtraWorn>(); }
+extern "C" __declspec(dllexport) void SF_ExtraWornLeft_Delete(RE::ExtraWornLeft* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraWornLeft* SF_ExtraWornLeft_New() { return SF_NewOnGameHeap<RE::ExtraWornLeft>(); }
 extern "C" __declspec(dllexport) signed char SF_ExtraAction_Action_Get(RE::ExtraAction* self) { return self->action.underlying(); }
 extern "C" __declspec(dllexport) void SF_ExtraAction_Action_Set(RE::ExtraAction* self, signed char value) { self->action = static_cast<decltype(self->action)::enum_type>(value); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraAction_ActionRef_Get(RE::ExtraAction* self) { return self->actionRef; }
 extern "C" __declspec(dllexport) void SF_ExtraAction_ActionRef_Set(RE::ExtraAction* self, RE::TESObjectREFR* value) { self->actionRef = value; }
+extern "C" __declspec(dllexport) void SF_ExtraAction_Delete(RE::ExtraAction* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAction* SF_ExtraAction_New() { return SF_NewOnGameHeap<RE::ExtraAction>(); }
+extern "C" __declspec(dllexport) void SF_ExtraActivateLoopSound_Delete(RE::ExtraActivateLoopSound* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BSSoundHandle* SF_ExtraActivateLoopSound_Handle_Get(RE::ExtraActivateLoopSound* self) { return &self->handle; }
+extern "C" __declspec(dllexport) RE::ExtraActivateLoopSound* SF_ExtraActivateLoopSound_New() { return SF_NewOnGameHeap<RE::ExtraActivateLoopSound>(); }
 extern "C" __declspec(dllexport) unsigned char SF_ExtraActivateRef_ActivateFlags_Get(RE::ExtraActivateRef* self) { return self->activateFlags; }
 extern "C" __declspec(dllexport) void SF_ExtraActivateRef_ActivateFlags_Set(RE::ExtraActivateRef* self, unsigned char value) { self->activateFlags = value; }
+extern "C" __declspec(dllexport) void SF_ExtraActivateRef_Delete(RE::ExtraActivateRef* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraActivateRef* SF_ExtraActivateRef_New() { return SF_NewOnGameHeap<RE::ExtraActivateRef>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraActivateRef_Parents(RE::ExtraActivateRef* self, RE::REF_ACTIVATE_DATA ** buffer, std::int32_t capacity) {
     auto&& container = self->parents;
     std::int32_t total = 0;
@@ -19692,7 +19712,11 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraActivateRefChildren_Childr
     return total;
 }
 extern "C" __declspec(dllexport) void SF_ExtraActivateRefChildren_Children_PushBack(RE::ExtraActivateRefChildren* self, RE::REF_ACTIVATE_DATA * value) { auto& list = self->children; if (list.empty()) { list.push_front(value); return; } auto last = list.begin(); for (auto next = std::next(last); next != list.end(); ++next) { last = next; } list.insert_after(last, value); }
+extern "C" __declspec(dllexport) void SF_ExtraActivateRefChildren_Delete(RE::ExtraActivateRefChildren* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraActivateRefChildren* SF_ExtraActivateRefChildren_New() { return SF_NewOnGameHeap<RE::ExtraActivateRefChildren>(); }
 extern "C" __declspec(dllexport) RE::ActorCause* SF_ExtraActorCause_ActorCause_Get(RE::ExtraActorCause* self) { return self->actorCause.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraActorCause_Delete(RE::ExtraActorCause* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraActorCause* SF_ExtraActorCause_New() { return SF_NewOnGameHeap<RE::ExtraActorCause>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraAliasInstanceArray_Aliases(RE::ExtraAliasInstanceArray* self, RE::BGSRefAliasInstanceData ** buffer, std::int32_t capacity) {
     auto&& container = self->aliases;
     std::int32_t total = 0;
@@ -19705,18 +19729,34 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraAliasInstanceArray_Aliases
 extern "C" __declspec(dllexport) void SF_ExtraAliasInstanceArray_Aliases_Clear(RE::ExtraAliasInstanceArray* self) { self->aliases.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraAliasInstanceArray_Aliases_RemoveAt(RE::ExtraAliasInstanceArray* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->aliases.size()) { self->aliases.erase(self->aliases.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraAliasInstanceArray_Aliases_PushBack(RE::ExtraAliasInstanceArray* self, RE::BGSRefAliasInstanceData * value) { self->aliases.push_back(value); }
+extern "C" __declspec(dllexport) void SF_ExtraAliasInstanceArray_Delete(RE::ExtraAliasInstanceArray* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BSReadWriteLock* SF_ExtraAliasInstanceArray_Lock_Get(RE::ExtraAliasInstanceArray* self) { return &self->lock; }
+extern "C" __declspec(dllexport) RE::ExtraAliasInstanceArray* SF_ExtraAliasInstanceArray_New() { return SF_NewOnGameHeap<RE::ExtraAliasInstanceArray>(); }
 extern "C" __declspec(dllexport) signed char SF_ExtraAlphaCutoff_Cutoff_Get(RE::ExtraAlphaCutoff* self) { return self->cutoff; }
 extern "C" __declspec(dllexport) void SF_ExtraAlphaCutoff_Cutoff_Set(RE::ExtraAlphaCutoff* self, signed char value) { self->cutoff = value; }
+extern "C" __declspec(dllexport) void SF_ExtraAlphaCutoff_Delete(RE::ExtraAlphaCutoff* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAlphaCutoff* SF_ExtraAlphaCutoff_New() { return SF_NewOnGameHeap<RE::ExtraAlphaCutoff>(); }
 extern "C" __declspec(dllexport) signed char SF_ExtraAlphaCutoff_OriginalCutoff_Get(RE::ExtraAlphaCutoff* self) { return self->originalCutoff; }
 extern "C" __declspec(dllexport) void SF_ExtraAlphaCutoff_OriginalCutoff_Set(RE::ExtraAlphaCutoff* self, signed char value) { self->originalCutoff = value; }
+extern "C" __declspec(dllexport) void SF_ExtraAmmo_Delete(RE::ExtraAmmo* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAmmo* SF_ExtraAmmo_New() { return SF_NewOnGameHeap<RE::ExtraAmmo>(); }
 extern "C" __declspec(dllexport) RE::BSAnimationGraphManager* SF_ExtraAnimGraphManager_AnimGraphMgr_Get(RE::ExtraAnimGraphManager* self) { return self->animGraphMgr.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraAnimGraphManager_Delete(RE::ExtraAnimGraphManager* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAnimGraphManager* SF_ExtraAnimGraphManager_New() { return SF_NewOnGameHeap<RE::ExtraAnimGraphManager>(); }
+extern "C" __declspec(dllexport) void SF_ExtraAnimNoteReceiver_Delete(RE::ExtraAnimNoteReceiver* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAnimNoteReceiver* SF_ExtraAnimNoteReceiver_New() { return SF_NewOnGameHeap<RE::ExtraAnimNoteReceiver>(); }
+extern "C" __declspec(dllexport) void SF_ExtraAnimationSequencer_Delete(RE::ExtraAnimationSequencer* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAnimationSequencer* SF_ExtraAnimationSequencer_New() { return SF_NewOnGameHeap<RE::ExtraAnimationSequencer>(); }
 extern "C" __declspec(dllexport) RE::BGSAnimationSequencer* SF_ExtraAnimationSequencer_Sequencer_Get(RE::ExtraAnimationSequencer* self) { return self->sequencer; }
 extern "C" __declspec(dllexport) void SF_ExtraAnimationSequencer_Sequencer_Set(RE::ExtraAnimationSequencer* self, RE::BGSAnimationSequencer* value) { self->sequencer = value; }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraAshPileRef_AshPileRef_Get(RE::ExtraAshPileRef* self) { return [](const auto& handle) { return handle.get().get(); }(self->ashPileRef); }
 extern "C" __declspec(dllexport) void SF_ExtraAshPileRef_AshPileRef_Set(RE::ExtraAshPileRef* self, RE::TESObjectREFR* value) { self->ashPileRef = value != nullptr ? std::remove_cvref_t<decltype(self->ashPileRef)>(value) : std::remove_cvref_t<decltype(self->ashPileRef)>(); }
+extern "C" __declspec(dllexport) void SF_ExtraAshPileRef_Delete(RE::ExtraAshPileRef* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAshPileRef* SF_ExtraAshPileRef_New() { return SF_NewOnGameHeap<RE::ExtraAshPileRef>(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraAttachRef_AttachRef_Get(RE::ExtraAttachRef* self) { return [](const auto& handle) { return handle.get().get(); }(self->attachRef); }
 extern "C" __declspec(dllexport) void SF_ExtraAttachRef_AttachRef_Set(RE::ExtraAttachRef* self, RE::TESObjectREFR* value) { self->attachRef = value != nullptr ? std::remove_cvref_t<decltype(self->attachRef)>(value) : std::remove_cvref_t<decltype(self->attachRef)>(); }
+extern "C" __declspec(dllexport) void SF_ExtraAttachRef_Delete(RE::ExtraAttachRef* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAttachRef* SF_ExtraAttachRef_New() { return SF_NewOnGameHeap<RE::ExtraAttachRef>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraAttachRefChildren_Children(RE::ExtraAttachRefChildren* self, RE::TESObjectREFR** buffer, std::int32_t capacity) {
     auto&& container = self->children;
     std::int32_t total = 0;
@@ -19728,6 +19768,8 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraAttachRefChildren_Children
     }
     return total;
 }
+extern "C" __declspec(dllexport) void SF_ExtraAttachRefChildren_Delete(RE::ExtraAttachRefChildren* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAttachRefChildren* SF_ExtraAttachRefChildren_New() { return SF_NewOnGameHeap<RE::ExtraAttachRefChildren>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraAttachedArrows3D_Data(RE::ExtraAttachedArrows3D* self, const RE::ExtraAttachedArrows3D::DataItem** buffer, std::int32_t capacity) {
     auto&& container = self->data;
     std::int32_t total = 0;
@@ -19740,21 +19782,38 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraAttachedArrows3D_Data(RE::
 extern "C" __declspec(dllexport) void SF_ExtraAttachedArrows3D_Data_Clear(RE::ExtraAttachedArrows3D* self) { self->data.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraAttachedArrows3D_Data_RemoveAt(RE::ExtraAttachedArrows3D* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->data.size()) { self->data.erase(self->data.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraAttachedArrows3D_Data_PushBack(RE::ExtraAttachedArrows3D* self, const RE::ExtraAttachedArrows3D::DataItem* value) { if (value) { self->data.push_back(*value); } }
+extern "C" __declspec(dllexport) void SF_ExtraAttachedArrows3D_Delete(RE::ExtraAttachedArrows3D* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraAttachedArrows3D* SF_ExtraAttachedArrows3D_New() { return SF_NewOnGameHeap<RE::ExtraAttachedArrows3D>(); }
 extern "C" __declspec(dllexport) unsigned short SF_ExtraAttachedArrows3D_NextStorage_Get(RE::ExtraAttachedArrows3D* self) { return self->nextStorage; }
 extern "C" __declspec(dllexport) void SF_ExtraAttachedArrows3D_NextStorage_Set(RE::ExtraAttachedArrows3D* self, unsigned short value) { self->nextStorage = value; }
 extern "C" __declspec(dllexport) unsigned short SF_ExtraAttachedArrows3D_OldestStorage_Get(RE::ExtraAttachedArrows3D* self) { return self->oldestStorage; }
 extern "C" __declspec(dllexport) void SF_ExtraAttachedArrows3D_OldestStorage_Set(RE::ExtraAttachedArrows3D* self, unsigned short value) { self->oldestStorage = value; }
+extern "C" __declspec(dllexport) void SF_ExtraBadPosition_Delete(RE::ExtraBadPosition* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraBadPosition* SF_ExtraBadPosition_New() { return SF_NewOnGameHeap<RE::ExtraBadPosition>(); }
 extern "C" __declspec(dllexport) RE::BipedAnim* SF_ExtraBiped_Biped_Get(RE::ExtraBiped* self) { return self->biped.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraBiped_Delete(RE::ExtraBiped* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraBiped* SF_ExtraBiped_New() { return SF_NewOnGameHeap<RE::ExtraBiped>(); }
+extern "C" __declspec(dllexport) void SF_ExtraCachedScale_Delete(RE::ExtraCachedScale* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCachedScale* SF_ExtraCachedScale_New() { return SF_NewOnGameHeap<RE::ExtraCachedScale>(); }
 extern "C" __declspec(dllexport) float SF_ExtraCachedScale_RefScale_Get(RE::ExtraCachedScale* self) { return self->refScale; }
 extern "C" __declspec(dllexport) void SF_ExtraCachedScale_RefScale_Set(RE::ExtraCachedScale* self, float value) { self->refScale = value; }
 extern "C" __declspec(dllexport) float SF_ExtraCachedScale_Scale3D_Get(RE::ExtraCachedScale* self) { return self->scale3D; }
 extern "C" __declspec(dllexport) void SF_ExtraCachedScale_Scale3D_Set(RE::ExtraCachedScale* self, float value) { self->scale3D = value; }
+extern "C" __declspec(dllexport) void SF_ExtraCanTalkToPlayer_Delete(RE::ExtraCanTalkToPlayer* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCanTalkToPlayer* SF_ExtraCanTalkToPlayer_New() { return SF_NewOnGameHeap<RE::ExtraCanTalkToPlayer>(); }
 extern "C" __declspec(dllexport) bool SF_ExtraCanTalkToPlayer_Talk_Get(RE::ExtraCanTalkToPlayer* self) { return self->talk; }
 extern "C" __declspec(dllexport) void SF_ExtraCanTalkToPlayer_Talk_Set(RE::ExtraCanTalkToPlayer* self, bool value) { self->talk = value; }
+extern "C" __declspec(dllexport) void SF_ExtraCannotWear_Delete(RE::ExtraCannotWear* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCannotWear* SF_ExtraCannotWear_New() { return SF_NewOnGameHeap<RE::ExtraCannotWear>(); }
 extern "C" __declspec(dllexport) RE::NiNode* SF_ExtraCell3D_CellNode_Get(RE::ExtraCell3D* self) { return self->cellNode.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraCell3D_Delete(RE::ExtraCell3D* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCell3D* SF_ExtraCell3D_New() { return SF_NewOnGameHeap<RE::ExtraCell3D>(); }
+extern "C" __declspec(dllexport) void SF_ExtraCellAcousticSpace_Delete(RE::ExtraCellAcousticSpace* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCellAcousticSpace* SF_ExtraCellAcousticSpace_New() { return SF_NewOnGameHeap<RE::ExtraCellAcousticSpace>(); }
 extern "C" __declspec(dllexport) RE::BGSAcousticSpace* SF_ExtraCellAcousticSpace_Space_Get(RE::ExtraCellAcousticSpace* self) { return self->space; }
 extern "C" __declspec(dllexport) void SF_ExtraCellAcousticSpace_Space_Set(RE::ExtraCellAcousticSpace* self, RE::BGSAcousticSpace* value) { self->space = value; }
 extern "C" __declspec(dllexport) RE::AddCellGrassTask* SF_ExtraCellGrassData_AddGrassTask_Get(RE::ExtraCellGrassData* self) { return self->addGrassTask.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraCellGrassData_Delete(RE::ExtraCellGrassData* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraCellGrassData_GrassHandles(RE::ExtraCellGrassData* self, RE::CellGrassData ** buffer, std::int32_t capacity) {
     auto&& container = self->grassHandles;
     std::int32_t total = 0;
@@ -19767,33 +19826,63 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraCellGrassData_GrassHandles
 extern "C" __declspec(dllexport) void SF_ExtraCellGrassData_GrassHandles_Clear(RE::ExtraCellGrassData* self) { self->grassHandles.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraCellGrassData_GrassHandles_RemoveAt(RE::ExtraCellGrassData* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->grassHandles.size()) { self->grassHandles.erase(self->grassHandles.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraCellGrassData_GrassHandles_PushBack(RE::ExtraCellGrassData* self, RE::CellGrassData * value) { self->grassHandles.push_back(value); }
+extern "C" __declspec(dllexport) RE::ExtraCellGrassData* SF_ExtraCellGrassData_New() { return SF_NewOnGameHeap<RE::ExtraCellGrassData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraCellImageSpace_Delete(RE::ExtraCellImageSpace* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESImageSpace* SF_ExtraCellImageSpace_ImageSpace_Get(RE::ExtraCellImageSpace* self) { return self->imageSpace; }
 extern "C" __declspec(dllexport) void SF_ExtraCellImageSpace_ImageSpace_Set(RE::ExtraCellImageSpace* self, RE::TESImageSpace* value) { self->imageSpace = value; }
+extern "C" __declspec(dllexport) RE::ExtraCellImageSpace* SF_ExtraCellImageSpace_New() { return SF_NewOnGameHeap<RE::ExtraCellImageSpace>(); }
+extern "C" __declspec(dllexport) void SF_ExtraCellMusicType_Delete(RE::ExtraCellMusicType* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCellMusicType* SF_ExtraCellMusicType_New() { return SF_NewOnGameHeap<RE::ExtraCellMusicType>(); }
 extern "C" __declspec(dllexport) RE::BGSMusicType* SF_ExtraCellMusicType_Type_Get(RE::ExtraCellMusicType* self) { return self->type; }
 extern "C" __declspec(dllexport) void SF_ExtraCellMusicType_Type_Set(RE::ExtraCellMusicType* self, RE::BGSMusicType* value) { self->type = value; }
+extern "C" __declspec(dllexport) void SF_ExtraCellSkyRegion_Delete(RE::ExtraCellSkyRegion* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCellSkyRegion* SF_ExtraCellSkyRegion_New() { return SF_NewOnGameHeap<RE::ExtraCellSkyRegion>(); }
 extern "C" __declspec(dllexport) RE::TESRegion* SF_ExtraCellSkyRegion_SkyRegion_Get(RE::ExtraCellSkyRegion* self) { return self->skyRegion; }
 extern "C" __declspec(dllexport) void SF_ExtraCellSkyRegion_SkyRegion_Set(RE::ExtraCellSkyRegion* self, RE::TESRegion* value) { self->skyRegion = value; }
+extern "C" __declspec(dllexport) void SF_ExtraCellWaterEnvMap_Delete(RE::ExtraCellWaterEnvMap* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCellWaterEnvMap* SF_ExtraCellWaterEnvMap_New() { return SF_NewOnGameHeap<RE::ExtraCellWaterEnvMap>(); }
 extern "C" __declspec(dllexport) RE::TESTexture* SF_ExtraCellWaterEnvMap_WaterEnvMap_Get(RE::ExtraCellWaterEnvMap* self) { return &self->waterEnvMap; }
+extern "C" __declspec(dllexport) void SF_ExtraCellWaterType_Delete(RE::ExtraCellWaterType* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCellWaterType* SF_ExtraCellWaterType_New() { return SF_NewOnGameHeap<RE::ExtraCellWaterType>(); }
 extern "C" __declspec(dllexport) RE::TESWaterForm* SF_ExtraCellWaterType_Water_Get(RE::ExtraCellWaterType* self) { return self->water; }
 extern "C" __declspec(dllexport) void SF_ExtraCellWaterType_Water_Set(RE::ExtraCellWaterType* self, RE::TESWaterForm* value) { self->water = value; }
 extern "C" __declspec(dllexport) float SF_ExtraCharge_Charge_Get(RE::ExtraCharge* self) { return self->charge; }
 extern "C" __declspec(dllexport) void SF_ExtraCharge_Charge_Set(RE::ExtraCharge* self, float value) { self->charge = value; }
+extern "C" __declspec(dllexport) void SF_ExtraCharge_Delete(RE::ExtraCharge* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCharge* SF_ExtraCharge_New() { return SF_NewOnGameHeap<RE::ExtraCharge>(); }
 extern "C" __declspec(dllexport) RE::CollisionData* SF_ExtraCollisionData_CollisionData_Get(RE::ExtraCollisionData* self) { return self->collisionData; }
 extern "C" __declspec(dllexport) void SF_ExtraCollisionData_CollisionData_Set(RE::ExtraCollisionData* self, RE::CollisionData* value) { self->collisionData = value; }
+extern "C" __declspec(dllexport) void SF_ExtraCollisionData_Delete(RE::ExtraCollisionData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCollisionData* SF_ExtraCollisionData_New() { return SF_NewOnGameHeap<RE::ExtraCollisionData>(); }
 extern "C" __declspec(dllexport) RE::TESCombatStyle* SF_ExtraCombatStyle_CombatStyle_Get(RE::ExtraCombatStyle* self) { return self->combatStyle; }
 extern "C" __declspec(dllexport) void SF_ExtraCombatStyle_CombatStyle_Set(RE::ExtraCombatStyle* self, RE::TESCombatStyle* value) { self->combatStyle = value; }
+extern "C" __declspec(dllexport) void SF_ExtraCombatStyle_Delete(RE::ExtraCombatStyle* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCombatStyle* SF_ExtraCombatStyle_New() { return SF_NewOnGameHeap<RE::ExtraCombatStyle>(); }
 extern "C" __declspec(dllexport) RE::InventoryChanges* SF_ExtraContainerChanges_Changes_Get(RE::ExtraContainerChanges* self) { return self->changes; }
 extern "C" __declspec(dllexport) void SF_ExtraContainerChanges_Changes_Set(RE::ExtraContainerChanges* self, RE::InventoryChanges* value) { self->changes = value; }
+extern "C" __declspec(dllexport) void SF_ExtraContainerChanges_Delete(RE::ExtraContainerChanges* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraContainerChanges* SF_ExtraContainerChanges_New() { return SF_NewOnGameHeap<RE::ExtraContainerChanges>(); }
 extern "C" __declspec(dllexport) short SF_ExtraCount_Count_Get(RE::ExtraCount* self) { return self->count; }
 extern "C" __declspec(dllexport) void SF_ExtraCount_Count_Set(RE::ExtraCount* self, short value) { self->count = value; }
+extern "C" __declspec(dllexport) void SF_ExtraCount_Delete(RE::ExtraCount* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraCount* SF_ExtraCount_New() { return SF_NewOnGameHeap<RE::ExtraCount>(); }
+extern "C" __declspec(dllexport) void SF_ExtraCreatureAwakeSound_Delete(RE::ExtraCreatureAwakeSound* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BSSoundHandle* SF_ExtraCreatureAwakeSound_Handle_Get(RE::ExtraCreatureAwakeSound* self) { return &self->handle; }
+extern "C" __declspec(dllexport) RE::ExtraCreatureAwakeSound* SF_ExtraCreatureAwakeSound_New() { return SF_NewOnGameHeap<RE::ExtraCreatureAwakeSound>(); }
+extern "C" __declspec(dllexport) void SF_ExtraCreatureMovementSound_Delete(RE::ExtraCreatureMovementSound* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BSSoundHandle* SF_ExtraCreatureMovementSound_Handle_Get(RE::ExtraCreatureMovementSound* self) { return &self->handle; }
+extern "C" __declspec(dllexport) RE::ExtraCreatureMovementSound* SF_ExtraCreatureMovementSound_New() { return SF_NewOnGameHeap<RE::ExtraCreatureMovementSound>(); }
 extern "C" __declspec(dllexport) RE::BGSDecalGroup* SF_ExtraDecalGroup_DecalGroup_Get(RE::ExtraDecalGroup* self) { return self->decalGroup; }
 extern "C" __declspec(dllexport) void SF_ExtraDecalGroup_DecalGroup_Set(RE::ExtraDecalGroup* self, RE::BGSDecalGroup* value) { self->decalGroup = value; }
+extern "C" __declspec(dllexport) void SF_ExtraDecalGroup_Delete(RE::ExtraDecalGroup* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraDecalGroup* SF_ExtraDecalGroup_New() { return SF_NewOnGameHeap<RE::ExtraDecalGroup>(); }
+extern "C" __declspec(dllexport) void SF_ExtraDetachTime_Delete(RE::ExtraDetachTime* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraDetachTime* SF_ExtraDetachTime_New() { return SF_NewOnGameHeap<RE::ExtraDetachTime>(); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraDetachTime_Time_Get(RE::ExtraDetachTime* self) { return self->time; }
 extern "C" __declspec(dllexport) void SF_ExtraDetachTime_Time_Set(RE::ExtraDetachTime* self, unsigned int value) { self->time = value; }
 extern "C" __declspec(dllexport) RE::TESForm* SF_ExtraDismemberedLimbs_DeathObject_Get(RE::ExtraDismemberedLimbs* self) { return self->deathObject; }
 extern "C" __declspec(dllexport) void SF_ExtraDismemberedLimbs_DeathObject_Set(RE::ExtraDismemberedLimbs* self, RE::TESForm* value) { self->deathObject = value; }
+extern "C" __declspec(dllexport) void SF_ExtraDismemberedLimbs_Delete(RE::ExtraDismemberedLimbs* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraDismemberedLimbs_DismemberedLimbs(RE::ExtraDismemberedLimbs* self, RE::DismemberedLimb ** buffer, std::int32_t capacity) {
     auto&& container = self->dismemberedLimbs;
     std::int32_t total = 0;
@@ -19812,8 +19901,12 @@ extern "C" __declspec(dllexport) unsigned int SF_ExtraDismemberedLimbs_LastHitLi
 extern "C" __declspec(dllexport) void SF_ExtraDismemberedLimbs_LastHitLimb_Set(RE::ExtraDismemberedLimbs* self, unsigned int value) { self->lastHitLimb = static_cast<decltype(self->lastHitLimb)::enum_type>(value); }
 extern "C" __declspec(dllexport) unsigned short SF_ExtraDismemberedLimbs_Limbs_Get(RE::ExtraDismemberedLimbs* self) { return self->limbs; }
 extern "C" __declspec(dllexport) void SF_ExtraDismemberedLimbs_Limbs_Set(RE::ExtraDismemberedLimbs* self, unsigned short value) { self->limbs = value; }
+extern "C" __declspec(dllexport) RE::ExtraDismemberedLimbs* SF_ExtraDismemberedLimbs_New() { return SF_NewOnGameHeap<RE::ExtraDismemberedLimbs>(); }
+extern "C" __declspec(dllexport) void SF_ExtraDistantData_Delete(RE::ExtraDistantData* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraDistantData_LandNormal_Get(RE::ExtraDistantData* self) { return self->landNormal; }
 extern "C" __declspec(dllexport) void SF_ExtraDistantData_LandNormal_Set(RE::ExtraDistantData* self, RE::NiPoint3 value) { self->landNormal = value; }
+extern "C" __declspec(dllexport) RE::ExtraDistantData* SF_ExtraDistantData_New() { return SF_NewOnGameHeap<RE::ExtraDistantData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraDroppedItemList_Delete(RE::ExtraDroppedItemList* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraDroppedItemList_DroppedItemList(RE::ExtraDroppedItemList* self, RE::TESObjectREFR** buffer, std::int32_t capacity) {
     auto&& container = self->droppedItemList;
     std::int32_t total = 0;
@@ -19825,15 +19918,24 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraDroppedItemList_DroppedIte
     }
     return total;
 }
+extern "C" __declspec(dllexport) RE::ExtraDroppedItemList* SF_ExtraDroppedItemList_New() { return SF_NewOnGameHeap<RE::ExtraDroppedItemList>(); }
+extern "C" __declspec(dllexport) void SF_ExtraEditorID_Delete(RE::ExtraEditorID* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) const char* SF_ExtraEditorID_EditorID_Get(RE::ExtraEditorID* self) { return self->editorID.c_str(); }
 extern "C" __declspec(dllexport) void SF_ExtraEditorID_EditorID_Set(RE::ExtraEditorID* self, const char* value) { self->editorID = value != nullptr ? value : ""; }
+extern "C" __declspec(dllexport) RE::ExtraEditorID* SF_ExtraEditorID_New() { return SF_NewOnGameHeap<RE::ExtraEditorID>(); }
 extern "C" __declspec(dllexport) RE::NiAVObject* SF_ExtraEditorRef3DData_Data3D_Get(RE::ExtraEditorRef3DData* self) { return self->data3D.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraEditorRef3DData_Delete(RE::ExtraEditorRef3DData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraEditorRef3DData* SF_ExtraEditorRef3DData_New() { return SF_NewOnGameHeap<RE::ExtraEditorRef3DData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraEditorRefMoveData_Delete(RE::ExtraEditorRefMoveData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraEditorRefMoveData* SF_ExtraEditorRefMoveData_New() { return SF_NewOnGameHeap<RE::ExtraEditorRefMoveData>(); }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraEditorRefMoveData_OldLocation_Get(RE::ExtraEditorRefMoveData* self) { return self->oldLocation; }
 extern "C" __declspec(dllexport) void SF_ExtraEditorRefMoveData_OldLocation_Set(RE::ExtraEditorRefMoveData* self, RE::NiPoint3 value) { self->oldLocation = value; }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraEditorRefMoveData_RealAngle_Get(RE::ExtraEditorRefMoveData* self) { return self->realAngle; }
 extern "C" __declspec(dllexport) void SF_ExtraEditorRefMoveData_RealAngle_Set(RE::ExtraEditorRefMoveData* self, RE::NiPoint3 value) { self->realAngle = value; }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraEditorRefMoveData_RealLocation_Get(RE::ExtraEditorRefMoveData* self) { return self->realLocation; }
 extern "C" __declspec(dllexport) void SF_ExtraEditorRefMoveData_RealLocation_Set(RE::ExtraEditorRefMoveData* self, RE::NiPoint3 value) { self->realLocation = value; }
+extern "C" __declspec(dllexport) void SF_ExtraEmittanceSource_Delete(RE::ExtraEmittanceSource* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraEmittanceSource* SF_ExtraEmittanceSource_New() { return SF_NewOnGameHeap<RE::ExtraEmittanceSource>(); }
 extern "C" __declspec(dllexport) RE::TESForm* SF_ExtraEmittanceSource_Source_Get(RE::ExtraEmittanceSource* self) { return self->source; }
 extern "C" __declspec(dllexport) void SF_ExtraEmittanceSource_Source_Set(RE::ExtraEmittanceSource* self, RE::TESForm* value) { self->source = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraEnableStateChildren_Children(RE::ExtraEnableStateChildren* self, RE::TESObjectREFR** buffer, std::int32_t capacity) {
@@ -19847,20 +19949,29 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraEnableStateChildren_Childr
     }
     return total;
 }
+extern "C" __declspec(dllexport) void SF_ExtraEnableStateChildren_Delete(RE::ExtraEnableStateChildren* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraEnableStateChildren* SF_ExtraEnableStateChildren_New() { return SF_NewOnGameHeap<RE::ExtraEnableStateChildren>(); }
+extern "C" __declspec(dllexport) void SF_ExtraEnableStateParent_Delete(RE::ExtraEnableStateParent* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) signed char SF_ExtraEnableStateParent_Flags_Get(RE::ExtraEnableStateParent* self) { return self->flags; }
 extern "C" __declspec(dllexport) void SF_ExtraEnableStateParent_Flags_Set(RE::ExtraEnableStateParent* self, signed char value) { self->flags = value; }
+extern "C" __declspec(dllexport) RE::ExtraEnableStateParent* SF_ExtraEnableStateParent_New() { return SF_NewOnGameHeap<RE::ExtraEnableStateParent>(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraEnableStateParent_Parent_Get(RE::ExtraEnableStateParent* self) { return [](const auto& handle) { return handle.get().get(); }(self->parent); }
 extern "C" __declspec(dllexport) void SF_ExtraEnableStateParent_Parent_Set(RE::ExtraEnableStateParent* self, RE::TESObjectREFR* value) { self->parent = value != nullptr ? std::remove_cvref_t<decltype(self->parent)>(value) : std::remove_cvref_t<decltype(self->parent)>(); }
 extern "C" __declspec(dllexport) unsigned short SF_ExtraEnchantment_Charge_Get(RE::ExtraEnchantment* self) { return self->charge; }
 extern "C" __declspec(dllexport) void SF_ExtraEnchantment_Charge_Set(RE::ExtraEnchantment* self, unsigned short value) { self->charge = value; }
+extern "C" __declspec(dllexport) void SF_ExtraEnchantment_Delete(RE::ExtraEnchantment* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::EnchantmentItem* SF_ExtraEnchantment_Enchantment_Get(RE::ExtraEnchantment* self) { return self->enchantment; }
 extern "C" __declspec(dllexport) void SF_ExtraEnchantment_Enchantment_Set(RE::ExtraEnchantment* self, RE::EnchantmentItem* value) { self->enchantment = value; }
+extern "C" __declspec(dllexport) RE::ExtraEnchantment* SF_ExtraEnchantment_New() { return SF_NewOnGameHeap<RE::ExtraEnchantment>(); }
 extern "C" __declspec(dllexport) bool SF_ExtraEnchantment_RemoveOnUnequip_Get(RE::ExtraEnchantment* self) { return self->removeOnUnequip; }
 extern "C" __declspec(dllexport) void SF_ExtraEnchantment_RemoveOnUnequip_Set(RE::ExtraEnchantment* self, bool value) { self->removeOnUnequip = value; }
+extern "C" __declspec(dllexport) void SF_ExtraEncounterZone_Delete(RE::ExtraEncounterZone* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraEncounterZone* SF_ExtraEncounterZone_New() { return SF_NewOnGameHeap<RE::ExtraEncounterZone>(); }
 extern "C" __declspec(dllexport) RE::BGSEncounterZone* SF_ExtraEncounterZone_Zone_Get(RE::ExtraEncounterZone* self) { return self->zone; }
 extern "C" __declspec(dllexport) void SF_ExtraEncounterZone_Zone_Set(RE::ExtraEncounterZone* self, RE::BGSEncounterZone* value) { self->zone = value; }
 extern "C" __declspec(dllexport) RE::TESFaction* SF_ExtraFactionChanges_CrimeFaction_Get(RE::ExtraFactionChanges* self) { return self->crimeFaction; }
 extern "C" __declspec(dllexport) void SF_ExtraFactionChanges_CrimeFaction_Set(RE::ExtraFactionChanges* self, RE::TESFaction* value) { self->crimeFaction = value; }
+extern "C" __declspec(dllexport) void SF_ExtraFactionChanges_Delete(RE::ExtraFactionChanges* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraFactionChanges_FactionChanges(RE::ExtraFactionChanges* self, const RE::FACTION_RANK** buffer, std::int32_t capacity) {
     auto&& container = self->factionChanges;
     std::int32_t total = 0;
@@ -19873,10 +19984,13 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraFactionChanges_FactionChan
 extern "C" __declspec(dllexport) void SF_ExtraFactionChanges_FactionChanges_Clear(RE::ExtraFactionChanges* self) { self->factionChanges.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraFactionChanges_FactionChanges_RemoveAt(RE::ExtraFactionChanges* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->factionChanges.size()) { self->factionChanges.erase(self->factionChanges.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraFactionChanges_FactionChanges_PushBack(RE::ExtraFactionChanges* self, const RE::FACTION_RANK* value) { if (value) { self->factionChanges.push_back(*value); } }
+extern "C" __declspec(dllexport) RE::ExtraFactionChanges* SF_ExtraFactionChanges_New() { return SF_NewOnGameHeap<RE::ExtraFactionChanges>(); }
 extern "C" __declspec(dllexport) bool SF_ExtraFactionChanges_RemoveCrimeFaction_Get(RE::ExtraFactionChanges* self) { return self->removeCrimeFaction; }
 extern "C" __declspec(dllexport) void SF_ExtraFactionChanges_RemoveCrimeFaction_Set(RE::ExtraFactionChanges* self, bool value) { self->removeCrimeFaction = value; }
 extern "C" __declspec(dllexport) float SF_ExtraFavorCost_Cost_Get(RE::ExtraFavorCost* self) { return self->cost; }
 extern "C" __declspec(dllexport) void SF_ExtraFavorCost_Cost_Set(RE::ExtraFavorCost* self, float value) { self->cost = value; }
+extern "C" __declspec(dllexport) void SF_ExtraFavorCost_Delete(RE::ExtraFavorCost* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraFavorCost* SF_ExtraFavorCost_New() { return SF_NewOnGameHeap<RE::ExtraFavorCost>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraFollower_ActorFollowers(RE::ExtraFollower* self, const RE::ExtraFollower::FollowerInfo** buffer, std::int32_t capacity) {
     auto&& container = self->actorFollowers;
     std::int32_t total = 0;
@@ -19889,6 +20003,8 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraFollower_ActorFollowers(RE
 extern "C" __declspec(dllexport) void SF_ExtraFollower_ActorFollowers_Clear(RE::ExtraFollower* self) { self->actorFollowers.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraFollower_ActorFollowers_RemoveAt(RE::ExtraFollower* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->actorFollowers.size()) { self->actorFollowers.erase(self->actorFollowers.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraFollower_ActorFollowers_PushBack(RE::ExtraFollower* self, const RE::ExtraFollower::FollowerInfo* value) { if (value) { self->actorFollowers.push_back(*value); } }
+extern "C" __declspec(dllexport) void SF_ExtraFollower_Delete(RE::ExtraFollower* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraFollower* SF_ExtraFollower_New() { return SF_NewOnGameHeap<RE::ExtraFollower>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraFollowerSwimBreadcrumbs_Crumbs(RE::ExtraFollowerSwimBreadcrumbs* self, RE::ExtraFollowerSwimBreadcrumb ** buffer, std::int32_t capacity) {
     auto&& container = self->crumbs;
     std::int32_t total = 0;
@@ -19899,17 +20015,24 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraFollowerSwimBreadcrumbs_Cr
     return total;
 }
 extern "C" __declspec(dllexport) void SF_ExtraFollowerSwimBreadcrumbs_Crumbs_PushBack(RE::ExtraFollowerSwimBreadcrumbs* self, RE::ExtraFollowerSwimBreadcrumb * value) { auto& list = self->crumbs; if (list.empty()) { list.push_front(value); return; } auto last = list.begin(); for (auto next = std::next(last); next != list.end(); ++next) { last = next; } list.insert_after(last, value); }
+extern "C" __declspec(dllexport) void SF_ExtraFollowerSwimBreadcrumbs_Delete(RE::ExtraFollowerSwimBreadcrumbs* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraFollowerSwimBreadcrumbs_LeaderLocation_Get(RE::ExtraFollowerSwimBreadcrumbs* self) { return self->leaderLocation; }
 extern "C" __declspec(dllexport) void SF_ExtraFollowerSwimBreadcrumbs_LeaderLocation_Set(RE::ExtraFollowerSwimBreadcrumbs* self, RE::NiPoint3 value) { self->leaderLocation = value; }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraFollowerSwimBreadcrumbs_LeaderNavMeshID_Get(RE::ExtraFollowerSwimBreadcrumbs* self) { return self->leaderNavMeshID; }
 extern "C" __declspec(dllexport) void SF_ExtraFollowerSwimBreadcrumbs_LeaderNavMeshID_Set(RE::ExtraFollowerSwimBreadcrumbs* self, unsigned int value) { self->leaderNavMeshID = value; }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraFollowerSwimBreadcrumbs_LeaderState_Get(RE::ExtraFollowerSwimBreadcrumbs* self) { return self->leaderState.underlying(); }
 extern "C" __declspec(dllexport) void SF_ExtraFollowerSwimBreadcrumbs_LeaderState_Set(RE::ExtraFollowerSwimBreadcrumbs* self, unsigned int value) { self->leaderState = static_cast<decltype(self->leaderState)::enum_type>(value); }
+extern "C" __declspec(dllexport) RE::ExtraFollowerSwimBreadcrumbs* SF_ExtraFollowerSwimBreadcrumbs_New() { return SF_NewOnGameHeap<RE::ExtraFollowerSwimBreadcrumbs>(); }
+extern "C" __declspec(dllexport) void SF_ExtraForcedLandingMarker_Delete(RE::ExtraForcedLandingMarker* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraForcedLandingMarker_LandingMarker_Get(RE::ExtraForcedLandingMarker* self) { return [](const auto& handle) { return handle.get().get(); }(self->landingMarker); }
 extern "C" __declspec(dllexport) void SF_ExtraForcedLandingMarker_LandingMarker_Set(RE::ExtraForcedLandingMarker* self, RE::TESObjectREFR* value) { self->landingMarker = value != nullptr ? std::remove_cvref_t<decltype(self->landingMarker)>(value) : std::remove_cvref_t<decltype(self->landingMarker)>(); }
+extern "C" __declspec(dllexport) RE::ExtraForcedLandingMarker* SF_ExtraForcedLandingMarker_New() { return SF_NewOnGameHeap<RE::ExtraForcedLandingMarker>(); }
+extern "C" __declspec(dllexport) void SF_ExtraForcedTarget_Delete(RE::ExtraForcedTarget* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraForcedTarget_GetTarget(RE::ExtraForcedTarget* self) { return self->GetTarget().get(); }
+extern "C" __declspec(dllexport) RE::ExtraForcedTarget* SF_ExtraForcedTarget_New() { return SF_NewOnGameHeap<RE::ExtraForcedTarget>(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraForcedTarget_Target_Get(RE::ExtraForcedTarget* self) { return [](const auto& handle) { return handle.get().get(); }(self->target); }
 extern "C" __declspec(dllexport) void SF_ExtraForcedTarget_Target_Set(RE::ExtraForcedTarget* self, RE::TESObjectREFR* value) { self->target = value != nullptr ? std::remove_cvref_t<decltype(self->target)>(value) : std::remove_cvref_t<decltype(self->target)>(); }
+extern "C" __declspec(dllexport) void SF_ExtraFriendHits_Delete(RE::ExtraFriendHits* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraFriendHits_Hits(RE::ExtraFriendHits* self, const RE::AITimeStamp** buffer, std::int32_t capacity) {
     auto&& container = self->hits;
     std::int32_t total = 0;
@@ -19922,14 +20045,23 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraFriendHits_Hits(RE::ExtraF
 extern "C" __declspec(dllexport) void SF_ExtraFriendHits_Hits_Clear(RE::ExtraFriendHits* self) { self->hits.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraFriendHits_Hits_RemoveAt(RE::ExtraFriendHits* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->hits.size()) { self->hits.erase(self->hits.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraFriendHits_Hits_PushBack(RE::ExtraFriendHits* self, const RE::AITimeStamp* value) { if (value) { self->hits.push_back(*value); } }
+extern "C" __declspec(dllexport) RE::ExtraFriendHits* SF_ExtraFriendHits_New() { return SF_NewOnGameHeap<RE::ExtraFriendHits>(); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraFromAlias_AliasID_Get(RE::ExtraFromAlias* self) { return self->aliasID; }
 extern "C" __declspec(dllexport) void SF_ExtraFromAlias_AliasID_Set(RE::ExtraFromAlias* self, unsigned int value) { self->aliasID = value; }
+extern "C" __declspec(dllexport) void SF_ExtraFromAlias_Delete(RE::ExtraFromAlias* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraFromAlias* SF_ExtraFromAlias_New() { return SF_NewOnGameHeap<RE::ExtraFromAlias>(); }
 extern "C" __declspec(dllexport) RE::TESQuest* SF_ExtraFromAlias_Quest_Get(RE::ExtraFromAlias* self) { return self->quest; }
 extern "C" __declspec(dllexport) void SF_ExtraFromAlias_Quest_Set(RE::ExtraFromAlias* self, RE::TESQuest* value) { self->quest = value; }
+extern "C" __declspec(dllexport) void SF_ExtraGIDBuffer_Delete(RE::ExtraGIDBuffer* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraGIDBuffer* SF_ExtraGIDBuffer_New() { return SF_NewOnGameHeap<RE::ExtraGIDBuffer>(); }
+extern "C" __declspec(dllexport) void SF_ExtraGhost_Delete(RE::ExtraGhost* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) bool SF_ExtraGhost_Ghost_Get(RE::ExtraGhost* self) { return self->ghost; }
 extern "C" __declspec(dllexport) void SF_ExtraGhost_Ghost_Set(RE::ExtraGhost* self, bool value) { self->ghost = value; }
+extern "C" __declspec(dllexport) RE::ExtraGhost* SF_ExtraGhost_New() { return SF_NewOnGameHeap<RE::ExtraGhost>(); }
+extern "C" __declspec(dllexport) void SF_ExtraGlobal_Delete(RE::ExtraGlobal* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESGlobal* SF_ExtraGlobal_Global_Get(RE::ExtraGlobal* self) { return self->global; }
 extern "C" __declspec(dllexport) void SF_ExtraGlobal_Global_Set(RE::ExtraGlobal* self, RE::TESGlobal* value) { self->global = value; }
+extern "C" __declspec(dllexport) RE::ExtraGlobal* SF_ExtraGlobal_New() { return SF_NewOnGameHeap<RE::ExtraGlobal>(); }
 extern "C" __declspec(dllexport) const char* SF_ExtraGroupConstraint_AttachNodeNameA_Get(RE::ExtraGroupConstraint* self) { return self->attachNodeNameA.c_str(); }
 extern "C" __declspec(dllexport) void SF_ExtraGroupConstraint_AttachNodeNameA_Set(RE::ExtraGroupConstraint* self, const char* value) { self->attachNodeNameA = value != nullptr ? value : ""; }
 extern "C" __declspec(dllexport) const char* SF_ExtraGroupConstraint_AttachNodeNameB_Get(RE::ExtraGroupConstraint* self) { return self->attachNodeNameB.c_str(); }
@@ -19940,12 +20072,15 @@ extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraGroupConstraint_Constraint
 extern "C" __declspec(dllexport) void SF_ExtraGroupConstraint_ConstraintOffsetB_Set(RE::ExtraGroupConstraint* self, RE::NiPoint3 value) { self->constraintOffsetB = value; }
 extern "C" __declspec(dllexport) int SF_ExtraGroupConstraint_ConstraintType_Get(RE::ExtraGroupConstraint* self) { return self->constraintType; }
 extern "C" __declspec(dllexport) void SF_ExtraGroupConstraint_ConstraintType_Set(RE::ExtraGroupConstraint* self, int value) { self->constraintType = value; }
+extern "C" __declspec(dllexport) void SF_ExtraGroupConstraint_Delete(RE::ExtraGroupConstraint* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) float SF_ExtraGroupConstraint_DynamicMassScaleB_Get(RE::ExtraGroupConstraint* self) { return self->dynamicMassScaleB; }
 extern "C" __declspec(dllexport) void SF_ExtraGroupConstraint_DynamicMassScaleB_Set(RE::ExtraGroupConstraint* self, float value) { self->dynamicMassScaleB = value; }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraGroupConstraint_EntityB_Get(RE::ExtraGroupConstraint* self) { return [](const auto& handle) { return handle.get().get(); }(self->entityB); }
 extern "C" __declspec(dllexport) void SF_ExtraGroupConstraint_EntityB_Set(RE::ExtraGroupConstraint* self, RE::TESObjectREFR* value) { self->entityB = value != nullptr ? std::remove_cvref_t<decltype(self->entityB)>(value) : std::remove_cvref_t<decltype(self->entityB)>(); }
+extern "C" __declspec(dllexport) RE::ExtraGroupConstraint* SF_ExtraGroupConstraint_New() { return SF_NewOnGameHeap<RE::ExtraGroupConstraint>(); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraGroupConstraint_OriginalCollisionGroupB_Get(RE::ExtraGroupConstraint* self) { return self->originalCollisionGroupB; }
 extern "C" __declspec(dllexport) void SF_ExtraGroupConstraint_OriginalCollisionGroupB_Set(RE::ExtraGroupConstraint* self, unsigned int value) { self->originalCollisionGroupB = value; }
+extern "C" __declspec(dllexport) void SF_ExtraGuardedRefData_Delete(RE::ExtraGuardedRefData* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraGuardedRefData_Guards(RE::ExtraGuardedRefData* self, const RE::ExtraGuardedRefData::GuardInfo** buffer, std::int32_t capacity) {
     auto&& container = self->guards;
     std::int32_t total = 0;
@@ -19958,25 +20093,52 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraGuardedRefData_Guards(RE::
 extern "C" __declspec(dllexport) void SF_ExtraGuardedRefData_Guards_Clear(RE::ExtraGuardedRefData* self) { self->guards.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraGuardedRefData_Guards_RemoveAt(RE::ExtraGuardedRefData* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->guards.size()) { self->guards.erase(self->guards.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraGuardedRefData_Guards_PushBack(RE::ExtraGuardedRefData* self, const RE::ExtraGuardedRefData::GuardInfo* value) { if (value) { self->guards.push_back(*value); } }
+extern "C" __declspec(dllexport) RE::ExtraGuardedRefData* SF_ExtraGuardedRefData_New() { return SF_NewOnGameHeap<RE::ExtraGuardedRefData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraHasNoRumors_Delete(RE::ExtraHasNoRumors* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraHasNoRumors* SF_ExtraHasNoRumors_New() { return SF_NewOnGameHeap<RE::ExtraHasNoRumors>(); }
 extern "C" __declspec(dllexport) bool SF_ExtraHasNoRumors_NoRumors_Get(RE::ExtraHasNoRumors* self) { return self->noRumors; }
 extern "C" __declspec(dllexport) void SF_ExtraHasNoRumors_NoRumors_Set(RE::ExtraHasNoRumors* self, bool value) { self->noRumors = value; }
 extern "C" __declspec(dllexport) RE::CellMopp* SF_ExtraHavok_CellMopp_Get(RE::ExtraHavok* self) { return self->cellMopp.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraHavok_Delete(RE::ExtraHavok* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraHavok* SF_ExtraHavok_New() { return SF_NewOnGameHeap<RE::ExtraHavok>(); }
 extern "C" __declspec(dllexport) RE::bhkWorld* SF_ExtraHavok_World_Get(RE::ExtraHavok* self) { return self->world.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraHeadTrackingWeight_Delete(RE::ExtraHeadTrackingWeight* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraHeadTrackingWeight* SF_ExtraHeadTrackingWeight_New() { return SF_NewOnGameHeap<RE::ExtraHeadTrackingWeight>(); }
 extern "C" __declspec(dllexport) float SF_ExtraHeadTrackingWeight_Weight_Get(RE::ExtraHeadTrackingWeight* self) { return self->weight; }
 extern "C" __declspec(dllexport) void SF_ExtraHeadTrackingWeight_Weight_Set(RE::ExtraHeadTrackingWeight* self, float value) { self->weight = value; }
+extern "C" __declspec(dllexport) void SF_ExtraHeadingTarget_Delete(RE::ExtraHeadingTarget* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraHeadingTarget* SF_ExtraHeadingTarget_New() { return SF_NewOnGameHeap<RE::ExtraHeadingTarget>(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraHeadingTarget_Target_Get(RE::ExtraHeadingTarget* self) { return [](const auto& handle) { return handle.get().get(); }(self->target); }
 extern "C" __declspec(dllexport) void SF_ExtraHeadingTarget_Target_Set(RE::ExtraHeadingTarget* self, RE::TESObjectREFR* value) { self->target = value != nullptr ? std::remove_cvref_t<decltype(self->target)>(value) : std::remove_cvref_t<decltype(self->target)>(); }
+extern "C" __declspec(dllexport) void SF_ExtraHealth_Delete(RE::ExtraHealth* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) float SF_ExtraHealth_Health_Get(RE::ExtraHealth* self) { return self->health; }
 extern "C" __declspec(dllexport) void SF_ExtraHealth_Health_Set(RE::ExtraHealth* self, float value) { self->health = value; }
+extern "C" __declspec(dllexport) RE::ExtraHealth* SF_ExtraHealth_New() { return SF_NewOnGameHeap<RE::ExtraHealth>(); }
+extern "C" __declspec(dllexport) void SF_ExtraHealthPerc_Delete(RE::ExtraHealthPerc* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraHealthPerc* SF_ExtraHealthPerc_New() { return SF_NewOnGameHeap<RE::ExtraHealthPerc>(); }
+extern "C" __declspec(dllexport) void SF_ExtraHorse_Delete(RE::ExtraHorse* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraHorse_HorseRef_Get(RE::ExtraHorse* self) { return [](const auto& handle) { return handle.get().get(); }(self->horseRef); }
 extern "C" __declspec(dllexport) void SF_ExtraHorse_HorseRef_Set(RE::ExtraHorse* self, RE::TESObjectREFR* value) { self->horseRef = value != nullptr ? std::remove_cvref_t<decltype(self->horseRef)>(value) : std::remove_cvref_t<decltype(self->horseRef)>(); }
+extern "C" __declspec(dllexport) RE::ExtraHorse* SF_ExtraHorse_New() { return SF_NewOnGameHeap<RE::ExtraHorse>(); }
+extern "C" __declspec(dllexport) void SF_ExtraHotkey_Delete(RE::ExtraHotkey* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned char SF_ExtraHotkey_Hotkey_Get(RE::ExtraHotkey* self) { return self->hotkey.underlying(); }
 extern "C" __declspec(dllexport) void SF_ExtraHotkey_Hotkey_Set(RE::ExtraHotkey* self, unsigned char value) { self->hotkey = static_cast<decltype(self->hotkey)::enum_type>(value); }
+extern "C" __declspec(dllexport) RE::ExtraHotkey* SF_ExtraHotkey_New() { return SF_NewOnGameHeap<RE::ExtraHotkey>(); }
+extern "C" __declspec(dllexport) void SF_ExtraIgnoredBySandbox_Delete(RE::ExtraIgnoredBySandbox* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraIgnoredBySandbox* SF_ExtraIgnoredBySandbox_New() { return SF_NewOnGameHeap<RE::ExtraIgnoredBySandbox>(); }
 extern "C" __declspec(dllexport) RE::ExtraInfoGeneralTopic::Data* SF_ExtraInfoGeneralTopic_Data_Get(RE::ExtraInfoGeneralTopic* self) { return self->data; }
 extern "C" __declspec(dllexport) void SF_ExtraInfoGeneralTopic_Data_Set(RE::ExtraInfoGeneralTopic* self, RE::ExtraInfoGeneralTopic::Data* value) { self->data = value; }
+extern "C" __declspec(dllexport) void SF_ExtraInfoGeneralTopic_Delete(RE::ExtraInfoGeneralTopic* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraInfoGeneralTopic* SF_ExtraInfoGeneralTopic_New() { return SF_NewOnGameHeap<RE::ExtraInfoGeneralTopic>(); }
+extern "C" __declspec(dllexport) void SF_ExtraInteraction_Delete(RE::ExtraInteraction* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::RefrInteraction* SF_ExtraInteraction_Interaction_Get(RE::ExtraInteraction* self) { return self->interaction.get(); }
+extern "C" __declspec(dllexport) RE::ExtraInteraction* SF_ExtraInteraction_New() { return SF_NewOnGameHeap<RE::ExtraInteraction>(); }
+extern "C" __declspec(dllexport) void SF_ExtraItemDropper_Delete(RE::ExtraItemDropper* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraItemDropper_Dropper_Get(RE::ExtraItemDropper* self) { return [](const auto& handle) { return handle.get().get(); }(self->dropper); }
 extern "C" __declspec(dllexport) void SF_ExtraItemDropper_Dropper_Set(RE::ExtraItemDropper* self, RE::TESObjectREFR* value) { self->dropper = value != nullptr ? std::remove_cvref_t<decltype(self->dropper)>(value) : std::remove_cvref_t<decltype(self->dropper)>(); }
+extern "C" __declspec(dllexport) RE::ExtraItemDropper* SF_ExtraItemDropper_New() { return SF_NewOnGameHeap<RE::ExtraItemDropper>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLargeRefOwnerCells_Delete(RE::ExtraLargeRefOwnerCells* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraLargeRefOwnerCells* SF_ExtraLargeRefOwnerCells_New() { return SF_NewOnGameHeap<RE::ExtraLargeRefOwnerCells>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraLargeRefOwnerCells_OwnerCells(RE::ExtraLargeRefOwnerCells* self, RE::TESForm ** buffer, std::int32_t capacity) {
     auto&& container = self->ownerCells;
     std::int32_t total = 0;
@@ -19989,19 +20151,32 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraLargeRefOwnerCells_OwnerCe
 extern "C" __declspec(dllexport) void SF_ExtraLargeRefOwnerCells_OwnerCells_Clear(RE::ExtraLargeRefOwnerCells* self) { self->ownerCells.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraLargeRefOwnerCells_OwnerCells_RemoveAt(RE::ExtraLargeRefOwnerCells* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->ownerCells.size()) { self->ownerCells.erase(self->ownerCells.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraLargeRefOwnerCells_OwnerCells_PushBack(RE::ExtraLargeRefOwnerCells* self, RE::TESForm * value) { self->ownerCells.push_back(value); }
+extern "C" __declspec(dllexport) void SF_ExtraLastFinishedSequence_Delete(RE::ExtraLastFinishedSequence* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) const char* SF_ExtraLastFinishedSequence_LastSequenceName_Get(RE::ExtraLastFinishedSequence* self) { return self->lastSequenceName.c_str(); }
 extern "C" __declspec(dllexport) void SF_ExtraLastFinishedSequence_LastSequenceName_Set(RE::ExtraLastFinishedSequence* self, const char* value) { self->lastSequenceName = value != nullptr ? value : ""; }
+extern "C" __declspec(dllexport) RE::ExtraLastFinishedSequence* SF_ExtraLastFinishedSequence_New() { return SF_NewOnGameHeap<RE::ExtraLastFinishedSequence>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLeveledCreature_Delete(RE::ExtraLeveledCreature* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraLeveledCreature* SF_ExtraLeveledCreature_New() { return SF_NewOnGameHeap<RE::ExtraLeveledCreature>(); }
 extern "C" __declspec(dllexport) RE::TESActorBase* SF_ExtraLeveledCreature_OriginalBase_Get(RE::ExtraLeveledCreature* self) { return self->originalBase; }
 extern "C" __declspec(dllexport) void SF_ExtraLeveledCreature_OriginalBase_Set(RE::ExtraLeveledCreature* self, RE::TESActorBase* value) { self->originalBase = value; }
 extern "C" __declspec(dllexport) RE::TESActorBase* SF_ExtraLeveledCreature_TemplateBase_Get(RE::ExtraLeveledCreature* self) { return self->templateBase; }
 extern "C" __declspec(dllexport) void SF_ExtraLeveledCreature_TemplateBase_Set(RE::ExtraLeveledCreature* self, RE::TESActorBase* value) { self->templateBase = value; }
+extern "C" __declspec(dllexport) void SF_ExtraLeveledItem_Delete(RE::ExtraLeveledItem* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraLeveledItem_LevItem_Get(RE::ExtraLeveledItem* self) { return self->levItem; }
 extern "C" __declspec(dllexport) void SF_ExtraLeveledItem_LevItem_Set(RE::ExtraLeveledItem* self, unsigned int value) { self->levItem = value; }
+extern "C" __declspec(dllexport) RE::ExtraLeveledItem* SF_ExtraLeveledItem_New() { return SF_NewOnGameHeap<RE::ExtraLeveledItem>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLeveledItemBase_Delete(RE::ExtraLeveledItemBase* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESLevItem* SF_ExtraLeveledItemBase_LevItem_Get(RE::ExtraLeveledItemBase* self) { return self->levItem; }
 extern "C" __declspec(dllexport) void SF_ExtraLeveledItemBase_LevItem_Set(RE::ExtraLeveledItemBase* self, RE::TESLevItem* value) { self->levItem = value; }
+extern "C" __declspec(dllexport) RE::ExtraLeveledItemBase* SF_ExtraLeveledItemBase_New() { return SF_NewOnGameHeap<RE::ExtraLeveledItemBase>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLight_Delete(RE::ExtraLight* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::REFR_LIGHT* SF_ExtraLight_LightData_Get(RE::ExtraLight* self) { return self->lightData; }
 extern "C" __declspec(dllexport) void SF_ExtraLight_LightData_Set(RE::ExtraLight* self, RE::REFR_LIGHT* value) { self->lightData = value; }
+extern "C" __declspec(dllexport) RE::ExtraLight* SF_ExtraLight_New() { return SF_NewOnGameHeap<RE::ExtraLight>(); }
 extern "C" __declspec(dllexport) RE::ExtraLightDataStruct* SF_ExtraLightData_Data_Get(RE::ExtraLightData* self) { return &self->data; }
+extern "C" __declspec(dllexport) void SF_ExtraLightData_Delete(RE::ExtraLightData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraLightData* SF_ExtraLightData_New() { return SF_NewOnGameHeap<RE::ExtraLightData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLinkedRef_Delete(RE::ExtraLinkedRef* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraLinkedRef_LinkedRefs(RE::ExtraLinkedRef* self, const RE::ExtraLinkedRef::LinkedRef** buffer, std::int32_t capacity) {
     auto&& container = self->linkedRefs;
     std::int32_t total = 0;
@@ -20014,6 +20189,8 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraLinkedRef_LinkedRefs(RE::E
 extern "C" __declspec(dllexport) void SF_ExtraLinkedRef_LinkedRefs_Clear(RE::ExtraLinkedRef* self) { self->linkedRefs.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraLinkedRef_LinkedRefs_RemoveAt(RE::ExtraLinkedRef* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->linkedRefs.size()) { self->linkedRefs.erase(self->linkedRefs.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraLinkedRef_LinkedRefs_PushBack(RE::ExtraLinkedRef* self, const RE::ExtraLinkedRef::LinkedRef* value) { if (value) { self->linkedRefs.push_back(*value); } }
+extern "C" __declspec(dllexport) RE::ExtraLinkedRef* SF_ExtraLinkedRef_New() { return SF_NewOnGameHeap<RE::ExtraLinkedRef>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLinkedRefChildren_Delete(RE::ExtraLinkedRefChildren* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraLinkedRefChildren_LinkedChildren(RE::ExtraLinkedRefChildren* self, const RE::ExtraLinkedRefChildren::LinkedRefChild** buffer, std::int32_t capacity) {
     auto&& container = self->linkedChildren;
     std::int32_t total = 0;
@@ -20026,6 +20203,9 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraLinkedRefChildren_LinkedCh
 extern "C" __declspec(dllexport) void SF_ExtraLinkedRefChildren_LinkedChildren_Clear(RE::ExtraLinkedRefChildren* self) { self->linkedChildren.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraLinkedRefChildren_LinkedChildren_RemoveAt(RE::ExtraLinkedRefChildren* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->linkedChildren.size()) { self->linkedChildren.erase(self->linkedChildren.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraLinkedRefChildren_LinkedChildren_PushBack(RE::ExtraLinkedRefChildren* self, const RE::ExtraLinkedRefChildren::LinkedRefChild* value) { if (value) { self->linkedChildren.push_back(*value); } }
+extern "C" __declspec(dllexport) RE::ExtraLinkedRefChildren* SF_ExtraLinkedRefChildren_New() { return SF_NewOnGameHeap<RE::ExtraLinkedRefChildren>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLitWaterRefs_Delete(RE::ExtraLitWaterRefs* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraLitWaterRefs* SF_ExtraLitWaterRefs_New() { return SF_NewOnGameHeap<RE::ExtraLitWaterRefs>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraLitWaterRefs_Refs(RE::ExtraLitWaterRefs* self, RE::TESObjectREFR ** buffer, std::int32_t capacity) {
     auto&& container = self->refs;
     std::int32_t total = 0;
@@ -20036,18 +20216,31 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraLitWaterRefs_Refs(RE::Extr
     return total;
 }
 extern "C" __declspec(dllexport) void SF_ExtraLitWaterRefs_Refs_PushBack(RE::ExtraLitWaterRefs* self, RE::TESObjectREFR * value) { auto& list = self->refs; if (list.empty()) { list.push_front(value); return; } auto last = list.begin(); for (auto next = std::next(last); next != list.end(); ++next) { last = next; } list.insert_after(last, value); }
+extern "C" __declspec(dllexport) void SF_ExtraLocation_Delete(RE::ExtraLocation* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BGSLocation* SF_ExtraLocation_Location_Get(RE::ExtraLocation* self) { return self->location; }
 extern "C" __declspec(dllexport) void SF_ExtraLocation_Location_Set(RE::ExtraLocation* self, RE::BGSLocation* value) { self->location = value; }
+extern "C" __declspec(dllexport) RE::ExtraLocation* SF_ExtraLocation_New() { return SF_NewOnGameHeap<RE::ExtraLocation>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLocationRefType_Delete(RE::ExtraLocationRefType* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BGSLocationRefType* SF_ExtraLocationRefType_LocRefType_Get(RE::ExtraLocationRefType* self) { return self->locRefType; }
 extern "C" __declspec(dllexport) void SF_ExtraLocationRefType_LocRefType_Set(RE::ExtraLocationRefType* self, RE::BGSLocationRefType* value) { self->locRefType = value; }
+extern "C" __declspec(dllexport) RE::ExtraLocationRefType* SF_ExtraLocationRefType_New() { return SF_NewOnGameHeap<RE::ExtraLocationRefType>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLock_Delete(RE::ExtraLock* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::REFR_LOCK* SF_ExtraLock_Lock_Get(RE::ExtraLock* self) { return self->lock; }
 extern "C" __declspec(dllexport) void SF_ExtraLock_Lock_Set(RE::ExtraLock* self, RE::REFR_LOCK* value) { self->lock = value; }
+extern "C" __declspec(dllexport) RE::ExtraLock* SF_ExtraLock_New() { return SF_NewOnGameHeap<RE::ExtraLock>(); }
+extern "C" __declspec(dllexport) void SF_ExtraLockList_Delete(RE::ExtraLockList* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESForm* SF_ExtraLockList_List_Get(RE::ExtraLockList* self) { return self->list; }
 extern "C" __declspec(dllexport) void SF_ExtraLockList_List_Set(RE::ExtraLockList* self, RE::TESForm* value) { self->list = value; }
+extern "C" __declspec(dllexport) RE::ExtraLockList* SF_ExtraLockList_New() { return SF_NewOnGameHeap<RE::ExtraLockList>(); }
+extern "C" __declspec(dllexport) void SF_ExtraMapMarker_Delete(RE::ExtraMapMarker* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::MapMarkerData* SF_ExtraMapMarker_MapData_Get(RE::ExtraMapMarker* self) { return self->mapData; }
 extern "C" __declspec(dllexport) void SF_ExtraMapMarker_MapData_Set(RE::ExtraMapMarker* self, RE::MapMarkerData* value) { self->mapData = value; }
+extern "C" __declspec(dllexport) RE::ExtraMapMarker* SF_ExtraMapMarker_New() { return SF_NewOnGameHeap<RE::ExtraMapMarker>(); }
+extern "C" __declspec(dllexport) void SF_ExtraMissingLinkedRefIDs_Delete(RE::ExtraMissingLinkedRefIDs* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::ExtraMissingLinkedRefIDs::Array* SF_ExtraMissingLinkedRefIDs_Entries_Get(RE::ExtraMissingLinkedRefIDs* self) { return &self->entries; }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraMissingLinkedRefIDs_GetLinkedRef(RE::ExtraMissingLinkedRefIDs* self, RE::BGSKeyword* a0) { return self->GetLinkedRef(a0); }
+extern "C" __declspec(dllexport) RE::ExtraMissingLinkedRefIDs* SF_ExtraMissingLinkedRefIDs_New() { return SF_NewOnGameHeap<RE::ExtraMissingLinkedRefIDs>(); }
+extern "C" __declspec(dllexport) void SF_ExtraMissingRefIDs_Delete(RE::ExtraMissingRefIDs* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraMissingRefIDs_IDs(RE::ExtraMissingRefIDs* self, const RE::ActivateParentID** buffer, std::int32_t capacity) {
     auto* entries = self->IDs;
     std::int32_t total = static_cast<std::int32_t>(self->numIDs);
@@ -20070,47 +20263,84 @@ extern "C" __declspec(dllexport) bool SF_ExtraMissingRefIDs_IDs_Set(RE::ExtraMis
     self->numIDs = static_cast<Count>(count);
     return true;
 }
+extern "C" __declspec(dllexport) RE::ExtraMissingRefIDs* SF_ExtraMissingRefIDs_New() { return SF_NewOnGameHeap<RE::ExtraMissingRefIDs>(); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraMissingRefIDs_NumIDs_Get(RE::ExtraMissingRefIDs* self) { return self->numIDs; }
+extern "C" __declspec(dllexport) void SF_ExtraModelSwap_Delete(RE::ExtraModelSwap* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESModel* SF_ExtraModelSwap_ModelSwap_Get(RE::ExtraModelSwap* self) { return self->modelSwap; }
 extern "C" __declspec(dllexport) void SF_ExtraModelSwap_ModelSwap_Set(RE::ExtraModelSwap* self, RE::TESModel* value) { self->modelSwap = value; }
 extern "C" __declspec(dllexport) RE::TESForm* SF_ExtraModelSwap_ModelSwapForm_Get(RE::ExtraModelSwap* self) { return self->modelSwapForm; }
 extern "C" __declspec(dllexport) void SF_ExtraModelSwap_ModelSwapForm_Set(RE::ExtraModelSwap* self, RE::TESForm* value) { self->modelSwapForm = value; }
+extern "C" __declspec(dllexport) RE::ExtraModelSwap* SF_ExtraModelSwap_New() { return SF_NewOnGameHeap<RE::ExtraModelSwap>(); }
 extern "C" __declspec(dllexport) RE::BSMultiBound* SF_ExtraMultiBound_Bound_Get(RE::ExtraMultiBound* self) { return self->bound.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraMultiBound_Delete(RE::ExtraMultiBound* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraMultiBound* SF_ExtraMultiBound_New() { return SF_NewOnGameHeap<RE::ExtraMultiBound>(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraMultiBoundRef_BoundRef_Get(RE::ExtraMultiBoundRef* self) { return self->boundRef; }
 extern "C" __declspec(dllexport) void SF_ExtraMultiBoundRef_BoundRef_Set(RE::ExtraMultiBoundRef* self, RE::TESObjectREFR* value) { self->boundRef = value; }
+extern "C" __declspec(dllexport) void SF_ExtraMultiBoundRef_Delete(RE::ExtraMultiBoundRef* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraMultiBoundRef* SF_ExtraMultiBoundRef_New() { return SF_NewOnGameHeap<RE::ExtraMultiBoundRef>(); }
+extern "C" __declspec(dllexport) void SF_ExtraNavMeshPortal_Delete(RE::ExtraNavMeshPortal* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraNavMeshPortal* SF_ExtraNavMeshPortal_New() { return SF_NewOnGameHeap<RE::ExtraNavMeshPortal>(); }
 extern "C" __declspec(dllexport) RE::NAVMESH_PORTAL* SF_ExtraNavMeshPortal_Portal_Get(RE::ExtraNavMeshPortal* self) { return &self->portal; }
+extern "C" __declspec(dllexport) void SF_ExtraNorthRotation_Delete(RE::ExtraNorthRotation* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraNorthRotation* SF_ExtraNorthRotation_New() { return SF_NewOnGameHeap<RE::ExtraNorthRotation>(); }
 extern "C" __declspec(dllexport) float SF_ExtraNorthRotation_NorthRot_Get(RE::ExtraNorthRotation* self) { return self->northRot; }
 extern "C" __declspec(dllexport) void SF_ExtraNorthRotation_NorthRot_Set(RE::ExtraNorthRotation* self, float value) { self->northRot = value; }
+extern "C" __declspec(dllexport) void SF_ExtraObjectHealth_Delete(RE::ExtraObjectHealth* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) float SF_ExtraObjectHealth_Health_Get(RE::ExtraObjectHealth* self) { return self->health; }
 extern "C" __declspec(dllexport) void SF_ExtraObjectHealth_Health_Set(RE::ExtraObjectHealth* self, float value) { self->health = value; }
+extern "C" __declspec(dllexport) RE::ExtraObjectHealth* SF_ExtraObjectHealth_New() { return SF_NewOnGameHeap<RE::ExtraObjectHealth>(); }
 extern "C" __declspec(dllexport) RE::OcclusionPlaneLinkedRefData* SF_ExtraOcclusionPlaneRefData_Data_Get(RE::ExtraOcclusionPlaneRefData* self) { return self->data; }
 extern "C" __declspec(dllexport) void SF_ExtraOcclusionPlaneRefData_Data_Set(RE::ExtraOcclusionPlaneRefData* self, RE::OcclusionPlaneLinkedRefData* value) { self->data = value; }
+extern "C" __declspec(dllexport) void SF_ExtraOcclusionPlaneRefData_Delete(RE::ExtraOcclusionPlaneRefData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraOcclusionPlaneRefData* SF_ExtraOcclusionPlaneRefData_New() { return SF_NewOnGameHeap<RE::ExtraOcclusionPlaneRefData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraOcclusionShape_Delete(RE::ExtraOcclusionShape* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraOcclusionShape* SF_ExtraOcclusionShape_New() { return SF_NewOnGameHeap<RE::ExtraOcclusionShape>(); }
 extern "C" __declspec(dllexport) RE::BSOcclusionShape* SF_ExtraOcclusionShape_Shape_Get(RE::ExtraOcclusionShape* self) { return self->shape.get(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraOpenCloseActivateRef_ActivateRef_Get(RE::ExtraOpenCloseActivateRef* self) { return [](const auto& handle) { return handle.get().get(); }(self->activateRef); }
 extern "C" __declspec(dllexport) void SF_ExtraOpenCloseActivateRef_ActivateRef_Set(RE::ExtraOpenCloseActivateRef* self, RE::TESObjectREFR* value) { self->activateRef = value != nullptr ? std::remove_cvref_t<decltype(self->activateRef)>(value) : std::remove_cvref_t<decltype(self->activateRef)>(); }
+extern "C" __declspec(dllexport) void SF_ExtraOpenCloseActivateRef_Delete(RE::ExtraOpenCloseActivateRef* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraOpenCloseActivateRef* SF_ExtraOpenCloseActivateRef_New() { return SF_NewOnGameHeap<RE::ExtraOpenCloseActivateRef>(); }
+extern "C" __declspec(dllexport) void SF_ExtraOriginalReference_Delete(RE::ExtraOriginalReference* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraOriginalReference* SF_ExtraOriginalReference_New() { return SF_NewOnGameHeap<RE::ExtraOriginalReference>(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraOriginalReference_Reference_Get(RE::ExtraOriginalReference* self) { return [](const auto& handle) { return handle.get().get(); }(self->reference); }
 extern "C" __declspec(dllexport) void SF_ExtraOriginalReference_Reference_Set(RE::ExtraOriginalReference* self, RE::TESObjectREFR* value) { self->reference = value != nullptr ? std::remove_cvref_t<decltype(self->reference)>(value) : std::remove_cvref_t<decltype(self->reference)>(); }
+extern "C" __declspec(dllexport) void SF_ExtraOutfitItem_Delete(RE::ExtraOutfitItem* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraOutfitItem_Id_Get(RE::ExtraOutfitItem* self) { return self->id; }
 extern "C" __declspec(dllexport) void SF_ExtraOutfitItem_Id_Set(RE::ExtraOutfitItem* self, unsigned int value) { self->id = value; }
+extern "C" __declspec(dllexport) RE::ExtraOutfitItem* SF_ExtraOutfitItem_New() { return SF_NewOnGameHeap<RE::ExtraOutfitItem>(); }
+extern "C" __declspec(dllexport) void SF_ExtraOwnership_Delete(RE::ExtraOwnership* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraOwnership* SF_ExtraOwnership_New() { return SF_NewOnGameHeap<RE::ExtraOwnership>(); }
 extern "C" __declspec(dllexport) RE::TESForm* SF_ExtraOwnership_Owner_Get(RE::ExtraOwnership* self) { return self->owner; }
 extern "C" __declspec(dllexport) void SF_ExtraOwnership_Owner_Set(RE::ExtraOwnership* self, RE::TESForm* value) { self->owner = value; }
 extern "C" __declspec(dllexport) bool SF_ExtraPackage_ActionComplete_Get(RE::ExtraPackage* self) { return self->actionComplete; }
 extern "C" __declspec(dllexport) void SF_ExtraPackage_ActionComplete_Set(RE::ExtraPackage* self, bool value) { self->actionComplete = value; }
 extern "C" __declspec(dllexport) bool SF_ExtraPackage_Activated_Get(RE::ExtraPackage* self) { return self->activated; }
 extern "C" __declspec(dllexport) void SF_ExtraPackage_Activated_Set(RE::ExtraPackage* self, bool value) { self->activated = value; }
+extern "C" __declspec(dllexport) void SF_ExtraPackage_Delete(RE::ExtraPackage* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) bool SF_ExtraPackage_DoneOnce_Get(RE::ExtraPackage* self) { return self->doneOnce; }
 extern "C" __declspec(dllexport) void SF_ExtraPackage_DoneOnce_Set(RE::ExtraPackage* self, bool value) { self->doneOnce = value; }
 extern "C" __declspec(dllexport) int SF_ExtraPackage_Index_Get(RE::ExtraPackage* self) { return self->index; }
 extern "C" __declspec(dllexport) void SF_ExtraPackage_Index_Set(RE::ExtraPackage* self, int value) { self->index = value; }
+extern "C" __declspec(dllexport) RE::ExtraPackage* SF_ExtraPackage_New() { return SF_NewOnGameHeap<RE::ExtraPackage>(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraPackage_Target_Get(RE::ExtraPackage* self) { return [](const auto& handle) { return handle.get().get(); }(self->target); }
 extern "C" __declspec(dllexport) void SF_ExtraPackage_Target_Set(RE::ExtraPackage* self, RE::TESObjectREFR* value) { self->target = value != nullptr ? std::remove_cvref_t<decltype(self->target)>(value) : std::remove_cvref_t<decltype(self->target)>(); }
 extern "C" __declspec(dllexport) RE::ActorPackageData* SF_ExtraPackageData_ActorPackageData_Get(RE::ExtraPackageData* self) { return self->actorPackageData; }
 extern "C" __declspec(dllexport) void SF_ExtraPackageData_ActorPackageData_Set(RE::ExtraPackageData* self, RE::ActorPackageData* value) { self->actorPackageData = value; }
+extern "C" __declspec(dllexport) void SF_ExtraPackageData_Delete(RE::ExtraPackageData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPackageData* SF_ExtraPackageData_New() { return SF_NewOnGameHeap<RE::ExtraPackageData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraPackageStartLocation_Delete(RE::ExtraPackageStartLocation* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPackageStartLocation* SF_ExtraPackageStartLocation_New() { return SF_NewOnGameHeap<RE::ExtraPackageStartLocation>(); }
 extern "C" __declspec(dllexport) RE::WORLD_LOCATION* SF_ExtraPackageStartLocation_WorldLoc_Get(RE::ExtraPackageStartLocation* self) { return &self->worldLoc; }
+extern "C" __declspec(dllexport) void SF_ExtraPatrolRefData_Delete(RE::ExtraPatrolRefData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPatrolRefData* SF_ExtraPatrolRefData_New() { return SF_NewOnGameHeap<RE::ExtraPatrolRefData>(); }
 extern "C" __declspec(dllexport) RE::PatrolRefData* SF_ExtraPatrolRefData_PatrolData_Get(RE::ExtraPatrolRefData* self) { return self->patrolData; }
 extern "C" __declspec(dllexport) void SF_ExtraPatrolRefData_PatrolData_Set(RE::ExtraPatrolRefData* self, RE::PatrolRefData* value) { self->patrolData = value; }
+extern "C" __declspec(dllexport) void SF_ExtraPatrolRefInUseData_Delete(RE::ExtraPatrolRefInUseData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPatrolRefInUseData* SF_ExtraPatrolRefInUseData_New() { return SF_NewOnGameHeap<RE::ExtraPatrolRefInUseData>(); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraPatrolRefInUseData_User_Get(RE::ExtraPatrolRefInUseData* self) { return self->user; }
 extern "C" __declspec(dllexport) void SF_ExtraPatrolRefInUseData_User_Set(RE::ExtraPatrolRefInUseData* self, unsigned int value) { self->user = value; }
+extern "C" __declspec(dllexport) void SF_ExtraPersistentCell_Delete(RE::ExtraPersistentCell* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPersistentCell* SF_ExtraPersistentCell_New() { return SF_NewOnGameHeap<RE::ExtraPersistentCell>(); }
 extern "C" __declspec(dllexport) RE::TESObjectCELL* SF_ExtraPersistentCell_PersistentCell_Get(RE::ExtraPersistentCell* self) { return self->persistentCell; }
 extern "C" __declspec(dllexport) void SF_ExtraPersistentCell_PersistentCell_Set(RE::ExtraPersistentCell* self, RE::TESObjectCELL* value) { self->persistentCell = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraPlayerCrimeList_Crimes(RE::ExtraPlayerCrimeList* self, RE::Crime ** buffer, std::int32_t capacity) {
@@ -20123,17 +20353,31 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraPlayerCrimeList_Crimes(RE:
     }
     return total;
 }
+extern "C" __declspec(dllexport) void SF_ExtraPlayerCrimeList_Delete(RE::ExtraPlayerCrimeList* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPlayerCrimeList* SF_ExtraPlayerCrimeList_New() { return SF_NewOnGameHeap<RE::ExtraPlayerCrimeList>(); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraPoison_Count_Get(RE::ExtraPoison* self) { return self->count; }
 extern "C" __declspec(dllexport) void SF_ExtraPoison_Count_Set(RE::ExtraPoison* self, unsigned int value) { self->count = value; }
+extern "C" __declspec(dllexport) void SF_ExtraPoison_Delete(RE::ExtraPoison* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPoison* SF_ExtraPoison_New() { return SF_NewOnGameHeap<RE::ExtraPoison>(); }
 extern "C" __declspec(dllexport) RE::AlchemyItem* SF_ExtraPoison_Poison_Get(RE::ExtraPoison* self) { return self->poison; }
 extern "C" __declspec(dllexport) void SF_ExtraPoison_Poison_Set(RE::ExtraPoison* self, RE::AlchemyItem* value) { self->poison = value; }
+extern "C" __declspec(dllexport) void SF_ExtraPortal_Delete(RE::ExtraPortal* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPortal* SF_ExtraPortal_New() { return SF_NewOnGameHeap<RE::ExtraPortal>(); }
 extern "C" __declspec(dllexport) RE::BSPortal* SF_ExtraPortal_Portal_Get(RE::ExtraPortal* self) { return self->portal.get(); }
 extern "C" __declspec(dllexport) RE::PortalLinkedRefData* SF_ExtraPortalRefData_Data_Get(RE::ExtraPortalRefData* self) { return self->data; }
 extern "C" __declspec(dllexport) void SF_ExtraPortalRefData_Data_Set(RE::ExtraPortalRefData* self, RE::PortalLinkedRefData* value) { self->data = value; }
+extern "C" __declspec(dllexport) void SF_ExtraPortalRefData_Delete(RE::ExtraPortalRefData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPortalRefData* SF_ExtraPortalRefData_New() { return SF_NewOnGameHeap<RE::ExtraPortalRefData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraPrimitive_Delete(RE::ExtraPrimitive* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPrimitive* SF_ExtraPrimitive_New() { return SF_NewOnGameHeap<RE::ExtraPrimitive>(); }
 extern "C" __declspec(dllexport) RE::BGSPrimitive* SF_ExtraPrimitive_Primitive_Get(RE::ExtraPrimitive* self) { return self->primitive; }
 extern "C" __declspec(dllexport) void SF_ExtraPrimitive_Primitive_Set(RE::ExtraPrimitive* self, RE::BGSPrimitive* value) { self->primitive = value; }
+extern "C" __declspec(dllexport) void SF_ExtraProcessMiddleLow_Delete(RE::ExtraProcessMiddleLow* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraProcessMiddleLow* SF_ExtraProcessMiddleLow_New() { return SF_NewOnGameHeap<RE::ExtraProcessMiddleLow>(); }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraProcessMiddleLow_RefCount_Get(RE::ExtraProcessMiddleLow* self) { return self->refCount; }
 extern "C" __declspec(dllexport) void SF_ExtraProcessMiddleLow_RefCount_Set(RE::ExtraProcessMiddleLow* self, unsigned int value) { self->refCount = value; }
+extern "C" __declspec(dllexport) void SF_ExtraPromotedRef_Delete(RE::ExtraPromotedRef* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraPromotedRef* SF_ExtraPromotedRef_New() { return SF_NewOnGameHeap<RE::ExtraPromotedRef>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraPromotedRef_PromotedRefOwners(RE::ExtraPromotedRef* self, RE::TESForm ** buffer, std::int32_t capacity) {
     auto&& container = self->promotedRefOwners;
     std::int32_t total = 0;
@@ -20146,18 +20390,32 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraPromotedRef_PromotedRefOwn
 extern "C" __declspec(dllexport) void SF_ExtraPromotedRef_PromotedRefOwners_Clear(RE::ExtraPromotedRef* self) { self->promotedRefOwners.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraPromotedRef_PromotedRefOwners_RemoveAt(RE::ExtraPromotedRef* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->promotedRefOwners.size()) { self->promotedRefOwners.erase(self->promotedRefOwners.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraPromotedRef_PromotedRefOwners_PushBack(RE::ExtraPromotedRef* self, RE::TESForm * value) { self->promotedRefOwners.push_back(value); }
+extern "C" __declspec(dllexport) void SF_ExtraRaceData_Delete(RE::ExtraRaceData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraRaceData* SF_ExtraRaceData_New() { return SF_NewOnGameHeap<RE::ExtraRaceData>(); }
 extern "C" __declspec(dllexport) RE::QueuedFile* SF_ExtraRaceData_PreloadedRaceData_Get(RE::ExtraRaceData* self) { return self->preloadedRaceData.get(); }
+extern "C" __declspec(dllexport) void SF_ExtraRadius_Delete(RE::ExtraRadius* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraRadius* SF_ExtraRadius_New() { return SF_NewOnGameHeap<RE::ExtraRadius>(); }
 extern "C" __declspec(dllexport) float SF_ExtraRadius_Radius_Get(RE::ExtraRadius* self) { return self->radius; }
 extern "C" __declspec(dllexport) void SF_ExtraRadius_Radius_Set(RE::ExtraRadius* self, float value) { self->radius = value; }
+extern "C" __declspec(dllexport) void SF_ExtraRagDollData_Delete(RE::ExtraRagDollData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraRagDollData* SF_ExtraRagDollData_New() { return SF_NewOnGameHeap<RE::ExtraRagDollData>(); }
 extern "C" __declspec(dllexport) RE::RagDollData* SF_ExtraRagDollData_RagDollData_Get(RE::ExtraRagDollData* self) { return self->ragDollData; }
 extern "C" __declspec(dllexport) void SF_ExtraRagDollData_RagDollData_Set(RE::ExtraRagDollData* self, RE::RagDollData* value) { self->ragDollData = value; }
+extern "C" __declspec(dllexport) void SF_ExtraRandomTeleportMarker_Delete(RE::ExtraRandomTeleportMarker* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraRandomTeleportMarker_Marker_Get(RE::ExtraRandomTeleportMarker* self) { return self->marker; }
 extern "C" __declspec(dllexport) void SF_ExtraRandomTeleportMarker_Marker_Set(RE::ExtraRandomTeleportMarker* self, RE::TESObjectREFR* value) { self->marker = value; }
+extern "C" __declspec(dllexport) RE::ExtraRandomTeleportMarker* SF_ExtraRandomTeleportMarker_New() { return SF_NewOnGameHeap<RE::ExtraRandomTeleportMarker>(); }
+extern "C" __declspec(dllexport) void SF_ExtraRank_Delete(RE::ExtraRank* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraRank* SF_ExtraRank_New() { return SF_NewOnGameHeap<RE::ExtraRank>(); }
 extern "C" __declspec(dllexport) int SF_ExtraRank_Rank_Get(RE::ExtraRank* self) { return self->rank; }
 extern "C" __declspec(dllexport) void SF_ExtraRank_Rank_Set(RE::ExtraRank* self, int value) { self->rank = value; }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraReferenceHandle_ContainerRef_Get(RE::ExtraReferenceHandle* self) { return [](const auto& handle) { return handle.get().get(); }(self->containerRef); }
 extern "C" __declspec(dllexport) void SF_ExtraReferenceHandle_ContainerRef_Set(RE::ExtraReferenceHandle* self, RE::TESObjectREFR* value) { self->containerRef = value != nullptr ? std::remove_cvref_t<decltype(self->containerRef)>(value) : std::remove_cvref_t<decltype(self->containerRef)>(); }
+extern "C" __declspec(dllexport) void SF_ExtraReferenceHandle_Delete(RE::ExtraReferenceHandle* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraReferenceHandle_GetOriginalReference(RE::ExtraReferenceHandle* self) { return self->GetOriginalReference().get(); }
+extern "C" __declspec(dllexport) RE::ExtraReferenceHandle* SF_ExtraReferenceHandle_New() { return SF_NewOnGameHeap<RE::ExtraReferenceHandle>(); }
+extern "C" __declspec(dllexport) void SF_ExtraReflectedRefs_Delete(RE::ExtraReflectedRefs* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraReflectedRefs* SF_ExtraReflectedRefs_New() { return SF_NewOnGameHeap<RE::ExtraReflectedRefs>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraReflectedRefs_Refs(RE::ExtraReflectedRefs* self, RE::TESObjectREFR** buffer, std::int32_t capacity) {
     auto&& container = self->refs;
     std::int32_t total = 0;
@@ -20172,6 +20430,8 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraReflectedRefs_Refs(RE::Ext
 extern "C" __declspec(dllexport) void SF_ExtraReflectedRefs_Refs_Clear(RE::ExtraReflectedRefs* self) { self->refs.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraReflectedRefs_Refs_RemoveAt(RE::ExtraReflectedRefs* self, std::int32_t index) { auto& container = self->refs; std::int32_t position = 0; for (auto entry = container.begin(); entry != container.end(); ++entry) { if ([](const auto& handle) { return handle.get().get(); }(*entry)) { if (position == index) { container.erase(entry); return true; } ++position; } } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraReflectedRefs_Refs_PushBack(RE::ExtraReflectedRefs* self, RE::TESObjectREFR* value) { if (value) { self->refs.emplace_back(value); } }
+extern "C" __declspec(dllexport) void SF_ExtraReflectorRefs_Delete(RE::ExtraReflectorRefs* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraReflectorRefs* SF_ExtraReflectorRefs_New() { return SF_NewOnGameHeap<RE::ExtraReflectorRefs>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraReflectorRefs_Refs(RE::ExtraReflectorRefs* self, RE::TESObjectREFR** buffer, std::int32_t capacity) {
     auto&& container = self->refs;
     std::int32_t total = 0;
@@ -20188,6 +20448,7 @@ extern "C" __declspec(dllexport) bool SF_ExtraReflectorRefs_Refs_RemoveAt(RE::Ex
 extern "C" __declspec(dllexport) void SF_ExtraReflectorRefs_Refs_PushBack(RE::ExtraReflectorRefs* self, RE::TESObjectREFR* value) { if (value) { self->refs.emplace_back(value); } }
 extern "C" __declspec(dllexport) float SF_ExtraRefrPath_CurrentParameter_Get(RE::ExtraRefrPath* self) { return self->currentParameter; }
 extern "C" __declspec(dllexport) void SF_ExtraRefrPath_CurrentParameter_Set(RE::ExtraRefrPath* self, float value) { self->currentParameter = value; }
+extern "C" __declspec(dllexport) void SF_ExtraRefrPath_Delete(RE::ExtraRefrPath* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraRefrPath_GoalEuler_Get(RE::ExtraRefrPath* self) { return self->goalEuler; }
 extern "C" __declspec(dllexport) void SF_ExtraRefrPath_GoalEuler_Set(RE::ExtraRefrPath* self, RE::NiPoint3 value) { self->goalEuler = value; }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraRefrPath_GoalPos_Get(RE::ExtraRefrPath* self) { return self->goalPos; }
@@ -20196,6 +20457,7 @@ extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraRefrPath_GoalTangent_Get(R
 extern "C" __declspec(dllexport) void SF_ExtraRefrPath_GoalTangent_Set(RE::ExtraRefrPath* self, RE::NiPoint3 value) { self->goalTangent = value; }
 extern "C" __declspec(dllexport) float SF_ExtraRefrPath_MaxRotSpeed_Get(RE::ExtraRefrPath* self) { return self->maxRotSpeed; }
 extern "C" __declspec(dllexport) void SF_ExtraRefrPath_MaxRotSpeed_Set(RE::ExtraRefrPath* self, float value) { self->maxRotSpeed = value; }
+extern "C" __declspec(dllexport) RE::ExtraRefrPath* SF_ExtraRefrPath_New() { return SF_NewOnGameHeap<RE::ExtraRefrPath>(); }
 extern "C" __declspec(dllexport) float SF_ExtraRefrPath_Speed_Get(RE::ExtraRefrPath* self) { return self->speed; }
 extern "C" __declspec(dllexport) void SF_ExtraRefrPath_Speed_Set(RE::ExtraRefrPath* self, float value) { self->speed = value; }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraRefrPath_StartEuler_Get(RE::ExtraRefrPath* self) { return self->startEuler; }
@@ -20206,10 +20468,16 @@ extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraRefrPath_StartTangent_Get(
 extern "C" __declspec(dllexport) void SF_ExtraRefrPath_StartTangent_Set(RE::ExtraRefrPath* self, RE::NiPoint3 value) { self->startTangent = value; }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraRefrPath_Type_Get(RE::ExtraRefrPath* self) { return self->type.underlying(); }
 extern "C" __declspec(dllexport) void SF_ExtraRefrPath_Type_Set(RE::ExtraRefrPath* self, unsigned int value) { self->type = static_cast<decltype(self->type)::enum_type>(value); }
+extern "C" __declspec(dllexport) void SF_ExtraRefractionProperty_Delete(RE::ExtraRefractionProperty* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraRefractionProperty* SF_ExtraRefractionProperty_New() { return SF_NewOnGameHeap<RE::ExtraRefractionProperty>(); }
 extern "C" __declspec(dllexport) float SF_ExtraRefractionProperty_RefractionPower_Get(RE::ExtraRefractionProperty* self) { return self->refractionPower; }
 extern "C" __declspec(dllexport) void SF_ExtraRefractionProperty_RefractionPower_Set(RE::ExtraRefractionProperty* self, float value) { self->refractionPower = value; }
+extern "C" __declspec(dllexport) void SF_ExtraRegionList_Delete(RE::ExtraRegionList* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::TESRegionList* SF_ExtraRegionList_List_Get(RE::ExtraRegionList* self) { return self->list; }
 extern "C" __declspec(dllexport) void SF_ExtraRegionList_List_Set(RE::ExtraRegionList* self, RE::TESRegionList* value) { self->list = value; }
+extern "C" __declspec(dllexport) RE::ExtraRegionList* SF_ExtraRegionList_New() { return SF_NewOnGameHeap<RE::ExtraRegionList>(); }
+extern "C" __declspec(dllexport) void SF_ExtraReservedMarkers_Delete(RE::ExtraReservedMarkers* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraReservedMarkers* SF_ExtraReservedMarkers_New() { return SF_NewOnGameHeap<RE::ExtraReservedMarkers>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraReservedMarkers_ReservedMarkerArray(RE::ExtraReservedMarkers* self, const RE::MarkerUsedData** buffer, std::int32_t capacity) {
     auto&& container = self->reservedMarkerArray;
     std::int32_t total = 0;
@@ -20222,9 +20490,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraReservedMarkers_ReservedMa
 extern "C" __declspec(dllexport) void SF_ExtraReservedMarkers_ReservedMarkerArray_Clear(RE::ExtraReservedMarkers* self) { self->reservedMarkerArray.clear(); }
 extern "C" __declspec(dllexport) bool SF_ExtraReservedMarkers_ReservedMarkerArray_RemoveAt(RE::ExtraReservedMarkers* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->reservedMarkerArray.size()) { self->reservedMarkerArray.erase(self->reservedMarkerArray.begin() + index); return true; } return false; }
 extern "C" __declspec(dllexport) void SF_ExtraReservedMarkers_ReservedMarkerArray_PushBack(RE::ExtraReservedMarkers* self, const RE::MarkerUsedData* value) { if (value) { self->reservedMarkerArray.push_back(*value); } }
+extern "C" __declspec(dllexport) void SF_ExtraResourcesPreload_Delete(RE::ExtraResourcesPreload* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraResourcesPreload* SF_ExtraResourcesPreload_New() { return SF_NewOnGameHeap<RE::ExtraResourcesPreload>(); }
+extern "C" __declspec(dllexport) void SF_ExtraRoom_Delete(RE::ExtraRoom* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraRoom* SF_ExtraRoom_New() { return SF_NewOnGameHeap<RE::ExtraRoom>(); }
 extern "C" __declspec(dllexport) RE::BSMultiBoundRoom* SF_ExtraRoom_Room_Get(RE::ExtraRoom* self) { return self->room.get(); }
 extern "C" __declspec(dllexport) RE::RoomRefData* SF_ExtraRoomRefData_Data_Get(RE::ExtraRoomRefData* self) { return self->data; }
 extern "C" __declspec(dllexport) void SF_ExtraRoomRefData_Data_Set(RE::ExtraRoomRefData* self, RE::RoomRefData* value) { self->data = value; }
+extern "C" __declspec(dllexport) void SF_ExtraRoomRefData_Delete(RE::ExtraRoomRefData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraRoomRefData* SF_ExtraRoomRefData_New() { return SF_NewOnGameHeap<RE::ExtraRoomRefData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraRunOncePacks_Delete(RE::ExtraRunOncePacks* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraRunOncePacks* SF_ExtraRunOncePacks_New() { return SF_NewOnGameHeap<RE::ExtraRunOncePacks>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraRunOncePacks_Packages(RE::ExtraRunOncePacks* self, RE::RunOncePackage ** buffer, std::int32_t capacity) {
     auto* container = self->packages;
     if (!container) { return 0; }
@@ -20236,11 +20512,17 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraRunOncePacks_Packages(RE::
     return total;
 }
 extern "C" __declspec(dllexport) RE::BGSLoadGameSubBuffer* SF_ExtraSavedAnimation_AnimationBuffer_Get(RE::ExtraSavedAnimation* self) { return &self->animationBuffer; }
+extern "C" __declspec(dllexport) void SF_ExtraSavedAnimation_Delete(RE::ExtraSavedAnimation* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraSavedAnimation* SF_ExtraSavedAnimation_New() { return SF_NewOnGameHeap<RE::ExtraSavedAnimation>(); }
+extern "C" __declspec(dllexport) void SF_ExtraSavedHavokData_Delete(RE::ExtraSavedHavokData* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BGSLoadGameSubBuffer* SF_ExtraSavedHavokData_HavokBuffer_Get(RE::ExtraSavedHavokData* self) { return &self->havokBuffer; }
+extern "C" __declspec(dllexport) RE::ExtraSavedHavokData* SF_ExtraSavedHavokData_New() { return SF_NewOnGameHeap<RE::ExtraSavedHavokData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraSayToTopicInfo_Delete(RE::ExtraSayToTopicInfo* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BGSDialogueBranch* SF_ExtraSayToTopicInfo_ExclusiveBranch_Get(RE::ExtraSayToTopicInfo* self) { return self->exclusiveBranch; }
 extern "C" __declspec(dllexport) void SF_ExtraSayToTopicInfo_ExclusiveBranch_Set(RE::ExtraSayToTopicInfo* self, RE::BGSDialogueBranch* value) { self->exclusiveBranch = value; }
 extern "C" __declspec(dllexport) RE::DialogueItem* SF_ExtraSayToTopicInfo_Item_Get(RE::ExtraSayToTopicInfo* self) { return self->item; }
 extern "C" __declspec(dllexport) void SF_ExtraSayToTopicInfo_Item_Set(RE::ExtraSayToTopicInfo* self, RE::DialogueItem* value) { self->item = value; }
+extern "C" __declspec(dllexport) RE::ExtraSayToTopicInfo* SF_ExtraSayToTopicInfo_New() { return SF_NewOnGameHeap<RE::ExtraSayToTopicInfo>(); }
 extern "C" __declspec(dllexport) RE::BSSoundHandle* SF_ExtraSayToTopicInfo_Sound_Get(RE::ExtraSayToTopicInfo* self) { return &self->sound; }
 extern "C" __declspec(dllexport) float SF_ExtraSayToTopicInfo_SubtitleSpeechDelay_Get(RE::ExtraSayToTopicInfo* self) { return self->subtitleSpeechDelay; }
 extern "C" __declspec(dllexport) void SF_ExtraSayToTopicInfo_SubtitleSpeechDelay_Set(RE::ExtraSayToTopicInfo* self, float value) { self->subtitleSpeechDelay = value; }
@@ -20248,6 +20530,8 @@ extern "C" __declspec(dllexport) RE::TESTopic* SF_ExtraSayToTopicInfo_Topic_Get(
 extern "C" __declspec(dllexport) void SF_ExtraSayToTopicInfo_Topic_Set(RE::ExtraSayToTopicInfo* self, RE::TESTopic* value) { self->topic = value; }
 extern "C" __declspec(dllexport) bool SF_ExtraSayToTopicInfo_VoicePaused_Get(RE::ExtraSayToTopicInfo* self) { return self->voicePaused; }
 extern "C" __declspec(dllexport) void SF_ExtraSayToTopicInfo_VoicePaused_Set(RE::ExtraSayToTopicInfo* self, bool value) { self->voicePaused = value; }
+extern "C" __declspec(dllexport) void SF_ExtraSayTopicInfoOnceADay_Delete(RE::ExtraSayTopicInfoOnceADay* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraSayTopicInfoOnceADay* SF_ExtraSayTopicInfoOnceADay_New() { return SF_NewOnGameHeap<RE::ExtraSayTopicInfoOnceADay>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraSayTopicInfoOnceADay_SaidOnceTopicInfos(RE::ExtraSayTopicInfoOnceADay* self, RE::SayOnceTopicInfos ** buffer, std::int32_t capacity) {
     auto* container = self->saidOnceTopicInfos;
     if (!container) { return 0; }
@@ -20258,39 +20542,67 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraSayTopicInfoOnceADay_SaidO
     }
     return total;
 }
+extern "C" __declspec(dllexport) void SF_ExtraScale_Delete(RE::ExtraScale* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraScale* SF_ExtraScale_New() { return SF_NewOnGameHeap<RE::ExtraScale>(); }
 extern "C" __declspec(dllexport) float SF_ExtraScale_Scale_Get(RE::ExtraScale* self) { return self->scale; }
 extern "C" __declspec(dllexport) void SF_ExtraScale_Scale_Set(RE::ExtraScale* self, float value) { self->scale = value; }
+extern "C" __declspec(dllexport) void SF_ExtraSceneData_Delete(RE::ExtraSceneData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraSceneData* SF_ExtraSceneData_New() { return SF_NewOnGameHeap<RE::ExtraSceneData>(); }
 extern "C" __declspec(dllexport) RE::BGSScene* SF_ExtraSceneData_Scene_Get(RE::ExtraSceneData* self) { return self->scene; }
 extern "C" __declspec(dllexport) void SF_ExtraSceneData_Scene_Set(RE::ExtraSceneData* self, RE::BGSScene* value) { self->scene = value; }
+extern "C" __declspec(dllexport) void SF_ExtraScriptedAnimDependence_Delete(RE::ExtraScriptedAnimDependence* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraScriptedAnimDependence* SF_ExtraScriptedAnimDependence_New() { return SF_NewOnGameHeap<RE::ExtraScriptedAnimDependence>(); }
+extern "C" __declspec(dllexport) void SF_ExtraSeenData_Delete(RE::ExtraSeenData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraSeenData* SF_ExtraSeenData_New() { return SF_NewOnGameHeap<RE::ExtraSeenData>(); }
 extern "C" __declspec(dllexport) RE::SeenData* SF_ExtraSeenData_SeenData_Get(RE::ExtraSeenData* self) { return self->seenData; }
 extern "C" __declspec(dllexport) void SF_ExtraSeenData_SeenData_Set(RE::ExtraSeenData* self, RE::SeenData* value) { self->seenData = value; }
+extern "C" __declspec(dllexport) void SF_ExtraShouldWear_Delete(RE::ExtraShouldWear* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraShouldWear* SF_ExtraShouldWear_New() { return SF_NewOnGameHeap<RE::ExtraShouldWear>(); }
+extern "C" __declspec(dllexport) void SF_ExtraSoul_Delete(RE::ExtraSoul* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::SOUL_LEVEL SF_ExtraSoul_GetContainedSoul(RE::ExtraSoul* self) { return self->GetContainedSoul(); }
+extern "C" __declspec(dllexport) RE::ExtraSoul* SF_ExtraSoul_New() { return SF_NewOnGameHeap<RE::ExtraSoul>(); }
 extern "C" __declspec(dllexport) unsigned char SF_ExtraSoul_Soul_Get(RE::ExtraSoul* self) { return self->soul.underlying(); }
 extern "C" __declspec(dllexport) void SF_ExtraSoul_Soul_Set(RE::ExtraSoul* self, unsigned char value) { self->soul = static_cast<decltype(self->soul)::enum_type>(value); }
+extern "C" __declspec(dllexport) void SF_ExtraSound_Delete(RE::ExtraSound* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BSSoundHandle* SF_ExtraSound_Handle_Get(RE::ExtraSound* self) { return &self->handle; }
+extern "C" __declspec(dllexport) RE::ExtraSound* SF_ExtraSound_New() { return SF_NewOnGameHeap<RE::ExtraSound>(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_ExtraSpawnContainer_Container_Get(RE::ExtraSpawnContainer* self) { return [](const auto& handle) { return handle.get().get(); }(self->container); }
 extern "C" __declspec(dllexport) void SF_ExtraSpawnContainer_Container_Set(RE::ExtraSpawnContainer* self, RE::TESObjectREFR* value) { self->container = value != nullptr ? std::remove_cvref_t<decltype(self->container)>(value) : std::remove_cvref_t<decltype(self->container)>(); }
+extern "C" __declspec(dllexport) void SF_ExtraSpawnContainer_Delete(RE::ExtraSpawnContainer* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraSpawnContainer* SF_ExtraSpawnContainer_New() { return SF_NewOnGameHeap<RE::ExtraSpawnContainer>(); }
+extern "C" __declspec(dllexport) void SF_ExtraStartingPosition_Delete(RE::ExtraStartingPosition* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BGSLocation* SF_ExtraStartingPosition_Location_Get(RE::ExtraStartingPosition* self) { return self->location; }
 extern "C" __declspec(dllexport) void SF_ExtraStartingPosition_Location_Set(RE::ExtraStartingPosition* self, RE::BGSLocation* value) { self->location = value; }
+extern "C" __declspec(dllexport) RE::ExtraStartingPosition* SF_ExtraStartingPosition_New() { return SF_NewOnGameHeap<RE::ExtraStartingPosition>(); }
 extern "C" __declspec(dllexport) RE::FILE_POS_ROT* SF_ExtraStartingPosition_StartPosition_Get(RE::ExtraStartingPosition* self) { return &self->startPosition; }
+extern "C" __declspec(dllexport) void SF_ExtraStartingWorldOrCell_Delete(RE::ExtraStartingWorldOrCell* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraStartingWorldOrCell* SF_ExtraStartingWorldOrCell_New() { return SF_NewOnGameHeap<RE::ExtraStartingWorldOrCell>(); }
 extern "C" __declspec(dllexport) RE::TESForm* SF_ExtraStartingWorldOrCell_StartingWorldOrCell_Get(RE::ExtraStartingWorldOrCell* self) { return self->startingWorldOrCell; }
 extern "C" __declspec(dllexport) void SF_ExtraStartingWorldOrCell_StartingWorldOrCell_Set(RE::ExtraStartingWorldOrCell* self, RE::TESForm* value) { self->startingWorldOrCell = value; }
+extern "C" __declspec(dllexport) void SF_ExtraTeleport_Delete(RE::ExtraTeleport* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraTeleport* SF_ExtraTeleport_New() { return SF_NewOnGameHeap<RE::ExtraTeleport>(); }
 extern "C" __declspec(dllexport) RE::DoorTeleportData* SF_ExtraTeleport_TeleportData_Get(RE::ExtraTeleport* self) { return self->teleportData; }
 extern "C" __declspec(dllexport) void SF_ExtraTeleport_TeleportData_Set(RE::ExtraTeleport* self, RE::DoorTeleportData* value) { self->teleportData = value; }
+extern "C" __declspec(dllexport) void SF_ExtraTeleportName_Delete(RE::ExtraTeleportName* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BGSMessage* SF_ExtraTeleportName_Message_Get(RE::ExtraTeleportName* self) { return self->message; }
 extern "C" __declspec(dllexport) void SF_ExtraTeleportName_Message_Set(RE::ExtraTeleportName* self, RE::BGSMessage* value) { self->message = value; }
+extern "C" __declspec(dllexport) RE::ExtraTeleportName* SF_ExtraTeleportName_New() { return SF_NewOnGameHeap<RE::ExtraTeleportName>(); }
+extern "C" __declspec(dllexport) void SF_ExtraTerminalState_Delete(RE::ExtraTerminalState* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) unsigned char SF_ExtraTerminalState_Flags_Get(RE::ExtraTerminalState* self) { return self->flags; }
 extern "C" __declspec(dllexport) void SF_ExtraTerminalState_Flags_Set(RE::ExtraTerminalState* self, unsigned char value) { self->flags = value; }
 extern "C" __declspec(dllexport) unsigned char SF_ExtraTerminalState_LockLevel_Get(RE::ExtraTerminalState* self) { return self->lockLevel; }
 extern "C" __declspec(dllexport) void SF_ExtraTerminalState_LockLevel_Set(RE::ExtraTerminalState* self, unsigned char value) { self->lockLevel = value; }
+extern "C" __declspec(dllexport) RE::ExtraTerminalState* SF_ExtraTerminalState_New() { return SF_NewOnGameHeap<RE::ExtraTerminalState>(); }
 extern "C" __declspec(dllexport) unsigned short SF_ExtraTextDisplayData_CustomNameLength_Get(RE::ExtraTextDisplayData* self) { return self->customNameLength; }
 extern "C" __declspec(dllexport) void SF_ExtraTextDisplayData_CustomNameLength_Set(RE::ExtraTextDisplayData* self, unsigned short value) { self->customNameLength = value; }
+extern "C" __declspec(dllexport) void SF_ExtraTextDisplayData_Delete(RE::ExtraTextDisplayData* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) const char* SF_ExtraTextDisplayData_DisplayName_Get(RE::ExtraTextDisplayData* self) { return self->displayName.c_str(); }
 extern "C" __declspec(dllexport) void SF_ExtraTextDisplayData_DisplayName_Set(RE::ExtraTextDisplayData* self, const char* value) { self->displayName = value != nullptr ? value : ""; }
 extern "C" __declspec(dllexport) RE::BGSMessage* SF_ExtraTextDisplayData_DisplayNameText_Get(RE::ExtraTextDisplayData* self) { return self->displayNameText; }
 extern "C" __declspec(dllexport) void SF_ExtraTextDisplayData_DisplayNameText_Set(RE::ExtraTextDisplayData* self, RE::BGSMessage* value) { self->displayNameText = value; }
 extern "C" __declspec(dllexport) const char* SF_ExtraTextDisplayData_GetDisplayName(RE::ExtraTextDisplayData* self, RE::TESBoundObject* a0, float a1) { return self->GetDisplayName(a0, a1); }
 extern "C" __declspec(dllexport) bool SF_ExtraTextDisplayData_IsPlayerSet(RE::ExtraTextDisplayData* self) { return self->IsPlayerSet(); }
+extern "C" __declspec(dllexport) RE::ExtraTextDisplayData* SF_ExtraTextDisplayData_New() { return SF_NewOnGameHeap<RE::ExtraTextDisplayData>(); }
 extern "C" __declspec(dllexport) int SF_ExtraTextDisplayData_OwnerInstance_Get(RE::ExtraTextDisplayData* self) { return self->ownerInstance.underlying(); }
 extern "C" __declspec(dllexport) void SF_ExtraTextDisplayData_OwnerInstance_Set(RE::ExtraTextDisplayData* self, int value) { self->ownerInstance = static_cast<decltype(self->ownerInstance)::enum_type>(value); }
 extern "C" __declspec(dllexport) RE::TESQuest* SF_ExtraTextDisplayData_OwnerQuest_Get(RE::ExtraTextDisplayData* self) { return self->ownerQuest; }
@@ -20298,14 +20610,22 @@ extern "C" __declspec(dllexport) void SF_ExtraTextDisplayData_OwnerQuest_Set(RE:
 extern "C" __declspec(dllexport) void SF_ExtraTextDisplayData_SetName(RE::ExtraTextDisplayData* self, const char* a0) { self->SetName(a0); }
 extern "C" __declspec(dllexport) float SF_ExtraTextDisplayData_TemperFactor_Get(RE::ExtraTextDisplayData* self) { return self->temperFactor; }
 extern "C" __declspec(dllexport) void SF_ExtraTextDisplayData_TemperFactor_Set(RE::ExtraTextDisplayData* self, float value) { self->temperFactor = value; }
+extern "C" __declspec(dllexport) void SF_ExtraTimeLeft_Delete(RE::ExtraTimeLeft* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraTimeLeft* SF_ExtraTimeLeft_New() { return SF_NewOnGameHeap<RE::ExtraTimeLeft>(); }
 extern "C" __declspec(dllexport) float SF_ExtraTimeLeft_Time_Get(RE::ExtraTimeLeft* self) { return self->time; }
 extern "C" __declspec(dllexport) void SF_ExtraTimeLeft_Time_Set(RE::ExtraTimeLeft* self, float value) { self->time = value; }
+extern "C" __declspec(dllexport) void SF_ExtraTresPassPackage_Delete(RE::ExtraTresPassPackage* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraTresPassPackage* SF_ExtraTresPassPackage_New() { return SF_NewOnGameHeap<RE::ExtraTresPassPackage>(); }
 extern "C" __declspec(dllexport) RE::TrespassPackage* SF_ExtraTresPassPackage_Pack_Get(RE::ExtraTresPassPackage* self) { return self->pack; }
 extern "C" __declspec(dllexport) void SF_ExtraTresPassPackage_Pack_Set(RE::ExtraTresPassPackage* self, RE::TrespassPackage* value) { self->pack = value; }
 extern "C" __declspec(dllexport) unsigned int SF_ExtraUniqueID_BaseID_Get(RE::ExtraUniqueID* self) { return self->baseID; }
 extern "C" __declspec(dllexport) void SF_ExtraUniqueID_BaseID_Set(RE::ExtraUniqueID* self, unsigned int value) { self->baseID = value; }
+extern "C" __declspec(dllexport) void SF_ExtraUniqueID_Delete(RE::ExtraUniqueID* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraUniqueID* SF_ExtraUniqueID_New() { return SF_NewOnGameHeap<RE::ExtraUniqueID>(); }
 extern "C" __declspec(dllexport) unsigned short SF_ExtraUniqueID_UniqueID_Get(RE::ExtraUniqueID* self) { return self->uniqueID; }
 extern "C" __declspec(dllexport) void SF_ExtraUniqueID_UniqueID_Set(RE::ExtraUniqueID* self, unsigned short value) { self->uniqueID = value; }
+extern "C" __declspec(dllexport) void SF_ExtraUsedMarkers_Delete(RE::ExtraUsedMarkers* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraUsedMarkers* SF_ExtraUsedMarkers_New() { return SF_NewOnGameHeap<RE::ExtraUsedMarkers>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraUsedMarkers_UsedMarkers(RE::ExtraUsedMarkers* self, const RE::MarkerUsedData** buffer, std::int32_t capacity) {
     auto&& container = self->usedMarkers;
     std::int32_t total = 0;
@@ -20324,8 +20644,10 @@ extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraWaterCurrentZoneData_Angul
 extern "C" __declspec(dllexport) void SF_ExtraWaterCurrentZoneData_AngularVelocity_Set(RE::ExtraWaterCurrentZoneData* self, RE::NiPoint3 value) { self->angularVelocity = value; }
 extern "C" __declspec(dllexport) RE::BSCurrent::Action* SF_ExtraWaterCurrentZoneData_CellAction_Get(RE::ExtraWaterCurrentZoneData* self) { return self->cellAction; }
 extern "C" __declspec(dllexport) void SF_ExtraWaterCurrentZoneData_CellAction_Set(RE::ExtraWaterCurrentZoneData* self, RE::BSCurrent::Action* value) { self->cellAction = value; }
+extern "C" __declspec(dllexport) void SF_ExtraWaterCurrentZoneData_Delete(RE::ExtraWaterCurrentZoneData* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_ExtraWaterCurrentZoneData_LinearVelocity_Get(RE::ExtraWaterCurrentZoneData* self) { return self->linearVelocity; }
 extern "C" __declspec(dllexport) void SF_ExtraWaterCurrentZoneData_LinearVelocity_Set(RE::ExtraWaterCurrentZoneData* self, RE::NiPoint3 value) { self->linearVelocity = value; }
+extern "C" __declspec(dllexport) RE::ExtraWaterCurrentZoneData* SF_ExtraWaterCurrentZoneData_New() { return SF_NewOnGameHeap<RE::ExtraWaterCurrentZoneData>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraWaterCurrentZoneData_ReferenceToActionMap(RE::ExtraWaterCurrentZoneData* self, SF_Entry_ObjectReference_BSCurrent_Action* buffer, std::int32_t capacity) {
     auto&& container = self->referenceToActionMap;
     std::int32_t total = 0;
@@ -20337,6 +20659,10 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraWaterCurrentZoneData_Refer
 }
 extern "C" __declspec(dllexport) RE::BSCurrent::ActionArray* SF_ExtraWaterData_CurrentArray_Get(RE::ExtraWaterData* self) { return self->currentArray; }
 extern "C" __declspec(dllexport) void SF_ExtraWaterData_CurrentArray_Set(RE::ExtraWaterData* self, RE::BSCurrent::ActionArray* value) { self->currentArray = value; }
+extern "C" __declspec(dllexport) void SF_ExtraWaterData_Delete(RE::ExtraWaterData* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraWaterData* SF_ExtraWaterData_New() { return SF_NewOnGameHeap<RE::ExtraWaterData>(); }
+extern "C" __declspec(dllexport) void SF_ExtraWaterLightRefs_Delete(RE::ExtraWaterLightRefs* self) { SF_DeleteOnGameHeap(self); }
+extern "C" __declspec(dllexport) RE::ExtraWaterLightRefs* SF_ExtraWaterLightRefs_New() { return SF_NewOnGameHeap<RE::ExtraWaterLightRefs>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ExtraWaterLightRefs_Refs(RE::ExtraWaterLightRefs* self, RE::TESObjectREFR ** buffer, std::int32_t capacity) {
     auto&& container = self->refs;
     std::int32_t total = 0;
@@ -20347,10 +20673,16 @@ extern "C" __declspec(dllexport) std::int32_t SF_ExtraWaterLightRefs_Refs(RE::Ex
     return total;
 }
 extern "C" __declspec(dllexport) void SF_ExtraWaterLightRefs_Refs_PushBack(RE::ExtraWaterLightRefs* self, RE::TESObjectREFR * value) { auto& list = self->refs; if (list.empty()) { list.push_front(value); return; } auto last = list.begin(); for (auto next = std::next(last); next != list.end(); ++next) { last = next; } list.insert_after(last, value); }
+extern "C" __declspec(dllexport) void SF_ExtraWeaponAttackSound_Delete(RE::ExtraWeaponAttackSound* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BSSoundHandle* SF_ExtraWeaponAttackSound_Handle_Get(RE::ExtraWeaponAttackSound* self) { return &self->handle; }
+extern "C" __declspec(dllexport) RE::ExtraWeaponAttackSound* SF_ExtraWeaponAttackSound_New() { return SF_NewOnGameHeap<RE::ExtraWeaponAttackSound>(); }
+extern "C" __declspec(dllexport) void SF_ExtraWeaponIdleSound_Delete(RE::ExtraWeaponIdleSound* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::BSSoundHandle* SF_ExtraWeaponIdleSound_Handle_Get(RE::ExtraWeaponIdleSound* self) { return &self->handle; }
+extern "C" __declspec(dllexport) RE::ExtraWeaponIdleSound* SF_ExtraWeaponIdleSound_New() { return SF_NewOnGameHeap<RE::ExtraWeaponIdleSound>(); }
+extern "C" __declspec(dllexport) void SF_MultiBoundMarkerData_Delete(RE::MultiBoundMarkerData* self) { SF_DeleteOnGameHeap(self); }
 extern "C" __declspec(dllexport) RE::NiPoint3 SF_MultiBoundMarkerData_HalfExtents_Get(RE::MultiBoundMarkerData* self) { return self->halfExtents; }
 extern "C" __declspec(dllexport) void SF_MultiBoundMarkerData_HalfExtents_Set(RE::MultiBoundMarkerData* self, RE::NiPoint3 value) { self->halfExtents = value; }
+extern "C" __declspec(dllexport) RE::MultiBoundMarkerData* SF_MultiBoundMarkerData_New() { return SF_NewOnGameHeap<RE::MultiBoundMarkerData>(); }
 extern "C" __declspec(dllexport) bool SF_NonActorMagicTarget_AddTarget(RE::NonActorMagicTarget* self, RE::MagicTarget::AddTargetData& a0) { return self->AddTarget(a0); }
 extern "C" __declspec(dllexport) bool SF_NonActorMagicTarget_CanAddActiveEffect(RE::NonActorMagicTarget* self) { return self->CanAddActiveEffect(); }
 extern "C" __declspec(dllexport) void* SF_NonActorMagicTarget_GetActiveEffectListNative(RE::NonActorMagicTarget* self) { return self->GetActiveEffectListNative(); }
@@ -24176,6 +24508,7 @@ extern "C" __declspec(dllexport) bool SF_WorldSpaceMenu_MessageMatchesMenu(RE::W
 extern "C" __declspec(dllexport) void SF_WorldSpaceMenu_SetTransform(RE::WorldSpaceMenu* self) { self->SetTransform(); }
 extern "C" __declspec(dllexport) void SF_WorldSpaceMenu_SetupMenuNode(RE::WorldSpaceMenu* self) { self->SetupMenuNode(); }
 extern "C" __declspec(dllexport) void SF_WorldSpaceMenu_SetupMenuNodeWithNif(RE::WorldSpaceMenu* self, const char* a0, bool a1) { self->SetupMenuNodeWithNif(a0, a1); }
+extern "C" __declspec(dllexport) RE::ExtraMagicLight* SF_ExtraMagicLight_New() { return SF_NewOnGameHeap<RE::ExtraMagicLight>(); }
 extern "C" __declspec(dllexport) RE::Actor* SF_NonActorMagicCaster_BlameActor_Get(RE::NonActorMagicCaster* self) { return [](const auto& handle) { return handle.get().get(); }(self->blameActor); }
 extern "C" __declspec(dllexport) void SF_NonActorMagicCaster_BlameActor_Set(RE::NonActorMagicCaster* self, RE::Actor* value) { self->blameActor = value != nullptr ? std::remove_cvref_t<decltype(self->blameActor)>(value) : std::remove_cvref_t<decltype(self->blameActor)>(); }
 extern "C" __declspec(dllexport) void SF_NonActorMagicCaster_CastSpellImmediate(RE::NonActorMagicCaster* self, RE::MagicItem* a0, bool a1, RE::TESObjectREFR* a2, float a3, bool a4, float a5, RE::Actor* a6) { self->CastSpellImmediate(a0, a1, a2, a3, a4, a5, a6); }

@@ -9,6 +9,22 @@ public static class ExtraAnimationSequencerBindings
 {
     extension(ExtraAnimationSequencer self)
     {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraAnimationSequencer_Delete(self.Address);
         public BGSAnimationSequencer? Sequencer { get => BGSAnimationSequencer.OrNull(NativeBindings.SF_ExtraAnimationSequencer_Sequencer_Get(self.Address)); set => NativeBindings.SF_ExtraAnimationSequencer_Sequencer_Set(self.Address, value?.Address ?? 0); }
+    }
+
+    extension(ExtraAnimationSequencer)
+    {
+        /// <summary>Allocates RE::ExtraAnimationSequencer on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraAnimationSequencer New() => ExtraAnimationSequencer.FromAddress(NativeBindings.SF_ExtraAnimationSequencer_New());
     }
 }

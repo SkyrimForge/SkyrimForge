@@ -11,5 +11,21 @@ public static class ExtraInfoGeneralTopicBindings
     {
         public ExtraInfoGeneralTopic.Data? GetData() => ExtraInfoGeneralTopic.Data.OrNull(NativeBindings.SF_ExtraInfoGeneralTopic_Data_Get(self.Address));
         public void SetData(ExtraInfoGeneralTopic.Data? value) => NativeBindings.SF_ExtraInfoGeneralTopic_Data_Set(self.Address, value?.Address ?? 0);
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraInfoGeneralTopic_Delete(self.Address);
+    }
+
+    extension(ExtraInfoGeneralTopic)
+    {
+        /// <summary>Allocates RE::ExtraInfoGeneralTopic on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraInfoGeneralTopic New() => ExtraInfoGeneralTopic.FromAddress(NativeBindings.SF_ExtraInfoGeneralTopic_New());
     }
 }

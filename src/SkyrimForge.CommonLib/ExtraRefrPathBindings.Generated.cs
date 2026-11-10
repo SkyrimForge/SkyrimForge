@@ -10,6 +10,12 @@ public static class ExtraRefrPathBindings
     extension(ExtraRefrPath self)
     {
         public float CurrentParameter { get => NativeBindings.SF_ExtraRefrPath_CurrentParameter_Get(self.Address); set => NativeBindings.SF_ExtraRefrPath_CurrentParameter_Set(self.Address, value); }
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraRefrPath_Delete(self.Address);
         public NiPoint3 GoalEuler { get => NativeBindings.SF_ExtraRefrPath_GoalEuler_Get(self.Address); set => NativeBindings.SF_ExtraRefrPath_GoalEuler_Set(self.Address, value); }
         public NiPoint3 GoalPos { get => NativeBindings.SF_ExtraRefrPath_GoalPos_Get(self.Address); set => NativeBindings.SF_ExtraRefrPath_GoalPos_Set(self.Address, value); }
         public NiPoint3 GoalTangent { get => NativeBindings.SF_ExtraRefrPath_GoalTangent_Get(self.Address); set => NativeBindings.SF_ExtraRefrPath_GoalTangent_Set(self.Address, value); }
@@ -19,5 +25,15 @@ public static class ExtraRefrPathBindings
         public NiPoint3 StartPos { get => NativeBindings.SF_ExtraRefrPath_StartPos_Get(self.Address); set => NativeBindings.SF_ExtraRefrPath_StartPos_Set(self.Address, value); }
         public NiPoint3 StartTangent { get => NativeBindings.SF_ExtraRefrPath_StartTangent_Get(self.Address); set => NativeBindings.SF_ExtraRefrPath_StartTangent_Set(self.Address, value); }
         public uint Type { get => NativeBindings.SF_ExtraRefrPath_Type_Get(self.Address); set => NativeBindings.SF_ExtraRefrPath_Type_Set(self.Address, value); }
+    }
+
+    extension(ExtraRefrPath)
+    {
+        /// <summary>Allocates RE::ExtraRefrPath on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraRefrPath New() => ExtraRefrPath.FromAddress(NativeBindings.SF_ExtraRefrPath_New());
     }
 }

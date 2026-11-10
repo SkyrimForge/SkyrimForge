@@ -9,6 +9,22 @@ public static class ExtraSayTopicInfoOnceADayBindings
 {
     extension(ExtraSayTopicInfoOnceADay self)
     {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraSayTopicInfoOnceADay_Delete(self.Address);
         public ReadableGameList<SayOnceTopicInfos> SaidOnceTopicInfos => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraSayTopicInfoOnceADay_SaidOnceTopicInfos(address, ref first, capacity), SayOnceTopicInfos.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraSayTopicInfoOnceADay_SaidOnceTopicInfos)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraSayTopicInfoOnceADay_SaidOnceTopicInfos(address, ref first, capacity), SayOnceTopicInfos.OrNull) };
+    }
+
+    extension(ExtraSayTopicInfoOnceADay)
+    {
+        /// <summary>Allocates RE::ExtraSayTopicInfoOnceADay on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraSayTopicInfoOnceADay New() => ExtraSayTopicInfoOnceADay.FromAddress(NativeBindings.SF_ExtraSayTopicInfoOnceADay_New());
     }
 }

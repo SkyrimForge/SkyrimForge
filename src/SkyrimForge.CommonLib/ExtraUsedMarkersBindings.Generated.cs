@@ -9,6 +9,22 @@ public static class ExtraUsedMarkersBindings
 {
     extension(ExtraUsedMarkers self)
     {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraUsedMarkers_Delete(self.Address);
         public GameList<MarkerUsedData> UsedMarkers => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraUsedMarkers_UsedMarkers(address, ref first, capacity), MarkerUsedData.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraUsedMarkers_UsedMarkers), static (address, value) => NativeBindings.SF_ExtraUsedMarkers_UsedMarkers_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraUsedMarkers_UsedMarkers_Clear(address), static (address, index) => NativeBindings.SF_ExtraUsedMarkers_UsedMarkers_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraUsedMarkers_UsedMarkers(address, ref first, capacity), MarkerUsedData.OrNull) };
+    }
+
+    extension(ExtraUsedMarkers)
+    {
+        /// <summary>Allocates RE::ExtraUsedMarkers on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraUsedMarkers New() => ExtraUsedMarkers.FromAddress(NativeBindings.SF_ExtraUsedMarkers_New());
     }
 }

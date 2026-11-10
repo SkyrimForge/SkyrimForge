@@ -30109,7 +30109,7 @@ public readonly partial struct ExtraAction : IBSExtraData, IEquatable<ExtraActio
     private ExtraAction(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAction.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAction() => address = 0;
 
     internal static ExtraAction FromAddress(nint address) => new ExtraAction(address);
@@ -30150,7 +30150,7 @@ public readonly partial struct ExtraActivateLoopSound : IBSExtraData, IEquatable
     private ExtraActivateLoopSound(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraActivateLoopSound.New(), which allocates one on the game's heap.", error: true)]
     public ExtraActivateLoopSound() => address = 0;
 
     internal static ExtraActivateLoopSound FromAddress(nint address) => new ExtraActivateLoopSound(address);
@@ -30191,7 +30191,7 @@ public readonly partial struct ExtraActivateRef : IBSExtraData, IEquatable<Extra
     private ExtraActivateRef(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraActivateRef.New(), which allocates one on the game's heap.", error: true)]
     public ExtraActivateRef() => address = 0;
 
     internal static ExtraActivateRef FromAddress(nint address) => new ExtraActivateRef(address);
@@ -30232,7 +30232,7 @@ public readonly partial struct ExtraActivateRefChildren : IBSExtraData, IEquatab
     private ExtraActivateRefChildren(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraActivateRefChildren.New(), which allocates one on the game's heap.", error: true)]
     public ExtraActivateRefChildren() => address = 0;
 
     internal static ExtraActivateRefChildren FromAddress(nint address) => new ExtraActivateRefChildren(address);
@@ -30273,7 +30273,7 @@ public readonly partial struct ExtraActorCause : IBSExtraData, IEquatable<ExtraA
     private ExtraActorCause(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraActorCause.New(), which allocates one on the game's heap.", error: true)]
     public ExtraActorCause() => address = 0;
 
     internal static ExtraActorCause FromAddress(nint address) => new ExtraActorCause(address);
@@ -30314,7 +30314,7 @@ public readonly partial struct ExtraAliasInstanceArray : IBSExtraData, IEquatabl
     private ExtraAliasInstanceArray(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAliasInstanceArray.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAliasInstanceArray() => address = 0;
 
     internal static ExtraAliasInstanceArray FromAddress(nint address) => new ExtraAliasInstanceArray(address);
@@ -30355,7 +30355,7 @@ public readonly partial struct ExtraAlphaCutoff : IBSExtraData, IEquatable<Extra
     private ExtraAlphaCutoff(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAlphaCutoff.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAlphaCutoff() => address = 0;
 
     internal static ExtraAlphaCutoff FromAddress(nint address) => new ExtraAlphaCutoff(address);
@@ -30396,7 +30396,7 @@ public readonly partial struct ExtraAmmo : IBSExtraData, IEquatable<ExtraAmmo>
     private ExtraAmmo(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAmmo.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAmmo() => address = 0;
 
     internal static ExtraAmmo FromAddress(nint address) => new ExtraAmmo(address);
@@ -30437,7 +30437,7 @@ public readonly partial struct ExtraAnimGraphManager : IBSExtraData, IEquatable<
     private ExtraAnimGraphManager(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAnimGraphManager.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAnimGraphManager() => address = 0;
 
     internal static ExtraAnimGraphManager FromAddress(nint address) => new ExtraAnimGraphManager(address);
@@ -30478,7 +30478,7 @@ public readonly partial struct ExtraAnimNoteReceiver : IBSExtraData, IEquatable<
     private ExtraAnimNoteReceiver(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAnimNoteReceiver.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAnimNoteReceiver() => address = 0;
 
     internal static ExtraAnimNoteReceiver FromAddress(nint address) => new ExtraAnimNoteReceiver(address);
@@ -30519,7 +30519,7 @@ public readonly partial struct ExtraAnimationSequencer : IBSExtraData, IEquatabl
     private ExtraAnimationSequencer(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAnimationSequencer.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAnimationSequencer() => address = 0;
 
     internal static ExtraAnimationSequencer FromAddress(nint address) => new ExtraAnimationSequencer(address);
@@ -30560,7 +30560,7 @@ public readonly partial struct ExtraAshPileRef : IBSExtraData, IEquatable<ExtraA
     private ExtraAshPileRef(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAshPileRef.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAshPileRef() => address = 0;
 
     internal static ExtraAshPileRef FromAddress(nint address) => new ExtraAshPileRef(address);
@@ -30601,7 +30601,7 @@ public readonly partial struct ExtraAttachRef : IBSExtraData, IEquatable<ExtraAt
     private ExtraAttachRef(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAttachRef.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAttachRef() => address = 0;
 
     internal static ExtraAttachRef FromAddress(nint address) => new ExtraAttachRef(address);
@@ -30642,7 +30642,7 @@ public readonly partial struct ExtraAttachRefChildren : IBSExtraData, IEquatable
     private ExtraAttachRefChildren(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAttachRefChildren.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAttachRefChildren() => address = 0;
 
     internal static ExtraAttachRefChildren FromAddress(nint address) => new ExtraAttachRefChildren(address);
@@ -30683,7 +30683,7 @@ public readonly partial struct ExtraAttachedArrows3D : IBSExtraData, IEquatable<
     private ExtraAttachedArrows3D(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraAttachedArrows3D.New(), which allocates one on the game's heap.", error: true)]
     public ExtraAttachedArrows3D() => address = 0;
 
     internal static ExtraAttachedArrows3D FromAddress(nint address) => new ExtraAttachedArrows3D(address);
@@ -30763,7 +30763,7 @@ public readonly partial struct ExtraBadPosition : IBSExtraData, IEquatable<Extra
     private ExtraBadPosition(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraBadPosition.New(), which allocates one on the game's heap.", error: true)]
     public ExtraBadPosition() => address = 0;
 
     internal static ExtraBadPosition FromAddress(nint address) => new ExtraBadPosition(address);
@@ -30804,7 +30804,7 @@ public readonly partial struct ExtraBiped : IBSExtraData, IEquatable<ExtraBiped>
     private ExtraBiped(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraBiped.New(), which allocates one on the game's heap.", error: true)]
     public ExtraBiped() => address = 0;
 
     internal static ExtraBiped FromAddress(nint address) => new ExtraBiped(address);
@@ -30845,7 +30845,7 @@ public readonly partial struct ExtraCachedScale : IBSExtraData, IEquatable<Extra
     private ExtraCachedScale(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCachedScale.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCachedScale() => address = 0;
 
     internal static ExtraCachedScale FromAddress(nint address) => new ExtraCachedScale(address);
@@ -30886,7 +30886,7 @@ public readonly partial struct ExtraCanTalkToPlayer : IBSExtraData, IEquatable<E
     private ExtraCanTalkToPlayer(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCanTalkToPlayer.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCanTalkToPlayer() => address = 0;
 
     internal static ExtraCanTalkToPlayer FromAddress(nint address) => new ExtraCanTalkToPlayer(address);
@@ -30927,7 +30927,7 @@ public readonly partial struct ExtraCannotWear : IBSExtraData, IEquatable<ExtraC
     private ExtraCannotWear(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCannotWear.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCannotWear() => address = 0;
 
     internal static ExtraCannotWear FromAddress(nint address) => new ExtraCannotWear(address);
@@ -30968,7 +30968,7 @@ public readonly partial struct ExtraCell3D : IBSExtraData, IEquatable<ExtraCell3
     private ExtraCell3D(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCell3D.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCell3D() => address = 0;
 
     internal static ExtraCell3D FromAddress(nint address) => new ExtraCell3D(address);
@@ -31009,7 +31009,7 @@ public readonly partial struct ExtraCellAcousticSpace : IBSExtraData, IEquatable
     private ExtraCellAcousticSpace(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCellAcousticSpace.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCellAcousticSpace() => address = 0;
 
     internal static ExtraCellAcousticSpace FromAddress(nint address) => new ExtraCellAcousticSpace(address);
@@ -31050,7 +31050,7 @@ public readonly partial struct ExtraCellGrassData : IBSExtraData, IEquatable<Ext
     private ExtraCellGrassData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCellGrassData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCellGrassData() => address = 0;
 
     internal static ExtraCellGrassData FromAddress(nint address) => new ExtraCellGrassData(address);
@@ -31091,7 +31091,7 @@ public readonly partial struct ExtraCellImageSpace : IBSExtraData, IEquatable<Ex
     private ExtraCellImageSpace(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCellImageSpace.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCellImageSpace() => address = 0;
 
     internal static ExtraCellImageSpace FromAddress(nint address) => new ExtraCellImageSpace(address);
@@ -31132,7 +31132,7 @@ public readonly partial struct ExtraCellMusicType : IBSExtraData, IEquatable<Ext
     private ExtraCellMusicType(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCellMusicType.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCellMusicType() => address = 0;
 
     internal static ExtraCellMusicType FromAddress(nint address) => new ExtraCellMusicType(address);
@@ -31173,7 +31173,7 @@ public readonly partial struct ExtraCellSkyRegion : IBSExtraData, IEquatable<Ext
     private ExtraCellSkyRegion(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCellSkyRegion.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCellSkyRegion() => address = 0;
 
     internal static ExtraCellSkyRegion FromAddress(nint address) => new ExtraCellSkyRegion(address);
@@ -31214,7 +31214,7 @@ public readonly partial struct ExtraCellWaterEnvMap : IBSExtraData, IEquatable<E
     private ExtraCellWaterEnvMap(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCellWaterEnvMap.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCellWaterEnvMap() => address = 0;
 
     internal static ExtraCellWaterEnvMap FromAddress(nint address) => new ExtraCellWaterEnvMap(address);
@@ -31255,7 +31255,7 @@ public readonly partial struct ExtraCellWaterType : IBSExtraData, IEquatable<Ext
     private ExtraCellWaterType(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCellWaterType.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCellWaterType() => address = 0;
 
     internal static ExtraCellWaterType FromAddress(nint address) => new ExtraCellWaterType(address);
@@ -31296,7 +31296,7 @@ public readonly partial struct ExtraCharge : IBSExtraData, IEquatable<ExtraCharg
     private ExtraCharge(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCharge.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCharge() => address = 0;
 
     internal static ExtraCharge FromAddress(nint address) => new ExtraCharge(address);
@@ -31337,7 +31337,7 @@ public readonly partial struct ExtraCollisionData : IBSExtraData, IEquatable<Ext
     private ExtraCollisionData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCollisionData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCollisionData() => address = 0;
 
     internal static ExtraCollisionData FromAddress(nint address) => new ExtraCollisionData(address);
@@ -31378,7 +31378,7 @@ public readonly partial struct ExtraCombatStyle : IBSExtraData, IEquatable<Extra
     private ExtraCombatStyle(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCombatStyle.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCombatStyle() => address = 0;
 
     internal static ExtraCombatStyle FromAddress(nint address) => new ExtraCombatStyle(address);
@@ -31419,7 +31419,7 @@ public readonly partial struct ExtraContainerChanges : IBSExtraData, IEquatable<
     private ExtraContainerChanges(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraContainerChanges.New(), which allocates one on the game's heap.", error: true)]
     public ExtraContainerChanges() => address = 0;
 
     internal static ExtraContainerChanges FromAddress(nint address) => new ExtraContainerChanges(address);
@@ -31460,7 +31460,7 @@ public readonly partial struct ExtraCount : IBSExtraData, IEquatable<ExtraCount>
     private ExtraCount(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCount.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCount() => address = 0;
 
     internal static ExtraCount FromAddress(nint address) => new ExtraCount(address);
@@ -31501,7 +31501,7 @@ public readonly partial struct ExtraCreatureAwakeSound : IBSExtraData, IEquatabl
     private ExtraCreatureAwakeSound(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCreatureAwakeSound.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCreatureAwakeSound() => address = 0;
 
     internal static ExtraCreatureAwakeSound FromAddress(nint address) => new ExtraCreatureAwakeSound(address);
@@ -31542,7 +31542,7 @@ public readonly partial struct ExtraCreatureMovementSound : IBSExtraData, IEquat
     private ExtraCreatureMovementSound(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraCreatureMovementSound.New(), which allocates one on the game's heap.", error: true)]
     public ExtraCreatureMovementSound() => address = 0;
 
     internal static ExtraCreatureMovementSound FromAddress(nint address) => new ExtraCreatureMovementSound(address);
@@ -31818,7 +31818,7 @@ public readonly partial struct ExtraDecalGroup : IBSExtraData, IEquatable<ExtraD
     private ExtraDecalGroup(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraDecalGroup.New(), which allocates one on the game's heap.", error: true)]
     public ExtraDecalGroup() => address = 0;
 
     internal static ExtraDecalGroup FromAddress(nint address) => new ExtraDecalGroup(address);
@@ -31859,7 +31859,7 @@ public readonly partial struct ExtraDetachTime : IBSExtraData, IEquatable<ExtraD
     private ExtraDetachTime(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraDetachTime.New(), which allocates one on the game's heap.", error: true)]
     public ExtraDetachTime() => address = 0;
 
     internal static ExtraDetachTime FromAddress(nint address) => new ExtraDetachTime(address);
@@ -31900,7 +31900,7 @@ public readonly partial struct ExtraDismemberedLimbs : IBSExtraData, IEquatable<
     private ExtraDismemberedLimbs(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraDismemberedLimbs.New(), which allocates one on the game's heap.", error: true)]
     public ExtraDismemberedLimbs() => address = 0;
 
     internal static ExtraDismemberedLimbs FromAddress(nint address) => new ExtraDismemberedLimbs(address);
@@ -31941,7 +31941,7 @@ public readonly partial struct ExtraDistantData : IBSExtraData, IEquatable<Extra
     private ExtraDistantData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraDistantData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraDistantData() => address = 0;
 
     internal static ExtraDistantData FromAddress(nint address) => new ExtraDistantData(address);
@@ -31982,7 +31982,7 @@ public readonly partial struct ExtraDroppedItemList : IBSExtraData, IEquatable<E
     private ExtraDroppedItemList(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraDroppedItemList.New(), which allocates one on the game's heap.", error: true)]
     public ExtraDroppedItemList() => address = 0;
 
     internal static ExtraDroppedItemList FromAddress(nint address) => new ExtraDroppedItemList(address);
@@ -32023,7 +32023,7 @@ public readonly partial struct ExtraEditorID : IBSExtraData, IEquatable<ExtraEdi
     private ExtraEditorID(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraEditorID.New(), which allocates one on the game's heap.", error: true)]
     public ExtraEditorID() => address = 0;
 
     internal static ExtraEditorID FromAddress(nint address) => new ExtraEditorID(address);
@@ -32064,7 +32064,7 @@ public readonly partial struct ExtraEditorRef3DData : IBSExtraData, IEquatable<E
     private ExtraEditorRef3DData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraEditorRef3DData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraEditorRef3DData() => address = 0;
 
     internal static ExtraEditorRef3DData FromAddress(nint address) => new ExtraEditorRef3DData(address);
@@ -32105,7 +32105,7 @@ public readonly partial struct ExtraEditorRefMoveData : IBSExtraData, IEquatable
     private ExtraEditorRefMoveData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraEditorRefMoveData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraEditorRefMoveData() => address = 0;
 
     internal static ExtraEditorRefMoveData FromAddress(nint address) => new ExtraEditorRefMoveData(address);
@@ -32146,7 +32146,7 @@ public readonly partial struct ExtraEmittanceSource : IBSExtraData, IEquatable<E
     private ExtraEmittanceSource(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraEmittanceSource.New(), which allocates one on the game's heap.", error: true)]
     public ExtraEmittanceSource() => address = 0;
 
     internal static ExtraEmittanceSource FromAddress(nint address) => new ExtraEmittanceSource(address);
@@ -32187,7 +32187,7 @@ public readonly partial struct ExtraEnableStateChildren : IBSExtraData, IEquatab
     private ExtraEnableStateChildren(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraEnableStateChildren.New(), which allocates one on the game's heap.", error: true)]
     public ExtraEnableStateChildren() => address = 0;
 
     internal static ExtraEnableStateChildren FromAddress(nint address) => new ExtraEnableStateChildren(address);
@@ -32228,7 +32228,7 @@ public readonly partial struct ExtraEnableStateParent : IBSExtraData, IEquatable
     private ExtraEnableStateParent(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraEnableStateParent.New(), which allocates one on the game's heap.", error: true)]
     public ExtraEnableStateParent() => address = 0;
 
     internal static ExtraEnableStateParent FromAddress(nint address) => new ExtraEnableStateParent(address);
@@ -32269,7 +32269,7 @@ public readonly partial struct ExtraEnchantment : IBSExtraData, IEquatable<Extra
     private ExtraEnchantment(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraEnchantment.New(), which allocates one on the game's heap.", error: true)]
     public ExtraEnchantment() => address = 0;
 
     internal static ExtraEnchantment FromAddress(nint address) => new ExtraEnchantment(address);
@@ -32310,7 +32310,7 @@ public readonly partial struct ExtraEncounterZone : IBSExtraData, IEquatable<Ext
     private ExtraEncounterZone(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraEncounterZone.New(), which allocates one on the game's heap.", error: true)]
     public ExtraEncounterZone() => address = 0;
 
     internal static ExtraEncounterZone FromAddress(nint address) => new ExtraEncounterZone(address);
@@ -32351,7 +32351,7 @@ public readonly partial struct ExtraFactionChanges : IBSExtraData, IEquatable<Ex
     private ExtraFactionChanges(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraFactionChanges.New(), which allocates one on the game's heap.", error: true)]
     public ExtraFactionChanges() => address = 0;
 
     internal static ExtraFactionChanges FromAddress(nint address) => new ExtraFactionChanges(address);
@@ -32392,7 +32392,7 @@ public readonly partial struct ExtraFavorCost : IBSExtraData, IEquatable<ExtraFa
     private ExtraFavorCost(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraFavorCost.New(), which allocates one on the game's heap.", error: true)]
     public ExtraFavorCost() => address = 0;
 
     internal static ExtraFavorCost FromAddress(nint address) => new ExtraFavorCost(address);
@@ -32433,7 +32433,7 @@ public readonly partial struct ExtraFlags : IBSExtraData, IEquatable<ExtraFlags>
     private ExtraFlags(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraFlags.New(), which allocates one on the game's heap.", error: true)]
     public ExtraFlags() => address = 0;
 
     internal static ExtraFlags FromAddress(nint address) => new ExtraFlags(address);
@@ -32487,7 +32487,7 @@ public readonly partial struct ExtraFollower : IBSExtraData, IEquatable<ExtraFol
     private ExtraFollower(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraFollower.New(), which allocates one on the game's heap.", error: true)]
     public ExtraFollower() => address = 0;
 
     internal static ExtraFollower FromAddress(nint address) => new ExtraFollower(address);
@@ -32605,7 +32605,7 @@ public readonly partial struct ExtraFollowerSwimBreadcrumbs : IBSExtraData, IEqu
     private ExtraFollowerSwimBreadcrumbs(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraFollowerSwimBreadcrumbs.New(), which allocates one on the game's heap.", error: true)]
     public ExtraFollowerSwimBreadcrumbs() => address = 0;
 
     internal static ExtraFollowerSwimBreadcrumbs FromAddress(nint address) => new ExtraFollowerSwimBreadcrumbs(address);
@@ -32646,7 +32646,7 @@ public readonly partial struct ExtraForcedLandingMarker : IBSExtraData, IEquatab
     private ExtraForcedLandingMarker(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraForcedLandingMarker.New(), which allocates one on the game's heap.", error: true)]
     public ExtraForcedLandingMarker() => address = 0;
 
     internal static ExtraForcedLandingMarker FromAddress(nint address) => new ExtraForcedLandingMarker(address);
@@ -32687,7 +32687,7 @@ public readonly partial struct ExtraForcedTarget : IBSExtraData, IEquatable<Extr
     private ExtraForcedTarget(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraForcedTarget.New(), which allocates one on the game's heap.", error: true)]
     public ExtraForcedTarget() => address = 0;
 
     internal static ExtraForcedTarget FromAddress(nint address) => new ExtraForcedTarget(address);
@@ -32728,7 +32728,7 @@ public readonly partial struct ExtraFriendHits : IBSExtraData, IEquatable<ExtraF
     private ExtraFriendHits(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraFriendHits.New(), which allocates one on the game's heap.", error: true)]
     public ExtraFriendHits() => address = 0;
 
     internal static ExtraFriendHits FromAddress(nint address) => new ExtraFriendHits(address);
@@ -32769,7 +32769,7 @@ public readonly partial struct ExtraFromAlias : IBSExtraData, IEquatable<ExtraFr
     private ExtraFromAlias(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraFromAlias.New(), which allocates one on the game's heap.", error: true)]
     public ExtraFromAlias() => address = 0;
 
     internal static ExtraFromAlias FromAddress(nint address) => new ExtraFromAlias(address);
@@ -32810,7 +32810,7 @@ public readonly partial struct ExtraGIDBuffer : IBSExtraData, IEquatable<ExtraGI
     private ExtraGIDBuffer(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraGIDBuffer.New(), which allocates one on the game's heap.", error: true)]
     public ExtraGIDBuffer() => address = 0;
 
     internal static ExtraGIDBuffer FromAddress(nint address) => new ExtraGIDBuffer(address);
@@ -32851,7 +32851,7 @@ public readonly partial struct ExtraGhost : IBSExtraData, IEquatable<ExtraGhost>
     private ExtraGhost(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraGhost.New(), which allocates one on the game's heap.", error: true)]
     public ExtraGhost() => address = 0;
 
     internal static ExtraGhost FromAddress(nint address) => new ExtraGhost(address);
@@ -32892,7 +32892,7 @@ public readonly partial struct ExtraGlobal : IBSExtraData, IEquatable<ExtraGloba
     private ExtraGlobal(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraGlobal.New(), which allocates one on the game's heap.", error: true)]
     public ExtraGlobal() => address = 0;
 
     internal static ExtraGlobal FromAddress(nint address) => new ExtraGlobal(address);
@@ -32933,7 +32933,7 @@ public readonly partial struct ExtraGroupConstraint : IBSExtraData, IEquatable<E
     private ExtraGroupConstraint(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraGroupConstraint.New(), which allocates one on the game's heap.", error: true)]
     public ExtraGroupConstraint() => address = 0;
 
     internal static ExtraGroupConstraint FromAddress(nint address) => new ExtraGroupConstraint(address);
@@ -32974,7 +32974,7 @@ public readonly partial struct ExtraGuardedRefData : IBSExtraData, IEquatable<Ex
     private ExtraGuardedRefData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraGuardedRefData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraGuardedRefData() => address = 0;
 
     internal static ExtraGuardedRefData FromAddress(nint address) => new ExtraGuardedRefData(address);
@@ -33054,7 +33054,7 @@ public readonly partial struct ExtraHasNoRumors : IBSExtraData, IEquatable<Extra
     private ExtraHasNoRumors(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraHasNoRumors.New(), which allocates one on the game's heap.", error: true)]
     public ExtraHasNoRumors() => address = 0;
 
     internal static ExtraHasNoRumors FromAddress(nint address) => new ExtraHasNoRumors(address);
@@ -33095,7 +33095,7 @@ public readonly partial struct ExtraHavok : IBSExtraData, IEquatable<ExtraHavok>
     private ExtraHavok(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraHavok.New(), which allocates one on the game's heap.", error: true)]
     public ExtraHavok() => address = 0;
 
     internal static ExtraHavok FromAddress(nint address) => new ExtraHavok(address);
@@ -33136,7 +33136,7 @@ public readonly partial struct ExtraHeadTrackingWeight : IBSExtraData, IEquatabl
     private ExtraHeadTrackingWeight(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraHeadTrackingWeight.New(), which allocates one on the game's heap.", error: true)]
     public ExtraHeadTrackingWeight() => address = 0;
 
     internal static ExtraHeadTrackingWeight FromAddress(nint address) => new ExtraHeadTrackingWeight(address);
@@ -33177,7 +33177,7 @@ public readonly partial struct ExtraHeadingTarget : IBSExtraData, IEquatable<Ext
     private ExtraHeadingTarget(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraHeadingTarget.New(), which allocates one on the game's heap.", error: true)]
     public ExtraHeadingTarget() => address = 0;
 
     internal static ExtraHeadingTarget FromAddress(nint address) => new ExtraHeadingTarget(address);
@@ -33218,7 +33218,7 @@ public readonly partial struct ExtraHealth : IBSExtraData, IEquatable<ExtraHealt
     private ExtraHealth(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraHealth.New(), which allocates one on the game's heap.", error: true)]
     public ExtraHealth() => address = 0;
 
     internal static ExtraHealth FromAddress(nint address) => new ExtraHealth(address);
@@ -33259,7 +33259,7 @@ public readonly partial struct ExtraHealthPerc : IBSExtraData, IEquatable<ExtraH
     private ExtraHealthPerc(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraHealthPerc.New(), which allocates one on the game's heap.", error: true)]
     public ExtraHealthPerc() => address = 0;
 
     internal static ExtraHealthPerc FromAddress(nint address) => new ExtraHealthPerc(address);
@@ -33300,7 +33300,7 @@ public readonly partial struct ExtraHorse : IBSExtraData, IEquatable<ExtraHorse>
     private ExtraHorse(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraHorse.New(), which allocates one on the game's heap.", error: true)]
     public ExtraHorse() => address = 0;
 
     internal static ExtraHorse FromAddress(nint address) => new ExtraHorse(address);
@@ -33341,7 +33341,7 @@ public readonly partial struct ExtraHotkey : IBSExtraData, IEquatable<ExtraHotke
     private ExtraHotkey(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraHotkey.New(), which allocates one on the game's heap.", error: true)]
     public ExtraHotkey() => address = 0;
 
     internal static ExtraHotkey FromAddress(nint address) => new ExtraHotkey(address);
@@ -33397,7 +33397,7 @@ public readonly partial struct ExtraIgnoredBySandbox : IBSExtraData, IEquatable<
     private ExtraIgnoredBySandbox(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraIgnoredBySandbox.New(), which allocates one on the game's heap.", error: true)]
     public ExtraIgnoredBySandbox() => address = 0;
 
     internal static ExtraIgnoredBySandbox FromAddress(nint address) => new ExtraIgnoredBySandbox(address);
@@ -33438,7 +33438,7 @@ public readonly partial struct ExtraInfoGeneralTopic : IBSExtraData, IEquatable<
     private ExtraInfoGeneralTopic(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraInfoGeneralTopic.New(), which allocates one on the game's heap.", error: true)]
     public ExtraInfoGeneralTopic() => address = 0;
 
     internal static ExtraInfoGeneralTopic FromAddress(nint address) => new ExtraInfoGeneralTopic(address);
@@ -33518,7 +33518,7 @@ public readonly partial struct ExtraInteraction : IBSExtraData, IEquatable<Extra
     private ExtraInteraction(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraInteraction.New(), which allocates one on the game's heap.", error: true)]
     public ExtraInteraction() => address = 0;
 
     internal static ExtraInteraction FromAddress(nint address) => new ExtraInteraction(address);
@@ -33559,7 +33559,7 @@ public readonly partial struct ExtraItemDropper : IBSExtraData, IEquatable<Extra
     private ExtraItemDropper(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraItemDropper.New(), which allocates one on the game's heap.", error: true)]
     public ExtraItemDropper() => address = 0;
 
     internal static ExtraItemDropper FromAddress(nint address) => new ExtraItemDropper(address);
@@ -33600,7 +33600,7 @@ public readonly partial struct ExtraLargeRefOwnerCells : IBSExtraData, IEquatabl
     private ExtraLargeRefOwnerCells(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLargeRefOwnerCells.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLargeRefOwnerCells() => address = 0;
 
     internal static ExtraLargeRefOwnerCells FromAddress(nint address) => new ExtraLargeRefOwnerCells(address);
@@ -33641,7 +33641,7 @@ public readonly partial struct ExtraLastFinishedSequence : IBSExtraData, IEquata
     private ExtraLastFinishedSequence(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLastFinishedSequence.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLastFinishedSequence() => address = 0;
 
     internal static ExtraLastFinishedSequence FromAddress(nint address) => new ExtraLastFinishedSequence(address);
@@ -33682,7 +33682,7 @@ public readonly partial struct ExtraLevCreaModifier : IBSExtraData, IEquatable<E
     private ExtraLevCreaModifier(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLevCreaModifier.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLevCreaModifier() => address = 0;
 
     internal static ExtraLevCreaModifier FromAddress(nint address) => new ExtraLevCreaModifier(address);
@@ -33723,7 +33723,7 @@ public readonly partial struct ExtraLeveledCreature : IBSExtraData, IEquatable<E
     private ExtraLeveledCreature(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLeveledCreature.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLeveledCreature() => address = 0;
 
     internal static ExtraLeveledCreature FromAddress(nint address) => new ExtraLeveledCreature(address);
@@ -33764,7 +33764,7 @@ public readonly partial struct ExtraLeveledItem : IBSExtraData, IEquatable<Extra
     private ExtraLeveledItem(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLeveledItem.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLeveledItem() => address = 0;
 
     internal static ExtraLeveledItem FromAddress(nint address) => new ExtraLeveledItem(address);
@@ -33805,7 +33805,7 @@ public readonly partial struct ExtraLeveledItemBase : IBSExtraData, IEquatable<E
     private ExtraLeveledItemBase(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLeveledItemBase.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLeveledItemBase() => address = 0;
 
     internal static ExtraLeveledItemBase FromAddress(nint address) => new ExtraLeveledItemBase(address);
@@ -33846,7 +33846,7 @@ public readonly partial struct ExtraLight : IExtraLight, IEquatable<ExtraLight>
     private ExtraLight(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLight.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLight() => address = 0;
 
     internal static ExtraLight FromAddress(nint address) => new ExtraLight(address);
@@ -33887,7 +33887,7 @@ public readonly partial struct ExtraLightData : IBSExtraData, IEquatable<ExtraLi
     private ExtraLightData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLightData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLightData() => address = 0;
 
     internal static ExtraLightData FromAddress(nint address) => new ExtraLightData(address);
@@ -33966,7 +33966,7 @@ public readonly partial struct ExtraLinkedRef : IBSExtraData, IEquatable<ExtraLi
     private ExtraLinkedRef(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLinkedRef.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLinkedRef() => address = 0;
 
     internal static ExtraLinkedRef FromAddress(nint address) => new ExtraLinkedRef(address);
@@ -34046,7 +34046,7 @@ public readonly partial struct ExtraLinkedRefChildren : IBSExtraData, IEquatable
     private ExtraLinkedRefChildren(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLinkedRefChildren.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLinkedRefChildren() => address = 0;
 
     internal static ExtraLinkedRefChildren FromAddress(nint address) => new ExtraLinkedRefChildren(address);
@@ -34128,7 +34128,7 @@ public readonly partial struct ExtraLitWaterRefs : IBSExtraData, IEquatable<Extr
     private ExtraLitWaterRefs(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLitWaterRefs.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLitWaterRefs() => address = 0;
 
     internal static ExtraLitWaterRefs FromAddress(nint address) => new ExtraLitWaterRefs(address);
@@ -34169,7 +34169,7 @@ public readonly partial struct ExtraLocation : IBSExtraData, IEquatable<ExtraLoc
     private ExtraLocation(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLocation.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLocation() => address = 0;
 
     internal static ExtraLocation FromAddress(nint address) => new ExtraLocation(address);
@@ -34210,7 +34210,7 @@ public readonly partial struct ExtraLocationRefType : IBSExtraData, IEquatable<E
     private ExtraLocationRefType(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLocationRefType.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLocationRefType() => address = 0;
 
     internal static ExtraLocationRefType FromAddress(nint address) => new ExtraLocationRefType(address);
@@ -34251,7 +34251,7 @@ public readonly partial struct ExtraLock : IBSExtraData, IEquatable<ExtraLock>
     private ExtraLock(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLock.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLock() => address = 0;
 
     internal static ExtraLock FromAddress(nint address) => new ExtraLock(address);
@@ -34292,7 +34292,7 @@ public readonly partial struct ExtraLockList : IBSExtraData, IEquatable<ExtraLoc
     private ExtraLockList(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraLockList.New(), which allocates one on the game's heap.", error: true)]
     public ExtraLockList() => address = 0;
 
     internal static ExtraLockList FromAddress(nint address) => new ExtraLockList(address);
@@ -34374,7 +34374,7 @@ public readonly partial struct ExtraMagicLight : IExtraLight, IEquatable<ExtraMa
     private ExtraMagicLight(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraMagicLight.New(), which allocates one on the game's heap.", error: true)]
     public ExtraMagicLight() => address = 0;
 
     internal static ExtraMagicLight FromAddress(nint address) => new ExtraMagicLight(address);
@@ -34418,7 +34418,7 @@ public readonly partial struct ExtraMapMarker : IBSExtraData, IEquatable<ExtraMa
     private ExtraMapMarker(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraMapMarker.New(), which allocates one on the game's heap.", error: true)]
     public ExtraMapMarker() => address = 0;
 
     internal static ExtraMapMarker FromAddress(nint address) => new ExtraMapMarker(address);
@@ -34459,7 +34459,7 @@ public readonly partial struct ExtraMissingLinkedRefIDs : IBSExtraData, IEquatab
     private ExtraMissingLinkedRefIDs(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraMissingLinkedRefIDs.New(), which allocates one on the game's heap.", error: true)]
     public ExtraMissingLinkedRefIDs() => address = 0;
 
     internal static ExtraMissingLinkedRefIDs FromAddress(nint address) => new ExtraMissingLinkedRefIDs(address);
@@ -34619,7 +34619,7 @@ public readonly partial struct ExtraMissingRefIDs : IBSExtraData, IEquatable<Ext
     private ExtraMissingRefIDs(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraMissingRefIDs.New(), which allocates one on the game's heap.", error: true)]
     public ExtraMissingRefIDs() => address = 0;
 
     internal static ExtraMissingRefIDs FromAddress(nint address) => new ExtraMissingRefIDs(address);
@@ -34660,7 +34660,7 @@ public readonly partial struct ExtraModelSwap : IBSExtraData, IEquatable<ExtraMo
     private ExtraModelSwap(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraModelSwap.New(), which allocates one on the game's heap.", error: true)]
     public ExtraModelSwap() => address = 0;
 
     internal static ExtraModelSwap FromAddress(nint address) => new ExtraModelSwap(address);
@@ -34701,7 +34701,7 @@ public readonly partial struct ExtraMultiBound : IBSExtraData, IEquatable<ExtraM
     private ExtraMultiBound(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraMultiBound.New(), which allocates one on the game's heap.", error: true)]
     public ExtraMultiBound() => address = 0;
 
     internal static ExtraMultiBound FromAddress(nint address) => new ExtraMultiBound(address);
@@ -34742,7 +34742,7 @@ public readonly partial struct ExtraMultiBoundRef : IBSExtraData, IEquatable<Ext
     private ExtraMultiBoundRef(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraMultiBoundRef.New(), which allocates one on the game's heap.", error: true)]
     public ExtraMultiBoundRef() => address = 0;
 
     internal static ExtraMultiBoundRef FromAddress(nint address) => new ExtraMultiBoundRef(address);
@@ -34783,7 +34783,7 @@ public readonly partial struct ExtraNavMeshPortal : IBSExtraData, IEquatable<Ext
     private ExtraNavMeshPortal(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraNavMeshPortal.New(), which allocates one on the game's heap.", error: true)]
     public ExtraNavMeshPortal() => address = 0;
 
     internal static ExtraNavMeshPortal FromAddress(nint address) => new ExtraNavMeshPortal(address);
@@ -34824,7 +34824,7 @@ public readonly partial struct ExtraNorthRotation : IBSExtraData, IEquatable<Ext
     private ExtraNorthRotation(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraNorthRotation.New(), which allocates one on the game's heap.", error: true)]
     public ExtraNorthRotation() => address = 0;
 
     internal static ExtraNorthRotation FromAddress(nint address) => new ExtraNorthRotation(address);
@@ -34865,7 +34865,7 @@ public readonly partial struct ExtraObjectHealth : IBSExtraData, IEquatable<Extr
     private ExtraObjectHealth(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraObjectHealth.New(), which allocates one on the game's heap.", error: true)]
     public ExtraObjectHealth() => address = 0;
 
     internal static ExtraObjectHealth FromAddress(nint address) => new ExtraObjectHealth(address);
@@ -34906,7 +34906,7 @@ public readonly partial struct ExtraOcclusionPlaneRefData : IBSExtraData, IEquat
     private ExtraOcclusionPlaneRefData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraOcclusionPlaneRefData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraOcclusionPlaneRefData() => address = 0;
 
     internal static ExtraOcclusionPlaneRefData FromAddress(nint address) => new ExtraOcclusionPlaneRefData(address);
@@ -34947,7 +34947,7 @@ public readonly partial struct ExtraOcclusionShape : IBSExtraData, IEquatable<Ex
     private ExtraOcclusionShape(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraOcclusionShape.New(), which allocates one on the game's heap.", error: true)]
     public ExtraOcclusionShape() => address = 0;
 
     internal static ExtraOcclusionShape FromAddress(nint address) => new ExtraOcclusionShape(address);
@@ -34988,7 +34988,7 @@ public readonly partial struct ExtraOpenCloseActivateRef : IBSExtraData, IEquata
     private ExtraOpenCloseActivateRef(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraOpenCloseActivateRef.New(), which allocates one on the game's heap.", error: true)]
     public ExtraOpenCloseActivateRef() => address = 0;
 
     internal static ExtraOpenCloseActivateRef FromAddress(nint address) => new ExtraOpenCloseActivateRef(address);
@@ -35029,7 +35029,7 @@ public readonly partial struct ExtraOriginalReference : IBSExtraData, IEquatable
     private ExtraOriginalReference(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraOriginalReference.New(), which allocates one on the game's heap.", error: true)]
     public ExtraOriginalReference() => address = 0;
 
     internal static ExtraOriginalReference FromAddress(nint address) => new ExtraOriginalReference(address);
@@ -35070,7 +35070,7 @@ public readonly partial struct ExtraOutfitItem : IBSExtraData, IEquatable<ExtraO
     private ExtraOutfitItem(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraOutfitItem.New(), which allocates one on the game's heap.", error: true)]
     public ExtraOutfitItem() => address = 0;
 
     internal static ExtraOutfitItem FromAddress(nint address) => new ExtraOutfitItem(address);
@@ -35111,7 +35111,7 @@ public readonly partial struct ExtraOwnership : IBSExtraData, IEquatable<ExtraOw
     private ExtraOwnership(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraOwnership.New(), which allocates one on the game's heap.", error: true)]
     public ExtraOwnership() => address = 0;
 
     internal static ExtraOwnership FromAddress(nint address) => new ExtraOwnership(address);
@@ -35152,7 +35152,7 @@ public readonly partial struct ExtraPackage : IBSExtraData, IEquatable<ExtraPack
     private ExtraPackage(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPackage.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPackage() => address = 0;
 
     internal static ExtraPackage FromAddress(nint address) => new ExtraPackage(address);
@@ -35193,7 +35193,7 @@ public readonly partial struct ExtraPackageData : IBSExtraData, IEquatable<Extra
     private ExtraPackageData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPackageData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPackageData() => address = 0;
 
     internal static ExtraPackageData FromAddress(nint address) => new ExtraPackageData(address);
@@ -35234,7 +35234,7 @@ public readonly partial struct ExtraPackageStartLocation : IBSExtraData, IEquata
     private ExtraPackageStartLocation(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPackageStartLocation.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPackageStartLocation() => address = 0;
 
     internal static ExtraPackageStartLocation FromAddress(nint address) => new ExtraPackageStartLocation(address);
@@ -35275,7 +35275,7 @@ public readonly partial struct ExtraPatrolRefData : IBSExtraData, IEquatable<Ext
     private ExtraPatrolRefData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPatrolRefData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPatrolRefData() => address = 0;
 
     internal static ExtraPatrolRefData FromAddress(nint address) => new ExtraPatrolRefData(address);
@@ -35316,7 +35316,7 @@ public readonly partial struct ExtraPatrolRefInUseData : IBSExtraData, IEquatabl
     private ExtraPatrolRefInUseData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPatrolRefInUseData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPatrolRefInUseData() => address = 0;
 
     internal static ExtraPatrolRefInUseData FromAddress(nint address) => new ExtraPatrolRefInUseData(address);
@@ -35357,7 +35357,7 @@ public readonly partial struct ExtraPersistentCell : IBSExtraData, IEquatable<Ex
     private ExtraPersistentCell(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPersistentCell.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPersistentCell() => address = 0;
 
     internal static ExtraPersistentCell FromAddress(nint address) => new ExtraPersistentCell(address);
@@ -35398,7 +35398,7 @@ public readonly partial struct ExtraPlayerCrimeList : IBSExtraData, IEquatable<E
     private ExtraPlayerCrimeList(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPlayerCrimeList.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPlayerCrimeList() => address = 0;
 
     internal static ExtraPlayerCrimeList FromAddress(nint address) => new ExtraPlayerCrimeList(address);
@@ -35439,7 +35439,7 @@ public readonly partial struct ExtraPoison : IBSExtraData, IEquatable<ExtraPoiso
     private ExtraPoison(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPoison.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPoison() => address = 0;
 
     internal static ExtraPoison FromAddress(nint address) => new ExtraPoison(address);
@@ -35480,7 +35480,7 @@ public readonly partial struct ExtraPortal : IBSExtraData, IEquatable<ExtraPorta
     private ExtraPortal(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPortal.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPortal() => address = 0;
 
     internal static ExtraPortal FromAddress(nint address) => new ExtraPortal(address);
@@ -35521,7 +35521,7 @@ public readonly partial struct ExtraPortalRefData : IBSExtraData, IEquatable<Ext
     private ExtraPortalRefData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPortalRefData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPortalRefData() => address = 0;
 
     internal static ExtraPortalRefData FromAddress(nint address) => new ExtraPortalRefData(address);
@@ -35562,7 +35562,7 @@ public readonly partial struct ExtraPrimitive : IBSExtraData, IEquatable<ExtraPr
     private ExtraPrimitive(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPrimitive.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPrimitive() => address = 0;
 
     internal static ExtraPrimitive FromAddress(nint address) => new ExtraPrimitive(address);
@@ -35603,7 +35603,7 @@ public readonly partial struct ExtraProcessMiddleLow : IBSExtraData, IEquatable<
     private ExtraProcessMiddleLow(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraProcessMiddleLow.New(), which allocates one on the game's heap.", error: true)]
     public ExtraProcessMiddleLow() => address = 0;
 
     internal static ExtraProcessMiddleLow FromAddress(nint address) => new ExtraProcessMiddleLow(address);
@@ -35644,7 +35644,7 @@ public readonly partial struct ExtraPromotedRef : IBSExtraData, IEquatable<Extra
     private ExtraPromotedRef(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraPromotedRef.New(), which allocates one on the game's heap.", error: true)]
     public ExtraPromotedRef() => address = 0;
 
     internal static ExtraPromotedRef FromAddress(nint address) => new ExtraPromotedRef(address);
@@ -35685,7 +35685,7 @@ public readonly partial struct ExtraRaceData : IBSExtraData, IEquatable<ExtraRac
     private ExtraRaceData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRaceData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRaceData() => address = 0;
 
     internal static ExtraRaceData FromAddress(nint address) => new ExtraRaceData(address);
@@ -35726,7 +35726,7 @@ public readonly partial struct ExtraRadius : IBSExtraData, IEquatable<ExtraRadiu
     private ExtraRadius(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRadius.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRadius() => address = 0;
 
     internal static ExtraRadius FromAddress(nint address) => new ExtraRadius(address);
@@ -35767,7 +35767,7 @@ public readonly partial struct ExtraRagDollData : IBSExtraData, IEquatable<Extra
     private ExtraRagDollData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRagDollData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRagDollData() => address = 0;
 
     internal static ExtraRagDollData FromAddress(nint address) => new ExtraRagDollData(address);
@@ -35808,7 +35808,7 @@ public readonly partial struct ExtraRandomTeleportMarker : IBSExtraData, IEquata
     private ExtraRandomTeleportMarker(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRandomTeleportMarker.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRandomTeleportMarker() => address = 0;
 
     internal static ExtraRandomTeleportMarker FromAddress(nint address) => new ExtraRandomTeleportMarker(address);
@@ -35849,7 +35849,7 @@ public readonly partial struct ExtraRank : IBSExtraData, IEquatable<ExtraRank>
     private ExtraRank(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRank.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRank() => address = 0;
 
     internal static ExtraRank FromAddress(nint address) => new ExtraRank(address);
@@ -35890,7 +35890,7 @@ public readonly partial struct ExtraReferenceHandle : IBSExtraData, IEquatable<E
     private ExtraReferenceHandle(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraReferenceHandle.New(), which allocates one on the game's heap.", error: true)]
     public ExtraReferenceHandle() => address = 0;
 
     internal static ExtraReferenceHandle FromAddress(nint address) => new ExtraReferenceHandle(address);
@@ -35931,7 +35931,7 @@ public readonly partial struct ExtraReflectedRefs : IBSExtraData, IEquatable<Ext
     private ExtraReflectedRefs(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraReflectedRefs.New(), which allocates one on the game's heap.", error: true)]
     public ExtraReflectedRefs() => address = 0;
 
     internal static ExtraReflectedRefs FromAddress(nint address) => new ExtraReflectedRefs(address);
@@ -35972,7 +35972,7 @@ public readonly partial struct ExtraReflectorRefs : IBSExtraData, IEquatable<Ext
     private ExtraReflectorRefs(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraReflectorRefs.New(), which allocates one on the game's heap.", error: true)]
     public ExtraReflectorRefs() => address = 0;
 
     internal static ExtraReflectorRefs FromAddress(nint address) => new ExtraReflectorRefs(address);
@@ -36013,7 +36013,7 @@ public readonly partial struct ExtraRefrPath : IBSExtraData, IEquatable<ExtraRef
     private ExtraRefrPath(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRefrPath.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRefrPath() => address = 0;
 
     internal static ExtraRefrPath FromAddress(nint address) => new ExtraRefrPath(address);
@@ -36054,7 +36054,7 @@ public readonly partial struct ExtraRefractionProperty : IBSExtraData, IEquatabl
     private ExtraRefractionProperty(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRefractionProperty.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRefractionProperty() => address = 0;
 
     internal static ExtraRefractionProperty FromAddress(nint address) => new ExtraRefractionProperty(address);
@@ -36095,7 +36095,7 @@ public readonly partial struct ExtraRegionList : IBSExtraData, IEquatable<ExtraR
     private ExtraRegionList(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRegionList.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRegionList() => address = 0;
 
     internal static ExtraRegionList FromAddress(nint address) => new ExtraRegionList(address);
@@ -36136,7 +36136,7 @@ public readonly partial struct ExtraReservedMarkers : IBSExtraData, IEquatable<E
     private ExtraReservedMarkers(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraReservedMarkers.New(), which allocates one on the game's heap.", error: true)]
     public ExtraReservedMarkers() => address = 0;
 
     internal static ExtraReservedMarkers FromAddress(nint address) => new ExtraReservedMarkers(address);
@@ -36177,7 +36177,7 @@ public readonly partial struct ExtraResourcesPreload : IBSExtraData, IEquatable<
     private ExtraResourcesPreload(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraResourcesPreload.New(), which allocates one on the game's heap.", error: true)]
     public ExtraResourcesPreload() => address = 0;
 
     internal static ExtraResourcesPreload FromAddress(nint address) => new ExtraResourcesPreload(address);
@@ -36218,7 +36218,7 @@ public readonly partial struct ExtraRoom : IBSExtraData, IEquatable<ExtraRoom>
     private ExtraRoom(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRoom.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRoom() => address = 0;
 
     internal static ExtraRoom FromAddress(nint address) => new ExtraRoom(address);
@@ -36259,7 +36259,7 @@ public readonly partial struct ExtraRoomRefData : IBSExtraData, IEquatable<Extra
     private ExtraRoomRefData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRoomRefData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRoomRefData() => address = 0;
 
     internal static ExtraRoomRefData FromAddress(nint address) => new ExtraRoomRefData(address);
@@ -36300,7 +36300,7 @@ public readonly partial struct ExtraRunOncePacks : IBSExtraData, IEquatable<Extr
     private ExtraRunOncePacks(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraRunOncePacks.New(), which allocates one on the game's heap.", error: true)]
     public ExtraRunOncePacks() => address = 0;
 
     internal static ExtraRunOncePacks FromAddress(nint address) => new ExtraRunOncePacks(address);
@@ -36341,7 +36341,7 @@ public readonly partial struct ExtraSavedAnimation : IBSExtraData, IEquatable<Ex
     private ExtraSavedAnimation(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSavedAnimation.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSavedAnimation() => address = 0;
 
     internal static ExtraSavedAnimation FromAddress(nint address) => new ExtraSavedAnimation(address);
@@ -36382,7 +36382,7 @@ public readonly partial struct ExtraSavedHavokData : IBSExtraData, IEquatable<Ex
     private ExtraSavedHavokData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSavedHavokData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSavedHavokData() => address = 0;
 
     internal static ExtraSavedHavokData FromAddress(nint address) => new ExtraSavedHavokData(address);
@@ -36423,7 +36423,7 @@ public readonly partial struct ExtraSayToTopicInfo : IBSExtraData, IEquatable<Ex
     private ExtraSayToTopicInfo(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSayToTopicInfo.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSayToTopicInfo() => address = 0;
 
     internal static ExtraSayToTopicInfo FromAddress(nint address) => new ExtraSayToTopicInfo(address);
@@ -36464,7 +36464,7 @@ public readonly partial struct ExtraSayTopicInfoOnceADay : IBSExtraData, IEquata
     private ExtraSayTopicInfoOnceADay(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSayTopicInfoOnceADay.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSayTopicInfoOnceADay() => address = 0;
 
     internal static ExtraSayTopicInfoOnceADay FromAddress(nint address) => new ExtraSayTopicInfoOnceADay(address);
@@ -36505,7 +36505,7 @@ public readonly partial struct ExtraScale : IBSExtraData, IEquatable<ExtraScale>
     private ExtraScale(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraScale.New(), which allocates one on the game's heap.", error: true)]
     public ExtraScale() => address = 0;
 
     internal static ExtraScale FromAddress(nint address) => new ExtraScale(address);
@@ -36546,7 +36546,7 @@ public readonly partial struct ExtraSceneData : IBSExtraData, IEquatable<ExtraSc
     private ExtraSceneData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSceneData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSceneData() => address = 0;
 
     internal static ExtraSceneData FromAddress(nint address) => new ExtraSceneData(address);
@@ -36587,7 +36587,7 @@ public readonly partial struct ExtraScriptedAnimDependence : IBSExtraData, IEqua
     private ExtraScriptedAnimDependence(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraScriptedAnimDependence.New(), which allocates one on the game's heap.", error: true)]
     public ExtraScriptedAnimDependence() => address = 0;
 
     internal static ExtraScriptedAnimDependence FromAddress(nint address) => new ExtraScriptedAnimDependence(address);
@@ -36628,7 +36628,7 @@ public readonly partial struct ExtraSeenData : IBSExtraData, IEquatable<ExtraSee
     private ExtraSeenData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSeenData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSeenData() => address = 0;
 
     internal static ExtraSeenData FromAddress(nint address) => new ExtraSeenData(address);
@@ -36669,7 +36669,7 @@ public readonly partial struct ExtraShouldWear : IBSExtraData, IEquatable<ExtraS
     private ExtraShouldWear(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraShouldWear.New(), which allocates one on the game's heap.", error: true)]
     public ExtraShouldWear() => address = 0;
 
     internal static ExtraShouldWear FromAddress(nint address) => new ExtraShouldWear(address);
@@ -36710,7 +36710,7 @@ public readonly partial struct ExtraSoul : IBSExtraData, IEquatable<ExtraSoul>
     private ExtraSoul(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSoul.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSoul() => address = 0;
 
     internal static ExtraSoul FromAddress(nint address) => new ExtraSoul(address);
@@ -36751,7 +36751,7 @@ public readonly partial struct ExtraSound : IBSExtraData, IEquatable<ExtraSound>
     private ExtraSound(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSound.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSound() => address = 0;
 
     internal static ExtraSound FromAddress(nint address) => new ExtraSound(address);
@@ -36792,7 +36792,7 @@ public readonly partial struct ExtraSpawnContainer : IBSExtraData, IEquatable<Ex
     private ExtraSpawnContainer(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraSpawnContainer.New(), which allocates one on the game's heap.", error: true)]
     public ExtraSpawnContainer() => address = 0;
 
     internal static ExtraSpawnContainer FromAddress(nint address) => new ExtraSpawnContainer(address);
@@ -36833,7 +36833,7 @@ public readonly partial struct ExtraStartingPosition : IBSExtraData, IEquatable<
     private ExtraStartingPosition(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraStartingPosition.New(), which allocates one on the game's heap.", error: true)]
     public ExtraStartingPosition() => address = 0;
 
     internal static ExtraStartingPosition FromAddress(nint address) => new ExtraStartingPosition(address);
@@ -36874,7 +36874,7 @@ public readonly partial struct ExtraStartingWorldOrCell : IBSExtraData, IEquatab
     private ExtraStartingWorldOrCell(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraStartingWorldOrCell.New(), which allocates one on the game's heap.", error: true)]
     public ExtraStartingWorldOrCell() => address = 0;
 
     internal static ExtraStartingWorldOrCell FromAddress(nint address) => new ExtraStartingWorldOrCell(address);
@@ -36915,7 +36915,7 @@ public readonly partial struct ExtraTeleport : IBSExtraData, IEquatable<ExtraTel
     private ExtraTeleport(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraTeleport.New(), which allocates one on the game's heap.", error: true)]
     public ExtraTeleport() => address = 0;
 
     internal static ExtraTeleport FromAddress(nint address) => new ExtraTeleport(address);
@@ -36956,7 +36956,7 @@ public readonly partial struct ExtraTeleportName : IBSExtraData, IEquatable<Extr
     private ExtraTeleportName(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraTeleportName.New(), which allocates one on the game's heap.", error: true)]
     public ExtraTeleportName() => address = 0;
 
     internal static ExtraTeleportName FromAddress(nint address) => new ExtraTeleportName(address);
@@ -36997,7 +36997,7 @@ public readonly partial struct ExtraTerminalState : IBSExtraData, IEquatable<Ext
     private ExtraTerminalState(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraTerminalState.New(), which allocates one on the game's heap.", error: true)]
     public ExtraTerminalState() => address = 0;
 
     internal static ExtraTerminalState FromAddress(nint address) => new ExtraTerminalState(address);
@@ -37038,7 +37038,7 @@ public readonly partial struct ExtraTextDisplayData : IBSExtraData, IEquatable<E
     private ExtraTextDisplayData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraTextDisplayData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraTextDisplayData() => address = 0;
 
     internal static ExtraTextDisplayData FromAddress(nint address) => new ExtraTextDisplayData(address);
@@ -37087,7 +37087,7 @@ public readonly partial struct ExtraTimeLeft : IBSExtraData, IEquatable<ExtraTim
     private ExtraTimeLeft(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraTimeLeft.New(), which allocates one on the game's heap.", error: true)]
     public ExtraTimeLeft() => address = 0;
 
     internal static ExtraTimeLeft FromAddress(nint address) => new ExtraTimeLeft(address);
@@ -37128,7 +37128,7 @@ public readonly partial struct ExtraTresPassPackage : IBSExtraData, IEquatable<E
     private ExtraTresPassPackage(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraTresPassPackage.New(), which allocates one on the game's heap.", error: true)]
     public ExtraTresPassPackage() => address = 0;
 
     internal static ExtraTresPassPackage FromAddress(nint address) => new ExtraTresPassPackage(address);
@@ -37169,7 +37169,7 @@ public readonly partial struct ExtraUniqueID : IBSExtraData, IEquatable<ExtraUni
     private ExtraUniqueID(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraUniqueID.New(), which allocates one on the game's heap.", error: true)]
     public ExtraUniqueID() => address = 0;
 
     internal static ExtraUniqueID FromAddress(nint address) => new ExtraUniqueID(address);
@@ -37210,7 +37210,7 @@ public readonly partial struct ExtraUsedMarkers : IBSExtraData, IEquatable<Extra
     private ExtraUsedMarkers(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraUsedMarkers.New(), which allocates one on the game's heap.", error: true)]
     public ExtraUsedMarkers() => address = 0;
 
     internal static ExtraUsedMarkers FromAddress(nint address) => new ExtraUsedMarkers(address);
@@ -37251,7 +37251,7 @@ public readonly partial struct ExtraWaterCurrentZoneData : IBSExtraData, IEquata
     private ExtraWaterCurrentZoneData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraWaterCurrentZoneData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraWaterCurrentZoneData() => address = 0;
 
     internal static ExtraWaterCurrentZoneData FromAddress(nint address) => new ExtraWaterCurrentZoneData(address);
@@ -37292,7 +37292,7 @@ public readonly partial struct ExtraWaterData : IBSExtraData, IEquatable<ExtraWa
     private ExtraWaterData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraWaterData.New(), which allocates one on the game's heap.", error: true)]
     public ExtraWaterData() => address = 0;
 
     internal static ExtraWaterData FromAddress(nint address) => new ExtraWaterData(address);
@@ -37333,7 +37333,7 @@ public readonly partial struct ExtraWaterLightRefs : IBSExtraData, IEquatable<Ex
     private ExtraWaterLightRefs(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraWaterLightRefs.New(), which allocates one on the game's heap.", error: true)]
     public ExtraWaterLightRefs() => address = 0;
 
     internal static ExtraWaterLightRefs FromAddress(nint address) => new ExtraWaterLightRefs(address);
@@ -37374,7 +37374,7 @@ public readonly partial struct ExtraWeaponAttackSound : IBSExtraData, IEquatable
     private ExtraWeaponAttackSound(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraWeaponAttackSound.New(), which allocates one on the game's heap.", error: true)]
     public ExtraWeaponAttackSound() => address = 0;
 
     internal static ExtraWeaponAttackSound FromAddress(nint address) => new ExtraWeaponAttackSound(address);
@@ -37415,7 +37415,7 @@ public readonly partial struct ExtraWeaponIdleSound : IBSExtraData, IEquatable<E
     private ExtraWeaponIdleSound(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraWeaponIdleSound.New(), which allocates one on the game's heap.", error: true)]
     public ExtraWeaponIdleSound() => address = 0;
 
     internal static ExtraWeaponIdleSound FromAddress(nint address) => new ExtraWeaponIdleSound(address);
@@ -37456,7 +37456,7 @@ public readonly partial struct ExtraWorn : IBSExtraData, IEquatable<ExtraWorn>
     private ExtraWorn(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraWorn.New(), which allocates one on the game's heap.", error: true)]
     public ExtraWorn() => address = 0;
 
     internal static ExtraWorn FromAddress(nint address) => new ExtraWorn(address);
@@ -37497,7 +37497,7 @@ public readonly partial struct ExtraWornLeft : IBSExtraData, IEquatable<ExtraWor
     private ExtraWornLeft(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use ExtraWornLeft.New(), which allocates one on the game's heap.", error: true)]
     public ExtraWornLeft() => address = 0;
 
     internal static ExtraWornLeft FromAddress(nint address) => new ExtraWornLeft(address);
@@ -55515,7 +55515,7 @@ public readonly partial struct MultiBoundMarkerData : IBSExtraData, IEquatable<M
     private MultiBoundMarkerData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use MultiBoundMarkerData.New(), which allocates one on the game's heap.", error: true)]
     public MultiBoundMarkerData() => address = 0;
 
     internal static MultiBoundMarkerData FromAddress(nint address) => new MultiBoundMarkerData(address);

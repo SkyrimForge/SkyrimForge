@@ -9,8 +9,24 @@ public static class ExtraEditorRefMoveDataBindings
 {
     extension(ExtraEditorRefMoveData self)
     {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraEditorRefMoveData_Delete(self.Address);
         public NiPoint3 OldLocation { get => NativeBindings.SF_ExtraEditorRefMoveData_OldLocation_Get(self.Address); set => NativeBindings.SF_ExtraEditorRefMoveData_OldLocation_Set(self.Address, value); }
         public NiPoint3 RealAngle { get => NativeBindings.SF_ExtraEditorRefMoveData_RealAngle_Get(self.Address); set => NativeBindings.SF_ExtraEditorRefMoveData_RealAngle_Set(self.Address, value); }
         public NiPoint3 RealLocation { get => NativeBindings.SF_ExtraEditorRefMoveData_RealLocation_Get(self.Address); set => NativeBindings.SF_ExtraEditorRefMoveData_RealLocation_Set(self.Address, value); }
+    }
+
+    extension(ExtraEditorRefMoveData)
+    {
+        /// <summary>Allocates RE::ExtraEditorRefMoveData on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraEditorRefMoveData New() => ExtraEditorRefMoveData.FromAddress(NativeBindings.SF_ExtraEditorRefMoveData_New());
     }
 }

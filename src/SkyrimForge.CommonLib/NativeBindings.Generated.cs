@@ -24100,7 +24100,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraAction_Action_Set(nint self, sbyte value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraAction_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAction_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraActivateLoopSound_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraActivateLoopSound_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraActivateLoopSound_New();
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraActivateRefChildren_ActivateChildrenTimer_Get(nint self);
@@ -24115,10 +24127,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraActivateRefChildren_Children_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraActivateRefChildren_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraActivateRefChildren_New();
+
+    [LibraryImport(library)]
     internal static partial byte SF_ExtraActivateRef_ActivateFlags_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraActivateRef_ActivateFlags_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraActivateRef_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraActivateRef_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraActivateRef_Parents(nint self, ref nint buffer, int capacity);
@@ -24128,6 +24152,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraActorCause_ActorCause_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraActorCause_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraActorCause_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraAliasInstanceArray_Aliases(nint self, ref nint buffer, int capacity);
@@ -24143,7 +24173,13 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraAliasInstanceArray_Aliases_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraAliasInstanceArray_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraAliasInstanceArray_Lock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAliasInstanceArray_New();
 
     [LibraryImport(library)]
     internal static partial sbyte SF_ExtraAlphaCutoff_Cutoff_Get(nint self);
@@ -24152,13 +24188,43 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraAlphaCutoff_Cutoff_Set(nint self, sbyte value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraAlphaCutoff_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAlphaCutoff_New();
+
+    [LibraryImport(library)]
     internal static partial sbyte SF_ExtraAlphaCutoff_OriginalCutoff_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraAlphaCutoff_OriginalCutoff_Set(nint self, sbyte value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraAmmo_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAmmo_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraAnimGraphManager_AnimGraphMgr_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraAnimGraphManager_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAnimGraphManager_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraAnimNoteReceiver_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAnimNoteReceiver_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraAnimationSequencer_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAnimationSequencer_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraAnimationSequencer_Sequencer_Get(nint self);
@@ -24173,13 +24239,31 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraAshPileRef_AshPileRef_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraAshPileRef_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAshPileRef_New();
+
+    [LibraryImport(library)]
     internal static partial int SF_ExtraAttachRefChildren_Children(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraAttachRefChildren_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAttachRefChildren_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraAttachRef_AttachRef_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraAttachRef_AttachRef_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraAttachRef_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAttachRef_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraAttachedArrows3D_Data(nint self, ref nint buffer, int capacity);
@@ -24193,6 +24277,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraAttachedArrows3D_Data_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraAttachedArrows3D_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraAttachedArrows3D_New();
 
     [LibraryImport(library)]
     internal static partial ushort SF_ExtraAttachedArrows3D_NextStorage_Get(nint self);
@@ -24228,7 +24318,25 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraAttachedArrows3D__DataItem_TimeStamp_Set(nint self, ulong value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraBadPosition_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraBadPosition_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraBiped_Biped_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraBiped_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraBiped_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCachedScale_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCachedScale_New();
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraCachedScale_RefScale_Get(nint self);
@@ -24243,6 +24351,12 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraCachedScale_Scale3D_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraCanTalkToPlayer_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCanTalkToPlayer_New();
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_ExtraCanTalkToPlayer_Talk_Get(nint self);
 
@@ -24250,7 +24364,25 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraCanTalkToPlayer_Talk_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraCannotWear_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCannotWear_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraCell3D_CellNode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCell3D_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCell3D_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCellAcousticSpace_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCellAcousticSpace_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraCellAcousticSpace_Space_Get(nint self);
@@ -24260,6 +24392,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraCellGrassData_AddGrassTask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCellGrassData_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraCellGrassData_GrassHandles(nint self, ref nint buffer, int capacity);
@@ -24275,10 +24410,25 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraCellGrassData_GrassHandles_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraCellGrassData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCellImageSpace_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraCellImageSpace_ImageSpace_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraCellImageSpace_ImageSpace_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCellImageSpace_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCellMusicType_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCellMusicType_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraCellMusicType_Type_Get(nint self);
@@ -24287,13 +24437,31 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraCellMusicType_Type_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraCellSkyRegion_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCellSkyRegion_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraCellSkyRegion_SkyRegion_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraCellSkyRegion_SkyRegion_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraCellWaterEnvMap_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCellWaterEnvMap_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraCellWaterEnvMap_WaterEnvMap_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCellWaterType_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCellWaterType_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraCellWaterType_Water_Get(nint self);
@@ -24308,10 +24476,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraCharge_Charge_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraCharge_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCharge_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraCollisionData_CollisionData_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraCollisionData_CollisionData_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCollisionData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCollisionData_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraCombatStyle_CombatStyle_Get(nint self);
@@ -24320,10 +24500,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraCombatStyle_CombatStyle_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraCombatStyle_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCombatStyle_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraContainerChanges_Changes_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraContainerChanges_Changes_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraContainerChanges_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraContainerChanges_New();
 
     [LibraryImport(library)]
     internal static partial short SF_ExtraCount_Count_Get(nint self);
@@ -24332,10 +24524,28 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraCount_Count_Set(nint self, short value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraCount_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCount_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCreatureAwakeSound_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraCreatureAwakeSound_Handle_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraCreatureAwakeSound_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraCreatureMovementSound_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraCreatureMovementSound_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraCreatureMovementSound_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraDataList_Add(nint self, nint toAdd);
@@ -24443,6 +24653,18 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraDecalGroup_DecalGroup_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraDecalGroup_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraDecalGroup_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraDetachTime_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraDetachTime_New();
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraDetachTime_Time_Get(nint self);
 
     [LibraryImport(library)]
@@ -24453,6 +24675,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraDismemberedLimbs_DeathObject_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraDismemberedLimbs_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraDismemberedLimbs_DismemberedLimbs(nint self, ref nint buffer, int capacity);
@@ -24487,13 +24712,31 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraDismemberedLimbs_Limbs_Set(nint self, ushort value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraDismemberedLimbs_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraDistantData_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial NiPoint3 SF_ExtraDistantData_LandNormal_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraDistantData_LandNormal_Set(nint self, NiPoint3 value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraDistantData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraDroppedItemList_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_ExtraDroppedItemList_DroppedItemList(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraDroppedItemList_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraEditorID_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraEditorID_EditorID_Get(nint self);
@@ -24502,7 +24745,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraEditorID_EditorID_Set(nint self, string? value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraEditorID_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraEditorRef3DData_Data3D_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraEditorRef3DData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraEditorRef3DData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraEditorRefMoveData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraEditorRefMoveData_New();
 
     [LibraryImport(library)]
     internal static partial NiPoint3 SF_ExtraEditorRefMoveData_OldLocation_Get(nint self);
@@ -24523,6 +24781,12 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraEditorRefMoveData_RealLocation_Set(nint self, NiPoint3 value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraEmittanceSource_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraEmittanceSource_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraEmittanceSource_Source_Get(nint self);
 
     [LibraryImport(library)]
@@ -24532,10 +24796,22 @@ internal static partial class NativeBindings
     internal static partial int SF_ExtraEnableStateChildren_Children(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraEnableStateChildren_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraEnableStateChildren_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraEnableStateParent_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial sbyte SF_ExtraEnableStateParent_Flags_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraEnableStateParent_Flags_Set(nint self, sbyte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraEnableStateParent_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraEnableStateParent_Parent_Get(nint self);
@@ -24550,10 +24826,16 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraEnchantment_Charge_Set(nint self, ushort value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraEnchantment_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraEnchantment_Enchantment_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraEnchantment_Enchantment_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraEnchantment_New();
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -24561,6 +24843,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraEnchantment_RemoveOnUnequip_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraEncounterZone_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraEncounterZone_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraEncounterZone_Zone_Get(nint self);
@@ -24573,6 +24861,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraFactionChanges_CrimeFaction_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraFactionChanges_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraFactionChanges_FactionChanges(nint self, ref nint buffer, int capacity);
@@ -24588,6 +24879,9 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraFactionChanges_FactionChanges_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraFactionChanges_New();
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_ExtraFactionChanges_RemoveCrimeFaction_Get(nint self);
 
@@ -24601,6 +24895,15 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraFavorCost_Cost_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraFavorCost_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraFavorCost_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraFlags_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraFlags_Flags_Get(nint self);
 
     [LibraryImport(library)]
@@ -24609,6 +24912,9 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_ExtraFlags_IsActivationBlocked(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraFlags_New();
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraFollowerSwimBreadcrumb_Delete(nint self);
@@ -24654,6 +24960,9 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraFollowerSwimBreadcrumbs_Crumbs_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraFollowerSwimBreadcrumbs_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial NiPoint3 SF_ExtraFollowerSwimBreadcrumbs_LeaderLocation_Get(nint self);
 
     [LibraryImport(library)]
@@ -24672,6 +24981,9 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraFollowerSwimBreadcrumbs_LeaderState_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraFollowerSwimBreadcrumbs_New();
+
+    [LibraryImport(library)]
     internal static partial int SF_ExtraFollower_ActorFollowers(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -24683,6 +24995,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraFollower_ActorFollowers_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraFollower_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraFollower_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraFollower__FollowerInfo_Actor_Get(nint self);
@@ -24703,19 +25021,34 @@ internal static partial class NativeBindings
     internal static partial nint SF_ExtraFollower__FollowerInfo_New();
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraForcedLandingMarker_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraForcedLandingMarker_LandingMarker_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraForcedLandingMarker_LandingMarker_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraForcedLandingMarker_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraForcedTarget_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraForcedTarget_GetTarget(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraForcedTarget_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraForcedTarget_Target_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraForcedTarget_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraFriendHits_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraFriendHits_Hits(nint self, ref nint buffer, int capacity);
@@ -24731,16 +25064,34 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraFriendHits_Hits_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraFriendHits_New();
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraFromAlias_AliasID_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraFromAlias_AliasID_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraFromAlias_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraFromAlias_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraFromAlias_Quest_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraFromAlias_Quest_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraGIDBuffer_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraGIDBuffer_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraGhost_Delete(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -24750,10 +25101,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraGhost_Ghost_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraGhost_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraGlobal_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraGlobal_Global_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraGlobal_Global_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraGlobal_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraGroupConstraint_AttachNodeNameA_Get(nint self);
@@ -24786,6 +25146,9 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraGroupConstraint_ConstraintType_Set(nint self, int value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraGroupConstraint_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_ExtraGroupConstraint_DynamicMassScaleB_Get(nint self);
 
     [LibraryImport(library)]
@@ -24798,10 +25161,16 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraGroupConstraint_EntityB_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraGroupConstraint_New();
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraGroupConstraint_OriginalCollisionGroupB_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraGroupConstraint_OriginalCollisionGroupB_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraGuardedRefData_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraGuardedRefData_Guards(nint self, ref nint buffer, int capacity);
@@ -24817,6 +25186,9 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraGuardedRefData_Guards_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraGuardedRefData_New();
+
+    [LibraryImport(library)]
     internal static partial void SF_ExtraGuardedRefData__GuardInfo_Delete(nint self);
 
     [LibraryImport(library)]
@@ -24829,6 +25201,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_ExtraGuardedRefData__GuardInfo_New();
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraHasNoRumors_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraHasNoRumors_New();
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_ExtraHasNoRumors_NoRumors_Get(nint self);
 
@@ -24839,7 +25217,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_ExtraHavok_CellMopp_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraHavok_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraHavok_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraHavok_World_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraHeadTrackingWeight_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraHeadTrackingWeight_New();
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraHeadTrackingWeight_Weight_Get(nint self);
@@ -24848,10 +25238,25 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraHeadTrackingWeight_Weight_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraHeadingTarget_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraHeadingTarget_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraHeadingTarget_Target_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraHeadingTarget_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraHealthPerc_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraHealthPerc_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraHealth_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraHealth_Health_Get(nint self);
@@ -24860,10 +25265,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraHealth_Health_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraHealth_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraHorse_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraHorse_HorseRef_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraHorse_HorseRef_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraHorse_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraHotkey_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial byte SF_ExtraHotkey_Hotkey_Get(nint self);
@@ -24872,10 +25289,25 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraHotkey_Hotkey_Set(nint self, byte value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraHotkey_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraIgnoredBySandbox_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraIgnoredBySandbox_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraInfoGeneralTopic_Data_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraInfoGeneralTopic_Data_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraInfoGeneralTopic_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraInfoGeneralTopic_New();
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraInfoGeneralTopic__Data_Delete(nint self);
@@ -24884,13 +25316,31 @@ internal static partial class NativeBindings
     internal static partial nint SF_ExtraInfoGeneralTopic__Data_New();
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraInteraction_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraInteraction_Interaction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraInteraction_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraItemDropper_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraItemDropper_Dropper_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraItemDropper_Dropper_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraItemDropper_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLargeRefOwnerCells_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLargeRefOwnerCells_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraLargeRefOwnerCells_OwnerCells(nint self, ref nint buffer, int capacity);
@@ -24906,16 +25356,34 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraLargeRefOwnerCells_OwnerCells_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraLastFinishedSequence_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraLastFinishedSequence_LastSequenceName_Get(nint self);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void SF_ExtraLastFinishedSequence_LastSequenceName_Set(nint self, string? value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraLastFinishedSequence_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLevCreaModifier_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraLevCreaModifier_Modifier_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLevCreaModifier_Modifier_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLevCreaModifier_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLeveledCreature_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLeveledCreature_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraLeveledCreature_OriginalBase_Get(nint self);
@@ -24930,16 +25398,28 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraLeveledCreature_TemplateBase_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraLeveledItemBase_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraLeveledItemBase_LevItem_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLeveledItemBase_LevItem_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraLeveledItemBase_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLeveledItem_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraLeveledItem_LevItem_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLeveledItem_LevItem_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLeveledItem_New();
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraLightDataStruct_EndDistanceCap_Get(nint self);
@@ -24969,10 +25449,25 @@ internal static partial class NativeBindings
     internal static partial nint SF_ExtraLightData_Data_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraLightData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLightData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLight_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraLight_LightData_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLight_LightData_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLight_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLinkedRefChildren_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraLinkedRefChildren_LinkedChildren(nint self, ref nint buffer, int capacity);
@@ -24986,6 +25481,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLinkedRefChildren_LinkedChildren_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLinkedRefChildren_New();
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLinkedRefChildren__LinkedRefChild_Delete(nint self);
@@ -25006,6 +25504,9 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraLinkedRefChildren__LinkedRefChild_Refr_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraLinkedRef_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_ExtraLinkedRef_LinkedRefs(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -25017,6 +25518,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLinkedRef_LinkedRefs_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLinkedRef_New();
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLinkedRef__LinkedRef_Delete(nint self);
@@ -25037,10 +25541,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraLinkedRef__LinkedRef_Refr_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraLitWaterRefs_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLitWaterRefs_New();
+
+    [LibraryImport(library)]
     internal static partial int SF_ExtraLitWaterRefs_Refs(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLitWaterRefs_Refs_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLocationRefType_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraLocationRefType_LocRefType_Get(nint self);
@@ -25049,10 +25562,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraLocationRefType_LocRefType_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraLocationRefType_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLocation_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraLocation_Location_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLocation_Location_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLocation_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLockList_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraLockList_List_Get(nint self);
@@ -25061,10 +25586,25 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraLockList_List_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraLockList_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraLock_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraLock_Lock_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraLock_Lock_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraLock_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraMagicLight_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraMapMarker_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraMapMarker_MapData_Get(nint self);
@@ -25073,10 +25613,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraMapMarker_MapData_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraMapMarker_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraMissingLinkedRefIDs_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraMissingLinkedRefIDs_Entries_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraMissingLinkedRefIDs_GetLinkedRef(nint self, nint keyword);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraMissingLinkedRefIDs_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraMissingLinkedRefIDs__Array_Data_Get(nint self);
@@ -25118,6 +25667,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_ExtraMissingLinkedRefIDs__Entry_New();
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraMissingRefIDs_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_ExtraMissingRefIDs_IDs(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -25125,7 +25677,13 @@ internal static partial class NativeBindings
     internal static partial bool SF_ExtraMissingRefIDs_IDs_Set(nint self, [In] nint[] entries, int count);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraMissingRefIDs_New();
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraMissingRefIDs_NumIDs_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraModelSwap_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraModelSwap_ModelSwapForm_Get(nint self);
@@ -25140,16 +25698,43 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraModelSwap_ModelSwap_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraModelSwap_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraMultiBoundRef_BoundRef_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraMultiBoundRef_BoundRef_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraMultiBoundRef_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraMultiBoundRef_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraMultiBound_Bound_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraMultiBound_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraMultiBound_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraNavMeshPortal_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraNavMeshPortal_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraNavMeshPortal_Portal_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraNorthRotation_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraNorthRotation_New();
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraNorthRotation_NorthRot_Get(nint self);
@@ -25158,16 +25743,34 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraNorthRotation_NorthRot_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraObjectHealth_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_ExtraObjectHealth_Health_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraObjectHealth_Health_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraObjectHealth_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraOcclusionPlaneRefData_Data_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraOcclusionPlaneRefData_Data_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraOcclusionPlaneRefData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraOcclusionPlaneRefData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraOcclusionShape_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraOcclusionShape_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraOcclusionShape_Shape_Get(nint self);
@@ -25179,16 +25782,40 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraOpenCloseActivateRef_ActivateRef_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraOpenCloseActivateRef_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraOpenCloseActivateRef_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraOriginalReference_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraOriginalReference_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraOriginalReference_Reference_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraOriginalReference_Reference_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraOutfitItem_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraOutfitItem_Id_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraOutfitItem_Id_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraOutfitItem_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraOwnership_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraOwnership_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraOwnership_Owner_Get(nint self);
@@ -25201,6 +25828,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraPackageData_ActorPackageData_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraPackageData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPackageData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraPackageStartLocation_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPackageStartLocation_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraPackageStartLocation_WorldLoc_Get(nint self);
@@ -25220,6 +25859,9 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraPackage_Activated_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraPackage_Delete(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_ExtraPackage_DoneOnce_Get(nint self);
 
@@ -25233,10 +25875,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraPackage_Index_Set(nint self, int value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraPackage_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraPackage_Target_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraPackage_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraPatrolRefData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPatrolRefData_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraPatrolRefData_PatrolData_Get(nint self);
@@ -25245,10 +25896,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraPatrolRefData_PatrolData_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraPatrolRefInUseData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPatrolRefInUseData_New();
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraPatrolRefInUseData_User_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraPatrolRefInUseData_User_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraPersistentCell_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPersistentCell_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraPersistentCell_PersistentCell_Get(nint self);
@@ -25260,10 +25923,22 @@ internal static partial class NativeBindings
     internal static partial int SF_ExtraPlayerCrimeList_Crimes(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraPlayerCrimeList_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPlayerCrimeList_New();
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraPoison_Count_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraPoison_Count_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraPoison_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPoison_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraPoison_Poison_Get(nint self);
@@ -25278,7 +25953,25 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraPortalRefData_Data_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraPortalRefData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPortalRefData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraPortal_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPortal_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraPortal_Portal_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraPrimitive_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPrimitive_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraPrimitive_Primitive_Get(nint self);
@@ -25287,10 +25980,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraPrimitive_Primitive_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraProcessMiddleLow_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraProcessMiddleLow_New();
+
+    [LibraryImport(library)]
     internal static partial uint SF_ExtraProcessMiddleLow_RefCount_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraProcessMiddleLow_RefCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraPromotedRef_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraPromotedRef_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraPromotedRef_PromotedRefOwners(nint self, ref nint buffer, int capacity);
@@ -25306,7 +26011,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraPromotedRef_PromotedRefOwners_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraRaceData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRaceData_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraRaceData_PreloadedRaceData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraRadius_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRadius_New();
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraRadius_Radius_Get(nint self);
@@ -25315,16 +26032,34 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraRadius_Radius_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraRagDollData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRagDollData_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraRagDollData_RagDollData_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraRagDollData_RagDollData_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraRandomTeleportMarker_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraRandomTeleportMarker_Marker_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraRandomTeleportMarker_Marker_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRandomTeleportMarker_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraRank_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRank_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraRank_Rank_Get(nint self);
@@ -25339,7 +26074,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraReferenceHandle_ContainerRef_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraReferenceHandle_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraReferenceHandle_GetOriginalReference(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraReferenceHandle_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraReflectedRefs_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraReflectedRefs_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraReflectedRefs_Refs(nint self, ref nint buffer, int capacity);
@@ -25353,6 +26100,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraReflectedRefs_Refs_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraReflectorRefs_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraReflectorRefs_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraReflectorRefs_Refs(nint self, ref nint buffer, int capacity);
@@ -25372,6 +26125,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraRefrPath_CurrentParameter_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraRefrPath_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial NiPoint3 SF_ExtraRefrPath_GoalEuler_Get(nint self);
@@ -25396,6 +26152,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraRefrPath_MaxRotSpeed_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRefrPath_New();
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraRefrPath_Speed_Get(nint self);
@@ -25428,16 +26187,34 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraRefrPath_Type_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraRefractionProperty_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRefractionProperty_New();
+
+    [LibraryImport(library)]
     internal static partial float SF_ExtraRefractionProperty_RefractionPower_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraRefractionProperty_RefractionPower_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraRegionList_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraRegionList_List_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraRegionList_List_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRegionList_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraReservedMarkers_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraReservedMarkers_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraReservedMarkers_ReservedMarkerArray(nint self, ref nint buffer, int capacity);
@@ -25453,13 +26230,37 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraReservedMarkers_ReservedMarkerArray_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraResourcesPreload_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraResourcesPreload_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraRoomRefData_Data_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraRoomRefData_Data_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraRoomRefData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRoomRefData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraRoom_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRoom_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraRoom_Room_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraRunOncePacks_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraRunOncePacks_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraRunOncePacks_Packages(nint self, ref nint buffer, int capacity);
@@ -25468,7 +26269,22 @@ internal static partial class NativeBindings
     internal static partial nint SF_ExtraSavedAnimation_AnimationBuffer_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraSavedAnimation_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSavedAnimation_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraSavedHavokData_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraSavedHavokData_HavokBuffer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSavedHavokData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraSayToTopicInfo_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraSayToTopicInfo_ExclusiveBranch_Get(nint self);
@@ -25481,6 +26297,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraSayToTopicInfo_Item_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSayToTopicInfo_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraSayToTopicInfo_Sound_Get(nint self);
@@ -25505,7 +26324,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraSayToTopicInfo_VoicePaused_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraSayTopicInfoOnceADay_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSayTopicInfoOnceADay_New();
+
+    [LibraryImport(library)]
     internal static partial int SF_ExtraSayTopicInfoOnceADay_SaidOnceTopicInfos(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraScale_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraScale_New();
 
     [LibraryImport(library)]
     internal static partial float SF_ExtraScale_Scale_Get(nint self);
@@ -25514,10 +26345,28 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraScale_Scale_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraSceneData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSceneData_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraSceneData_Scene_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraSceneData_Scene_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraScriptedAnimDependence_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraScriptedAnimDependence_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraSeenData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSeenData_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraSeenData_SeenData_Get(nint self);
@@ -25526,7 +26375,19 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraSeenData_SeenData_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraShouldWear_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraShouldWear_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraSoul_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial SOUL_LEVEL SF_ExtraSoul_GetContainedSoul(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSoul_New();
 
     [LibraryImport(library)]
     internal static partial byte SF_ExtraSoul_Soul_Get(nint self);
@@ -25535,7 +26396,13 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraSoul_Soul_Set(nint self, byte value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraSound_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraSound_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSound_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraSpawnContainer_Container_Get(nint self);
@@ -25544,13 +26411,31 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraSpawnContainer_Container_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraSpawnContainer_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraSpawnContainer_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraStartingPosition_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraStartingPosition_Location_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraStartingPosition_Location_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraStartingPosition_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraStartingPosition_StartPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraStartingWorldOrCell_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraStartingWorldOrCell_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraStartingWorldOrCell_StartingWorldOrCell_Get(nint self);
@@ -25559,16 +26444,31 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraStartingWorldOrCell_StartingWorldOrCell_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraTeleportName_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraTeleportName_Message_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraTeleportName_Message_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraTeleportName_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraTeleport_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraTeleport_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraTeleport_TeleportData_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraTeleport_TeleportData_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraTerminalState_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial byte SF_ExtraTerminalState_Flags_Get(nint self);
@@ -25583,10 +26483,16 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraTerminalState_LockLevel_Set(nint self, byte value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraTerminalState_New();
+
+    [LibraryImport(library)]
     internal static partial ushort SF_ExtraTextDisplayData_CustomNameLength_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraTextDisplayData_CustomNameLength_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraTextDisplayData_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraTextDisplayData_DisplayNameText_Get(nint self);
@@ -25606,6 +26512,9 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_ExtraTextDisplayData_IsPlayerSet(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraTextDisplayData_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraTextDisplayData_OwnerInstance_Get(nint self);
@@ -25629,10 +26538,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraTextDisplayData_TemperFactor_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraTimeLeft_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraTimeLeft_New();
+
+    [LibraryImport(library)]
     internal static partial float SF_ExtraTimeLeft_Time_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraTimeLeft_Time_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraTresPassPackage_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraTresPassPackage_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraTresPassPackage_Pack_Get(nint self);
@@ -25647,10 +26568,22 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraUniqueID_BaseID_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraUniqueID_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraUniqueID_New();
+
+    [LibraryImport(library)]
     internal static partial ushort SF_ExtraUniqueID_UniqueID_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraUniqueID_UniqueID_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraUsedMarkers_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraUsedMarkers_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraUsedMarkers_UsedMarkers(nint self, ref nint buffer, int capacity);
@@ -25684,10 +26617,16 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraWaterCurrentZoneData_CellAction_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraWaterCurrentZoneData_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial NiPoint3 SF_ExtraWaterCurrentZoneData_LinearVelocity_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraWaterCurrentZoneData_LinearVelocity_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraWaterCurrentZoneData_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraWaterCurrentZoneData_ReferenceToActionMap(nint self, ref Entry_ObjectReference_BSCurrent_Action buffer, int capacity);
@@ -25699,16 +26638,52 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraWaterData_CurrentArray_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraWaterData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraWaterData_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraWaterLightRefs_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraWaterLightRefs_New();
+
+    [LibraryImport(library)]
     internal static partial int SF_ExtraWaterLightRefs_Refs(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial void SF_ExtraWaterLightRefs_Refs_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ExtraWeaponAttackSound_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraWeaponAttackSound_Handle_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_ExtraWeaponAttackSound_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraWeaponIdleSound_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ExtraWeaponIdleSound_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraWeaponIdleSound_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraWornLeft_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraWornLeft_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraWorn_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExtraWorn_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_FACTION_CRIME_DATA_CrimeGroup_Get(nint self);
@@ -37349,10 +38324,16 @@ internal static partial class NativeBindings
     internal static partial void SF_Movement__TypeData_TypeName_Set(nint self, string? value);
 
     [LibraryImport(library)]
+    internal static partial void SF_MultiBoundMarkerData_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial NiPoint3 SF_MultiBoundMarkerData_HalfExtents_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_MultiBoundMarkerData_HalfExtents_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MultiBoundMarkerData_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_NAVMESH_PORTAL_Nav_Get(nint self);

@@ -13,7 +13,23 @@ public static class ExtraWaterCurrentZoneDataBindings
         public Cell? AffectedCell { get => Cell.OrNull(NativeBindings.SF_ExtraWaterCurrentZoneData_AffectedCell_Get(self.Address)); set => NativeBindings.SF_ExtraWaterCurrentZoneData_AffectedCell_Set(self.Address, value?.Address ?? 0); }
         public NiPoint3 AngularVelocity { get => NativeBindings.SF_ExtraWaterCurrentZoneData_AngularVelocity_Get(self.Address); set => NativeBindings.SF_ExtraWaterCurrentZoneData_AngularVelocity_Set(self.Address, value); }
         public BSCurrent.Action? CellAction { get => BSCurrent.Action.OrNull(NativeBindings.SF_ExtraWaterCurrentZoneData_CellAction_Get(self.Address)); set => NativeBindings.SF_ExtraWaterCurrentZoneData_CellAction_Set(self.Address, value?.Address ?? 0); }
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraWaterCurrentZoneData_Delete(self.Address);
         public NiPoint3 LinearVelocity { get => NativeBindings.SF_ExtraWaterCurrentZoneData_LinearVelocity_Get(self.Address); set => NativeBindings.SF_ExtraWaterCurrentZoneData_LinearVelocity_Set(self.Address, value); }
         public ReadableGameList<KeyValuePair<ObjectReference, BSCurrent.Action>> ReferenceToActionMap => new(self.Address, static address => Sequences.Read((ref Entry_ObjectReference_BSCurrent_Action first, int capacity) => NativeBindings.SF_ExtraWaterCurrentZoneData_ReferenceToActionMap(address, ref first, capacity), entry => ObjectReference.OrNull(entry.Key) is { } k && BSCurrent.Action.OrNull(entry.Value) is { } v ? new KeyValuePair<ObjectReference, BSCurrent.Action>(k, v) : (KeyValuePair<ObjectReference, BSCurrent.Action>?)null), static address => GameListUtility.Count<Entry_ObjectReference_BSCurrent_Action>(address, NativeBindings.SF_ExtraWaterCurrentZoneData_ReferenceToActionMap));
+    }
+
+    extension(ExtraWaterCurrentZoneData)
+    {
+        /// <summary>Allocates RE::ExtraWaterCurrentZoneData on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraWaterCurrentZoneData New() => ExtraWaterCurrentZoneData.FromAddress(NativeBindings.SF_ExtraWaterCurrentZoneData_New());
     }
 }

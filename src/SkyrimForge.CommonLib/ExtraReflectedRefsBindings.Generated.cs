@@ -9,6 +9,22 @@ public static class ExtraReflectedRefsBindings
 {
     extension(ExtraReflectedRefs self)
     {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraReflectedRefs_Delete(self.Address);
         public GameList<ObjectReference> Refs => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraReflectedRefs_Refs(address, ref first, capacity), ObjectReference.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraReflectedRefs_Refs), static (address, value) => NativeBindings.SF_ExtraReflectedRefs_Refs_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraReflectedRefs_Refs_Clear(address), static (address, index) => NativeBindings.SF_ExtraReflectedRefs_Refs_RemoveAt(address, index));
+    }
+
+    extension(ExtraReflectedRefs)
+    {
+        /// <summary>Allocates RE::ExtraReflectedRefs on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraReflectedRefs New() => ExtraReflectedRefs.FromAddress(NativeBindings.SF_ExtraReflectedRefs_New());
     }
 }

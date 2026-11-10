@@ -11,5 +11,21 @@ public static class ExtraActivateRefChildrenBindings
     {
         public float ActivateChildrenTimer { get => NativeBindings.SF_ExtraActivateRefChildren_ActivateChildrenTimer_Get(self.Address); set => NativeBindings.SF_ExtraActivateRefChildren_ActivateChildrenTimer_Set(self.Address, value); }
         public AddOnlyGameList<REF_ACTIVATE_DATA> Children => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraActivateRefChildren_Children(address, ref first, capacity), REF_ACTIVATE_DATA.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraActivateRefChildren_Children), static (address, value) => NativeBindings.SF_ExtraActivateRefChildren_Children_PushBack(address, value.Address)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraActivateRefChildren_Children(address, ref first, capacity), REF_ACTIVATE_DATA.OrNull) };
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraActivateRefChildren_Delete(self.Address);
+    }
+
+    extension(ExtraActivateRefChildren)
+    {
+        /// <summary>Allocates RE::ExtraActivateRefChildren on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraActivateRefChildren New() => ExtraActivateRefChildren.FromAddress(NativeBindings.SF_ExtraActivateRefChildren_New());
     }
 }

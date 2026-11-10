@@ -11,4 +11,24 @@ public static class ExtraLightBindings
     {
         public REFR_LIGHT? LightData { get => REFR_LIGHT.OrNull(NativeBindings.SF_ExtraLight_LightData_Get(self.Address)); set => NativeBindings.SF_ExtraLight_LightData_Set(self.Address, value?.Address ?? 0); }
     }
+
+    extension(ExtraLight)
+    {
+        /// <summary>Allocates RE::ExtraLight on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraLight New() => ExtraLight.FromAddress(NativeBindings.SF_ExtraLight_New());
+    }
+
+    extension(ExtraLight self)
+    {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraLight_Delete(self.Address);
+    }
 }

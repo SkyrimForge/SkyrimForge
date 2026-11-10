@@ -10,6 +10,22 @@ public static class ExtraPoisonBindings
     extension(ExtraPoison self)
     {
         public uint Count { get => NativeBindings.SF_ExtraPoison_Count_Get(self.Address); set => NativeBindings.SF_ExtraPoison_Count_Set(self.Address, value); }
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraPoison_Delete(self.Address);
         public Potion? Poison { get => Potion.OrNull(NativeBindings.SF_ExtraPoison_Poison_Get(self.Address)); set => NativeBindings.SF_ExtraPoison_Poison_Set(self.Address, value?.Address ?? 0); }
+    }
+
+    extension(ExtraPoison)
+    {
+        /// <summary>Allocates RE::ExtraPoison on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraPoison New() => ExtraPoison.FromAddress(NativeBindings.SF_ExtraPoison_New());
     }
 }

@@ -14,8 +14,24 @@ public static class ExtraGroupConstraintBindings
         public NiPoint3 ConstraintOffsetA { get => NativeBindings.SF_ExtraGroupConstraint_ConstraintOffsetA_Get(self.Address); set => NativeBindings.SF_ExtraGroupConstraint_ConstraintOffsetA_Set(self.Address, value); }
         public NiPoint3 ConstraintOffsetB { get => NativeBindings.SF_ExtraGroupConstraint_ConstraintOffsetB_Get(self.Address); set => NativeBindings.SF_ExtraGroupConstraint_ConstraintOffsetB_Set(self.Address, value); }
         public int ConstraintType { get => NativeBindings.SF_ExtraGroupConstraint_ConstraintType_Get(self.Address); set => NativeBindings.SF_ExtraGroupConstraint_ConstraintType_Set(self.Address, value); }
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_ExtraGroupConstraint_Delete(self.Address);
         public float DynamicMassScaleB { get => NativeBindings.SF_ExtraGroupConstraint_DynamicMassScaleB_Get(self.Address); set => NativeBindings.SF_ExtraGroupConstraint_DynamicMassScaleB_Set(self.Address, value); }
         public ObjectReference? EntityB { get => ObjectReference.OrNull(NativeBindings.SF_ExtraGroupConstraint_EntityB_Get(self.Address)); set => NativeBindings.SF_ExtraGroupConstraint_EntityB_Set(self.Address, value?.Address ?? 0); }
         public uint OriginalCollisionGroupB { get => NativeBindings.SF_ExtraGroupConstraint_OriginalCollisionGroupB_Get(self.Address); set => NativeBindings.SF_ExtraGroupConstraint_OriginalCollisionGroupB_Set(self.Address, value); }
+    }
+
+    extension(ExtraGroupConstraint)
+    {
+        /// <summary>Allocates RE::ExtraGroupConstraint on the game's heap.</summary>
+        /// <remarks>
+        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
+        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
+        /// </remarks>
+        public static ExtraGroupConstraint New() => ExtraGroupConstraint.FromAddress(NativeBindings.SF_ExtraGroupConstraint_New());
     }
 }

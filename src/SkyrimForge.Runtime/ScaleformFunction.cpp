@@ -8,6 +8,9 @@ namespace
 	using CallHandler = void (*)(std::int32_t, RE::GFxFunctionHandler::Params*);
 	CallHandler g_callHandler = nullptr;
 
+	using ReleaseHandler = void (*)(std::int32_t);
+	ReleaseHandler g_releaseHandler = nullptr;
+
 	using MovieHandler = void (*)(RE::GFxMovieView*, RE::GFxValue*);
 	MovieHandler g_movieHandler = nullptr;
 
@@ -17,6 +20,14 @@ namespace
 		explicit ManagedFunction(std::int32_t a_token) :
 			token(a_token)
 		{}
+
+		~ManagedFunction() override
+		{
+			if (g_releaseHandler != nullptr)
+			{
+				g_releaseHandler(token);
+			}
+		}
 
 		void Call(Params& a_params) override
 		{
@@ -40,17 +51,21 @@ namespace
 	}
 }
 
-// The handler runs on the thread that advances the movie with the game stopped, so it may call the game directly.
-extern "C" __declspec(dllexport) void SF_Scaleform_SetCallHandler(void (*handler)(std::int32_t, RE::GFxFunctionHandler::Params*))
+// The call handler runs on the thread that advances the movie with the game stopped, so it may call the game directly.
+// The release handler runs on the thread that releases the last reference to the function.
+extern "C" __declspec(dllexport) void SF_Scaleform_SetFunctionHandlers(void (*callHandler)(std::int32_t, RE::GFxFunctionHandler::Params*),
+	void (*releaseHandler)(std::int32_t))
 {
-	g_callHandler = handler;
+	g_callHandler = callHandler;
+	g_releaseHandler = releaseHandler;
 }
 
-// Scaleform reference-counts handlers and would delete a static one.
-// Never released, since GRefCountImpl::Release is a relocated call this build does not otherwise make.
-extern "C" __declspec(dllexport) RE::GFxFunctionHandler* SF_Scaleform_CreateFunctionHandler(std::int32_t token)
+// The function takes its own reference to the handler, so the handler is deleted with the function.
+extern "C" __declspec(dllexport) void SF_Scaleform_CreateFunction(RE::GFxMovie* movie, RE::GFxValue* function, std::int32_t token)
 {
-	return new ManagedFunction(token);
+	auto* handler = new ManagedFunction(token);
+	movie->CreateFunction(function, handler);
+	handler->Release();
 }
 
 extern "C" __declspec(dllexport) bool SF_Scaleform_SetMovieHandler(void (*handler)(RE::GFxMovieView*, RE::GFxValue*))

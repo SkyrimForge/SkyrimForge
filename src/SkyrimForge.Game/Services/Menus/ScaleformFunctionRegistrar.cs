@@ -21,19 +21,17 @@ internal sealed class ScaleformFunctionRegistrar(ILog log) : IScaleformFunctionR
         ArgumentException.ThrowIfNullOrEmpty(name);
         ArgumentNullException.ThrowIfNull(handler);
 
-        // SetMember copies the reference, so the function outlives this value.
+        // SetMember copies the reference, so the function outlives this value. Once nothing references the function, its handler removes the entry.
         using (ScaleformValue function = ScaleformValue.Create())
         {
             // Recorded before the handler exists, since the movie can call the function as soon as it is a member.
             int token = functionHandlersByToken.Add(new HandlerRegistration<Action<GFxFunctionHandler.Params>>(handler, log));
-            NativeSupplements.SF_Scaleform_SetCallHandler(&Call);
-            GFxFunctionHandler functionHandler = GFxFunctionHandler.FromAddress(NativeSupplements.SF_Scaleform_CreateFunctionHandler(token));
-            movie.CreateFunction(function.Value, functionHandler);
+            NativeSupplements.SF_Scaleform_SetFunctionHandlers(&Call, &Release);
+            NativeSupplements.SF_Scaleform_CreateFunction(movie.Address, function.Value.Address, token);
             if (target.SetMember(name, function.Value))
             {
                 return;
             }
-            functionHandlersByToken.TryRemove(token, out _);
         }
         throw new InvalidOperationException($"The Scaleform object rejected a member named \"{name}\".");
     }
@@ -101,6 +99,9 @@ internal sealed class ScaleformFunctionRegistrar(ILog log) : IScaleformFunctionR
     }
 
     [UnmanagedCallersOnly]
+    private static void Release(int token) => functionHandlersByToken.TryRemove(token, out _);
+
+    [UnmanagedCallersOnly]
     private static void RaiseMovieCreated(nint view, nint root)
     {
         if (GFxMovieView.OrNull(view) is not { } movie || GFxValue.OrNull(root) is not { } rootValue)
@@ -119,10 +120,10 @@ internal sealed class ScaleformFunctionRegistrar(ILog log) : IScaleformFunctionR
 internal static unsafe partial class NativeSupplements
 {
     [LibraryImport(library)]
-    internal static partial void SF_Scaleform_SetCallHandler(delegate* unmanaged<int, nint, void> handler);
+    internal static partial void SF_Scaleform_SetFunctionHandlers(delegate* unmanaged<int, nint, void> callHandler, delegate* unmanaged<int, void> releaseHandler);
 
     [LibraryImport(library)]
-    internal static partial nint SF_Scaleform_CreateFunctionHandler(int token);
+    internal static partial void SF_Scaleform_CreateFunction(nint movie, nint function, int token);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]

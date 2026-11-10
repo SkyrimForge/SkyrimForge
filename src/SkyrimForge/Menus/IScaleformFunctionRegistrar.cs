@@ -10,10 +10,7 @@ namespace SkyrimForge.Menus;
 /// // _root.getPlayerGold() in the movie's ActionScript calls the delegate below.
 /// scaleform.Register(movie, root, "getPlayerGold", call =&gt; call.RetVal?.SetNumber(player.GetGoldAmount()));
 /// </code>
-/// <para>
-/// A delegate may call the game directly. An exception from a delegate is written to the log of the plugin that registered it.
-/// A registration lasts until the process exits.
-/// </para>
+/// <para>A delegate may call the game. An exception from a delegate is written to the log of the plugin that registered it.</para>
 /// </remarks>
 public interface IScaleformFunctionRegistrar
 {
@@ -29,6 +26,7 @@ public interface IScaleformFunctionRegistrar
     /// The delegate that runs for each call. <c>Args.Get()</c> returns the arguments the movie passed, and writing into <c>RetVal</c> sends a value back.
     /// Leaving <c>RetVal</c> alone returns undefined.
     /// </param>
+    /// <remarks>The delegate is released once nothing references the function, as after the member is deleted or the movie is destroyed.</remarks>
     /// <exception cref="ArgumentNullException"><paramref name="name"/> or <paramref name="handler"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="name"/> is empty.</exception>
     /// <exception cref="InvalidOperationException">Setting the member on <paramref name="target"/> returned false.</exception>
@@ -49,7 +47,7 @@ public interface IScaleformFunctionRegistrar
     /// and is valid only while the delegate runs.
     /// </param>
     /// <remarks>
-    /// It applies to each movie the game builds for the menu afterward. The game builds a menu's movie each time the menu opens.
+    /// The registration applies to each movie the game builds for the menu afterward, until the process exits.
     /// For a name the type does not register, the menu gains the name. Naming the menu's type for a name a tab registers therefore gives the name a second handler,
     /// and the game runs only one of the two.
     /// </remarks>

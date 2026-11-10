@@ -1,0 +1,256 @@
+diff --git a/src/RE/G/GFxValue.cpp b/src/RE/G/GFxValue.cpp
+--- a/src/RE/G/GFxValue.cpp
++++ b/src/RE/G/GFxValue.cpp
+@@ -736,13 +736,17 @@ namespace RE
+ 
+ 	const char* GFxValue::GetString() const
+ 	{
+-		assert(IsString());
++		if (!IsString()) {
++			return nullptr;
++		}
+ 		return IsManagedValue() ? *_value.managedString : _value.string;
+ 	}
+ 
+ 	const wchar_t* GFxValue::GetStringW() const
+ 	{
+-		assert(IsStringW());
++		if (!IsStringW()) {
++			return nullptr;
++		}
+ 		return IsManagedValue() ? *_value.managedWideString : _value.wideString;
+ 	}
+ 
+@@ -812,25 +816,33 @@ namespace RE
+ 
+ 	bool GFxValue::HasMember(const char* a_name) const
+ 	{
+-		assert(IsObject());
++		if (!IsObject()) {
++			return false;
++		}
+ 		return _objectInterface->HasMember(_value.obj, a_name, IsDisplayObject());
+ 	}
+ 
+ 	bool GFxValue::GetMember(const char* a_name, GFxValue* a_val) const
+ 	{
+-		assert(IsObject());
++		if (!IsObject()) {
++			return false;
++		}
+ 		return _objectInterface->GetMember(_value.obj, a_name, a_val, IsDisplayObject());
+ 	}
+ 
+ 	bool GFxValue::SetMember(const char* a_name, const GFxValue& a_val)
+ 	{
+-		assert(IsObject());
++		if (!IsObject()) {
++			return false;
++		}
+ 		return _objectInterface->SetMember(_value.obj, a_name, a_val, IsDisplayObject());
+ 	}
+ 
+ 	bool GFxValue::Invoke(const char* a_name, GFxValue* a_result, const GFxValue* a_args, UPInt a_numArgs)
+ 	{
+-		assert(IsObject());
++		if (!IsObject()) {
++			return false;
++		}
+ 		return _objectInterface->Invoke(_value.obj, a_result, a_name, a_args, a_numArgs, IsDisplayObject());
+ 	}
+ 
+@@ -841,19 +853,25 @@ namespace RE
+ 
+ 	bool GFxValue::DeleteMember(const char* a_name)
+ 	{
+-		assert(IsObject());
++		if (!IsObject()) {
++			return false;
++		}
+ 		return _objectInterface->DeleteMember(_value.obj, a_name, IsDisplayObject());
+ 	}
+ 
+ 	void GFxValue::VisitMembers(ObjectVisitor* a_visitor) const
+ 	{
+-		assert(IsObject());
++		if (!IsObject()) {
++			return;
++		}
+ 		return _objectInterface->VisitMembers(_value.obj, a_visitor, IsDisplayObject());
+ 	}
+ 
+ 	void GFxValue::VisitMembers(ObjectVisitFn&& a_visitor) const
+ 	{
+-		assert(IsObject());
++		if (!IsObject()) {
++			return;
++		}
+ 
+ 		struct MemberVisitor : ObjectVisitor
+ 		{
+@@ -878,37 +896,49 @@ namespace RE
+ 
+ 	std::uint32_t GFxValue::GetArraySize() const
+ 	{
+-		assert(IsArray());
++		if (!IsArray()) {
++			return 0;
++		}
+ 		return _objectInterface->GetArraySize(_value.obj);
+ 	}
+ 
+ 	bool GFxValue::SetArraySize(std::uint32_t a_size)
+ 	{
+-		assert(IsArray());
++		if (!IsArray()) {
++			return false;
++		}
+ 		return _objectInterface->SetArraySize(_value.obj, a_size);
+ 	}
+ 
+ 	bool GFxValue::GetElement(std::uint32_t a_idx, GFxValue* a_val) const
+ 	{
+-		assert(IsArray());
++		if (!IsArray()) {
++			return false;
++		}
+ 		return _objectInterface->GetElement(_value.obj, a_idx, a_val);
+ 	}
+ 
+ 	bool GFxValue::SetElement(std::uint32_t a_idx, const GFxValue& a_val)
+ 	{
+-		assert(IsArray());
++		if (!IsArray()) {
++			return false;
++		}
+ 		return _objectInterface->SetElement(_value.obj, a_idx, a_val);
+ 	}
+ 
+ 	bool GFxValue::PushBack(const GFxValue& a_val)
+ 	{
+-		assert(IsArray());
++		if (!IsArray()) {
++			return false;
++		}
+ 		return _objectInterface->PushBack(_value.obj, a_val);
+ 	}
+ 
+ 	bool GFxValue::RemoveElements(std::uint32_t a_idx, std::int32_t a_count)
+ 	{
+-		assert(IsArray());
++		if (!IsArray()) {
++			return false;
++		}
+ 		return _objectInterface->RemoveElements(_value.obj, a_idx, a_count);
+ 	}
+ 
+@@ -924,73 +954,97 @@ namespace RE
+ 
+ 	bool GFxValue::GetDisplayInfo(DisplayInfo* a_info) const
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->GetDisplayInfo(_value.obj, a_info);
+ 	}
+ 
+ 	bool GFxValue::SetDisplayInfo(const DisplayInfo& a_info)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->SetDisplayInfo(_value.obj, a_info);
+ 	}
+ 
+ 	bool GFxValue::GetDisplayMatrix(GMatrix2D* a_mat) const
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->GetDisplayMatrix(_value.obj, a_mat);
+ 	}
+ 
+ 	bool GFxValue::SetDisplayMatrix(const GMatrix2D& a_mat)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->SetDisplayMatrix(_value.obj, a_mat);
+ 	}
+ 
+ 	bool GFxValue::GetCxform(GRenderer::Cxform* a_cx) const
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->GetCxform(_value.obj, a_cx);
+ 	}
+ 
+ 	bool GFxValue::SetCxform(const GRenderer::Cxform& a_cx)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->SetCxform(_value.obj, a_cx);
+ 	}
+ 
+ 	bool GFxValue::SetText(const char* a_text)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->SetText(_value.obj, a_text, false);
+ 	}
+ 
+ 	bool GFxValue::SetTextHTML(const char* a_html)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->SetText(_value.obj, a_html, true);
+ 	}
+ 
+ 	bool GFxValue::AttachMovie(GFxValue* a_movieClip, const char* a_symbolName, const char* a_instanceName, std::int32_t a_depth, const GFxValue* a_initObj)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->AttachMovie(_value.obj, a_movieClip, a_symbolName, a_instanceName, a_depth, a_initObj);
+ 	}
+ 
+ 	bool GFxValue::CreateEmptyMovieClip(GFxValue* a_movieClip, const char* a_instanceName, std::int32_t a_depth)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->CreateEmptyMovieClip(_value.obj, a_movieClip, a_instanceName, a_depth);
+ 	}
+ 
+ 	bool GFxValue::GotoAndPlay(const char* a_frame)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->GotoAndPlay(_value.obj, a_frame, false);
+ 	}
+ 
+ 	bool GFxValue::GotoAndStop(const char* a_frame)
+ 	{
+-		assert(IsDisplayObject());
++		if (!IsDisplayObject()) {
++			return false;
++		}
+ 		return _objectInterface->GotoAndPlay(_value.obj, a_frame, true);
+ 	}
+ 

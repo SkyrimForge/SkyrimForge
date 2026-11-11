@@ -13,6 +13,7 @@ vcpkg_from_github(
                 TESBoundObject-virtual-order.patch IDDB-names.patch VariantID-id.patch Menu-base-offsets.patch BGSAcousticSpaceListener-layout.patch
                 BSISoundOutputModel-DoGetSpeakerBias-parameters.patch RelocateVirtual-class-return.patch BGSSceneAction-activeFlags.patch
                 IDDB-VR-supplement.patch TESWorldSpace-fixedPersistentRefMap-type.patch GFxValue-type-checks.patch AlchemyMenu-namespace.patch
+                BSGrassShaderProperty-virtual.patch
 )
 
 # The entries IDDB-VR-supplement.patch includes, in their own file so an entry is added without regenerating the patch.

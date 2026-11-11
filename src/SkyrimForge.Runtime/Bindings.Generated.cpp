@@ -5321,6 +5321,8 @@ extern "C" __declspec(dllexport) REX::W32::ID3D11VertexShader* SF_BSGraphics__Ve
 extern "C" __declspec(dllexport) void SF_BSGraphics__VertexShader_Shader_Set(RE::BSGraphics::VertexShader* self, REX::W32::ID3D11VertexShader* value) { self->shader = value; }
 extern "C" __declspec(dllexport) unsigned long long SF_BSGraphics__VertexShader_VertexDesc_Get(RE::BSGraphics::VertexShader* self) { return self->vertexDesc; }
 extern "C" __declspec(dllexport) void SF_BSGraphics__VertexShader_VertexDesc_Set(RE::BSGraphics::VertexShader* self, unsigned long long value) { self->vertexDesc = value; }
+extern "C" __declspec(dllexport) RE::BSGraphics::TextureAddressMode SF_BSGrassShaderProperty_QClampMode(RE::BSGrassShaderProperty* self) { return self->QClampMode(); }
+extern "C" __declspec(dllexport) void SF_BSGrassShaderProperty_SetClampMode(RE::BSGrassShaderProperty* self, RE::BSGraphics::TextureAddressMode a0) { self->SetClampMode(a0); }
 extern "C" __declspec(dllexport) bool SF_BSHandleRefObject_IsHandleValid(RE::BSHandleRefObject* self) { return self->IsHandleValid(); }
 extern "C" __declspec(dllexport) unsigned int SF_BSHandleRefObject_QRefCount(RE::BSHandleRefObject* self) { return self->QRefCount(); }
 extern "C" __declspec(dllexport) void SF_BSIInputDevice_ClearInputState(RE::BSIInputDevice* self) { self->ClearInputState(); }

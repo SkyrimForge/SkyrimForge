@@ -11776,6 +11776,12 @@ internal static partial class NativeBindings
     internal static partial void SF_BSGraphics__VertexShader_VertexDesc_Set(nint self, ulong value);
 
     [LibraryImport(library)]
+    internal static partial BSGraphics.TextureAddressMode SF_BSGrassShaderProperty_QClampMode(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSGrassShaderProperty_SetClampMode(nint self, BSGraphics.TextureAddressMode mode);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_BSHandleRefObject_IsHandleValid(nint self);
 

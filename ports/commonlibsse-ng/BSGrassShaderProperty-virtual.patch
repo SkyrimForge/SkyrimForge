@@ -1,0 +1,15 @@
+diff --git a/include/RE/B/BSGrassShaderProperty.h b/include/RE/B/BSGrassShaderProperty.h
+index 663d57f..bf08369 100644
+--- a/include/RE/B/BSGrassShaderProperty.h
++++ b/include/RE/B/BSGrassShaderProperty.h
+@@ -28,8 +28,8 @@ namespace RE
+ 		std::int32_t     QShader() override;                                                                                                                // 35
+ 
+ 		// add
+-		BSGraphics::TextureAddressMode QClampMode();                                         // 3F
+-		void                           SetClampMode(BSGraphics::TextureAddressMode a_mode);  // 40
++		virtual BSGraphics::TextureAddressMode QClampMode();                                         // 3F
++		virtual void                           SetClampMode(BSGraphics::TextureAddressMode a_mode);  // 40
+ 
+ 		// members
+ 		BSTArray<float>                fadeAlphas;         // 160

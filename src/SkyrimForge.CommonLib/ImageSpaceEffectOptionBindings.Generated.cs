@@ -9,6 +9,6 @@ public static class ImageSpaceEffectOptionBindings
 {
     extension<T>(T self) where T : IImageSpaceEffectOption
     {
-        public ReadableGameList<bool> Options => new(self.Address, static address => Sequences.Read((ref bool first, int capacity) => NativeBindings.SF_ImageSpaceEffectOption_Options(address, ref first, capacity), entry => (bool?)entry), static address => GameListUtility.Count<bool>(address, NativeBindings.SF_ImageSpaceEffectOption_Options)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref bool first, int capacity) => NativeBindings.SF_ImageSpaceEffectOption_Options(address, ref first, capacity), entry => (bool?)entry) };
+        public ReadableGameList<bool> Options => new(self.Address, static address => Sequences.Read((ref byte first, int capacity) => NativeBindings.SF_ImageSpaceEffectOption_Options(address, ref first, capacity), entry => (bool?)(entry != 0)), static address => GameListUtility.Count<byte>(address, NativeBindings.SF_ImageSpaceEffectOption_Options)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref byte first, int capacity) => NativeBindings.SF_ImageSpaceEffectOption_Options(address, ref first, capacity), entry => (bool?)(entry != 0)) };
     }
 }

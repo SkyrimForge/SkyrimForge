@@ -35759,7 +35759,7 @@ internal static partial class NativeBindings
     internal static partial void SF_HighProcessData_HeadTrackTargetTimer_Set(nint self, float value);
 
     [LibraryImport(library)]
-    internal static partial int SF_HighProcessData_HeadTracked(nint self, [MarshalAs(UnmanagedType.U1)] ref bool buffer, int capacity);
+    internal static partial int SF_HighProcessData_HeadTracked(nint self, ref byte buffer, int capacity);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -37230,7 +37230,7 @@ internal static partial class NativeBindings
     internal static partial void SF_ImageSpaceEffectDepthOfField_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
-    internal static partial int SF_ImageSpaceEffectOption_Options(nint self, [MarshalAs(UnmanagedType.U1)] ref bool buffer, int capacity);
+    internal static partial int SF_ImageSpaceEffectOption_Options(nint self, ref byte buffer, int capacity);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -64088,7 +64088,7 @@ internal static partial class NativeBindings
     internal static partial bool SF_VrSwimHandler__VR_RUNTIME_DATA_HandRingIndex_Set(nint self, int index, int value);
 
     [LibraryImport(library)]
-    internal static partial int SF_VrSwimHandler__VR_RUNTIME_DATA_HandSwimActive(nint self, [MarshalAs(UnmanagedType.U1)] ref bool buffer, int capacity);
+    internal static partial int SF_VrSwimHandler__VR_RUNTIME_DATA_HandSwimActive(nint self, ref byte buffer, int capacity);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]

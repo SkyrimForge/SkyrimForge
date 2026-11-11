@@ -12,6 +12,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_ReferenceEffectControllerCast_SkyEffectController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ReferenceEffectControllerCast_WeaponEnchantmentController(nint self);
 }
 
 /// <summary>
@@ -28,6 +31,7 @@ public static class ReferenceEffectControllerCasts
     {
         public ActiveEffectReferenceEffectController? AsActiveEffectReferenceEffectController() => ActiveEffectReferenceEffectController.OrNull(NativeBindings.SF_ReferenceEffectControllerCast_ActiveEffectReferenceEffectController(self.Address));
         public SkyEffectController? AsSkyEffectController() => SkyEffectController.OrNull(NativeBindings.SF_ReferenceEffectControllerCast_SkyEffectController(self.Address));
+        public WeaponEnchantmentController? AsWeaponEnchantmentController() => WeaponEnchantmentController.OrNull(NativeBindings.SF_ReferenceEffectControllerCast_WeaponEnchantmentController(self.Address));
     }
 
     extension<T>(T self) where T : IReferenceEffectController

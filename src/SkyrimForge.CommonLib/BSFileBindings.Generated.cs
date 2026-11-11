@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSFileBindings
 {
-    extension(BSFile self)
+    extension<T>(T self) where T : IBSFile
     {
         public nint AuxBuffer => NativeBindings.SF_BSFile_AuxBuffer_Get(self.Address);
         public uint AuxBufferMaxIndex { get => NativeBindings.SF_BSFile_AuxBufferMaxIndex_Get(self.Address); set => NativeBindings.SF_BSFile_AuxBufferMaxIndex_Set(self.Address, value); }

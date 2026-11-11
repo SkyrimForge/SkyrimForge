@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSAudioBindings
 {
-    extension(BSAudio self)
+    extension<T>(T self) where T : IBSAudio
     {
         public void ApplyReverbType(BSIReverbType reverbType, uint tickLength) => NativeBindings.SF_BSAudio_ApplyReverbType(self.Address, reverbType.Address, tickLength);
         public BSAudioListener? AudioListener { get => BSAudioListener.OrNull(NativeBindings.SF_BSAudio_AudioListener_Get(self.Address)); set => NativeBindings.SF_BSAudio_AudioListener_Set(self.Address, value?.Address ?? 0); }
@@ -15,7 +15,7 @@ public static class BSAudioBindings
         public BSGameSound? GetGameSound(BSResource.ID resourceID) => BSGameSound.OrNull(NativeBindings.SF_BSAudio_GetGameSound(self.Address, resourceID.Address));
         public string GetSystemName() => BindingUtility.CopyNonNullString(NativeBindings.SF_BSAudio_GetSystemName(self.Address));
         public void PostGameSoundUpdates() => NativeBindings.SF_BSAudio_PostGameSoundUpdates(self.Address);
-        public void ReleaseGameSound(BSGameSound gameSound) => NativeBindings.SF_BSAudio_ReleaseGameSound(self.Address, gameSound.Address);
+        public void ReleaseGameSound<TBSGameSound>(TBSGameSound gameSound) where TBSGameSound : IBSGameSound => NativeBindings.SF_BSAudio_ReleaseGameSound(self.Address, gameSound.Address);
         public void ReleaseMonitor(uint monitor) => NativeBindings.SF_BSAudio_ReleaseMonitor(self.Address, monitor);
         public void Shutdown() => NativeBindings.SF_BSAudio_Shutdown(self.Address);
     }

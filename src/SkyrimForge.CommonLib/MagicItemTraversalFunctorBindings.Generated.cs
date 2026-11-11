@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class MagicItemTraversalFunctorBindings
 {
-    extension(MagicItemTraversalFunctor self)
+    extension<T>(T self) where T : IMagicItemTraversalFunctor
     {
         public uint Index { get => NativeBindings.SF_MagicItemTraversalFunctor_Index_Get(self.Address); set => NativeBindings.SF_MagicItemTraversalFunctor_Index_Set(self.Address, value); }
     }

@@ -12,6 +12,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSThreadCast_BSAudioManagerThread(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSThreadCast_BSJobs__JobThread(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSThreadCast_JobListManager__ServingThread(nint self);
 }
 
 /// <summary>
@@ -28,6 +34,8 @@ public static class BSThreadCasts
     {
         public BGSSaveLoadManager.Thread? AsBGSSaveLoadManagerThread() => BGSSaveLoadManager.Thread.OrNull(NativeBindings.SF_BSThreadCast_BGSSaveLoadManager__Thread(self.Address));
         public BSAudioManagerThread? AsBSAudioManagerThread() => BSAudioManagerThread.OrNull(NativeBindings.SF_BSThreadCast_BSAudioManagerThread(self.Address));
+        public BSJobs.JobThread? AsBSJobsJobThread() => BSJobs.JobThread.OrNull(NativeBindings.SF_BSThreadCast_BSJobs__JobThread(self.Address));
+        public JobListManager.ServingThread? AsJobListManagerServingThread() => JobListManager.ServingThread.OrNull(NativeBindings.SF_BSThreadCast_JobListManager__ServingThread(self.Address));
     }
 
     extension<T>(T self) where T : IBSThread

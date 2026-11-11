@@ -7,11 +7,11 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSGameSoundBindings
 {
-    extension(BSGameSound self)
+    extension<T>(T self) where T : IBSGameSound
     {
         public NiPoint3 BeamEnd { get => NativeBindings.SF_BSGameSound_BeamEnd_Get(self.Address); set => NativeBindings.SF_BSGameSound_BeamEnd_Set(self.Address, value); }
         public BSISoundCategory? Category { get => BSISoundCategory.OrNull(NativeBindings.SF_BSGameSound_Category_Get(self.Address)); set => NativeBindings.SF_BSGameSound_Category_Set(self.Address, value?.Address ?? 0); }
-        public void Copy(BSGameSound other, bool updateImpl) => NativeBindings.SF_BSGameSound_Copy(self.Address, other.Address, updateImpl);
+        public void Copy<TBSGameSound>(TBSGameSound other, bool updateImpl) where TBSGameSound : IBSGameSound => NativeBindings.SF_BSGameSound_Copy(self.Address, other.Address, updateImpl);
         public void DoApplyFrequency() => NativeBindings.SF_BSGameSound_DoApplyFrequency(self.Address);
         public uint DurationMilliseconds { get => NativeBindings.SF_BSGameSound_DurationMilliseconds_Get(self.Address); set => NativeBindings.SF_BSGameSound_DurationMilliseconds_Set(self.Address, value); }
         public bool FinishAsyncOpen() => NativeBindings.SF_BSGameSound_FinishAsyncOpen(self.Address);
@@ -41,7 +41,7 @@ public static class BSGameSoundBindings
         public void PlayImpl() => NativeBindings.SF_BSGameSound_PlayImpl(self.Address);
         public bool Prepare() => NativeBindings.SF_BSGameSound_Prepare(self.Address);
         public uint Priority { get => NativeBindings.SF_BSGameSound_Priority_Get(self.Address); set => NativeBindings.SF_BSGameSound_Priority_Set(self.Address, value); }
-        public bool PriorityTest(BSGameSound other) => NativeBindings.SF_BSGameSound_PriorityTest(self.Address, other.Address);
+        public bool PriorityTest<TBSGameSound>(TBSGameSound other) where TBSGameSound : IBSGameSound => NativeBindings.SF_BSGameSound_PriorityTest(self.Address, other.Address);
         public BSISoundCategory? QCategory() => BSISoundCategory.OrNull(NativeBindings.SF_BSGameSound_QCategory(self.Address));
         public bool QPositionSet() => NativeBindings.SF_BSGameSound_QPositionSet(self.Address);
         public ReadableGameList<BSAudioMonitor.Request> Requests => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSGameSound_Requests(address, ref first, capacity), BSAudioMonitor.Request.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSGameSound_Requests)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSGameSound_Requests(address, ref first, capacity), BSAudioMonitor.Request.OrNull) };

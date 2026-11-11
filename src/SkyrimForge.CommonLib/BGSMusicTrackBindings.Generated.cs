@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BGSMusicTrackBindings
 {
-    extension(BGSMusicTrack self)
+    extension<T>(T self) where T : IBGSMusicTrack
     {
         public TESCondition Conditions => TESCondition.FromAddress(NativeBindings.SF_BGSMusicTrack_Conditions_Get(self.Address));
         public void InitItem<TForm>(TForm form) where TForm : IForm => NativeBindings.SF_BGSMusicTrack_InitItem(self.Address, form.Address);

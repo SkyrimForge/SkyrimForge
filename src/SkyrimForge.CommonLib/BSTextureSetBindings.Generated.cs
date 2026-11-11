@@ -8,7 +8,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSTextureSetBindings
 {
-    extension(BSTextureSet self)
+    extension<T>(T self) where T : IBSTextureSet
     {
         public string? GetTexturePath(BSTextureSet.Textures.Texture texture) => Marshal.PtrToStringUTF8(NativeBindings.SF_BSTextureSet_GetTexturePath(self.Address, texture));
         public void SetTexture(BSTextureSet.Textures.Texture texture, NiSourceTexture? srcTexture) => NativeBindings.SF_BSTextureSet_SetTexture(self.Address, texture, srcTexture?.Address ?? 0);

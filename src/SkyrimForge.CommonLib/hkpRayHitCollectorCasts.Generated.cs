@@ -8,6 +8,9 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_hkpRayHitCollectorCast_SpecificItemCollector(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpRayHitCollectorCast_hkpAllRayHitCollector(nint self);
 
     [LibraryImport(library)]
@@ -27,8 +30,14 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class hkpRayHitCollectorCasts
 {
+    extension(hkpClosestRayHitCollector self)
+    {
+        public SpecificItemCollector? AsSpecificItemCollector() => SpecificItemCollector.OrNull(NativeBindings.SF_hkpRayHitCollectorCast_SpecificItemCollector(self.Address));
+    }
+
     extension(hkpRayHitCollector self)
     {
+        public SpecificItemCollector? AsSpecificItemCollector() => SpecificItemCollector.OrNull(NativeBindings.SF_hkpRayHitCollectorCast_SpecificItemCollector(self.Address));
         public hkpAllRayHitCollector? AshkpAllRayHitCollector() => hkpAllRayHitCollector.OrNull(NativeBindings.SF_hkpRayHitCollectorCast_hkpAllRayHitCollector(self.Address));
         public hkpAllRayHitTempCollector? AshkpAllRayHitTempCollector() => hkpAllRayHitTempCollector.OrNull(NativeBindings.SF_hkpRayHitCollectorCast_hkpAllRayHitTempCollector(self.Address));
         public hkpClosestRayHitCollector? AshkpClosestRayHitCollector() => hkpClosestRayHitCollector.OrNull(NativeBindings.SF_hkpRayHitCollectorCast_hkpClosestRayHitCollector(self.Address));
@@ -37,5 +46,17 @@ public static class hkpRayHitCollectorCasts
     extension<T>(T self) where T : IhkpRayHitCollector
     {
         public hkpRayHitCollector AshkpRayHitCollector() => hkpRayHitCollector.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IhkpClosestRayHitCollector, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class hkpClosestRayHitCollectorCasts
+{
+    extension<T>(T self) where T : IhkpClosestRayHitCollector
+    {
+        public hkpClosestRayHitCollector AshkpClosestRayHitCollector() => hkpClosestRayHitCollector.FromAddress(self.Address);
     }
 }

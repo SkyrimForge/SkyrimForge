@@ -23,7 +23,13 @@ internal static partial class NativeBindings
     internal static partial nint SF_GFxStateCast_GFxImageLoader(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_GFxStateCast_GFxLog(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_GFxStateCast_GFxTranslator(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxStateCast_LoggingDisabler(nint self);
 }
 
 /// <summary>
@@ -46,6 +52,11 @@ public static class GFxStateCasts
         public BSScaleformImageLoader? AsBSScaleformImageLoader() => BSScaleformImageLoader.OrNull(NativeBindings.SF_GFxStateCast_BSScaleformImageLoader(self.Address));
     }
 
+    extension(GFxLog self)
+    {
+        public LoggingDisabler? AsLoggingDisabler() => LoggingDisabler.OrNull(NativeBindings.SF_GFxStateCast_LoggingDisabler(self.Address));
+    }
+
     extension(GFxState self)
     {
         public BSScaleformImageLoader? AsBSScaleformImageLoader() => BSScaleformImageLoader.OrNull(NativeBindings.SF_GFxStateCast_BSScaleformImageLoader(self.Address));
@@ -53,7 +64,9 @@ public static class GFxStateCasts
         public FxDelegate? AsFxDelegate() => FxDelegate.OrNull(NativeBindings.SF_GFxStateCast_FxDelegate(self.Address));
         public GFxExternalInterface? AsGFxExternalInterface() => GFxExternalInterface.OrNull(NativeBindings.SF_GFxStateCast_GFxExternalInterface(self.Address));
         public GFxImageLoader? AsGFxImageLoader() => GFxImageLoader.OrNull(NativeBindings.SF_GFxStateCast_GFxImageLoader(self.Address));
+        public GFxLog? AsGFxLog() => GFxLog.OrNull(NativeBindings.SF_GFxStateCast_GFxLog(self.Address));
         public GFxTranslator? AsGFxTranslator() => GFxTranslator.OrNull(NativeBindings.SF_GFxStateCast_GFxTranslator(self.Address));
+        public LoggingDisabler? AsLoggingDisabler() => LoggingDisabler.OrNull(NativeBindings.SF_GFxStateCast_LoggingDisabler(self.Address));
     }
 
     extension<T>(T self) where T : IGFxState
@@ -88,6 +101,18 @@ public static class GFxImageLoaderCasts
     extension<T>(T self) where T : IGFxImageLoader
     {
         public GFxImageLoader AsGFxImageLoader() => GFxImageLoader.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IGFxLog, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class GFxLogCasts
+{
+    extension<T>(T self) where T : IGFxLog
+    {
+        public GFxLog AsGFxLog() => GFxLog.FromAddress(self.Address);
     }
 }
 

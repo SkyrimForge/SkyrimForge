@@ -9,6 +9,6 @@ public static class NiBoneMatrixSetterIBindings
 {
     extension(NiBoneMatrixSetterI self)
     {
-        public void SetBoneMatrices(NiSkinInstance skin, NiSkinPartition.Partition partition, NiTransform transform) => NativeBindings.SF_NiBoneMatrixSetterI_SetBoneMatrices(self.Address, skin.Address, partition.Address, transform.Address);
+        public void SetBoneMatrices<TNiSkinInstance>(TNiSkinInstance skin, NiSkinPartition.Partition partition, NiTransform transform) where TNiSkinInstance : INiSkinInstance => NativeBindings.SF_NiBoneMatrixSetterI_SetBoneMatrices(self.Address, skin.Address, partition.Address, transform.Address);
     }
 }

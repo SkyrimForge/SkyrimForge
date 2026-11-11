@@ -20,13 +20,25 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSIInputDeviceCast_BSMouseDevice(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSIInputDeviceCast_BSOpenVRControllerDevice(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSIInputDeviceCast_BSPCGamepadDeviceDelegate(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSIInputDeviceCast_BSPCGamepadDeviceHandler(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSIInputDeviceCast_BSPCOrbisGamepadDevice(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSIInputDeviceCast_BSTrackedControllerDevice(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSIInputDeviceCast_BSVirtualKeyboardDevice(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSIInputDeviceCast_BSWin32GamepadDevice(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSIInputDeviceCast_BSWin32KeyboardDevice(nint self);
@@ -51,6 +63,8 @@ public static class BSIInputDeviceCasts
     extension(BSGamepadDevice self)
     {
         public BSPCGamepadDeviceDelegate? AsBSPCGamepadDeviceDelegate() => BSPCGamepadDeviceDelegate.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSPCGamepadDeviceDelegate(self.Address));
+        public BSPCOrbisGamepadDevice? AsBSPCOrbisGamepadDevice() => BSPCOrbisGamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSPCOrbisGamepadDevice(self.Address));
+        public BSWin32GamepadDevice? AsBSWin32GamepadDevice() => BSWin32GamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32GamepadDevice(self.Address));
     }
 
     extension(BSIInputDevice self)
@@ -59,9 +73,13 @@ public static class BSIInputDeviceCasts
         public BSInputDevice? AsBSInputDevice() => BSInputDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSInputDevice(self.Address));
         public BSKeyboardDevice? AsBSKeyboardDevice() => BSKeyboardDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSKeyboardDevice(self.Address));
         public BSMouseDevice? AsBSMouseDevice() => BSMouseDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSMouseDevice(self.Address));
+        public BSOpenVRControllerDevice? AsBSOpenVRControllerDevice() => BSOpenVRControllerDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSOpenVRControllerDevice(self.Address));
         public BSPCGamepadDeviceDelegate? AsBSPCGamepadDeviceDelegate() => BSPCGamepadDeviceDelegate.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSPCGamepadDeviceDelegate(self.Address));
         public BSPCGamepadDeviceHandler? AsBSPCGamepadDeviceHandler() => BSPCGamepadDeviceHandler.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSPCGamepadDeviceHandler(self.Address));
+        public BSPCOrbisGamepadDevice? AsBSPCOrbisGamepadDevice() => BSPCOrbisGamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSPCOrbisGamepadDevice(self.Address));
+        public BSTrackedControllerDevice? AsBSTrackedControllerDevice() => BSTrackedControllerDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSTrackedControllerDevice(self.Address));
         public BSVirtualKeyboardDevice? AsBSVirtualKeyboardDevice() => BSVirtualKeyboardDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSVirtualKeyboardDevice(self.Address));
+        public BSWin32GamepadDevice? AsBSWin32GamepadDevice() => BSWin32GamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32GamepadDevice(self.Address));
         public BSWin32KeyboardDevice? AsBSWin32KeyboardDevice() => BSWin32KeyboardDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32KeyboardDevice(self.Address));
         public BSWin32MouseDevice? AsBSWin32MouseDevice() => BSWin32MouseDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32MouseDevice(self.Address));
         public BSWin32VirtualKeyboardDevice? AsBSWin32VirtualKeyboardDevice() => BSWin32VirtualKeyboardDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32VirtualKeyboardDevice(self.Address));
@@ -77,8 +95,12 @@ public static class BSIInputDeviceCasts
         public BSGamepadDevice? AsBSGamepadDevice() => BSGamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSGamepadDevice(self.Address));
         public BSKeyboardDevice? AsBSKeyboardDevice() => BSKeyboardDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSKeyboardDevice(self.Address));
         public BSMouseDevice? AsBSMouseDevice() => BSMouseDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSMouseDevice(self.Address));
+        public BSOpenVRControllerDevice? AsBSOpenVRControllerDevice() => BSOpenVRControllerDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSOpenVRControllerDevice(self.Address));
         public BSPCGamepadDeviceDelegate? AsBSPCGamepadDeviceDelegate() => BSPCGamepadDeviceDelegate.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSPCGamepadDeviceDelegate(self.Address));
+        public BSPCOrbisGamepadDevice? AsBSPCOrbisGamepadDevice() => BSPCOrbisGamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSPCOrbisGamepadDevice(self.Address));
+        public BSTrackedControllerDevice? AsBSTrackedControllerDevice() => BSTrackedControllerDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSTrackedControllerDevice(self.Address));
         public BSVirtualKeyboardDevice? AsBSVirtualKeyboardDevice() => BSVirtualKeyboardDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSVirtualKeyboardDevice(self.Address));
+        public BSWin32GamepadDevice? AsBSWin32GamepadDevice() => BSWin32GamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32GamepadDevice(self.Address));
         public BSWin32KeyboardDevice? AsBSWin32KeyboardDevice() => BSWin32KeyboardDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32KeyboardDevice(self.Address));
         public BSWin32MouseDevice? AsBSWin32MouseDevice() => BSWin32MouseDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32MouseDevice(self.Address));
         public BSWin32VirtualKeyboardDevice? AsBSWin32VirtualKeyboardDevice() => BSWin32VirtualKeyboardDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32VirtualKeyboardDevice(self.Address));
@@ -94,6 +116,17 @@ public static class BSIInputDeviceCasts
     extension(BSMouseDevice self)
     {
         public BSWin32MouseDevice? AsBSWin32MouseDevice() => BSWin32MouseDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32MouseDevice(self.Address));
+    }
+
+    extension(BSPCGamepadDeviceDelegate self)
+    {
+        public BSPCOrbisGamepadDevice? AsBSPCOrbisGamepadDevice() => BSPCOrbisGamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSPCOrbisGamepadDevice(self.Address));
+        public BSWin32GamepadDevice? AsBSWin32GamepadDevice() => BSWin32GamepadDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSWin32GamepadDevice(self.Address));
+    }
+
+    extension(BSTrackedControllerDevice self)
+    {
+        public BSOpenVRControllerDevice? AsBSOpenVRControllerDevice() => BSOpenVRControllerDevice.OrNull(NativeBindings.SF_BSIInputDeviceCast_BSOpenVRControllerDevice(self.Address));
     }
 
     extension(BSVirtualKeyboardDevice self)
@@ -147,6 +180,30 @@ public static class BSMouseDeviceCasts
     extension<T>(T self) where T : IBSMouseDevice
     {
         public BSMouseDevice AsBSMouseDevice() => BSMouseDevice.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBSPCGamepadDeviceDelegate, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSPCGamepadDeviceDelegateCasts
+{
+    extension<T>(T self) where T : IBSPCGamepadDeviceDelegate
+    {
+        public BSPCGamepadDeviceDelegate AsBSPCGamepadDeviceDelegate() => BSPCGamepadDeviceDelegate.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBSTrackedControllerDevice, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSTrackedControllerDeviceCasts
+{
+    extension<T>(T self) where T : IBSTrackedControllerDevice
+    {
+        public BSTrackedControllerDevice AsBSTrackedControllerDevice() => BSTrackedControllerDevice.FromAddress(self.Address);
     }
 }
 

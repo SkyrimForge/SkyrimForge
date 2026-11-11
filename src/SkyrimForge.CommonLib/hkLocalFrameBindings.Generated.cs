@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkLocalFrameBindings
 {
-    extension(hkLocalFrame self)
+    extension<T>(T self) where T : IhkLocalFrame
     {
         public hkLocalFrameGroup? GetGroup() => hkLocalFrameGroup.OrNull(NativeBindings.SF_hkLocalFrame_GetGroup(self.Address));
         public void GetOrigin(hkVector4 origin) => NativeBindings.SF_hkLocalFrame_GetOrigin(self.Address, origin.Address);

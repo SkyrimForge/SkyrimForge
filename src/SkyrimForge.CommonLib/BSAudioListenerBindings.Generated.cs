@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSAudioListenerBindings
 {
-    extension(BSAudioListener self)
+    extension<T>(T self) where T : IBSAudioListener
     {
         public NiPoint3 ListenerPosition { get => NativeBindings.SF_BSAudioListener_ListenerPosition_Get(self.Address); set => NativeBindings.SF_BSAudioListener_ListenerPosition_Set(self.Address, value); }
     }

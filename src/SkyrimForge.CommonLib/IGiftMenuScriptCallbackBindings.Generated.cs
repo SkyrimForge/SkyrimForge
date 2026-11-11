@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class IGiftMenuScriptCallbackBindings
 {
-    extension(IGiftMenuScriptCallback self)
+    extension<T>(T self) where T : IGiftMenuScriptCallback_
     {
         public void Run(int totalValueTransferred) => NativeBindings.SF_IGiftMenuScriptCallback_Run(self.Address, totalValueTransferred);
     }

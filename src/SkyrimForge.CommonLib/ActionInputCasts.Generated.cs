@@ -9,6 +9,9 @@ internal static partial class NativeBindings
 {
     [LibraryImport(library)]
     internal static partial nint SF_ActionInputCast_BGSActionData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ActionInputCast_TESActionData(nint self);
 }
 
 /// <summary>
@@ -24,10 +27,28 @@ public static class ActionInputCasts
     extension(ActionInput self)
     {
         public BGSActionData? AsBGSActionData() => BGSActionData.OrNull(NativeBindings.SF_ActionInputCast_BGSActionData(self.Address));
+        public TESActionData? AsTESActionData() => TESActionData.OrNull(NativeBindings.SF_ActionInputCast_TESActionData(self.Address));
     }
 
     extension<T>(T self) where T : IActionInput
     {
         public ActionInput AsActionInput() => ActionInput.FromAddress(self.Address);
+    }
+
+    extension(BGSActionData self)
+    {
+        public TESActionData? AsTESActionData() => TESActionData.OrNull(NativeBindings.SF_ActionInputCast_TESActionData(self.Address));
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBGSActionData, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BGSActionDataCasts
+{
+    extension<T>(T self) where T : IBGSActionData
+    {
+        public BGSActionData AsBGSActionData() => BGSActionData.FromAddress(self.Address);
     }
 }

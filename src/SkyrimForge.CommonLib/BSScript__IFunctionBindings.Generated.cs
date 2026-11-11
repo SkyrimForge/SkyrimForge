@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSScript__IFunctionBindings
 {
-    extension(BSScript.IFunction self)
+    extension<T>(T self) where T : BSScript.IFunction_
     {
         public BSScript.IFunction.CallResult Call<TErrorLogger>(BSScript.Stack? stack, TErrorLogger logger, BSScript.Internal.VirtualMachine vm, bool arg4) where TErrorLogger : BSScript.IErrorLogger => NativeBindings.SF_BSScript__IFunction_Call(self.Address, stack?.Address ?? 0, logger.Address, vm.Address, arg4);
         public bool CanBeCalledFromTasklets() => NativeBindings.SF_BSScript__IFunction_CanBeCalledFromTasklets(self.Address);

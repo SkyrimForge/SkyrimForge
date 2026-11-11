@@ -11,6 +11,12 @@ public static class GMemoryHeap__HeapDescBindings
     {
         public ulong Arena { get => NativeBindings.SF_GMemoryHeap__HeapDesc_Arena_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_Arena_Set(self.Address, value); }
         public void Clear() => NativeBindings.SF_GMemoryHeap__HeapDesc_Clear(self.Address);
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_GMemoryHeap__HeapDesc_Delete(self.Address);
         public GMemoryHeap.HeapFlags Flags { get => (GMemoryHeap.HeapFlags)NativeBindings.SF_GMemoryHeap__HeapDesc_Flags_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_Flags_Set(self.Address, (uint)value); }
         public ulong Granularity { get => NativeBindings.SF_GMemoryHeap__HeapDesc_Granularity_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_Granularity_Set(self.Address, value); }
         public GHeapID HeapID { get => NativeBindings.SF_GMemoryHeap__HeapDesc_HeapID_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_HeapID_Set(self.Address, value); }
@@ -18,5 +24,12 @@ public static class GMemoryHeap__HeapDescBindings
         public ulong MinAlign { get => NativeBindings.SF_GMemoryHeap__HeapDesc_MinAlign_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_MinAlign_Set(self.Address, value); }
         public ulong Reserve { get => NativeBindings.SF_GMemoryHeap__HeapDesc_Reserve_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_Reserve_Set(self.Address, value); }
         public ulong Threshold { get => NativeBindings.SF_GMemoryHeap__HeapDesc_Threshold_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_Threshold_Set(self.Address, value); }
+    }
+
+    extension(GMemoryHeap.HeapDesc)
+    {
+        /// <summary>Allocates RE::GMemoryHeap::HeapDesc on the game's heap.</summary>
+        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        public static GMemoryHeap.HeapDesc New() => GMemoryHeap.HeapDesc.FromAddress(NativeBindings.SF_GMemoryHeap__HeapDesc_New());
     }
 }

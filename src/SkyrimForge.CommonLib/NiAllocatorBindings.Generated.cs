@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class NiAllocatorBindings
 {
-    extension(NiAllocator self)
+    extension<T>(T self) where T : INiAllocator
     {
         public nint Allocate(ref ulong sizeInBytes, ref ulong alignment, NiMemEventType eventType, bool provideAccurateSizeOnDeallocate, string file, int line, string function) => NativeBindings.SF_NiAllocator_Allocate(self.Address, ref sizeInBytes, ref alignment, eventType, provideAccurateSizeOnDeallocate, file ?? throw new System.ArgumentNullException(nameof(file)), line, function ?? throw new System.ArgumentNullException(nameof(function)));
         public void Deallocate(nint memory, NiMemEventType eventType, ulong sizeInBytes) => NativeBindings.SF_NiAllocator_Deallocate(self.Address, memory, eventType, sizeInBytes);

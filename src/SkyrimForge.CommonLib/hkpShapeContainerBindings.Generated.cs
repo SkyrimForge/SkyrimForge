@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpShapeContainerBindings
 {
-    extension(hkpShapeContainer self)
+    extension<T>(T self) where T : IhkpShapeContainer
     {
         public hkpShape? GetChildShape(uint key, hkpShapeBuffer buffer) => hkpShape.OrNull(NativeBindings.SF_hkpShapeContainer_GetChildShape(self.Address, key, buffer.Address));
         public uint GetFirstKey() => NativeBindings.SF_hkpShapeContainer_GetFirstKey(self.Address);

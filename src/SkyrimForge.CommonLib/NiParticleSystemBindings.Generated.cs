@@ -9,7 +9,7 @@ public static class NiParticleSystemBindings
 {
     extension<T>(T self) where T : INiParticleSystem
     {
-        public void AddModifier(NiPSysModifier modifier) => NativeBindings.SF_NiParticleSystem_AddModifier(self.Address, modifier.Address);
+        public void AddModifier<TNiPSysModifier>(TNiPSysModifier modifier) where TNiPSysModifier : INiPSysModifier => NativeBindings.SF_NiParticleSystem_AddModifier(self.Address, modifier.Address);
         public void DoUpdateSystem(float time) => NativeBindings.SF_NiParticleSystem_Do_UpdateSystem(self.Address, time);
         public NiParticleSystem.PARTICLESYSTEM_RUNTIME_DATA ParticleSystemRuntimeData => NiParticleSystem.PARTICLESYSTEM_RUNTIME_DATA.FromAddress(NativeBindings.SF_NiParticleSystem_GetParticleSystemRuntimeData(self.Address));
         public void UpdateSystem(float time) => NativeBindings.SF_NiParticleSystem_UpdateSystem(self.Address, time);

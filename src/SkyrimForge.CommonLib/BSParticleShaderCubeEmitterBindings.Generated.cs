@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSParticleShaderCubeEmitterBindings
 {
-    extension(BSParticleShaderCubeEmitter self)
+    extension<T>(T self) where T : IBSParticleShaderCubeEmitter
     {
         public NiPoint3 CameraOffsetVector { get => NativeBindings.SF_BSParticleShaderCubeEmitter_CameraOffsetVector_Get(self.Address); set => NativeBindings.SF_BSParticleShaderCubeEmitter_CameraOffsetVector_Set(self.Address, value); }
         public NiPoint3 CompositeOffsetVector { get => NativeBindings.SF_BSParticleShaderCubeEmitter_CompositeOffsetVector_Get(self.Address); set => NativeBindings.SF_BSParticleShaderCubeEmitter_CompositeOffsetVector_Set(self.Address, value); }

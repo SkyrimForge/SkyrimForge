@@ -11,10 +11,22 @@ internal static partial class NativeBindings
     internal static partial nint SF_HUDObjectCast_ActorValueMeter(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_HUDObjectCast_Compass(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDObjectCast_HUDChargeMeter(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_HUDObjectCast_HUDMeter(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_HUDObjectCast_HUDNotifications(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_HUDObjectCast_ShoutMeter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDObjectCast_StealthMeter(nint self);
 }
 
 /// <summary>
@@ -36,8 +48,12 @@ public static class HUDObjectCasts
     extension(HUDObject self)
     {
         public ActorValueMeter? AsActorValueMeter() => ActorValueMeter.OrNull(NativeBindings.SF_HUDObjectCast_ActorValueMeter(self.Address));
+        public Compass? AsCompass() => Compass.OrNull(NativeBindings.SF_HUDObjectCast_Compass(self.Address));
+        public HUDChargeMeter? AsHUDChargeMeter() => HUDChargeMeter.OrNull(NativeBindings.SF_HUDObjectCast_HUDChargeMeter(self.Address));
         public HUDMeter? AsHUDMeter() => HUDMeter.OrNull(NativeBindings.SF_HUDObjectCast_HUDMeter(self.Address));
+        public HUDNotifications? AsHUDNotifications() => HUDNotifications.OrNull(NativeBindings.SF_HUDObjectCast_HUDNotifications(self.Address));
         public ShoutMeter? AsShoutMeter() => ShoutMeter.OrNull(NativeBindings.SF_HUDObjectCast_ShoutMeter(self.Address));
+        public StealthMeter? AsStealthMeter() => StealthMeter.OrNull(NativeBindings.SF_HUDObjectCast_StealthMeter(self.Address));
     }
 
     extension<T>(T self) where T : IHUDObject

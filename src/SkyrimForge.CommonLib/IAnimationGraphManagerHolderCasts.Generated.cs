@@ -53,6 +53,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_IAnimationGraphManagerHolderCast_SimpleAnimationGraphManagerHolder(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_IAnimationGraphManagerHolderCast_StatsNode(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IAnimationGraphManagerHolderCast_SummonPlacementEffect(nint self);
 
     [LibraryImport(library)]
@@ -89,6 +92,7 @@ public static class IAnimationGraphManagerHolderCasts
         public ModelReferenceEffect? AsModelReferenceEffect() => ModelReferenceEffect.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_ModelReferenceEffect(self.Address));
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_PlayerCharacter(self.Address));
         public SimpleAnimationGraphManagerHolder? AsSimpleAnimationGraphManagerHolder() => SimpleAnimationGraphManagerHolder.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_SimpleAnimationGraphManagerHolder(self.Address));
+        public StatsNode? AsStatsNode() => StatsNode.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_StatsNode(self.Address));
         public SummonPlacementEffect? AsSummonPlacementEffect() => SummonPlacementEffect.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_SummonPlacementEffect(self.Address));
         public ObjectReference? AsObjectReference() => ObjectReference.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_TESObjectREFR(self.Address));
         public WeaponAnimationGraphManagerHolder? AsWeaponAnimationGraphManagerHolder() => WeaponAnimationGraphManagerHolder.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_WeaponAnimationGraphManagerHolder(self.Address));
@@ -103,6 +107,7 @@ public static class IAnimationGraphManagerHolderCasts
     {
         public ActorMagicCaster? AsActorMagicCaster() => ActorMagicCaster.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_ActorMagicCaster(self.Address));
         public ModelReferenceEffect? AsModelReferenceEffect() => ModelReferenceEffect.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_ModelReferenceEffect(self.Address));
+        public StatsNode? AsStatsNode() => StatsNode.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_StatsNode(self.Address));
         public SummonPlacementEffect? AsSummonPlacementEffect() => SummonPlacementEffect.OrNull(NativeBindings.SF_IAnimationGraphManagerHolderCast_SummonPlacementEffect(self.Address));
     }
 }

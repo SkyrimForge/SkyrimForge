@@ -11,7 +11,16 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkpEntityListenerCast_BGSAcousticSpaceListener(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpEntityListenerCast_ahkpCharacterProxy(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpEntityListenerCast_bhkEntityListener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpEntityListenerCast_hkpCharacterProxy(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpEntityListenerCast_hkpCharacterRigidBody(nint self);
 }
 
 /// <summary>
@@ -32,7 +41,10 @@ public static class hkpEntityListenerCasts
     extension(hkpEntityListener self)
     {
         public BGSAcousticSpaceListener? AsBGSAcousticSpaceListener() => BGSAcousticSpaceListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_BGSAcousticSpaceListener(self.Address));
+        public ahkpCharacterProxy? AsahkpCharacterProxy() => ahkpCharacterProxy.OrNull(NativeBindings.SF_hkpEntityListenerCast_ahkpCharacterProxy(self.Address));
         public bhkEntityListener? AsbhkEntityListener() => bhkEntityListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_bhkEntityListener(self.Address));
+        public hkpCharacterProxy? AshkpCharacterProxy() => hkpCharacterProxy.OrNull(NativeBindings.SF_hkpEntityListenerCast_hkpCharacterProxy(self.Address));
+        public hkpCharacterRigidBody? AshkpCharacterRigidBody() => hkpCharacterRigidBody.OrNull(NativeBindings.SF_hkpEntityListenerCast_hkpCharacterRigidBody(self.Address));
     }
 
     extension<T>(T self) where T : IhkpEntityListener
@@ -50,5 +62,17 @@ public static class bhkEntityListenerCasts
     extension<T>(T self) where T : IbhkEntityListener
     {
         public bhkEntityListener AsbhkEntityListener() => bhkEntityListener.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IhkpCharacterProxy, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class hkpCharacterProxyCasts
+{
+    extension<T>(T self) where T : IhkpCharacterProxy
+    {
+        public hkpCharacterProxy AshkpCharacterProxy() => hkpCharacterProxy.FromAddress(self.Address);
     }
 }

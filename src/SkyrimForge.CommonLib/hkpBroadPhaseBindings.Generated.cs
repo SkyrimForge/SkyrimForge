@@ -7,13 +7,13 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpBroadPhaseBindings
 {
-    extension(hkpBroadPhase self)
+    extension<T>(T self) where T : IhkpBroadPhase
     {
         public bool AreAabbsOverlapping<TBhA, TBhB>(TBhA bhA, TBhB bhB) where TBhA : IhkpBroadPhaseHandle where TBhB : IhkpBroadPhaseHandle => NativeBindings.SF_hkpBroadPhase_AreAabbsOverlapping(self.Address, bhA.Address, bhB.Address);
         public string? CalcAabbCache(hkAabb aabb) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_hkpBroadPhase_CalcAabbCache(self.Address, aabb.Address, ref first, capacity));
         public hkpBroadPhase.Capabilities Caps => (hkpBroadPhase.Capabilities)NativeBindings.SF_hkpBroadPhase_Caps_Get(self.Address);
-        public void CastAabb(hkpBroadPhase.hkpCastAabbInput input, hkpBroadPhaseCastCollector collector) => NativeBindings.SF_hkpBroadPhase_CastAabb(self.Address, input.Address, collector.Address);
-        public void CastRay(hkpBroadPhase.hkpCastRayInput input, hkpBroadPhaseCastCollector collectorBase, int collectorStriding) => NativeBindings.SF_hkpBroadPhase_CastRay(self.Address, input.Address, collectorBase.Address, collectorStriding);
+        public void CastAabb<ThkpBroadPhaseCastCollector>(hkpBroadPhase.hkpCastAabbInput input, ThkpBroadPhaseCastCollector collector) where ThkpBroadPhaseCastCollector : IhkpBroadPhaseCastCollector => NativeBindings.SF_hkpBroadPhase_CastAabb(self.Address, input.Address, collector.Address);
+        public void CastRay<ThkpBroadPhaseCastCollector>(hkpBroadPhase.hkpCastRayInput input, ThkpBroadPhaseCastCollector collectorBase, int collectorStriding) where ThkpBroadPhaseCastCollector : IhkpBroadPhaseCastCollector => NativeBindings.SF_hkpBroadPhase_CastRay(self.Address, input.Address, collectorBase.Address, collectorStriding);
         public void CheckDeterminism() => NativeBindings.SF_hkpBroadPhase_CheckDeterminism(self.Address);
         public hkCriticalSection? CriticalSection { get => hkCriticalSection.OrNull(NativeBindings.SF_hkpBroadPhase_CriticalSection_Get(self.Address)); set => NativeBindings.SF_hkpBroadPhase_CriticalSection_Set(self.Address, value?.Address ?? 0); }
         public void Defragment() => NativeBindings.SF_hkpBroadPhase_Defragment(self.Address);
@@ -25,7 +25,7 @@ public static class hkpBroadPhaseBindings
         public void GetOffsetLowHigh32bit(hkVector4 offsetLow32bit, hkVector4 offsetHigh32bit) => NativeBindings.SF_hkpBroadPhase_GetOffsetLowHigh32bit(self.Address, offsetLow32bit.Address, offsetHigh32bit.Address);
         public hkpBroadPhase.BroadPhaseType GethkpBroadPhaseType() => NativeBindings.SF_hkpBroadPhase_GetType(self.Address);
         public hkMultiThreadCheck MultiThreadCheck => hkMultiThreadCheck.FromAddress(NativeBindings.SF_hkpBroadPhase_MultiThreadCheck_Get(self.Address));
-        public void QuerySingleAabbWithCollector(hkAabb aabb, hkpBroadPhaseCastCollector collector) => NativeBindings.SF_hkpBroadPhase_QuerySingleAabbWithCollector(self.Address, aabb.Address, collector.Address);
+        public void QuerySingleAabbWithCollector<ThkpBroadPhaseCastCollector>(hkAabb aabb, ThkpBroadPhaseCastCollector collector) where ThkpBroadPhaseCastCollector : IhkpBroadPhaseCastCollector => NativeBindings.SF_hkpBroadPhase_QuerySingleAabbWithCollector(self.Address, aabb.Address, collector.Address);
         public void Set32BitOffsetAndScale(hkVector4 offsetLow, hkVector4 offsetHigh, hkVector4 scale) => NativeBindings.SF_hkpBroadPhase_Set32BitOffsetAndScale(self.Address, offsetLow.Address, offsetHigh.Address, scale.Address);
         public ushort Size => NativeBindings.SF_hkpBroadPhase_Size_Get(self.Address);
         public hkpBroadPhase.BroadPhaseType Type => (hkpBroadPhase.BroadPhaseType)NativeBindings.SF_hkpBroadPhase_Type_Get(self.Address);

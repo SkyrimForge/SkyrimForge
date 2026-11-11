@@ -26,13 +26,22 @@ internal static partial class NativeBindings
     internal static partial nint SF_MenuEventHandlerCast_FavoritesHandler(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_MenuEventHandlerCast_Inventory3DManager(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_MenuEventHandlerCast_JournalMenu(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MenuEventHandlerCast_LocalMapMenu__InputHandler(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuEventHandlerCast_LockpickingMenu(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuEventHandlerCast_MapInputHandler(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MenuEventHandlerCast_MapLookHandler(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuEventHandlerCast_MapMoveHandler(nint self);
@@ -62,6 +71,7 @@ public static class MenuEventHandlerCasts
 {
     extension(MapInputHandler self)
     {
+        public MapLookHandler? AsMapLookHandler() => MapLookHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapLookHandler(self.Address));
         public MapMoveHandler? AsMapMoveHandler() => MapMoveHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapMoveHandler(self.Address));
         public MapZoomHandler? AsMapZoomHandler() => MapZoomHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapZoomHandler(self.Address));
     }
@@ -74,9 +84,12 @@ public static class MenuEventHandlerCasts
         public CraftingMenu? AsCraftingMenu() => CraftingMenu.OrNull(NativeBindings.SF_MenuEventHandlerCast_CraftingMenu(self.Address));
         public DirectionHandler? AsDirectionHandler() => DirectionHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_DirectionHandler(self.Address));
         public FavoritesHandler? AsFavoritesHandler() => FavoritesHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_FavoritesHandler(self.Address));
+        public Inventory3DManager? AsInventory3DManager() => Inventory3DManager.OrNull(NativeBindings.SF_MenuEventHandlerCast_Inventory3DManager(self.Address));
         public JournalMenu? AsJournalMenu() => JournalMenu.OrNull(NativeBindings.SF_MenuEventHandlerCast_JournalMenu(self.Address));
+        public LocalMapMenu.InputHandler? AsLocalMapMenuInputHandler() => LocalMapMenu.InputHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_LocalMapMenu__InputHandler(self.Address));
         public LockpickingMenu? AsLockpickingMenu() => LockpickingMenu.OrNull(NativeBindings.SF_MenuEventHandlerCast_LockpickingMenu(self.Address));
         public MapInputHandler? AsMapInputHandler() => MapInputHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapInputHandler(self.Address));
+        public MapLookHandler? AsMapLookHandler() => MapLookHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapLookHandler(self.Address));
         public MapMoveHandler? AsMapMoveHandler() => MapMoveHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapMoveHandler(self.Address));
         public MapZoomHandler? AsMapZoomHandler() => MapZoomHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapZoomHandler(self.Address));
         public MenuOpenHandler? AsMenuOpenHandler() => MenuOpenHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MenuOpenHandler(self.Address));

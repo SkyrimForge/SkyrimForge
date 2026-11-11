@@ -14,7 +14,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSReloadShaderICast_BSImagespaceShader(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSReloadShaderICast_BSImagespaceShaderBlur3(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSReloadShaderICast_BSImagespaceShaderISTemporalAA(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSReloadShaderICast_BSLightingShader(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSReloadShaderICast_BSShader(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSReloadShaderICast_BSUtilityShader(nint self);
 }
 
 /// <summary>
@@ -31,7 +43,23 @@ public static class BSReloadShaderICasts
     {
         public BSComputeShader? AsBSComputeShader() => BSComputeShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSComputeShader(self.Address));
         public BSImagespaceShader? AsBSImagespaceShader() => BSImagespaceShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSImagespaceShader(self.Address));
+        public BSImagespaceShaderBlur3? AsBSImagespaceShaderBlur3() => BSImagespaceShaderBlur3.OrNull(NativeBindings.SF_BSReloadShaderICast_BSImagespaceShaderBlur3(self.Address));
+        public BSImagespaceShaderISTemporalAA? AsBSImagespaceShaderISTemporalAA() => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_BSReloadShaderICast_BSImagespaceShaderISTemporalAA(self.Address));
+        public BSLightingShader? AsBSLightingShader() => BSLightingShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSLightingShader(self.Address));
         public BSShader? AsBSShader() => BSShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSShader(self.Address));
+        public BSUtilityShader? AsBSUtilityShader() => BSUtilityShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSUtilityShader(self.Address));
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBSImagespaceShader, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSImagespaceShaderCasts
+{
+    extension<T>(T self) where T : IBSImagespaceShader
+    {
+        public BSImagespaceShader AsBSImagespaceShader() => BSImagespaceShader.FromAddress(self.Address);
     }
 }
 

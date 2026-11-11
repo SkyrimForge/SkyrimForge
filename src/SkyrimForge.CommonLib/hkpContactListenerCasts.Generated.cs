@@ -15,6 +15,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpContactListenerCast_bhkContactListener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpContactListenerCast_bhkTelekinesisListener(nint self);
 }
 
 /// <summary>
@@ -36,6 +39,7 @@ public static class hkpContactListenerCasts
     {
         public FOCollisionListener? AsFOCollisionListener() => FOCollisionListener.OrNull(NativeBindings.SF_hkpContactListenerCast_FOCollisionListener(self.Address));
         public bhkBackfaceContactListener? AsbhkBackfaceContactListener() => bhkBackfaceContactListener.OrNull(NativeBindings.SF_hkpContactListenerCast_bhkBackfaceContactListener(self.Address));
+        public bhkTelekinesisListener? AsbhkTelekinesisListener() => bhkTelekinesisListener.OrNull(NativeBindings.SF_hkpContactListenerCast_bhkTelekinesisListener(self.Address));
     }
 
     extension(hkpContactListener self)
@@ -43,6 +47,7 @@ public static class hkpContactListenerCasts
         public FOCollisionListener? AsFOCollisionListener() => FOCollisionListener.OrNull(NativeBindings.SF_hkpContactListenerCast_FOCollisionListener(self.Address));
         public bhkBackfaceContactListener? AsbhkBackfaceContactListener() => bhkBackfaceContactListener.OrNull(NativeBindings.SF_hkpContactListenerCast_bhkBackfaceContactListener(self.Address));
         public bhkContactListener? AsbhkContactListener() => bhkContactListener.OrNull(NativeBindings.SF_hkpContactListenerCast_bhkContactListener(self.Address));
+        public bhkTelekinesisListener? AsbhkTelekinesisListener() => bhkTelekinesisListener.OrNull(NativeBindings.SF_hkpContactListenerCast_bhkTelekinesisListener(self.Address));
     }
 
     extension<T>(T self) where T : IhkpContactListener

@@ -7,12 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSLightingShaderPropertyBindings
 {
-    extension(BSLightingShaderProperty self)
+    extension<T>(T self) where T : IBSLightingShaderProperty
     {
         public ReadableGameList<BSShaderProperty.RenderPassArray> ArrayQueue => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSLightingShaderProperty_ArrayQueue(address, ref first, capacity), BSShaderProperty.RenderPassArray.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSLightingShaderProperty_ArrayQueue));
         public byte ArrayQueueReadIndex { get => NativeBindings.SF_BSLightingShaderProperty_ArrayQueueReadIndex_Get(self.Address); set => NativeBindings.SF_BSLightingShaderProperty_ArrayQueueReadIndex_Set(self.Address, value); }
         public byte ArrayQueueWriteIndex { get => NativeBindings.SF_BSLightingShaderProperty_ArrayQueueWriteIndex_Get(self.Address); set => NativeBindings.SF_BSLightingShaderProperty_ArrayQueueWriteIndex_Set(self.Address, value); }
-        public void CopyMembers(BSLightingShaderProperty other) => NativeBindings.SF_BSLightingShaderProperty_CopyMembers(self.Address, other.Address);
+        public void CopyMembers<TBSLightingShaderProperty>(TBSLightingShaderProperty other) where TBSLightingShaderProperty : IBSLightingShaderProperty => NativeBindings.SF_BSLightingShaderProperty_CopyMembers(self.Address, other.Address);
         public BSLightingShaderProperty? Ctor() => BSLightingShaderProperty.OrNull(NativeBindings.SF_BSLightingShaderProperty_Ctor(self.Address));
         public BSRenderPass? DepthPass { get => BSRenderPass.OrNull(NativeBindings.SF_BSLightingShaderProperty_DepthPass_Get(self.Address)); set => NativeBindings.SF_BSLightingShaderProperty_DepthPass_Set(self.Address, value?.Address ?? 0); }
         public float EmissiveMult { get => NativeBindings.SF_BSLightingShaderProperty_EmissiveMult_Get(self.Address); set => NativeBindings.SF_BSLightingShaderProperty_EmissiveMult_Set(self.Address, value); }

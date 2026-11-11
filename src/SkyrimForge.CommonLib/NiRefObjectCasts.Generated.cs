@@ -11,7 +11,16 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_Actor(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_ActorKnowledge(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_Archive(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_ArrowProjectile(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_AttackAnimationArrayMap(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BGSAttackData(nint self);
@@ -29,6 +38,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSAnimNote(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSBloodSplatterShaderProperty(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSBound(nint self);
 
     [LibraryImport(library)]
@@ -38,13 +50,31 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSCubeMapCamera(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSDismemberSkinInstance(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSDistantTreeShaderProperty(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSDynamicTriShape(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSEffectShaderProperty(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSFaceGenAnimationData(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSFaceGenBaseMorphExtraData(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSFaceGenModel(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSFaceGenModelExtraData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSFaceGenModelMap__Entry(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSFaceGenNiNode(nint self);
@@ -59,7 +89,13 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSFogProperty(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSFurnitureMarkerNode(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSGeometry(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSGrassShaderProperty(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSHandleRefObject(nint self);
@@ -68,7 +104,16 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSImagespaceShader(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSImagespaceShaderBlur3(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSImagespaceShaderISTemporalAA(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSInstanceTriShape(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSInvMarker(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSLODTriShape(nint self);
@@ -78,6 +123,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSLight(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSLightingShader(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSLightingShaderProperty(nint self);
@@ -98,6 +146,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSMultiBoundNode(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSMultiBoundOBB(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSMultiBoundRoom(nint self);
 
     [LibraryImport(library)]
@@ -111,6 +162,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSNiNode(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSOcclusionBox(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSOcclusionPlane(nint self);
@@ -134,6 +188,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSParticleShaderProperty(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSParticleShaderRainEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSParticleShaderSnowEmitter(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSParticleSystemManager(nint self);
 
     [LibraryImport(library)]
@@ -149,6 +209,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSPortalSharedNode(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSProceduralLightningController(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSSceneGraph(nint self);
 
     [LibraryImport(library)]
@@ -161,10 +224,28 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSShaderProperty(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSShaderTextureSet(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSShadowDirectionalLight(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSShadowFrustumLight(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSShadowLight(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSShadowParabolicLight(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSSimpleScaleController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSSkyShaderProperty(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSStripPSysData(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSStripParticleSystem(nint self);
@@ -176,13 +257,28 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSTempEffect(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSTempEffectDebris(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSTempEffectGeometryDecal(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSTempEffectParticle(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSTempEffectSPG(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSTempEffectSimpleDecal(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSTempEffectWeaponBlood(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSTempNodeManager(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSTerrainEffect(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSTextureSet(nint self);
@@ -194,7 +290,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSTriShape(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSUtilityShader(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSValueNode(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSWaterShaderProperty(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSWindModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSXFlags(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BarrierProjectile(nint self);
@@ -215,16 +323,103 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_CombatAimController(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatBehaviorResource(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatGroupDetectionListener(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatInventoryItem(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemMagic(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemPotion(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemScroll(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemShout(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemStaff(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCaster(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterBoundItem(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterCloak(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterDisarm(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterInvisibility(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterLight(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterOffensive(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterParalyze(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterReanimate(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterRestore(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterScript(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterStagger(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterSummon(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterTargetEffect(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMagicCasterWard(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatObject(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatPath(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatProjectileAimController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatTargetLocation(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatTargetLocationSearch(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatTargetLocationSearchResult(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatThreat(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_ConeProjectile(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_DetectionListener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_DetectionState(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_FlameProjectile(nint self);
@@ -278,6 +473,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_NiBillboardNode(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiBinaryExtraData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiBooleanExtraData(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiCamera(nint self);
 
     [LibraryImport(library)]
@@ -305,13 +506,25 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_NiFloatData(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiFloatExtraData(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiFloatInterpolator(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiFloatsExtraData(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiFogProperty(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiGeometryData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiIntegerExtraData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiIntegersExtraData(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiInterpController(nint self);
@@ -329,6 +542,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_NiMeshParticleSystem(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiMultiTargetTransformController(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiNode(nint self);
 
     [LibraryImport(library)]
@@ -339,6 +555,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiPSysData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysGravityModifier(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiPSysModifier(nint self);
@@ -374,6 +593,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_NiSourceTexture(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiStringExtraData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiStringsExtraData(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiSwitchNode(nint self);
 
     [LibraryImport(library)]
@@ -383,7 +608,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_NiTimeController(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiTriBasedGeomData(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiTriBasedGeometry(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiTriShapeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiTriStrips(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiTriStripsData(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_PlayerCharacter(nint self);
@@ -419,16 +656,67 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_TESWaterReflections(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkAction(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkBlendCollisionObject(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkCachingShapePhantom(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkCharProxyController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkCharRigidBodyController(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkCharacterController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkCharacterProxy(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkCharacterRigidBody(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkCollisionObject(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkCompressedMeshShape(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkCompressedMeshShapeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkConstraint(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkEntity(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkGroupConstraint(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkListShape(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkMalleableConstraint(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkMouseSpringAction(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkNiCollisionObject(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkPCollisionObject(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkPhantom(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkRagdollConstraint(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkRefObject(nint self);
@@ -437,10 +725,28 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_bhkRigidBody(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkRigidBodyT(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkSPCollisionObject(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkSerializable(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkShape(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkShapeCollection(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkShapePhantom(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkSimpleShapePhantom(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_bhkUnaryAction(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_bhkWorld(nint self);
@@ -459,39 +765,142 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class NiRefObjectCasts
 {
+    extension(bhkAction self)
+    {
+        public bhkMouseSpringAction? AsbhkMouseSpringAction() => bhkMouseSpringAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMouseSpringAction(self.Address));
+        public bhkUnaryAction? AsbhkUnaryAction() => bhkUnaryAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkUnaryAction(self.Address));
+    }
+
+    extension(bhkCharacterController self)
+    {
+        public bhkCharProxyController? AsbhkCharProxyController() => bhkCharProxyController.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharProxyController(self.Address));
+        public bhkCharRigidBodyController? AsbhkCharRigidBodyController() => bhkCharRigidBodyController.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharRigidBodyController(self.Address));
+    }
+
+    extension(bhkCollisionObject self)
+    {
+        public bhkBlendCollisionObject? AsbhkBlendCollisionObject() => bhkBlendCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkBlendCollisionObject(self.Address));
+    }
+
+    extension(bhkConstraint self)
+    {
+        public bhkGroupConstraint? AsbhkGroupConstraint() => bhkGroupConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkGroupConstraint(self.Address));
+        public bhkMalleableConstraint? AsbhkMalleableConstraint() => bhkMalleableConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMalleableConstraint(self.Address));
+        public bhkRagdollConstraint? AsbhkRagdollConstraint() => bhkRagdollConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRagdollConstraint(self.Address));
+    }
+
     extension(bhkEntity self)
     {
         public bhkRigidBody? AsbhkRigidBody() => bhkRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBody(self.Address));
+        public bhkRigidBodyT? AsbhkRigidBodyT() => bhkRigidBodyT.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBodyT(self.Address));
     }
 
     extension(bhkNiCollisionObject self)
     {
+        public bhkBlendCollisionObject? AsbhkBlendCollisionObject() => bhkBlendCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkBlendCollisionObject(self.Address));
         public bhkCollisionObject? AsbhkCollisionObject() => bhkCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCollisionObject(self.Address));
+        public bhkPCollisionObject? AsbhkPCollisionObject() => bhkPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPCollisionObject(self.Address));
+        public bhkSPCollisionObject? AsbhkSPCollisionObject() => bhkSPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSPCollisionObject(self.Address));
+    }
+
+    extension(bhkPCollisionObject self)
+    {
+        public bhkSPCollisionObject? AsbhkSPCollisionObject() => bhkSPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSPCollisionObject(self.Address));
+    }
+
+    extension(bhkPhantom self)
+    {
+        public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
+        public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
     }
 
     extension(bhkRefObject self)
     {
+        public bhkAction? AsbhkAction() => bhkAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkAction(self.Address));
+        public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
+        public bhkCharacterProxy? AsbhkCharacterProxy() => bhkCharacterProxy.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterProxy(self.Address));
+        public bhkCharacterRigidBody? AsbhkCharacterRigidBody() => bhkCharacterRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterRigidBody(self.Address));
+        public bhkCompressedMeshShape? AsbhkCompressedMeshShape() => bhkCompressedMeshShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCompressedMeshShape(self.Address));
+        public bhkConstraint? AsbhkConstraint() => bhkConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkConstraint(self.Address));
         public bhkEntity? AsbhkEntity() => bhkEntity.OrNull(NativeBindings.SF_NiRefObjectCast_bhkEntity(self.Address));
+        public bhkGroupConstraint? AsbhkGroupConstraint() => bhkGroupConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkGroupConstraint(self.Address));
+        public bhkListShape? AsbhkListShape() => bhkListShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkListShape(self.Address));
+        public bhkMalleableConstraint? AsbhkMalleableConstraint() => bhkMalleableConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMalleableConstraint(self.Address));
+        public bhkMouseSpringAction? AsbhkMouseSpringAction() => bhkMouseSpringAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMouseSpringAction(self.Address));
+        public bhkPhantom? AsbhkPhantom() => bhkPhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPhantom(self.Address));
+        public bhkRagdollConstraint? AsbhkRagdollConstraint() => bhkRagdollConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRagdollConstraint(self.Address));
         public bhkRigidBody? AsbhkRigidBody() => bhkRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBody(self.Address));
+        public bhkRigidBodyT? AsbhkRigidBodyT() => bhkRigidBodyT.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBodyT(self.Address));
         public bhkSerializable? AsbhkSerializable() => bhkSerializable.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSerializable(self.Address));
         public bhkShape? AsbhkShape() => bhkShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShape(self.Address));
+        public bhkShapeCollection? AsbhkShapeCollection() => bhkShapeCollection.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapeCollection(self.Address));
+        public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkUnaryAction? AsbhkUnaryAction() => bhkUnaryAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkUnaryAction(self.Address));
         public bhkWorld? AsbhkWorld() => bhkWorld.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorld(self.Address));
         public bhkWorldObject? AsbhkWorldObject() => bhkWorldObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorldObject(self.Address));
+    }
+
+    extension(bhkRigidBody self)
+    {
+        public bhkRigidBodyT? AsbhkRigidBodyT() => bhkRigidBodyT.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBodyT(self.Address));
     }
 
     extension(bhkSerializable self)
     {
+        public bhkAction? AsbhkAction() => bhkAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkAction(self.Address));
+        public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
+        public bhkCharacterProxy? AsbhkCharacterProxy() => bhkCharacterProxy.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterProxy(self.Address));
+        public bhkCharacterRigidBody? AsbhkCharacterRigidBody() => bhkCharacterRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterRigidBody(self.Address));
+        public bhkCompressedMeshShape? AsbhkCompressedMeshShape() => bhkCompressedMeshShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCompressedMeshShape(self.Address));
+        public bhkConstraint? AsbhkConstraint() => bhkConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkConstraint(self.Address));
         public bhkEntity? AsbhkEntity() => bhkEntity.OrNull(NativeBindings.SF_NiRefObjectCast_bhkEntity(self.Address));
+        public bhkGroupConstraint? AsbhkGroupConstraint() => bhkGroupConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkGroupConstraint(self.Address));
+        public bhkListShape? AsbhkListShape() => bhkListShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkListShape(self.Address));
+        public bhkMalleableConstraint? AsbhkMalleableConstraint() => bhkMalleableConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMalleableConstraint(self.Address));
+        public bhkMouseSpringAction? AsbhkMouseSpringAction() => bhkMouseSpringAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMouseSpringAction(self.Address));
+        public bhkPhantom? AsbhkPhantom() => bhkPhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPhantom(self.Address));
+        public bhkRagdollConstraint? AsbhkRagdollConstraint() => bhkRagdollConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRagdollConstraint(self.Address));
         public bhkRigidBody? AsbhkRigidBody() => bhkRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBody(self.Address));
+        public bhkRigidBodyT? AsbhkRigidBodyT() => bhkRigidBodyT.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBodyT(self.Address));
         public bhkShape? AsbhkShape() => bhkShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShape(self.Address));
+        public bhkShapeCollection? AsbhkShapeCollection() => bhkShapeCollection.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapeCollection(self.Address));
+        public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkUnaryAction? AsbhkUnaryAction() => bhkUnaryAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkUnaryAction(self.Address));
         public bhkWorld? AsbhkWorld() => bhkWorld.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorld(self.Address));
         public bhkWorldObject? AsbhkWorldObject() => bhkWorldObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorldObject(self.Address));
     }
 
+    extension(bhkShape self)
+    {
+        public bhkCompressedMeshShape? AsbhkCompressedMeshShape() => bhkCompressedMeshShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCompressedMeshShape(self.Address));
+        public bhkListShape? AsbhkListShape() => bhkListShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkListShape(self.Address));
+        public bhkShapeCollection? AsbhkShapeCollection() => bhkShapeCollection.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapeCollection(self.Address));
+    }
+
+    extension(bhkShapeCollection self)
+    {
+        public bhkCompressedMeshShape? AsbhkCompressedMeshShape() => bhkCompressedMeshShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCompressedMeshShape(self.Address));
+        public bhkListShape? AsbhkListShape() => bhkListShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkListShape(self.Address));
+    }
+
+    extension(bhkShapePhantom self)
+    {
+        public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
+    }
+
+    extension(bhkUnaryAction self)
+    {
+        public bhkMouseSpringAction? AsbhkMouseSpringAction() => bhkMouseSpringAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMouseSpringAction(self.Address));
+    }
+
     extension(bhkWorldObject self)
     {
+        public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
         public bhkEntity? AsbhkEntity() => bhkEntity.OrNull(NativeBindings.SF_NiRefObjectCast_bhkEntity(self.Address));
+        public bhkPhantom? AsbhkPhantom() => bhkPhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPhantom(self.Address));
         public bhkRigidBody? AsbhkRigidBody() => bhkRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBody(self.Address));
+        public bhkRigidBodyT? AsbhkRigidBodyT() => bhkRigidBodyT.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBodyT(self.Address));
+        public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
     }
 
     extension(BSFadeNode self)
@@ -532,6 +941,12 @@ public static class NiRefObjectCasts
         public ObjectReference? AsObjectReference() => ObjectReference.OrNull(NativeBindings.SF_NiRefObjectCast_TESObjectREFR(self.Address));
     }
 
+    extension(BSImagespaceShader self)
+    {
+        public BSImagespaceShaderBlur3? AsBSImagespaceShaderBlur3() => BSImagespaceShaderBlur3.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShaderBlur3(self.Address));
+        public BSImagespaceShaderISTemporalAA? AsBSImagespaceShaderISTemporalAA() => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShaderISTemporalAA(self.Address));
+    }
+
     extension(BSInstanceTriShape self)
     {
         public BSMultiStreamInstanceTriShape? AsBSMultiStreamInstanceTriShape() => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(self.Address));
@@ -545,7 +960,19 @@ public static class NiRefObjectCasts
     extension(BSLight self)
     {
         public BSShadowDirectionalLight? AsBSShadowDirectionalLight() => BSShadowDirectionalLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowDirectionalLight(self.Address));
+        public BSShadowFrustumLight? AsBSShadowFrustumLight() => BSShadowFrustumLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowFrustumLight(self.Address));
         public BSShadowLight? AsBSShadowLight() => BSShadowLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowLight(self.Address));
+        public BSShadowParabolicLight? AsBSShadowParabolicLight() => BSShadowParabolicLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowParabolicLight(self.Address));
+    }
+
+    extension(BSLightingShaderProperty self)
+    {
+        public BSGrassShaderProperty? AsBSGrassShaderProperty() => BSGrassShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSGrassShaderProperty(self.Address));
+    }
+
+    extension(BSMultiBoundAABB self)
+    {
+        public BSMultiBoundOBB? AsBSMultiBoundOBB() => BSMultiBoundOBB.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundOBB(self.Address));
     }
 
     extension(BSMultiBoundNode self)
@@ -556,6 +983,7 @@ public static class NiRefObjectCasts
     extension(BSMultiBoundShape self)
     {
         public BSMultiBoundAABB? AsBSMultiBoundAABB() => BSMultiBoundAABB.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundAABB(self.Address));
+        public BSMultiBoundOBB? AsBSMultiBoundOBB() => BSMultiBoundOBB.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundOBB(self.Address));
     }
 
     extension(BSNiNode self)
@@ -573,14 +1001,23 @@ public static class NiRefObjectCasts
 
     extension(BSOcclusionShape self)
     {
+        public BSOcclusionBox? AsBSOcclusionBox() => BSOcclusionBox.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionBox(self.Address));
         public BSOcclusionPlane? AsBSOcclusionPlane() => BSOcclusionPlane.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionPlane(self.Address));
         public BSPortal? AsBSPortal() => BSPortal.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortal(self.Address));
+    }
+
+    extension(BSParticleShaderCubeEmitter self)
+    {
+        public BSParticleShaderRainEmitter? AsBSParticleShaderRainEmitter() => BSParticleShaderRainEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderRainEmitter(self.Address));
+        public BSParticleShaderSnowEmitter? AsBSParticleShaderSnowEmitter() => BSParticleShaderSnowEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderSnowEmitter(self.Address));
     }
 
     extension(BSParticleShaderEmitter self)
     {
         public BSParticleShaderCubeEmitter? AsBSParticleShaderCubeEmitter() => BSParticleShaderCubeEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderCubeEmitter(self.Address));
         public BSParticleShaderObjectEmitter? AsBSParticleShaderObjectEmitter() => BSParticleShaderObjectEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderObjectEmitter(self.Address));
+        public BSParticleShaderRainEmitter? AsBSParticleShaderRainEmitter() => BSParticleShaderRainEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderRainEmitter(self.Address));
+        public BSParticleShaderSnowEmitter? AsBSParticleShaderSnowEmitter() => BSParticleShaderSnowEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderSnowEmitter(self.Address));
     }
 
     extension(BSSceneGraph self)
@@ -591,23 +1028,40 @@ public static class NiRefObjectCasts
     extension(BSShader self)
     {
         public BSImagespaceShader? AsBSImagespaceShader() => BSImagespaceShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShader(self.Address));
+        public BSImagespaceShaderBlur3? AsBSImagespaceShaderBlur3() => BSImagespaceShaderBlur3.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShaderBlur3(self.Address));
+        public BSImagespaceShaderISTemporalAA? AsBSImagespaceShaderISTemporalAA() => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShaderISTemporalAA(self.Address));
+        public BSLightingShader? AsBSLightingShader() => BSLightingShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSLightingShader(self.Address));
+        public BSUtilityShader? AsBSUtilityShader() => BSUtilityShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSUtilityShader(self.Address));
     }
 
     extension(BSShaderProperty self)
     {
+        public BSBloodSplatterShaderProperty? AsBSBloodSplatterShaderProperty() => BSBloodSplatterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSBloodSplatterShaderProperty(self.Address));
+        public BSDistantTreeShaderProperty? AsBSDistantTreeShaderProperty() => BSDistantTreeShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSDistantTreeShaderProperty(self.Address));
+        public BSEffectShaderProperty? AsBSEffectShaderProperty() => BSEffectShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSEffectShaderProperty(self.Address));
+        public BSGrassShaderProperty? AsBSGrassShaderProperty() => BSGrassShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSGrassShaderProperty(self.Address));
         public BSLightingShaderProperty? AsBSLightingShaderProperty() => BSLightingShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSLightingShaderProperty(self.Address));
         public BSParticleShaderProperty? AsBSParticleShaderProperty() => BSParticleShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderProperty(self.Address));
+        public BSSkyShaderProperty? AsBSSkyShaderProperty() => BSSkyShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSSkyShaderProperty(self.Address));
+        public BSWaterShaderProperty? AsBSWaterShaderProperty() => BSWaterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSWaterShaderProperty(self.Address));
     }
 
     extension(BSShadowLight self)
     {
         public BSShadowDirectionalLight? AsBSShadowDirectionalLight() => BSShadowDirectionalLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowDirectionalLight(self.Address));
+        public BSShadowFrustumLight? AsBSShadowFrustumLight() => BSShadowFrustumLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowFrustumLight(self.Address));
+        public BSShadowParabolicLight? AsBSShadowParabolicLight() => BSShadowParabolicLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowParabolicLight(self.Address));
     }
 
     extension(BSTempEffect self)
     {
+        public BSTempEffectDebris? AsBSTempEffectDebris() => BSTempEffectDebris.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectDebris(self.Address));
+        public BSTempEffectGeometryDecal? AsBSTempEffectGeometryDecal() => BSTempEffectGeometryDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectGeometryDecal(self.Address));
         public BSTempEffectParticle? AsBSTempEffectParticle() => BSTempEffectParticle.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectParticle(self.Address));
+        public BSTempEffectSPG? AsBSTempEffectSPG() => BSTempEffectSPG.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSPG(self.Address));
         public BSTempEffectSimpleDecal? AsBSTempEffectSimpleDecal() => BSTempEffectSimpleDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSimpleDecal(self.Address));
+        public BSTempEffectWeaponBlood? AsBSTempEffectWeaponBlood() => BSTempEffectWeaponBlood.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectWeaponBlood(self.Address));
+        public BSTerrainEffect? AsBSTerrainEffect() => BSTerrainEffect.OrNull(NativeBindings.SF_NiRefObjectCast_BSTerrainEffect(self.Address));
         public ModelReferenceEffect? AsModelReferenceEffect() => ModelReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ModelReferenceEffect(self.Address));
         public ReferenceEffect? AsReferenceEffect() => ReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ReferenceEffect(self.Address));
         public ShaderReferenceEffect? AsShaderReferenceEffect() => ShaderReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ShaderReferenceEffect(self.Address));
@@ -617,6 +1071,7 @@ public static class NiRefObjectCasts
     extension(BSTextureSet self)
     {
         public TextureSet? AsTextureSet() => TextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BGSTextureSet(self.Address));
+        public BSShaderTextureSet? AsBSShaderTextureSet() => BSShaderTextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderTextureSet(self.Address));
     }
 
     extension(BSTriShape self)
@@ -629,10 +1084,81 @@ public static class NiRefObjectCasts
         public BSSubIndexTriShape? AsBSSubIndexTriShape() => BSSubIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSSubIndexTriShape(self.Address));
     }
 
+    extension(CombatAimController self)
+    {
+        public CombatProjectileAimController? AsCombatProjectileAimController() => CombatProjectileAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatProjectileAimController(self.Address));
+    }
+
+    extension(CombatInventoryItem self)
+    {
+        public CombatInventoryItemMagic? AsCombatInventoryItemMagic() => CombatInventoryItemMagic.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMagic(self.Address));
+        public CombatInventoryItemPotion? AsCombatInventoryItemPotion() => CombatInventoryItemPotion.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemPotion(self.Address));
+        public CombatInventoryItemScroll? AsCombatInventoryItemScroll() => CombatInventoryItemScroll.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemScroll(self.Address));
+        public CombatInventoryItemShout? AsCombatInventoryItemShout() => CombatInventoryItemShout.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShout(self.Address));
+        public CombatInventoryItemStaff? AsCombatInventoryItemStaff() => CombatInventoryItemStaff.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemStaff(self.Address));
+    }
+
+    extension(CombatInventoryItemMagic self)
+    {
+        public CombatInventoryItemPotion? AsCombatInventoryItemPotion() => CombatInventoryItemPotion.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemPotion(self.Address));
+        public CombatInventoryItemScroll? AsCombatInventoryItemScroll() => CombatInventoryItemScroll.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemScroll(self.Address));
+        public CombatInventoryItemShout? AsCombatInventoryItemShout() => CombatInventoryItemShout.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShout(self.Address));
+        public CombatInventoryItemStaff? AsCombatInventoryItemStaff() => CombatInventoryItemStaff.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemStaff(self.Address));
+    }
+
+    extension(CombatMagicCaster self)
+    {
+        public CombatMagicCasterBoundItem? AsCombatMagicCasterBoundItem() => CombatMagicCasterBoundItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterBoundItem(self.Address));
+        public CombatMagicCasterCloak? AsCombatMagicCasterCloak() => CombatMagicCasterCloak.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterCloak(self.Address));
+        public CombatMagicCasterDisarm? AsCombatMagicCasterDisarm() => CombatMagicCasterDisarm.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterDisarm(self.Address));
+        public CombatMagicCasterInvisibility? AsCombatMagicCasterInvisibility() => CombatMagicCasterInvisibility.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterInvisibility(self.Address));
+        public CombatMagicCasterLight? AsCombatMagicCasterLight() => CombatMagicCasterLight.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterLight(self.Address));
+        public CombatMagicCasterOffensive? AsCombatMagicCasterOffensive() => CombatMagicCasterOffensive.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterOffensive(self.Address));
+        public CombatMagicCasterParalyze? AsCombatMagicCasterParalyze() => CombatMagicCasterParalyze.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterParalyze(self.Address));
+        public CombatMagicCasterReanimate? AsCombatMagicCasterReanimate() => CombatMagicCasterReanimate.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterReanimate(self.Address));
+        public CombatMagicCasterRestore? AsCombatMagicCasterRestore() => CombatMagicCasterRestore.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterRestore(self.Address));
+        public CombatMagicCasterScript? AsCombatMagicCasterScript() => CombatMagicCasterScript.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterScript(self.Address));
+        public CombatMagicCasterStagger? AsCombatMagicCasterStagger() => CombatMagicCasterStagger.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterStagger(self.Address));
+        public CombatMagicCasterSummon? AsCombatMagicCasterSummon() => CombatMagicCasterSummon.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterSummon(self.Address));
+        public CombatMagicCasterTargetEffect? AsCombatMagicCasterTargetEffect() => CombatMagicCasterTargetEffect.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterTargetEffect(self.Address));
+        public CombatMagicCasterWard? AsCombatMagicCasterWard() => CombatMagicCasterWard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterWard(self.Address));
+    }
+
     extension(CombatObject self)
     {
         public CombatAimController? AsCombatAimController() => CombatAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAimController(self.Address));
         public CombatInventoryItem? AsCombatInventoryItem() => CombatInventoryItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItem(self.Address));
+        public CombatInventoryItemMagic? AsCombatInventoryItemMagic() => CombatInventoryItemMagic.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMagic(self.Address));
+        public CombatInventoryItemPotion? AsCombatInventoryItemPotion() => CombatInventoryItemPotion.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemPotion(self.Address));
+        public CombatInventoryItemScroll? AsCombatInventoryItemScroll() => CombatInventoryItemScroll.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemScroll(self.Address));
+        public CombatInventoryItemShout? AsCombatInventoryItemShout() => CombatInventoryItemShout.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShout(self.Address));
+        public CombatInventoryItemStaff? AsCombatInventoryItemStaff() => CombatInventoryItemStaff.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemStaff(self.Address));
+        public CombatMagicCaster? AsCombatMagicCaster() => CombatMagicCaster.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCaster(self.Address));
+        public CombatMagicCasterBoundItem? AsCombatMagicCasterBoundItem() => CombatMagicCasterBoundItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterBoundItem(self.Address));
+        public CombatMagicCasterCloak? AsCombatMagicCasterCloak() => CombatMagicCasterCloak.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterCloak(self.Address));
+        public CombatMagicCasterDisarm? AsCombatMagicCasterDisarm() => CombatMagicCasterDisarm.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterDisarm(self.Address));
+        public CombatMagicCasterInvisibility? AsCombatMagicCasterInvisibility() => CombatMagicCasterInvisibility.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterInvisibility(self.Address));
+        public CombatMagicCasterLight? AsCombatMagicCasterLight() => CombatMagicCasterLight.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterLight(self.Address));
+        public CombatMagicCasterOffensive? AsCombatMagicCasterOffensive() => CombatMagicCasterOffensive.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterOffensive(self.Address));
+        public CombatMagicCasterParalyze? AsCombatMagicCasterParalyze() => CombatMagicCasterParalyze.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterParalyze(self.Address));
+        public CombatMagicCasterReanimate? AsCombatMagicCasterReanimate() => CombatMagicCasterReanimate.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterReanimate(self.Address));
+        public CombatMagicCasterRestore? AsCombatMagicCasterRestore() => CombatMagicCasterRestore.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterRestore(self.Address));
+        public CombatMagicCasterScript? AsCombatMagicCasterScript() => CombatMagicCasterScript.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterScript(self.Address));
+        public CombatMagicCasterStagger? AsCombatMagicCasterStagger() => CombatMagicCasterStagger.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterStagger(self.Address));
+        public CombatMagicCasterSummon? AsCombatMagicCasterSummon() => CombatMagicCasterSummon.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterSummon(self.Address));
+        public CombatMagicCasterTargetEffect? AsCombatMagicCasterTargetEffect() => CombatMagicCasterTargetEffect.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterTargetEffect(self.Address));
+        public CombatMagicCasterWard? AsCombatMagicCasterWard() => CombatMagicCasterWard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterWard(self.Address));
+        public CombatPath? AsCombatPath() => CombatPath.OrNull(NativeBindings.SF_NiRefObjectCast_CombatPath(self.Address));
+        public CombatProjectileAimController? AsCombatProjectileAimController() => CombatProjectileAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatProjectileAimController(self.Address));
+        public CombatTargetLocation? AsCombatTargetLocation() => CombatTargetLocation.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocation(self.Address));
+        public CombatTargetLocationSearch? AsCombatTargetLocationSearch() => CombatTargetLocationSearch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocationSearch(self.Address));
+        public CombatTargetLocationSearchResult? AsCombatTargetLocationSearchResult() => CombatTargetLocationSearchResult.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocationSearchResult(self.Address));
+        public CombatThreat? AsCombatThreat() => CombatThreat.OrNull(NativeBindings.SF_NiRefObjectCast_CombatThreat(self.Address));
+    }
+
+    extension(DetectionListener self)
+    {
+        public CombatGroupDetectionListener? AsCombatGroupDetectionListener() => CombatGroupDetectionListener.OrNull(NativeBindings.SF_NiRefObjectCast_CombatGroupDetectionListener(self.Address));
     }
 
     extension(ImageSpaceModifierInstance self)
@@ -699,6 +1225,7 @@ public static class NiRefObjectCasts
         public NiPointLight? AsNiPointLight() => NiPointLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiPointLight(self.Address));
         public NiSwitchNode? AsNiSwitchNode() => NiSwitchNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiSwitchNode(self.Address));
         public NiTriBasedGeometry? AsNiTriBasedGeometry() => NiTriBasedGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriBasedGeometry(self.Address));
+        public NiTriStrips? AsNiTriStrips() => NiTriStrips.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStrips(self.Address));
         public SceneGraph? AsSceneGraph() => SceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_SceneGraph(self.Address));
         public ShadowSceneNode? AsShadowSceneNode() => ShadowSceneNode.OrNull(NativeBindings.SF_NiRefObjectCast_ShadowSceneNode(self.Address));
     }
@@ -721,14 +1248,30 @@ public static class NiRefObjectCasts
 
     extension(NiCollisionObject self)
     {
+        public bhkBlendCollisionObject? AsbhkBlendCollisionObject() => bhkBlendCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkBlendCollisionObject(self.Address));
         public bhkCollisionObject? AsbhkCollisionObject() => bhkCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCollisionObject(self.Address));
         public bhkNiCollisionObject? AsbhkNiCollisionObject() => bhkNiCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkNiCollisionObject(self.Address));
+        public bhkPCollisionObject? AsbhkPCollisionObject() => bhkPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPCollisionObject(self.Address));
+        public bhkSPCollisionObject? AsbhkSPCollisionObject() => bhkSPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSPCollisionObject(self.Address));
     }
 
     extension(NiExtraData self)
     {
         public BSBound? AsBSBound() => BSBound.OrNull(NativeBindings.SF_NiRefObjectCast_BSBound(self.Address));
         public BSFaceGenAnimationData? AsBSFaceGenAnimationData() => BSFaceGenAnimationData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenAnimationData(self.Address));
+        public BSFaceGenBaseMorphExtraData? AsBSFaceGenBaseMorphExtraData() => BSFaceGenBaseMorphExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenBaseMorphExtraData(self.Address));
+        public BSFaceGenModelExtraData? AsBSFaceGenModelExtraData() => BSFaceGenModelExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenModelExtraData(self.Address));
+        public BSFurnitureMarkerNode? AsBSFurnitureMarkerNode() => BSFurnitureMarkerNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFurnitureMarkerNode(self.Address));
+        public BSInvMarker? AsBSInvMarker() => BSInvMarker.OrNull(NativeBindings.SF_NiRefObjectCast_BSInvMarker(self.Address));
+        public BSXFlags? AsBSXFlags() => BSXFlags.OrNull(NativeBindings.SF_NiRefObjectCast_BSXFlags(self.Address));
+        public NiBinaryExtraData? AsNiBinaryExtraData() => NiBinaryExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiBinaryExtraData(self.Address));
+        public NiBooleanExtraData? AsNiBooleanExtraData() => NiBooleanExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiBooleanExtraData(self.Address));
+        public NiFloatExtraData? AsNiFloatExtraData() => NiFloatExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatExtraData(self.Address));
+        public NiFloatsExtraData? AsNiFloatsExtraData() => NiFloatsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatsExtraData(self.Address));
+        public NiIntegerExtraData? AsNiIntegerExtraData() => NiIntegerExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiIntegerExtraData(self.Address));
+        public NiIntegersExtraData? AsNiIntegersExtraData() => NiIntegersExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiIntegersExtraData(self.Address));
+        public NiStringExtraData? AsNiStringExtraData() => NiStringExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringExtraData(self.Address));
+        public NiStringsExtraData? AsNiStringsExtraData() => NiStringsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringsExtraData(self.Address));
     }
 
     extension(NiFogProperty self)
@@ -740,6 +1283,25 @@ public static class NiRefObjectCasts
     {
         public BSLODTriShape? AsBSLODTriShape() => BSLODTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSLODTriShape(self.Address));
         public NiTriBasedGeometry? AsNiTriBasedGeometry() => NiTriBasedGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriBasedGeometry(self.Address));
+        public NiTriStrips? AsNiTriStrips() => NiTriStrips.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStrips(self.Address));
+    }
+
+    extension(NiGeometryData self)
+    {
+        public NiTriBasedGeomData? AsNiTriBasedGeomData() => NiTriBasedGeomData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriBasedGeomData(self.Address));
+        public NiTriShapeData? AsNiTriShapeData() => NiTriShapeData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriShapeData(self.Address));
+        public NiTriStripsData? AsNiTriStripsData() => NiTriStripsData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStripsData(self.Address));
+    }
+
+    extension(NiIntegerExtraData self)
+    {
+        public BSXFlags? AsBSXFlags() => BSXFlags.OrNull(NativeBindings.SF_NiRefObjectCast_BSXFlags(self.Address));
+    }
+
+    extension(NiInterpController self)
+    {
+        public BSProceduralLightningController? AsBSProceduralLightningController() => BSProceduralLightningController.OrNull(NativeBindings.SF_NiRefObjectCast_BSProceduralLightningController(self.Address));
+        public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
     }
 
     extension(NiInterpolator self)
@@ -790,16 +1352,25 @@ public static class NiRefObjectCasts
         public BGSDecalNode? AsBGSDecalNode() => BGSDecalNode.OrNull(NativeBindings.SF_NiRefObjectCast_BGSDecalNode(self.Address));
         public TextureSet? AsTextureSet() => TextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BGSTextureSet(self.Address));
         public BSAnimNote? AsBSAnimNote() => BSAnimNote.OrNull(NativeBindings.SF_NiRefObjectCast_BSAnimNote(self.Address));
+        public BSBloodSplatterShaderProperty? AsBSBloodSplatterShaderProperty() => BSBloodSplatterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSBloodSplatterShaderProperty(self.Address));
         public BSBound? AsBSBound() => BSBound.OrNull(NativeBindings.SF_NiRefObjectCast_BSBound(self.Address));
         public BSCubeMapCamera? AsBSCubeMapCamera() => BSCubeMapCamera.OrNull(NativeBindings.SF_NiRefObjectCast_BSCubeMapCamera(self.Address));
+        public BSDismemberSkinInstance? AsBSDismemberSkinInstance() => BSDismemberSkinInstance.OrNull(NativeBindings.SF_NiRefObjectCast_BSDismemberSkinInstance(self.Address));
+        public BSDistantTreeShaderProperty? AsBSDistantTreeShaderProperty() => BSDistantTreeShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSDistantTreeShaderProperty(self.Address));
         public BSDynamicTriShape? AsBSDynamicTriShape() => BSDynamicTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSDynamicTriShape(self.Address));
+        public BSEffectShaderProperty? AsBSEffectShaderProperty() => BSEffectShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSEffectShaderProperty(self.Address));
         public BSFaceGenAnimationData? AsBSFaceGenAnimationData() => BSFaceGenAnimationData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenAnimationData(self.Address));
+        public BSFaceGenBaseMorphExtraData? AsBSFaceGenBaseMorphExtraData() => BSFaceGenBaseMorphExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenBaseMorphExtraData(self.Address));
+        public BSFaceGenModelExtraData? AsBSFaceGenModelExtraData() => BSFaceGenModelExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenModelExtraData(self.Address));
         public BSFaceGenNiNode? AsBSFaceGenNiNode() => BSFaceGenNiNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenNiNode(self.Address));
         public BSFadeNode? AsBSFadeNode() => BSFadeNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFadeNode(self.Address));
         public BSFlattenedBoneTree? AsBSFlattenedBoneTree() => BSFlattenedBoneTree.OrNull(NativeBindings.SF_NiRefObjectCast_BSFlattenedBoneTree(self.Address));
         public BSFogProperty? AsBSFogProperty() => BSFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSFogProperty(self.Address));
+        public BSFurnitureMarkerNode? AsBSFurnitureMarkerNode() => BSFurnitureMarkerNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFurnitureMarkerNode(self.Address));
         public BSGeometry? AsBSGeometry() => BSGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSGeometry(self.Address));
+        public BSGrassShaderProperty? AsBSGrassShaderProperty() => BSGrassShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSGrassShaderProperty(self.Address));
         public BSInstanceTriShape? AsBSInstanceTriShape() => BSInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSInstanceTriShape(self.Address));
+        public BSInvMarker? AsBSInvMarker() => BSInvMarker.OrNull(NativeBindings.SF_NiRefObjectCast_BSInvMarker(self.Address));
         public BSLODTriShape? AsBSLODTriShape() => BSLODTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSLODTriShape(self.Address));
         public BSLeafAnimNode? AsBSLeafAnimNode() => BSLeafAnimNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSLeafAnimNode(self.Address));
         public BSLightingShaderProperty? AsBSLightingShaderProperty() => BSLightingShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSLightingShaderProperty(self.Address));
@@ -808,11 +1379,13 @@ public static class NiRefObjectCasts
         public BSMultiBound? AsBSMultiBound() => BSMultiBound.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBound(self.Address));
         public BSMultiBoundAABB? AsBSMultiBoundAABB() => BSMultiBoundAABB.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundAABB(self.Address));
         public BSMultiBoundNode? AsBSMultiBoundNode() => BSMultiBoundNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundNode(self.Address));
+        public BSMultiBoundOBB? AsBSMultiBoundOBB() => BSMultiBoundOBB.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundOBB(self.Address));
         public BSMultiBoundRoom? AsBSMultiBoundRoom() => BSMultiBoundRoom.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundRoom(self.Address));
         public BSMultiBoundShape? AsBSMultiBoundShape() => BSMultiBoundShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundShape(self.Address));
         public BSMultiIndexTriShape? AsBSMultiIndexTriShape() => BSMultiIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiIndexTriShape(self.Address));
         public BSMultiStreamInstanceTriShape? AsBSMultiStreamInstanceTriShape() => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(self.Address));
         public BSNiNode? AsBSNiNode() => BSNiNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSNiNode(self.Address));
+        public BSOcclusionBox? AsBSOcclusionBox() => BSOcclusionBox.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionBox(self.Address));
         public BSOcclusionPlane? AsBSOcclusionPlane() => BSOcclusionPlane.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionPlane(self.Address));
         public BSOcclusionShape? AsBSOcclusionShape() => BSOcclusionShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionShape(self.Address));
         public BSOrderedNode? AsBSOrderedNode() => BSOrderedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSOrderedNode(self.Address));
@@ -820,19 +1393,32 @@ public static class NiRefObjectCasts
         public BSParticleSystemManager? AsBSParticleSystemManager() => BSParticleSystemManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleSystemManager(self.Address));
         public BSPortal? AsBSPortal() => BSPortal.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortal(self.Address));
         public BSPortalSharedNode? AsBSPortalSharedNode() => BSPortalSharedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortalSharedNode(self.Address));
+        public BSProceduralLightningController? AsBSProceduralLightningController() => BSProceduralLightningController.OrNull(NativeBindings.SF_NiRefObjectCast_BSProceduralLightningController(self.Address));
         public BSSceneGraph? AsBSSceneGraph() => BSSceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_BSSceneGraph(self.Address));
         public BSShaderAccumulator? AsBSShaderAccumulator() => BSShaderAccumulator.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderAccumulator(self.Address));
         public BSShaderProperty? AsBSShaderProperty() => BSShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderProperty(self.Address));
+        public BSShaderTextureSet? AsBSShaderTextureSet() => BSShaderTextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderTextureSet(self.Address));
+        public BSSimpleScaleController? AsBSSimpleScaleController() => BSSimpleScaleController.OrNull(NativeBindings.SF_NiRefObjectCast_BSSimpleScaleController(self.Address));
+        public BSSkyShaderProperty? AsBSSkyShaderProperty() => BSSkyShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSSkyShaderProperty(self.Address));
+        public BSStripPSysData? AsBSStripPSysData() => BSStripPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripPSysData(self.Address));
         public BSStripParticleSystem? AsBSStripParticleSystem() => BSStripParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripParticleSystem(self.Address));
         public BSSubIndexTriShape? AsBSSubIndexTriShape() => BSSubIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSSubIndexTriShape(self.Address));
         public BSTempEffect? AsBSTempEffect() => BSTempEffect.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffect(self.Address));
+        public BSTempEffectDebris? AsBSTempEffectDebris() => BSTempEffectDebris.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectDebris(self.Address));
+        public BSTempEffectGeometryDecal? AsBSTempEffectGeometryDecal() => BSTempEffectGeometryDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectGeometryDecal(self.Address));
         public BSTempEffectParticle? AsBSTempEffectParticle() => BSTempEffectParticle.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectParticle(self.Address));
+        public BSTempEffectSPG? AsBSTempEffectSPG() => BSTempEffectSPG.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSPG(self.Address));
         public BSTempEffectSimpleDecal? AsBSTempEffectSimpleDecal() => BSTempEffectSimpleDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSimpleDecal(self.Address));
+        public BSTempEffectWeaponBlood? AsBSTempEffectWeaponBlood() => BSTempEffectWeaponBlood.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectWeaponBlood(self.Address));
         public BSTempNodeManager? AsBSTempNodeManager() => BSTempNodeManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempNodeManager(self.Address));
+        public BSTerrainEffect? AsBSTerrainEffect() => BSTerrainEffect.OrNull(NativeBindings.SF_NiRefObjectCast_BSTerrainEffect(self.Address));
         public BSTextureSet? AsBSTextureSet() => BSTextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BSTextureSet(self.Address));
         public BSTreeNode? AsBSTreeNode() => BSTreeNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSTreeNode(self.Address));
         public BSTriShape? AsBSTriShape() => BSTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSTriShape(self.Address));
         public BSValueNode? AsBSValueNode() => BSValueNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSValueNode(self.Address));
+        public BSWaterShaderProperty? AsBSWaterShaderProperty() => BSWaterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSWaterShaderProperty(self.Address));
+        public BSWindModifier? AsBSWindModifier() => BSWindModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSWindModifier(self.Address));
+        public BSXFlags? AsBSXFlags() => BSXFlags.OrNull(NativeBindings.SF_NiRefObjectCast_BSXFlags(self.Address));
         public ImageSpaceModifierInstance? AsImageSpaceModifierInstance() => ImageSpaceModifierInstance.OrNull(NativeBindings.SF_NiRefObjectCast_ImageSpaceModifierInstance(self.Address));
         public ImageSpaceModifierInstanceDOF? AsImageSpaceModifierInstanceDOF() => ImageSpaceModifierInstanceDOF.OrNull(NativeBindings.SF_NiRefObjectCast_ImageSpaceModifierInstanceDOF(self.Address));
         public ImageSpaceModifierInstanceForm? AsImageSpaceModifierInstanceForm() => ImageSpaceModifierInstanceForm.OrNull(NativeBindings.SF_NiRefObjectCast_ImageSpaceModifierInstanceForm(self.Address));
@@ -845,6 +1431,8 @@ public static class NiRefObjectCasts
         public NiAlphaProperty? AsNiAlphaProperty() => NiAlphaProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiAlphaProperty(self.Address));
         public NiBackToFrontAccumulator? AsNiBackToFrontAccumulator() => NiBackToFrontAccumulator.OrNull(NativeBindings.SF_NiRefObjectCast_NiBackToFrontAccumulator(self.Address));
         public NiBillboardNode? AsNiBillboardNode() => NiBillboardNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiBillboardNode(self.Address));
+        public NiBinaryExtraData? AsNiBinaryExtraData() => NiBinaryExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiBinaryExtraData(self.Address));
+        public NiBooleanExtraData? AsNiBooleanExtraData() => NiBooleanExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiBooleanExtraData(self.Address));
         public NiCamera? AsNiCamera() => NiCamera.OrNull(NativeBindings.SF_NiRefObjectCast_NiCamera(self.Address));
         public NiCollisionObject? AsNiCollisionObject() => NiCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_NiCollisionObject(self.Address));
         public NiColorData? AsNiColorData() => NiColorData.OrNull(NativeBindings.SF_NiRefObjectCast_NiColorData(self.Address));
@@ -854,17 +1442,23 @@ public static class NiRefObjectCasts
         public NiDirectionalLight? AsNiDirectionalLight() => NiDirectionalLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiDirectionalLight(self.Address));
         public NiExtraData? AsNiExtraData() => NiExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiExtraData(self.Address));
         public NiFloatData? AsNiFloatData() => NiFloatData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatData(self.Address));
+        public NiFloatExtraData? AsNiFloatExtraData() => NiFloatExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatExtraData(self.Address));
         public NiFloatInterpolator? AsNiFloatInterpolator() => NiFloatInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpolator(self.Address));
+        public NiFloatsExtraData? AsNiFloatsExtraData() => NiFloatsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatsExtraData(self.Address));
         public NiFogProperty? AsNiFogProperty() => NiFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiFogProperty(self.Address));
         public NiGeometryData? AsNiGeometryData() => NiGeometryData.OrNull(NativeBindings.SF_NiRefObjectCast_NiGeometryData(self.Address));
+        public NiIntegerExtraData? AsNiIntegerExtraData() => NiIntegerExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiIntegerExtraData(self.Address));
+        public NiIntegersExtraData? AsNiIntegersExtraData() => NiIntegersExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiIntegersExtraData(self.Address));
         public NiInterpController? AsNiInterpController() => NiInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpController(self.Address));
         public NiInterpolator? AsNiInterpolator() => NiInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpolator(self.Address));
         public NiKeyBasedInterpolator? AsNiKeyBasedInterpolator() => NiKeyBasedInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiKeyBasedInterpolator(self.Address));
         public NiLight? AsNiLight() => NiLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiLight(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
+        public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
         public NiNode? AsNiNode() => NiNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiNode(self.Address));
         public NiObjectNET? AsNiObjectNET() => NiObjectNET.OrNull(NativeBindings.SF_NiRefObjectCast_NiObjectNET(self.Address));
         public NiPSysData? AsNiPSysData() => NiPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysData(self.Address));
+        public NiPSysGravityModifier? AsNiPSysGravityModifier() => NiPSysGravityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityModifier(self.Address));
         public NiPSysModifier? AsNiPSysModifier() => NiPSysModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifier(self.Address));
         public NiParticleSystem? AsNiParticleSystem() => NiParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleSystem(self.Address));
         public NiParticles? AsNiParticles() => NiParticles.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticles(self.Address));
@@ -876,22 +1470,48 @@ public static class NiRefObjectCasts
         public NiSkinInstance? AsNiSkinInstance() => NiSkinInstance.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinInstance(self.Address));
         public NiSkinPartition? AsNiSkinPartition() => NiSkinPartition.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinPartition(self.Address));
         public NiSourceTexture? AsNiSourceTexture() => NiSourceTexture.OrNull(NativeBindings.SF_NiRefObjectCast_NiSourceTexture(self.Address));
+        public NiStringExtraData? AsNiStringExtraData() => NiStringExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringExtraData(self.Address));
+        public NiStringsExtraData? AsNiStringsExtraData() => NiStringsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringsExtraData(self.Address));
         public NiSwitchNode? AsNiSwitchNode() => NiSwitchNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiSwitchNode(self.Address));
         public NiTexture? AsNiTexture() => NiTexture.OrNull(NativeBindings.SF_NiRefObjectCast_NiTexture(self.Address));
         public NiTimeController? AsNiTimeController() => NiTimeController.OrNull(NativeBindings.SF_NiRefObjectCast_NiTimeController(self.Address));
+        public NiTriBasedGeomData? AsNiTriBasedGeomData() => NiTriBasedGeomData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriBasedGeomData(self.Address));
         public NiTriBasedGeometry? AsNiTriBasedGeometry() => NiTriBasedGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriBasedGeometry(self.Address));
+        public NiTriShapeData? AsNiTriShapeData() => NiTriShapeData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriShapeData(self.Address));
+        public NiTriStrips? AsNiTriStrips() => NiTriStrips.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStrips(self.Address));
+        public NiTriStripsData? AsNiTriStripsData() => NiTriStripsData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStripsData(self.Address));
         public ReferenceEffect? AsReferenceEffect() => ReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ReferenceEffect(self.Address));
         public SceneGraph? AsSceneGraph() => SceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_SceneGraph(self.Address));
         public ShaderReferenceEffect? AsShaderReferenceEffect() => ShaderReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ShaderReferenceEffect(self.Address));
         public ShadowSceneNode? AsShadowSceneNode() => ShadowSceneNode.OrNull(NativeBindings.SF_NiRefObjectCast_ShadowSceneNode(self.Address));
         public SummonPlacementEffect? AsSummonPlacementEffect() => SummonPlacementEffect.OrNull(NativeBindings.SF_NiRefObjectCast_SummonPlacementEffect(self.Address));
+        public bhkAction? AsbhkAction() => bhkAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkAction(self.Address));
+        public bhkBlendCollisionObject? AsbhkBlendCollisionObject() => bhkBlendCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkBlendCollisionObject(self.Address));
+        public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
+        public bhkCharacterProxy? AsbhkCharacterProxy() => bhkCharacterProxy.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterProxy(self.Address));
+        public bhkCharacterRigidBody? AsbhkCharacterRigidBody() => bhkCharacterRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterRigidBody(self.Address));
         public bhkCollisionObject? AsbhkCollisionObject() => bhkCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCollisionObject(self.Address));
+        public bhkCompressedMeshShape? AsbhkCompressedMeshShape() => bhkCompressedMeshShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCompressedMeshShape(self.Address));
+        public bhkCompressedMeshShapeData? AsbhkCompressedMeshShapeData() => bhkCompressedMeshShapeData.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCompressedMeshShapeData(self.Address));
+        public bhkConstraint? AsbhkConstraint() => bhkConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkConstraint(self.Address));
         public bhkEntity? AsbhkEntity() => bhkEntity.OrNull(NativeBindings.SF_NiRefObjectCast_bhkEntity(self.Address));
+        public bhkGroupConstraint? AsbhkGroupConstraint() => bhkGroupConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkGroupConstraint(self.Address));
+        public bhkListShape? AsbhkListShape() => bhkListShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkListShape(self.Address));
+        public bhkMalleableConstraint? AsbhkMalleableConstraint() => bhkMalleableConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMalleableConstraint(self.Address));
+        public bhkMouseSpringAction? AsbhkMouseSpringAction() => bhkMouseSpringAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMouseSpringAction(self.Address));
         public bhkNiCollisionObject? AsbhkNiCollisionObject() => bhkNiCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkNiCollisionObject(self.Address));
+        public bhkPCollisionObject? AsbhkPCollisionObject() => bhkPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPCollisionObject(self.Address));
+        public bhkPhantom? AsbhkPhantom() => bhkPhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPhantom(self.Address));
+        public bhkRagdollConstraint? AsbhkRagdollConstraint() => bhkRagdollConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRagdollConstraint(self.Address));
         public bhkRefObject? AsbhkRefObject() => bhkRefObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRefObject(self.Address));
         public bhkRigidBody? AsbhkRigidBody() => bhkRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBody(self.Address));
+        public bhkRigidBodyT? AsbhkRigidBodyT() => bhkRigidBodyT.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBodyT(self.Address));
+        public bhkSPCollisionObject? AsbhkSPCollisionObject() => bhkSPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSPCollisionObject(self.Address));
         public bhkSerializable? AsbhkSerializable() => bhkSerializable.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSerializable(self.Address));
         public bhkShape? AsbhkShape() => bhkShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShape(self.Address));
+        public bhkShapeCollection? AsbhkShapeCollection() => bhkShapeCollection.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapeCollection(self.Address));
+        public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkUnaryAction? AsbhkUnaryAction() => bhkUnaryAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkUnaryAction(self.Address));
         public bhkWorld? AsbhkWorld() => bhkWorld.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorld(self.Address));
         public bhkWorldObject? AsbhkWorldObject() => bhkWorldObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorldObject(self.Address));
     }
@@ -899,13 +1519,17 @@ public static class NiRefObjectCasts
     extension(NiObjectNET self)
     {
         public BGSDecalNode? AsBGSDecalNode() => BGSDecalNode.OrNull(NativeBindings.SF_NiRefObjectCast_BGSDecalNode(self.Address));
+        public BSBloodSplatterShaderProperty? AsBSBloodSplatterShaderProperty() => BSBloodSplatterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSBloodSplatterShaderProperty(self.Address));
         public BSCubeMapCamera? AsBSCubeMapCamera() => BSCubeMapCamera.OrNull(NativeBindings.SF_NiRefObjectCast_BSCubeMapCamera(self.Address));
+        public BSDistantTreeShaderProperty? AsBSDistantTreeShaderProperty() => BSDistantTreeShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSDistantTreeShaderProperty(self.Address));
         public BSDynamicTriShape? AsBSDynamicTriShape() => BSDynamicTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSDynamicTriShape(self.Address));
+        public BSEffectShaderProperty? AsBSEffectShaderProperty() => BSEffectShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSEffectShaderProperty(self.Address));
         public BSFaceGenNiNode? AsBSFaceGenNiNode() => BSFaceGenNiNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenNiNode(self.Address));
         public BSFadeNode? AsBSFadeNode() => BSFadeNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFadeNode(self.Address));
         public BSFlattenedBoneTree? AsBSFlattenedBoneTree() => BSFlattenedBoneTree.OrNull(NativeBindings.SF_NiRefObjectCast_BSFlattenedBoneTree(self.Address));
         public BSFogProperty? AsBSFogProperty() => BSFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSFogProperty(self.Address));
         public BSGeometry? AsBSGeometry() => BSGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSGeometry(self.Address));
+        public BSGrassShaderProperty? AsBSGrassShaderProperty() => BSGrassShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSGrassShaderProperty(self.Address));
         public BSInstanceTriShape? AsBSInstanceTriShape() => BSInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSInstanceTriShape(self.Address));
         public BSLODTriShape? AsBSLODTriShape() => BSLODTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSLODTriShape(self.Address));
         public BSLeafAnimNode? AsBSLeafAnimNode() => BSLeafAnimNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSLeafAnimNode(self.Address));
@@ -923,12 +1547,14 @@ public static class NiRefObjectCasts
         public BSPortalSharedNode? AsBSPortalSharedNode() => BSPortalSharedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortalSharedNode(self.Address));
         public BSSceneGraph? AsBSSceneGraph() => BSSceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_BSSceneGraph(self.Address));
         public BSShaderProperty? AsBSShaderProperty() => BSShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderProperty(self.Address));
+        public BSSkyShaderProperty? AsBSSkyShaderProperty() => BSSkyShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSSkyShaderProperty(self.Address));
         public BSStripParticleSystem? AsBSStripParticleSystem() => BSStripParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripParticleSystem(self.Address));
         public BSSubIndexTriShape? AsBSSubIndexTriShape() => BSSubIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSSubIndexTriShape(self.Address));
         public BSTempNodeManager? AsBSTempNodeManager() => BSTempNodeManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempNodeManager(self.Address));
         public BSTreeNode? AsBSTreeNode() => BSTreeNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSTreeNode(self.Address));
         public BSTriShape? AsBSTriShape() => BSTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSTriShape(self.Address));
         public BSValueNode? AsBSValueNode() => BSValueNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSValueNode(self.Address));
+        public BSWaterShaderProperty? AsBSWaterShaderProperty() => BSWaterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSWaterShaderProperty(self.Address));
         public NiAVObject? AsNiAVObject() => NiAVObject.OrNull(NativeBindings.SF_NiRefObjectCast_NiAVObject(self.Address));
         public NiAlphaProperty? AsNiAlphaProperty() => NiAlphaProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiAlphaProperty(self.Address));
         public NiBillboardNode? AsNiBillboardNode() => NiBillboardNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiBillboardNode(self.Address));
@@ -945,6 +1571,7 @@ public static class NiRefObjectCasts
         public NiShadeProperty? AsNiShadeProperty() => NiShadeProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiShadeProperty(self.Address));
         public NiSwitchNode? AsNiSwitchNode() => NiSwitchNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiSwitchNode(self.Address));
         public NiTriBasedGeometry? AsNiTriBasedGeometry() => NiTriBasedGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriBasedGeometry(self.Address));
+        public NiTriStrips? AsNiTriStrips() => NiTriStrips.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStrips(self.Address));
         public SceneGraph? AsSceneGraph() => SceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_SceneGraph(self.Address));
         public ShadowSceneNode? AsShadowSceneNode() => ShadowSceneNode.OrNull(NativeBindings.SF_NiRefObjectCast_ShadowSceneNode(self.Address));
     }
@@ -958,6 +1585,7 @@ public static class NiRefObjectCasts
 
     extension(NiParticlesData self)
     {
+        public BSStripPSysData? AsBSStripPSysData() => BSStripPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripPSysData(self.Address));
         public NiPSysData? AsNiPSysData() => NiPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysData(self.Address));
     }
 
@@ -969,52 +1597,87 @@ public static class NiRefObjectCasts
 
     extension(NiProperty self)
     {
+        public BSBloodSplatterShaderProperty? AsBSBloodSplatterShaderProperty() => BSBloodSplatterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSBloodSplatterShaderProperty(self.Address));
+        public BSDistantTreeShaderProperty? AsBSDistantTreeShaderProperty() => BSDistantTreeShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSDistantTreeShaderProperty(self.Address));
+        public BSEffectShaderProperty? AsBSEffectShaderProperty() => BSEffectShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSEffectShaderProperty(self.Address));
         public BSFogProperty? AsBSFogProperty() => BSFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSFogProperty(self.Address));
+        public BSGrassShaderProperty? AsBSGrassShaderProperty() => BSGrassShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSGrassShaderProperty(self.Address));
         public BSLightingShaderProperty? AsBSLightingShaderProperty() => BSLightingShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSLightingShaderProperty(self.Address));
         public BSParticleShaderProperty? AsBSParticleShaderProperty() => BSParticleShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderProperty(self.Address));
         public BSShaderProperty? AsBSShaderProperty() => BSShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderProperty(self.Address));
+        public BSSkyShaderProperty? AsBSSkyShaderProperty() => BSSkyShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSSkyShaderProperty(self.Address));
+        public BSWaterShaderProperty? AsBSWaterShaderProperty() => BSWaterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSWaterShaderProperty(self.Address));
         public NiAlphaProperty? AsNiAlphaProperty() => NiAlphaProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiAlphaProperty(self.Address));
         public NiFogProperty? AsNiFogProperty() => NiFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiFogProperty(self.Address));
         public NiShadeProperty? AsNiShadeProperty() => NiShadeProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiShadeProperty(self.Address));
     }
 
+    extension(NiPSysData self)
+    {
+        public BSStripPSysData? AsBSStripPSysData() => BSStripPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripPSysData(self.Address));
+    }
+
+    extension(NiPSysModifier self)
+    {
+        public BSWindModifier? AsBSWindModifier() => BSWindModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSWindModifier(self.Address));
+        public NiPSysGravityModifier? AsNiPSysGravityModifier() => NiPSysGravityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityModifier(self.Address));
+    }
+
     extension(NiRefObject self)
     {
         public Actor? AsActor() => Actor.OrNull(NativeBindings.SF_NiRefObjectCast_Actor(self.Address));
+        public ActorKnowledge? AsActorKnowledge() => ActorKnowledge.OrNull(NativeBindings.SF_NiRefObjectCast_ActorKnowledge(self.Address));
+        public Archive? AsArchive() => Archive.OrNull(NativeBindings.SF_NiRefObjectCast_Archive(self.Address));
         public ArrowProjectile? AsArrowProjectile() => ArrowProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_ArrowProjectile(self.Address));
+        public AttackAnimationArrayMap? AsAttackAnimationArrayMap() => AttackAnimationArrayMap.OrNull(NativeBindings.SF_NiRefObjectCast_AttackAnimationArrayMap(self.Address));
         public BGSAttackData? AsBGSAttackData() => BGSAttackData.OrNull(NativeBindings.SF_NiRefObjectCast_BGSAttackData(self.Address));
         public BGSAttackDataMap? AsBGSAttackDataMap() => BGSAttackDataMap.OrNull(NativeBindings.SF_NiRefObjectCast_BGSAttackDataMap(self.Address));
         public BGSDecalNode? AsBGSDecalNode() => BGSDecalNode.OrNull(NativeBindings.SF_NiRefObjectCast_BGSDecalNode(self.Address));
         public TextureSet? AsTextureSet() => TextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BGSTextureSet(self.Address));
         public BSAnimNote? AsBSAnimNote() => BSAnimNote.OrNull(NativeBindings.SF_NiRefObjectCast_BSAnimNote(self.Address));
+        public BSBloodSplatterShaderProperty? AsBSBloodSplatterShaderProperty() => BSBloodSplatterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSBloodSplatterShaderProperty(self.Address));
         public BSBound? AsBSBound() => BSBound.OrNull(NativeBindings.SF_NiRefObjectCast_BSBound(self.Address));
         public BSComputeShader? AsBSComputeShader() => BSComputeShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSComputeShader(self.Address));
         public BSCubeMapCamera? AsBSCubeMapCamera() => BSCubeMapCamera.OrNull(NativeBindings.SF_NiRefObjectCast_BSCubeMapCamera(self.Address));
+        public BSDismemberSkinInstance? AsBSDismemberSkinInstance() => BSDismemberSkinInstance.OrNull(NativeBindings.SF_NiRefObjectCast_BSDismemberSkinInstance(self.Address));
+        public BSDistantTreeShaderProperty? AsBSDistantTreeShaderProperty() => BSDistantTreeShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSDistantTreeShaderProperty(self.Address));
         public BSDynamicTriShape? AsBSDynamicTriShape() => BSDynamicTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSDynamicTriShape(self.Address));
+        public BSEffectShaderProperty? AsBSEffectShaderProperty() => BSEffectShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSEffectShaderProperty(self.Address));
         public BSFaceGenAnimationData? AsBSFaceGenAnimationData() => BSFaceGenAnimationData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenAnimationData(self.Address));
+        public BSFaceGenBaseMorphExtraData? AsBSFaceGenBaseMorphExtraData() => BSFaceGenBaseMorphExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenBaseMorphExtraData(self.Address));
         public BSFaceGenModel? AsBSFaceGenModel() => BSFaceGenModel.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenModel(self.Address));
+        public BSFaceGenModelExtraData? AsBSFaceGenModelExtraData() => BSFaceGenModelExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenModelExtraData(self.Address));
+        public BSFaceGenModelMap.Entry? AsBSFaceGenModelMapEntry() => BSFaceGenModelMap.Entry.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenModelMap__Entry(self.Address));
         public BSFaceGenNiNode? AsBSFaceGenNiNode() => BSFaceGenNiNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFaceGenNiNode(self.Address));
         public BSFadeNode? AsBSFadeNode() => BSFadeNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFadeNode(self.Address));
         public BSFlattenedBoneTree? AsBSFlattenedBoneTree() => BSFlattenedBoneTree.OrNull(NativeBindings.SF_NiRefObjectCast_BSFlattenedBoneTree(self.Address));
         public BSFogProperty? AsBSFogProperty() => BSFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSFogProperty(self.Address));
+        public BSFurnitureMarkerNode? AsBSFurnitureMarkerNode() => BSFurnitureMarkerNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSFurnitureMarkerNode(self.Address));
         public BSGeometry? AsBSGeometry() => BSGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSGeometry(self.Address));
+        public BSGrassShaderProperty? AsBSGrassShaderProperty() => BSGrassShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSGrassShaderProperty(self.Address));
         public BSHandleRefObject? AsBSHandleRefObject() => BSHandleRefObject.OrNull(NativeBindings.SF_NiRefObjectCast_BSHandleRefObject(self.Address));
         public BSImagespaceShader? AsBSImagespaceShader() => BSImagespaceShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShader(self.Address));
+        public BSImagespaceShaderBlur3? AsBSImagespaceShaderBlur3() => BSImagespaceShaderBlur3.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShaderBlur3(self.Address));
+        public BSImagespaceShaderISTemporalAA? AsBSImagespaceShaderISTemporalAA() => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShaderISTemporalAA(self.Address));
         public BSInstanceTriShape? AsBSInstanceTriShape() => BSInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSInstanceTriShape(self.Address));
+        public BSInvMarker? AsBSInvMarker() => BSInvMarker.OrNull(NativeBindings.SF_NiRefObjectCast_BSInvMarker(self.Address));
         public BSLODTriShape? AsBSLODTriShape() => BSLODTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSLODTriShape(self.Address));
         public BSLeafAnimNode? AsBSLeafAnimNode() => BSLeafAnimNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSLeafAnimNode(self.Address));
         public BSLight? AsBSLight() => BSLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSLight(self.Address));
+        public BSLightingShader? AsBSLightingShader() => BSLightingShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSLightingShader(self.Address));
         public BSLightingShaderProperty? AsBSLightingShaderProperty() => BSLightingShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSLightingShaderProperty(self.Address));
         public BSMasterParticleSystem? AsBSMasterParticleSystem() => BSMasterParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_BSMasterParticleSystem(self.Address));
         public BSMeshLODTriShape? AsBSMeshLODTriShape() => BSMeshLODTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMeshLODTriShape(self.Address));
         public BSMultiBound? AsBSMultiBound() => BSMultiBound.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBound(self.Address));
         public BSMultiBoundAABB? AsBSMultiBoundAABB() => BSMultiBoundAABB.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundAABB(self.Address));
         public BSMultiBoundNode? AsBSMultiBoundNode() => BSMultiBoundNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundNode(self.Address));
+        public BSMultiBoundOBB? AsBSMultiBoundOBB() => BSMultiBoundOBB.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundOBB(self.Address));
         public BSMultiBoundRoom? AsBSMultiBoundRoom() => BSMultiBoundRoom.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundRoom(self.Address));
         public BSMultiBoundShape? AsBSMultiBoundShape() => BSMultiBoundShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundShape(self.Address));
         public BSMultiIndexTriShape? AsBSMultiIndexTriShape() => BSMultiIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiIndexTriShape(self.Address));
         public BSMultiStreamInstanceTriShape? AsBSMultiStreamInstanceTriShape() => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(self.Address));
         public BSNiNode? AsBSNiNode() => BSNiNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSNiNode(self.Address));
+        public BSOcclusionBox? AsBSOcclusionBox() => BSOcclusionBox.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionBox(self.Address));
         public BSOcclusionPlane? AsBSOcclusionPlane() => BSOcclusionPlane.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionPlane(self.Address));
         public BSOcclusionShape? AsBSOcclusionShape() => BSOcclusionShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionShape(self.Address));
         public BSOrderedNode? AsBSOrderedNode() => BSOrderedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSOrderedNode(self.Address));
@@ -1022,37 +1685,84 @@ public static class NiRefObjectCasts
         public BSParticleShaderEmitter? AsBSParticleShaderEmitter() => BSParticleShaderEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderEmitter(self.Address));
         public BSParticleShaderObjectEmitter? AsBSParticleShaderObjectEmitter() => BSParticleShaderObjectEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderObjectEmitter(self.Address));
         public BSParticleShaderProperty? AsBSParticleShaderProperty() => BSParticleShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderProperty(self.Address));
+        public BSParticleShaderRainEmitter? AsBSParticleShaderRainEmitter() => BSParticleShaderRainEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderRainEmitter(self.Address));
+        public BSParticleShaderSnowEmitter? AsBSParticleShaderSnowEmitter() => BSParticleShaderSnowEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderSnowEmitter(self.Address));
         public BSParticleSystemManager? AsBSParticleSystemManager() => BSParticleSystemManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleSystemManager(self.Address));
         public BSPortal? AsBSPortal() => BSPortal.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortal(self.Address));
         public BSPortalGraph? AsBSPortalGraph() => BSPortalGraph.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortalGraph(self.Address));
         public BSPortalGraphEntry? AsBSPortalGraphEntry() => BSPortalGraphEntry.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortalGraphEntry(self.Address));
         public BSPortalSharedNode? AsBSPortalSharedNode() => BSPortalSharedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortalSharedNode(self.Address));
+        public BSProceduralLightningController? AsBSProceduralLightningController() => BSProceduralLightningController.OrNull(NativeBindings.SF_NiRefObjectCast_BSProceduralLightningController(self.Address));
         public BSSceneGraph? AsBSSceneGraph() => BSSceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_BSSceneGraph(self.Address));
         public BSShader? AsBSShader() => BSShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSShader(self.Address));
         public BSShaderAccumulator? AsBSShaderAccumulator() => BSShaderAccumulator.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderAccumulator(self.Address));
         public BSShaderProperty? AsBSShaderProperty() => BSShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderProperty(self.Address));
+        public BSShaderTextureSet? AsBSShaderTextureSet() => BSShaderTextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderTextureSet(self.Address));
         public BSShadowDirectionalLight? AsBSShadowDirectionalLight() => BSShadowDirectionalLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowDirectionalLight(self.Address));
+        public BSShadowFrustumLight? AsBSShadowFrustumLight() => BSShadowFrustumLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowFrustumLight(self.Address));
         public BSShadowLight? AsBSShadowLight() => BSShadowLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowLight(self.Address));
+        public BSShadowParabolicLight? AsBSShadowParabolicLight() => BSShadowParabolicLight.OrNull(NativeBindings.SF_NiRefObjectCast_BSShadowParabolicLight(self.Address));
+        public BSSimpleScaleController? AsBSSimpleScaleController() => BSSimpleScaleController.OrNull(NativeBindings.SF_NiRefObjectCast_BSSimpleScaleController(self.Address));
+        public BSSkyShaderProperty? AsBSSkyShaderProperty() => BSSkyShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSSkyShaderProperty(self.Address));
+        public BSStripPSysData? AsBSStripPSysData() => BSStripPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripPSysData(self.Address));
         public BSStripParticleSystem? AsBSStripParticleSystem() => BSStripParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripParticleSystem(self.Address));
         public BSSubIndexTriShape? AsBSSubIndexTriShape() => BSSubIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSSubIndexTriShape(self.Address));
         public BSTempEffect? AsBSTempEffect() => BSTempEffect.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffect(self.Address));
+        public BSTempEffectDebris? AsBSTempEffectDebris() => BSTempEffectDebris.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectDebris(self.Address));
+        public BSTempEffectGeometryDecal? AsBSTempEffectGeometryDecal() => BSTempEffectGeometryDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectGeometryDecal(self.Address));
         public BSTempEffectParticle? AsBSTempEffectParticle() => BSTempEffectParticle.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectParticle(self.Address));
+        public BSTempEffectSPG? AsBSTempEffectSPG() => BSTempEffectSPG.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSPG(self.Address));
         public BSTempEffectSimpleDecal? AsBSTempEffectSimpleDecal() => BSTempEffectSimpleDecal.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectSimpleDecal(self.Address));
+        public BSTempEffectWeaponBlood? AsBSTempEffectWeaponBlood() => BSTempEffectWeaponBlood.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempEffectWeaponBlood(self.Address));
         public BSTempNodeManager? AsBSTempNodeManager() => BSTempNodeManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSTempNodeManager(self.Address));
+        public BSTerrainEffect? AsBSTerrainEffect() => BSTerrainEffect.OrNull(NativeBindings.SF_NiRefObjectCast_BSTerrainEffect(self.Address));
         public BSTextureSet? AsBSTextureSet() => BSTextureSet.OrNull(NativeBindings.SF_NiRefObjectCast_BSTextureSet(self.Address));
         public BSTreeNode? AsBSTreeNode() => BSTreeNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSTreeNode(self.Address));
         public BSTriShape? AsBSTriShape() => BSTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSTriShape(self.Address));
+        public BSUtilityShader? AsBSUtilityShader() => BSUtilityShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSUtilityShader(self.Address));
         public BSValueNode? AsBSValueNode() => BSValueNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSValueNode(self.Address));
+        public BSWaterShaderProperty? AsBSWaterShaderProperty() => BSWaterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSWaterShaderProperty(self.Address));
+        public BSWindModifier? AsBSWindModifier() => BSWindModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSWindModifier(self.Address));
+        public BSXFlags? AsBSXFlags() => BSXFlags.OrNull(NativeBindings.SF_NiRefObjectCast_BSXFlags(self.Address));
         public BarrierProjectile? AsBarrierProjectile() => BarrierProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_BarrierProjectile(self.Address));
         public BeamProjectile? AsBeamProjectile() => BeamProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_BeamProjectile(self.Address));
         public CellMopp? AsCellMopp() => CellMopp.OrNull(NativeBindings.SF_NiRefObjectCast_CellMopp(self.Address));
         public ChainExplosion? AsChainExplosion() => ChainExplosion.OrNull(NativeBindings.SF_NiRefObjectCast_ChainExplosion(self.Address));
         public Character? AsCharacter() => Character.OrNull(NativeBindings.SF_NiRefObjectCast_Character(self.Address));
         public CombatAimController? AsCombatAimController() => CombatAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAimController(self.Address));
+        public CombatBehaviorResource? AsCombatBehaviorResource() => CombatBehaviorResource.OrNull(NativeBindings.SF_NiRefObjectCast_CombatBehaviorResource(self.Address));
+        public CombatGroupDetectionListener? AsCombatGroupDetectionListener() => CombatGroupDetectionListener.OrNull(NativeBindings.SF_NiRefObjectCast_CombatGroupDetectionListener(self.Address));
         public CombatInventoryItem? AsCombatInventoryItem() => CombatInventoryItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItem(self.Address));
+        public CombatInventoryItemMagic? AsCombatInventoryItemMagic() => CombatInventoryItemMagic.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMagic(self.Address));
+        public CombatInventoryItemPotion? AsCombatInventoryItemPotion() => CombatInventoryItemPotion.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemPotion(self.Address));
+        public CombatInventoryItemScroll? AsCombatInventoryItemScroll() => CombatInventoryItemScroll.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemScroll(self.Address));
+        public CombatInventoryItemShout? AsCombatInventoryItemShout() => CombatInventoryItemShout.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShout(self.Address));
+        public CombatInventoryItemStaff? AsCombatInventoryItemStaff() => CombatInventoryItemStaff.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemStaff(self.Address));
+        public CombatMagicCaster? AsCombatMagicCaster() => CombatMagicCaster.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCaster(self.Address));
+        public CombatMagicCasterBoundItem? AsCombatMagicCasterBoundItem() => CombatMagicCasterBoundItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterBoundItem(self.Address));
+        public CombatMagicCasterCloak? AsCombatMagicCasterCloak() => CombatMagicCasterCloak.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterCloak(self.Address));
+        public CombatMagicCasterDisarm? AsCombatMagicCasterDisarm() => CombatMagicCasterDisarm.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterDisarm(self.Address));
+        public CombatMagicCasterInvisibility? AsCombatMagicCasterInvisibility() => CombatMagicCasterInvisibility.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterInvisibility(self.Address));
+        public CombatMagicCasterLight? AsCombatMagicCasterLight() => CombatMagicCasterLight.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterLight(self.Address));
+        public CombatMagicCasterOffensive? AsCombatMagicCasterOffensive() => CombatMagicCasterOffensive.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterOffensive(self.Address));
+        public CombatMagicCasterParalyze? AsCombatMagicCasterParalyze() => CombatMagicCasterParalyze.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterParalyze(self.Address));
+        public CombatMagicCasterReanimate? AsCombatMagicCasterReanimate() => CombatMagicCasterReanimate.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterReanimate(self.Address));
+        public CombatMagicCasterRestore? AsCombatMagicCasterRestore() => CombatMagicCasterRestore.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterRestore(self.Address));
+        public CombatMagicCasterScript? AsCombatMagicCasterScript() => CombatMagicCasterScript.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterScript(self.Address));
+        public CombatMagicCasterStagger? AsCombatMagicCasterStagger() => CombatMagicCasterStagger.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterStagger(self.Address));
+        public CombatMagicCasterSummon? AsCombatMagicCasterSummon() => CombatMagicCasterSummon.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterSummon(self.Address));
+        public CombatMagicCasterTargetEffect? AsCombatMagicCasterTargetEffect() => CombatMagicCasterTargetEffect.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterTargetEffect(self.Address));
+        public CombatMagicCasterWard? AsCombatMagicCasterWard() => CombatMagicCasterWard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterWard(self.Address));
         public CombatObject? AsCombatObject() => CombatObject.OrNull(NativeBindings.SF_NiRefObjectCast_CombatObject(self.Address));
+        public CombatPath? AsCombatPath() => CombatPath.OrNull(NativeBindings.SF_NiRefObjectCast_CombatPath(self.Address));
+        public CombatProjectileAimController? AsCombatProjectileAimController() => CombatProjectileAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatProjectileAimController(self.Address));
+        public CombatTargetLocation? AsCombatTargetLocation() => CombatTargetLocation.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocation(self.Address));
+        public CombatTargetLocationSearch? AsCombatTargetLocationSearch() => CombatTargetLocationSearch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocationSearch(self.Address));
+        public CombatTargetLocationSearchResult? AsCombatTargetLocationSearchResult() => CombatTargetLocationSearchResult.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocationSearchResult(self.Address));
+        public CombatThreat? AsCombatThreat() => CombatThreat.OrNull(NativeBindings.SF_NiRefObjectCast_CombatThreat(self.Address));
         public ConeProjectile? AsConeProjectile() => ConeProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_ConeProjectile(self.Address));
         public DetectionListener? AsDetectionListener() => DetectionListener.OrNull(NativeBindings.SF_NiRefObjectCast_DetectionListener(self.Address));
+        public DetectionState? AsDetectionState() => DetectionState.OrNull(NativeBindings.SF_NiRefObjectCast_DetectionState(self.Address));
         public FlameProjectile? AsFlameProjectile() => FlameProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_FlameProjectile(self.Address));
         public GrenadeProjectile? AsGrenadeProjectile() => GrenadeProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_GrenadeProjectile(self.Address));
         public Hazard? AsHazard() => Hazard.OrNull(NativeBindings.SF_NiRefObjectCast_Hazard(self.Address));
@@ -1070,6 +1780,8 @@ public static class NiRefObjectCasts
         public NiAlphaProperty? AsNiAlphaProperty() => NiAlphaProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiAlphaProperty(self.Address));
         public NiBackToFrontAccumulator? AsNiBackToFrontAccumulator() => NiBackToFrontAccumulator.OrNull(NativeBindings.SF_NiRefObjectCast_NiBackToFrontAccumulator(self.Address));
         public NiBillboardNode? AsNiBillboardNode() => NiBillboardNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiBillboardNode(self.Address));
+        public NiBinaryExtraData? AsNiBinaryExtraData() => NiBinaryExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiBinaryExtraData(self.Address));
+        public NiBooleanExtraData? AsNiBooleanExtraData() => NiBooleanExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiBooleanExtraData(self.Address));
         public NiCamera? AsNiCamera() => NiCamera.OrNull(NativeBindings.SF_NiRefObjectCast_NiCamera(self.Address));
         public NiCollisionObject? AsNiCollisionObject() => NiCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_NiCollisionObject(self.Address));
         public NiColorData? AsNiColorData() => NiColorData.OrNull(NativeBindings.SF_NiRefObjectCast_NiColorData(self.Address));
@@ -1079,18 +1791,24 @@ public static class NiRefObjectCasts
         public NiDirectionalLight? AsNiDirectionalLight() => NiDirectionalLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiDirectionalLight(self.Address));
         public NiExtraData? AsNiExtraData() => NiExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiExtraData(self.Address));
         public NiFloatData? AsNiFloatData() => NiFloatData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatData(self.Address));
+        public NiFloatExtraData? AsNiFloatExtraData() => NiFloatExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatExtraData(self.Address));
         public NiFloatInterpolator? AsNiFloatInterpolator() => NiFloatInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpolator(self.Address));
+        public NiFloatsExtraData? AsNiFloatsExtraData() => NiFloatsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatsExtraData(self.Address));
         public NiFogProperty? AsNiFogProperty() => NiFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiFogProperty(self.Address));
         public NiGeometryData? AsNiGeometryData() => NiGeometryData.OrNull(NativeBindings.SF_NiRefObjectCast_NiGeometryData(self.Address));
+        public NiIntegerExtraData? AsNiIntegerExtraData() => NiIntegerExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiIntegerExtraData(self.Address));
+        public NiIntegersExtraData? AsNiIntegersExtraData() => NiIntegersExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiIntegersExtraData(self.Address));
         public NiInterpController? AsNiInterpController() => NiInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpController(self.Address));
         public NiInterpolator? AsNiInterpolator() => NiInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpolator(self.Address));
         public NiKeyBasedInterpolator? AsNiKeyBasedInterpolator() => NiKeyBasedInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiKeyBasedInterpolator(self.Address));
         public NiLight? AsNiLight() => NiLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiLight(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
+        public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
         public NiNode? AsNiNode() => NiNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiNode(self.Address));
         public NiObject? AsNiObject() => NiObject.OrNull(NativeBindings.SF_NiRefObjectCast_NiObject(self.Address));
         public NiObjectNET? AsNiObjectNET() => NiObjectNET.OrNull(NativeBindings.SF_NiRefObjectCast_NiObjectNET(self.Address));
         public NiPSysData? AsNiPSysData() => NiPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysData(self.Address));
+        public NiPSysGravityModifier? AsNiPSysGravityModifier() => NiPSysGravityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityModifier(self.Address));
         public NiPSysModifier? AsNiPSysModifier() => NiPSysModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifier(self.Address));
         public NiParticleSystem? AsNiParticleSystem() => NiParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleSystem(self.Address));
         public NiParticles? AsNiParticles() => NiParticles.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticles(self.Address));
@@ -1102,10 +1820,16 @@ public static class NiRefObjectCasts
         public NiSkinInstance? AsNiSkinInstance() => NiSkinInstance.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinInstance(self.Address));
         public NiSkinPartition? AsNiSkinPartition() => NiSkinPartition.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinPartition(self.Address));
         public NiSourceTexture? AsNiSourceTexture() => NiSourceTexture.OrNull(NativeBindings.SF_NiRefObjectCast_NiSourceTexture(self.Address));
+        public NiStringExtraData? AsNiStringExtraData() => NiStringExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringExtraData(self.Address));
+        public NiStringsExtraData? AsNiStringsExtraData() => NiStringsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringsExtraData(self.Address));
         public NiSwitchNode? AsNiSwitchNode() => NiSwitchNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiSwitchNode(self.Address));
         public NiTexture? AsNiTexture() => NiTexture.OrNull(NativeBindings.SF_NiRefObjectCast_NiTexture(self.Address));
         public NiTimeController? AsNiTimeController() => NiTimeController.OrNull(NativeBindings.SF_NiRefObjectCast_NiTimeController(self.Address));
+        public NiTriBasedGeomData? AsNiTriBasedGeomData() => NiTriBasedGeomData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriBasedGeomData(self.Address));
         public NiTriBasedGeometry? AsNiTriBasedGeometry() => NiTriBasedGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriBasedGeometry(self.Address));
+        public NiTriShapeData? AsNiTriShapeData() => NiTriShapeData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriShapeData(self.Address));
+        public NiTriStrips? AsNiTriStrips() => NiTriStrips.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStrips(self.Address));
+        public NiTriStripsData? AsNiTriStripsData() => NiTriStripsData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStripsData(self.Address));
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_NiRefObjectCast_PlayerCharacter(self.Address));
         public ReferenceEffect? AsReferenceEffect() => ReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ReferenceEffect(self.Address));
         public SceneGraph? AsSceneGraph() => SceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_SceneGraph(self.Address));
@@ -1117,14 +1841,37 @@ public static class NiRefObjectCasts
         public TESWaterNormals? AsTESWaterNormals() => TESWaterNormals.OrNull(NativeBindings.SF_NiRefObjectCast_TESWaterNormals(self.Address));
         public TESWaterObject? AsTESWaterObject() => TESWaterObject.OrNull(NativeBindings.SF_NiRefObjectCast_TESWaterObject(self.Address));
         public TESWaterReflections? AsTESWaterReflections() => TESWaterReflections.OrNull(NativeBindings.SF_NiRefObjectCast_TESWaterReflections(self.Address));
+        public bhkAction? AsbhkAction() => bhkAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkAction(self.Address));
+        public bhkBlendCollisionObject? AsbhkBlendCollisionObject() => bhkBlendCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkBlendCollisionObject(self.Address));
+        public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
+        public bhkCharProxyController? AsbhkCharProxyController() => bhkCharProxyController.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharProxyController(self.Address));
+        public bhkCharRigidBodyController? AsbhkCharRigidBodyController() => bhkCharRigidBodyController.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharRigidBodyController(self.Address));
         public bhkCharacterController? AsbhkCharacterController() => bhkCharacterController.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterController(self.Address));
+        public bhkCharacterProxy? AsbhkCharacterProxy() => bhkCharacterProxy.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterProxy(self.Address));
+        public bhkCharacterRigidBody? AsbhkCharacterRigidBody() => bhkCharacterRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCharacterRigidBody(self.Address));
         public bhkCollisionObject? AsbhkCollisionObject() => bhkCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCollisionObject(self.Address));
+        public bhkCompressedMeshShape? AsbhkCompressedMeshShape() => bhkCompressedMeshShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCompressedMeshShape(self.Address));
+        public bhkCompressedMeshShapeData? AsbhkCompressedMeshShapeData() => bhkCompressedMeshShapeData.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCompressedMeshShapeData(self.Address));
+        public bhkConstraint? AsbhkConstraint() => bhkConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkConstraint(self.Address));
         public bhkEntity? AsbhkEntity() => bhkEntity.OrNull(NativeBindings.SF_NiRefObjectCast_bhkEntity(self.Address));
+        public bhkGroupConstraint? AsbhkGroupConstraint() => bhkGroupConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkGroupConstraint(self.Address));
+        public bhkListShape? AsbhkListShape() => bhkListShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkListShape(self.Address));
+        public bhkMalleableConstraint? AsbhkMalleableConstraint() => bhkMalleableConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMalleableConstraint(self.Address));
+        public bhkMouseSpringAction? AsbhkMouseSpringAction() => bhkMouseSpringAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkMouseSpringAction(self.Address));
         public bhkNiCollisionObject? AsbhkNiCollisionObject() => bhkNiCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkNiCollisionObject(self.Address));
+        public bhkPCollisionObject? AsbhkPCollisionObject() => bhkPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPCollisionObject(self.Address));
+        public bhkPhantom? AsbhkPhantom() => bhkPhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkPhantom(self.Address));
+        public bhkRagdollConstraint? AsbhkRagdollConstraint() => bhkRagdollConstraint.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRagdollConstraint(self.Address));
         public bhkRefObject? AsbhkRefObject() => bhkRefObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRefObject(self.Address));
         public bhkRigidBody? AsbhkRigidBody() => bhkRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBody(self.Address));
+        public bhkRigidBodyT? AsbhkRigidBodyT() => bhkRigidBodyT.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBodyT(self.Address));
+        public bhkSPCollisionObject? AsbhkSPCollisionObject() => bhkSPCollisionObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSPCollisionObject(self.Address));
         public bhkSerializable? AsbhkSerializable() => bhkSerializable.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSerializable(self.Address));
         public bhkShape? AsbhkShape() => bhkShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShape(self.Address));
+        public bhkShapeCollection? AsbhkShapeCollection() => bhkShapeCollection.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapeCollection(self.Address));
+        public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkSimpleShapePhantom? AsbhkSimpleShapePhantom() => bhkSimpleShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSimpleShapePhantom(self.Address));
+        public bhkUnaryAction? AsbhkUnaryAction() => bhkUnaryAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkUnaryAction(self.Address));
         public bhkWorld? AsbhkWorld() => bhkWorld.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorld(self.Address));
         public bhkWorldObject? AsbhkWorldObject() => bhkWorldObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorldObject(self.Address));
     }
@@ -1136,9 +1883,20 @@ public static class NiRefObjectCasts
 
     extension(NiShadeProperty self)
     {
+        public BSBloodSplatterShaderProperty? AsBSBloodSplatterShaderProperty() => BSBloodSplatterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSBloodSplatterShaderProperty(self.Address));
+        public BSDistantTreeShaderProperty? AsBSDistantTreeShaderProperty() => BSDistantTreeShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSDistantTreeShaderProperty(self.Address));
+        public BSEffectShaderProperty? AsBSEffectShaderProperty() => BSEffectShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSEffectShaderProperty(self.Address));
+        public BSGrassShaderProperty? AsBSGrassShaderProperty() => BSGrassShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSGrassShaderProperty(self.Address));
         public BSLightingShaderProperty? AsBSLightingShaderProperty() => BSLightingShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSLightingShaderProperty(self.Address));
         public BSParticleShaderProperty? AsBSParticleShaderProperty() => BSParticleShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderProperty(self.Address));
         public BSShaderProperty? AsBSShaderProperty() => BSShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSShaderProperty(self.Address));
+        public BSSkyShaderProperty? AsBSSkyShaderProperty() => BSSkyShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSSkyShaderProperty(self.Address));
+        public BSWaterShaderProperty? AsBSWaterShaderProperty() => BSWaterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSWaterShaderProperty(self.Address));
+    }
+
+    extension(NiSkinInstance self)
+    {
+        public BSDismemberSkinInstance? AsBSDismemberSkinInstance() => BSDismemberSkinInstance.OrNull(NativeBindings.SF_NiRefObjectCast_BSDismemberSkinInstance(self.Address));
     }
 
     extension(NiTexture self)
@@ -1148,12 +1906,22 @@ public static class NiRefObjectCasts
 
     extension(NiTimeController self)
     {
+        public BSProceduralLightningController? AsBSProceduralLightningController() => BSProceduralLightningController.OrNull(NativeBindings.SF_NiRefObjectCast_BSProceduralLightningController(self.Address));
+        public BSSimpleScaleController? AsBSSimpleScaleController() => BSSimpleScaleController.OrNull(NativeBindings.SF_NiRefObjectCast_BSSimpleScaleController(self.Address));
         public NiInterpController? AsNiInterpController() => NiInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpController(self.Address));
+        public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
+    }
+
+    extension(NiTriBasedGeomData self)
+    {
+        public NiTriShapeData? AsNiTriShapeData() => NiTriShapeData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriShapeData(self.Address));
+        public NiTriStripsData? AsNiTriStripsData() => NiTriStripsData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStripsData(self.Address));
     }
 
     extension(NiTriBasedGeometry self)
     {
         public BSLODTriShape? AsBSLODTriShape() => BSLODTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSLODTriShape(self.Address));
+        public NiTriStrips? AsNiTriStrips() => NiTriStrips.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStrips(self.Address));
     }
 
     extension(NiTriShape self)
@@ -1170,6 +1938,18 @@ public static class NiRefObjectCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing IbhkAction, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkActionCasts
+{
+    extension<T>(T self) where T : IbhkAction
+    {
+        public bhkAction AsbhkAction() => bhkAction.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing IbhkCollisionObject, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1178,6 +1958,18 @@ public static class bhkCollisionObjectCasts
     extension<T>(T self) where T : IbhkCollisionObject
     {
         public bhkCollisionObject AsbhkCollisionObject() => bhkCollisionObject.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IbhkConstraint, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkConstraintCasts
+{
+    extension<T>(T self) where T : IbhkConstraint
+    {
+        public bhkConstraint AsbhkConstraint() => bhkConstraint.FromAddress(self.Address);
     }
 }
 
@@ -1206,6 +1998,30 @@ public static class bhkNiCollisionObjectCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing IbhkPCollisionObject, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkPCollisionObjectCasts
+{
+    extension<T>(T self) where T : IbhkPCollisionObject
+    {
+        public bhkPCollisionObject AsbhkPCollisionObject() => bhkPCollisionObject.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IbhkPhantom, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkPhantomCasts
+{
+    extension<T>(T self) where T : IbhkPhantom
+    {
+        public bhkPhantom AsbhkPhantom() => bhkPhantom.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing IbhkRefObject, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1218,6 +2034,18 @@ public static class bhkRefObjectCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing IbhkRigidBody, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkRigidBodyCasts
+{
+    extension<T>(T self) where T : IbhkRigidBody
+    {
+        public bhkRigidBody AsbhkRigidBody() => bhkRigidBody.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing IbhkSerializable, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1226,6 +2054,54 @@ public static class bhkSerializableCasts
     extension<T>(T self) where T : IbhkSerializable
     {
         public bhkSerializable AsbhkSerializable() => bhkSerializable.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IbhkShape, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkShapeCasts
+{
+    extension<T>(T self) where T : IbhkShape
+    {
+        public bhkShape AsbhkShape() => bhkShape.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IbhkShapeCollection, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkShapeCollectionCasts
+{
+    extension<T>(T self) where T : IbhkShapeCollection
+    {
+        public bhkShapeCollection AsbhkShapeCollection() => bhkShapeCollection.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IbhkShapePhantom, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkShapePhantomCasts
+{
+    extension<T>(T self) where T : IbhkShapePhantom
+    {
+        public bhkShapePhantom AsbhkShapePhantom() => bhkShapePhantom.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IbhkUnaryAction, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkUnaryActionCasts
+{
+    extension<T>(T self) where T : IbhkUnaryAction
+    {
+        public bhkUnaryAction AsbhkUnaryAction() => bhkUnaryAction.FromAddress(self.Address);
     }
 }
 
@@ -1302,6 +2178,18 @@ public static class BSLightCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing IBSLightingShaderProperty, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSLightingShaderPropertyCasts
+{
+    extension<T>(T self) where T : IBSLightingShaderProperty
+    {
+        public BSLightingShaderProperty AsBSLightingShaderProperty() => BSLightingShaderProperty.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing IBSMultiBoundAABB, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1370,6 +2258,18 @@ public static class BSOcclusionShapeCasts
     extension<T>(T self) where T : IBSOcclusionShape
     {
         public BSOcclusionShape AsBSOcclusionShape() => BSOcclusionShape.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBSParticleShaderCubeEmitter, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSParticleShaderCubeEmitterCasts
+{
+    extension<T>(T self) where T : IBSParticleShaderCubeEmitter
+    {
+        public BSParticleShaderCubeEmitter AsBSParticleShaderCubeEmitter() => BSParticleShaderCubeEmitter.FromAddress(self.Address);
     }
 }
 
@@ -1446,6 +2346,54 @@ public static class BSTriShapeCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing ICombatAimController, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatAimControllerCasts
+{
+    extension<T>(T self) where T : ICombatAimController
+    {
+        public CombatAimController AsCombatAimController() => CombatAimController.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatInventoryItem, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatInventoryItemCasts
+{
+    extension<T>(T self) where T : ICombatInventoryItem
+    {
+        public CombatInventoryItem AsCombatInventoryItem() => CombatInventoryItem.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatInventoryItemMagic, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatInventoryItemMagicCasts
+{
+    extension<T>(T self) where T : ICombatInventoryItemMagic
+    {
+        public CombatInventoryItemMagic AsCombatInventoryItemMagic() => CombatInventoryItemMagic.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatMagicCaster, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatMagicCasterCasts
+{
+    extension<T>(T self) where T : ICombatMagicCaster
+    {
+        public CombatMagicCaster AsCombatMagicCaster() => CombatMagicCaster.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing ICombatObject, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1454,6 +2402,18 @@ public static class CombatObjectCasts
     extension<T>(T self) where T : ICombatObject
     {
         public CombatObject AsCombatObject() => CombatObject.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IDetectionListener, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class DetectionListenerCasts
+{
+    extension<T>(T self) where T : IDetectionListener
+    {
+        public DetectionListener AsDetectionListener() => DetectionListener.FromAddress(self.Address);
     }
 }
 
@@ -1602,6 +2562,30 @@ public static class NiGeometryDataCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing INiIntegerExtraData, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiIntegerExtraDataCasts
+{
+    extension<T>(T self) where T : INiIntegerExtraData
+    {
+        public NiIntegerExtraData AsNiIntegerExtraData() => NiIntegerExtraData.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiInterpController, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiInterpControllerCasts
+{
+    extension<T>(T self) where T : INiInterpController
+    {
+        public NiInterpController AsNiInterpController() => NiInterpController.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing INiInterpolator, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1722,6 +2706,30 @@ public static class NiPropertyCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing INiPSysData, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysDataCasts
+{
+    extension<T>(T self) where T : INiPSysData
+    {
+        public NiPSysData AsNiPSysData() => NiPSysData.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiPSysModifier, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysModifierCasts
+{
+    extension<T>(T self) where T : INiPSysModifier
+    {
+        public NiPSysModifier AsNiPSysModifier() => NiPSysModifier.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing INiShadeProperty, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1730,6 +2738,18 @@ public static class NiShadePropertyCasts
     extension<T>(T self) where T : INiShadeProperty
     {
         public NiShadeProperty AsNiShadeProperty() => NiShadeProperty.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiSkinInstance, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiSkinInstanceCasts
+{
+    extension<T>(T self) where T : INiSkinInstance
+    {
+        public NiSkinInstance AsNiSkinInstance() => NiSkinInstance.FromAddress(self.Address);
     }
 }
 
@@ -1754,6 +2774,18 @@ public static class NiTimeControllerCasts
     extension<T>(T self) where T : INiTimeController
     {
         public NiTimeController AsNiTimeController() => NiTimeController.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiTriBasedGeomData, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiTriBasedGeomDataCasts
+{
+    extension<T>(T self) where T : INiTriBasedGeomData
+    {
+        public NiTriBasedGeomData AsNiTriBasedGeomData() => NiTriBasedGeomData.FromAddress(self.Address);
     }
 }
 

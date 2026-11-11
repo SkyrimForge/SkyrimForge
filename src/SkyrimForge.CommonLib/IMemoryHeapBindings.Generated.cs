@@ -8,7 +8,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class IMemoryHeapBindings
 {
-    extension(IMemoryHeap self)
+    extension<T>(T self) where T : IMemoryHeap_
     {
         public nint Allocate(ulong size, uint alignment) => NativeBindings.SF_IMemoryHeap_Allocate(self.Address, size, alignment);
         public void Deallocate(nint mem, uint a1) => NativeBindings.SF_IMemoryHeap_Deallocate(self.Address, mem, a1);

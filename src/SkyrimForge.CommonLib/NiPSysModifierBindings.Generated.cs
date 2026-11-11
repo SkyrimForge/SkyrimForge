@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class NiPSysModifierBindings
 {
-    extension(NiPSysModifier self)
+    extension<T>(T self) where T : INiPSysModifier
     {
         public bool Active => NativeBindings.SF_NiPSysModifier_Active_Get(self.Address);
         public void HandleReset() => NativeBindings.SF_NiPSysModifier_HandleReset(self.Address);

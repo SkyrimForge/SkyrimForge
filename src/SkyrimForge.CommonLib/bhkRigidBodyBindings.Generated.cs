@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class bhkRigidBodyBindings
 {
-    extension(bhkRigidBody self)
+    extension<T>(T self) where T : IbhkRigidBody
     {
         public void GetAabbWorldspace(hkAabb outAabb) => NativeBindings.SF_bhkRigidBody_GetAabbWorldspace(self.Address, outAabb.Address);
         public void GetCenterOfMassLocal(hkVector4 outCenterOfMassLocal) => NativeBindings.SF_bhkRigidBody_GetCenterOfMassLocal(self.Address, outCenterOfMassLocal.Address);

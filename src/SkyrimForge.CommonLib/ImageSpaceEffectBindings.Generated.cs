@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class ImageSpaceEffectBindings
 {
-    extension(ImageSpaceEffect self)
+    extension<T>(T self) where T : IImageSpaceEffect
     {
         public bool Active { get => NativeBindings.SF_ImageSpaceEffect_Active_Get(self.Address); set => NativeBindings.SF_ImageSpaceEffect_Active_Set(self.Address, value); }
         public void BorrowTextures<TImageSpaceEffectParam>(TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_ImageSpaceEffect_BorrowTextures(self.Address, param.Address);

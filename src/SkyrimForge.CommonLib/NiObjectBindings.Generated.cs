@@ -37,12 +37,12 @@ public static class NiObjectBindings
         public NiRTTI? GetRTTI() => NiRTTI.OrNull(NativeBindings.SF_NiObject_GetRTTI(self.Address));
         public NiRTTI? GetStreamableRTTI() => NiRTTI.OrNull(NativeBindings.SF_NiObject_GetStreamableRTTI(self.Address));
         public bool IsEqual<TNiObject>(TNiObject @object) where TNiObject : INiObject => NativeBindings.SF_NiObject_IsEqual(self.Address, @object.Address);
-        public void LinkObject(NiStream stream) => NativeBindings.SF_NiObject_LinkObject(self.Address, stream.Address);
-        public void LoadBinary(NiStream stream) => NativeBindings.SF_NiObject_LoadBinary(self.Address, stream.Address);
-        public void PostLinkObject(NiStream stream) => NativeBindings.SF_NiObject_PostLinkObject(self.Address, stream.Address);
+        public void LinkObject<TNiStream>(TNiStream stream) where TNiStream : INiStream => NativeBindings.SF_NiObject_LinkObject(self.Address, stream.Address);
+        public void LoadBinary<TNiStream>(TNiStream stream) where TNiStream : INiStream => NativeBindings.SF_NiObject_LoadBinary(self.Address, stream.Address);
+        public void PostLinkObject<TNiStream>(TNiStream stream) where TNiStream : INiStream => NativeBindings.SF_NiObject_PostLinkObject(self.Address, stream.Address);
         public void ProcessClone(NiCloningProcess cloning) => NativeBindings.SF_NiObject_ProcessClone(self.Address, cloning.Address);
-        public bool RegisterStreamables(NiStream stream) => NativeBindings.SF_NiObject_RegisterStreamables(self.Address, stream.Address);
-        public void SaveBinary(NiStream stream) => NativeBindings.SF_NiObject_SaveBinary(self.Address, stream.Address);
+        public bool RegisterStreamables<TNiStream>(TNiStream stream) where TNiStream : INiStream => NativeBindings.SF_NiObject_RegisterStreamables(self.Address, stream.Address);
+        public void SaveBinary<TNiStream>(TNiStream stream) where TNiStream : INiStream => NativeBindings.SF_NiObject_SaveBinary(self.Address, stream.Address);
         public void SetGroup(NiObjectGroup group) => NativeBindings.SF_NiObject_SetGroup(self.Address, group.Address);
         public bool StreamCanSkip() => NativeBindings.SF_NiObject_StreamCanSkip(self.Address);
     }

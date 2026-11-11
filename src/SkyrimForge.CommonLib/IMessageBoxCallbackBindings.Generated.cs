@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class IMessageBoxCallbackBindings
 {
-    extension(IMessageBoxCallback self)
+    extension<T>(T self) where T : IMessageBoxCallback_
     {
         public void Run(byte button) => NativeBindings.SF_IMessageBoxCallback_Run(self.Address, button);
     }

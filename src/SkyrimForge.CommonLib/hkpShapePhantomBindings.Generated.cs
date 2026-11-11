@@ -9,12 +9,12 @@ public static class hkpShapePhantomBindings
 {
     extension<T>(T self) where T : IhkpShapePhantom
     {
-        public void GetClosestPoints(hkpCdPointCollector collector, hkpCollisionInput? input = null) => NativeBindings.SF_hkpShapePhantom_GetClosestPoints(self.Address, collector.Address, input?.Address ?? 0);
+        public void GetClosestPoints<ThkpCdPointCollector>(ThkpCdPointCollector collector, hkpCollisionInput? input = null) where ThkpCdPointCollector : IhkpCdPointCollector => NativeBindings.SF_hkpShapePhantom_GetClosestPoints(self.Address, collector.Address, input?.Address ?? 0);
         public void GetPenetrations(hkpCdBodyPairCollector collector, hkpCollisionInput? input = null) => NativeBindings.SF_hkpShapePhantom_GetPenetrations(self.Address, collector.Address, input?.Address ?? 0);
         public hkMotionState MotionState => hkMotionState.FromAddress(NativeBindings.SF_hkpShapePhantom_MotionState_Get(self.Address));
         public void SetPosition(hkVector4 position, float extraTolerance = 0f) => NativeBindings.SF_hkpShapePhantom_SetPosition(self.Address, position.Address, extraTolerance);
-        public void SetPositionAndLinearCast(hkVector4 position, hkpLinearCastInput input, hkpCdPointCollector castCollector, hkpCdPointCollector startCollector) => NativeBindings.SF_hkpShapePhantom_SetPositionAndLinearCast(self.Address, position.Address, input.Address, castCollector.Address, startCollector.Address);
+        public void SetPositionAndLinearCast<TCastCollector, TStartCollector>(hkVector4 position, hkpLinearCastInput input, TCastCollector castCollector, TStartCollector startCollector) where TCastCollector : IhkpCdPointCollector where TStartCollector : IhkpCdPointCollector => NativeBindings.SF_hkpShapePhantom_SetPositionAndLinearCast(self.Address, position.Address, input.Address, castCollector.Address, startCollector.Address);
         public void SetTransform(hkTransform transform) => NativeBindings.SF_hkpShapePhantom_SetTransform(self.Address, transform.Address);
-        public void SetTransformAndLinearCast(hkTransform transform, hkpLinearCastInput input, hkpCdPointCollector castCollector, hkpCdPointCollector startCollector) => NativeBindings.SF_hkpShapePhantom_SetTransformAndLinearCast(self.Address, transform.Address, input.Address, castCollector.Address, startCollector.Address);
+        public void SetTransformAndLinearCast<TCastCollector, TStartCollector>(hkTransform transform, hkpLinearCastInput input, TCastCollector castCollector, TStartCollector startCollector) where TCastCollector : IhkpCdPointCollector where TStartCollector : IhkpCdPointCollector => NativeBindings.SF_hkpShapePhantom_SetTransformAndLinearCast(self.Address, transform.Address, input.Address, castCollector.Address, startCollector.Address);
     }
 }

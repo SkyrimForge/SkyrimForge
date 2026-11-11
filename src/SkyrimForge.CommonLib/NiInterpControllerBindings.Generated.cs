@@ -8,7 +8,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class NiInterpControllerBindings
 {
-    extension(NiInterpController self)
+    extension<T>(T self) where T : INiInterpController
     {
         public NiBlendInterpolator? CreateBlendInterpolator(ushort index = 0, bool managerControlled = false, bool accumulateAnimations = false, float weightThreshold = 0f, byte arraySize = 2) => NiBlendInterpolator.OrNull(NativeBindings.SF_NiInterpController_CreateBlendInterpolator(self.Address, index, managerControlled, accumulateAnimations, weightThreshold, arraySize));
         public NiInterpolator? CreatePoseInterpolator(ushort index) => NiInterpolator.OrNull(NativeBindings.SF_NiInterpController_CreatePoseInterpolator(self.Address, index));

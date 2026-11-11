@@ -327,6 +327,33 @@ internal static partial class NativeBindings
     internal static partial nint SF_Cast_IAnimationGraphManagerHolder(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_Cast_IAnimationSetCallbackFunctor(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMemoryHeap(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementDirectControl(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementMessageInterface(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementMotionDrivenControl(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementPlannerDirectControl(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementSelectIdle(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IPackageData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IXAudio2VoiceCallback(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_Cast_ImageSpaceEffect(nint self);
 
     [LibraryImport(library)]
@@ -351,7 +378,13 @@ internal static partial class NativeBindings
     internal static partial nint SF_Cast_NiBoneMatrixSetterI(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_Cast_NiRefObject(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_Cast_PlayerCharacter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_PlayerInputHandler(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_Cast_Script(nint self);
@@ -591,7 +624,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_Cast_TESWorldSpace(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_Cast_bhkCharacterController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_hkpCharacterRigidBodyListener(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_Cast_hkpCollidableCollidableFilter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_hkpEntityListener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_hkpPhantomListener(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_Cast_hkpRayCollidableFilter(nint self);
@@ -601,6 +646,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_Cast_hkpShapeCollectionFilter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_hkpShapeContainer(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_hkpWorldPostSimulationListener(nint self);
 }
 
 /// <summary>
@@ -848,6 +899,7 @@ public static class FormCasts
     extension(TextureSet self)
     {
         public BSTextureSet AsBSTextureSet() => BSTextureSet.OrNull(NativeBindings.SF_Cast_BSTextureSet(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSTextureSet as a base of this object.");
+        public NiRefObject AsNiRefObject() => NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list NiRefObject as a base of this object.");
     }
 
     extension(Character self)
@@ -1041,6 +1093,7 @@ public static class FormCasts
         public Enchantment? AsEnchantment() => Enchantment.OrNull(NativeBindings.SF_Cast_EnchantmentItem(self.Address));
         public Ingredient? AsIngredient() => Ingredient.OrNull(NativeBindings.SF_Cast_IngredientItem(self.Address));
         public MagicItem? AsMagicItem() => MagicItem.OrNull(NativeBindings.SF_Cast_MagicItem(self.Address));
+        public NiRefObject? AsNiRefObject() => NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address));
         public Scroll? AsScroll() => Scroll.OrNull(NativeBindings.SF_Cast_ScrollItem(self.Address));
         public Spell? AsSpell() => Spell.OrNull(NativeBindings.SF_Cast_SpellItem(self.Address));
         public TESAIForm? AsTESAIForm() => TESAIForm.OrNull(NativeBindings.SF_Cast_TESAIForm(self.Address));
@@ -1224,6 +1277,7 @@ public static class FormCasts
         public MissileProjectile? AsMissileProjectile() => MissileProjectile.OrNull(NativeBindings.SF_Cast_MissileProjectile(self.Address));
         public NavMesh? AsNavMesh() => NavMesh.OrNull(NativeBindings.SF_Cast_NavMesh(self.Address));
         public NavMeshInfoMap? AsNavMeshInfoMap() => NavMeshInfoMap.OrNull(NativeBindings.SF_Cast_NavMeshInfoMap(self.Address));
+        public NiRefObject? AsNiRefObject() => NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address));
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_Cast_PlayerCharacter(self.Address));
         public Script? AsScript() => Script.OrNull(NativeBindings.SF_Cast_Script(self.Address));
         public Scroll? AsScroll() => Scroll.OrNull(NativeBindings.SF_Cast_ScrollItem(self.Address));
@@ -1374,6 +1428,7 @@ public static class FormCasts
         public Enchantment? AsEnchantment() => Enchantment.OrNull(NativeBindings.SF_Cast_EnchantmentItem(self.Address));
         public Ingredient? AsIngredient() => Ingredient.OrNull(NativeBindings.SF_Cast_IngredientItem(self.Address));
         public MagicItem? AsMagicItem() => MagicItem.OrNull(NativeBindings.SF_Cast_MagicItem(self.Address));
+        public NiRefObject? AsNiRefObject() => NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address));
         public Scroll? AsScroll() => Scroll.OrNull(NativeBindings.SF_Cast_ScrollItem(self.Address));
         public Spell? AsSpell() => Spell.OrNull(NativeBindings.SF_Cast_SpellItem(self.Address));
         public TESAIForm? AsTESAIForm() => TESAIForm.OrNull(NativeBindings.SF_Cast_TESAIForm(self.Address));
@@ -1743,6 +1798,15 @@ public static class FormCasts
         if (typeof(TTo) == typeof(GrenadeProjectile)) { GrenadeProjectile? cast = GrenadeProjectile.OrNull(NativeBindings.SF_Cast_GrenadeProjectile(self.Address)); return Unsafe.As<GrenadeProjectile?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(Hazard)) { Hazard? cast = Hazard.OrNull(NativeBindings.SF_Cast_Hazard(self.Address)); return Unsafe.As<Hazard?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(IAnimationGraphManagerHolder)) { IAnimationGraphManagerHolder? cast = IAnimationGraphManagerHolder.OrNull(NativeBindings.SF_Cast_IAnimationGraphManagerHolder(self.Address)); return Unsafe.As<IAnimationGraphManagerHolder?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IAnimationSetCallbackFunctor)) { IAnimationSetCallbackFunctor? cast = IAnimationSetCallbackFunctor.OrNull(NativeBindings.SF_Cast_IAnimationSetCallbackFunctor(self.Address)); return Unsafe.As<IAnimationSetCallbackFunctor?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMemoryHeap)) { IMemoryHeap? cast = IMemoryHeap.OrNull(NativeBindings.SF_Cast_IMemoryHeap(self.Address)); return Unsafe.As<IMemoryHeap?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementDirectControl)) { IMovementDirectControl? cast = IMovementDirectControl.OrNull(NativeBindings.SF_Cast_IMovementDirectControl(self.Address)); return Unsafe.As<IMovementDirectControl?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementMessageInterface)) { IMovementMessageInterface? cast = IMovementMessageInterface.OrNull(NativeBindings.SF_Cast_IMovementMessageInterface(self.Address)); return Unsafe.As<IMovementMessageInterface?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementMotionDrivenControl)) { IMovementMotionDrivenControl? cast = IMovementMotionDrivenControl.OrNull(NativeBindings.SF_Cast_IMovementMotionDrivenControl(self.Address)); return Unsafe.As<IMovementMotionDrivenControl?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementPlannerDirectControl)) { IMovementPlannerDirectControl? cast = IMovementPlannerDirectControl.OrNull(NativeBindings.SF_Cast_IMovementPlannerDirectControl(self.Address)); return Unsafe.As<IMovementPlannerDirectControl?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementSelectIdle)) { IMovementSelectIdle? cast = IMovementSelectIdle.OrNull(NativeBindings.SF_Cast_IMovementSelectIdle(self.Address)); return Unsafe.As<IMovementSelectIdle?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IPackageData)) { IPackageData? cast = IPackageData.OrNull(NativeBindings.SF_Cast_IPackageData(self.Address)); return Unsafe.As<IPackageData?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IXAudio2VoiceCallback)) { IXAudio2VoiceCallback? cast = IXAudio2VoiceCallback.OrNull(NativeBindings.SF_Cast_IXAudio2VoiceCallback(self.Address)); return Unsafe.As<IXAudio2VoiceCallback?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(ImageSpaceEffect)) { ImageSpaceEffect? cast = ImageSpaceEffect.OrNull(NativeBindings.SF_Cast_ImageSpaceEffect(self.Address)); return Unsafe.As<ImageSpaceEffect?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(Ingredient)) { Ingredient? cast = Ingredient.OrNull(NativeBindings.SF_Cast_IngredientItem(self.Address)); return Unsafe.As<Ingredient?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(MagicCaster)) { MagicCaster? cast = MagicCaster.OrNull(NativeBindings.SF_Cast_MagicCaster(self.Address)); return Unsafe.As<MagicCaster?, TTo?>(ref cast); }
@@ -1751,7 +1815,9 @@ public static class FormCasts
         if (typeof(TTo) == typeof(NavMesh)) { NavMesh? cast = NavMesh.OrNull(NativeBindings.SF_Cast_NavMesh(self.Address)); return Unsafe.As<NavMesh?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(NavMeshInfoMap)) { NavMeshInfoMap? cast = NavMeshInfoMap.OrNull(NativeBindings.SF_Cast_NavMeshInfoMap(self.Address)); return Unsafe.As<NavMeshInfoMap?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(NiBoneMatrixSetterI)) { NiBoneMatrixSetterI? cast = NiBoneMatrixSetterI.OrNull(NativeBindings.SF_Cast_NiBoneMatrixSetterI(self.Address)); return Unsafe.As<NiBoneMatrixSetterI?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(NiRefObject)) { NiRefObject? cast = NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address)); return Unsafe.As<NiRefObject?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(PlayerCharacter)) { PlayerCharacter? cast = PlayerCharacter.OrNull(NativeBindings.SF_Cast_PlayerCharacter(self.Address)); return Unsafe.As<PlayerCharacter?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(PlayerInputHandler)) { PlayerInputHandler? cast = PlayerInputHandler.OrNull(NativeBindings.SF_Cast_PlayerInputHandler(self.Address)); return Unsafe.As<PlayerInputHandler?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(Script)) { Script? cast = Script.OrNull(NativeBindings.SF_Cast_Script(self.Address)); return Unsafe.As<Script?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(Scroll)) { Scroll? cast = Scroll.OrNull(NativeBindings.SF_Cast_ScrollItem(self.Address)); return Unsafe.As<Scroll?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(SimpleAnimationGraphManagerHolder)) { SimpleAnimationGraphManagerHolder? cast = SimpleAnimationGraphManagerHolder.OrNull(NativeBindings.SF_Cast_SimpleAnimationGraphManagerHolder(self.Address)); return Unsafe.As<SimpleAnimationGraphManagerHolder?, TTo?>(ref cast); }
@@ -1831,10 +1897,16 @@ public static class FormCasts
         if (typeof(TTo) == typeof(TESWeightForm)) { TESWeightForm? cast = TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)); return Unsafe.As<TESWeightForm?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(WordOfPower)) { WordOfPower? cast = WordOfPower.OrNull(NativeBindings.SF_Cast_TESWordOfPower(self.Address)); return Unsafe.As<WordOfPower?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(WorldSpace)) { WorldSpace? cast = WorldSpace.OrNull(NativeBindings.SF_Cast_TESWorldSpace(self.Address)); return Unsafe.As<WorldSpace?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(bhkCharacterController)) { bhkCharacterController? cast = bhkCharacterController.OrNull(NativeBindings.SF_Cast_bhkCharacterController(self.Address)); return Unsafe.As<bhkCharacterController?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(hkpCharacterRigidBodyListener)) { hkpCharacterRigidBodyListener? cast = hkpCharacterRigidBodyListener.OrNull(NativeBindings.SF_Cast_hkpCharacterRigidBodyListener(self.Address)); return Unsafe.As<hkpCharacterRigidBodyListener?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(hkpCollidableCollidableFilter)) { hkpCollidableCollidableFilter? cast = hkpCollidableCollidableFilter.OrNull(NativeBindings.SF_Cast_hkpCollidableCollidableFilter(self.Address)); return Unsafe.As<hkpCollidableCollidableFilter?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(hkpEntityListener)) { hkpEntityListener? cast = hkpEntityListener.OrNull(NativeBindings.SF_Cast_hkpEntityListener(self.Address)); return Unsafe.As<hkpEntityListener?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(hkpPhantomListener)) { hkpPhantomListener? cast = hkpPhantomListener.OrNull(NativeBindings.SF_Cast_hkpPhantomListener(self.Address)); return Unsafe.As<hkpPhantomListener?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(hkpRayCollidableFilter)) { hkpRayCollidableFilter? cast = hkpRayCollidableFilter.OrNull(NativeBindings.SF_Cast_hkpRayCollidableFilter(self.Address)); return Unsafe.As<hkpRayCollidableFilter?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(hkpRayShapeCollectionFilter)) { hkpRayShapeCollectionFilter? cast = hkpRayShapeCollectionFilter.OrNull(NativeBindings.SF_Cast_hkpRayShapeCollectionFilter(self.Address)); return Unsafe.As<hkpRayShapeCollectionFilter?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(hkpShapeCollectionFilter)) { hkpShapeCollectionFilter? cast = hkpShapeCollectionFilter.OrNull(NativeBindings.SF_Cast_hkpShapeCollectionFilter(self.Address)); return Unsafe.As<hkpShapeCollectionFilter?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(hkpShapeContainer)) { hkpShapeContainer? cast = hkpShapeContainer.OrNull(NativeBindings.SF_Cast_hkpShapeContainer(self.Address)); return Unsafe.As<hkpShapeContainer?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(hkpWorldPostSimulationListener)) { hkpWorldPostSimulationListener? cast = hkpWorldPostSimulationListener.OrNull(NativeBindings.SF_Cast_hkpWorldPostSimulationListener(self.Address)); return Unsafe.As<hkpWorldPostSimulationListener?, TTo?>(ref cast); }
         throw new ArgumentException($"{typeof(TTo).Name} is not a type FormCasts casts to.");
     }
 }
@@ -1900,6 +1972,30 @@ public static class BGSStoryManagerTreeFormCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing IbhkCharacterController, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class bhkCharacterControllerCasts
+{
+    extension<T>(T self) where T : IbhkCharacterController
+    {
+        public bhkCharacterController AsbhkCharacterController() => bhkCharacterController.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBSTextureSet, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSTextureSetCasts
+{
+    extension<T>(T self) where T : IBSTextureSet
+    {
+        public BSTextureSet AsBSTextureSet() => BSTextureSet.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing ICharacter, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -1908,6 +2004,18 @@ public static class CharacterCasts
     extension<T>(T self) where T : ICharacter
     {
         public Character AsCharacter() => Character.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IMemoryHeap_, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class IMemoryHeapCasts
+{
+    extension<T>(T self) where T : IMemoryHeap_
+    {
+        public IMemoryHeap AsIMemoryHeap() => IMemoryHeap.FromAddress(self.Address);
     }
 }
 
@@ -1934,6 +2042,18 @@ public static class MissileProjectileCasts
     extension<T>(T self) where T : IMissileProjectile
     {
         public MissileProjectile AsMissileProjectile() => MissileProjectile.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ISimpleAnimationGraphManagerHolder, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class SimpleAnimationGraphManagerHolderCasts
+{
+    extension<T>(T self) where T : ISimpleAnimationGraphManagerHolder
+    {
+        public SimpleAnimationGraphManagerHolder AsSimpleAnimationGraphManagerHolder() => SimpleAnimationGraphManagerHolder.FromAddress(self.Address);
     }
 }
 
@@ -2085,6 +2205,7 @@ public static class ObjectReferenceCasts
     {
         public BSHandleRefObject AsBSHandleRefObject() => BSHandleRefObject.OrNull(NativeBindings.SF_Cast_BSHandleRefObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSHandleRefObject as a base of this object.");
         public IAnimationGraphManagerHolder AsIAnimationGraphManagerHolder() => IAnimationGraphManagerHolder.OrNull(NativeBindings.SF_Cast_IAnimationGraphManagerHolder(self.Address)) ?? throw new InvalidCastException("The game's type information does not list IAnimationGraphManagerHolder as a base of this object.");
+        public NiRefObject AsNiRefObject() => NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list NiRefObject as a base of this object.");
         public ObjectReference AsObjectReference() => ObjectReference.FromAddress(self.Address);
     }
 }

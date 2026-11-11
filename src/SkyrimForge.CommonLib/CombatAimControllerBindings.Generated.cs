@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class CombatAimControllerBindings
 {
-    extension(CombatAimController self)
+    extension<T>(T self) where T : ICombatAimController
     {
         public bool CanFireAtTarget(NiPoint3? arg2, NiPoint3? arg3) => NativeBindings.SF_CombatAimController_CanFireAtTarget(self.Address, arg2.GetValueOrDefault(), arg2.HasValue, arg3.GetValueOrDefault(), arg3.HasValue);
         public bool CanFireNow() => NativeBindings.SF_CombatAimController_CanFireNow(self.Address);

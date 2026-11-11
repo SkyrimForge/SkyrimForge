@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class MagicTarget__IPostCreationModificationBindings
 {
-    extension(MagicTarget.IPostCreationModification self)
+    extension<T>(T self) where T : MagicTarget.IPostCreationModification_
     {
         public void ModifyActiveEffect<TActiveMagicEffect>(TActiveMagicEffect effect) where TActiveMagicEffect : IActiveMagicEffect => NativeBindings.SF_MagicTarget__IPostCreationModification_ModifyActiveEffect(self.Address, effect.Address);
     }

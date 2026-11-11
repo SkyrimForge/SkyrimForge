@@ -320,10 +320,10 @@ public static class ActorBindings
         public void UpdateAlpha() => NativeBindings.SF_Actor_UpdateAlpha(self.Address);
         public void UpdateArmorAbility<TForm>(TForm armor, ExtraDataList extraData) where TForm : IForm => NativeBindings.SF_Actor_UpdateArmorAbility(self.Address, armor.Address, extraData.Address);
         public void UpdateAwakeSound<TNiAVObject>(TNiAVObject obj3D) where TNiAVObject : INiAVObject => NativeBindings.SF_Actor_UpdateAwakeSound(self.Address, obj3D.Address);
-        public void UpdateCharacterControllerSimulationSettings(bhkCharacterController controller) => NativeBindings.SF_Actor_UpdateCharacterControllerSimulationSettings(self.Address, controller.Address);
+        public void UpdateCharacterControllerSimulationSettings<TbhkCharacterController>(TbhkCharacterController controller) where TbhkCharacterController : IbhkCharacterController => NativeBindings.SF_Actor_UpdateCharacterControllerSimulationSettings(self.Address, controller.Address);
         public void UpdateCombat() => NativeBindings.SF_Actor_UpdateCombat(self.Address);
         public void UpdateCombatControllerSettings() => NativeBindings.SF_Actor_UpdateCombatControllerSettings(self.Address);
-        public void UpdateFadeSettings(bhkCharacterController controller) => NativeBindings.SF_Actor_UpdateFadeSettings(self.Address, controller.Address);
+        public void UpdateFadeSettings<TbhkCharacterController>(TbhkCharacterController controller) where TbhkCharacterController : IbhkCharacterController => NativeBindings.SF_Actor_UpdateFadeSettings(self.Address, controller.Address);
         public bool UpdateFeedbackGraphSpeedAndDirection(ActorMotionFeedbackOutput output) => NativeBindings.SF_Actor_UpdateFeedbackGraphSpeedAndDirection(self.Address, output.Address);
         public void UpdateHairColor() => NativeBindings.SF_Actor_UpdateHairColor(self.Address);
         public bool UpdateNavPos(NiPoint3 pos, NiPoint3 newPos, float speed, float distance) => NativeBindings.SF_Actor_UpdateNavPos(self.Address, pos, newPos, speed, distance);

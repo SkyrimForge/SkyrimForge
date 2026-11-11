@@ -9,6 +9,18 @@ internal static partial class NativeBindings
 {
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceEffectCast_BSImagespaceShader(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ImageSpaceEffectCast_BSImagespaceShaderBlur3(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ImageSpaceEffectCast_BSImagespaceShaderISTemporalAA(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ImageSpaceEffectCast_ImageSpaceEffectDepthOfField(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ImageSpaceEffectCast_ImageSpaceEffectOption(nint self);
 }
 
 /// <summary>
@@ -24,5 +36,31 @@ public static class ImageSpaceEffectCasts
     extension(ImageSpaceEffect self)
     {
         public BSImagespaceShader? AsBSImagespaceShader() => BSImagespaceShader.OrNull(NativeBindings.SF_ImageSpaceEffectCast_BSImagespaceShader(self.Address));
+        public BSImagespaceShaderBlur3? AsBSImagespaceShaderBlur3() => BSImagespaceShaderBlur3.OrNull(NativeBindings.SF_ImageSpaceEffectCast_BSImagespaceShaderBlur3(self.Address));
+        public BSImagespaceShaderISTemporalAA? AsBSImagespaceShaderISTemporalAA() => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_ImageSpaceEffectCast_BSImagespaceShaderISTemporalAA(self.Address));
+        public ImageSpaceEffectDepthOfField? AsImageSpaceEffectDepthOfField() => ImageSpaceEffectDepthOfField.OrNull(NativeBindings.SF_ImageSpaceEffectCast_ImageSpaceEffectDepthOfField(self.Address));
+        public ImageSpaceEffectOption? AsImageSpaceEffectOption() => ImageSpaceEffectOption.OrNull(NativeBindings.SF_ImageSpaceEffectCast_ImageSpaceEffectOption(self.Address));
+    }
+
+    extension<T>(T self) where T : IImageSpaceEffect
+    {
+        public ImageSpaceEffect AsImageSpaceEffect() => ImageSpaceEffect.FromAddress(self.Address);
+    }
+
+    extension(ImageSpaceEffectOption self)
+    {
+        public ImageSpaceEffectDepthOfField? AsImageSpaceEffectDepthOfField() => ImageSpaceEffectDepthOfField.OrNull(NativeBindings.SF_ImageSpaceEffectCast_ImageSpaceEffectDepthOfField(self.Address));
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IImageSpaceEffectOption, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class ImageSpaceEffectOptionCasts
+{
+    extension<T>(T self) where T : IImageSpaceEffectOption
+    {
+        public ImageSpaceEffectOption AsImageSpaceEffectOption() => ImageSpaceEffectOption.FromAddress(self.Address);
     }
 }

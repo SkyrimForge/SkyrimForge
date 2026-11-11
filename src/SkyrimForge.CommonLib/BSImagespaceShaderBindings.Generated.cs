@@ -8,7 +8,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSImagespaceShaderBindings
 {
-    extension(BSImagespaceShader self)
+    extension<T>(T self) where T : IBSImagespaceShader
     {
         public BSComputeShader? ComputeShader { get => BSComputeShader.OrNull(NativeBindings.SF_BSImagespaceShader_ComputeShader_Get(self.Address)); set => NativeBindings.SF_BSImagespaceShader_ComputeShader_Set(self.Address, value?.Address ?? 0); }
         public void DispatchComputeShader(uint threadGroupCountX, uint threadGroupCountY, uint threadGroupCountZ) => NativeBindings.SF_BSImagespaceShader_DispatchComputeShader(self.Address, threadGroupCountX, threadGroupCountY, threadGroupCountZ);

@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class bhkShapeBindings
 {
-    extension(bhkShape self)
+    extension<T>(T self) where T : IbhkShape
     {
         public uint FilterInfo { get => NativeBindings.SF_bhkShape_FilterInfo_Get(self.Address); set => NativeBindings.SF_bhkShape_FilterInfo_Set(self.Address, value); }
         public MATERIAL_ID GetMaterialID(uint key) => NativeBindings.SF_bhkShape_GetMaterialID(self.Address, key);

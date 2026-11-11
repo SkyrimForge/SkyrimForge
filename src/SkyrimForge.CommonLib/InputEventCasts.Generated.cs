@@ -12,6 +12,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_InputEventCast_KinectEvent(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_InputEventCast_VrWandTouchpadPositionEvent(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_InputEventCast_VrWandTouchpadSwipeEvent(nint self);
 }
 
 /// <summary>
@@ -27,16 +33,26 @@ public static class InputEventCasts
     extension(IDEvent self)
     {
         public KinectEvent? AsKinectEvent() => KinectEvent.OrNull(NativeBindings.SF_InputEventCast_KinectEvent(self.Address));
+        public VrWandTouchpadPositionEvent? AsVrWandTouchpadPositionEvent() => VrWandTouchpadPositionEvent.OrNull(NativeBindings.SF_InputEventCast_VrWandTouchpadPositionEvent(self.Address));
+        public VrWandTouchpadSwipeEvent? AsVrWandTouchpadSwipeEvent() => VrWandTouchpadSwipeEvent.OrNull(NativeBindings.SF_InputEventCast_VrWandTouchpadSwipeEvent(self.Address));
     }
 
     extension(InputEvent self)
     {
         public DeviceConnectEvent? AsDeviceConnectEvent() => DeviceConnectEvent.OrNull(NativeBindings.SF_InputEventCast_DeviceConnectEvent(self.Address));
         public KinectEvent? AsKinectEvent() => KinectEvent.OrNull(NativeBindings.SF_InputEventCast_KinectEvent(self.Address));
+        public VrWandTouchpadPositionEvent? AsVrWandTouchpadPositionEvent() => VrWandTouchpadPositionEvent.OrNull(NativeBindings.SF_InputEventCast_VrWandTouchpadPositionEvent(self.Address));
+        public VrWandTouchpadSwipeEvent? AsVrWandTouchpadSwipeEvent() => VrWandTouchpadSwipeEvent.OrNull(NativeBindings.SF_InputEventCast_VrWandTouchpadSwipeEvent(self.Address));
     }
 
     extension<T>(T self) where T : IInputEvent
     {
         public InputEvent AsInputEvent() => InputEvent.FromAddress(self.Address);
+    }
+
+    extension(VRWandEvent self)
+    {
+        public VrWandTouchpadPositionEvent? AsVrWandTouchpadPositionEvent() => VrWandTouchpadPositionEvent.OrNull(NativeBindings.SF_InputEventCast_VrWandTouchpadPositionEvent(self.Address));
+        public VrWandTouchpadSwipeEvent? AsVrWandTouchpadSwipeEvent() => VrWandTouchpadSwipeEvent.OrNull(NativeBindings.SF_InputEventCast_VrWandTouchpadSwipeEvent(self.Address));
     }
 }

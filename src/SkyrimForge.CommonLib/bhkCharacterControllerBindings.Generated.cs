@@ -8,7 +8,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class bhkCharacterControllerBindings
 {
-    extension(bhkCharacterController self)
+    extension<T>(T self) where T : IbhkCharacterController
     {
         public float Acrobatics { get => NativeBindings.SF_bhkCharacterController_Acrobatics_Get(self.Address); set => NativeBindings.SF_bhkCharacterController_Acrobatics_Set(self.Address, value); }
         public float ActorHeight { get => NativeBindings.SF_bhkCharacterController_ActorHeight_Get(self.Address); set => NativeBindings.SF_bhkCharacterController_ActorHeight_Set(self.Address, value); }

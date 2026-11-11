@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSResource__StreamBindings
 {
-    extension(BSResource.Stream self)
+    extension<T>(T self) where T : BSResource.IStream
     {
         public void DoClone(out BSResource.Stream? @out) { NativeBindings.SF_BSResource__Stream_DoClone(self.Address, out nint @outAddress); @out = BSResource.Stream.OrNull(@outAddress); }
         public BSResource.ErrorCode DoCreateAsync(out BSResource.AsyncStream? streamOut) => BindingUtility.WriteBack(NativeBindings.SF_BSResource__Stream_DoCreateAsync(self.Address, out nint streamOutAddress), BSResource.AsyncStream.OrNull(streamOutAddress), out streamOut);

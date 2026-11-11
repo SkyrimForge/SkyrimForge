@@ -8,6 +8,15 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_BSIMusicTrackCast_BGSMusicPaletteTrack(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSIMusicTrackCast_BGSMusicSilenceTrack(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSIMusicTrackCast_BGSMusicSingleTrack(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSIMusicTrackCast_BGSMusicTrack(nint self);
 
     [LibraryImport(library)]
@@ -24,8 +33,18 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BSIMusicTrackCasts
 {
+    extension(BGSMusicTrack self)
+    {
+        public BGSMusicPaletteTrack? AsBGSMusicPaletteTrack() => BGSMusicPaletteTrack.OrNull(NativeBindings.SF_BSIMusicTrackCast_BGSMusicPaletteTrack(self.Address));
+        public BGSMusicSilenceTrack? AsBGSMusicSilenceTrack() => BGSMusicSilenceTrack.OrNull(NativeBindings.SF_BSIMusicTrackCast_BGSMusicSilenceTrack(self.Address));
+        public BGSMusicSingleTrack? AsBGSMusicSingleTrack() => BGSMusicSingleTrack.OrNull(NativeBindings.SF_BSIMusicTrackCast_BGSMusicSingleTrack(self.Address));
+    }
+
     extension(BSIMusicTrack self)
     {
+        public BGSMusicPaletteTrack? AsBGSMusicPaletteTrack() => BGSMusicPaletteTrack.OrNull(NativeBindings.SF_BSIMusicTrackCast_BGSMusicPaletteTrack(self.Address));
+        public BGSMusicSilenceTrack? AsBGSMusicSilenceTrack() => BGSMusicSilenceTrack.OrNull(NativeBindings.SF_BSIMusicTrackCast_BGSMusicSilenceTrack(self.Address));
+        public BGSMusicSingleTrack? AsBGSMusicSingleTrack() => BGSMusicSingleTrack.OrNull(NativeBindings.SF_BSIMusicTrackCast_BGSMusicSingleTrack(self.Address));
         public BGSMusicTrack? AsBGSMusicTrack() => BGSMusicTrack.OrNull(NativeBindings.SF_BSIMusicTrackCast_BGSMusicTrack(self.Address));
         public BGSMusicTrackFormWrapper? AsBGSMusicTrackFormWrapper() => BGSMusicTrackFormWrapper.OrNull(NativeBindings.SF_BSIMusicTrackCast_BGSMusicTrackFormWrapper(self.Address));
     }
@@ -33,5 +52,17 @@ public static class BSIMusicTrackCasts
     extension<T>(T self) where T : IBSIMusicTrack
     {
         public BSIMusicTrack AsBSIMusicTrack() => BSIMusicTrack.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBGSMusicTrack, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BGSMusicTrackCasts
+{
+    extension<T>(T self) where T : IBGSMusicTrack
+    {
+        public BGSMusicTrack AsBGSMusicTrack() => BGSMusicTrack.FromAddress(self.Address);
     }
 }

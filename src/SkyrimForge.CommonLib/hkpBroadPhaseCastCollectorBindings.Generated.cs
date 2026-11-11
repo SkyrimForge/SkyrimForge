@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpBroadPhaseCastCollectorBindings
 {
-    extension(hkpBroadPhaseCastCollector self)
+    extension<T>(T self) where T : IhkpBroadPhaseCastCollector
     {
         public float AddBroadPhaseHandle<ThkpBroadPhaseHandle>(ThkpBroadPhaseHandle broadphaseHandle, int castIndex) where ThkpBroadPhaseHandle : IhkpBroadPhaseHandle => NativeBindings.SF_hkpBroadPhaseCastCollector_AddBroadPhaseHandle(self.Address, broadphaseHandle.Address, castIndex);
     }

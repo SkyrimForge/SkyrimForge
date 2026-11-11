@@ -9,6 +9,6 @@ public static class FxDelegateHandlerBindings
 {
     extension<T>(T self) where T : IFxDelegateHandler
     {
-        public void Accept(FxDelegateHandler.CallbackProcessor cbReg) => NativeBindings.SF_FxDelegateHandler_Accept(self.Address, cbReg.Address);
+        public void Accept<TCallbackProcessor>(TCallbackProcessor cbReg) where TCallbackProcessor : FxDelegateHandler.ICallbackProcessor => NativeBindings.SF_FxDelegateHandler_Accept(self.Address, cbReg.Address);
     }
 }

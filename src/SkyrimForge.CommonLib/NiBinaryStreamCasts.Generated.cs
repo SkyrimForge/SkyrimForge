@@ -8,7 +8,13 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_NiBinaryStreamCast_Archive(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiBinaryStreamCast_BSFile(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiBinaryStreamCast_BSResourceNiBinaryStream(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiBinaryStreamCast_NiFile(nint self);
@@ -24,9 +30,16 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class NiBinaryStreamCasts
 {
+    extension(BSFile self)
+    {
+        public Archive? AsArchive() => Archive.OrNull(NativeBindings.SF_NiBinaryStreamCast_Archive(self.Address));
+    }
+
     extension(NiBinaryStream self)
     {
+        public Archive? AsArchive() => Archive.OrNull(NativeBindings.SF_NiBinaryStreamCast_Archive(self.Address));
         public BSFile? AsBSFile() => BSFile.OrNull(NativeBindings.SF_NiBinaryStreamCast_BSFile(self.Address));
+        public BSResourceNiBinaryStream? AsBSResourceNiBinaryStream() => BSResourceNiBinaryStream.OrNull(NativeBindings.SF_NiBinaryStreamCast_BSResourceNiBinaryStream(self.Address));
         public NiFile? AsNiFile() => NiFile.OrNull(NativeBindings.SF_NiBinaryStreamCast_NiFile(self.Address));
     }
 
@@ -37,7 +50,20 @@ public static class NiBinaryStreamCasts
 
     extension(NiFile self)
     {
+        public Archive? AsArchive() => Archive.OrNull(NativeBindings.SF_NiBinaryStreamCast_Archive(self.Address));
         public BSFile? AsBSFile() => BSFile.OrNull(NativeBindings.SF_NiBinaryStreamCast_BSFile(self.Address));
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBSFile, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSFileCasts
+{
+    extension<T>(T self) where T : IBSFile
+    {
+        public BSFile AsBSFile() => BSFile.FromAddress(self.Address);
     }
 }
 

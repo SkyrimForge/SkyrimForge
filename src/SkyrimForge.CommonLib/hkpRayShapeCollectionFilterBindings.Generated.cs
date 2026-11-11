@@ -9,6 +9,6 @@ public static class hkpRayShapeCollectionFilterBindings
 {
     extension(hkpRayShapeCollectionFilter self)
     {
-        public bool IsCollisionEnabled(hkpShapeRayCastInput input, hkpShapeContainer container, uint key) => NativeBindings.SF_hkpRayShapeCollectionFilter_IsCollisionEnabled(self.Address, input.Address, container.Address, key);
+        public bool IsCollisionEnabled<ThkpShapeContainer>(hkpShapeRayCastInput input, ThkpShapeContainer container, uint key) where ThkpShapeContainer : IhkpShapeContainer => NativeBindings.SF_hkpRayShapeCollectionFilter_IsCollisionEnabled(self.Address, input.Address, container.Address, key);
     }
 }

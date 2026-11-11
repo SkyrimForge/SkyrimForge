@@ -14,6 +14,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSStorageCast_BSScript__IStore(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSStorageCast_BSSystemFileStorage(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSStorageCast_LoadStorageWrapper(nint self);
 
     [LibraryImport(library)]
@@ -48,6 +51,7 @@ public static class BSStorageCasts
     {
         public BSMemStorage? AsBSMemStorage() => BSMemStorage.OrNull(NativeBindings.SF_BSStorageCast_BSMemStorage(self.Address));
         public SkyrimForge.Game.BSScript.IStore? AsBSScriptIStore() => SkyrimForge.Game.BSScript.IStore.OrNull(NativeBindings.SF_BSStorageCast_BSScript__IStore(self.Address));
+        public BSSystemFileStorage? AsBSSystemFileStorage() => BSSystemFileStorage.OrNull(NativeBindings.SF_BSStorageCast_BSSystemFileStorage(self.Address));
         public LoadStorageWrapper? AsLoadStorageWrapper() => LoadStorageWrapper.OrNull(NativeBindings.SF_BSStorageCast_LoadStorageWrapper(self.Address));
         public SaveStorageWrapper? AsSaveStorageWrapper() => SaveStorageWrapper.OrNull(NativeBindings.SF_BSStorageCast_SaveStorageWrapper(self.Address));
         public SkyrimForge.Game.SkyrimScript.Store? AsSkyrimScriptStore() => SkyrimForge.Game.SkyrimScript.Store.OrNull(NativeBindings.SF_BSStorageCast_SkyrimScript__Store(self.Address));

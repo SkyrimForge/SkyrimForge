@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class IProcedureTreeItemBindings
 {
-    extension(IProcedureTreeItem self)
+    extension<T>(T self) where T : IProcedureTreeItem_
     {
         public void Execute(IProcedureTreeItem.ExecStateContext execState) => NativeBindings.SF_IProcedureTreeItem_Execute(self.Address, execState.Address);
         public void Load(TESFile mod) => NativeBindings.SF_IProcedureTreeItem_Load(self.Address, mod.Address);

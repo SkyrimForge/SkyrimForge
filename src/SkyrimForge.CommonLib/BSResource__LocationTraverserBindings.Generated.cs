@@ -7,8 +7,8 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSResource__LocationTraverserBindings
 {
-    extension(BSResource.LocationTraverser self)
+    extension<T>(T self) where T : BSResource.ILocationTraverser
     {
-        public void ProcessName(string name, BSResource.Location location) => NativeBindings.SF_BSResource__LocationTraverser_ProcessName(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)), location.Address);
+        public void ProcessName<TLocation>(string name, TLocation location) where TLocation : BSResource.ILocation => NativeBindings.SF_BSResource__LocationTraverser_ProcessName(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)), location.Address);
     }
 }

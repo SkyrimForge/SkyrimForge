@@ -8,7 +8,49 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_AutoVanityState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_BleedoutCameraState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_DragonCameraState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_FirstPersonState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_FreeCameraState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_FurnitureCameraState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_HorseCameraState(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_TESCameraStateCast_LocalMapCamera__DefaultState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_MapCameraStates__Exit(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_MapCameraStates__Transition(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_MapCameraStates__World(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_PlayerCameraTransitionState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_ThirdPersonState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_TweenMenuCameraState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESCameraStateCast_VATSCameraState(nint self);
 }
 
 /// <summary>
@@ -23,11 +65,32 @@ public static class TESCameraStateCasts
 {
     extension(TESCameraState self)
     {
+        public AutoVanityState? AsAutoVanityState() => AutoVanityState.OrNull(NativeBindings.SF_TESCameraStateCast_AutoVanityState(self.Address));
+        public BleedoutCameraState? AsBleedoutCameraState() => BleedoutCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_BleedoutCameraState(self.Address));
+        public DragonCameraState? AsDragonCameraState() => DragonCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_DragonCameraState(self.Address));
+        public FirstPersonState? AsFirstPersonState() => FirstPersonState.OrNull(NativeBindings.SF_TESCameraStateCast_FirstPersonState(self.Address));
+        public FreeCameraState? AsFreeCameraState() => FreeCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_FreeCameraState(self.Address));
+        public FurnitureCameraState? AsFurnitureCameraState() => FurnitureCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_FurnitureCameraState(self.Address));
+        public HorseCameraState? AsHorseCameraState() => HorseCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_HorseCameraState(self.Address));
         public LocalMapCamera.DefaultState? AsLocalMapCameraDefaultState() => LocalMapCamera.DefaultState.OrNull(NativeBindings.SF_TESCameraStateCast_LocalMapCamera__DefaultState(self.Address));
+        public SkyrimForge.Game.MapCameraStates.Exit? AsMapCameraStatesExit() => SkyrimForge.Game.MapCameraStates.Exit.OrNull(NativeBindings.SF_TESCameraStateCast_MapCameraStates__Exit(self.Address));
+        public SkyrimForge.Game.MapCameraStates.Transition? AsMapCameraStatesTransition() => SkyrimForge.Game.MapCameraStates.Transition.OrNull(NativeBindings.SF_TESCameraStateCast_MapCameraStates__Transition(self.Address));
+        public SkyrimForge.Game.MapCameraStates.World? AsMapCameraStatesWorld() => SkyrimForge.Game.MapCameraStates.World.OrNull(NativeBindings.SF_TESCameraStateCast_MapCameraStates__World(self.Address));
+        public PlayerCameraTransitionState? AsPlayerCameraTransitionState() => PlayerCameraTransitionState.OrNull(NativeBindings.SF_TESCameraStateCast_PlayerCameraTransitionState(self.Address));
+        public ThirdPersonState? AsThirdPersonState() => ThirdPersonState.OrNull(NativeBindings.SF_TESCameraStateCast_ThirdPersonState(self.Address));
+        public TweenMenuCameraState? AsTweenMenuCameraState() => TweenMenuCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_TweenMenuCameraState(self.Address));
+        public VATSCameraState? AsVATSCameraState() => VATSCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_VATSCameraState(self.Address));
     }
 
     extension<T>(T self) where T : ITESCameraState
     {
         public TESCameraState AsTESCameraState() => TESCameraState.FromAddress(self.Address);
+    }
+
+    extension(ThirdPersonState self)
+    {
+        public BleedoutCameraState? AsBleedoutCameraState() => BleedoutCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_BleedoutCameraState(self.Address));
+        public DragonCameraState? AsDragonCameraState() => DragonCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_DragonCameraState(self.Address));
+        public HorseCameraState? AsHorseCameraState() => HorseCameraState.OrNull(NativeBindings.SF_TESCameraStateCast_HorseCameraState(self.Address));
     }
 }

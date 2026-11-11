@@ -8,6 +8,18 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_BSResource__StreamBaseCast_BSResource__ArchiveStream(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__StreamBaseCast_BSResource__AsyncStream(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__StreamBaseCast_BSResource__CompressedArchiveStream(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__StreamBaseCast_BSResource__LooseFileStream(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSResource__StreamBaseCast_BSResource__Stream(nint self);
 }
 
@@ -21,13 +33,53 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BSResource__StreamBaseCasts
 {
+    extension(SkyrimForge.Game.BSResource.ArchiveStream self)
+    {
+        public SkyrimForge.Game.BSResource.CompressedArchiveStream? AsBSResourceCompressedArchiveStream() => SkyrimForge.Game.BSResource.CompressedArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__CompressedArchiveStream(self.Address));
+    }
+
+    extension(SkyrimForge.Game.BSResource.Stream self)
+    {
+        public SkyrimForge.Game.BSResource.ArchiveStream? AsBSResourceArchiveStream() => SkyrimForge.Game.BSResource.ArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__ArchiveStream(self.Address));
+        public SkyrimForge.Game.BSResource.CompressedArchiveStream? AsBSResourceCompressedArchiveStream() => SkyrimForge.Game.BSResource.CompressedArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__CompressedArchiveStream(self.Address));
+        public SkyrimForge.Game.BSResource.LooseFileStream? AsBSResourceLooseFileStream() => SkyrimForge.Game.BSResource.LooseFileStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__LooseFileStream(self.Address));
+    }
+
     extension(SkyrimForge.Game.BSResource.StreamBase self)
     {
+        public SkyrimForge.Game.BSResource.ArchiveStream? AsBSResourceArchiveStream() => SkyrimForge.Game.BSResource.ArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__ArchiveStream(self.Address));
+        public SkyrimForge.Game.BSResource.AsyncStream? AsBSResourceAsyncStream() => SkyrimForge.Game.BSResource.AsyncStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__AsyncStream(self.Address));
+        public SkyrimForge.Game.BSResource.CompressedArchiveStream? AsBSResourceCompressedArchiveStream() => SkyrimForge.Game.BSResource.CompressedArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__CompressedArchiveStream(self.Address));
+        public SkyrimForge.Game.BSResource.LooseFileStream? AsBSResourceLooseFileStream() => SkyrimForge.Game.BSResource.LooseFileStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__LooseFileStream(self.Address));
         public SkyrimForge.Game.BSResource.Stream? AsBSResourceStream() => SkyrimForge.Game.BSResource.Stream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__Stream(self.Address));
     }
 
     extension<T>(T self) where T : SkyrimForge.Game.BSResource.IStreamBase
     {
         public SkyrimForge.Game.BSResource.StreamBase AsBSResourceStreamBase() => SkyrimForge.Game.BSResource.StreamBase.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing SkyrimForge.Game.BSResource.IArchiveStream, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSResource__ArchiveStreamCasts
+{
+    extension<T>(T self) where T : SkyrimForge.Game.BSResource.IArchiveStream
+    {
+        public SkyrimForge.Game.BSResource.ArchiveStream AsBSResourceArchiveStream() => SkyrimForge.Game.BSResource.ArchiveStream.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing SkyrimForge.Game.BSResource.IStream, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSResource__StreamCasts
+{
+    extension<T>(T self) where T : SkyrimForge.Game.BSResource.IStream
+    {
+        public SkyrimForge.Game.BSResource.Stream AsBSResourceStream() => SkyrimForge.Game.BSResource.Stream.FromAddress(self.Address);
     }
 }

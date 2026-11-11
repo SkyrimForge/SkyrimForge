@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class SimpleAnimationGraphManagerHolderBindings
 {
-    extension(SimpleAnimationGraphManagerHolder self)
+    extension<T>(T self) where T : ISimpleAnimationGraphManagerHolder
     {
         public BSAnimationGraphManager? AnimationGraphManager => BSAnimationGraphManager.OrNull(NativeBindings.SF_SimpleAnimationGraphManagerHolder_AnimationGraphManager_Get(self.Address));
     }

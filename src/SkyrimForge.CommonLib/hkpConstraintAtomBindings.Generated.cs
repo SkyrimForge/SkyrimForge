@@ -7,14 +7,8 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpConstraintAtomBindings
 {
-    extension(hkpConstraintAtom self)
+    extension<T>(T self) where T : IhkpConstraintAtom
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
-        public void Delete() => NativeBindings.SF_hkpConstraintAtom_Delete(self.Address);
         public hkpConstraintAtom.AtomType Type { get => (hkpConstraintAtom.AtomType)NativeBindings.SF_hkpConstraintAtom_Type_Get(self.Address); set => NativeBindings.SF_hkpConstraintAtom_Type_Set(self.Address, (ushort)value); }
     }
 
@@ -23,5 +17,15 @@ public static class hkpConstraintAtomBindings
         /// <summary>Allocates RE::hkpConstraintAtom on the game's heap.</summary>
         /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
         public static hkpConstraintAtom New() => hkpConstraintAtom.FromAddress(NativeBindings.SF_hkpConstraintAtom_New());
+    }
+
+    extension(hkpConstraintAtom self)
+    {
+        /// <summary>Frees this object on the game's heap.</summary>
+        /// <remarks>
+        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
+        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
+        /// </remarks>
+        public void Delete() => NativeBindings.SF_hkpConstraintAtom_Delete(self.Address);
     }
 }

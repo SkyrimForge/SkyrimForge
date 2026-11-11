@@ -106,6 +106,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BGSColorForm();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BGSConstructibleObject();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BGSDebris();
 
     [LibraryImport(library)]
@@ -253,6 +256,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BGSSoundOutput();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BGSSoundOutput__DynamicAttenuationCharacteristics();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BGSStandardSoundDef__SoundPlaybackCharacteristics();
 
     [LibraryImport(library)]
@@ -311,6 +317,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSDynamicTriShape();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSEffectShaderMaterial();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSExtraData();
@@ -433,6 +442,15 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BSPortalSharedNode();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSProceduralLightningTasklet();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSResource__IEntryDB__PostFlushNotify();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSResource__Location();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSResource__Stream();
 
     [LibraryImport(library)]
@@ -535,6 +553,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BSSubIndexTriShape();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSTaskletGroupData();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSTempEffect();
 
     [LibraryImport(library)]
@@ -542,6 +563,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSTempNodeManager();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSTextureSet();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSTrackedControllerDevice();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSTreeManager__IQueryCullingCamera();
@@ -563,6 +590,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSWin32VirtualKeyboardDevice();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSXAudio2DataSrc();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BShkbAnimationGraph();
@@ -592,13 +622,61 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_CombatInventoryItem();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CombatInventoryItemMagic();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CombatProjectileAimController();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CombatTargetLocation();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CombatTargetLocationSearch();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CombatTargetLocationSearchResult();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CombatThreat();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_CompactingStore__Store();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_ConsoleOpenHandler();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CraftingSubMenus__AlchemyMenu();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CraftingSubMenus__ConstructibleObjectMenu();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_CraftingSubMenus__CraftingSubMenu();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CraftingSubMenus__EnchantConstructMenu();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CraftingSubMenus__SmithingMenu();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_DetectionListener();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_DetectionState();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_DialoguePackage();
@@ -667,6 +745,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_IUIMessageData();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_IUnknown();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_ImageSpaceEffect();
 
     [LibraryImport(library)]
@@ -700,6 +781,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_JumpHandler();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_LevelUpMenu();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_LoadedAreaBound();
 
     [LibraryImport(library)]
@@ -719,6 +803,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_MagicItemData();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_MagicMenu();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_MagicTarget();
@@ -925,6 +1012,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_RaceSexCamera();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_RaceSexMenu();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_ReadyWeaponHandler();
 
     [LibraryImport(library)]
@@ -1004,6 +1094,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_Stars();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_StatsMenu();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_SummonPlacementEffect();
@@ -1213,7 +1306,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_ToggleRunHandler();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_VRWandEvent();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_VrWandTouchpadPositionEvent();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_VrWandTouchpadSwipeEvent();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_WeaponAnimationGraphManagerHolder();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_WorldSpaceMenu();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_ahkpWorld();
@@ -1225,7 +1330,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_bhkCharacterController();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_bhkCharacterPointCollector();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_bhkCharacterProxy();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_bhkCharacterRigidBody();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_bhkCollisionObject();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_bhkCompressedMeshShapeData();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_bhkNiCollisionObject();
@@ -1252,7 +1369,22 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_hkLocalFrameGroup();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkMemoryAllocator();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkReferencedObject();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkaAnimatedReferenceFrame();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkaAnimation();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkaAnimationBinding();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkaDefaultAnimationControl();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkaRagdollInstance();
@@ -1273,6 +1405,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_hkbBehaviorGraphStringData();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkbBlendingTransitionEffect();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkbCharacter();
 
     [LibraryImport(library)]
@@ -1283,6 +1418,15 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkbCharacterStringData();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkbClipGenerator();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkbClipTriggerArray();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkbEventPayload();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkbFootIkDriver();
@@ -1303,10 +1447,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_hkbRagdollDriver();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkbStateMachine__StateInfo();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkbStateMachine__TransitionInfoArray();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkbSymbolIdMap();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkbVariableBindingSet();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkbVariableValueSet();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpAction();
@@ -1321,7 +1474,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_hkpBroadPhase();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpCdPointCollector();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpCharacterContext();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpCharacterProxy();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpCharacterProxyListener();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpCharacterRigidBodyListener();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpCharacterState();
@@ -1333,6 +1498,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_hkpClosestRayHitCollector();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpCollidableCollidableFilter();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpCollisionFilter();
 
     [LibraryImport(library)]
@@ -1340,6 +1508,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpConstraintInstance();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpConstraintMotor();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpConstraintOwner();
@@ -1369,6 +1540,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_hkpPhantomListener();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpRayCollidableFilter();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpRayHitCollector();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpRayShapeCollectionFilter();
 
     [LibraryImport(library)]
@@ -1381,6 +1558,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_hkpShapeContainer();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpShapePhantom();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpSimpleConstraintContactMgr();
 
     [LibraryImport(library)]
@@ -1391,6 +1571,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpSimulationIsland();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_hkpSingleShapeContainer();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_hkpSphereShape();

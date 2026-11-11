@@ -8,6 +8,9 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_IAIWorldLocationHandleCast_IPackageDataAIWorldLocationHandle(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IAIWorldLocationHandleCast_PackageLocation(nint self);
 }
 
@@ -23,6 +26,7 @@ public static class IAIWorldLocationHandleCasts
 {
     extension(IAIWorldLocationHandle self)
     {
+        public IPackageDataAIWorldLocationHandle? AsIPackageDataAIWorldLocationHandle() => IPackageDataAIWorldLocationHandle.OrNull(NativeBindings.SF_IAIWorldLocationHandleCast_IPackageDataAIWorldLocationHandle(self.Address));
         public PackageLocation? AsPackageLocation() => PackageLocation.OrNull(NativeBindings.SF_IAIWorldLocationHandleCast_PackageLocation(self.Address));
     }
 

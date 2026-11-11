@@ -117,6 +117,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuCast_WSActivateRollover(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_WorldSpaceMenu(nint self);
 }
 
 /// <summary>
@@ -169,6 +172,7 @@ public static class MenuCasts
         public TutorialMenu? AsTutorialMenu() => TutorialMenu.OrNull(NativeBindings.SF_MenuCast_TutorialMenu(self.Address));
         public TweenMenu? AsTweenMenu() => TweenMenu.OrNull(NativeBindings.SF_MenuCast_TweenMenu(self.Address));
         public WSActivateRollover? AsWSActivateRollover() => WSActivateRollover.OrNull(NativeBindings.SF_MenuCast_WSActivateRollover(self.Address));
+        public WorldSpaceMenu? AsWorldSpaceMenu() => WorldSpaceMenu.OrNull(NativeBindings.SF_MenuCast_WorldSpaceMenu(self.Address));
     }
 
     extension<T>(T self) where T : IMenu_
@@ -179,5 +183,17 @@ public static class MenuCasts
     extension(WorldSpaceMenu self)
     {
         public WSActivateRollover? AsWSActivateRollover() => WSActivateRollover.OrNull(NativeBindings.SF_MenuCast_WSActivateRollover(self.Address));
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IWorldSpaceMenu, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class WorldSpaceMenuCasts
+{
+    extension<T>(T self) where T : IWorldSpaceMenu
+    {
+        public WorldSpaceMenu AsWorldSpaceMenu() => WorldSpaceMenu.FromAddress(self.Address);
     }
 }

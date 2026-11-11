@@ -11,10 +11,40 @@ internal static partial class NativeBindings
     internal static partial nint SF_IUIMessageDataCast_BSUIMessageData(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_BSUIScaleformData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_ConsoleData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_FaderData(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IUIMessageDataCast_HUDData(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_InventoryUpdateData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_KinectStateChangeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_KinectUserEventData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_LoadingMenuData(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IUIMessageDataCast_MessageBoxData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_ModManagerData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_RefHandleUIData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IUIMessageDataCast_TESFormUIData(nint self);
 }
 
 /// <summary>
@@ -30,8 +60,18 @@ public static class IUIMessageDataCasts
     extension(IUIMessageData self)
     {
         public BSUIMessageData? AsBSUIMessageData() => BSUIMessageData.OrNull(NativeBindings.SF_IUIMessageDataCast_BSUIMessageData(self.Address));
+        public BSUIScaleformData? AsBSUIScaleformData() => BSUIScaleformData.OrNull(NativeBindings.SF_IUIMessageDataCast_BSUIScaleformData(self.Address));
+        public ConsoleData? AsConsoleData() => ConsoleData.OrNull(NativeBindings.SF_IUIMessageDataCast_ConsoleData(self.Address));
+        public FaderData? AsFaderData() => FaderData.OrNull(NativeBindings.SF_IUIMessageDataCast_FaderData(self.Address));
         public HUDData? AsHUDData() => HUDData.OrNull(NativeBindings.SF_IUIMessageDataCast_HUDData(self.Address));
+        public InventoryUpdateData? AsInventoryUpdateData() => InventoryUpdateData.OrNull(NativeBindings.SF_IUIMessageDataCast_InventoryUpdateData(self.Address));
+        public KinectStateChangeData? AsKinectStateChangeData() => KinectStateChangeData.OrNull(NativeBindings.SF_IUIMessageDataCast_KinectStateChangeData(self.Address));
+        public KinectUserEventData? AsKinectUserEventData() => KinectUserEventData.OrNull(NativeBindings.SF_IUIMessageDataCast_KinectUserEventData(self.Address));
+        public LoadingMenuData? AsLoadingMenuData() => LoadingMenuData.OrNull(NativeBindings.SF_IUIMessageDataCast_LoadingMenuData(self.Address));
         public MessageBoxData? AsMessageBoxData() => MessageBoxData.OrNull(NativeBindings.SF_IUIMessageDataCast_MessageBoxData(self.Address));
+        public ModManagerData? AsModManagerData() => ModManagerData.OrNull(NativeBindings.SF_IUIMessageDataCast_ModManagerData(self.Address));
+        public RefHandleUIData? AsRefHandleUIData() => RefHandleUIData.OrNull(NativeBindings.SF_IUIMessageDataCast_RefHandleUIData(self.Address));
+        public TESFormUIData? AsTESFormUIData() => TESFormUIData.OrNull(NativeBindings.SF_IUIMessageDataCast_TESFormUIData(self.Address));
     }
 
     extension<T>(T self) where T : IUIMessageData_

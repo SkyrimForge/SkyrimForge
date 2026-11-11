@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BGSActionDataBindings
 {
-    extension(BGSActionData self)
+    extension<T>(T self) where T : IBGSActionData
     {
         public BGSActionData? Clone() => BGSActionData.OrNull(NativeBindings.SF_BGSActionData_Clone(self.Address));
         public uint Flags { get => NativeBindings.SF_BGSActionData_Flags_Get(self.Address); set => NativeBindings.SF_BGSActionData_Flags_Set(self.Address, value); }

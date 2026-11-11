@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class NiPSysDataBindings
 {
-    extension(NiPSysData self)
+    extension<T>(T self) where T : INiPSysData
     {
         public ushort AddParticle() => NativeBindings.SF_NiPSysData_AddParticle(self.Address);
         public NiPSysData.PSYS_RUNTIME_DATA PSysRuntimeData => NiPSysData.PSYS_RUNTIME_DATA.FromAddress(NativeBindings.SF_NiPSysData_GetPSysRuntimeData(self.Address));

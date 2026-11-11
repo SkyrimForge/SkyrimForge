@@ -8,7 +8,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpActionBindings
 {
-    extension(hkpAction self)
+    extension<T>(T self) where T : IhkpAction
     {
         public void ApplyAction(hkStepInfo stepInfo) => NativeBindings.SF_hkpAction_ApplyAction(self.Address, stepInfo.Address);
         public void EntityRemovedCallback<ThkpEntity>(ThkpEntity entity) where ThkpEntity : IhkpEntity => NativeBindings.SF_hkpAction_EntityRemovedCallback(self.Address, entity.Address);

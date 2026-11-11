@@ -8,7 +8,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class NiStreamBindings
 {
-    extension(NiStream self)
+    extension<T>(T self) where T : INiStream
     {
         public bool ChangeObject<TNiObject>(TNiObject @object) where TNiObject : INiObject => NativeBindings.SF_NiStream_ChangeObject(self.Address, @object.Address);
         public string FilePath => BindingUtility.CopyFixedString(NativeBindings.SF_NiStream_FilePath_Get(self.Address), 260);

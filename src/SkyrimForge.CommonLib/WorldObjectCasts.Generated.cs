@@ -8,6 +8,15 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_WorldObjectCast_BGSWaterCollisionManager__bshkAutoWater(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WorldObjectCast_hkpAabbPhantom(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WorldObjectCast_hkpCachingShapePhantom(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_WorldObjectCast_hkpEntity(nint self);
 
     [LibraryImport(library)]
@@ -34,6 +43,11 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class WorldObjectCasts
 {
+    extension(hkpAabbPhantom self)
+    {
+        public SkyrimForge.Game.BGSWaterCollisionManager.bshkAutoWater? AsBGSWaterCollisionManagerbshkAutoWater() => SkyrimForge.Game.BGSWaterCollisionManager.bshkAutoWater.OrNull(NativeBindings.SF_WorldObjectCast_BGSWaterCollisionManager__bshkAutoWater(self.Address));
+    }
+
     extension(hkpEntity self)
     {
         public hkpRigidBody? AshkpRigidBody() => hkpRigidBody.OrNull(NativeBindings.SF_WorldObjectCast_hkpRigidBody(self.Address));
@@ -41,17 +55,24 @@ public static class WorldObjectCasts
 
     extension(hkpPhantom self)
     {
+        public SkyrimForge.Game.BGSWaterCollisionManager.bshkAutoWater? AsBGSWaterCollisionManagerbshkAutoWater() => SkyrimForge.Game.BGSWaterCollisionManager.bshkAutoWater.OrNull(NativeBindings.SF_WorldObjectCast_BGSWaterCollisionManager__bshkAutoWater(self.Address));
+        public hkpAabbPhantom? AshkpAabbPhantom() => hkpAabbPhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpAabbPhantom(self.Address));
+        public hkpCachingShapePhantom? AshkpCachingShapePhantom() => hkpCachingShapePhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpCachingShapePhantom(self.Address));
         public hkpShapePhantom? AshkpShapePhantom() => hkpShapePhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpShapePhantom(self.Address));
         public hkpSimpleShapePhantom? AshkpSimpleShapePhantom() => hkpSimpleShapePhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpSimpleShapePhantom(self.Address));
     }
 
     extension(hkpShapePhantom self)
     {
+        public hkpCachingShapePhantom? AshkpCachingShapePhantom() => hkpCachingShapePhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpCachingShapePhantom(self.Address));
         public hkpSimpleShapePhantom? AshkpSimpleShapePhantom() => hkpSimpleShapePhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpSimpleShapePhantom(self.Address));
     }
 
     extension(hkpWorldObject self)
     {
+        public SkyrimForge.Game.BGSWaterCollisionManager.bshkAutoWater? AsBGSWaterCollisionManagerbshkAutoWater() => SkyrimForge.Game.BGSWaterCollisionManager.bshkAutoWater.OrNull(NativeBindings.SF_WorldObjectCast_BGSWaterCollisionManager__bshkAutoWater(self.Address));
+        public hkpAabbPhantom? AshkpAabbPhantom() => hkpAabbPhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpAabbPhantom(self.Address));
+        public hkpCachingShapePhantom? AshkpCachingShapePhantom() => hkpCachingShapePhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpCachingShapePhantom(self.Address));
         public hkpEntity? AshkpEntity() => hkpEntity.OrNull(NativeBindings.SF_WorldObjectCast_hkpEntity(self.Address));
         public hkpPhantom? AshkpPhantom() => hkpPhantom.OrNull(NativeBindings.SF_WorldObjectCast_hkpPhantom(self.Address));
         public hkpRigidBody? AshkpRigidBody() => hkpRigidBody.OrNull(NativeBindings.SF_WorldObjectCast_hkpRigidBody(self.Address));
@@ -62,6 +83,18 @@ public static class WorldObjectCasts
     extension<T>(T self) where T : IhkpWorldObject
     {
         public hkpWorldObject AshkpWorldObject() => hkpWorldObject.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IhkpAabbPhantom, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class hkpAabbPhantomCasts
+{
+    extension<T>(T self) where T : IhkpAabbPhantom
+    {
+        public hkpAabbPhantom AshkpAabbPhantom() => hkpAabbPhantom.FromAddress(self.Address);
     }
 }
 

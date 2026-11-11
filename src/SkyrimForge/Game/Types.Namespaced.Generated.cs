@@ -169,6 +169,113 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>
+    /// A view over RE::BGSWaterCollisionManager::bhkWaterfall. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct bhkWaterfall : IhkpPhantomCallbackShape, IEquatable<bhkWaterfall>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private bhkWaterfall(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public bhkWaterfall() => address = 0;
+
+        internal static bhkWaterfall FromAddress(nint address) => new bhkWaterfall(address);
+
+        internal static bhkWaterfall? OrNull(nint address) => address != 0 ? new bhkWaterfall(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(bhkWaterfall left, bhkWaterfall right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(bhkWaterfall left, bhkWaterfall right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkpPhantomCallbackShape"/> it derives from, at the same address.</summary>
+        public static implicit operator hkpPhantomCallbackShape(bhkWaterfall view) => hkpPhantomCallbackShape.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkpShape"/> it derives from, at the same address.</summary>
+        public static implicit operator hkpShape(bhkWaterfall view) => hkpShape.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkReferencedObject"/> it derives from, at the same address.</summary>
+        public static implicit operator hkReferencedObject(bhkWaterfall view) => hkReferencedObject.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkBaseObject"/> it derives from, at the same address.</summary>
+        public static implicit operator hkBaseObject(bhkWaterfall view) => hkBaseObject.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(bhkWaterfall other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is bhkWaterfall other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>
+    /// A view over RE::BGSWaterCollisionManager::bshkAutoWater. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct bshkAutoWater : IhkpAabbPhantom, IEquatable<bshkAutoWater>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private bshkAutoWater(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public bshkAutoWater() => address = 0;
+
+        internal static bshkAutoWater FromAddress(nint address) => new bshkAutoWater(address);
+
+        internal static bshkAutoWater? OrNull(nint address) => address != 0 ? new bshkAutoWater(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(bshkAutoWater left, bshkAutoWater right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(bshkAutoWater left, bshkAutoWater right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkpAabbPhantom"/> it derives from, at the same address.</summary>
+        public static implicit operator hkpAabbPhantom(bshkAutoWater view) => hkpAabbPhantom.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkpPhantom"/> it derives from, at the same address.</summary>
+        public static implicit operator hkpPhantom(bshkAutoWater view) => hkpPhantom.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkpWorldObject"/> it derives from, at the same address.</summary>
+        public static implicit operator hkpWorldObject(bshkAutoWater view) => hkpWorldObject.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkReferencedObject"/> it derives from, at the same address.</summary>
+        public static implicit operator hkReferencedObject(bshkAutoWater view) => hkReferencedObject.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="hkBaseObject"/> it derives from, at the same address.</summary>
+        public static implicit operator hkBaseObject(bshkAutoWater view) => hkBaseObject.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(bshkAutoWater other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is bshkAutoWater other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
 }
 
 namespace SkyrimForge.Game.BSAttachTechniques
@@ -1677,6 +1784,50 @@ namespace SkyrimForge.Game.BSModelDB
 
 namespace SkyrimForge.Game.BSResource
 {
+    /// <summary>A view over RE::BSResource::ArchiveStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct ArchiveStream : BSResource.IArchiveStream, IEquatable<ArchiveStream>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ArchiveStream(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public ArchiveStream() => address = 0;
+
+        internal static ArchiveStream FromAddress(nint address) => new ArchiveStream(address);
+
+        internal static ArchiveStream? OrNull(nint address) => address != 0 ? new ArchiveStream(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(ArchiveStream left, ArchiveStream right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(ArchiveStream left, ArchiveStream right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Stream"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.Stream(ArchiveStream view) => BSResource.Stream.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.StreamBase"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.StreamBase(ArchiveStream view) => BSResource.StreamBase.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(ArchiveStream other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is ArchiveStream other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
     /// <summary>A view over RE::BSResource::AsyncStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
     public readonly partial struct AsyncStream : BSResource.IStreamBase, IEquatable<AsyncStream>
     {
@@ -1713,6 +1864,134 @@ namespace SkyrimForge.Game.BSResource
 
         /// <inheritdoc/>
         public override bool Equals(object? obj) => obj is AsyncStream other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::BSResource::BSSystemFile. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct BSSystemFile : IAddressable, IEquatable<BSSystemFile>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private BSSystemFile(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public BSSystemFile() => address = 0;
+
+        internal static BSSystemFile FromAddress(nint address) => new BSSystemFile(address);
+
+        internal static BSSystemFile? OrNull(nint address) => address != 0 ? new BSSystemFile(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(BSSystemFile left, BSSystemFile right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(BSSystemFile left, BSSystemFile right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(BSSystemFile other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is BSSystemFile other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>
+    /// A view over RE::BSResource::CompressedArchiveStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct CompressedArchiveStream : BSResource.IArchiveStream, IEquatable<CompressedArchiveStream>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private CompressedArchiveStream(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public CompressedArchiveStream() => address = 0;
+
+        internal static CompressedArchiveStream FromAddress(nint address) => new CompressedArchiveStream(address);
+
+        internal static CompressedArchiveStream? OrNull(nint address) => address != 0 ? new CompressedArchiveStream(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(CompressedArchiveStream left, CompressedArchiveStream right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(CompressedArchiveStream left, CompressedArchiveStream right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.ArchiveStream"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.ArchiveStream(CompressedArchiveStream view) => BSResource.ArchiveStream.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Stream"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.Stream(CompressedArchiveStream view) => BSResource.Stream.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.StreamBase"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.StreamBase(CompressedArchiveStream view) => BSResource.StreamBase.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(CompressedArchiveStream other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is CompressedArchiveStream other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::BSResource::DevNull. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct DevNull : BSResource.ILocation, IEquatable<DevNull>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private DevNull(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public DevNull() => address = 0;
+
+        internal static DevNull FromAddress(nint address) => new DevNull(address);
+
+        internal static DevNull? OrNull(nint address) => address != 0 ? new DevNull(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(DevNull left, DevNull right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(DevNull left, DevNull right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.Location(DevNull view) => BSResource.Location.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(DevNull other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is DevNull other && address == other.address;
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();
@@ -1770,6 +2049,137 @@ namespace SkyrimForge.Game.BSResource
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>A view over RE::BSResource::GlobalLocations. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct GlobalLocations : BSResource.ILocation, IEquatable<GlobalLocations>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private GlobalLocations(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public GlobalLocations() => address = 0;
+
+        internal static GlobalLocations FromAddress(nint address) => new GlobalLocations(address);
+
+        internal static GlobalLocations? OrNull(nint address) => address != 0 ? new GlobalLocations(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(GlobalLocations left, GlobalLocations right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(GlobalLocations left, GlobalLocations right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.Location(GlobalLocations view) => BSResource.Location.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(GlobalLocations other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is GlobalLocations other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>
+        /// A view over RE::BSResource::GlobalLocations::Entry. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial struct Entry : IAddressable, IEquatable<Entry>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private Entry(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. Use BSResource.GlobalLocations.Entry.New(), which allocates one on the game's heap.", error: true)]
+            public Entry() => address = 0;
+
+            internal static Entry FromAddress(nint address) => new Entry(address);
+
+            internal static Entry? OrNull(nint address) => address != 0 ? new Entry(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(Entry left, Entry right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(Entry left, Entry right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(Entry other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is Entry other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+    }
+
+    /// <summary>A view over RE::BSResource::GlobalPaths. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct GlobalPaths : BSResource.ILocation, IEquatable<GlobalPaths>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private GlobalPaths(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public GlobalPaths() => address = 0;
+
+        internal static GlobalPaths FromAddress(nint address) => new GlobalPaths(address);
+
+        internal static GlobalPaths? OrNull(nint address) => address != 0 ? new GlobalPaths(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(GlobalPaths left, GlobalPaths right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(GlobalPaths left, GlobalPaths right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.Location(GlobalPaths view) => BSResource.Location.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(GlobalPaths other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is GlobalPaths other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::BSResource::ArchiveStream and its subtypes.
+    /// The generated BSResource.ArchiveStream members extend it.
+    /// </summary>
+    public interface IArchiveStream : BSResource.IStream
+    {
+    }
+
     /// <summary>A view over RE::BSResource::ID. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
     public readonly partial struct ID : BSResource.IFileID, IEquatable<ID>
     {
@@ -1811,11 +2221,79 @@ namespace SkyrimForge.Game.BSResource
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    public static class IEntryDB
+    {
+        /// <summary>
+        /// A view over RE::BSResource::IEntryDB::PostFlushNotify. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial struct PostFlushNotify : IAddressable, IEquatable<PostFlushNotify>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private PostFlushNotify(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public PostFlushNotify() => address = 0;
+
+            internal static PostFlushNotify FromAddress(nint address) => new PostFlushNotify(address);
+
+            internal static PostFlushNotify? OrNull(nint address) => address != 0 ? new PostFlushNotify(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(PostFlushNotify left, PostFlushNotify right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(PostFlushNotify left, PostFlushNotify right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(PostFlushNotify other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is PostFlushNotify other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+    }
+
     /// <summary>
     /// Implemented by every view over RE::BSResource::FileID and its subtypes.
     /// The generated BSResource.FileID members extend it.
     /// </summary>
     public interface IFileID : IAddressable
+    {
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::BSResource::Location and its subtypes.
+    /// The generated BSResource.Location members extend it.
+    /// </summary>
+    public interface ILocation : IAddressable
+    {
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::BSResource::LocationTraverser and its subtypes.
+    /// The generated BSResource.LocationTraverser members extend it.
+    /// </summary>
+    public interface ILocationTraverser : IAddressable
+    {
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::BSResource::Stream and its subtypes.
+    /// The generated BSResource.Stream members extend it.
+    /// </summary>
+    public interface IStream : BSResource.IStreamBase
     {
     }
 
@@ -1866,7 +2344,7 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::Location. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Location : IAddressable, IEquatable<Location>
+    public readonly partial struct Location : BSResource.ILocation, IEquatable<Location>
     {
         private readonly nint address;
 
@@ -1904,7 +2382,7 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::LocationTraverser. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct LocationTraverser : IAddressable, IEquatable<LocationTraverser>
+    public readonly partial struct LocationTraverser : BSResource.ILocationTraverser, IEquatable<LocationTraverser>
     {
         private readonly nint address;
 
@@ -1941,6 +2419,170 @@ namespace SkyrimForge.Game.BSResource
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>A view over RE::BSResource::LocationTree. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct LocationTree : BSResource.ILocation, IEquatable<LocationTree>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private LocationTree(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public LocationTree() => address = 0;
+
+        internal static LocationTree FromAddress(nint address) => new LocationTree(address);
+
+        internal static LocationTree? OrNull(nint address) => address != 0 ? new LocationTree(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(LocationTree left, LocationTree right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(LocationTree left, LocationTree right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.Location(LocationTree view) => BSResource.Location.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(LocationTree other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is LocationTree other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::BSResource::LooseFileLocation. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct LooseFileLocation : BSResource.ILocation, IEquatable<LooseFileLocation>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private LooseFileLocation(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public LooseFileLocation() => address = 0;
+
+        internal static LooseFileLocation FromAddress(nint address) => new LooseFileLocation(address);
+
+        internal static LooseFileLocation? OrNull(nint address) => address != 0 ? new LooseFileLocation(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(LooseFileLocation left, LooseFileLocation right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(LooseFileLocation left, LooseFileLocation right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.Location(LooseFileLocation view) => BSResource.Location.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(LooseFileLocation other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is LooseFileLocation other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::BSResource::LooseFileStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct LooseFileStream : BSResource.IStream, IEquatable<LooseFileStream>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private LooseFileStream(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public LooseFileStream() => address = 0;
+
+        internal static LooseFileStream FromAddress(nint address) => new LooseFileStream(address);
+
+        internal static LooseFileStream? OrNull(nint address) => address != 0 ? new LooseFileStream(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(LooseFileStream left, LooseFileStream right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(LooseFileStream left, LooseFileStream right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Stream"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.Stream(LooseFileStream view) => BSResource.Stream.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.StreamBase"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.StreamBase(LooseFileStream view) => BSResource.StreamBase.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(LooseFileStream other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is LooseFileStream other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::BSResource::LooseFileStreamBase. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct LooseFileStreamBase : IAddressable, IEquatable<LooseFileStreamBase>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private LooseFileStreamBase(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public LooseFileStreamBase() => address = 0;
+
+        internal static LooseFileStreamBase FromAddress(nint address) => new LooseFileStreamBase(address);
+
+        internal static LooseFileStreamBase? OrNull(nint address) => address != 0 ? new LooseFileStreamBase(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(LooseFileStreamBase left, LooseFileStreamBase right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(LooseFileStreamBase left, LooseFileStreamBase right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(LooseFileStreamBase other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is LooseFileStreamBase other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
     /// <summary>Mirrors RE::BSResource::SeekMode.</summary>
     public enum SeekMode : int
     {
@@ -1950,7 +2592,7 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::Stream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Stream : BSResource.IStreamBase, IEquatable<Stream>
+    public readonly partial struct Stream : BSResource.IStream, IEquatable<Stream>
     {
         private readonly nint address;
 
@@ -2067,6 +2709,47 @@ namespace SkyrimForge.Game.BSResource
             public override int GetHashCode() => address.GetHashCode();
         }
 
+    }
+
+    /// <summary>A view over RE::BSResource::Traverser. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct Traverser : BSResource.ILocationTraverser, IEquatable<Traverser>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private Traverser(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public Traverser() => address = 0;
+
+        internal static Traverser FromAddress(nint address) => new Traverser(address);
+
+        internal static Traverser? OrNull(nint address) => address != 0 ? new Traverser(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(Traverser left, Traverser right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(Traverser left, Traverser right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.LocationTraverser"/> it derives from, at the same address.</summary>
+        public static implicit operator BSResource.LocationTraverser(Traverser view) => BSResource.LocationTraverser.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(Traverser other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is Traverser other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -2338,7 +3021,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IFunction. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFunction : IAddressable, IEquatable<IFunction>
+    public readonly partial struct IFunction : BSScript.IFunction_, IEquatable<IFunction>
     {
         private readonly nint address;
 
@@ -2395,7 +3078,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IFunctionArguments. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFunctionArguments : IAddressable, IEquatable<IFunctionArguments>
+    public readonly partial struct IFunctionArguments : BSScript.IFunctionArguments_, IEquatable<IFunctionArguments>
     {
         private readonly nint address;
 
@@ -2430,6 +3113,22 @@ namespace SkyrimForge.Game.BSScript
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::BSScript::IFunctionArguments and its subtypes.
+    /// The generated BSScript.IFunctionArguments members extend it.
+    /// </summary>
+    public interface IFunctionArguments_ : IAddressable
+    {
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::BSScript::IFunction and its subtypes.
+    /// The generated BSScript.IFunction members extend it.
+    /// </summary>
+    public interface IFunction_ : IAddressable
+    {
     }
 
     /// <summary>A view over RE::BSScript::IHandleReaderWriter. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -2567,6 +3266,14 @@ namespace SkyrimForge.Game.BSScript
     /// The generated BSScript.IMemoryPagePolicy members extend it.
     /// </summary>
     public interface IMemoryPagePolicy_ : IAddressable
+    {
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::BSScript::ObjectBindPolicy and its subtypes.
+    /// The generated BSScript.ObjectBindPolicy members extend it.
+    /// </summary>
+    public interface IObjectBindPolicy : IAddressable
     {
     }
 
@@ -3121,7 +3828,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::ObjectBindPolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ObjectBindPolicy : IAddressable, IEquatable<ObjectBindPolicy>
+    public readonly partial struct ObjectBindPolicy : BSScript.IObjectBindPolicy, IEquatable<ObjectBindPolicy>
     {
         private readonly nint address;
 
@@ -4136,6 +4843,47 @@ namespace SkyrimForge.Game.BSScript
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>A view over RE::BSScript::ZeroFunctionArguments. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct ZeroFunctionArguments : BSScript.IFunctionArguments_, IEquatable<ZeroFunctionArguments>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ZeroFunctionArguments(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public ZeroFunctionArguments() => address = 0;
+
+        internal static ZeroFunctionArguments FromAddress(nint address) => new ZeroFunctionArguments(address);
+
+        internal static ZeroFunctionArguments? OrNull(nint address) => address != 0 ? new ZeroFunctionArguments(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(ZeroFunctionArguments left, ZeroFunctionArguments right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(ZeroFunctionArguments left, ZeroFunctionArguments right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IFunctionArguments"/> it derives from, at the same address.</summary>
+        public static implicit operator BSScript.IFunctionArguments(ZeroFunctionArguments view) => BSScript.IFunctionArguments.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(ZeroFunctionArguments other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is ZeroFunctionArguments other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
 }
 
 namespace SkyrimForge.Game.BSScript.ByteCode
@@ -4231,6 +4979,46 @@ namespace SkyrimForge.Game.BSScript.ByteCode
             public override int GetHashCode() => address.GetHashCode();
         }
 
+    }
+
+    /// <summary>
+    /// A view over RE::BSScript::ByteCode::PackedInstructionStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct PackedInstructionStream : IAddressable, IEquatable<PackedInstructionStream>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private PackedInstructionStream(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public PackedInstructionStream() => address = 0;
+
+        internal static PackedInstructionStream FromAddress(nint address) => new PackedInstructionStream(address);
+
+        internal static PackedInstructionStream? OrNull(nint address) => address != 0 ? new PackedInstructionStream(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(PackedInstructionStream left, PackedInstructionStream right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(PackedInstructionStream left, PackedInstructionStream right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(PackedInstructionStream other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is PackedInstructionStream other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -4417,6 +5205,16 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>Mirrors RE::BSScript::Internal::IFuncCallQuery::CallType.</summary>
+        public enum CallType : int
+        {
+            kMember = 0,
+            kStatic = 1,
+            kGetter = 2,
+            kSetter = 3
+        }
+
     }
 
     /// <summary>
@@ -4425,6 +5223,92 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// </summary>
     public interface IFuncCallQuery_ : IAddressable
     {
+    }
+
+    /// <summary>
+    /// A view over RE::BSScript::Internal::RawFuncCallQuery. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct RawFuncCallQuery : BSScript.Internal.IFuncCallQuery_, IEquatable<RawFuncCallQuery>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private RawFuncCallQuery(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public RawFuncCallQuery() => address = 0;
+
+        internal static RawFuncCallQuery FromAddress(nint address) => new RawFuncCallQuery(address);
+
+        internal static RawFuncCallQuery? OrNull(nint address) => address != 0 ? new RawFuncCallQuery(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(RawFuncCallQuery left, RawFuncCallQuery right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(RawFuncCallQuery left, RawFuncCallQuery right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.Internal.IFuncCallQuery"/> it derives from, at the same address.</summary>
+        public static implicit operator BSScript.Internal.IFuncCallQuery(RawFuncCallQuery view) => BSScript.Internal.IFuncCallQuery.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(RawFuncCallQuery other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is RawFuncCallQuery other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>
+    /// A view over RE::BSScript::Internal::ScriptFunction. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct ScriptFunction : BSScript.IFunction_, IEquatable<ScriptFunction>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ScriptFunction(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public ScriptFunction() => address = 0;
+
+        internal static ScriptFunction FromAddress(nint address) => new ScriptFunction(address);
+
+        internal static ScriptFunction? OrNull(nint address) => address != 0 ? new ScriptFunction(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(ScriptFunction left, ScriptFunction right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(ScriptFunction left, ScriptFunction right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IFunction"/> it derives from, at the same address.</summary>
+        public static implicit operator BSScript.IFunction(ScriptFunction view) => BSScript.IFunction.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(ScriptFunction other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is ScriptFunction other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -4462,6 +5346,44 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         /// <inheritdoc/>
         public override bool Equals(object? obj) => obj is SuspendedStack other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::BSScript::Internal::VDescTable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct VDescTable : IAddressable, IEquatable<VDescTable>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private VDescTable(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public VDescTable() => address = 0;
+
+        internal static VDescTable FromAddress(nint address) => new VDescTable(address);
+
+        internal static VDescTable? OrNull(nint address) => address != 0 ? new VDescTable(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(VDescTable left, VDescTable right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(VDescTable left, VDescTable right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(VDescTable other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is VDescTable other && address == other.address;
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();
@@ -4558,6 +5480,53 @@ namespace SkyrimForge.Game.BSScript.Internal
             public override int GetHashCode() => address.GetHashCode();
         }
 
+    }
+
+}
+
+namespace SkyrimForge.Game.BSScript.NF_util
+{
+    /// <summary>
+    /// A view over RE::BSScript::NF_util::NativeFunctionBase. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct NativeFunctionBase : BSScript.IFunction_, IEquatable<NativeFunctionBase>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private NativeFunctionBase(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public NativeFunctionBase() => address = 0;
+
+        internal static NativeFunctionBase FromAddress(nint address) => new NativeFunctionBase(address);
+
+        internal static NativeFunctionBase? OrNull(nint address) => address != 0 ? new NativeFunctionBase(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(NativeFunctionBase left, NativeFunctionBase right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(NativeFunctionBase left, NativeFunctionBase right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IFunction"/> it derives from, at the same address.</summary>
+        public static implicit operator BSScript.IFunction(NativeFunctionBase view) => BSScript.IFunction.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(NativeFunctionBase other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is NativeFunctionBase other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -5085,10 +6054,431 @@ namespace SkyrimForge.Game.CompactingStore
 
 namespace SkyrimForge.Game.CraftingSubMenus
 {
+    /// <summary>A view over RE::CraftingSubMenus::AlchemyMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct AlchemyMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<AlchemyMenu>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private AlchemyMenu(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public AlchemyMenu() => address = 0;
+
+        internal static AlchemyMenu FromAddress(nint address) => new AlchemyMenu(address);
+
+        internal static AlchemyMenu? OrNull(nint address) => address != 0 ? new AlchemyMenu(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(AlchemyMenu left, AlchemyMenu right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(AlchemyMenu left, AlchemyMenu right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.CraftingSubMenu"/> it derives from, at the same address.</summary>
+        public static implicit operator CraftingSubMenus.CraftingSubMenu(AlchemyMenu view) => CraftingSubMenus.CraftingSubMenu.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
+        public static implicit operator FxDelegateHandler(AlchemyMenu view) => FxDelegateHandler.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(AlchemyMenu other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is AlchemyMenu other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::AlchemyMenu::CraftItemCallback. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct CraftItemCallback : IMessageBoxCallback_, IEquatable<CraftItemCallback>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private CraftItemCallback(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public CraftItemCallback() => address = 0;
+
+            internal static CraftItemCallback FromAddress(nint address) => new CraftItemCallback(address);
+
+            internal static CraftItemCallback? OrNull(nint address) => address != 0 ? new CraftItemCallback(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(CraftItemCallback left, CraftItemCallback right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(CraftItemCallback left, CraftItemCallback right) => left.address != right.address;
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+            public static implicit operator IMessageBoxCallback(CraftItemCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(CraftItemCallback other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is CraftItemCallback other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::AlchemyMenu::MenuIngredientEntry. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct MenuIngredientEntry : IAddressable, IEquatable<MenuIngredientEntry>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private MenuIngredientEntry(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. Use CraftingSubMenus.AlchemyMenu.MenuIngredientEntry.New(), which allocates one on the game's heap.", error: true)]
+            public MenuIngredientEntry() => address = 0;
+
+            internal static MenuIngredientEntry FromAddress(nint address) => new MenuIngredientEntry(address);
+
+            internal static MenuIngredientEntry? OrNull(nint address) => address != 0 ? new MenuIngredientEntry(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(MenuIngredientEntry left, MenuIngredientEntry right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(MenuIngredientEntry left, MenuIngredientEntry right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(MenuIngredientEntry other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is MenuIngredientEntry other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::AlchemyMenu::PotionCreationData. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct PotionCreationData : IAddressable, IEquatable<PotionCreationData>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private PotionCreationData(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public PotionCreationData() => address = 0;
+
+            internal static PotionCreationData FromAddress(nint address) => new PotionCreationData(address);
+
+            internal static PotionCreationData? OrNull(nint address) => address != 0 ? new PotionCreationData(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(PotionCreationData left, PotionCreationData right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(PotionCreationData left, PotionCreationData right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(PotionCreationData other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is PotionCreationData other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::AlchemyMenu::QuitMenuCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial struct QuitMenuCallback : IMessageBoxCallback_, IEquatable<QuitMenuCallback>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private QuitMenuCallback(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public QuitMenuCallback() => address = 0;
+
+            internal static QuitMenuCallback FromAddress(nint address) => new QuitMenuCallback(address);
+
+            internal static QuitMenuCallback? OrNull(nint address) => address != 0 ? new QuitMenuCallback(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(QuitMenuCallback left, QuitMenuCallback right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(QuitMenuCallback left, QuitMenuCallback right) => left.address != right.address;
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+            public static implicit operator IMessageBoxCallback(QuitMenuCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(QuitMenuCallback other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is QuitMenuCallback other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::AlchemyMenu::UsableEffectMap. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial struct UsableEffectMap : IAddressable, IEquatable<UsableEffectMap>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private UsableEffectMap(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. Use CraftingSubMenus.AlchemyMenu.UsableEffectMap.New(), which allocates one on the game's heap.", error: true)]
+            public UsableEffectMap() => address = 0;
+
+            internal static UsableEffectMap FromAddress(nint address) => new UsableEffectMap(address);
+
+            internal static UsableEffectMap? OrNull(nint address) => address != 0 ? new UsableEffectMap(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(UsableEffectMap left, UsableEffectMap right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(UsableEffectMap left, UsableEffectMap right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(UsableEffectMap other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is UsableEffectMap other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+    }
+
+    /// <summary>
+    /// A view over RE::CraftingSubMenus::ConstructibleObjectMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct ConstructibleObjectMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<ConstructibleObjectMenu>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ConstructibleObjectMenu(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public ConstructibleObjectMenu() => address = 0;
+
+        internal static ConstructibleObjectMenu FromAddress(nint address) => new ConstructibleObjectMenu(address);
+
+        internal static ConstructibleObjectMenu? OrNull(nint address) => address != 0 ? new ConstructibleObjectMenu(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(ConstructibleObjectMenu left, ConstructibleObjectMenu right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(ConstructibleObjectMenu left, ConstructibleObjectMenu right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.CraftingSubMenu"/> it derives from, at the same address.</summary>
+        public static implicit operator CraftingSubMenus.CraftingSubMenu(ConstructibleObjectMenu view) => CraftingSubMenus.CraftingSubMenu.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
+        public static implicit operator FxDelegateHandler(ConstructibleObjectMenu view) => FxDelegateHandler.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(ConstructibleObjectMenu other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is ConstructibleObjectMenu other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::ConstructibleObjectMenu::CreationConfirmCallback. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct CreationConfirmCallback : IMessageBoxCallback_, IEquatable<CreationConfirmCallback>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private CreationConfirmCallback(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public CreationConfirmCallback() => address = 0;
+
+            internal static CreationConfirmCallback FromAddress(nint address) => new CreationConfirmCallback(address);
+
+            internal static CreationConfirmCallback? OrNull(nint address) => address != 0 ? new CreationConfirmCallback(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(CreationConfirmCallback left, CreationConfirmCallback right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(CreationConfirmCallback left, CreationConfirmCallback right) => left.address != right.address;
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+            public static implicit operator IMessageBoxCallback(CreationConfirmCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(CreationConfirmCallback other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is CreationConfirmCallback other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>Mirrors RE::CraftingSubMenus::ConstructibleObjectMenu::FilterFlags.</summary>
+        public enum FilterFlags : uint
+        {
+            Wood = 0,
+            Hide = 1,
+            Draugr = 2,
+            Iron = 3,
+            Studded = 4,
+            Imperial = 5,
+            Steel = 6,
+            Leather = 7,
+            Dwarven = 8,
+            Elven = 9,
+            Falmer = 10,
+            Orcish = 11,
+            Ebony = 12,
+            Glass = 13,
+            Dragon = 14,
+            Daedric = 15,
+            Jewelry = 16,
+            Unk11 = 17,
+            GenericCraftableKeyword01 = 18,
+            GenericCraftableKeyword02 = 19,
+            GenericCraftableKeyword03 = 20,
+            GenericCraftableKeyword04 = 21,
+            GenericCraftableKeyword05 = 22,
+            GenericCraftableKeyword06 = 23,
+            GenericCraftableKeyword07 = 24,
+            GenericCraftableKeyword08 = 25,
+            Bonemold = 26,
+            Chitin = 27,
+            Nordic = 28,
+            Stalhrim = 29
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::ConstructibleObjectMenu::ItemEntry. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct ItemEntry : IAddressable, IEquatable<ItemEntry>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private ItemEntry(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. Use CraftingSubMenus.ConstructibleObjectMenu.ItemEntry.New(), which allocates one on the game's heap.", error: true)]
+            public ItemEntry() => address = 0;
+
+            internal static ItemEntry FromAddress(nint address) => new ItemEntry(address);
+
+            internal static ItemEntry? OrNull(nint address) => address != 0 ? new ItemEntry(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(ItemEntry left, ItemEntry right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(ItemEntry left, ItemEntry right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(ItemEntry other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is ItemEntry other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+    }
+
     /// <summary>
     /// A view over RE::CraftingSubMenus::CraftingSubMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CraftingSubMenu : IFxDelegateHandler, IEquatable<CraftingSubMenu>
+    public readonly partial struct CraftingSubMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<CraftingSubMenu>
     {
         private readonly nint address;
 
@@ -5126,6 +6516,638 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>
+    /// A view over RE::CraftingSubMenus::EnchantConstructMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct EnchantConstructMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<EnchantConstructMenu>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private EnchantConstructMenu(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public EnchantConstructMenu() => address = 0;
+
+        internal static EnchantConstructMenu FromAddress(nint address) => new EnchantConstructMenu(address);
+
+        internal static EnchantConstructMenu? OrNull(nint address) => address != 0 ? new EnchantConstructMenu(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(EnchantConstructMenu left, EnchantConstructMenu right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(EnchantConstructMenu left, EnchantConstructMenu right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.CraftingSubMenu"/> it derives from, at the same address.</summary>
+        public static implicit operator CraftingSubMenus.CraftingSubMenu(EnchantConstructMenu view) => CraftingSubMenus.CraftingSubMenu.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
+        public static implicit operator FxDelegateHandler(EnchantConstructMenu view) => FxDelegateHandler.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(EnchantConstructMenu other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is EnchantConstructMenu other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>Mirrors RE::CraftingSubMenus::EnchantConstructMenu::Category.</summary>
+        public enum Category : int
+        {
+            Disenchant = 0,
+            SoulGem = 1,
+            Item = 2,
+            Enchantment = 3
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::CategoryListEntry. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct CategoryListEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry, IEquatable<CategoryListEntry>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private CategoryListEntry(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public CategoryListEntry() => address = 0;
+
+            internal static CategoryListEntry FromAddress(nint address) => new CategoryListEntry(address);
+
+            internal static CategoryListEntry? OrNull(nint address) => address != 0 ? new CategoryListEntry(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(CategoryListEntry left, CategoryListEntry right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(CategoryListEntry left, CategoryListEntry right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(CategoryListEntry other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is CategoryListEntry other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::CreateEffectFunctor. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct CreateEffectFunctor : IMagicItemTraversalFunctor, IEquatable<CreateEffectFunctor>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private CreateEffectFunctor(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public CreateEffectFunctor() => address = 0;
+
+            internal static CreateEffectFunctor FromAddress(nint address) => new CreateEffectFunctor(address);
+
+            internal static CreateEffectFunctor? OrNull(nint address) => address != 0 ? new CreateEffectFunctor(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(CreateEffectFunctor left, CreateEffectFunctor right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(CreateEffectFunctor left, CreateEffectFunctor right) => left.address != right.address;
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="MagicItemTraversalFunctor"/> it derives from, at the same address.</summary>
+            public static implicit operator MagicItemTraversalFunctor(CreateEffectFunctor view) => MagicItemTraversalFunctor.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(CreateEffectFunctor other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is CreateEffectFunctor other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuCallback. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct EnchantMenuCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback, IEquatable<EnchantMenuCallback>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private EnchantMenuCallback(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public EnchantMenuCallback() => address = 0;
+
+            internal static EnchantMenuCallback FromAddress(nint address) => new EnchantMenuCallback(address);
+
+            internal static EnchantMenuCallback? OrNull(nint address) => address != 0 ? new EnchantMenuCallback(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(EnchantMenuCallback left, EnchantMenuCallback right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(EnchantMenuCallback left, EnchantMenuCallback right) => left.address != right.address;
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+            public static implicit operator IMessageBoxCallback(EnchantMenuCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(EnchantMenuCallback other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is EnchantMenuCallback other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuCraftCallback. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct EnchantMenuCraftCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback, IEquatable<EnchantMenuCraftCallback>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private EnchantMenuCraftCallback(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public EnchantMenuCraftCallback() => address = 0;
+
+            internal static EnchantMenuCraftCallback FromAddress(nint address) => new EnchantMenuCraftCallback(address);
+
+            internal static EnchantMenuCraftCallback? OrNull(nint address) => address != 0 ? new EnchantMenuCraftCallback(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(EnchantMenuCraftCallback left, EnchantMenuCraftCallback right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(EnchantMenuCraftCallback left, EnchantMenuCraftCallback right) => left.address != right.address;
+
+            /// <summary>
+            /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback"/> it derives from, at the same address.
+            /// </summary>
+            public static implicit operator CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback(EnchantMenuCraftCallback view) => CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback.FromAddress(view.address);
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+            public static implicit operator IMessageBoxCallback(EnchantMenuCraftCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(EnchantMenuCraftCallback other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is EnchantMenuCraftCallback other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuDisenchantCallback. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct EnchantMenuDisenchantCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback, IEquatable<EnchantMenuDisenchantCallback>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private EnchantMenuDisenchantCallback(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public EnchantMenuDisenchantCallback() => address = 0;
+
+            internal static EnchantMenuDisenchantCallback FromAddress(nint address) => new EnchantMenuDisenchantCallback(address);
+
+            internal static EnchantMenuDisenchantCallback? OrNull(nint address) => address != 0 ? new EnchantMenuDisenchantCallback(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(EnchantMenuDisenchantCallback left, EnchantMenuDisenchantCallback right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(EnchantMenuDisenchantCallback left, EnchantMenuDisenchantCallback right) => left.address != right.address;
+
+            /// <summary>
+            /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback"/> it derives from, at the same address.
+            /// </summary>
+            public static implicit operator CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback(EnchantMenuDisenchantCallback view) => CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback.FromAddress(view.address);
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+            public static implicit operator IMessageBoxCallback(EnchantMenuDisenchantCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(EnchantMenuDisenchantCallback other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is EnchantMenuDisenchantCallback other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuExitCallback. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct EnchantMenuExitCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback, IEquatable<EnchantMenuExitCallback>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private EnchantMenuExitCallback(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public EnchantMenuExitCallback() => address = 0;
+
+            internal static EnchantMenuExitCallback FromAddress(nint address) => new EnchantMenuExitCallback(address);
+
+            internal static EnchantMenuExitCallback? OrNull(nint address) => address != 0 ? new EnchantMenuExitCallback(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(EnchantMenuExitCallback left, EnchantMenuExitCallback right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(EnchantMenuExitCallback left, EnchantMenuExitCallback right) => left.address != right.address;
+
+            /// <summary>
+            /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback"/> it derives from, at the same address.
+            /// </summary>
+            public static implicit operator CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback(EnchantMenuExitCallback view) => CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback.FromAddress(view.address);
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+            public static implicit operator IMessageBoxCallback(EnchantMenuExitCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(EnchantMenuExitCallback other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is EnchantMenuExitCallback other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantmentEntry. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct EnchantmentEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry, IEquatable<EnchantmentEntry>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private EnchantmentEntry(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public EnchantmentEntry() => address = 0;
+
+            internal static EnchantmentEntry FromAddress(nint address) => new EnchantmentEntry(address);
+
+            internal static EnchantmentEntry? OrNull(nint address) => address != 0 ? new EnchantmentEntry(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(EnchantmentEntry left, EnchantmentEntry right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(EnchantmentEntry left, EnchantmentEntry right) => left.address != right.address;
+
+            /// <summary>
+            /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.CategoryListEntry"/> it derives from, at the same address.
+            /// </summary>
+            public static implicit operator CraftingSubMenus.EnchantConstructMenu.CategoryListEntry(EnchantmentEntry view) => CraftingSubMenus.EnchantConstructMenu.CategoryListEntry.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(EnchantmentEntry other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is EnchantmentEntry other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>Mirrors RE::CraftingSubMenus::EnchantConstructMenu::FilterFlag.</summary>
+        [Flags]
+        public enum FilterFlag : int
+        {
+            EnchantWeapon = 1,
+            DisenchantWeapon = 2,
+            EnchantArmor = 4,
+            DisenchantArmor = 8,
+            EffectWeapon = 16,
+            EffectArmor = 32,
+            SoulGem = 64
+        }
+
+        /// <summary>
+        /// Implemented by every view over RE::CraftingSubMenus::EnchantConstructMenu::CategoryListEntry and its subtypes.
+        /// The generated CraftingSubMenus.EnchantConstructMenu.CategoryListEntry members extend it.
+        /// </summary>
+        public interface ICategoryListEntry : IAddressable
+        {
+        }
+
+        /// <summary>
+        /// Implemented by every view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuCallback and its subtypes.
+        /// The generated CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback members extend it.
+        /// </summary>
+        public interface IEnchantMenuCallback : IMessageBoxCallback_
+        {
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct ItemChangeEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry, IEquatable<ItemChangeEntry>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private ItemChangeEntry(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public ItemChangeEntry() => address = 0;
+
+            internal static ItemChangeEntry FromAddress(nint address) => new ItemChangeEntry(address);
+
+            internal static ItemChangeEntry? OrNull(nint address) => address != 0 ? new ItemChangeEntry(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(ItemChangeEntry left, ItemChangeEntry right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(ItemChangeEntry left, ItemChangeEntry right) => left.address != right.address;
+
+            /// <summary>
+            /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.CategoryListEntry"/> it derives from, at the same address.
+            /// </summary>
+            public static implicit operator CraftingSubMenus.EnchantConstructMenu.CategoryListEntry(ItemChangeEntry view) => CraftingSubMenus.EnchantConstructMenu.CategoryListEntry.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(ItemChangeEntry other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is ItemChangeEntry other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::EnchantConstructMenu::Selections. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct Selections : IAddressable, IEquatable<Selections>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private Selections(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public Selections() => address = 0;
+
+            internal static Selections FromAddress(nint address) => new Selections(address);
+
+            internal static Selections? OrNull(nint address) => address != 0 ? new Selections(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(Selections left, Selections right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(Selections left, Selections right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(Selections other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is Selections other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+    }
+
+    /// <summary>
+    /// Implemented by every view over RE::CraftingSubMenus::CraftingSubMenu and its subtypes.
+    /// The generated CraftingSubMenus.CraftingSubMenu members extend it.
+    /// </summary>
+    public interface ICraftingSubMenu : IFxDelegateHandler
+    {
+    }
+
+    /// <summary>A view over RE::CraftingSubMenus::SmithingMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct SmithingMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<SmithingMenu>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private SmithingMenu(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public SmithingMenu() => address = 0;
+
+        internal static SmithingMenu FromAddress(nint address) => new SmithingMenu(address);
+
+        internal static SmithingMenu? OrNull(nint address) => address != 0 ? new SmithingMenu(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(SmithingMenu left, SmithingMenu right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(SmithingMenu left, SmithingMenu right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.CraftingSubMenu"/> it derives from, at the same address.</summary>
+        public static implicit operator CraftingSubMenus.CraftingSubMenu(SmithingMenu view) => CraftingSubMenus.CraftingSubMenu.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
+        public static implicit operator FxDelegateHandler(SmithingMenu view) => FxDelegateHandler.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(SmithingMenu other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is SmithingMenu other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::SmithingMenu::SmithingConfirmCallback. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct SmithingConfirmCallback : IMessageBoxCallback_, IEquatable<SmithingConfirmCallback>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private SmithingConfirmCallback(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public SmithingConfirmCallback() => address = 0;
+
+            internal static SmithingConfirmCallback FromAddress(nint address) => new SmithingConfirmCallback(address);
+
+            internal static SmithingConfirmCallback? OrNull(nint address) => address != 0 ? new SmithingConfirmCallback(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(SmithingConfirmCallback left, SmithingConfirmCallback right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(SmithingConfirmCallback left, SmithingConfirmCallback right) => left.address != right.address;
+
+            /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+            public static implicit operator IMessageBoxCallback(SmithingConfirmCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+            /// <inheritdoc/>
+            public bool Equals(SmithingConfirmCallback other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is SmithingConfirmCallback other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
+        /// <summary>
+        /// A view over RE::CraftingSubMenus::SmithingMenu::SmithingItemEntry. It stores only the address, so it is valid until the game frees the object.
+        /// Its members are extensions.
+        /// </summary>
+        public readonly partial struct SmithingItemEntry : IAddressable, IEquatable<SmithingItemEntry>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private SmithingItemEntry(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. Use CraftingSubMenus.SmithingMenu.SmithingItemEntry.New(), which allocates one on the game's heap.", error: true)]
+            public SmithingItemEntry() => address = 0;
+
+            internal static SmithingItemEntry FromAddress(nint address) => new SmithingItemEntry(address);
+
+            internal static SmithingItemEntry? OrNull(nint address) => address != 0 ? new SmithingItemEntry(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(SmithingItemEntry left, SmithingItemEntry right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(SmithingItemEntry left, SmithingItemEntry right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(SmithingItemEntry other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is SmithingItemEntry other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
     }
 
 }
@@ -5216,6 +7238,174 @@ namespace SkyrimForge.Game.MagicSystem
         kAbsorb = 1,
         kBreak = 2,
         kTotal = 3
+    }
+
+}
+
+namespace SkyrimForge.Game.MapCameraStates
+{
+    /// <summary>A view over RE::MapCameraStates::Exit. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct Exit : ITESCameraState, IEquatable<Exit>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private Exit(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public Exit() => address = 0;
+
+        internal static Exit FromAddress(nint address) => new Exit(address);
+
+        internal static Exit? OrNull(nint address) => address != 0 ? new Exit(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(Exit left, Exit right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(Exit left, Exit right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="TESCameraState"/> it derives from, at the same address.</summary>
+        public static implicit operator TESCameraState(Exit view) => TESCameraState.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(Exit other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is Exit other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::MapCameraStates::Transition. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct Transition : ITESCameraState, IEquatable<Transition>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private Transition(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public Transition() => address = 0;
+
+        internal static Transition FromAddress(nint address) => new Transition(address);
+
+        internal static Transition? OrNull(nint address) => address != 0 ? new Transition(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(Transition left, Transition right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(Transition left, Transition right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="TESCameraState"/> it derives from, at the same address.</summary>
+        public static implicit operator TESCameraState(Transition view) => TESCameraState.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(Transition other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is Transition other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over RE::MapCameraStates::World. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct World : ITESCameraState, IEquatable<World>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private World(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public World() => address = 0;
+
+        internal static World FromAddress(nint address) => new World(address);
+
+        internal static World? OrNull(nint address) => address != 0 ? new World(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(World left, World right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(World left, World right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="TESCameraState"/> it derives from, at the same address.</summary>
+        public static implicit operator TESCameraState(World view) => TESCameraState.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(World other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is World other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+
+        /// <summary>
+        /// A view over RE::MapCameraStates::World::MapData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial struct MapData : IAddressable, IEquatable<MapData>
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private MapData(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. Use MapCameraStates.World.MapData.New(), which allocates one on the game's heap.", error: true)]
+            public MapData() => address = 0;
+
+            internal static MapData FromAddress(nint address) => new MapData(address);
+
+            internal static MapData? OrNull(nint address) => address != 0 ? new MapData(address) : null;
+
+            /// <summary>Whether both views are over one address.</summary>
+            public static bool operator ==(MapData left, MapData right) => left.address == right.address;
+
+            /// <summary>Whether the views are over different addresses.</summary>
+            public static bool operator !=(MapData left, MapData right) => left.address != right.address;
+
+            /// <inheritdoc/>
+            public bool Equals(MapData other) => address == other.address;
+
+            /// <inheritdoc/>
+            public override bool Equals(object? obj) => obj is MapData other && address == other.address;
+
+            /// <inheritdoc/>
+            public override int GetHashCode() => address.GetHashCode();
+        }
+
     }
 
 }
@@ -5427,6 +7617,49 @@ namespace SkyrimForge.Game.SkyrimScript
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>
+    /// A view over RE::SkyrimScript::GiftMenuCallbackFunc. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct GiftMenuCallbackFunc : IGiftMenuScriptCallback_, IEquatable<GiftMenuCallbackFunc>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private GiftMenuCallbackFunc(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public GiftMenuCallbackFunc() => address = 0;
+
+        internal static GiftMenuCallbackFunc FromAddress(nint address) => new GiftMenuCallbackFunc(address);
+
+        internal static GiftMenuCallbackFunc? OrNull(nint address) => address != 0 ? new GiftMenuCallbackFunc(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(GiftMenuCallbackFunc left, GiftMenuCallbackFunc right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(GiftMenuCallbackFunc left, GiftMenuCallbackFunc right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="IGiftMenuScriptCallback"/> it derives from, at the same address.</summary>
+        public static implicit operator IGiftMenuScriptCallback(GiftMenuCallbackFunc view) => IGiftMenuScriptCallback.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(GiftMenuCallbackFunc other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is GiftMenuCallbackFunc other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
     /// <summary>A view over RE::SkyrimScript::HandlePolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
     public readonly partial struct HandlePolicy : BSScript.IObjectHandlePolicy_, IEquatable<HandlePolicy>
     {
@@ -5518,7 +7751,7 @@ namespace SkyrimForge.Game.SkyrimScript
     }
 
     /// <summary>A view over RE::SkyrimScript::ObjectBindPolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ObjectBindPolicy : IAddressable, IEquatable<ObjectBindPolicy>
+    public readonly partial struct ObjectBindPolicy : BSScript.IObjectBindPolicy, IEquatable<ObjectBindPolicy>
     {
         private readonly nint address;
 
@@ -5686,6 +7919,49 @@ namespace SkyrimForge.Game.SkyrimScript
         public override int GetHashCode() => address.GetHashCode();
     }
 
+    /// <summary>
+    /// A view over RE::SkyrimScript::ScriptMessageBoxCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial struct ScriptMessageBoxCallback : IMessageBoxCallback_, IEquatable<ScriptMessageBoxCallback>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ScriptMessageBoxCallback(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public ScriptMessageBoxCallback() => address = 0;
+
+        internal static ScriptMessageBoxCallback FromAddress(nint address) => new ScriptMessageBoxCallback(address);
+
+        internal static ScriptMessageBoxCallback? OrNull(nint address) => address != 0 ? new ScriptMessageBoxCallback(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(ScriptMessageBoxCallback left, ScriptMessageBoxCallback right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(ScriptMessageBoxCallback left, ScriptMessageBoxCallback right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
+        public static implicit operator IMessageBoxCallback(ScriptMessageBoxCallback view) => IMessageBoxCallback.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(ScriptMessageBoxCallback other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is ScriptMessageBoxCallback other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
     /// <summary>A view over RE::SkyrimScript::Store. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
     public readonly partial struct Store : BSScript.IStore_, IEquatable<Store>
     {
@@ -5732,6 +8008,60 @@ namespace SkyrimForge.Game.SkyrimScript
 
 }
 
+namespace SkyrimForge.Game.TESModelDB
+{
+    /// <summary>A view over RE::TESModelDB::TESQueuedHandles. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct TESQueuedHandles : IBSQueuedResourceCollectionBase, IEquatable<TESQueuedHandles>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private TESQueuedHandles(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public TESQueuedHandles() => address = 0;
+
+        internal static TESQueuedHandles FromAddress(nint address) => new TESQueuedHandles(address);
+
+        internal static TESQueuedHandles? OrNull(nint address) => address != 0 ? new TESQueuedHandles(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(TESQueuedHandles left, TESQueuedHandles right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(TESQueuedHandles left, TESQueuedHandles right) => left.address != right.address;
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSQueuedResourceCollectionBase"/> it derives from, at the same address.</summary>
+        public static implicit operator BSQueuedResourceCollectionBase(TESQueuedHandles view) => BSQueuedResourceCollectionBase.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="QueuedFile"/> it derives from, at the same address.</summary>
+        public static implicit operator QueuedFile(TESQueuedHandles view) => QueuedFile.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="IOTask"/> it derives from, at the same address.</summary>
+        public static implicit operator IOTask(TESQueuedHandles view) => IOTask.FromAddress(view.address);
+
+        /// <summary>Converts <paramref name="view"/> to the <see cref="BSTask"/> it derives from, at the same address.</summary>
+        public static implicit operator BSTask(TESQueuedHandles view) => BSTask.FromAddress(view.address);
+
+        /// <inheritdoc/>
+        public bool Equals(TESQueuedHandles other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is TESQueuedHandles other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+}
+
 namespace SkyrimForge.Game.W32
 {
     /// <summary>A view over REX::W32::CRITICAL_SECTION. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -5767,6 +8097,44 @@ namespace SkyrimForge.Game.W32
 
         /// <inheritdoc/>
         public override bool Equals(object? obj) => obj is CRITICAL_SECTION other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over REX::W32::D3DVECTOR. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct D3DVECTOR : IAddressable, IEquatable<D3DVECTOR>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private D3DVECTOR(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public D3DVECTOR() => address = 0;
+
+        internal static D3DVECTOR FromAddress(nint address) => new D3DVECTOR(address);
+
+        internal static D3DVECTOR? OrNull(nint address) => address != 0 ? new D3DVECTOR(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(D3DVECTOR left, D3DVECTOR right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(D3DVECTOR left, D3DVECTOR right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(D3DVECTOR other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is D3DVECTOR other && address == other.address;
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();
@@ -6755,6 +9123,82 @@ namespace SkyrimForge.Game.W32
 
         /// <inheritdoc/>
         public override bool Equals(object? obj) => obj is IDirectInputDevice8A other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over REX::W32::XINPUT_GAMEPAD. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct XINPUT_GAMEPAD : IAddressable, IEquatable<XINPUT_GAMEPAD>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private XINPUT_GAMEPAD(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public XINPUT_GAMEPAD() => address = 0;
+
+        internal static XINPUT_GAMEPAD FromAddress(nint address) => new XINPUT_GAMEPAD(address);
+
+        internal static XINPUT_GAMEPAD? OrNull(nint address) => address != 0 ? new XINPUT_GAMEPAD(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(XINPUT_GAMEPAD left, XINPUT_GAMEPAD right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(XINPUT_GAMEPAD left, XINPUT_GAMEPAD right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(XINPUT_GAMEPAD other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is XINPUT_GAMEPAD other && address == other.address;
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => address.GetHashCode();
+    }
+
+    /// <summary>A view over REX::W32::XINPUT_STATE. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial struct XINPUT_STATE : IAddressable, IEquatable<XINPUT_STATE>
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private XINPUT_STATE(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public XINPUT_STATE() => address = 0;
+
+        internal static XINPUT_STATE FromAddress(nint address) => new XINPUT_STATE(address);
+
+        internal static XINPUT_STATE? OrNull(nint address) => address != 0 ? new XINPUT_STATE(address) : null;
+
+        /// <summary>Whether both views are over one address.</summary>
+        public static bool operator ==(XINPUT_STATE left, XINPUT_STATE right) => left.address == right.address;
+
+        /// <summary>Whether the views are over different addresses.</summary>
+        public static bool operator !=(XINPUT_STATE left, XINPUT_STATE right) => left.address != right.address;
+
+        /// <inheritdoc/>
+        public bool Equals(XINPUT_STATE other) => address == other.address;
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => obj is XINPUT_STATE other && address == other.address;
 
         /// <inheritdoc/>
         public override int GetHashCode() => address.GetHashCode();

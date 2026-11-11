@@ -10,7 +10,7 @@ public static class CraftingMenuBindings
     extension(CraftingMenu self)
     {
         public CraftingSubMenus.CraftingSubMenu? GetCraftingSubMenu() => CraftingSubMenus.CraftingSubMenu.OrNull(NativeBindings.SF_CraftingMenu_GetCraftingSubMenu(self.Address));
-        public void SetCraftingSubMenu(CraftingSubMenus.CraftingSubMenu craftingSubMenu) => NativeBindings.SF_CraftingMenu_SetCraftingSubMenu(self.Address, craftingSubMenu.Address);
+        public void SetCraftingSubMenu<TCraftingSubMenu>(TCraftingSubMenu craftingSubMenu) where TCraftingSubMenu : CraftingSubMenus.ICraftingSubMenu => NativeBindings.SF_CraftingMenu_SetCraftingSubMenu(self.Address, craftingSubMenu.Address);
     }
 
     extension(CraftingMenu)

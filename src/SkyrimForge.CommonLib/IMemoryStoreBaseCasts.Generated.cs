@@ -8,6 +8,9 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_IMemoryStoreBaseCast_AbstractHeap(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IMemoryStoreBaseCast_BSSmallBlockAllocator(nint self);
 
     [LibraryImport(library)]
@@ -20,7 +23,16 @@ internal static partial class NativeBindings
     internal static partial nint SF_IMemoryStoreBaseCast_IMemoryStore(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_IMemoryStoreBaseCast_MemoryHeap(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IMemoryStoreBaseCast_ScrapHeap(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMemoryStoreBaseCast_ZeroOverheadHeap(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMemoryStoreBaseCast_bhkThreadMemorySource(nint self);
 }
 
 /// <summary>
@@ -33,25 +45,58 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class IMemoryStoreBaseCasts
 {
+    extension(AbstractHeap self)
+    {
+        public MemoryHeap? AsMemoryHeap() => MemoryHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_MemoryHeap(self.Address));
+    }
+
+    extension(IMemoryHeap self)
+    {
+        public AbstractHeap? AsAbstractHeap() => AbstractHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_AbstractHeap(self.Address));
+        public MemoryHeap? AsMemoryHeap() => MemoryHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_MemoryHeap(self.Address));
+        public ZeroOverheadHeap? AsZeroOverheadHeap() => ZeroOverheadHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_ZeroOverheadHeap(self.Address));
+        public bhkThreadMemorySource? AsbhkThreadMemorySource() => bhkThreadMemorySource.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_bhkThreadMemorySource(self.Address));
+    }
+
     extension(IMemoryStore self)
     {
+        public AbstractHeap? AsAbstractHeap() => AbstractHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_AbstractHeap(self.Address));
         public BSSmallBlockAllocator? AsBSSmallBlockAllocator() => BSSmallBlockAllocator.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_BSSmallBlockAllocator(self.Address));
         public IMemoryHeap? AsIMemoryHeap() => IMemoryHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_IMemoryHeap(self.Address));
+        public MemoryHeap? AsMemoryHeap() => MemoryHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_MemoryHeap(self.Address));
         public ScrapHeap? AsScrapHeap() => ScrapHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_ScrapHeap(self.Address));
+        public ZeroOverheadHeap? AsZeroOverheadHeap() => ZeroOverheadHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_ZeroOverheadHeap(self.Address));
+        public bhkThreadMemorySource? AsbhkThreadMemorySource() => bhkThreadMemorySource.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_bhkThreadMemorySource(self.Address));
     }
 
     extension(IMemoryStoreBase self)
     {
+        public AbstractHeap? AsAbstractHeap() => AbstractHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_AbstractHeap(self.Address));
         public BSSmallBlockAllocator? AsBSSmallBlockAllocator() => BSSmallBlockAllocator.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_BSSmallBlockAllocator(self.Address));
         public SkyrimForge.Game.CompactingStore.Store? AsCompactingStoreStore() => SkyrimForge.Game.CompactingStore.Store.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_CompactingStore__Store(self.Address));
         public IMemoryHeap? AsIMemoryHeap() => IMemoryHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_IMemoryHeap(self.Address));
         public IMemoryStore? AsIMemoryStore() => IMemoryStore.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_IMemoryStore(self.Address));
+        public MemoryHeap? AsMemoryHeap() => MemoryHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_MemoryHeap(self.Address));
         public ScrapHeap? AsScrapHeap() => ScrapHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_ScrapHeap(self.Address));
+        public ZeroOverheadHeap? AsZeroOverheadHeap() => ZeroOverheadHeap.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_ZeroOverheadHeap(self.Address));
+        public bhkThreadMemorySource? AsbhkThreadMemorySource() => bhkThreadMemorySource.OrNull(NativeBindings.SF_IMemoryStoreBaseCast_bhkThreadMemorySource(self.Address));
     }
 
     extension<T>(T self) where T : IMemoryStoreBase_
     {
         public IMemoryStoreBase AsIMemoryStoreBase() => IMemoryStoreBase.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IAbstractHeap, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class AbstractHeapCasts
+{
+    extension<T>(T self) where T : IAbstractHeap
+    {
+        public AbstractHeap AsAbstractHeap() => AbstractHeap.FromAddress(self.Address);
     }
 }
 

@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class CraftingSubMenus__CraftingSubMenuBindings
 {
-    extension(CraftingSubMenus.CraftingSubMenu self)
+    extension<T>(T self) where T : CraftingSubMenus.ICraftingSubMenu
     {
         public GFxValue AdditionalDescription => GFxValue.FromAddress(NativeBindings.SF_CraftingSubMenus__CraftingSubMenu_AdditionalDescription_Get(self.Address));
         public BottomBar? BottomBar { get => BottomBar.OrNull(NativeBindings.SF_CraftingSubMenus__CraftingSubMenu_BottomBar_Get(self.Address)); set => NativeBindings.SF_CraftingSubMenus__CraftingSubMenu_BottomBar_Set(self.Address, value?.Address ?? 0); }

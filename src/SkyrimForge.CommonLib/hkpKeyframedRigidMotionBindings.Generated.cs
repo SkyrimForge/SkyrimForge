@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpKeyframedRigidMotionBindings
 {
-    extension(hkpKeyframedRigidMotion self)
+    extension<T>(T self) where T : IhkpKeyframedRigidMotion
     {
         public void SetStepPosition(float position, float timestep) => NativeBindings.SF_hkpKeyframedRigidMotion_SetStepPosition(self.Address, position, timestep);
         public void SetStoredMotion(hkpMaxSizeMotion savedMotion) => NativeBindings.SF_hkpKeyframedRigidMotion_SetStoredMotion(self.Address, savedMotion.Address);

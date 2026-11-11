@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class NiSkinInstanceBindings
 {
-    extension(NiSkinInstance self)
+    extension<T>(T self) where T : INiSkinInstance
     {
         public uint AllocatedSize { get => NativeBindings.SF_NiSkinInstance_AllocatedSize_Get(self.Address); set => NativeBindings.SF_NiSkinInstance_AllocatedSize_Set(self.Address, value); }
         public nint BoneMatrices => NativeBindings.SF_NiSkinInstance_BoneMatrices_Get(self.Address);

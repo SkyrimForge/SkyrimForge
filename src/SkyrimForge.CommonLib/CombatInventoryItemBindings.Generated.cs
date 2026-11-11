@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class CombatInventoryItemBindings
 {
-    extension(CombatInventoryItem self)
+    extension<T>(T self) where T : ICombatInventoryItem
     {
         public float CalculateScore(CombatController controller) => NativeBindings.SF_CombatInventoryItem_CalculateScore(self.Address, controller.Address);
         public bool CheckBusy(CombatController controller) => NativeBindings.SF_CombatInventoryItem_CheckBusy(self.Address, controller.Address);

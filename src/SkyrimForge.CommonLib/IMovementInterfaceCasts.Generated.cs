@@ -14,6 +14,21 @@ internal static partial class NativeBindings
     internal static partial nint SF_IMovementInterfaceCast_Character(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementDirectControl(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementMessageInterface(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementMotionDrivenControl(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementPlannerDirectControl(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementSelectIdle(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IMovementInterfaceCast_IMovementState(nint self);
 
     [LibraryImport(library)]
@@ -40,10 +55,24 @@ public static class IMovementInterfaceCasts
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_IMovementInterfaceCast_PlayerCharacter(self.Address));
     }
 
+    extension(IMovementDirectControl self)
+    {
+        public IMovementMessageInterface? AsIMovementMessageInterface() => IMovementMessageInterface.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMessageInterface(self.Address));
+        public IMovementMotionDrivenControl? AsIMovementMotionDrivenControl() => IMovementMotionDrivenControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMotionDrivenControl(self.Address));
+        public IMovementPlannerDirectControl? AsIMovementPlannerDirectControl() => IMovementPlannerDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementPlannerDirectControl(self.Address));
+        public IMovementSelectIdle? AsIMovementSelectIdle() => IMovementSelectIdle.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSelectIdle(self.Address));
+        public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
+    }
+
     extension(IMovementInterface self)
     {
         public Actor? AsActor() => Actor.OrNull(NativeBindings.SF_IMovementInterfaceCast_Actor(self.Address));
         public Character? AsCharacter() => Character.OrNull(NativeBindings.SF_IMovementInterfaceCast_Character(self.Address));
+        public IMovementDirectControl? AsIMovementDirectControl() => IMovementDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementDirectControl(self.Address));
+        public IMovementMessageInterface? AsIMovementMessageInterface() => IMovementMessageInterface.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMessageInterface(self.Address));
+        public IMovementMotionDrivenControl? AsIMovementMotionDrivenControl() => IMovementMotionDrivenControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMotionDrivenControl(self.Address));
+        public IMovementPlannerDirectControl? AsIMovementPlannerDirectControl() => IMovementPlannerDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementPlannerDirectControl(self.Address));
+        public IMovementSelectIdle? AsIMovementSelectIdle() => IMovementSelectIdle.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSelectIdle(self.Address));
         public IMovementState? AsIMovementState() => IMovementState.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementState(self.Address));
         public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_IMovementInterfaceCast_PlayerCharacter(self.Address));
@@ -52,6 +81,42 @@ public static class IMovementInterfaceCasts
     extension<T>(T self) where T : IMovementInterface_
     {
         public IMovementInterface AsIMovementInterface() => IMovementInterface.FromAddress(self.Address);
+    }
+
+    extension(IMovementMessageInterface self)
+    {
+        public IMovementDirectControl? AsIMovementDirectControl() => IMovementDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementDirectControl(self.Address));
+        public IMovementMotionDrivenControl? AsIMovementMotionDrivenControl() => IMovementMotionDrivenControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMotionDrivenControl(self.Address));
+        public IMovementPlannerDirectControl? AsIMovementPlannerDirectControl() => IMovementPlannerDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementPlannerDirectControl(self.Address));
+        public IMovementSelectIdle? AsIMovementSelectIdle() => IMovementSelectIdle.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSelectIdle(self.Address));
+        public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
+    }
+
+    extension(IMovementMotionDrivenControl self)
+    {
+        public IMovementDirectControl? AsIMovementDirectControl() => IMovementDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementDirectControl(self.Address));
+        public IMovementMessageInterface? AsIMovementMessageInterface() => IMovementMessageInterface.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMessageInterface(self.Address));
+        public IMovementPlannerDirectControl? AsIMovementPlannerDirectControl() => IMovementPlannerDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementPlannerDirectControl(self.Address));
+        public IMovementSelectIdle? AsIMovementSelectIdle() => IMovementSelectIdle.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSelectIdle(self.Address));
+        public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
+    }
+
+    extension(IMovementPlannerDirectControl self)
+    {
+        public IMovementDirectControl? AsIMovementDirectControl() => IMovementDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementDirectControl(self.Address));
+        public IMovementMessageInterface? AsIMovementMessageInterface() => IMovementMessageInterface.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMessageInterface(self.Address));
+        public IMovementMotionDrivenControl? AsIMovementMotionDrivenControl() => IMovementMotionDrivenControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMotionDrivenControl(self.Address));
+        public IMovementSelectIdle? AsIMovementSelectIdle() => IMovementSelectIdle.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSelectIdle(self.Address));
+        public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
+    }
+
+    extension(IMovementSelectIdle self)
+    {
+        public IMovementDirectControl? AsIMovementDirectControl() => IMovementDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementDirectControl(self.Address));
+        public IMovementMessageInterface? AsIMovementMessageInterface() => IMovementMessageInterface.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMessageInterface(self.Address));
+        public IMovementMotionDrivenControl? AsIMovementMotionDrivenControl() => IMovementMotionDrivenControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMotionDrivenControl(self.Address));
+        public IMovementPlannerDirectControl? AsIMovementPlannerDirectControl() => IMovementPlannerDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementPlannerDirectControl(self.Address));
+        public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
     }
 
     extension(IMovementState self)

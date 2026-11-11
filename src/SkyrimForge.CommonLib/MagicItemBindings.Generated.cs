@@ -57,7 +57,7 @@ public static class MagicItemBindings
         public QueuedFile? PreloadedItem => QueuedFile.OrNull(NativeBindings.SF_MagicItem_PreloadedItem_Get(self.Address));
         public void SetCastingType(MagicSystem.CastingType type) => NativeBindings.SF_MagicItem_SetCastingType(self.Address, type);
         public void SetDelivery(MagicSystem.Delivery delivery) => NativeBindings.SF_MagicItem_SetDelivery(self.Address, delivery);
-        public void Traverse(MagicItemTraversalFunctor visitor) => NativeBindings.SF_MagicItem_Traverse(self.Address, visitor.Address);
+        public void Traverse<TMagicItemTraversalFunctor>(TMagicItemTraversalFunctor visitor) where TMagicItemTraversalFunctor : IMagicItemTraversalFunctor => NativeBindings.SF_MagicItem_Traverse(self.Address, visitor.Address);
         public bool UsesResourceOnRelease(MagicSystem.CastingSource castingSource) => NativeBindings.SF_MagicItem_UsesResourceOnRelease(self.Address, castingSource);
         public bool UsesResourceWhileCasting(MagicSystem.CastingSource castingSource) => NativeBindings.SF_MagicItem_UsesResourceWhileCasting(self.Address, castingSource);
         public bool UsesResourceWhileCharging(MagicSystem.CastingSource castingSource) => NativeBindings.SF_MagicItem_UsesResourceWhileCharging(self.Address, castingSource);

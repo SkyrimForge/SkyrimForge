@@ -103,7 +103,7 @@ public static class GlobalFunctions
         public static NiAVObject? FindCollidableObject<ThkpCollidable>(ThkpCollidable linkedCollidable) where ThkpCollidable : IhkpCollidable => NiAVObject.OrNull(NativeBindings.SF_TESHavokUtilities_FindCollidableObject(linkedCollidable.Address));
         public static ObjectReference? FindCollidableRef<ThkpCollidable>(ThkpCollidable linkedCollidable) where ThkpCollidable : IhkpCollidable => ObjectReference.OrNull(NativeBindings.SF_TESHavokUtilities_FindCollidableRef(linkedCollidable.Address));
         public static float GetDamageForImpact(float mass, float speed) => NativeBindings.SF_TESHavokUtilities_GetDamageForImpact(mass, speed);
-        public static float ScaleGameplayImpulseForce(float inputForce, bhkRigidBody body, bool factorMass) => NativeBindings.SF_TESHavokUtilities_ScaleGameplayImpulseForce(inputForce, body.Address, factorMass);
+        public static float ScaleGameplayImpulseForce<TbhkRigidBody>(float inputForce, TbhkRigidBody body, bool factorMass) where TbhkRigidBody : IbhkRigidBody => NativeBindings.SF_TESHavokUtilities_ScaleGameplayImpulseForce(inputForce, body.Address, factorMass);
     }
 
     /// <summary>The free functions CommonLib declares in RE::UIMessageDataFactory.</summary>

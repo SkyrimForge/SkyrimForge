@@ -17,7 +17,25 @@ internal static partial class NativeBindings
     internal static partial nint SF_PlayerInputHandlerCast_AutoMoveHandler(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_BleedoutCameraState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_DragonCameraState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_DragonRidingHandler(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_FirstPersonState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_FreeCameraState(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_PlayerInputHandlerCast_HeldStateHandler(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_HorseCameraState(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_PlayerInputHandlerCast_JumpHandler(nint self);
@@ -44,10 +62,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_PlayerInputHandlerCast_SprintHandler(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_TeleportHandler(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_ThirdPersonState(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_PlayerInputHandlerCast_TogglePOVHandler(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_PlayerInputHandlerCast_ToggleRunHandler(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerInputHandlerCast_VrSwimHandler(nint self);
 }
 
 /// <summary>
@@ -66,7 +93,9 @@ public static class PlayerInputHandlerCasts
         public AttackBlockHandler? AsAttackBlockHandler() => AttackBlockHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_AttackBlockHandler(self.Address));
         public RunHandler? AsRunHandler() => RunHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_RunHandler(self.Address));
         public SprintHandler? AsSprintHandler() => SprintHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_SprintHandler(self.Address));
+        public TeleportHandler? AsTeleportHandler() => TeleportHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_TeleportHandler(self.Address));
         public TogglePOVHandler? AsTogglePOVHandler() => TogglePOVHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_TogglePOVHandler(self.Address));
+        public VrSwimHandler? AsVrSwimHandler() => VrSwimHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_VrSwimHandler(self.Address));
     }
 
     extension(PlayerInputHandler self)
@@ -74,7 +103,13 @@ public static class PlayerInputHandlerCasts
         public ActivateHandler? AsActivateHandler() => ActivateHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_ActivateHandler(self.Address));
         public AttackBlockHandler? AsAttackBlockHandler() => AttackBlockHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_AttackBlockHandler(self.Address));
         public AutoMoveHandler? AsAutoMoveHandler() => AutoMoveHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_AutoMoveHandler(self.Address));
+        public BleedoutCameraState? AsBleedoutCameraState() => BleedoutCameraState.OrNull(NativeBindings.SF_PlayerInputHandlerCast_BleedoutCameraState(self.Address));
+        public DragonCameraState? AsDragonCameraState() => DragonCameraState.OrNull(NativeBindings.SF_PlayerInputHandlerCast_DragonCameraState(self.Address));
+        public DragonRidingHandler? AsDragonRidingHandler() => DragonRidingHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_DragonRidingHandler(self.Address));
+        public FirstPersonState? AsFirstPersonState() => FirstPersonState.OrNull(NativeBindings.SF_PlayerInputHandlerCast_FirstPersonState(self.Address));
+        public FreeCameraState? AsFreeCameraState() => FreeCameraState.OrNull(NativeBindings.SF_PlayerInputHandlerCast_FreeCameraState(self.Address));
         public HeldStateHandler? AsHeldStateHandler() => HeldStateHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_HeldStateHandler(self.Address));
+        public HorseCameraState? AsHorseCameraState() => HorseCameraState.OrNull(NativeBindings.SF_PlayerInputHandlerCast_HorseCameraState(self.Address));
         public JumpHandler? AsJumpHandler() => JumpHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_JumpHandler(self.Address));
         public LookHandler? AsLookHandler() => LookHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_LookHandler(self.Address));
         public MovementHandler? AsMovementHandler() => MovementHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_MovementHandler(self.Address));
@@ -83,8 +118,11 @@ public static class PlayerInputHandlerCasts
         public ShoutHandler? AsShoutHandler() => ShoutHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_ShoutHandler(self.Address));
         public SneakHandler? AsSneakHandler() => SneakHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_SneakHandler(self.Address));
         public SprintHandler? AsSprintHandler() => SprintHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_SprintHandler(self.Address));
+        public TeleportHandler? AsTeleportHandler() => TeleportHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_TeleportHandler(self.Address));
+        public ThirdPersonState? AsThirdPersonState() => ThirdPersonState.OrNull(NativeBindings.SF_PlayerInputHandlerCast_ThirdPersonState(self.Address));
         public TogglePOVHandler? AsTogglePOVHandler() => TogglePOVHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_TogglePOVHandler(self.Address));
         public ToggleRunHandler? AsToggleRunHandler() => ToggleRunHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_ToggleRunHandler(self.Address));
+        public VrSwimHandler? AsVrSwimHandler() => VrSwimHandler.OrNull(NativeBindings.SF_PlayerInputHandlerCast_VrSwimHandler(self.Address));
     }
 
     extension<T>(T self) where T : IPlayerInputHandler
@@ -102,5 +140,17 @@ public static class HeldStateHandlerCasts
     extension<T>(T self) where T : IHeldStateHandler
     {
         public HeldStateHandler AsHeldStateHandler() => HeldStateHandler.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IThirdPersonState, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class ThirdPersonStateCasts
+{
+    extension<T>(T self) where T : IThirdPersonState
+    {
+        public ThirdPersonState AsThirdPersonState() => ThirdPersonState.FromAddress(self.Address);
     }
 }

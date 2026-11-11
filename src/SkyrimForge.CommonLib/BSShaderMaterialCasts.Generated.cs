@@ -8,6 +8,51 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSEffectShaderMaterial(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterial(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialBase(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialEnvmap(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialEye(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialFacegen(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialFacegenTint(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialGlowmap(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialHairTint(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialLODLandscape(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialLandscape(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialMultiLayerParallax(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialParallax(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialParallaxOcc(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShaderMaterialCast_BSLightingShaderMaterialSnow(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSShaderMaterialCast_BSWaterShaderMaterial(nint self);
 }
 
@@ -21,13 +66,57 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BSShaderMaterialCasts
 {
+    extension(BSLightingShaderMaterialBase self)
+    {
+        public BSLightingShaderMaterial? AsBSLightingShaderMaterial() => BSLightingShaderMaterial.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterial(self.Address));
+        public BSLightingShaderMaterialEnvmap? AsBSLightingShaderMaterialEnvmap() => BSLightingShaderMaterialEnvmap.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialEnvmap(self.Address));
+        public BSLightingShaderMaterialEye? AsBSLightingShaderMaterialEye() => BSLightingShaderMaterialEye.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialEye(self.Address));
+        public BSLightingShaderMaterialFacegen? AsBSLightingShaderMaterialFacegen() => BSLightingShaderMaterialFacegen.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialFacegen(self.Address));
+        public BSLightingShaderMaterialFacegenTint? AsBSLightingShaderMaterialFacegenTint() => BSLightingShaderMaterialFacegenTint.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialFacegenTint(self.Address));
+        public BSLightingShaderMaterialGlowmap? AsBSLightingShaderMaterialGlowmap() => BSLightingShaderMaterialGlowmap.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialGlowmap(self.Address));
+        public BSLightingShaderMaterialHairTint? AsBSLightingShaderMaterialHairTint() => BSLightingShaderMaterialHairTint.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialHairTint(self.Address));
+        public BSLightingShaderMaterialLODLandscape? AsBSLightingShaderMaterialLODLandscape() => BSLightingShaderMaterialLODLandscape.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialLODLandscape(self.Address));
+        public BSLightingShaderMaterialLandscape? AsBSLightingShaderMaterialLandscape() => BSLightingShaderMaterialLandscape.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialLandscape(self.Address));
+        public BSLightingShaderMaterialMultiLayerParallax? AsBSLightingShaderMaterialMultiLayerParallax() => BSLightingShaderMaterialMultiLayerParallax.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialMultiLayerParallax(self.Address));
+        public BSLightingShaderMaterialParallax? AsBSLightingShaderMaterialParallax() => BSLightingShaderMaterialParallax.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialParallax(self.Address));
+        public BSLightingShaderMaterialParallaxOcc? AsBSLightingShaderMaterialParallaxOcc() => BSLightingShaderMaterialParallaxOcc.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialParallaxOcc(self.Address));
+        public BSLightingShaderMaterialSnow? AsBSLightingShaderMaterialSnow() => BSLightingShaderMaterialSnow.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialSnow(self.Address));
+    }
+
     extension(BSShaderMaterial self)
     {
+        public BSEffectShaderMaterial? AsBSEffectShaderMaterial() => BSEffectShaderMaterial.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSEffectShaderMaterial(self.Address));
+        public BSLightingShaderMaterial? AsBSLightingShaderMaterial() => BSLightingShaderMaterial.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterial(self.Address));
+        public BSLightingShaderMaterialBase? AsBSLightingShaderMaterialBase() => BSLightingShaderMaterialBase.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialBase(self.Address));
+        public BSLightingShaderMaterialEnvmap? AsBSLightingShaderMaterialEnvmap() => BSLightingShaderMaterialEnvmap.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialEnvmap(self.Address));
+        public BSLightingShaderMaterialEye? AsBSLightingShaderMaterialEye() => BSLightingShaderMaterialEye.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialEye(self.Address));
+        public BSLightingShaderMaterialFacegen? AsBSLightingShaderMaterialFacegen() => BSLightingShaderMaterialFacegen.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialFacegen(self.Address));
+        public BSLightingShaderMaterialFacegenTint? AsBSLightingShaderMaterialFacegenTint() => BSLightingShaderMaterialFacegenTint.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialFacegenTint(self.Address));
+        public BSLightingShaderMaterialGlowmap? AsBSLightingShaderMaterialGlowmap() => BSLightingShaderMaterialGlowmap.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialGlowmap(self.Address));
+        public BSLightingShaderMaterialHairTint? AsBSLightingShaderMaterialHairTint() => BSLightingShaderMaterialHairTint.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialHairTint(self.Address));
+        public BSLightingShaderMaterialLODLandscape? AsBSLightingShaderMaterialLODLandscape() => BSLightingShaderMaterialLODLandscape.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialLODLandscape(self.Address));
+        public BSLightingShaderMaterialLandscape? AsBSLightingShaderMaterialLandscape() => BSLightingShaderMaterialLandscape.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialLandscape(self.Address));
+        public BSLightingShaderMaterialMultiLayerParallax? AsBSLightingShaderMaterialMultiLayerParallax() => BSLightingShaderMaterialMultiLayerParallax.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialMultiLayerParallax(self.Address));
+        public BSLightingShaderMaterialParallax? AsBSLightingShaderMaterialParallax() => BSLightingShaderMaterialParallax.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialParallax(self.Address));
+        public BSLightingShaderMaterialParallaxOcc? AsBSLightingShaderMaterialParallaxOcc() => BSLightingShaderMaterialParallaxOcc.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialParallaxOcc(self.Address));
+        public BSLightingShaderMaterialSnow? AsBSLightingShaderMaterialSnow() => BSLightingShaderMaterialSnow.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSLightingShaderMaterialSnow(self.Address));
         public BSWaterShaderMaterial? AsBSWaterShaderMaterial() => BSWaterShaderMaterial.OrNull(NativeBindings.SF_BSShaderMaterialCast_BSWaterShaderMaterial(self.Address));
     }
 
     extension<T>(T self) where T : IBSShaderMaterial
     {
         public BSShaderMaterial AsBSShaderMaterial() => BSShaderMaterial.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IBSLightingShaderMaterialBase, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSLightingShaderMaterialBaseCasts
+{
+    extension<T>(T self) where T : IBSLightingShaderMaterialBase
+    {
+        public BSLightingShaderMaterialBase AsBSLightingShaderMaterialBase() => BSLightingShaderMaterialBase.FromAddress(self.Address);
     }
 }

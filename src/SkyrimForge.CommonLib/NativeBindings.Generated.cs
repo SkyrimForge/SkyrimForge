@@ -691,6 +691,145 @@ internal static partial class NativeBindings
     internal static partial void SF_AMMO_DATA_Projectile_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_AbstractHeap_AllowDecommits_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_AllowDecommits_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_AbstractHeap_BlockHead_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_BlockHead_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_BlockMemAllocated_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_BlockMemAllocated_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_AbstractHeap_BlockTail_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_BlockTail_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_CleanExtraPages(nint self, nint memory, ulong currentSize, ulong freeBytes);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_CommitPages(nint self, nint a0, ulong a1);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_CreateMorePages(nint self, nint memory, ulong currentSize, ulong requestedBytes);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_AbstractHeap_CriticalSection_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_CurrentSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_CurrentSize_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_DecommitPages(nint self, nint block);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_AbstractHeap_DoHeapAllocation(nint self, ulong size, ulong initialSize);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_DoHeapFree(nint self, nint ptr);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_InitialSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_InitialSize_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_AbstractHeap_LargeFreeTrees(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_AbstractHeap_LargeFreeTrees_Set(nint self, int index, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_MemAllocatedHigh_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_MemAllocatedHigh_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_MemAllocated_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_MemAllocated_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_MemHeapSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_MemHeapSize_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_AbstractHeap_MemHeap_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_MinFreeBlockSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_MinFreeBlockSize_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_AbstractHeap_Name_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_AbstractHeap_NumBlocks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_NumBlocks_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_AbstractHeap_NumFreeBlocks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_NumFreeBlocks_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_AbstractHeap_PageSizeFlag_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_PageSizeFlag_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_AbstractHeap_PageSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_PageSize_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_AbstractHeap_SmallFreeLists(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_AbstractHeap_SmallFreeLists_Set(nint self, int index, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_AbstractHeap_SupportsSwapping_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_SupportsSwapping_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_AbstractHeap_WastedMemory_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AbstractHeap_WastedMemory_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
     internal static partial float SF_AccumulatingValueModifierEffect_AccumulatedMagnitude_Get(nint self);
 
     [LibraryImport(library)]
@@ -1089,6 +1228,49 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_ActorEquipManager_UnequipObject(nint self, nint actor, nint @object, nint extraData, uint count, nint slot, [MarshalAs(UnmanagedType.U1)] bool queueEquip, [MarshalAs(UnmanagedType.U1)] bool forceEquip, [MarshalAs(UnmanagedType.U1)] bool playSounds, [MarshalAs(UnmanagedType.U1)] bool applyNow, nint slotToReplace);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ActorKnowledge_DetectionQueuedTimeStamp_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ActorKnowledge_DetectionState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_ActorKnowledge_FactionFightReaction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ActorKnowledge_FactionFightReaction_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_ActorKnowledge_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ActorKnowledge_Flags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_ActorKnowledge_Listeners(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ActorKnowledge_Listeners_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ActorKnowledge_Listeners_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ActorKnowledge_Owner_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ActorKnowledge_Owner_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ActorKnowledge_ShouldAttackTargetTimeStamp_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ActorKnowledge_Target_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ActorKnowledge_Target_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ActorMagicCaster_Actor_Get(nint self);
@@ -2868,6 +3050,12 @@ internal static partial class NativeBindings
     internal static partial void SF_Actor__ACTOR_RUNTIME_DATA_VoiceTimer_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_AddCallbackVisitor_Handler_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AddCallbackVisitor_Handler_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial void SF_AddCellGrassTask_CreateGrassLoadTaskForCell(nint cell);
 
     [LibraryImport(library)]
@@ -3114,6 +3302,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_AttackData_StrikeAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_AutoVanityState_AutoVanityRot_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AutoVanityState_AutoVanityRot_Set(nint self, float value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BGSAbilityPerkEntry_Ability_Get(nint self);
@@ -5317,6 +5511,131 @@ internal static partial class NativeBindings
     internal static partial nint SF_BGSMovementType_MovementTypeData_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial float SF_BGSMusicPaletteTrack_Duration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicPaletteTrack_Duration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BGSMusicPaletteTrack_FadeOutTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicPaletteTrack_FadeOutTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BGSMusicPaletteTrack_Layers(nint self, int index, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_BGSMusicPaletteTrack_PauseTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicPaletteTrack_PauseTime_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_BGSMusicPaletteTrack_PlayTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicPaletteTrack_PlayTime_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BGSMusicPaletteTrack_PlayingIndexes(nint self, ref int buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BGSMusicPaletteTrack_PlayingIndexes_Set(nint self, int index, int value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BGSMusicSilenceTrack_Duration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSilenceTrack_Duration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_BGSMusicSilenceTrack_PauseTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSilenceTrack_PauseTime_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_BGSMusicSilenceTrack_PlayTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSilenceTrack_PlayTime_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BGSMusicSingleTrack_CuePoints(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack_CuePoints_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BGSMusicSingleTrack_CuePoints_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack_CuePoints_PushBack(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSMusicSingleTrack_FinaleHandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSMusicSingleTrack_FinaleID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BGSMusicSingleTrack_LastKnownPlaybackPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack_LastKnownPlaybackPosition_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSMusicSingleTrack_LoopData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack_LoopData_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BGSMusicSingleTrack_LoopsRemaining_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack_LoopsRemaining_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BGSMusicSingleTrack_NextCuePoint_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack_NextCuePoint_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSMusicSingleTrack_TrackHandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSMusicSingleTrack_TrackID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack__LoopData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BGSMusicSingleTrack__LoopData_LoopBegin_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack__LoopData_LoopBegin_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BGSMusicSingleTrack__LoopData_LoopCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack__LoopData_LoopCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BGSMusicSingleTrack__LoopData_LoopEnd_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSMusicSingleTrack__LoopData_LoopEnd_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSMusicSingleTrack__LoopData_New();
+
+    [LibraryImport(library)]
     internal static partial void SF_BGSMusicTrackFormWrapper_DoClearDucking(nint self);
 
     [LibraryImport(library)]
@@ -5599,6 +5918,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BGSPickupPutdownSounds_PutdownSound_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSProcedureTreeConditionalItem_Conditions_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_BGSProjectileData_ActiveSoundLoop_Get(nint self);
@@ -8080,6 +8402,38 @@ internal static partial class NativeBindings
     internal static partial void SF_BGSWaterCollisionManager__bhkPlaceableWater_UsageCount_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BGSWaterCollisionManager__bhkWaterfall_AddOverlappingCollidable(nint self, nint collidable);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSWaterCollisionManager__bhkWaterfall_GetTransform(nint self, nint outTransform);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BGSWaterCollisionManager__bhkWaterfall_IsActive(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSWaterCollisionManager__bhkWaterfall_RemoveOverlappingCollidable(nint self, nint collidable);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSWaterCollisionManager__bhkWaterfall_Update(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSWaterCollisionManager__bhkWaterfall_UpdateI_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSWaterCollisionManager__bshkAutoWater_GetTransform(nint self, nint outTransform);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BGSWaterCollisionManager__bshkAutoWater_IsActive(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSWaterCollisionManager__bshkAutoWater_Update(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSWaterCollisionManager__bshkAutoWater_UpdateI_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_BGSWorldLocation_Delete(nint self);
 
     [LibraryImport(library)]
@@ -8321,6 +8675,72 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSAnimationUpdateData_UpdateFunctor_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSArchiveHeader_ArchiveType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_ArchiveType_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSArchiveHeader_Directories_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_Directories_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSArchiveHeader_DirectoryNamesLength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_DirectoryNamesLength_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSArchiveHeader_FileNamesLength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_FileNamesLength_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSArchiveHeader_Files_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_Files_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSArchiveHeader_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSArchiveHeader_HeaderSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_HeaderSize_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSArchiveHeader_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSArchiveHeader_Tag_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_Tag_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSArchiveHeader_Version_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader_Version_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSArchiveHeader__ArchiveFlag_Flag_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSArchiveHeader__ArchiveFlag_Flag_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSArchive_New();
 
     [LibraryImport(library)]
     internal static partial uint SF_BSAttachTechniques__AttachTechniqueInput_AttachPoint_Get(nint self);
@@ -8775,6 +9195,15 @@ internal static partial class NativeBindings
     internal static partial void SF_BSBatchRenderer__PersistentPassList_Tail_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial int SF_BSBloodSplatterShaderProperty_BloodTextures(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSBloodSplatterShaderProperty_TextureClampMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSBloodSplatterShaderProperty_TextureClampMode_Set(nint self, int value);
+
+    [LibraryImport(library)]
     internal static partial NiPoint3 SF_BSBound_Center_Get(nint self);
 
     [LibraryImport(library)]
@@ -9178,6 +9607,54 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSCurrent__ActionArray_New();
 
     [LibraryImport(library)]
+    internal static partial float SF_BSCyclicBlendTransitionGenerator_BlendParameter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCyclicBlendTransitionGenerator_BlendParameter_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCyclicBlendTransitionGenerator_BlendingTransitionEffect_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCyclicBlendTransitionGenerator_BlendingTransitionEffect_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCyclicBlendTransitionGenerator_ClonedGenerator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCyclicBlendTransitionGenerator_ClonedGenerator_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSCyclicBlendTransitionGenerator_CrossBlendEventId_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCyclicBlendTransitionGenerator_CrossBlendEventId_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSCyclicBlendTransitionGenerator_FreezeEventId_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCyclicBlendTransitionGenerator_FreezeEventId_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCyclicBlendTransitionGenerator_Generator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCyclicBlendTransitionGenerator_Generator_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial BSCyclicBlendTransitionGenerator.State SF_BSCyclicBlendTransitionGenerator_State_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCyclicBlendTransitionGenerator_State_Set(nint self, BSCyclicBlendTransitionGenerator.State value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSCyclicBlendTransitionGenerator_TransitionDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCyclicBlendTransitionGenerator_TransitionDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSDirectInputManager_CreateDeviceWithGUID(nint self, nint guid);
 
     [LibraryImport(library)]
@@ -9191,6 +9668,57 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSDirectInputManager_ReleaseDevice(nint self, nint device);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSDismemberSkinInstance_Create();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSDismemberSkinInstance_GetRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSDismemberSkinInstance_UpdateDismemberPartion(nint self, ushort slot, [MarshalAs(UnmanagedType.U1)] bool enable);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSDismemberSkinInstance__Data_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSDismemberSkinInstance__Data_New();
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSDismemberSkinInstance__Data_Slot_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSDismemberSkinInstance__Data_Slot_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSDismemberSkinInstance__Data_StartNetBoneSet_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSDismemberSkinInstance__Data_StartNetBoneSet_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSDismemberSkinInstance__Data_Visible_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSDismemberSkinInstance__Data_Visible_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSDismemberSkinInstance__RUNTIME_DATA_NumPartitions_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSDismemberSkinInstance__RUNTIME_DATA_Partitions(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSDismemberSkinInstance__RUNTIME_DATA_Partitions_Set(nint self, [In] nint[] entries, int count);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSDistantTreeShaderProperty_InstanceCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSDistantTreeShaderProperty_InstanceCount_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSDynamicTriShape_GetDynamicTrishapeRuntimeData(nint self);
@@ -9377,6 +9905,78 @@ internal static partial class NativeBindings
     internal static partial void SF_BSEffectShaderData_ZTestFunc_Set(nint self, BSGraphics.DepthStencilDepthMode value);
 
     [LibraryImport(library)]
+    internal static partial float SF_BSEffectShaderMaterial_BaseColorScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderMaterial_BaseColorScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiColorA SF_BSEffectShaderMaterial_BaseColor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderMaterial_BaseColor_Set(nint self, NiColorA value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSEffectShaderMaterial_EffectClampMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderMaterial_EffectClampMode_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSEffectShaderMaterial_FalloffStartAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderMaterial_FalloffStartAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSEffectShaderMaterial_FalloffStartOpacity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderMaterial_FalloffStartOpacity_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSEffectShaderMaterial_FalloffStopAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderMaterial_FalloffStopAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSEffectShaderMaterial_FalloffStopOpacity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderMaterial_FalloffStopOpacity_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSEffectShaderMaterial_GreyscaleTexturePath_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSEffectShaderMaterial_GreyscaleTexturePath_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSEffectShaderMaterial_GreyscaleTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSEffectShaderMaterial_SoftFalloffDepth_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderMaterial_SoftFalloffDepth_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSEffectShaderMaterial_SourceTexturePath_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSEffectShaderMaterial_SourceTexturePath_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSEffectShaderMaterial_SourceTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSEffectShaderProperty_GetMaterial(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSEffectShaderProperty_ShadowMapOrMaskRenderPassList_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_BSEventFlag_Delete(nint self);
 
     [LibraryImport(library)]
@@ -9547,6 +10147,18 @@ internal static partial class NativeBindings
     internal static partial void SF_BSFaceGenAnimationData__DialogueData_RefCount_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial uint SF_BSFaceGenBaseMorphExtraData_ModelVertexCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFaceGenBaseMorphExtraData_ModelVertexCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSFaceGenBaseMorphExtraData_VertexCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFaceGenBaseMorphExtraData_VertexCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
     internal static partial void SF_BSFaceGenKeyframeMultiple_Allocate(nint self, uint count, [MarshalAs(UnmanagedType.U1)] bool initToZero);
 
     [LibraryImport(library)]
@@ -9667,6 +10279,15 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSFaceGenManager_PrepareHeadPartForShaders(nint self, nint node, nint headPart, nint npc);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSFaceGenModelExtraData_Bones(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSFaceGenModelExtraData_Model_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFaceGenModelExtraData_Model_Set(nint self, nint value);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -9918,6 +10539,55 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSFogProperty_Power_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(nint @object);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSFurnitureMarkerNode_GetNumFurnitureMarkers(nint @object);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSFurnitureMarkerNode_Markers(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFurnitureMarkerNode_Markers_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSFurnitureMarkerNode_Markers_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFurnitureMarkerNode_Markers_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSFurnitureMarker_AnimationType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFurnitureMarker_AnimationType_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFurnitureMarker_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSFurnitureMarker_EntryProperties_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFurnitureMarker_EntryProperties_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSFurnitureMarker_Heading_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFurnitureMarker_Heading_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSFurnitureMarker_New();
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSFurnitureMarker_Offset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSFurnitureMarker_Offset_Set(nint self, NiPoint3 value);
 
     [LibraryImport(library)]
     internal static partial NiPoint3 SF_BSGameSound_BeamEnd_Get(nint self);
@@ -11800,6 +12470,33 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSIntrusiveRefCounted_New();
 
     [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSInvMarker_GetRotationEulerAnglesXYZ(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSInvMarker_RotationX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSInvMarker_RotationX_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSInvMarker_RotationY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSInvMarker_RotationY_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSInvMarker_RotationZ_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSInvMarker_RotationZ_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSInvMarker_Zoom_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSInvMarker_Zoom_Set(nint self, float value);
+
+    [LibraryImport(library)]
     internal static partial uint SF_BSJobs__JobListLocal_BatchSize_Get(nint self);
 
     [LibraryImport(library)]
@@ -12066,6 +12763,306 @@ internal static partial class NativeBindings
     internal static partial void SF_BSLight_WorldTranslate_Set(nint self, NiPoint3 value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_ClearTextures(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_CopyBaseMembers(nint self, nint other);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialBase_CreateMaterial(BSShaderMaterial.Feature feature);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLightingShaderMaterialBase_DiffuseRenderTargetSourceIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_DiffuseRenderTargetSourceIndex_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialBase_DiffuseTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_LoadBinary(nint self, nint stream);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialBase_MaterialAlpha_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_MaterialAlpha_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialBase_NormalTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_OnLoadTextureSet(nint self, ulong arg1, nint inTextureSet);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(nint self, [MarshalAs(UnmanagedType.U1)] bool skinned, [MarshalAs(UnmanagedType.U1)] bool rimLighting, [MarshalAs(UnmanagedType.U1)] bool softLighting, [MarshalAs(UnmanagedType.U1)] bool backLighting, [MarshalAs(UnmanagedType.U1)] bool mSN);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialBase_RefractionPower_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_RefractionPower_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialBase_RimLightPower_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_RimLightPower_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialBase_RimSoftLightingTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_SaveBinary(nint self, nint stream);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_SetTextureSet(nint self, nint textureSet);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialBase_SpecularBackLightingTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialBase_SpecularColorScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_SpecularColorScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiColor SF_BSLightingShaderMaterialBase_SpecularColor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_SpecularColor_Set(nint self, NiColor value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialBase_SpecularPower_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_SpecularPower_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialBase_SubSurfaceLightRolloff_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_SubSurfaceLightRolloff_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLightingShaderMaterialBase_TextureClampMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_TextureClampMode_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSLightingShaderMaterialBase_TextureSetLock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialBase_TextureSetLock_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialBase_TextureSet_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialEnvmap_EnvMapScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialEnvmap_EnvMapScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialEnvmap_EnvMaskTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialEnvmap_EnvTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialEye_EnvMapScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialEye_EnvMapScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialEye_EnvMaskTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialEye_EnvTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLightingShaderMaterialEye_EyeCenter(nint self, ref NiPoint3 buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLightingShaderMaterialEye_EyeCenter_Set(nint self, int index, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial NiColor SF_BSLightingShaderMaterialFacegenTint_TintColor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialFacegenTint_TintColor_Set(nint self, NiColor value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialFacegen_DetailTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialFacegen_SubsurfaceTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialFacegen_TintTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialGlowmap_GlowTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial NiColor SF_BSLightingShaderMaterialHairTint_TintColor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialHairTint_TintColor_Set(nint self, NiColor value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialLODLandscape_LandscapeNoiseTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialLODLandscape_ParentDiffuseTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialLODLandscape_ParentNormalTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialLODLandscape_TerrainTexFade_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialLODLandscape_TerrainTexFade_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialLODLandscape_TerrainTexOffsetX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialLODLandscape_TerrainTexOffsetX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialLODLandscape_TerrainTexOffsetY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialLODLandscape_TerrainTexOffsetY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiColorA SF_BSLightingShaderMaterialLandscape_LandBlendParams_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialLandscape_LandBlendParams_Set(nint self, NiColorA value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLightingShaderMaterialLandscape_LandscapeDiffuseTexture(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLightingShaderMaterialLandscape_LandscapeNormalTexture(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSLightingShaderMaterialLandscape_NumLandscapeTextures_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialLandscape_NumLandscapeTextures_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialLandscape_TerrainNoiseTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialLandscape_TerrainOverlayTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialLandscape_TerrainTexFade_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialLandscape_TerrainTexFade_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialLandscape_TerrainTexOffsetX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialLandscape_TerrainTexOffsetX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialLandscape_TerrainTexOffsetY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialLandscape_TerrainTexOffsetY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLightingShaderMaterialLandscape_TextureIsSnow(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLightingShaderMaterialLandscape_TextureIsSnow_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLightingShaderMaterialLandscape_TextureIsSpecPower(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLightingShaderMaterialLandscape_TextureIsSpecPower_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialMultiLayerParallax_EnvMaskTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialMultiLayerParallax_EnvTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialMultiLayerParallax_EnvmapScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialMultiLayerParallax_EnvmapScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialMultiLayerParallax_LayerTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialMultiLayerParallax_ParallaxInnerLayerUScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialMultiLayerParallax_ParallaxInnerLayerUScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialMultiLayerParallax_ParallaxInnerLayerVScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialMultiLayerParallax_ParallaxInnerLayerVScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialMultiLayerParallax_ParallaxLayerThickness_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialMultiLayerParallax_ParallaxLayerThickness_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialMultiLayerParallax_ParallaxRefractionScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialMultiLayerParallax_ParallaxRefractionScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialParallaxOcc_HeightTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialParallaxOcc_ParallaxOccMaxPasses_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialParallaxOcc_ParallaxOccMaxPasses_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShaderMaterialParallaxOcc_ParallaxOccScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialParallaxOcc_ParallaxOccScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLightingShaderMaterialParallax_HeightTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial NiColorA SF_BSLightingShaderMaterialSnow_SparkleParams_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShaderMaterialSnow_SparkleParams_Set(nint self, NiColorA value);
+
+    [LibraryImport(library)]
     internal static partial int SF_BSLightingShaderProperty_ArrayQueue(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -12145,6 +13142,205 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSLightingShaderProperty_VolumetricShadowUtilityPasses_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLightingShader_CloudLightRadiusFade_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShader_CloudLightRadiusFade_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSLightingShader_CloudLightRadius_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShader_CloudLightRadius_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSLightingShader_CurrentRawTechnique_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShader_CurrentRawTechnique_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSLightingShader_GetPixelTechnique(uint technique);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSLightingShader_GetVertexTechnique(uint technique);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSLightingShader_IblUp_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShader_IblUp_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial NiColorA SF_BSLightingShader_SkyColor0_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLightingShader_SkyColor0_Set(nint self, NiColorA value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLightingShader_TechniqueRefCounts(nint self, ref Entry_uint_uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLookAtModifierBoneData_CurrentForwardAxisLS(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifierBoneData_CurrentForwardAxisLS_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifierBoneData_Delete(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifierBoneData_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifierBoneData_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLookAtModifierBoneData_ForwardAxisLS(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifierBoneData_ForwardAxisLS_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_BSLookAtModifierBoneData_Index_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifierBoneData_Index_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifierBoneData_LimitAngleDegrees_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifierBoneData_LimitAngleDegrees_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLookAtModifierBoneData_New();
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifierBoneData_OffGain_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifierBoneData_OffGain_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifierBoneData_OnGain_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifierBoneData_OnGain_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifier_AllBonesValid_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_AllBonesValid_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLookAtModifier_Bones(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifier_ContinueLookOutsideOfLimit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_ContinueLookOutsideOfLimit_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLookAtModifier_EyeBones(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifier_LimitAngleDegrees_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_LimitAngleDegrees_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifier_LimitAngleThresholdDegrees_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_LimitAngleThresholdDegrees_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifier_LookAtCameraX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_LookAtCameraX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifier_LookAtCameraY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_LookAtCameraY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifier_LookAtCameraZ_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_LookAtCameraZ_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifier_LookAtCamera_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_LookAtCamera_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifier_LookAtTarget_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_LookAtTarget_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifier_OffGain_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_OffGain_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifier_OnGain_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_OnGain_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLookAtModifier_SkeletonMemory_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSLookAtModifier_TargetLocation(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifier_TargetLocation_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSLookAtModifier_TargetOutOfLimitEvent_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifier_TargetOutsideLimits_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_TargetOutsideLimits_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSLookAtModifier_TimeStep_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_TimeStep_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSLookAtModifier_UseBoneGains_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSLookAtModifier_UseBoneGains_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSMasterParticleSystem_GetMasterParticleSystemRuntimeData(nint self);
@@ -12347,6 +13543,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSMultiBoundNode__RUNTIME_DATA_MultiBound_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSMultiBoundOBB_Rotation_Get(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -12841,6 +14040,48 @@ internal static partial class NativeBindings
     internal static partial void SF_BSNonReentrantSpinLock_Unlock(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSOcclusionBox_BoundShape_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSOcclusionBox_BoundShape_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSOcclusionBox_Corners(nint self, ref NiPoint3 buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOcclusionBox_Corners_Set(nint self, int index, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSOcclusionBox_FacePlaneSlots(nint self, ref int buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOcclusionBox_FacePlaneSlots_Set(nint self, int index, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSOcclusionBox_FrustumPlanes(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSOcclusionBox_SilhouetteCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSOcclusionBox_SilhouetteCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSOcclusionBox_SilhouetteIndices(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOcclusionBox_SilhouetteIndices_Set(nint self, int index, uint value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSOcclusionBox_Size_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSOcclusionBox_Size_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
     internal static partial int SF_BSOcclusionPlane_Corners(nint self, ref NiPoint3 buffer, int capacity);
 
     [LibraryImport(library)]
@@ -12902,6 +14143,69 @@ internal static partial class NativeBindings
     internal static partial void SF_BSOcclusionShape_VisibilityState_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsAButton(uint keyCode);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsBButton(uint keyCode);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsGripButton(uint keyCode);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsLeftHandedMode();
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsPrimaryController(INPUT_DEVICES.INPUT_DEVICE device);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsSecondaryController(INPUT_DEVICES.INPUT_DEVICE device);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsStickClick(uint keyCode);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsTouchpadClick(uint keyCode);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsTriggerButton(uint keyCode);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsXButton(uint keyCode);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice_IsYButton(uint keyCode);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonPressed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonPressed_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonTouched_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonTouched_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSOpenVRControllerDevice__RUNTIME_DATA_Swipe(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSOpenVRControllerDevice__RUNTIME_DATA_Swipe_Set(nint self, int index, uint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSOrderedNode_GetRuntimeData(nint self);
 
     [LibraryImport(library)]
@@ -12930,6 +14234,260 @@ internal static partial class NativeBindings
     internal static partial void SF_BSPCGamepadDeviceHandler__RUNTIME_DATA_CurrentPCGamePadDelegate_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__GamepadData_Acceleration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__GamepadData_AngularVelocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSPCOrbisGamepadDevice__GamepadData_ButtonState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_ButtonState_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__GamepadData_ConnectedCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_ConnectedCount_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__GamepadData_Orientation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__GamepadData_RawLeftStickX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_RawLeftStickX_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__GamepadData_RawLeftStickY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_RawLeftStickY_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__GamepadData_RawLeftTrigger_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_RawLeftTrigger_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__GamepadData_RawRightStickX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_RawRightStickX_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__GamepadData_RawRightStickY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_RawRightStickY_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__GamepadData_RawRightTrigger_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_RawRightTrigger_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSPCOrbisGamepadDevice__GamepadData_SpecialData(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__GamepadData_SpecialData_Set(nint self, int index, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__GamepadData_SpecialDataLen_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_SpecialDataLen_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_BSPCOrbisGamepadDevice__GamepadData_Timestamp_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__GamepadData_Timestamp_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__GamepadData_TouchPadData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__GamepadData_UnusedExtData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__PadTouch_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__PadTouch_New();
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__PadTouch_TouchId_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__PadTouch_TouchId_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSPCOrbisGamepadDevice__PadTouch_X_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__PadTouch_X_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSPCOrbisGamepadDevice__PadTouch_Y_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__PadTouch_Y_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentLT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentLT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentLX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentLX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentLY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentLY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentPadState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentRT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentRT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentRX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentRX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentRY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_CurrentRY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousLT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousLT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousLX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousLX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousLY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousLY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousPadState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousRT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousRT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousRX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousRX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousRY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__RUNTIME_DATA_PreviousRY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSPCOrbisGamepadDevice__TouchPadData_Touch(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__TouchPadData_TouchNum_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__TouchPadData_TouchNum_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSPCOrbisGamepadDevice__UnusedExtensionData_Data(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__UnusedExtensionData_Data_Set(nint self, int index, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPCOrbisGamepadDevice__UnusedExtensionData_DataLength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__UnusedExtensionData_DataLength_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSPCOrbisGamepadDevice__UnusedExtensionData_ExtUnitId_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__UnusedExtensionData_ExtUnitId_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__Vector3_X_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__Vector3_X_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__Vector3_Y_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__Vector3_Y_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__Vector3_Z_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__Vector3_Z_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__Vector4_W_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__Vector4_W_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__Vector4_X_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__Vector4_X_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__Vector4_Y_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__Vector4_Y_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSPCOrbisGamepadDevice__Vector4_Z_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__Vector4_Z_Set(nint self, float value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSPackedTaskQueue_Semaphore_Get(nint self);
 
     [LibraryImport(library)]
@@ -12949,6 +14507,27 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSPackedTaskQueue__Semaphore_Size_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSParabolicCullingProcess_BackHemisphereAccumulator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSParabolicCullingProcess_EquatorialPlane_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSParabolicCullingProcess_LightCamera_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSParabolicCullingProcess_LightPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSParabolicCullingProcess_LightPosition_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSParabolicCullingProcess_LightRadius_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSParabolicCullingProcess_LightRadius_Set(nint self, float value);
 
     [LibraryImport(library)]
     internal static partial NiPoint3 SF_BSParticleShaderCubeEmitter_CameraOffsetVector_Get(nint self);
@@ -13506,6 +15085,50 @@ internal static partial class NativeBindings
     internal static partial void SF_BSPathingCell_Write(nint self, nint stream);
 
     [LibraryImport(library)]
+    internal static partial byte SF_BSPathingLocation_ClientData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPathingLocation_ClientData_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_BSPathingLocation_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPathingLocation_Flags_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPathingLocation_GetNavMeshAndTriangle(nint self, out nint navMeshOut, out ushort triOut);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSPathingLocation_Location_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPathingLocation_Location_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSPathingLocation_NavMeshInfoArray(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPathingLocation_NavMeshInfo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPathingLocation_NavMeshInfo_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPathingLocation_PathingCell_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPathingLocation_ResolveToClosestNavmeshAndTriangle(nint self, nint filter);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSPathingLocation_Triangle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPathingLocation_Triangle_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
     internal static partial void SF_BSPortalGraphEntry_AddVisibilityToMap(nint self, nint space, nint compoundFrustum);
 
     [LibraryImport(library)]
@@ -13654,6 +15277,193 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSPrecomputedNavmeshInfoPathMap_New();
 
     [LibraryImport(library)]
+    internal static partial int SF_BSProceduralLightningController_CachedBounds(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController_CachedBounds_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningController_Geometry_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningController_GetRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningController_GetVRRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSProceduralLightningController__Lightning_A_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__Lightning_A_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSProceduralLightningController__Lightning_B_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__Lightning_B_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSProceduralLightningController__Lightning_C_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__Lightning_C_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__Lightning_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningController__Lightning_New();
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSProceduralLightningController__RUNTIME_DATA_Duration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__RUNTIME_DATA_Duration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__RUNTIME_DATA_Interpolator0EventCache_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__RUNTIME_DATA_Interpolator0EventCache_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__RUNTIME_DATA_Interpolator1EventCache_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__RUNTIME_DATA_Interpolator1EventCache_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSProceduralLightningController__RUNTIME_DATA_Interpolators(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__RUNTIME_DATA_NeedsRegeneration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__RUNTIME_DATA_NeedsRegeneration_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSProceduralLightningController__RUNTIME_DATA_Progress_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__RUNTIME_DATA_Progress_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__RUNTIME_DATA_RegenerationSkipped_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__RUNTIME_DATA_RegenerationSkipped_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningController__RUNTIME_DATA_TaskGroupHandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningController__RUNTIME_DATA_Tasklet_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__RUNTIME_DATA_Tasklet_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSProceduralLightningController__VR_RUNTIME_DATA_Duration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__VR_RUNTIME_DATA_Duration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSProceduralLightningController__VR_RUNTIME_DATA_Extents(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__VR_RUNTIME_DATA_Extents_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__VR_RUNTIME_DATA_Interpolator0EventCache_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__VR_RUNTIME_DATA_Interpolator0EventCache_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__VR_RUNTIME_DATA_Interpolator1EventCache_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__VR_RUNTIME_DATA_Interpolator1EventCache_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSProceduralLightningController__VR_RUNTIME_DATA_Interpolators(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSProceduralLightningController__VR_RUNTIME_DATA_Lightning(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__VR_RUNTIME_DATA_NeedsRegeneration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__VR_RUNTIME_DATA_NeedsRegeneration_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSProceduralLightningController__VR_RUNTIME_DATA_PrevBounds(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__VR_RUNTIME_DATA_PrevBounds_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSProceduralLightningController__VR_RUNTIME_DATA_Progress_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__VR_RUNTIME_DATA_Progress_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningController__VR_RUNTIME_DATA_RegenerationSkipped_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__VR_RUNTIME_DATA_RegenerationSkipped_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningController__VR_RUNTIME_DATA_TaskGroupHandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningController__VR_RUNTIME_DATA_Tasklet_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSProceduralLightningController__VR_RUNTIME_DATA_Tasklet_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningTasklet_GetRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningTasklet_GetVRRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSProceduralLightningTasklet__RUNTIME_DATA_FloatData(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningTasklet__RUNTIME_DATA_FloatData_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningTasklet__RUNTIME_DATA_LinkedObject_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSProceduralLightningTasklet__VR_RUNTIME_DATA_FloatData(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSProceduralLightningTasklet__VR_RUNTIME_DATA_FloatData_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSProceduralLightningTasklet__VR_RUNTIME_DATA_LinkedObject_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_BSReadWriteLock_LockForRead(nint self);
 
     [LibraryImport(library)]
@@ -13743,8 +15553,53 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     internal static partial void SF_BSRenderPass_Shader_Set(nint self, nint value);
 
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResourceNiBinaryStream_Buffer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResourceNiBinaryStream_Buffer_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial BSResource.ErrorCode SF_BSResourceNiBinaryStream_LastError_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResourceNiBinaryStream_LastError_Set(nint self, BSResource.ErrorCode value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSResourceNiBinaryStream_StreamPos_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResourceNiBinaryStream_StreamPos_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResourceNiBinaryStream_Stream_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResourceNiBinaryStream__BufferType_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResourceNiBinaryStream__BufferType_New();
+
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void SF_BSResource_RegisterGlobalPath(string path);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSResource__ArchiveStream_DoGetSize(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__BSSystemFile_File_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSResource__BSSystemFile_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__BSSystemFile_Flags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__DevNull_NullReader_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__DevNull_NullWriter_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_BSResource__FileID_Delete(nint self);
@@ -13762,6 +15617,57 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSResource__FileID_New();
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSResource__GlobalLocations_Free_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__GlobalLocations_Free_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__GlobalLocations_Head_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__GlobalLocations_Head_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__GlobalLocations_Lock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__GlobalLocations_PendingMount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__GlobalLocations_PendingMount_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__GlobalLocations__Entry_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__GlobalLocations__Entry_Location_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__GlobalLocations__Entry_Location_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__GlobalLocations__Entry_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__GlobalLocations__Entry_Next_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__GlobalLocations__Entry_Next_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSResource__GlobalLocations__Entry_Priority_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__GlobalLocations__Entry_Priority_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__GlobalPaths_RootLocation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__GlobalPaths_RootLocation_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial uint SF_BSResource__ID_Dir_Get(nint self);
 
     [LibraryImport(library)]
@@ -13772,6 +15678,25 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSResource__ID_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__IEntryDB__PostFlushNotify_DoOnFinalize(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSResource__IEntryDB__PostFlushNotify_DoOnNotify(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__IEntryDB__PostFlushNotify_Next_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__IEntryDB__PostFlushNotify_Next_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSResource__IEntryDB__PostFlushNotify_State_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__IEntryDB__PostFlushNotify_State_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial ulong SF_BSResource__Info_CreateTime_Get(nint self);
@@ -13793,6 +15718,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void SF_BSResource__LocationTraverser_ProcessName(nint self, string name, nint location);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__LocationTree_Lhs_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__LocationTree_Lhs_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__LocationTree_Rhs_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__LocationTree_Rhs_Set(nint self, nint value);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial BSResource.ErrorCode SF_BSResource__Location_DoDelete(nint self, string path);
@@ -13827,6 +15764,52 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSResource__Location_RegisterLocation(nint self, uint priority);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSResource__LooseFileLocation_AsyncSupported_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__LooseFileLocation_AsyncSupported_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_BSResource__LooseFileLocation_Create(string prefix);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_BSResource__LooseFileLocation_Create_2(string prefix, uint minimumAsyncPacketSize, [MarshalAs(UnmanagedType.U1)] bool asyncSupported);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSResource__LooseFileLocation_MinimumAsyncPacketSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSResource__LooseFileLocation_MinimumAsyncPacketSize_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__LooseFileLocation_Prefix_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSResource__LooseFileLocation_Prefix_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__LooseFileStreamBase_DirName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSResource__LooseFileStreamBase_DirName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__LooseFileStreamBase_FileName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSResource__LooseFileStreamBase_FileName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__LooseFileStreamBase_File_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSResource__LooseFileStreamBase_Prefix_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSResource__LooseFileStreamBase_Prefix_Set(nint self, string? value);
 
     [LibraryImport(library)]
     internal static partial uint SF_BSResource__StreamBase_DecRef(nint self);
@@ -14219,6 +16202,33 @@ internal static partial class NativeBindings
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void SF_BSScript__ByteCode__Argument__Value_String_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__ByteCode__PackedInstructionStream_Instructions_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSScript__ByteCode__PackedInstructionStream_JumpTargetBitCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__ByteCode__PackedInstructionStream_JumpTargetBitCount_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial sbyte SF_BSScript__ByteCode__PackedInstructionStream_LocalVariableBitCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__ByteCode__PackedInstructionStream_LocalVariableBitCount_Set(nint self, sbyte value);
+
+    [LibraryImport(library)]
+    internal static partial sbyte SF_BSScript__ByteCode__PackedInstructionStream_MemberVariableBitCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__ByteCode__PackedInstructionStream_MemberVariableBitCount_Set(nint self, sbyte value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSScript__ByteCode__PackedInstructionStream_NumInstructionBits_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__ByteCode__PackedInstructionStream_NumInstructionBits_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__CompiledScriptLoader_ErrorHandler_Get(nint self);
@@ -14801,6 +16811,105 @@ internal static partial class NativeBindings
     internal static partial void SF_BSScript__Internal__FunctionMessage_Type_Set(nint self, BSScript.Internal.FunctionMessage.Type value);
 
     [LibraryImport(library)]
+    internal static partial int SF_BSScript__Internal__RawFuncCallQuery_Args(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__RawFuncCallQuery_Args_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScript__Internal__RawFuncCallQuery_Args_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__RawFuncCallQuery_Args_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial BSScript.Internal.IFuncCallQuery.CallType SF_BSScript__Internal__RawFuncCallQuery_CallType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__RawFuncCallQuery_CallType_Set(nint self, BSScript.Internal.IFuncCallQuery.CallType value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__RawFuncCallQuery_Name_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSScript__Internal__RawFuncCallQuery_Name_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__RawFuncCallQuery_ObjType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__RawFuncCallQuery_Self_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__ScriptFunction_DescTable_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__ScriptFunction_DocString_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSScript__Internal__ScriptFunction_DocString_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSScript__Internal__ScriptFunction_FunctionType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__ScriptFunction_FunctionType_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__ScriptFunction_Instructions_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScript__Internal__ScriptFunction_IsStatic_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__ScriptFunction_IsStatic_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSScript__Internal__ScriptFunction_LineNumberCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSScript__Internal__ScriptFunction_LineNumbers(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScript__Internal__ScriptFunction_LineNumbers_Set(nint self, [In] ushort[] entries, int count);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__ScriptFunction_Name_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSScript__Internal__ScriptFunction_Name_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__ScriptFunction_ObjName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSScript__Internal__ScriptFunction_ObjName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__ScriptFunction_RetType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__ScriptFunction_SourceFileName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSScript__Internal__ScriptFunction_SourceFileName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__ScriptFunction_StateName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_BSScript__Internal__ScriptFunction_StateName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSScript__Internal__ScriptFunction_UserFlags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__ScriptFunction_UserFlags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
     internal static partial void SF_BSScript__Internal__SuspendedStack_Delete(nint self);
 
     [LibraryImport(library)]
@@ -14811,6 +16920,21 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__Internal__SuspendedStack_Stack_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSScript__Internal__VDescTable_Entries(nint self, ref Entry_string_BSScript_TypeInfo buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSScript__Internal__VDescTable_ParamCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__VDescTable_ParamCount_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSScript__Internal__VDescTable_TotalEntries_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__VDescTable_TotalEntries_Set(nint self, ushort value);
 
     [LibraryImport(library)]
     internal static partial int SF_BSScript__Internal__VirtualMachine_AllRunningStacks(nint self, ref Entry_uint_BSScript_Stack buffer, int capacity);
@@ -15207,6 +17331,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__LinkerProcessor_Vm_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScript__NF_util__NativeFunctionBase_GetIsLatent(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScript__NF_util__NativeFunctionBase_HasStub(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScript__NF_util__NativeFunctionBase_MarshallAndDispatch(nint self, nint baseValue, nint vm, uint stackID, nint resultValue, nint frame);
 
     [LibraryImport(library)]
     internal static partial int SF_BSScript__ObjectBindPolicy_AttachedScripts(nint self, ref Entry_ulong_ulong buffer, int capacity);
@@ -16889,6 +19025,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSShaderProperty__RenderPassArray_New();
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSShaderTextureSet_Create();
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSShader_FxpFilename_Get(nint self);
 
     [LibraryImport(library)]
@@ -16971,6 +19110,39 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSShadowDirectionalLight__RUNTIME_DATA_SunVector_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSShadowFrustumLight_GetShadowFrustumLightRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSShadowFrustumLight__RUNTIME_DATA_Falloff_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSShadowFrustumLight__RUNTIME_DATA_Falloff_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSShadowFrustumLight__RUNTIME_DATA_FarDistance_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSShadowFrustumLight__RUNTIME_DATA_FarDistance_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSShadowFrustumLight__RUNTIME_DATA_NearDistance_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSShadowFrustumLight__RUNTIME_DATA_NearDistance_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSShadowFrustumLight__RUNTIME_DATA_SemiHeight_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSShadowFrustumLight__RUNTIME_DATA_SemiHeight_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSShadowFrustumLight__RUNTIME_DATA_SemiWidth_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSShadowFrustumLight__RUNTIME_DATA_SemiWidth_Set(nint self, float value);
 
     [LibraryImport(library)]
     internal static partial void SF_BSShadowLight_Accumulate(nint self, ref uint globalShadowLightCount, uint shadowMaskChannel, nint cullingScene, byte vrUpdateFlag);
@@ -17271,6 +19443,67 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSShadowLight__ShadowmapDescriptor_UnitsPerTexel_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSSimpleScaleController_RefScale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSimpleScaleController_RefScale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSSimpleScaleController_Scale3D_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSimpleScaleController_Scale3D_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSSimpleScaleController_ScaleAnimDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSimpleScaleController_ScaleAnimDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSSkyShaderProperty_BFadeSecondTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSkyShaderProperty_BFadeSecondTexture_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSSkyShaderProperty_FBlendValue_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSkyShaderProperty_FBlendValue_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiColorA SF_BSSkyShaderProperty_KBlendColor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSkyShaderProperty_KBlendColor_Set(nint self, NiColorA value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSkyShaderProperty_PBaseTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSkyShaderProperty_PBaseTexture_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSkyShaderProperty_PBlendTexture_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSkyShaderProperty_PBlendTexture_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSSkyShaderProperty_UiSkyObjectType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSkyShaderProperty_UiSkyObjectType_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSSkyShaderProperty_UsCloudLayer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSkyShaderProperty_UsCloudLayer_Set(nint self, ushort value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSSmallBlockAllocatorUtil__BlockPage_Blocks_Get(nint self);
@@ -17705,6 +19938,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSStreamHeader_Version_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSStream_ObjectRefMap_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSSubIndexTriShape_GetSubIndexedTrishapeRuntimeData(nint self);
 
     [LibraryImport(library)]
@@ -17725,6 +19961,118 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSSubIndexTriShape__SUB_INDEX_TRISHAPE_RUNTIME_DATA_SegmentData_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSSynchronizedClipGenerator_ApplyMotionFromRoot_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_ApplyMotionFromRoot_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSynchronizedClipGenerator_Binding_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_Binding_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSynchronizedClipGenerator_ClipGenerator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_ClipGenerator_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSSynchronizedClipGenerator_DoneReorientingSupportChar_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_DoneReorientingSupportChar_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSynchronizedClipGenerator_EventWithPrefixIdToEventWithoutPrefixIdMap_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSSynchronizedClipGenerator_GetToMarkProgress_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_GetToMarkProgress_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSSynchronizedClipGenerator_GetToMarkTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_GetToMarkTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSSynchronizedClipGenerator_LeadCharacter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_LeadCharacter_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSSynchronizedClipGenerator_MarkErrorThreshold_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_MarkErrorThreshold_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSSynchronizedClipGenerator_ReorientSupportChar_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_ReorientSupportChar_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSynchronizedClipGenerator_StartingWorldFromModel_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSynchronizedClipGenerator_SyncAnimPrefix_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSSynchronizedClipGenerator_SyncClipIgnoreMarkPlacement_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_SyncClipIgnoreMarkPlacement_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSSynchronizedClipGenerator_SynchronizedAnimationBindingIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_SynchronizedAnimationBindingIndex_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSynchronizedClipGenerator_SynchronizedScene_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSynchronizedClipGenerator_SynchronizedScene_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSynchronizedClipGenerator_WorldFromModelWithRootMotion_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSystemFileStorage_Attributes_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSSystemFileStorage_GoodForRead_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSystemFileStorage_GoodForRead_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSSystemFileStorage_IsGoodForRead(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSSystemFileStorage__Attributes_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSSystemFileStorage__Attributes_LastError_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSystemFileStorage__Attributes_LastError_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial void SF_BSTask_Cancel(nint self, uint previousState, nint unk);
@@ -17752,6 +20100,121 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSTask_Run(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletData_OnComplete(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSTaskletData_OnStartup(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletData_Process(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSTaskletData_Yielding_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletData_Yielding_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSTaskletGroupData_AllComplete_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletGroupData_AllComplete_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletGroupData_Cancel(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSTaskletGroupData_Cancelled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletGroupData_Cancelled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSTaskletGroupData_CompletedTaskCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletGroupData_CompletedTaskCount_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTaskletGroupData_CompletionSemaphore_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTaskletGroupData_Lock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSTaskletGroupData_TotalTaskCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletGroupData_TotalTaskCount_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletGroupData_WaitForCompletion(nint self, [MarshalAs(UnmanagedType.U1)] bool spin);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletGroupData_WaitForCompletionTimeout(nint self, float seconds);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTaskletGroup_Data_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTaskletGroup_Data_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectDebris_Debris3D_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectDebris_DebrisFileName_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectGeometryDecal_AttachedGeometryParent_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectGeometryDecal_AttachedGeometry_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectGeometryDecal_DecalNode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectGeometryDecal_Decal_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSTempEffectGeometryDecal_Direction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTempEffectGeometryDecal_Direction_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSTempEffectGeometryDecal_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTempEffectGeometryDecal_Flags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSTempEffectGeometryDecal_Origin_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTempEffectGeometryDecal_Origin_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectGeometryDecal_Rotation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectGeometryDecal_TexSet_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTempEffectGeometryDecal_TexSet_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSTempEffectGeometryDecal_Width_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTempEffectGeometryDecal_Width_Set(nint self, float value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSTempEffectParticle_DynamicCellNode_Get(nint self);
@@ -17794,6 +20257,15 @@ internal static partial class NativeBindings
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial nint SF_BSTempEffectParticle_Spawn_2(nint cell, float lifetime, string modelName, NiPoint3 rotation, NiPoint3 position, float scale, uint flags, nint target);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectSPG_Data_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTempEffectSPG_Data_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectSPG_Spg3D_Get(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -17936,6 +20408,18 @@ internal static partial class NativeBindings
     internal static partial void SF_BSTempEffectSimpleDecal_Width_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial float SF_BSTempEffectWeaponBlood_AlphaThreshold_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTempEffectWeaponBlood_AlphaThreshold_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTempEffectWeaponBlood_ClearEffectForWeapon(nint weapon3D);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTempEffectWeaponBlood_Weapon3D_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_BSTempEffect_Age_Get(nint self);
 
     [LibraryImport(library)]
@@ -18025,6 +20509,90 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSTempNodeManager_UpdateTempNodeTimers(nint self, float elapsedTime);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSTerrainEffect_CollisionFilter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect_CollisionFilter_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSTerrainEffect_DynamicAdjustments(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect_DynamicAdjustments_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSTerrainEffect_DynamicAdjustments_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect_DynamicAdjustments_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect_FollowNode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_BSTerrainEffect_Location_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect_Location_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect_ModelID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect_Model_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect_Orientation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect_PhysicsWorld_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSTerrainEffect_SetupTerrainEffect(nint self, string modelName, nint handle, uint collisionFilter);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect_Target_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSTerrainEffect_TerrainAdjustments(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect_TerrainAdjustments_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSTerrainEffect_TerrainAdjustments_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect_TerrainAdjustments_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect__BoneAdjustment_Bone_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect__BoneAdjustment_Bone_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect__BoneAdjustment_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect__BoneAdjustment_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTerrainEffect__BoneAdjustment_Rotation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSTerrainEffect__BoneAdjustment_ZOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSTerrainEffect__BoneAdjustment_ZOffset_Set(nint self, float value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSTextureSet_GetTexturePath(nint self, BSTextureSet.Textures.Texture texture);
@@ -18339,6 +20907,27 @@ internal static partial class NativeBindings
     internal static partial void SF_BSUIMessageData__Data_U_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSUIScaleformData_ScaleformEvent_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSUIScaleformData_ScaleformEvent_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSUtilityShader_CurrentTechniqueMask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSUtilityShader_CurrentTechniqueMask_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSUtilityShader_CurrentTechnique_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSUtilityShader_CurrentTechnique_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSUtilityShader_GetSingleton();
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSValueNode_GetValueNodeRuntimeData(nint self);
 
     [LibraryImport(library)]
@@ -18612,6 +21201,120 @@ internal static partial class NativeBindings
     internal static partial bool SF_BSWaterShaderMaterial_UvScaleA_Set(nint self, int index, float value);
 
     [LibraryImport(library)]
+    internal static partial int SF_BSWaterShaderProperty_CellX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWaterShaderProperty_CellX_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSWaterShaderProperty_CellY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWaterShaderProperty_CellY_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSWaterShaderProperty_FlowX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWaterShaderProperty_FlowX_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSWaterShaderProperty_FlowY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWaterShaderProperty_FlowY_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSWaterShaderProperty_Plane_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSWaterShaderProperty_SimpleRenderPassList_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSWaterShaderProperty_WaterFlags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWaterShaderProperty_WaterFlags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentRT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentRT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentRX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentRX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentRY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentRY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousLT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousLT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousLX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousLX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousLY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousLY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousRT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousRT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousRX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousRX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousRY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousRY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSWin32GamepadDevice__RUNTIME_DATA_PreviousState_Get(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_BSWin32KeyboardDevice__RUNTIME_DATA_CapsLockOn_Get(nint self);
 
@@ -18659,6 +21362,177 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSWin32MouseDevice__RUNTIME_DATA_ReinitializeLock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSWin32TaskletData_TaskLock_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_BSWindModifier_Create(string name, float strength);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSWindModifier_Strength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWindModifier_Strength_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2Audio_MasteringVoice_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2Audio_MasteringVoice_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2Audio_OutputFormat_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2Audio_SpeakerChannels_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2Audio_SpeakerChannels_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSXAudio2Audio_X3DAudioHandle(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSXAudio2Audio_X3DAudioHandle_Set(nint self, int index, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2Audio_XAudio_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2Audio_XAudio_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2DataSrc_AudioBytes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2DataSrc_AudioBytes_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2DataSrc_Format_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2DataSrc_SourceBytes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2DataSrc_SourceBytes_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSXAudio2DataSrc__StreamPacket_Data(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSXAudio2DataSrc__StreamPacket_Data_Set(nint self, int index, byte value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2DataSrc__StreamPacket_DataOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2DataSrc__StreamPacket_DataOffset_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2DataSrc__StreamPacket_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2DataSrc__StreamPacket_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2DataSrc__StreamPacket_Size_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2DataSrc__StreamPacket_Size_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSXAudio2GameSound_BuffersQueued_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_BuffersQueued_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2GameSound_BuffersSubmitted_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_BuffersSubmitted_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2GameSound_Cone_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSXAudio2GameSound_CurvePoints(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2GameSound_DataOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_DataOffset_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2GameSound_DspSettings_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2GameSound_Emitter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2GameSound_GetAudioImplementation();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2GameSound_LastUpdateTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_LastUpdateTime_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_BSXAudio2GameSound_PacketIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_PacketIndex_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2GameSound_PlaybackPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_PlaybackPosition_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2GameSound_SamplesPlayed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_SamplesPlayed_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_SeekInSamples(nint self, uint samples);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_SetAudioImplementation(nint impl);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2GameSound_SourceVoice_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_SourceVoice_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2GameSound_Src_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2GameSound_Src_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSXAudio2GameSound_StreamPackets(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSXAudio2GameSound_StreamPackets_Set(nint self, int index, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2GameSound_VolumeCurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial BSXFlags.Flag SF_BSXFlags_GetFlags(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXFlags_SetFlags(nint self, BSXFlags.Flag flags);
 
     [LibraryImport(library)]
     internal static partial nint SF_BShkbAnimationGraph_BehaviorGraph_Get(nint self);
@@ -18963,6 +21837,46 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BipedAnim_Root_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BleedoutCameraState_ActiveSound_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BleedoutCameraState_AnimatedBone_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BleedoutCameraState_Pitch_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BleedoutCameraState_Pitch_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BleedoutCameraState_RandHeading_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BleedoutCameraState_RandHeading_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BleedoutCameraState_RotationMtx_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BleedoutCameraState_UseCurrentHeading_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BleedoutCameraState_UseCurrentHeading_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BleedoutCameraState_Yaw_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BleedoutCameraState_Yaw_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BleedoutCameraState_Zoom_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BleedoutCameraState_Zoom_Set(nint self, float value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BlockPageInternal_Blocks_Get(nint self);
@@ -19527,6 +22441,39 @@ internal static partial class NativeBindings
     internal static partial void SF_CONT_DATA_Flags_Set(nint self, byte value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_CXAPOBase_FnMatrixMixFunction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CXAPOBase_GetRegistrationPropertiesInternal(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CXAPOBase_IsLocked(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CXAPOBase_IsScalarMatrix_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CXAPOBase_IsScalarMatrix_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CXAPOBase_ReferenceCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CXAPOBase_ReferenceCount_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CXAPOBase_RegistrationProperties_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CXAPOBase_SrcFormatType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CXAPOBase_SrcFormatType_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CXAPOBase_ValidateFormatDefault(nint self, nint format, int overwrite);
+
+    [LibraryImport(library)]
     internal static partial void SF_CachedValueData_Delete(nint self);
 
     [LibraryImport(library)]
@@ -19813,6 +22760,52 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_CellID_Y_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CellLoaderTask_GetRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CellLoaderTask__RUNTIME_DATA_Cell_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CellLoaderTask__RUNTIME_DATA_Cell_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CellLoaderTask__RUNTIME_DATA_Interior_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CellLoaderTask__RUNTIME_DATA_Interior_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CellLoaderTask__RUNTIME_DATA_Loader_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CellLoaderTask__RUNTIME_DATA_Loader_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CellLoaderTask__RUNTIME_DATA_State_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CellLoaderTask__RUNTIME_DATA_State_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CellLoaderTask__RUNTIME_DATA_World_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CellLoaderTask__RUNTIME_DATA_World_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CellLoaderTask__RUNTIME_DATA_X_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CellLoaderTask__RUNTIME_DATA_X_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CellLoaderTask__RUNTIME_DATA_Y_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CellLoaderTask__RUNTIME_DATA_Y_Set(nint self, int value);
 
     [LibraryImport(library)]
     internal static partial int SF_CellMopp_RigidBodies(nint self, ref nint buffer, int capacity);
@@ -20251,6 +23244,12 @@ internal static partial class NativeBindings
     internal static partial void SF_CombatBehaviorThread_Update(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_CombatBehaviorTreeLinkNode_LinkName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_CombatBehaviorTreeLinkNode_LinkName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
     internal static partial void SF_CombatBehaviorTreeNode_Abort(nint self, nint thread);
 
     [LibraryImport(library)]
@@ -20289,6 +23288,12 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_CombatBehaviorTreeNode_Validate(nint self, nint node);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatBehaviorTreeWrapperNode_Wrapped_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatBehaviorTreeWrapperNode_Wrapped_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial void SF_CombatBlackboardKeyBase_CreateObject(nint self, nint a0);
@@ -20705,6 +23710,48 @@ internal static partial class NativeBindings
     internal static partial nint SF_CombatGroup_UpdateTimer_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_CombatInventoryItemMagic_CreateCaster(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatInventoryItemMagic_CurrentAV_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatInventoryItemMagic_CurrentAV_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatInventoryItemMagic_Effect_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatInventoryItemMagic_Effect_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatInventoryItemMagic_GetMagic(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatInventoryItemMagic_MaxRange_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatInventoryItemMagic_MaxRange_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatInventoryItemMagic_MinRange_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatInventoryItemMagic_MinRange_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatInventoryItemMagic_Power_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatInventoryItemMagic_Power_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatInventoryItemMagic_TacticalDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatInventoryItemMagic_TacticalDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
     internal static partial ActorValue SF_CombatInventoryItemResource_ActorValue_Get(nint self);
 
     [LibraryImport(library)]
@@ -20888,6 +23935,79 @@ internal static partial class NativeBindings
     internal static partial int SF_CombatInventory_RaceEquipSlots(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCasterOffensive_StartCastTimer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCasterOffensive_StopCastTimer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCasterReanimate_AimController_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCasterReanimate_ReanimateTarget_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatMagicCasterReanimate_ReanimateTarget_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCasterRestore_ConcentrationCastTimeStamp_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ActorValue SF_CombatMagicCasterRestore_PrimaryAV_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatMagicCasterRestore_PrimaryAV_Set(nint self, ActorValue value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCasterWard_CooldownTimer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatMagicCaster_CalcCastMagicChance(nint self, nint combatController);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatMagicCaster_CalcMagicHoldTime(nint self, nint combatController);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CombatMagicCaster_CheckStartCast(nint self, nint combatController);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CombatMagicCaster_CheckStopCast(nint self, nint combatController);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CombatMagicCaster_CheckTargetValid(nint self, nint combatController);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CombatMagicCaster_CheckTargetValid_2(nint combatController, nint target, nint inventoryItem);
+
+    [LibraryImport(library)]
+    internal static partial CombatInventoryItem.CATEGORY SF_CombatMagicCaster_GetCategory(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCaster_GetMagicTarget(nint self, nint combatController);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCaster_InventoryItem_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatMagicCaster_MagicItem_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatMagicCaster_MagicItem_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatMagicCaster_NotifyStartCast(nint self, nint combatController);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatMagicCaster_NotifyStopCast(nint self, nint combatController);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatMagicCaster_SetupAimController(nint self, nint aimController);
+
+    [LibraryImport(library)]
     internal static partial uint SF_CombatManager_CombatCount_Get(nint self);
 
     [LibraryImport(library)]
@@ -20955,6 +24075,114 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_CombatObject_SaveGame(nint self, nint buf);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatPath_Actorhandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatPath_Actorhandle_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial CombatPath.STATE SF_CombatPath_LastState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatPath_LastState_Set(nint self, CombatPath.STATE value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatPath_PathRetryTimer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatPath_SetAccelerationDecelerationMult(nint self, float accelerationMult, float decelerationMult);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CombatPath_Speed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatPath_Speed_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatPath_Speedcontroller_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatPath_Start(nint self);
+
+    [LibraryImport(library)]
+    internal static partial CombatPath.STATE SF_CombatPath_State_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatPath_State_Set(nint self, CombatPath.STATE value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatPath_Timer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatPath_Update(nint self);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_CombatProjectileAimController_AimOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_AimOffset_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_CombatProjectileAimController_BasePosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_BasePosition_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatProjectileAimController_BlastRadius_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_BlastRadius_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatProjectileAimController_Heading_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_Heading_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_CombatProjectileAimController_IdealAimPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_IdealAimPosition_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatProjectileAimController_LastTrackingUpdate_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatProjectileAimController_ProjectileSpeed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_ProjectileSpeed_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatProjectileAimController_Projectile_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_Projectile_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatProjectileAimController_RadiusMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_RadiusMode_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_CombatProjectileAimController_TrackedAimPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatProjectileAimController_TrackedAimPosition_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatProjectileAimController_WeaponKeyword_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_CombatProjectileAimController_WeaponKeyword_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatProjectileAimController_WeaponNode_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_CombatSearchDoor_Delete(nint self);
@@ -21274,6 +24502,102 @@ internal static partial class NativeBindings
     internal static partial void SF_CombatStyleMeleeData_SpecialAttackMult_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_CombatTargetLocationSearchResult_Ans_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearchResult_Ans_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatTargetLocationSearchResult_Search_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearchResult_Search_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatTargetLocationSearch_Actor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_Actor_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CombatTargetLocationSearch_Array1(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_Array1_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CombatTargetLocationSearch_Array1_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_Array1_PushBack(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CombatTargetLocationSearch_Array2(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_Array2_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CombatTargetLocationSearch_Array2_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_Array2_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatTargetLocationSearch_Lock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatTargetLocationSearch_MeR_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_MeR_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_CombatTargetLocationSearch_P_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_P_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CombatTargetLocationSearch_R_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_R_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatTargetLocationSearch_Result_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_Result_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CombatTargetLocationSearch_TargetFormid_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_TargetFormid_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CombatTargetLocationSearch_Target_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocationSearch_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CombatTargetLocation_Angle(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CombatTargetLocation_Angle_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_CombatTargetLocation_V_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CombatTargetLocation_V_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_CombatTarget_AttackedMember_Get(nint self);
 
     [LibraryImport(library)]
@@ -21548,6 +24872,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_CompactingStore__Store_StoreEnd_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_Compass_CompassTargetData_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ConditionCheckParams_ActionRef_Get(nint self);
 
     [LibraryImport(library)]
@@ -21625,6 +24952,57 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ConeProjectile__CONE_RUNTIME_DATA_Origin_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ConfirmAndNameCallback_Menu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ConfirmAndNameCallback_Menu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ConfirmCloseRaceSexMenuCallback_Menu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ConfirmCloseRaceSexMenuCallback_Menu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ConfirmDestructiveChangesCallback_Menu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ConfirmDestructiveChangesCallback_Menu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ActorValue SF_ConfirmLevelUpAttributeCallback_ActorValue_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ConfirmLevelUpAttributeCallback_ActorValue_Set(nint self, ActorValue value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ConfirmLevelUpAttributeCallback_LevelUpMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ConfirmLevelUpAttributeCallback_LevelUpMenu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ConsoleData_File_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ConsoleData_File_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ConsoleData_PickRef_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ConsoleData_PickRef_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ConsoleData_Str_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_ConsoleData_Type_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ConsoleData_Type_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ConsoleLog_Buffer_Get(nint self);
@@ -22052,6 +25430,215 @@ internal static partial class NativeBindings
     internal static partial void SF_CraftingMenu_SetCraftingSubMenu(nint self, nint craftingSubMenu);
 
     [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu_Categories_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__AlchemyMenu_CurrentIngredientIdx_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_CurrentIngredientIdx_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__AlchemyMenu_IngredientEntries(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_IngredientEntries_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__AlchemyMenu_IngredientEntries_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_IngredientEntries_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu_NewRecipeFormatString_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_NewRecipeFormatString_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__AlchemyMenu_PlayerHasPurityPerk_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_PlayerHasPurityPerk_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu_PotionCreationData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu_ResultPotionEntry_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_ResultPotionEntry_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu_ResultPotion_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_ResultPotion_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__AlchemyMenu_SelectedIndexes(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_SelectedIndexes_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__AlchemyMenu_SelectedIndexes_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu_SelectedIndexes_PushBack(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu__CraftItemCallback_SubMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__CraftItemCallback_SubMenu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect1FilterID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect1FilterID_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect2FilterID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect2FilterID_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect3FilterID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect3FilterID_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect4FilterID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect4FilterID_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Ingredient_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Ingredient_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_IsNotGreyed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_IsNotGreyed_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_IsSelected_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_IsSelected_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_New();
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__AlchemyMenu__PotionCreationData_IngredientEntries(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__AlchemyMenu__PotionCreationData_UsableEffectsMaps(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__PotionCreationData_UsableEffectsMaps_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__AlchemyMenu__PotionCreationData_UsableEffectsMaps_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__PotionCreationData_UsableEffectsMaps_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu__QuitMenuCallback_SubMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__QuitMenuCallback_SubMenu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__UsableEffectMap_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__AlchemyMenu__UsableEffectMap_EffectIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__UsableEffectMap_EffectIndex_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__AlchemyMenu__UsableEffectMap_IngredientIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__UsableEffectMap_IngredientIndex_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__AlchemyMenu__UsableEffectMap_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__AlchemyMenu__UsableEffectMap_NextCompatibleEffectMapIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__AlchemyMenu__UsableEffectMap_NextCompatibleEffectMapIndex_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__ConstructibleObjectMenu_CurrentIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__ConstructibleObjectMenu_CurrentIndex_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__ConstructibleObjectMenu_MaterialFilterFlags(nint self, ref Entry_uint_CraftingSubMenus_ConstructibleObjectMenu_FilterFlags buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__ConstructibleObjectMenu_Recipes(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__ConstructibleObjectMenu_Recipes_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__ConstructibleObjectMenu_Recipes_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__ConstructibleObjectMenu_Recipes_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback_SubMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback_SubMenu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__ConstructibleObjectMenu__ItemEntry_ConstructibleObject_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__ConstructibleObjectMenu__ItemEntry_ConstructibleObject_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__ConstructibleObjectMenu__ItemEntry_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__ConstructibleObjectMenu__ItemEntry_FilterFlag_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__ConstructibleObjectMenu__ItemEntry_FilterFlag_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__ConstructibleObjectMenu__ItemEntry_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_CraftingSubMenus__CraftingSubMenu_AdditionalDescription_Get(nint self);
 
     [LibraryImport(library)]
@@ -22111,6 +25698,306 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_CraftingSubMenus__CraftingSubMenu_View_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu_Categories_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CraftingSubMenus__EnchantConstructMenu_ChargeAmount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_ChargeAmount_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu_CraftItemPreview_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_CraftItemPreview_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu_CreateEffectFunctor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__EnchantConstructMenu_CurrentCategory_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_CurrentCategory_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu_CustomName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_CustomName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__EnchantConstructMenu_EnabledFilters_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_EnabledFilters_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CraftingSubMenus__EnchantConstructMenu_EnchantmentCost_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_EnchantmentCost_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__EnchantConstructMenu_Exiting_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_Exiting_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__EnchantConstructMenu_Filters(nint self, ref CraftingSubMenus.EnchantConstructMenu.FilterFlag buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__EnchantConstructMenu_HasHighlightedEntry_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_HasHighlightedEntry_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__EnchantConstructMenu_HighlightIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_HighlightIndex_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu_InventoryLists_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__EnchantConstructMenu_ListEntries(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_ListEntries_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__EnchantConstructMenu_ListEntries_RemoveAt(nint self, int index);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_RenameItem(nint self, string name);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_RenameItem_Impl(nint self, nint entryData, nint extraList, string name);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu_Selected_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__EnchantConstructMenu_SliderEnchantmentIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_SliderEnchantmentIndex_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CraftingSubMenus__EnchantConstructMenu_SliderMaxMagnitude_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_SliderMaxMagnitude_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__EnchantConstructMenu_SliderShown_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_SliderShown_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu_UpdateInterface(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_FilterFlag_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_FilterFlag_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_GetName(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_Selected_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_Selected_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_SetData(nint self, nint dataContainer);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_ShowInItemCard(nint self, nint menu);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntry_ShowItem3D(nint self, [MarshalAs(UnmanagedType.U1)] bool show);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_BaseObject_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_BaseObject_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_CostliestEffect_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_CostliestEffect_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_CreatedEffects(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_CreatedEffects_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_CreatedEffects_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_CreatedEffects_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_CreatedEnchantment_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_CreatedEnchantment_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_EnchantmentParams_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_EnchantmentParams_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial FormType SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_FormType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_FormType_Set(nint self, FormType value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_SoulGemRatio_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor_SoulGemRatio_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback_SubMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback_SubMenu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry_Data_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry_Data_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry_Magnitude_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry_Magnitude_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry_MaxMagnitude_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry_MaxMagnitude_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry_Data_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry_Data_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__EnchantConstructMenu__Selections_Effects(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__Selections_Effects_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__EnchantConstructMenu__Selections_Effects_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__Selections_Item_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__EnchantConstructMenu__Selections_NumEnchantmentsAllowed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__EnchantConstructMenu__Selections_NumEnchantmentsAllowed_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__EnchantConstructMenu__Selections_SoulGem_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_CraftingSubMenus__SmithingMenu_CurrentIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu_CurrentIndex_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__SmithingMenu_FurnitureRef_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__SmithingMenu_Recipes(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu_Recipes_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_CraftingSubMenus__SmithingMenu_Recipes_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu_Recipes_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CraftingSubMenus__SmithingMenu_SelectedIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu_SelectedIndex_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial FormType SF_CraftingSubMenus__SmithingMenu_SmithingType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu_SmithingType_Set(nint self, FormType value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__SmithingMenu__SmithingConfirmCallback_SubMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu__SmithingConfirmCallback_SubMenu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__SmithingMenu__SmithingItemEntry_ConstructibleObject_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu__SmithingItemEntry_ConstructibleObject_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu__SmithingItemEntry_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__SmithingMenu__SmithingItemEntry_Item_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_CraftingSubMenus__SmithingMenu__SmithingItemEntry_Item_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CraftingSubMenus__SmithingMenu__SmithingItemEntry_New();
 
     [LibraryImport(library)]
     internal static partial void SF_CreatureSounds_Delete(nint self);
@@ -22202,6 +26089,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_CursorMenu_AsMenuEventHandler(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_CustomActorPackageData_Data_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial byte SF_DECAL_CREATION_DATA_AlphaBlending_Get(nint self);
@@ -22608,6 +26498,18 @@ internal static partial class NativeBindings
     internal static partial nint SF_DetectionEvent_TimeStamp_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial byte SF_DetectionState_HasLOS_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_DetectionState_HasLOS_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_DetectionState_Level_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_DetectionState_Level_Set(nint self, int value);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_DeviceConnectEvent_Connected_Get(nint self);
 
@@ -22821,6 +26723,35 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_DoorTeleportData_Rotation_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_DragonCameraState_DragonHandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_DragonCameraState_DragonHandle_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_DragonCameraState_LockedOnTarget_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_DragonCameraState_LockedOnTarget_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_DragonCameraState_TargetLockHandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_DragonCameraState_TargetLockHandle_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_DragonRidingHandler_GetVRRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_DragonRidingHandler__VR_RUNTIME_DATA_DragonRidingActive_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_DragonRidingHandler__VR_RUNTIME_DATA_DragonRidingActive_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial ActorValue SF_DualValueModifierEffect_GetAdditionalActorValue(nint self);
@@ -23992,6 +27923,21 @@ internal static partial class NativeBindings
     internal static partial void SF_EnhanceWeaponEffect_SecondaryActorValue_Set(nint self, ActorValue value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_EscortActorPackageData_EscortPackageData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_EscortActorPackageData_EscortPackage_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_EscortActorPackageData_EscortPackage_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_EscortActorPackageData_Target_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_EscortActorPackageData_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial void SF_Explosion_FindTargets(nint self);
 
     [LibraryImport(library)]
@@ -24086,6 +28032,24 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_Explosion__EXPLOSION_RUNTIME_DATA_WeaponSource_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExteriorCellLoader_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExteriorCellLoader_GetSingleton();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExteriorCellLoader_Lock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ExteriorCellLoader_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExteriorCellLoader_QueueCellLoad(nint self, nint space, short x, short y, [MarshalAs(UnmanagedType.U1)] bool unk);
+
+    [LibraryImport(library)]
+    internal static partial int SF_ExteriorCellLoader_QueuedCellMap(nint self, ref Entry_uint_CellLoaderTask buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraAction_ActionRef_Get(nint self);
@@ -26996,6 +30960,39 @@ internal static partial class NativeBindings
     internal static partial bool SF_FUNCTION_DATA_Params_Set(nint self, int index, nint value);
 
     [LibraryImport(library)]
+    internal static partial float SF_FaderData_FadeDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FaderData_FadeDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FaderData_IsBlack_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FaderData_IsBlack_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FaderData_IsFadingOut_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FaderData_IsFadingOut_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_FaderData_MinDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FaderData_MinDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FaderData_PausesGame_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FaderData_PausesGame_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_FaderMenu_GetRuntimeData(nint self);
 
     [LibraryImport(library)]
@@ -27004,6 +31001,33 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_FaderMenu__RUNTIME_DATA_IsActive_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_FastTravelConfirmCallback_CursorPosX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FastTravelConfirmCallback_CursorPosX_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_FastTravelConfirmCallback_CursorPosY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FastTravelConfirmCallback_CursorPosY_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_FastTravelConfirmCallback_GetRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_FastTravelConfirmCallback_MapMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FastTravelConfirmCallback_MapMenu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_FastTravelConfirmCallback__RUNTIME_DATA_Coords_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FastTravelConfirmCallback__RUNTIME_DATA_Coords_Set(nint self, NiPoint3 value);
 
     [LibraryImport(library)]
     internal static partial nint SF_FavoritesMenu_GetRuntimeData(nint self);
@@ -27055,6 +31079,104 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_FavoritesMenu__RUNTIME_DATA_Root_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_FindTriangleForLocationFilterCheckDeltaZ_MaxDistAbove_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FindTriangleForLocationFilterCheckDeltaZ_MaxDistAbove_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_FindTriangleForLocationFilterCheckDeltaZ_MaxDistBelow_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FindTriangleForLocationFilterCheckDeltaZ_MaxDistBelow_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FirstPersonState_CanProcess(nint self, nint @event);
+
+    [LibraryImport(library)]
+    internal static partial float SF_FirstPersonState_CurrentPitchOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState_CurrentPitchOffset_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_FirstPersonState_DampeningOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState_DampeningOffset_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_FirstPersonState_FirstPersonCameraObj_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState_FirstPersonCameraObj_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_FirstPersonState_FirstPersonFOVControl_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState_FirstPersonFOVControl_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_FirstPersonState_GetAERuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_FirstPersonState_GetSERuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_FirstPersonState_LastFrameSpringVelocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState_LastFrameSpringVelocity_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_FirstPersonState_LastPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState_LastPosition_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_FirstPersonState_SittingRotation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState_SittingRotation_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_FirstPersonState_TargetPitchOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState_TargetPitchOffset_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FirstPersonState__AE_RUNTIME_DATA_CameraOverride_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState__AE_RUNTIME_DATA_CameraOverride_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FirstPersonState__AE_RUNTIME_DATA_CameraPitchOverride_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState__AE_RUNTIME_DATA_CameraPitchOverride_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FirstPersonState__SE_RUNTIME_DATA_CameraOverride_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState__SE_RUNTIME_DATA_CameraOverride_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FirstPersonState__SE_RUNTIME_DATA_CameraPitchOverride_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FirstPersonState__SE_RUNTIME_DATA_CameraPitchOverride_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial nint SF_FixedStrings_ActorResponse_Get(nint self);
@@ -28191,6 +32313,36 @@ internal static partial class NativeBindings
     internal static partial nint SF_FormTypeToString(FormType formType, out int length);
 
     [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FreeCameraState_CanProcess(nint self, nint @event);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FreeCameraState_LockToZPlane_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FreeCameraState_LockToZPlane_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_FreeCameraState_Translation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FreeCameraState_Translation_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_FreeCameraState_UseRunSpeed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FreeCameraState_UseRunSpeed_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_FreeCameraState_VerticalDirection_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_FreeCameraState_VerticalDirection_Set(nint self, short value);
+
+    [LibraryImport(library)]
     internal static partial void SF_FriendshipFactionsStruct_Delete(nint self);
 
     [LibraryImport(library)]
@@ -28271,6 +32423,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_GColor__RGB32_Red_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GFxEvent_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxEvent_New();
 
     [LibraryImport(library)]
     internal static partial uint SF_GFxEvent_Type_Get(nint self);
@@ -28412,6 +32570,9 @@ internal static partial class NativeBindings
     internal static partial void SF_GFxMovieDef_WaitForLoadFinish(nint self, [MarshalAs(UnmanagedType.U1)] bool cancel);
 
     [LibraryImport(library)]
+    internal static partial void SF_GFxMovieDef__MemoryParams_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_GFxMovieDef__MemoryParams_Desc_Get(nint self);
 
     [LibraryImport(library)]
@@ -28431,6 +32592,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_GFxMovieDef__MemoryParams_MaxCollectionRoots_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxMovieDef__MemoryParams_New();
 
     [LibraryImport(library)]
     internal static partial float SF_GFxMovieView_Advance(nint self, float deltaT, uint frameCatchUpCount);
@@ -29520,6 +33684,9 @@ internal static partial class NativeBindings
     internal static partial void SF_GMemoryHeap__HeapDesc_Clear(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_GMemoryHeap__HeapDesc_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_GMemoryHeap__HeapDesc_Flags_Get(nint self);
 
     [LibraryImport(library)]
@@ -29548,6 +33715,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_GMemoryHeap__HeapDesc_MinAlign_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GMemoryHeap__HeapDesc_New();
 
     [LibraryImport(library)]
     internal static partial ulong SF_GMemoryHeap__HeapDesc_Reserve_Get(nint self);
@@ -30600,6 +34770,18 @@ internal static partial class NativeBindings
     internal static partial void SF_GridCellArray_WorldCenter_Set(nint self, NiPoint3 value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_GuardActorPackageData_Target_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GuardActorPackageData_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_GuardActorPackageData_WarningTimer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GuardActorPackageData_WarningTimer_Set(nint self, float value);
+
+    [LibraryImport(library)]
     internal static partial int SF_GuideEffect_Hazards(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -30750,6 +34932,76 @@ internal static partial class NativeBindings
     internal static partial void SF_HUDMeter_SetPctName_Set(nint self, string? value);
 
     [LibraryImport(library)]
+    internal static partial float SF_HUDNotifications_LevelPoints_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications_LevelPoints_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDNotifications_Objectives_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_HUDNotifications_Queue(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications_Queue_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HUDNotifications_Queue_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications_Queue_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_HUDNotifications_Time_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications_Time_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDNotifications__Notification_Quest_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications__Notification_Quest_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDNotifications__Notification_Sound_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_HUDNotifications__Notification_Sound_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDNotifications__Notification_Status_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_HUDNotifications__Notification_Status_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDNotifications__Notification_Text_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_HUDNotifications__Notification_Text_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_HUDNotifications__Notification_Time_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications__Notification_Time_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_HUDNotifications__Notification_Type_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications__Notification_Type_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDNotifications__Notification_Word_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications__Notification_Word_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial void SF_HUDObject_CleanUp(nint self);
 
     [LibraryImport(library)]
@@ -30834,6 +35086,271 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_Hazard__HAZARD_RUNTIME_DATA_TargetTimer_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlockFreeHead_LeftChild_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlockFreeHead_LeftChild_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlockFreeHead_New();
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_HeapBlockFreeHead_ParentPtrAndBlackBit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlockFreeHead_ParentPtrAndBlackBit_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlockFreeHead_RightChild_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlockFreeHead_RightChild_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlock_FreeOrUsed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_HeapBlock_MemSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock_MemSize_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlock_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlock_NextFree_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock_NextFree_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlock_Previous_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock_Previous_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlock__FreeOrUsed_Free_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlock__FreeOrUsed_Used_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HeapBlock__Free_PrevFree_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Free_PrevFree_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_CheckPoint1_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_CheckPoint1_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_CheckPoint2_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_CheckPoint2_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_HeapBlock__Used_GetCheckPoint(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_HeapBlock__Used_GetMemContext(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_HeapBlock__Used_GetStackTrace(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_MemContext1_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_MemContext1_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_MemContext2_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_MemContext2_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_MemContext3_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_MemContext3_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_MemContext4_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_MemContext4_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_MemContext5_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_MemContext5_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_MemContext6_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_MemContext6_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_MemContext7_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_MemContext7_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_MemContext8_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_MemContext8_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace10_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace10_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace13_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace13_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace14_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace14_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace15_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace15_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace16_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace16_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace17_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace17_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace18_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace18_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace19_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace19_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace1_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace1_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace20_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace20_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace2_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace2_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace3_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace3_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace4_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace4_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace5_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace5_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace6_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace6_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace7_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace7_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace8_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace8_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_HeapBlock__Used_StackTrace9_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlock__Used_StackTrace9_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial ulong SF_HeapStats_BlockOverhead_Get(nint self);
@@ -31728,6 +36245,18 @@ internal static partial class NativeBindings
     internal static partial void SF_HitData_Weapon_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial float SF_HorseCameraState_HorseCurrentDirection_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HorseCameraState_HorseCurrentDirection_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HorseCameraState_HorseRefHandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HorseCameraState_HorseRefHandle_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IAIWorldLocationHandle_AllocateLocation(nint self, nint context);
 
     [LibraryImport(library)]
@@ -32265,6 +36794,25 @@ internal static partial class NativeBindings
     internal static partial void SF_IOTask_Requeue(nint self, uint newPriority);
 
     [LibraryImport(library)]
+    internal static partial void SF_IPackageData_Assign(nint self, nint other);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IPackageData_GetTypeName(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IPackageData_InitPackage(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_IPackageData_IsNotEqual(nint self, nint other);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IPackageData_LoadBuffer(nint self, nint buf);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IPackageData_LoadPackage(nint self, nint mod);
+
+    [LibraryImport(library)]
     internal static partial void SF_IProcedureTreeItem_Execute(nint self, nint execState);
 
     [LibraryImport(library)]
@@ -32343,6 +36891,174 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_IProcedureTreeItem__ProcedureExecContext_RecheckConditions_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_IUnknown_AddRef(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_IUnknown_Release(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_IXAPO_CalcInputFrames(nint self, uint outputFrameCount);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_IXAPO_CalcOutputFrames(nint self, uint inputFrameCount);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAPO_Initialize(nint self, nint data, uint dataByteSize);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAPO_LockForProcess(nint self, uint inputLockedParameterCount, nint inputLockedParameters, uint outputLockedParameterCount, nint outputLockedParameters);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAPO_Process(nint self, uint inputProcessParameterCount, nint inputProcessParameters, uint outputProcessParameterCount, nint outputProcessParameters, int isEnabled);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAPO_Reset(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAPO_UnlockForProcess(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2EngineCallback_OnCriticalError(nint self, int error);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2EngineCallback_OnProcessingPassEnd(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2EngineCallback_OnProcessingPassStart(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2SourceVoice_Discontinuity(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2SourceVoice_ExitLoop(nint self, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2SourceVoice_FlushSourceBuffers(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2SourceVoice_GetFrequencyRatio(nint self, out float ratio);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2SourceVoice_GetState(nint self, nint voiceState);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2SourceVoice_SetFrequencyRatio(nint self, float ratio, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2SourceVoice_SetSourceSampleRate(nint self, uint newSourceSampleRate);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2SourceVoice_Start(nint self, uint flags, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2SourceVoice_Stop(nint self, uint flags, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2SourceVoice_SubmitSourceBuffer(nint self, nint buffer, nint bufferWMA);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2VoiceCallback_OnBufferEnd(nint self, nint bufferContext);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2VoiceCallback_OnBufferStart(nint self, nint bufferContext);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2VoiceCallback_OnLoopEnd(nint self, nint bufferContext);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2VoiceCallback_OnStreamEnd(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2VoiceCallback_OnVoiceError(nint self, nint bufferContext, int error);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2VoiceCallback_OnVoiceProcessingPassEnd(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2VoiceCallback_OnVoiceProcessingPassStart(nint self, uint bytesRequired);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2Voice_DestroyVoice(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_DisableEffect(nint self, uint effectIndex, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_EnableEffect(nint self, uint effectIndex, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2Voice_GetChannelVolumes(nint self, uint channels, out float volumes);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_GetEffectParameters(nint self, uint effectIndex, nint parameters, uint parametersByteSize);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2Voice_GetEffectState(nint self, uint effectIndex, out int enabled);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2Voice_GetFilterParameters(nint self, nint parameters);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2Voice_GetOutputFilterParameters(nint self, nint destinationVoice, nint parameters);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2Voice_GetOutputMatrix(nint self, nint destinationVoice, uint sourceChannels, uint destinationChannels, out float levelMatrix);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2Voice_GetVoiceDetails(nint self, nint voiceDetails);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2Voice_GetVolume(nint self, out float volume);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_SetEffectChain(nint self, nint effectChain);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_SetEffectParameters(nint self, uint effectIndex, nint parameters, uint parametersByteSize, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_SetFilterParameters(nint self, nint parameters, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_SetOutputFilterParameters(nint self, nint destinationVoice, nint parameters, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_SetOutputVoices(nint self, nint sendList);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2Voice_SetVolume(nint self, float volume, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2_CommitChanges(nint self, uint operationSet);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2_GetDeviceCount(nint self, out uint count);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2_GetDeviceDetails(nint self, uint index, nint details);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2_GetPerformanceData(nint self, nint perfData);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2_Initialize(nint self, uint flags, XAUDIO2_PROCESSORS.XAUDIO2_WINDOWS_PROCESSOR_SPECIFIER xAudio2Processor);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2_RegisterForCallbacks(nint self, nint callback);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2_SetDebugConfiguration(nint self, nint debugConfiguration, nint reserved);
+
+    [LibraryImport(library)]
+    internal static partial int SF_IXAudio2_StartEngine(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2_StopEngine(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_IXAudio2_UnregisterForCallbacks(nint self, nint callback);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceBaseData_Cinematic_Get(nint self);
@@ -32499,6 +37215,16 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceData_New();
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ImageSpaceEffectDepthOfField_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceEffectDepthOfField_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_ImageSpaceEffectOption_Options(nint self, [MarshalAs(UnmanagedType.U1)] ref bool buffer, int capacity);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -34781,6 +39507,18 @@ internal static partial class NativeBindings
     internal static partial nint SF_InventoryMenu__RUNTIME_DATA_Root_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial uint SF_InventoryUpdateData_InventoryRef_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_InventoryUpdateData_InventoryRef_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_InventoryUpdateData_UpdateObj_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_InventoryUpdateData_UpdateObj_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ItemCard_InfoText_Get(nint self);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
@@ -34847,6 +39585,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_ItemList__Item_Obj_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_JobListManager__ServingThread_GetSingleton();
 
     [LibraryImport(library)]
     internal static partial nint SF_JournalMenu_AsMenuEventHandler(nint self);
@@ -35058,7 +39799,31 @@ internal static partial class NativeBindings
     internal static partial void SF_LOADED_REF_DATA_UnderwaterCount_Set(nint self, short value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_LegendarySkillResetConfirmCallback_Menu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_LegendarySkillResetConfirmCallback_Menu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ActorValue SF_LegendarySkillResetConfirmCallback_Skill_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_LegendarySkillResetConfirmCallback_Skill_Set(nint self, ActorValue value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_LevelUpMenu_GetRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ActorValue SF_LevelUpMenu__ConfirmLevelUpAttributeCallback_ActorValue_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_LevelUpMenu__ConfirmLevelUpAttributeCallback_ActorValue_Set(nint self, ActorValue value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_LevelUpMenu__ConfirmLevelUpAttributeCallback_Menu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_LevelUpMenu__ConfirmLevelUpAttributeCallback_Menu_Set(nint self, nint value);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -35216,6 +39981,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_LoadedInventoryModel_SpModel_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_LoadingMenuData_CurrentLocation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_LoadingMenuData_CurrentLocation_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_LoadingMenu_GetRuntimeData(nint self);
 
     [LibraryImport(library)]
@@ -35318,6 +40089,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_LocalMapMenu_MapMarkers_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_LocalMapMenu__InputHandler_LocalMapMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_LocalMapMenu__InputHandler_LocalMapMenu_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_LocalMapMenu__LocalMapCullingProcess_CullingJob_Get(nint self);
@@ -35804,6 +40581,56 @@ internal static partial class NativeBindings
     internal static partial float SF_MagicFormulas_GetWortcraftEffectStrength(float alchemySkill);
 
     [LibraryImport(library)]
+    internal static partial nint SF_MagicItemDataCollector_CostliestEffect_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_CostliestEffect_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_MagicItemDataCollector_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_Flags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_MagicItemDataCollector_HighestArea_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_HighestArea_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MagicItemDataCollector_LargestAreaEffect_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_LargestAreaEffect_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_MagicItemDataCollector_MaxCost_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_MaxCost_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_MagicItemDataCollector_ProjectileEffectList(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_ProjectileEffectList_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_MagicItemDataCollector_ProjectileEffectList_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_ProjectileEffectList_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_MagicItemDataCollector_SummonsExtraLargeCreature_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_SummonsExtraLargeCreature_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_MagicItemData_BaseForm_Get(nint self);
 
     [LibraryImport(library)]
@@ -35834,6 +40661,22 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_MagicItemData_GetName(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_MagicItemFindFunctor_IndexCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemFindFunctor_IndexCount_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_MagicItemFindFunctor_MatchCondition(nint self, nint effect);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MagicItemFindKeywordFunctor_Keyword_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MagicItemFindKeywordFunctor_Keyword_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial void SF_MagicItemList_Delete(nint self);
@@ -36499,6 +41342,54 @@ internal static partial class NativeBindings
     internal static partial void SF_Main__RUNTIME_DATA_ResetGame_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial NiPoint3 SF_MapCameraStates__Transition_CurrentPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MapCameraStates__Transition_CurrentPosition_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_MapCameraStates__Transition_ZoomDestination_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MapCameraStates__Transition_ZoomDestination_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_MapCameraStates__World_CurrentPositionScrollOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MapCameraStates__World_CurrentPositionScrollOffset_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_MapCameraStates__World_CurrentPosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MapCameraStates__World_CurrentPosition_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MapCameraStates__World_MapData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MapCameraStates__World_MapData_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_MapCameraStates__World_MultiplierOfUnk44_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MapCameraStates__World_MultiplierOfUnk44_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MapCameraStates__World__MapData_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MapCameraStates__World__MapData_MaximumCoordinates_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MapCameraStates__World__MapData_MinimumCoordinates_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MapCameraStates__World__MapData_New();
+
+    [LibraryImport(library)]
     internal static partial void SF_MapCamera_SetMapCameraRoot(nint self, nint root, NiPoint3 mapPos);
 
     [LibraryImport(library)]
@@ -36781,6 +41672,13 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_MaterialIDToString(MATERIAL_ID materialID, out int length);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_MemoryHeap_DeletingHeap_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MemoryHeap_DeletingHeap_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial uint SF_MemoryManager_AlignmentForPools_Get(nint self);
@@ -38113,6 +43011,13 @@ internal static partial class NativeBindings
     internal static partial void SF_MistMenu__VR_RUNTIME_DATA_SuppressPostDisplay_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ModManagerData_UseTransparentBackground_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ModManagerData_UseTransparentBackground_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ModManagerMenu_AsGFxFunctionHandler(nint self);
 
     [LibraryImport(library)]
@@ -38165,6 +43070,18 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_Modifiers_Modifiers_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_MonitorAPO_Amplitude_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MonitorAPO_Amplitude_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_MonitorAPO_NumChannels_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_MonitorAPO_NumChannels_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial float SF_Moon_AngleFadeEnd_Get(nint self);
@@ -38745,6 +43662,12 @@ internal static partial class NativeBindings
     internal static partial void SF_NiBillboardNode_SetMode(nint self, NiBillboardNode.FaceMode mode);
 
     [LibraryImport(library)]
+    internal static partial uint SF_NiBinaryExtraData_Size_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiBinaryExtraData_Size_Set(nint self, uint value);
+
+    [LibraryImport(library)]
     internal static partial uint SF_NiBinaryStream__BufferInfo_BufferAllocSize_Get(nint self);
 
     [LibraryImport(library)]
@@ -38801,6 +43724,16 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_NiBoneMatrixSetterI_SetBoneMatrices(nint self, nint skin, nint partition, nint transform);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_NiBooleanExtraData_Create(string name, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiBooleanExtraData_Data_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiBooleanExtraData_Data_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial NiPoint3 SF_NiBound_Center_Get(nint self);
@@ -39490,6 +44423,15 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     internal static partial void SF_NiFloatData_Type_Set(nint self, NiAnimationKey.KeyType value);
 
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_NiFloatExtraData_Create(string name, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_NiFloatExtraData_Value_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiFloatExtraData_Value_Set(nint self, float value);
+
     [LibraryImport(library)]
     internal static partial nint SF_NiFloatInterpolator_FloatData_Get(nint self);
 
@@ -39513,6 +44455,24 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_NiFloatKey_SetValue(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiFloatsExtraData_GetIndex(nint self, float element, out uint returnValue);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiFloatsExtraData_Insert(nint self, float element);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiFloatsExtraData_Remove(nint self, float element);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_NiFloatsExtraData_Size_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiFloatsExtraData_Size_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial NiColor SF_NiFogProperty_FarColor_Get(nint self);
@@ -39683,6 +44643,33 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiGeometry__RUNTIME_DATA_SpSkinInstance_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_NiIntegerExtraData_Create(string name, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_NiIntegerExtraData_Value_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiIntegerExtraData_Value_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiIntegersExtraData_GetIndex(nint self, int element, out uint returnValue);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiIntegersExtraData_Insert(nint self, int element);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiIntegersExtraData_Remove(nint self, int element);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_NiIntegersExtraData_Size_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiIntegersExtraData_Size_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiInterpController_CreateBlendInterpolator(nint self, ushort index, [MarshalAs(UnmanagedType.U1)] bool managerControlled, [MarshalAs(UnmanagedType.U1)] bool accumulateAnimations, float weightThreshold, byte arraySize);
@@ -39936,6 +44923,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiMeshParticleSystem_GetMeshParticleSystemRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiMultiTargetTransformController_BlendInterps_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiMultiTargetTransformController_BlendInterps_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_NiMultiTargetTransformController_NumInterps_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiMultiTargetTransformController_NumInterps_Set(nint self, ushort value);
 
     [LibraryImport(library)]
     internal static partial short SF_NiNPShortPoint3_X_Get(nint self);
@@ -40208,6 +45207,55 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_NiPSysData__PSYS_RUNTIME_DATA_ParticleInfo_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_NiPSysGravityModifier_Decay_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiPSysGravityModifier_Decay_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_NiPSysGravityModifier_ForceType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiPSysGravityModifier_ForceType_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_NiPSysGravityModifier_GravityAxis_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiPSysGravityModifier_GravityAxis_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiPSysGravityModifier_GravityObj_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiPSysGravityModifier_GravityObj_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_NiPSysGravityModifier_Scale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiPSysGravityModifier_Scale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_NiPSysGravityModifier_Strength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiPSysGravityModifier_Strength_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_NiPSysGravityModifier_Turbulence_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiPSysGravityModifier_Turbulence_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiPSysGravityModifier_WorldAligned_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiPSysGravityModifier_WorldAligned_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -40993,6 +46041,31 @@ internal static partial class NativeBindings
     internal static partial int SF_NiStream_TopObjects(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiStringExtraData_Value_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiStringsExtraData_GetIndex(nint self, string element, out uint returnValue);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiStringsExtraData_Insert(nint self, string element);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiStringsExtraData_Remove(nint self, string element);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_NiStringsExtraData_Replace(nint self, string from, string to);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_NiStringsExtraData_Size_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiStringsExtraData_Size_Set(nint self, uint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiTexture_FormatPrefs_Get(nint self);
 
     [LibraryImport(library)]
@@ -41578,6 +46651,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_OcclusionPlaneLinkedRefData_New();
 
     [LibraryImport(library)]
+    internal static partial nint SF_OldMessageBoxCallback_Callback_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_OverrideData_AddedData(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -41986,6 +47062,64 @@ internal static partial class NativeBindings
     internal static partial void SF_PackageTarget__Target_RefOrObj_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_PathingCellInfo_CellID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_PathingCellInfo_WorldSpaceID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PathingCellInfo_WorldSpaceID_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PathingCellInfo__CellFormID_Coordinates_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_PathingCellInfo__CellFormID_FormID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PathingCellInfo__CellFormID_FormID_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PathingCell_PathingCellInfo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PathingDoor_BackwardLocation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PathingDoor_ForwardLocation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_PathingDoor_RefHandle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PathingDoor_RefHandle_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_PatrolActorPackageData_Objectives(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PatrolActorPackageData_Objectives_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_PatrolActorPackageData_Objectives_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PatrolActorPackageData_Objectives_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PatrolActorPackageData_RefHandle30_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PatrolActorPackageData_RefHandle30_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PatrolActorPackageData_Target_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PatrolActorPackageData_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial void SF_PatrolRefData_Delete(nint self);
 
     [LibraryImport(library)]
@@ -42051,6 +47185,30 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     internal static partial void SF_PerkRankData_Perk_Set(nint self, nint value);
 
+    [LibraryImport(library)]
+    internal static partial nint SF_PerkSelectConfirmCallback_Menu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PerkSelectConfirmCallback_Menu_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_PlacePlayerMarkerCallbackFunctor_CursorPosX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PlacePlayerMarkerCallbackFunctor_CursorPosX_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_PlacePlayerMarkerCallbackFunctor_CursorPosY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PlacePlayerMarkerCallbackFunctor_CursorPosY_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlacePlayerMarkerCallbackFunctor_MapMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PlacePlayerMarkerCallbackFunctor_MapMenu_Set(nint self, nint value);
+
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void SF_PlaySound(string editorID);
 
@@ -42077,6 +47235,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_PlayerActionObject_Timer_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerCameraTransitionState_TransitionFrom_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PlayerCameraTransitionState_TransitionFrom_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerCameraTransitionState_TransitionTo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PlayerCameraTransitionState_TransitionTo_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_PlayerCamera_CameraTarget_Get(nint self);
@@ -46944,6 +52114,12 @@ internal static partial class NativeBindings
     internal static partial void SF_RefAttachTechniqueInput_PhysicsWorld_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial uint SF_RefHandleUIData_Data_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_RefHandleUIData_Data_Set(nint self, uint value);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_ReferenceEffectController_EffectAttachesToCamera(nint self);
 
@@ -47399,6 +52575,55 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_SCRIPT_REFERENCED_OBJECT_VariableID_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_SandBoxActorPackageData_Entries(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SandBoxActorPackageData_Entries_Clear(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_SandBoxActorPackageData_Entries_RemoveAt(nint self, int index);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SandBoxActorPackageData_Entries_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_SandBoxActorPackageData_Target14_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SandBoxActorPackageData_Target14_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_SandBoxActorPackageData_Target4C_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SandBoxActorPackageData_Target4C_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_SandBoxActorPackageData_Target54_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SandBoxActorPackageData_Target54_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SandBoxActorPackageData__Entry_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_SandBoxActorPackageData__Entry_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SandBoxActorPackageData__Entry_Handle_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_SandBoxActorPackageData__Entry_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_SandBoxActorPackageData__Entry_State_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SandBoxActorPackageData__Entry_State_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial int SF_SayOnceTopicInfos_DateStamp_Get(nint self);
@@ -48792,6 +54017,18 @@ internal static partial class NativeBindings
     internal static partial void SF_SkyrimScript__Logger_LogPath_Set(nint self, string? value);
 
     [LibraryImport(library)]
+    internal static partial uint SF_SkyrimScript__ScriptMessageBoxCallback_StackID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SkyrimScript__ScriptMessageBoxCallback_StackID_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_SkyrimScript__ScriptMessageBoxCallback_Vm_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SkyrimScript__ScriptMessageBoxCallback_Vm_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_SkyrimScript__Store_RelPath_Get(nint self);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
@@ -49255,6 +54492,9 @@ internal static partial class NativeBindings
     internal static partial void SF_SpecialRefData_Type_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_SpecificItemCollector_Filter_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_SpellItem_Data_Get(nint self);
 
     [LibraryImport(library)]
@@ -49313,6 +54553,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_SpellItem__Data_SpellType_Set(nint self, MagicSystem.SpellType value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_SpendSoulCallback_MagicMenu_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SpendSoulCallback_MagicMenu_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_SprintHandler_GetVRRuntimeData(nint self);
@@ -49500,6 +54746,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_StatsMenu__RUNTIME_DATA_StarsNode_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_StealthMeter_SneakAnim_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_StealthMeter_SneakTextHolder_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_StealthMeter_SneakText_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_StealthMeter_StealthMeter_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_StolenItemValueStruct_Delete(nint self);
@@ -49711,6 +54969,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TESAIForm_SetConfidenceLevel(nint self, ACTOR_CONFIDENCE level);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESActionData_Create();
 
     [LibraryImport(library)]
     internal static partial nint SF_TESActorBaseData_ActorData_Get(nint self);
@@ -51034,6 +56295,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TESFile_Version_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESFormUIData_Data_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TESFormUIData_Data_Set(nint self, nint value);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -56828,6 +62095,9 @@ internal static partial class NativeBindings
     internal static partial void SF_TelekinesisEffect_ThrowVelocity_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_TeleportHandler_GetVRRuntimeData(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_TeleportPath_Delete(nint self);
 
     [LibraryImport(library)]
@@ -56928,6 +62198,156 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TemperingEntryPointCache_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ThirdPersonState_AnimatedBoneName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_ThirdPersonState_AnimatedBoneName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ThirdPersonState_AnimationRotation_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ThirdPersonState_ApplyOffsets_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_ApplyOffsets_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ThirdPersonState_CanProcess(nint self, nint @event);
+
+    [LibraryImport(library)]
+    internal static partial float SF_ThirdPersonState_CollisionPosValid_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_CollisionPosValid_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_ThirdPersonState_CollisionPos_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_CollisionPos_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_ThirdPersonState_CurrentYaw_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_CurrentYaw_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_ThirdPersonState_CurrentZoomOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_CurrentZoomOffset_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ThirdPersonState_FreeRotationEnabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_FreeRotationEnabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ThirdPersonState_FreeRotation_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ThirdPersonState_GetFreeRotationMode(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_HandleLookInput(nint self, nint input);
+
+    [LibraryImport(library)]
+    internal static partial float SF_ThirdPersonState_PitchZoomOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_PitchZoomOffset_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_ThirdPersonState_PosOffsetActual_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_PosOffsetActual_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_ThirdPersonState_PosOffsetExpected_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_PosOffsetExpected_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_ProcessWeaponDrawnChange(nint self, [MarshalAs(UnmanagedType.U1)] bool drawn);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_ResetFreeRotation(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ThirdPersonState_Rotation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_ThirdPersonState_SavedZoomOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_SavedZoomOffset_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_SetCameraHandle(nint self, ref uint handle);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_SetFreeRotationMode(nint self, [MarshalAs(UnmanagedType.U1)] bool weaponSheathed);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ThirdPersonState_StateNotActive_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_StateNotActive_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_ThirdPersonState_TargetYaw_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_TargetYaw_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_ThirdPersonState_TargetZoomOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_TargetZoomOffset_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ThirdPersonState_ThirdPersonCameraObj_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_ThirdPersonCameraObj_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ThirdPersonState_ThirdPersonFOVControl_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_ThirdPersonFOVControl_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_ThirdPersonState_ToggleAnimCam_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_ToggleAnimCam_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial NiPoint3 SF_ThirdPersonState_Translation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_Translation_Set(nint self, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_UpdateCameraCollision(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ThirdPersonState_UpdateRotation(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ThumbstickEvent_Init(nint self, ThumbstickEvent.InputTypes.InputType id, INPUT_DEVICES.INPUT_DEVICE device, float xValue, float yValue);
@@ -57043,6 +62463,40 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial int SF_TutorialMenu_QTutorialsShown(ref DEFAULT_OBJECTS.DEFAULT_OBJECT buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_TweenMenuCameraState_CurrentAddedFOV_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TweenMenuCameraState_CurrentAddedFOV_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TweenMenuCameraState_CurrentAddedRot_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_TweenMenuCameraState_EndingState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TweenMenuCameraState_EndingState_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_TweenMenuCameraState_InitialFOV_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TweenMenuCameraState_InitialFOV_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TweenMenuCameraState_IntialRotation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_TweenMenuCameraState_TargetAddedFOV_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TweenMenuCameraState_TargetAddedFOV_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TweenMenuCameraState_TargetAddedRot_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_TweenMenu_CloseTweenMenu();
@@ -57522,6 +62976,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_UnreachableLocation_Timestamp_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_UseWeaponActorPackageData_Target_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_UseWeaponActorPackageData_Target_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_UserEvents_Accept_Get(nint self);
@@ -58605,6 +64065,44 @@ internal static partial class NativeBindings
     internal static partial void SF_ValueModifierEffect_Value_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_VrSwimHandler_GetVRRuntimeData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_VrSwimHandler__VR_RUNTIME_DATA_HandLastStrokeTime(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_VrSwimHandler__VR_RUNTIME_DATA_HandLastStrokeTime_Set(nint self, int index, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_VrSwimHandler__VR_RUNTIME_DATA_HandRingIndex(nint self, ref int buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_VrSwimHandler__VR_RUNTIME_DATA_HandRingIndex_Set(nint self, int index, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_VrSwimHandler__VR_RUNTIME_DATA_HandSwimActive(nint self, [MarshalAs(UnmanagedType.U1)] ref bool buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_VrSwimHandler__VR_RUNTIME_DATA_HandSwimActive_Set(nint self, int index, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_VrSwimHandler__VR_RUNTIME_DATA_LastHandLocalPos(nint self, ref NiPoint3 buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_VrSwimHandler__VR_RUNTIME_DATA_LastHandLocalPos_Set(nint self, int index, NiPoint3 value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_VrSwimHandler__VR_RUNTIME_DATA_StrokeSamples(nint self, ref NiPoint3 buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_VrSwimHandler__VR_RUNTIME_DATA_StrokeSamples_Set(nint self, int index, NiPoint3 value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_W32__CRITICAL_SECTION_DebugInfo_Get(nint self);
 
     [LibraryImport(library)]
@@ -58630,6 +64128,24 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_W32__CRITICAL_SECTION_SpinCount_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_W32__D3DVECTOR_X_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__D3DVECTOR_X_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_W32__D3DVECTOR_Y_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__D3DVECTOR_Y_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_W32__D3DVECTOR_Z_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__D3DVECTOR_Z_Set(nint self, float value);
 
     [LibraryImport(library)]
     internal static partial nint SF_W32__D3D_SHADER_MACRO_Definition_Get(nint self);
@@ -58745,7 +64261,70 @@ internal static partial class NativeBindings
     internal static partial void SF_W32__WIN32_FIND_DATAA_Reserved1_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial ushort SF_W32__XINPUT_GAMEPAD_Buttons_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__XINPUT_GAMEPAD_Buttons_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_W32__XINPUT_GAMEPAD_LeftTrigger_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__XINPUT_GAMEPAD_LeftTrigger_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_W32__XINPUT_GAMEPAD_RightTrigger_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__XINPUT_GAMEPAD_RightTrigger_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_W32__XINPUT_GAMEPAD_ThumbLX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__XINPUT_GAMEPAD_ThumbLX_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_W32__XINPUT_GAMEPAD_ThumbLY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__XINPUT_GAMEPAD_ThumbLY_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_W32__XINPUT_GAMEPAD_ThumbRX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__XINPUT_GAMEPAD_ThumbRX_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_W32__XINPUT_GAMEPAD_ThumbRY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__XINPUT_GAMEPAD_ThumbRY_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_W32__XINPUT_STATE_Gamepad_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_W32__XINPUT_STATE_PacketNumber_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_W32__XINPUT_STATE_PacketNumber_Set(nint self, uint value);
+
+    [LibraryImport(library)]
     internal static partial int SF_W32__XMFLOAT4X4_M(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_WAVEFORMATEXTENSIBLE_DwChannelMask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_WAVEFORMATEXTENSIBLE_DwChannelMask_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WAVEFORMATEXTENSIBLE_Format_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WAVEFORMATEXTENSIBLE_SubFormat_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial NiPoint3 SF_WORLD_LOCATION_LocPt_Get(nint self);
@@ -59067,6 +64646,49 @@ internal static partial class NativeBindings
     internal static partial nint SF_WeaponAnimationGraphManagerHolder_AnimationGraphManager_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_WeaponEnchantmentController_Art_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_WeaponEnchantmentController_Art_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WeaponEnchantmentController_AttachRoot_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WeaponEnchantmentController_Caster_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_WeaponEnchantmentController_Caster_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_WeaponEnchantmentController_FirstPerson_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_WeaponEnchantmentController_FirstPerson_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WeaponEnchantmentController_LastWeapon_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_WeaponEnchantmentController_LastWeapon_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_WeaponEnchantmentController_SetAttachRoot(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WeaponEnchantmentController_Shader_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_WeaponEnchantmentController_Shader_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_WeaponEnchantmentController_Target_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_WeaponEnchantmentController_Target_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial uint SF_WeatherType_Chance_Get(nint self);
 
     [LibraryImport(library)]
@@ -59107,6 +64729,727 @@ internal static partial class NativeBindings
     internal static partial void SF_WorldSpaceMenu_SetupMenuNodeWithNif(nint self, string nif, [MarshalAs(UnmanagedType.U1)] bool unk);
 
     [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_CONE_InnerAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_InnerAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_CONE_InnerLPF_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_InnerLPF_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_CONE_InnerReverb_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_InnerReverb_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_CONE_InnerVolume_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_InnerVolume_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_CONE_New();
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_CONE_OuterAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_OuterAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_CONE_OuterLPF_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_OuterLPF_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_CONE_OuterReverb_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_OuterReverb_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_CONE_OuterVolume_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_CONE_OuterVolume_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DISTANCE_CURVE_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_DISTANCE_CURVE_New();
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DISTANCE_CURVE_POINT_DSPSetting_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DISTANCE_CURVE_POINT_DSPSetting_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DISTANCE_CURVE_POINT_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DISTANCE_CURVE_POINT_Distance_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DISTANCE_CURVE_POINT_Distance_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_DISTANCE_CURVE_POINT_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_DISTANCE_CURVE_PPoints_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DISTANCE_CURVE_PPoints_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_X3DAUDIO_DISTANCE_CURVE_PointCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DISTANCE_CURVE_PointCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DSP_SETTINGS_DopplerFactor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_DopplerFactor_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_X3DAUDIO_DSP_SETTINGS_DstChannelCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_DstChannelCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DSP_SETTINGS_EmitterToListenerAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_EmitterToListenerAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DSP_SETTINGS_EmitterToListenerDistance_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_EmitterToListenerDistance_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DSP_SETTINGS_EmitterVelocityComponent_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_EmitterVelocityComponent_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DSP_SETTINGS_LPFDirectCoefficient_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_LPFDirectCoefficient_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DSP_SETTINGS_LPFReverbCoefficient_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_LPFReverbCoefficient_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DSP_SETTINGS_ListenerVelocityComponent_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_ListenerVelocityComponent_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_DSP_SETTINGS_ReverbLevel_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_ReverbLevel_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_X3DAUDIO_DSP_SETTINGS_SrcChannelCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_DSP_SETTINGS_SrcChannelCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_X3DAUDIO_EMITTER_ChannelCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_ChannelCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_EMITTER_ChannelRadius_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_ChannelRadius_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_EMITTER_CurveDistanceScalar_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_CurveDistanceScalar_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_EMITTER_DopplerScalar_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_DopplerScalar_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_EMITTER_InnerRadiusAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_InnerRadiusAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_X3DAUDIO_EMITTER_InnerRadius_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_InnerRadius_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_OrientFront_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_OrientTop_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_PCone_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_PCone_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_PLFECurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_PLFECurve_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_PLPFDirectCurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_PLPFDirectCurve_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_PLPFReverbCurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_PLPFReverbCurve_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_PReverbCurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_PReverbCurve_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_PVolumeCurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_X3DAUDIO_EMITTER_PVolumeCurve_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_Position_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_X3DAUDIO_EMITTER_Velocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS_Format_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS_MaxFrameCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS_MaxFrameCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS_New();
+
+    [LibraryImport(library)]
+    internal static partial XAPO_BUFFER_FLAGS SF_XAPO_PROCESS_BUFFER_PARAMETERS_BufferFlags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_PROCESS_BUFFER_PARAMETERS_BufferFlags_Set(nint self, XAPO_BUFFER_FLAGS value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAPO_PROCESS_BUFFER_PARAMETERS_Buffer_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_PROCESS_BUFFER_PARAMETERS_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAPO_PROCESS_BUFFER_PARAMETERS_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_PROCESS_BUFFER_PARAMETERS_ValidFrameCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_PROCESS_BUFFER_PARAMETERS_ValidFrameCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAPO_REGISTRATION_PROPERTIES_Clsid_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAPO_REGISTRATION_PROPERTIES_CopyrightInfo(nint self, ref char buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_XAPO_REGISTRATION_PROPERTIES_CopyrightInfo_Set(nint self, int index, char value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_REGISTRATION_PROPERTIES_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_REGISTRATION_PROPERTIES_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_REGISTRATION_PROPERTIES_Flags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAPO_REGISTRATION_PROPERTIES_FriendlyName(nint self, ref char buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_XAPO_REGISTRATION_PROPERTIES_FriendlyName_Set(nint self, int index, char value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_REGISTRATION_PROPERTIES_MajorVersion_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_REGISTRATION_PROPERTIES_MajorVersion_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_REGISTRATION_PROPERTIES_MaxInputBufferCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_REGISTRATION_PROPERTIES_MaxInputBufferCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_REGISTRATION_PROPERTIES_MaxOutputBufferCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_REGISTRATION_PROPERTIES_MaxOutputBufferCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_REGISTRATION_PROPERTIES_MinInputBufferCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_REGISTRATION_PROPERTIES_MinInputBufferCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_REGISTRATION_PROPERTIES_MinOutputBufferCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_REGISTRATION_PROPERTIES_MinOutputBufferCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAPO_REGISTRATION_PROPERTIES_MinorVersion_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAPO_REGISTRATION_PROPERTIES_MinorVersion_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAPO_REGISTRATION_PROPERTIES_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_BUFFER_AudioBytes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_AudioBytes_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_BUFFER_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_Flags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_BUFFER_LoopBegin_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_LoopBegin_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_BUFFER_LoopCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_LoopCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_BUFFER_LoopLength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_LoopLength_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_BUFFER_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_BUFFER_PContext_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_BUFFER_PlayBegin_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_PlayBegin_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_BUFFER_PlayLength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_PlayLength_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_WMA_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_BUFFER_WMA_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_BUFFER_WMA_PacketCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_BUFFER_WMA_PacketCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_DEBUG_CONFIGURATION_BreakMask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEBUG_CONFIGURATION_BreakMask_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEBUG_CONFIGURATION_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAUDIO2_DEBUG_CONFIGURATION_LogFileline_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEBUG_CONFIGURATION_LogFileline_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAUDIO2_DEBUG_CONFIGURATION_LogFunctionName_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEBUG_CONFIGURATION_LogFunctionName_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAUDIO2_DEBUG_CONFIGURATION_LogThreadID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEBUG_CONFIGURATION_LogThreadID_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAUDIO2_DEBUG_CONFIGURATION_LogTiming_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEBUG_CONFIGURATION_LogTiming_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_DEBUG_CONFIGURATION_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_DEBUG_CONFIGURATION_TraceMask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEBUG_CONFIGURATION_TraceMask_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEVICE_DETAILS_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAUDIO2_DEVICE_DETAILS_DeviceID(nint self, ref char buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_XAUDIO2_DEVICE_DETAILS_DeviceID_Set(nint self, int index, char value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAUDIO2_DEVICE_DETAILS_DisplayName(nint self, ref char buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_XAUDIO2_DEVICE_DETAILS_DisplayName_Set(nint self, int index, char value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_DEVICE_DETAILS_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_DEVICE_DETAILS_OutputFormat_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial XAUDIO2_DEVICE_ROLES.XAUDIO2_DEVICE_ROLE SF_XAUDIO2_DEVICE_DETAILS_Role_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_DEVICE_DETAILS_Role_Set(nint self, XAUDIO2_DEVICE_ROLES.XAUDIO2_DEVICE_ROLE value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_EFFECT_CHAIN_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_EFFECT_CHAIN_EffectCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_EFFECT_CHAIN_EffectCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_EFFECT_CHAIN_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_EFFECT_CHAIN_PEffectDescriptors_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_EFFECT_CHAIN_PEffectDescriptors_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_EFFECT_DESCRIPTOR_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_XAUDIO2_EFFECT_DESCRIPTOR_InitialState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_EFFECT_DESCRIPTOR_InitialState_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_EFFECT_DESCRIPTOR_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_EFFECT_DESCRIPTOR_OutputChannels_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_EFFECT_DESCRIPTOR_OutputChannels_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_EFFECT_DESCRIPTOR_PEffect_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_EFFECT_DESCRIPTOR_PEffect_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_FILTER_PARAMETERS_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_XAUDIO2_FILTER_PARAMETERS_Frequency_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_FILTER_PARAMETERS_Frequency_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_FILTER_PARAMETERS_New();
+
+    [LibraryImport(library)]
+    internal static partial float SF_XAUDIO2_FILTER_PARAMETERS_OneOverQ_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_FILTER_PARAMETERS_OneOverQ_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial XAUDIO2_FILTER_TYPES.XAUDIO2_FILTER_TYPE SF_XAUDIO2_FILTER_PARAMETERS_Type_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_FILTER_PARAMETERS_Type_Set(nint self, XAUDIO2_FILTER_TYPES.XAUDIO2_FILTER_TYPE value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_ActiveMatrixMixCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_ActiveMatrixMixCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_ActiveResamplerCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_ActiveResamplerCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_ActiveSourceVoiceCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_ActiveSourceVoiceCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_ActiveSubmixVoiceCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_ActiveSubmixVoiceCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaSourceVoices_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaSourceVoices_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaStreams_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaStreams_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_XAUDIO2_PERFORMANCE_DATA_AudioCyclesSinceLastQuery_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_AudioCyclesSinceLastQuery_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_CurrentLatencyInSamples_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_CurrentLatencyInSamples_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_GlitchesSinceEngineStarted_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_GlitchesSinceEngineStarted_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_MaximumCyclesPerQuantum_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_MaximumCyclesPerQuantum_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_MemoryUsageInBytes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_MemoryUsageInBytes_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_MinimumCyclesPerQuantum_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_MinimumCyclesPerQuantum_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_PERFORMANCE_DATA_New();
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_XAUDIO2_PERFORMANCE_DATA_TotalCyclesSinceLastQuery_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_TotalCyclesSinceLastQuery_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_PERFORMANCE_DATA_TotalSourceVoiceCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_PERFORMANCE_DATA_TotalSourceVoiceCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_SEND_DESCRIPTOR_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_SEND_DESCRIPTOR_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_SEND_DESCRIPTOR_Flags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_SEND_DESCRIPTOR_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_SEND_DESCRIPTOR_POutputVoice_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_SEND_DESCRIPTOR_POutputVoice_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_VOICE_DETAILS_CreationFlags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_DETAILS_CreationFlags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_DETAILS_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_VOICE_DETAILS_InputChannels_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_DETAILS_InputChannels_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_VOICE_DETAILS_InputSampleRate_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_DETAILS_InputSampleRate_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_VOICE_DETAILS_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_SENDS_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_VOICE_SENDS_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_VOICE_SENDS_PSends_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_SENDS_PSends_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_VOICE_SENDS_SendCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_SENDS_SendCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_XAUDIO2_VOICE_STATE_BuffersQueued_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_STATE_BuffersQueued_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_STATE_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_VOICE_STATE_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_XAUDIO2_VOICE_STATE_PCurrentBufferContext_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_XAUDIO2_VOICE_STATE_SamplesPlayed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_XAUDIO2_VOICE_STATE_SamplesPlayed_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_ZeroOverheadHeap_MemSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ZeroOverheadHeap_MemSize_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ZeroOverheadHeap_MemoryBase_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ZeroOverheadHeap_Name_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ZeroOverheadHeap_NextFreeMem_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ahkpWorld_UserData_Get(nint self);
 
     [LibraryImport(library)]
@@ -59129,6 +65472,33 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_bhkBlendCollisionObject_World_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkCharProxyController_GetCharacterProxy(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCharProxyController_GetLinearVelocityImpl(nint self, nint velocity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkCharProxyController_Proxy_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCharProxyController_SetLinearVelocityImpl(nint self, nint velocity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkCharRigidBodyController_CharRigidBody_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCharRigidBodyController_CharacterCallback(nint self, nint world, nint characterRB);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCharRigidBodyController_ConsiderCollisionEntryForSlope(nint self, nint world, nint characterRB, nint entry, nint mgr, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_bhkCharRigidBodyController_GetSupportMass(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCharRigidBodyController_ProcessActualPoints(nint self, nint world, nint characterRB, nint entry, nint mgr, ref ushort buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial float SF_bhkCharacterController_Acrobatics_Get(nint self);
@@ -59448,6 +65818,18 @@ internal static partial class NativeBindings
     internal static partial void SF_bhkCharacterController_ZNormal_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_bhkCharacterProxy_IgnoredCollisionStartCollector_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkCharacterRigidBody_IgnoredCollisionStartCollector_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkCharacterRigidBody_RigidBody_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCharacterRigidBody_RigidBody_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial int SF_bhkCollisionFilter_BipedBitfields(nint self, ref uint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -59505,6 +65887,81 @@ internal static partial class NativeBindings
     internal static partial nint SF_bhkCollisionObject_GetRigidBody(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_BigTriangles(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_BigVertices(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_BitsPerIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCompressedMeshShapeData_BitsPerIndex_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_BitsPerWIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCompressedMeshShapeData_BitsPerWIndex_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkCompressedMeshShapeData_Bounds_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_Chunks(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_ConvexPieces(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_bhkCompressedMeshShapeData_Error_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCompressedMeshShapeData_Error_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_IndexMask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCompressedMeshShapeData_IndexMask_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_bhkCompressedMeshShapeData_MaterialType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCompressedMeshShapeData_MaterialType_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_Materials(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_Materials16(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_Materials8(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_MeshMaterials(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_Transforms(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkCompressedMeshShapeData_WIndexMask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCompressedMeshShapeData_WIndexMask_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_bhkCompressedMeshShapeData_WeldingType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkCompressedMeshShapeData_WeldingType_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkCompressedMeshShape_Data_Get(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_bhkEntityListener_ContactPointAddedCallback(nint self, nint point);
 
@@ -59517,6 +65974,21 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_bhkEntityListener_Update(nint self, float delta);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_bhkGroupConstraint_CollisionGroup_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkGroupConstraint_CollisionGroup_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial MATERIAL_ID SF_bhkMeshMaterial_MaterialID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkMeshMaterial_MaterialID_Set(nint self, MATERIAL_ID value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkMeshMaterial_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_bhkNiCollisionObject_Body_Get(nint self);
@@ -59578,6 +66050,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_bhkRefObject_SetReferencedObject(nint self, nint @object);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkRigidBodyT_Rotation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkRigidBodyT_Translation_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_bhkRigidBody_GetAabbWorldspace(nint self, nint outAabb);
@@ -59659,6 +66137,281 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_bhkSimpleShapePhantom_Phantom_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkTelekinesisListener_GetSingleton();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_AddressSpaceEnd_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource_AddressSpaceSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_AddressSpaceSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_AllocBase_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_AllocEnd_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_Allocate(nint self, ulong size, uint alignment);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_bhkThreadMemorySource_AllowDecommits_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_AllowDecommits_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_BlockPageCommit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_BlockStart_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_CommitEnd_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_CurrMegaBlockPageAlloc_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_CurrMegaBlockPageAlloc_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_Deallocate(nint self, nint pointer, uint a1);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_FirstBlock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_FirstBlock_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_GetHeapStats(nint self, nint stats, [MarshalAs(UnmanagedType.U1)] bool fullBlockInfo);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_GetMemoryStats(nint self, nint stats);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_GetName(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_bhkThreadMemorySource_GetPageSize(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_LargeFreeTrees_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_LargeFreeTrees_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_LastBlock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_LastBlock_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_Lock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_MegaBlockPageList_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_MegaBlockPageList_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_MemoryRoot_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_bhkThreadMemorySource_PointerInHeap(nint self, nint pointer);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource_Rows_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_Rows_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_bhkThreadMemorySource_ShouldTrySmallBlockPools(nint self, ulong size, int context);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_bhkThreadMemorySource_Size(nint self, nint block);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource_TotalAllocated_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_TotalAllocated_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource_TotalBlocks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_TotalBlocks_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource_TotalFreeBlockPages_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_TotalFreeBlockPages_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource_TotalFreeBlocks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_TotalFreeBlocks_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_bhkThreadMemorySource_TotalSize(nint self, nint pointer);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_bhkThreadMemorySource_UsedRows_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource_UsedRows_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__BlockPage_Blocks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__BlockPage_Blocks_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__BlockPage_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_bhkThreadMemorySource__BlockPage_FreeElem_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__BlockPage_FreeElem_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__BlockPage_Left_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__BlockPage_Left_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__BlockPage_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__BlockPage_Right_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__BlockPage_Right_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_bhkThreadMemorySource__BlockPage_TotalElem_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__BlockPage_TotalElem_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__FreeBlock_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__FreeBlock_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__FreeBlock_Next_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__FreeBlock_Next_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource__MegaBlockPage_BlockPages(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_bhkThreadMemorySource__MegaBlockPage_Decommitted_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__MegaBlockPage_Decommitted_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__MegaBlockPage_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource__MegaBlockPage_FreeBlockPages(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_bhkThreadMemorySource__MegaBlockPage_FreeBlockPages_Set(nint self, [In] nint[] entries, int count);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__MegaBlockPage_Left_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__MegaBlockPage_Left_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__MegaBlockPage_Mem_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__MegaBlockPage_New();
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_bhkThreadMemorySource__MegaBlockPage_NextBlockPageAlloc_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__MegaBlockPage_NextBlockPageAlloc_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_bhkThreadMemorySource__MegaBlockPage_NumFreeBlockPages_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__MegaBlockPage_Right_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__MegaBlockPage_Right_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__Row_CurrAlloc_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__Row_CurrAlloc_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__Row_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource__Row_ElemSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__Row_ElemSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__Row_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_bhkThreadMemorySource__Row_PageList_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__Row_PageList_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource__Row_TotalAllocatedBlocks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__Row_TotalAllocatedBlocks_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource__Row_TotalBytes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__Row_TotalBytes_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_bhkThreadMemorySource__Row_TotalFreeBlocks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_bhkThreadMemorySource__Row_TotalFreeBlocks_Set(nint self, int value);
 
     [LibraryImport(library)]
     internal static partial nint SF_bhkWorld_AcousticSpaceListener_Get(nint self);
@@ -59840,6 +66593,42 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkClass_Parent_Get(nint self);
 
     [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkClipTrigger_Acyclic_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkClipTrigger_Acyclic_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkClipTrigger_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkClipTrigger_Event_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkClipTrigger_IsAnnotation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkClipTrigger_IsAnnotation_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkClipTrigger_LocalTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkClipTrigger_LocalTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkClipTrigger_New();
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkClipTrigger_RelativeToEndOfClip_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkClipTrigger_RelativeToEndOfClip_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
     internal static partial ushort SF_hkConstraintInternal_AtomsSize_Get(nint self);
 
     [LibraryImport(library)]
@@ -59971,10 +66760,70 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkContactPoint_SeparatingNormal_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkFourTransposedPoints_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkFourTransposedPoints_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkFourTransposedPoints_X_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkFourTransposedPoints_Y_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkFourTransposedPoints_Z_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkHalf_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkHalf_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkLifoAllocator_CachedEmptySlab_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkLifoAllocator_Cur_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkLifoAllocator_End_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkLifoAllocator_FirstNonLifoEnd_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkLifoAllocator_Impl_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkLifoAllocator_Impl_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkLifoAllocator_Init(nint self, nint slabAllocator, nint largeAllocator, nint internalAllocator);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkLifoAllocator_InternalAllocator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkLifoAllocator_InternalAllocator_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkLifoAllocator_LargeAllocator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkLifoAllocator_LargeAllocator_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkLifoAllocator_Quit(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkLifoAllocator_SlabAllocator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkLifoAllocator_SlabAllocator_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkLifoAllocator_SlabSize_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkLocalFrameGroup_Name_Get(nint self);
@@ -60008,6 +66857,87 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkMatrix3_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkMemoryAllocator_BlockAlloc(nint self, int numBytes);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator_BlockFree(nint self, nint ptr, int numBytes);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkMemoryAllocator_BufAlloc(nint self, out int reqNumBytesInOut);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator_BufFree(nint self, nint ptr, int numBytes);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkMemoryAllocator_BufRealloc(nint self, nint ptrOld, int oldNumBytes, out int reqNumBytesInOut);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkMemoryAllocator_GetAllocatedSize(nint self, nint obj, int numBytes);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator_GetMemoryStatistics(nint self, nint usage);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator_ResetPeakMemoryStatistics(nint self);
+
+    [LibraryImport(library)]
+    internal static partial long SF_hkMemoryAllocator__MemoryStatistics_Allocated_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator__MemoryStatistics_Allocated_Set(nint self, long value);
+
+    [LibraryImport(library)]
+    internal static partial long SF_hkMemoryAllocator__MemoryStatistics_Available_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator__MemoryStatistics_Available_Set(nint self, long value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator__MemoryStatistics_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial long SF_hkMemoryAllocator__MemoryStatistics_InUse_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator__MemoryStatistics_InUse_Set(nint self, long value);
+
+    [LibraryImport(library)]
+    internal static partial long SF_hkMemoryAllocator__MemoryStatistics_LargestBlock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator__MemoryStatistics_LargestBlock_Set(nint self, long value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkMemoryAllocator__MemoryStatistics_New();
+
+    [LibraryImport(library)]
+    internal static partial long SF_hkMemoryAllocator__MemoryStatistics_PeakInUse_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator__MemoryStatistics_PeakInUse_Set(nint self, long value);
+
+    [LibraryImport(library)]
+    internal static partial long SF_hkMemoryAllocator__MemoryStatistics_TotalAvailable_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMemoryAllocator__MemoryStatistics_TotalAvailable_Set(nint self, long value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkMoppBvTreeShapeBase_CodeInfoCopy_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkMoppBvTreeShapeBase_Code_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkMoppBvTreeShapeBase_MoppDataSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkMoppBvTreeShapeBase_MoppDataSize_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkMoppBvTreeShapeBase_QueryObb(nint self, nint obbToMopp, nint extent, float tolerance, ref uint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkMotionState_AngularDamping_Get(nint self);
@@ -60137,6 +67067,24 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkRotation_New();
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkSimpleLocalFrame_Children(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkSimpleLocalFrame_Group_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkSimpleLocalFrame_Group_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkSimpleLocalFrame_Name_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkSimpleLocalFrame_ParentFrame_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkSimpleLocalFrame_Transform_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_hkStepInfo_Delete(nint self);
@@ -60276,6 +67224,198 @@ internal static partial class NativeBindings
     internal static partial float SF_hkVector4_SqrLength4(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkaAnimatedReferenceFrame_GetDeltaReferenceFrame(nint self, float time, float nextTime, int loops, nint deltaMotionOut, float cropStartAmount, float cropEndAmount);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaAnimatedReferenceFrame_GetDuration(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimatedReferenceFrame_GetReferenceFrame(nint self, float time, nint motionOut);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnimationBinding_Animation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkaAnimationBinding_BlendHint_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationBinding_BlendHint_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimationBinding_FloatTrackToFloatSlotIndices(nint self, ref short buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnimationBinding_OriginalSkeletonName_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimationBinding_TransformTrackToBoneIndices(nint self, ref short buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnimationControl_Binding_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_Binding_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimationControl_FloatTrackWeights(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_GetExtractedMotionDeltaReferenceFrame(nint self, float deltaTime, nint deltaMotionOut);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_GetFutureTime(nint self, float stepDelta, out float localTimeOut, out int loopsOut);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimationControl_GetNumFloatTrackToFloatSlotIndices(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimationControl_GetNumTransformTrackToBoneIndices(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimationControl_GetNumberOfFloatTracks(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimationControl_GetNumberOfTransformTracks(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaAnimationControl_LocalTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_LocalTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaAnimationControl_MotionTrackWeight_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_MotionTrackWeight_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_SamplePartialTracks(nint self, uint maxNumTransformTracks, nint transformTracksOut, uint maxNumFloatTracks, out float floatTracksOut, nint cache);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_SampleTracks(nint self, nint transformTracksOut, out float floatTracksOut, nint cache);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimationControl_TransformTrackWeights(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_Update(nint self, float stepDelta);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaAnimationControl_Weight_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimationControl_Weight_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimation_AnnotationTracks(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_ClearAllCacheKeys(nint self, nint cache);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaAnimation_Duration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_Duration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnimation_ExtractedMotion_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkaAnimation_GetAnnotations(nint self, float startTime, float deltaTime, nint annotationsOut, uint maxAnnotations);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_GetDataChunks(nint self, uint frame, float delta, nint dataChunks, int numDataChunks);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_GetExtractedMotionDeltaReferenceFrame(nint self, float time, float nextTime, int loops, nint deltaMotionOut, float cropStartAmount, float cropEndAmount);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_GetExtractedMotionReferenceFrame(nint self, float time, nint motionOut);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimation_GetMaxSizeOfCombinedDataChunks(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkaAnimation_GetNumAnnotations(nint self, float startTime, float deltaTime);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimation_GetNumDataChunks(nint self, uint frame, float delta);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimation_GetNumOriginalFrames(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimation_NumberOfFloatTracks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_NumberOfFloatTracks_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnimation_NumberOfTransformTracks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_NumberOfTransformTracks_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_SamplePartialTracks(nint self, float time, uint maxNumTransformTracks, nint transformTracksOut, uint maxNumFloatTracks, out float floatTracksOut, nint cache);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_SampleTracks(nint self, float time, nint transformTracksOut, out float floatTracksOut, nint cache);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkaAnimation_Type_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation_Type_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnimation__DataChunk_Data_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation__DataChunk_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnimation__DataChunk_New();
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkaAnimation__DataChunk_Offset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation__DataChunk_Offset_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkaAnimation__DataChunk_Size_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation__DataChunk_Size_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnimation__TrackAnnotation_Annotation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkaAnimation__TrackAnnotation_TrackID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnimation__TrackAnnotation_TrackID_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaAnnotationTrack_Annotations(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnnotationTrack_TrackName_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaAnnotationTrack__Annotation_Text_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaAnnotationTrack__Annotation_Time_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaAnnotationTrack__Annotation_Time_Set(nint self, float value);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkaBone_LockTranslation_Get(nint self);
 
@@ -60284,6 +67424,78 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkaBone_Name_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaDefaultAnimationControl_CropEndAmountLocalTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_CropEndAmountLocalTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaDefaultAnimationControl_CropStartAmountLocalTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_CropStartAmountLocalTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaDefaultAnimationControl_EaseInCurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaDefaultAnimationControl_EaseInvDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_EaseInvDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaDefaultAnimationControl_EaseOutCurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial hkaDefaultAnimationControl.EaseStatus SF_hkaDefaultAnimationControl_EaseStatus_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_EaseStatus_Set(nint self, hkaDefaultAnimationControl.EaseStatus value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaDefaultAnimationControl_EaseT_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_EaseT_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkaDefaultAnimationControl_Mapper_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_Mapper_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaDefaultAnimationControl_MasterWeight_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_MasterWeight_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaDefaultAnimationControl_MaxCycles_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_MaxCycles_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkaDefaultAnimationControl_OverflowCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_OverflowCount_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaDefaultAnimationControl_PlaybackSpeed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_PlaybackSpeed_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkaDefaultAnimationControl_UnderflowCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaDefaultAnimationControl_UnderflowCount_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial int SF_hkaRagdollInstance_BoneToRigidBodyMap(nint self, ref int buffer, int capacity);
@@ -60334,6 +67546,69 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkaSkeleton__LocalFrameOnBone_New();
 
     [LibraryImport(library)]
+    internal static partial float SF_hkaSplineCompressedAnimation_BlockDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaSplineCompressedAnimation_BlockDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaSplineCompressedAnimation_BlockInverseDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaSplineCompressedAnimation_BlockInverseDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_BlockOffsets(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_Data(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_Endian_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaSplineCompressedAnimation_Endian_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_FloatBlockOffsets(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_FloatOffsets(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkaSplineCompressedAnimation_FrameDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaSplineCompressedAnimation_FrameDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_MaskAndQuantizationSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaSplineCompressedAnimation_MaskAndQuantizationSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_MaxFramesPerBlock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaSplineCompressedAnimation_MaxFramesPerBlock_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_NumBlocks_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaSplineCompressedAnimation_NumBlocks_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_NumFrames_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkaSplineCompressedAnimation_NumFrames_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkaSplineCompressedAnimation_TransformOffsets(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial int SF_hkbAnimationBindingSet_Bindings(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -60346,10 +67621,19 @@ internal static partial class NativeBindings
     internal static partial int SF_hkbBehaviorGraphData_AttributeDefaults(nint self, ref float buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial int SF_hkbBehaviorGraphData_CharacterPropertyInfos(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial int SF_hkbBehaviorGraphData_EventInfos(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkbBehaviorGraphData_StringData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbBehaviorGraphData_VariableBounds(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbBehaviorGraphData_VariableInfos(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkbBehaviorGraphData_VariableInitialValues_Get(nint self);
@@ -60499,6 +67783,86 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkbBindable_VariableBindingSet_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkbBlendingTransitionEffect_AlignmentBone_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_AlignmentBone_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbBlendingTransitionEffect_ApplySelfTransition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_ApplySelfTransition_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbBlendingTransitionEffect_BlendCurve_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_BlendCurve_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbBlendingTransitionEffect_Duration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_Duration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbBlendingTransitionEffect_EndMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_EndMode_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkbBlendingTransitionEffect_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_Flags_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbBlendingTransitionEffect_FromGenerator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_FromGenerator_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbBlendingTransitionEffect_InitializeCharacterPose_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_InitializeCharacterPose_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbBlendingTransitionEffect_TimeInTransition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_TimeInTransition_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbBlendingTransitionEffect_TimeRemaining_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_TimeRemaining_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbBlendingTransitionEffect_ToGeneratorStartTimeFraction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_ToGeneratorStartTimeFraction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbBlendingTransitionEffect_ToGenerator_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbBlendingTransitionEffect_ToGenerator_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbBlendingTransitionEffect_WorldFromModelTransforms(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbCharacterData_CharacterPropertyInfos(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkbCharacterData_CharacterPropertyValues_Get(nint self);
@@ -60689,6 +68053,150 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkbCharacter_World_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_hkbClipGenerator_AnimDatas(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkbClipGenerator_AnimationBindingIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_AnimationBindingIndex_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbClipGenerator_AnimationControl_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbClipGenerator_AnimationName_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbClipGenerator_AtEnd_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_AtEnd_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbClipGenerator_Binding_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_Binding_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbClipGenerator_BufferSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_BufferSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_CropEndAmountLocalTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_CropEndAmountLocalTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_CropStartAmountLocalTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_CropStartAmountLocalTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbClipGenerator_EchoBufferSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_EchoBufferSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbClipGenerator_Echos(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_EnforcedDuration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_EnforcedDuration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbClipGenerator_ExtractedMotion_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbClipGenerator_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_Flags_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbClipGenerator_IgnoreStartTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_IgnoreStartTime_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_LocalTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_LocalTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbClipGenerator_MapperData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_MapperData_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbClipGenerator_MirroredAnimation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbClipGenerator_Mode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_Mode_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbClipGenerator_OriginalTriggers_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbClipGenerator_PingPongBackward_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_PingPongBackward_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_PlaybackSpeed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_PlaybackSpeed_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_PreviousUserControlledTimeFraction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_PreviousUserControlledTimeFraction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_StartTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_StartTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_Time_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_Time_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbClipGenerator_Triggers_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbClipGenerator_UserControlledTimeFraction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbClipGenerator_UserControlledTimeFraction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbClipTriggerArray_Triggers(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkbContext_AnimationCache_Get(nint self);
 
     [LibraryImport(library)]
@@ -60735,6 +68243,21 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkbContext_World_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkbEventBase_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial hkbEventBase.SystemEventIDs SF_hkbEventBase_Id_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbEventBase_Id_Set(nint self, hkbEventBase.SystemEventIDs value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbEventBase_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbEventBase_Payload_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkbEventInfo_Delete(nint self);
 
     [LibraryImport(library)]
@@ -60753,6 +68276,18 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkbEventInfo_isSyncPoint(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbEventProperty_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbEvent_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbEvent_Sender_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbEvent_Sender_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkbFootIkDriver_AlignWithGroundRotation_Get(nint self);
@@ -60928,6 +68463,13 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkbGenerator_UpdateSync(nint self, nint context);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbModifier_Enable_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbModifier_Enable_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkbNodeInfo_Behavior_Get(nint self);
@@ -61184,6 +68726,160 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkbRagdollDriver_WorldFromModelModeData_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial short SF_hkbRoleAttribute_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbRoleAttribute_Flags_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_hkbRoleAttribute_Role_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbRoleAttribute_Role_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_ActiveTransitions(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_CurrentStateID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_CurrentStateID_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkbStateMachine_CurrentStateIndexAndEntered_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_CurrentStateIndexAndEntered_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_DelayedTransitions(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbStateMachine_EchoNextUpdate_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_EchoNextUpdate_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbStateMachine_EventToSendWhenStateOrTransitionChanges_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbStateMachine_IsActive_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_IsActive_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbStateMachine_LastLocalTime_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_LastLocalTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial sbyte SF_hkbStateMachine_MaxSimultaneousTransitions_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_MaxSimultaneousTransitions_Set(nint self, sbyte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_NextStartStateIndexOverride_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_NextStartStateIndexOverride_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_PreviousStateID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_PreviousStateID_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_RandomTransitionEventID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_RandomTransitionEventID_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_ReturnToPreviousStateEventID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_ReturnToPreviousStateEventID_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbStateMachine_SelfTransitionMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_SelfTransitionMode_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_StartStateID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_StartStateID_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbStateMachine_StartStateMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_StartStateMode_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbStateMachine_StateIDToIndexMap_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbStateMachine_StateOrTransitionChanged_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_StateOrTransitionChanged_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_States(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_SyncVariableIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_SyncVariableIndex_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkbStateMachine_TimeInState_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_TimeInState_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_TransitionFlags(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_TransitionToNextHigherStateEventID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_TransitionToNextHigherStateEventID_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_TransitionToNextLowerStateEventID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_TransitionToNextLowerStateEventID_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbStateMachine_WildcardTransitionFlags(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbStateMachine_WildcardTransitions_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbStateMachine_WrapAroundStateID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbStateMachine_WrapAroundStateID_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
     internal static partial int SF_hkbSymbolIdMap_ExternalToInternalMap(nint self, ref byte buffer, int capacity);
 
     [LibraryImport(library)]
@@ -61192,6 +68888,24 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial int SF_hkbSymbolIdMap_InternalToExternalMap(nint self, ref int buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbTransitionEffect_DefaultEventMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbTransitionEffect_DefaultEventMode_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbTransitionEffect_EventMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbTransitionEffect_EventMode_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkbTransitionEffect_SelfTransitionMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbTransitionEffect_SelfTransitionMode_Set(nint self, byte value);
 
     [LibraryImport(library)]
     internal static partial int SF_hkbVariableBindingSet_Bindings(nint self, ref nint buffer, int capacity);
@@ -61270,6 +68984,33 @@ internal static partial class NativeBindings
     internal static partial void SF_hkbVariableBindingSet__Binding_VariableIndex_Set(nint self, int value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkbVariableBounds_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbVariableBounds_Max_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbVariableBounds_Min_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbVariableBounds_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbVariableInfo_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbVariableInfo_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkbVariableInfo_Role_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial sbyte SF_hkbVariableInfo_Type_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbVariableInfo_Type_Set(nint self, sbyte value);
+
+    [LibraryImport(library)]
     internal static partial int SF_hkbVariableValueSet_AddBool(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
@@ -61320,6 +69061,182 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkbWorldFromModelModeData_PoseMatchingBone2_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkp2dAngConstraintAtom_FreeRotationAxis_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp2dAngConstraintAtom_FreeRotationAxis_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp2dAngConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep_Aabb_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkp3AxisSweep_Axis(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkp3AxisSweep_IntToFloatFloorCorrection_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep_IntToFloatFloorCorrection_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkp3AxisSweep_Ld2NumMarkers_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep_Ld2NumMarkers_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkp3AxisSweep_Markers(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkp3AxisSweep_Markers_Set(nint self, [In] nint[] entries, int count);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkp3AxisSweep_Nodes(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkp3AxisSweep_NumMarkers_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep_OffsetHigh32bit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep_OffsetHigh_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep_OffsetLow32bit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep_OffsetLow_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep_Scale32bit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep_Scale_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpAxis_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkp3AxisSweep__hkpBpAxis_EndPoints(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep__hkpBpAxis_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpEndPoint_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep__hkpBpEndPoint_New();
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpEndPoint_NodeIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpEndPoint_NodeIndex_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpEndPoint_Value_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpEndPoint_Value_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpMarker_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep__hkpBpMarker_New();
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpMarker_NodeIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpMarker_NodeIndex_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkp3AxisSweep__hkpBpMarker_OverlappingObjects(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpMarker_Value_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpMarker_Value_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpNode_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep__hkpBpNode_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpNode_Handle_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpNode_MaxX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpNode_MaxX_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpNode_MaxY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpNode_MaxY_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpNode_MaxZ_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpNode_MaxZ_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpNode_MinX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpNode_MinX_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpNode_MinY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpNode_MinY_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkp3AxisSweep__hkpBpNode_MinZ_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkp3AxisSweep__hkpBpNode_MinZ_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkp3AxisSweep__hkpBpNode_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpAabbPhantom_Aabb_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpAabbPhantom_OrderDirty_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAabbPhantom_OrderDirty_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpAabbPhantom_OverlappingCollidables(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAabbPhantom_castRay(nint self, nint input, nint collector);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAabbPhantom_linearCast(nint self, nint castCollidable, nint input, nint castCollector, nint startCollector);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAabbPhantom_setAabb(nint self, nint aabb);
 
     [LibraryImport(library)]
     internal static partial void SF_hkpAction_ApplyAction(nint self, nint stepInfo);
@@ -61389,10 +69306,157 @@ internal static partial class NativeBindings
     internal static partial int SF_hkpAgentNnTrack_Sectors(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial int SF_hkpAllCdPointCollector_Hits(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial int SF_hkpAllRayHitCollector_Hits(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial int SF_hkpAllRayHitTempCollector_Hits(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpAngFrictionConstraintAtom_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngFrictionConstraintAtom_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpAngFrictionConstraintAtom_FirstFrictionAxis_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngFrictionConstraintAtom_FirstFrictionAxis_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpAngFrictionConstraintAtom_MaxFrictionTorque_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngFrictionConstraintAtom_MaxFrictionTorque_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpAngFrictionConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpAngFrictionConstraintAtom_NumFrictionAxes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngFrictionConstraintAtom_NumFrictionAxes_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpAngLimitConstraintAtom_AngularLimitsTauFactor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngLimitConstraintAtom_AngularLimitsTauFactor_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpAngLimitConstraintAtom_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngLimitConstraintAtom_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpAngLimitConstraintAtom_LimitAxis_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngLimitConstraintAtom_LimitAxis_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpAngLimitConstraintAtom_MaxAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngLimitConstraintAtom_MaxAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpAngLimitConstraintAtom_MinAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngLimitConstraintAtom_MinAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpAngLimitConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial short SF_hkpAngMotorConstraintAtom_CorrespondingAngLimitSolverResultOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngMotorConstraintAtom_CorrespondingAngLimitSolverResultOffset_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpAngMotorConstraintAtom_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngMotorConstraintAtom_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_hkpAngMotorConstraintAtom_InitializedOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngMotorConstraintAtom_InitializedOffset_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpAngMotorConstraintAtom_MotorAxis_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngMotorConstraintAtom_MotorAxis_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpAngMotorConstraintAtom_Motor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngMotorConstraintAtom_Motor_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpAngMotorConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial short SF_hkpAngMotorConstraintAtom_PreviousTargetAngleOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngMotorConstraintAtom_PreviousTargetAngleOffset_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpAngMotorConstraintAtom_TargetAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngMotorConstraintAtom_TargetAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpArrayAction_Entities(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpBallSocketConstraintAtom_BodiesToNotify_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpBallSocketConstraintAtom_BodiesToNotify_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpBallSocketConstraintAtom_InertiaStabilizationFactor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpBallSocketConstraintAtom_InertiaStabilizationFactor_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpBallSocketConstraintAtom_MaxImpulse_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpBallSocketConstraintAtom_MaxImpulse_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpBallSocketConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial hkpConstraintAtom.SolvingMethod SF_hkpBallSocketConstraintAtom_SolvingMethod_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpBallSocketConstraintAtom_SolvingMethod_Set(nint self, hkpConstraintAtom.SolvingMethod value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpBallSocketConstraintAtom_VelocityStabilizationFactor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpBoxShape_HalfExtents_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial float SF_hkpBroadPhaseCastCollector_AddBroadPhaseHandle(nint self, nint broadphaseHandle, int castIndex);
@@ -61517,6 +69581,79 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpBroadPhase__hkpCastRayInput_ToStriding_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpBvTreeShape_BvTreeType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpBvTreeShape_BvTreeType_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpBvTreeShape_QueryAabb(nint self, nint aabb, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCachingShapePhantom_CollisionDetails(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpCachingShapePhantom_OrderDirty_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCachingShapePhantom_OrderDirty_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCachingShapePhantom_OrderRelation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCachingShapePhantom__CollisionDetail_Agent_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCachingShapePhantom__CollisionDetail_Agent_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCachingShapePhantom__CollisionDetail_Collidable_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCachingShapePhantom__CollisionDetail_Collidable_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCachingShapePhantom__CollisionDetail_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCachingShapePhantom__CollisionDetail_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkpCallbackConstraintMotor_CallbackType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCallbackConstraintMotor_CallbackType_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCallbackConstraintMotor_Func_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_hkpCallbackConstraintMotor_UserData0_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCallbackConstraintMotor_UserData0_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_hkpCallbackConstraintMotor_UserData1_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCallbackConstraintMotor_UserData1_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_hkpCallbackConstraintMotor_UserData2_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCallbackConstraintMotor_UserData2_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCapsuleShape_VertexA_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCapsuleShape_VertexB_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_hkpCdBody_Delete(nint self);
@@ -61675,6 +69812,60 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpCharacterInput_WantJump_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterObjectInteractionEvent_Body_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterObjectInteractionEvent_Body_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterObjectInteractionEvent_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterObjectInteractionEvent_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterObjectInteractionEvent_Normal_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterObjectInteractionEvent_ObjectImpulse_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterObjectInteractionEvent_ObjectImpulse_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterObjectInteractionEvent_ObjectMassInv_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterObjectInteractionEvent_ObjectMassInv_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterObjectInteractionEvent_Position_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterObjectInteractionEvent_ProjectedVelocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterObjectInteractionEvent_ProjectedVelocity_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterObjectInteractionEvent_Timestep_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterObjectInteractionEvent_Timestep_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterObjectInteractionResult_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterObjectInteractionResult_ImpulsePosition_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterObjectInteractionResult_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterObjectInteractionResult_ObjectImpulse_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkpCharacterOutput_Delete(nint self);
 
     [LibraryImport(library)]
@@ -61682,6 +69873,244 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpCharacterOutput_Velocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxyListener_CharacterInteractionCallback(nint self, nint proxy, nint otherProxy, nint contact);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxyListener_ContactPointAddedCallback(nint self, nint proxy, nint point);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxyListener_ContactPointRemovedCallback(nint self, nint proxy, nint point);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxyListener_ObjectInteractionCallback(nint self, nint proxy, nint input, nint output);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterProxy_Bodies(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_CharacterMass_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_CharacterMass_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_CharacterStrength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_CharacterStrength_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_ContactAngleSensitivity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_ContactAngleSensitivity_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_DynamicFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_DynamicFriction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_EntityRemovedCallback(nint self, nint entity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_ExtraDownStaticFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_ExtraDownStaticFriction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_ExtraUpStaticFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_ExtraUpStaticFriction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_ExtractSurfaceConstraintInfo(nint self, nint hit, nint surfaceOut, float timeTravelled);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_KeepContactTolerance_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_KeepContactTolerance_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_KeepDistance_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_KeepDistance_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterProxy_Listeners(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterProxy_Manifold(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterProxy_MaxCastIterations_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_MaxCastIterations_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_MaxCharacterSpeedForSolver_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_MaxCharacterSpeedForSolver_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_MaxSlopeCosine_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_MaxSlopeCosine_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterProxy_OldDisplacement_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterProxy_OverlappingTriggerVolumes(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_PenetrationRecoverySpeed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_PenetrationRecoverySpeed_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_PhantomRemovedCallback(nint self, nint phantom);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterProxy_Phantoms(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpCharacterProxy_RefreshManifoldInCheckSupport_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_RefreshManifoldInCheckSupport_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterProxy_ShapePhantom_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_ShapePhantom_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterProxy_StaticFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_StaticFriction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterProxy_Up_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterProxy_UserPlanes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterProxy_UserPlanes_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterProxy_Velocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBodyListener_CharacterCallback(nint self, nint world, nint characterRB);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterRigidBodyListener_ConsiderCollisionEntryForSlope(nint self, nint world, nint characterRB, nint entry, nint mgr, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterRigidBodyListener_ProcessActualPoints(nint self, nint world, nint characterRB, nint entry, nint mgr, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterRigidBody_Acceleration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterRigidBody_Character_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_Character_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_CheckSupport(nint self, nint stepInfo, nint ground);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_EntityAddedCallback(nint self, nint entity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_EntityRemovedCallback(nint self, nint entity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterRigidBody_HardSupportDistance_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_HardSupportDistance_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterRigidBody_Listener_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_Listener_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterRigidBody_MaxForce_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_MaxForce_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterRigidBody_MaxSlopeCosine_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_MaxSlopeCosine_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterRigidBody_MaxSpeedForSimplexSolver_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_MaxSpeedForSimplexSolver_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_PostSimulationCallback(nint self, nint world);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_SetLinearVelocity(nint self, nint newVel, float timestep);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterRigidBody_SupportDistance_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_SupportDistance_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCharacterRigidBody_UnweldingHeightOffsetFactor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody_UnweldingHeightOffsetFactor_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterRigidBody_Up_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCharacterRigidBody_VerticalContactPoints(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody__VertPointInfo_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterRigidBody__VertPointInfo_Mgr_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCharacterRigidBody__VertPointInfo_Mgr_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterRigidBody__VertPointInfo_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCharacterRigidBody__VertPointInfo_VertPoint_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_hkpCharacterStateManager_RegisteredState(nint self, ref nint buffer, int capacity);
@@ -62009,6 +70438,265 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpCollisionQualityInfo_UseSimpleToiHandling_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_BigTriangles(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_BigVertices(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_BitsPerIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_BitsPerIndex_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_BitsPerWIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_BitsPerWIndex_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCompressedMeshShape_Bounds_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_Chunks(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_ConvexPieces(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCompressedMeshShape_DefaultCollisionFilterInfo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCompressedMeshShape_Error_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_Error_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_IndexMask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_IndexMask_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape_MaterialStriding_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_MaterialStriding_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpCompressedMeshShape_MaterialType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_MaterialType_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_Materials(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_Materials16(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_Materials8(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCompressedMeshShape_MeshMaterials_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_MeshMaterials_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape_NumMaterials_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_NumMaterials_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpCompressedMeshShape_Radius_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_Radius_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_Transforms(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape_WIndexMask_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_WIndexMask_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpCompressedMeshShape_WeldingType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape_WeldingType_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__BigTriangle_A_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__BigTriangle_A_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__BigTriangle_B_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__BigTriangle_B_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__BigTriangle_C_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__BigTriangle_C_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__BigTriangle_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkpCompressedMeshShape__BigTriangle_Material_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__BigTriangle_Material_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCompressedMeshShape__BigTriangle_New();
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__BigTriangle_TransformIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__BigTriangle_TransformIndex_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__BigTriangle_WeldingInfo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__BigTriangle_WeldingInfo_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__Chunk_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape__Chunk_Indices(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkpCompressedMeshShape__Chunk_MaterialInfo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__Chunk_MaterialInfo_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCompressedMeshShape__Chunk_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCompressedMeshShape__Chunk_Offset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__Chunk_Reference_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__Chunk_Reference_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape__Chunk_StripLengths(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__Chunk_TransformIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__Chunk_TransformIndex_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape__Chunk_Vertices(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape__Chunk_WeldingInfo(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__ConvexPiece_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape__ConvexPiece_FaceOffsets(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape__ConvexPiece_FaceVertices(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCompressedMeshShape__ConvexPiece_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpCompressedMeshShape__ConvexPiece_Offset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__ConvexPiece_Reference_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__ConvexPiece_Reference_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpCompressedMeshShape__ConvexPiece_TransformIndex_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpCompressedMeshShape__ConvexPiece_TransformIndex_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpCompressedMeshShape__ConvexPiece_Vertices(nint self, ref ushort buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial hkpConeLimitConstraintAtom.MeasurementMode SF_hkpConeLimitConstraintAtom_AngleMeasurementMode_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_AngleMeasurementMode_Set(nint self, hkpConeLimitConstraintAtom.MeasurementMode value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpConeLimitConstraintAtom_AngularLimitsTauFactor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_AngularLimitsTauFactor_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpConeLimitConstraintAtom_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpConeLimitConstraintAtom_MaxAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_MaxAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpConeLimitConstraintAtom_MemOffsetToAngleOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_MemOffsetToAngleOffset_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpConeLimitConstraintAtom_MinAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_MinAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpConeLimitConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpConeLimitConstraintAtom_RefAxisInB_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_RefAxisInB_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpConeLimitConstraintAtom_TwistAxisInA_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_TwistAxisInA_Set(nint self, byte value);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkpConstraintAtom_Delete(nint self);
 
     [LibraryImport(library)]
@@ -62208,6 +70896,12 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpConstraintInstance_WantRuntime_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial byte SF_hkpConstraintMotor_Type_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConstraintMotor_Type_Set(nint self, byte value);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkpConstraintOwner_AddCallbackRequest(nint self, nint constraint, int request);
 
     [LibraryImport(library)]
@@ -62335,6 +71029,36 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpConvexShape_Radius_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpConvexVerticesShape_AabbCenter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpConvexVerticesShape_AabbHalfExtents_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpConvexVerticesShape_Connectivity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConvexVerticesShape_Connectivity_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpConvexVerticesShape_ExternalObject_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpConvexVerticesShape_GetFaceNormals_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpConvexVerticesShape_NumVertices_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpConvexVerticesShape_NumVertices_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpConvexVerticesShape_PlaneEquations(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpConvexVerticesShape_RotatedVertices(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial int SF_hkpDynamicsContactMgr_ConfirmToi(nint self, nint @event, float rotateNormal, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -62370,6 +71094,24 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial int SF_hkpDynamicsCpIdMgr_Values(nint self, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpEaseConstraintsAction_Duration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpEaseConstraintsAction_Duration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpEaseConstraintsAction_OriginalConstraints(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpEaseConstraintsAction_OriginalLimits(nint self, ref float buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpEaseConstraintsAction_TimePassed_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpEaseConstraintsAction_TimePassed_Set(nint self, float value);
 
     [LibraryImport(library)]
     internal static partial void SF_hkpEntityListener_EntityAddedCallback(nint self, nint entity);
@@ -62519,10 +71261,73 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpEntity__SpuCollisionCallback_Util_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpFixedRigidMotion_GetPositionAndVelocities(nint self, nint motionOut);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkpKeyframedRigidMotion_SetStepPosition(nint self, float position, float timestep);
 
     [LibraryImport(library)]
     internal static partial void SF_hkpKeyframedRigidMotion_SetStoredMotion(nint self, nint savedMotion);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpLimitedForceConstraintMotor_MaxForce_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpLimitedForceConstraintMotor_MaxForce_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpLimitedForceConstraintMotor_MinForce_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpLimitedForceConstraintMotor_MinForce_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLimitedHingeConstraintData_Atoms_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLimitedHingeConstraintData__Atoms_AngFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLimitedHingeConstraintData__Atoms_AngLimit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLimitedHingeConstraintData__Atoms_AngMotor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLimitedHingeConstraintData__Atoms_BallSocket_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLimitedHingeConstraintData__Atoms_SetupStabilization_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLimitedHingeConstraintData__Atoms_Transforms_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLimitedHingeConstraintData__Atoms_TwoDAng_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpLinearCastCollisionInput_CachedPathLength_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpLinearCastCollisionInput_CachedPathLength_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLinearCastCollisionInput_Config_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpLinearCastCollisionInput_Config_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpLinearCastCollisionInput_MaxExtraPenetration_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpLinearCastCollisionInput_MaxExtraPenetration_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLinearCastCollisionInput_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpLinearCastCollisionInput_Path_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_hkpLinearCastInput_Delete(nint self);
@@ -62570,6 +71375,70 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpLinkedCollidable__CollisionEntry_Partner_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpListShape_AabbCenter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpListShape_AabbHalfExtents_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpListShape_ChildInfo(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpListShape_EnabledChildren(nint self, ref uint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpListShape_EnabledChildren_Set(nint self, int index, uint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpListShape_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpListShape_Flags_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpListShape_GetChildShape(nint self, uint key, nint buffer);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkpListShape_GetFirstKey(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkpListShape_GetNextKey(nint self, uint oldKey);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpListShape_GetNumChildShapes(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_hkpListShape_NumDisabledChildren_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpListShape_NumDisabledChildren_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpListShape__ChildInfo_CollisionFilterInfo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpListShape__ChildInfo_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpListShape__ChildInfo_New();
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpListShape__ChildInfo_NumChildShapes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpListShape__ChildInfo_NumChildShapes_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpListShape__ChildInfo_ShapeSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpListShape__ChildInfo_ShapeSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpListShape__ChildInfo_Shape_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_hkpMaterial_Friction_Get(nint self);
 
     [LibraryImport(library)]
@@ -62592,6 +71461,27 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpMaterial_SetResponseType(nint self, hkpMaterial.ResponseType type);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpMeshMaterial_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkpMeshMaterial_FilterInfo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpMeshMaterial_FilterInfo_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpMeshMaterial_New();
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpMoppBvTreeShape_ChildSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpMoppBvTreeShape_ChildSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpMoppBvTreeShape_Child_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial sbyte SF_hkpMoppCode_BuildType_Get(nint self);
@@ -62737,6 +71627,42 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpMotion_Type_Set(nint self, byte value);
 
     [LibraryImport(library)]
+    internal static partial float SF_hkpMouseSpringAction_MaxRelativeForce_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpMouseSpringAction_MaxRelativeForce_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpMouseSpringAction_MousePositionInWorld_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpMouseSpringAction_ObjectDamping_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpMouseSpringAction_ObjectDamping_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpMouseSpringAction_PositionInRbLocal_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_hkpMouseSpringAction_ShapeKey_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpMouseSpringAction_ShapeKey_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpMouseSpringAction_SpringDamping_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpMouseSpringAction_SpringDamping_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpMouseSpringAction_SpringElasticity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpMouseSpringAction_SpringElasticity_Set(nint self, float value);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkpPhantomListener_PhantomAddedCallback(nint self, nint phantom);
 
     [LibraryImport(library)]
@@ -62781,6 +71707,30 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpPhantom_UpdateShapeCollectionFilter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpPositionConstraintMotor_ConstantRecoveryVelocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpPositionConstraintMotor_ConstantRecoveryVelocity_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpPositionConstraintMotor_Damping_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpPositionConstraintMotor_Damping_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpPositionConstraintMotor_ProportionalRecoveryVelocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpPositionConstraintMotor_ProportionalRecoveryVelocity_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpPositionConstraintMotor_Tau_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpPositionConstraintMotor_Tau_Set(nint self, float value);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -62866,6 +71816,65 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkpProperty_Value_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData_Atoms_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData__Atoms_AngFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData__Atoms_BallSocket_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData__Atoms_ConeLimit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData__Atoms_PlanesLimit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData__Atoms_RagdollMotors_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData__Atoms_SetupStabilization_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData__Atoms_Transforms_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollConstraintData__Atoms_TwistLimit_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpRagdollMotorConstraintAtom_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpRagdollMotorConstraintAtom_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial short SF_hkpRagdollMotorConstraintAtom_InitializedOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpRagdollMotorConstraintAtom_InitializedOffset_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpRagdollMotorConstraintAtom_Motors(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpRagdollMotorConstraintAtom_Motors_Set(nint self, int index, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollMotorConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial short SF_hkpRagdollMotorConstraintAtom_PreviousTargetAnglesOffset_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpRagdollMotorConstraintAtom_PreviousTargetAnglesOffset_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpRagdollMotorConstraintAtom_TargetBRca_Get(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkpRayCollidableFilter_IsCollisionEnabled(nint self, nint input, nint collidable);
 
@@ -62925,6 +71934,31 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpRootCdPoint_ShapeKeyB_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpSetLocalTransformsConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSetLocalTransformsConstraintAtom_TransformA_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSetLocalTransformsConstraintAtom_TransformB_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpSetupStabilizationAtom_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSetupStabilizationAtom_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpSetupStabilizationAtom_MaxAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSetupStabilizationAtom_MaxAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSetupStabilizationAtom_New();
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpShapeBuffer_Buf_Get(nint self);
 
     [LibraryImport(library)]
@@ -62940,6 +71974,29 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkpShapeCollectionFilter_IsCollisionEnabled2(nint self, nint input, nint bodyA, nint bodyB, nint shapeA, nint shapeB, uint keyA, uint keyB);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpShapeCollection_CollectionType_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpShapeCollection_CollectionType_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpShapeCollection_DisableWelding_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpShapeCollection_DisableWelding_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpShapeCollection_InitWeldingInfo(nint self, hkpWeldingUtility.WeldingType weldingType);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpShapeCollection_IsWeldingEnabled(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpShapeCollection_SetWeldingInfo(nint self, uint key, short weldingInfo);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpShapeContainer_GetChildShape(nint self, uint key, nint buffer);
@@ -63173,6 +72230,27 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpSimpleShapePhantom_OrderDirty_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpSimpleWorldRayCaster_Filter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSimpleWorldRayCaster_Filter_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSimpleWorldRayCaster_Input_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSimpleWorldRayCaster_Input_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSimpleWorldRayCaster_Result_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSimpleWorldRayCaster_Result_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSimpleWorldRayCaster_ShapeInput_Get(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkpSimulationIsland_ActionListCleanupNeeded_Get(nint self);
 
@@ -63290,6 +72368,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpSimulationIsland_World_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSingleShapeContainer_ChildShape_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial float SF_hkpSolverInfo_ContactRestingVelocity_Get(nint self);
@@ -63487,6 +72568,66 @@ internal static partial class NativeBindings
     internal static partial int SF_hkpSphereRepShape_GetNumCollisionSpheresImpl(nint self);
 
     [LibraryImport(library)]
+    internal static partial float SF_hkpSpringDamperConstraintMotor_SpringConstant_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSpringDamperConstraintMotor_SpringConstant_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpSpringDamperConstraintMotor_SpringDamping_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSpringDamperConstraintMotor_SpringDamping_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSurfaceConstraintInfo_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpSurfaceConstraintInfo_DynamicFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSurfaceConstraintInfo_DynamicFriction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpSurfaceConstraintInfo_ExtraDownStaticFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSurfaceConstraintInfo_ExtraDownStaticFriction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpSurfaceConstraintInfo_ExtraUpStaticFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSurfaceConstraintInfo_ExtraUpStaticFriction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSurfaceConstraintInfo_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSurfaceConstraintInfo_Plane_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpSurfaceConstraintInfo_Priority_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSurfaceConstraintInfo_Priority_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpSurfaceConstraintInfo_StaticFriction_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSurfaceConstraintInfo_StaticFriction_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSurfaceConstraintInfo_Velocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSurfaceInfo_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpSurfaceInfo_New();
+
+    [LibraryImport(library)]
     internal static partial uint SF_hkpSurfaceInfo_SupportedState_Get(nint self);
 
     [LibraryImport(library)]
@@ -63512,6 +72653,46 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkpSurfaceInfo_SurfaceVelocity_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial float SF_hkpTwistLimitConstraintAtom_AngularLimitsTauFactor_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpTwistLimitConstraintAtom_AngularLimitsTauFactor_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpTwistLimitConstraintAtom_Enabled_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpTwistLimitConstraintAtom_Enabled_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpTwistLimitConstraintAtom_MaxAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpTwistLimitConstraintAtom_MaxAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpTwistLimitConstraintAtom_MinAngle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpTwistLimitConstraintAtom_MinAngle_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpTwistLimitConstraintAtom_New();
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpTwistLimitConstraintAtom_RefAxis_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpTwistLimitConstraintAtom_RefAxis_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial byte SF_hkpTwistLimitConstraintAtom_TwistAxis_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpTwistLimitConstraintAtom_TwistAxis_Set(nint self, byte value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpTypedBroadPhaseHandle_CollisionFilterInfo_Get(nint self);
 
     [LibraryImport(library)]
@@ -63534,6 +72715,31 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpTypedBroadPhaseHandle_Type_Set(nint self, sbyte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpUnaryAction_Entity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpUnaryAction_Entity_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpVelocityConstraintMotor_TargetVelocity_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpVelocityConstraintMotor_TargetVelocity_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkpVelocityConstraintMotor_Tau_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpVelocityConstraintMotor_Tau_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkpVelocityConstraintMotor_UseConstraintTarget_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpVelocityConstraintMotor_UseConstraintTarget_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -63882,6 +73088,36 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkpWorldDynamicsStepInfo_StepInfo_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldLinearCaster_CastCollector_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldLinearCaster_CastCollector_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldLinearCaster_CollidableA_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldLinearCaster_Filter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldLinearCaster_Input_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldLinearCaster_ShapeInput_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldLinearCaster_StartPointCollector_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldLinearCaster_StartPointCollector_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial hkpShapeType SF_hkpWorldLinearCaster_TypeA_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldLinearCaster_TypeA_Set(nint self, hkpShapeType value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpWorldObject_Collidable_Get(nint self);
 
     [LibraryImport(library)]
@@ -63969,6 +73205,33 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpWorldRayCastOutput_RootCollidable_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkpWorldRayCaster_CollectorSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldRayCaster_CollectorSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldRayCaster_Collectors_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldRayCaster_Collectors_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldRayCaster_Filter_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldRayCaster_Filter_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldRayCaster_Input_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldRayCaster_Input_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpWorldRayCaster_ShapeInput_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_hkpWorld_ActionListeners(nint self, ref nint buffer, int capacity);
@@ -64434,6 +73697,54 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial int SF_hkpWorld_WorldPostSimulationListeners(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_tWAVEFORMATEX_CbSize_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_tWAVEFORMATEX_CbSize_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_tWAVEFORMATEX_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_tWAVEFORMATEX_NAvgBytesPerSec_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_tWAVEFORMATEX_NAvgBytesPerSec_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_tWAVEFORMATEX_NBlockAlign_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_tWAVEFORMATEX_NBlockAlign_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_tWAVEFORMATEX_NChannels_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_tWAVEFORMATEX_NChannels_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_tWAVEFORMATEX_NSamplesPerSec_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_tWAVEFORMATEX_NSamplesPerSec_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_tWAVEFORMATEX_New();
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_tWAVEFORMATEX_WBitsPerSample_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_tWAVEFORMATEX_WBitsPerSample_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial ushort SF_tWAVEFORMATEX_WFormatTag_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_tWAVEFORMATEX_WFormatTag_Set(nint self, ushort value);
 
     [LibraryImport(library, EntryPoint = "SF_Snapshot_Read")]
     internal static partial int SF_Snapshot_Read_Entry_TESBoundObject_int_InventoryEntryData(nint snapshot, ref Entry_TESBoundObject_int_InventoryEntryData buffer, int capacity);

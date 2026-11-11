@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpCharacterStateBindings
 {
-    extension(hkpCharacterState self)
+    extension<T>(T self) where T : IhkpCharacterState
     {
         public void Change(hkpCharacterContext context, hkpCharacterInput input, hkpCharacterOutput output) => NativeBindings.SF_hkpCharacterState_Change(self.Address, context.Address, input.Address, output.Address);
         public void EnterState(hkpCharacterContext context, hkpCharacterStateTypes.hkpCharacterStateType prevState, hkpCharacterInput input, hkpCharacterOutput output) => NativeBindings.SF_hkpCharacterState_EnterState(self.Address, context.Address, prevState, input.Address, output.Address);

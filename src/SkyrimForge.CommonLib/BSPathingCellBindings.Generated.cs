@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSPathingCellBindings
 {
-    extension(BSPathingCell self)
+    extension<T>(T self) where T : IBSPathingCell
     {
         public void FixupNumericID(BSPathingNumericIDVisitor visitor) => NativeBindings.SF_BSPathingCell_FixupNumericID(self.Address, visitor.Address);
         public bhkWorld? GetBhkWorld() => bhkWorld.OrNull(NativeBindings.SF_BSPathingCell_GetBhkWorld(self.Address));

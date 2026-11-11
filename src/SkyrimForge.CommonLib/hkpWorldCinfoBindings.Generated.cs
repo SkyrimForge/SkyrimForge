@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpWorldCinfoBindings
 {
-    extension(hkpWorldCinfo self)
+    extension<T>(T self) where T : IhkpWorldCinfo
     {
         public bool AllowIntegrationOfIslandsWithoutConstraintsInASeparateJob { get => NativeBindings.SF_hkpWorldCinfo_AllowIntegrationOfIslandsWithoutConstraintsInASeparateJob_Get(self.Address); set => NativeBindings.SF_hkpWorldCinfo_AllowIntegrationOfIslandsWithoutConstraintsInASeparateJob_Set(self.Address, value); }
         public bool AllowToSkipConfirmedCallbacks { get => NativeBindings.SF_hkpWorldCinfo_AllowToSkipConfirmedCallbacks_Get(self.Address); set => NativeBindings.SF_hkpWorldCinfo_AllowToSkipConfirmedCallbacks_Set(self.Address, value); }

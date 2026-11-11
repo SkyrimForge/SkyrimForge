@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class CombatBehaviorTreeNodeBindings
 {
-    extension(CombatBehaviorTreeNode self)
+    extension<T>(T self) where T : ICombatBehaviorTreeNode
     {
         public void Abort(CombatBehaviorThread thread) => NativeBindings.SF_CombatBehaviorTreeNode_Abort(self.Address, thread.Address);
         public void Enter(CombatBehaviorThread thread) => NativeBindings.SF_CombatBehaviorTreeNode_Enter(self.Address, thread.Address);
@@ -19,6 +19,6 @@ public static class CombatBehaviorTreeNodeBindings
         public CombatBehaviorTreeNode? Parent { get => CombatBehaviorTreeNode.OrNull(NativeBindings.SF_CombatBehaviorTreeNode_Parent_Get(self.Address)); set => NativeBindings.SF_CombatBehaviorTreeNode_Parent_Set(self.Address, value?.Address ?? 0); }
         public void SaveGame(CombatBehaviorThread thread, BGSSaveFormBuffer saveGameBuffer) => NativeBindings.SF_CombatBehaviorTreeNode_SaveGame(self.Address, thread.Address, saveGameBuffer.Address);
         public void Update(CombatBehaviorThread thread) => NativeBindings.SF_CombatBehaviorTreeNode_Update(self.Address, thread.Address);
-        public bool Validate(CombatBehaviorTreeNode node) => NativeBindings.SF_CombatBehaviorTreeNode_Validate(self.Address, node.Address);
+        public bool Validate<TCombatBehaviorTreeNode>(TCombatBehaviorTreeNode node) where TCombatBehaviorTreeNode : ICombatBehaviorTreeNode => NativeBindings.SF_CombatBehaviorTreeNode_Validate(self.Address, node.Address);
     }
 }

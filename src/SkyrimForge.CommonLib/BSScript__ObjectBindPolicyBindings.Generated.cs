@@ -8,7 +8,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSScript__ObjectBindPolicyBindings
 {
-    extension(BSScript.ObjectBindPolicy self)
+    extension<T>(T self) where T : BSScript.IObjectBindPolicy
     {
         public ReadableGameList<KeyValuePair<ulong, ulong>> AttachedScripts => new(self.Address, static address => Sequences.Read((ref Entry_ulong_ulong first, int capacity) => NativeBindings.SF_BSScript__ObjectBindPolicy_AttachedScripts(address, ref first, capacity), entry => (KeyValuePair<ulong, ulong>?)new KeyValuePair<ulong, ulong>(entry.Key, entry.Value)), static address => GameListUtility.Count<Entry_ulong_ulong>(address, NativeBindings.SF_BSScript__ObjectBindPolicy_AttachedScripts));
         public BSSpinLock AttachedScriptsLock => BSSpinLock.FromAddress(NativeBindings.SF_BSScript__ObjectBindPolicy_AttachedScriptsLock_Get(self.Address));

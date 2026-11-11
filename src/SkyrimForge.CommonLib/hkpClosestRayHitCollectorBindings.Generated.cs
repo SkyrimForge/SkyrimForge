@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpClosestRayHitCollectorBindings
 {
-    extension(hkpClosestRayHitCollector self)
+    extension<T>(T self) where T : IhkpClosestRayHitCollector
     {
         public bool HasHit() => NativeBindings.SF_hkpClosestRayHitCollector_HasHit(self.Address);
         public hkpWorldRayCastOutput RayHit => hkpWorldRayCastOutput.FromAddress(NativeBindings.SF_hkpClosestRayHitCollector_RayHit_Get(self.Address));

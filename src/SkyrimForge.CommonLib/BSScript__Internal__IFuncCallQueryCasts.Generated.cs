@@ -9,6 +9,9 @@ internal static partial class NativeBindings
 {
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__Internal__IFuncCallQueryCast_BSScript__Internal__CodeTasklet(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__IFuncCallQueryCast_BSScript__Internal__RawFuncCallQuery(nint self);
 }
 
 /// <summary>
@@ -24,6 +27,7 @@ public static class BSScript__Internal__IFuncCallQueryCasts
     extension(SkyrimForge.Game.BSScript.Internal.IFuncCallQuery self)
     {
         public SkyrimForge.Game.BSScript.Internal.CodeTasklet? AsBSScriptInternalCodeTasklet() => SkyrimForge.Game.BSScript.Internal.CodeTasklet.OrNull(NativeBindings.SF_BSScript__Internal__IFuncCallQueryCast_BSScript__Internal__CodeTasklet(self.Address));
+        public SkyrimForge.Game.BSScript.Internal.RawFuncCallQuery? AsBSScriptInternalRawFuncCallQuery() => SkyrimForge.Game.BSScript.Internal.RawFuncCallQuery.OrNull(NativeBindings.SF_BSScript__Internal__IFuncCallQueryCast_BSScript__Internal__RawFuncCallQuery(self.Address));
     }
 
     extension<T>(T self) where T : SkyrimForge.Game.BSScript.Internal.IFuncCallQuery_

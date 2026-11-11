@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkpCdPointCollectorBindings
 {
-    extension(hkpCdPointCollector self)
+    extension<T>(T self) where T : IhkpCdPointCollector
     {
         public void AddCdPoint(hkpCdPoint point) => NativeBindings.SF_hkpCdPointCollector_AddCdPoint(self.Address, point.Address);
         public float EarlyOutDistance { get => NativeBindings.SF_hkpCdPointCollector_EarlyOutDistance_Get(self.Address); set => NativeBindings.SF_hkpCdPointCollector_EarlyOutDistance_Set(self.Address, value); }

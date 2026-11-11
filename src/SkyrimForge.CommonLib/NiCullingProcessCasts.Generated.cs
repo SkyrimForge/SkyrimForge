@@ -11,7 +11,13 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiCullingProcessCast_BSCullingProcess(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiCullingProcessCast_BSFadeNodeCuller(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiCullingProcessCast_BSGeometryListCullingProcess(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiCullingProcessCast_BSParabolicCullingProcess(nint self);
 }
 
 /// <summary>
@@ -27,12 +33,15 @@ public static class NiCullingProcessCasts
     extension(BSCullingProcess self)
     {
         public BSGeometryListCullingProcess? AsBSGeometryListCullingProcess() => BSGeometryListCullingProcess.OrNull(NativeBindings.SF_NiCullingProcessCast_BSGeometryListCullingProcess(self.Address));
+        public BSParabolicCullingProcess? AsBSParabolicCullingProcess() => BSParabolicCullingProcess.OrNull(NativeBindings.SF_NiCullingProcessCast_BSParabolicCullingProcess(self.Address));
     }
 
     extension(NiCullingProcess self)
     {
         public BSCullingProcess? AsBSCullingProcess() => BSCullingProcess.OrNull(NativeBindings.SF_NiCullingProcessCast_BSCullingProcess(self.Address));
+        public BSFadeNodeCuller? AsBSFadeNodeCuller() => BSFadeNodeCuller.OrNull(NativeBindings.SF_NiCullingProcessCast_BSFadeNodeCuller(self.Address));
         public BSGeometryListCullingProcess? AsBSGeometryListCullingProcess() => BSGeometryListCullingProcess.OrNull(NativeBindings.SF_NiCullingProcessCast_BSGeometryListCullingProcess(self.Address));
+        public BSParabolicCullingProcess? AsBSParabolicCullingProcess() => BSParabolicCullingProcess.OrNull(NativeBindings.SF_NiCullingProcessCast_BSParabolicCullingProcess(self.Address));
     }
 
     extension<T>(T self) where T : INiCullingProcess

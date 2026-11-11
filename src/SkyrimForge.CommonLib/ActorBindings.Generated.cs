@@ -133,8 +133,8 @@ public static class ActorBindings
         public bool GetMountedBy(out Actor? outRider) => BindingUtility.WriteBack(NativeBindings.SF_Actor_GetMountedBy(self.Address, out nint outRiderAddress), Actor.OrNull(outRiderAddress), out outRider);
         public double GetMoveDirectionRelativeToFacing() => NativeBindings.SF_Actor_GetMoveDirectionRelativeToFacing(self.Address);
         public ObjectReference? GetOccupiedFurniture() => ObjectReference.OrNull(NativeBindings.SF_Actor_GetOccupiedFurniture(self.Address));
-        public IReadOnlyList<BGSPerkEntry> GetPerkEntries() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_Actor_ForEachPerk(self.Address, ref first, capacity), BGSPerkEntry.OrNull);
         public IReadOnlyList<BGSPerkEntry> GetPerkEntries(BGSEntryPoint.ENTRY_POINTS.ENTRY_POINT entryType) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_Actor_ForEachPerkEntry(self.Address, entryType, ref first, capacity), BGSPerkEntry.OrNull);
+        public IReadOnlyList<PerkRankData> GetPerks() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_Actor_ForEachPerk(self.Address, ref first, capacity), PerkRankData.OrNull);
         public bool GetPlayerControls() => NativeBindings.SF_Actor_GetPlayerControls(self.Address);
         public PROCESS_TYPE GetProcessLevel() => NativeBindings.SF_Actor_GetProcessLevel(self.Address);
         public Race? GetRace() => Race.OrNull(NativeBindings.SF_Actor_GetRace(self.Address));

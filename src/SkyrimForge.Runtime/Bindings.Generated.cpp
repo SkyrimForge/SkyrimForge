@@ -739,21 +739,6 @@ extern "C" __declspec(dllexport) bool SF_Actor_GetMount(RE::Actor* self, RE::Act
 extern "C" __declspec(dllexport) bool SF_Actor_GetMountedBy(RE::Actor* self, RE::Actor** a0) { RE::NiPointer<RE::Actor> local0; auto returnValue = self->GetMountedBy(local0); *a0 = local0.get(); return returnValue; }
 extern "C" __declspec(dllexport) double SF_Actor_GetMoveDirectionRelativeToFacing(RE::Actor* self) { return self->GetMoveDirectionRelativeToFacing(); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_Actor_GetOccupiedFurniture(RE::Actor* self) { return [](const auto& handle) { return handle.get().get(); }(self->GetOccupiedFurniture()); }
-extern "C" __declspec(dllexport) std::int32_t SF_Actor_ForEachPerk(RE::Actor* self, RE::BGSPerkEntry** buffer, std::int32_t capacity) {
-    struct Collector final : RE::PerkEntryVisitor {
-        Collector(RE::BGSPerkEntry** a_buffer, std::int32_t a_capacity) : buffer(a_buffer), capacity(a_capacity) {}
-        RE::BSContainer::ForEachResult Visit(RE::BGSPerkEntry * entry) override {
-            if (total < capacity) { buffer[total] = entry; }
-            ++total;
-            return RE::BSContainer::ForEachResult::kContinue;
-        }
-        RE::BGSPerkEntry** buffer;
-        std::int32_t capacity;
-        std::int32_t total = 0;
-    } collector(buffer, capacity);
-    self->ForEachPerk(collector);
-    return collector.total;
-}
 extern "C" __declspec(dllexport) std::int32_t SF_Actor_ForEachPerkEntry(RE::Actor* self, RE::BGSEntryPoint::ENTRY_POINTS::ENTRY_POINT a0, RE::BGSPerkEntry** buffer, std::int32_t capacity) {
     struct Collector final : RE::PerkEntryVisitor {
         Collector(RE::BGSPerkEntry** a_buffer, std::int32_t a_capacity) : buffer(a_buffer), capacity(a_capacity) {}
@@ -767,6 +752,21 @@ extern "C" __declspec(dllexport) std::int32_t SF_Actor_ForEachPerkEntry(RE::Acto
         std::int32_t total = 0;
     } collector(buffer, capacity);
     self->ForEachPerkEntry(a0, collector);
+    return collector.total;
+}
+extern "C" __declspec(dllexport) std::int32_t SF_Actor_ForEachPerk(RE::Actor* self, const RE::PerkRankData** buffer, std::int32_t capacity) {
+    struct Collector final : RE::PerkRankVisitor {
+        Collector(const RE::PerkRankData** a_buffer, std::int32_t a_capacity) : buffer(a_buffer), capacity(a_capacity) {}
+        RE::BSContainer::ForEachResult operator()(const RE::PerkRankData * entry) override {
+            if (total < capacity) { buffer[total] = entry; }
+            ++total;
+            return RE::BSContainer::ForEachResult::kContinue;
+        }
+        const RE::PerkRankData** buffer;
+        std::int32_t capacity;
+        std::int32_t total = 0;
+    } collector(buffer, capacity);
+    self->ForEachPerk(collector);
     return collector.total;
 }
 extern "C" __declspec(dllexport) bool SF_Actor_GetPlayerControls(RE::Actor* self) { return self->GetPlayerControls(); }
@@ -22238,7 +22238,7 @@ extern "C" __declspec(dllexport) bool SF_Projectile_TargetsWholeBody(RE::Project
 extern "C" __declspec(dllexport) bool SF_Projectile_TurnOff(RE::Projectile* self, RE::Actor* a0, bool a1) { return self->TurnOff(a0, a1); }
 extern "C" __declspec(dllexport) void SF_Projectile_Update3D(RE::Projectile* self) { self->Update3D(); }
 extern "C" __declspec(dllexport) void SF_Projectile_UpdateImpl(RE::Projectile* self, float a0) { self->UpdateImpl(a0); }
-extern "C" __declspec(dllexport) RE::bhkCollisionObject* SF_Projectile__ImpactData_ColObj_Get(RE::Projectile::ImpactData* self) { return self->colObj.get(); }
+extern "C" __declspec(dllexport) RE::hkpWorldObject* SF_Projectile__ImpactData_ColObj_Get(RE::Projectile::ImpactData* self) { return self->colObj.get(); }
 extern "C" __declspec(dllexport) int SF_Projectile__ImpactData_CollidedLayer_Get(RE::Projectile::ImpactData* self) { return self->collidedLayer.underlying(); }
 extern "C" __declspec(dllexport) void SF_Projectile__ImpactData_CollidedLayer_Set(RE::Projectile::ImpactData* self, int value) { self->collidedLayer = static_cast<decltype(self->collidedLayer)::enum_type>(value); }
 extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_Projectile__ImpactData_Collidee_Get(RE::Projectile::ImpactData* self) { return [](const auto& handle) { return handle.get().get(); }(self->collidee); }

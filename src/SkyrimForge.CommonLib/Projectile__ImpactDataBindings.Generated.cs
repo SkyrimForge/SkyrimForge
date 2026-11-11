@@ -9,7 +9,7 @@ public static class Projectile__ImpactDataBindings
 {
     extension(Projectile.ImpactData self)
     {
-        public bhkCollisionObject? ColObj => bhkCollisionObject.OrNull(NativeBindings.SF_Projectile__ImpactData_ColObj_Get(self.Address));
+        public hkpWorldObject? ColObj => hkpWorldObject.OrNull(NativeBindings.SF_Projectile__ImpactData_ColObj_Get(self.Address));
         public COL_LAYER CollidedLayer { get => (COL_LAYER)NativeBindings.SF_Projectile__ImpactData_CollidedLayer_Get(self.Address); set => NativeBindings.SF_Projectile__ImpactData_CollidedLayer_Set(self.Address, (int)value); }
         public ObjectReference? Collidee { get => ObjectReference.OrNull(NativeBindings.SF_Projectile__ImpactData_Collidee_Get(self.Address)); set => NativeBindings.SF_Projectile__ImpactData_Collidee_Set(self.Address, value?.Address ?? 0); }
         public NiNode? DamageRootNode { get => NiNode.OrNull(NativeBindings.SF_Projectile__ImpactData_DamageRootNode_Get(self.Address)); set => NativeBindings.SF_Projectile__ImpactData_DamageRootNode_Set(self.Address, value?.Address ?? 0); }

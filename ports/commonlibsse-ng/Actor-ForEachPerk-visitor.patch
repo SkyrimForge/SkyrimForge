@@ -1,0 +1,34 @@
+diff --git a/include/RE/A/Actor.h b/include/RE/A/Actor.h
+index eb7c8bd..7dc88a8 100644
+--- a/include/RE/A/Actor.h
++++ b/include/RE/A/Actor.h
+@@ -52,6 +52,7 @@ namespace RE
+ 	class NiRefObject;
+ 	class PackageLocation;
+ 	class PerkEntryVisitor;
++	class PerkRankVisitor;
+ 	class TrespassPackage;
+ 	struct ActorMotionFeedbackData;
+ 	struct ActorMotionFeedbackOutput;
+@@ -475,7 +476,7 @@ namespace RE
+ 		SKYRIM_REL_VR_VIRTUAL void                       UseSkill(ActorValue a_av, float a_points, TESForm* a_arg3);                                                                                                                      // 0F7 - { return; }
+ 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsAtPoint(const NiPoint3& a_point, float a_radius, bool a_expandRadius, bool a_alwaysTestHeight);                                                                                // 0F8
+ 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsInFaction(const TESFaction* faction) const;                                                                                                                                    // 0F9
+-		SKYRIM_REL_VR_VIRTUAL void                       ForEachPerk(PerkEntryVisitor& a_visitor) const;                                                                                                                                  // 0FA
++		SKYRIM_REL_VR_VIRTUAL void                       ForEachPerk(PerkRankVisitor& a_visitor) const;                                                                                                                                   // 0FA
+ 		SKYRIM_REL_VR_VIRTUAL void                       AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);                                                                                                                              // 0FB - { return; }
+ 		SKYRIM_REL_VR_VIRTUAL void                       RemovePerk(BGSPerk* a_perk);                                                                                                                                                     // 0FC - { return; }
+ 		SKYRIM_REL_VR_VIRTUAL void                       ApplyTemporaryPerk(BGSPerk* a_perk);                                                                                                                                             // 0FD - { return; }
+diff --git a/src/RE/A/Actor.cpp b/src/RE/A/Actor.cpp
+index 6124812..05a0bd9 100644
+--- a/src/RE/A/Actor.cpp
++++ b/src/RE/A/Actor.cpp
+@@ -2156,7 +2156,7 @@ namespace RE
+ 		return RelocateVirtual<decltype(&Actor::IsInFaction)>(0x0F9, 0x0FB, this, faction);
+ 	}
+ 
+-	void Actor::ForEachPerk(PerkEntryVisitor& a_visitor) const
++	void Actor::ForEachPerk(PerkRankVisitor& a_visitor) const
+ 	{
+ 		RelocateVirtual<decltype(&Actor::ForEachPerk)>(0x0FA, 0x0FC, this, a_visitor);
+ 	}

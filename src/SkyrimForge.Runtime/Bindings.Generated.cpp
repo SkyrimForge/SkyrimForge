@@ -67,6 +67,19 @@ static void SF_DeleteOnGameHeap(T* self)
 	}
 }
 
+template <class T>
+struct SF_HkArrayOwner : RE::hkArray<T>
+{
+	static_assert(std::is_trivially_destructible_v<T>, "Havok's destructor also destroys the elements, which this one does not.");
+
+	~SF_HkArrayOwner()
+	{
+		if (this->_data && (this->_capacityAndFlags & RE::hkArray<T>::kDontDeallocFlag) == 0) {
+			RE::hkContainerHeapAllocator::GetSingleton()->BufFree(this->_data, static_cast<std::int32_t>(this->capacity() * sizeof(T)));
+		}
+	}
+};
+
 struct SF_Snapshot
 {
     virtual ~SF_Snapshot() = default;
@@ -23745,13 +23758,13 @@ extern "C" __declspec(dllexport) void SF_bhkCharProxyController_SetLinearVelocit
 extern "C" __declspec(dllexport) RE::bhkCharacterRigidBody* SF_bhkCharRigidBodyController_CharRigidBody_Get(RE::bhkCharRigidBodyController* self) { return &self->charRigidBody; }
 extern "C" __declspec(dllexport) void SF_bhkCharRigidBodyController_CharacterCallback(RE::bhkCharRigidBodyController* self, RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1) { self->CharacterCallback(a0, a1); }
 extern "C" __declspec(dllexport) std::int32_t SF_bhkCharRigidBodyController_ConsiderCollisionEntryForSlope(RE::bhkCharRigidBodyController* self, const RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1, const RE::hkpLinkedCollidable::CollisionEntry& a2, RE::hkpSimpleConstraintContactMgr* a3, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer{};
+    SF_HkArrayOwner<unsigned short> filledContainer{};
     self->ConsiderCollisionEntryForSlope(a0, a1, a2, a3, filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
 extern "C" __declspec(dllexport) float SF_bhkCharRigidBodyController_GetSupportMass(RE::bhkCharRigidBodyController* self) { return self->GetSupportMass(); }
 extern "C" __declspec(dllexport) std::int32_t SF_bhkCharRigidBodyController_ProcessActualPoints(RE::bhkCharRigidBodyController* self, const RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1, const RE::hkpLinkedCollidable::CollisionEntry& a2, RE::hkpSimpleConstraintContactMgr* a3, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer{};
+    SF_HkArrayOwner<unsigned short> filledContainer{};
     self->ProcessActualPoints(a0, a1, a2, a3, filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
@@ -24281,7 +24294,7 @@ extern "C" __declspec(dllexport) RE::hkVector4* SF_hkMoppBvTreeShapeBase_CodeInf
 extern "C" __declspec(dllexport) unsigned int SF_hkMoppBvTreeShapeBase_MoppDataSize_Get(RE::hkMoppBvTreeShapeBase* self) { return self->moppDataSize; }
 extern "C" __declspec(dllexport) void SF_hkMoppBvTreeShapeBase_MoppDataSize_Set(RE::hkMoppBvTreeShapeBase* self, unsigned int value) { self->moppDataSize = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_hkMoppBvTreeShapeBase_QueryObb(RE::hkMoppBvTreeShapeBase* self, const RE::hkTransform& a0, const RE::hkVector4& a1, float a2, unsigned int* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned int> filledContainer{};
+    SF_HkArrayOwner<unsigned int> filledContainer{};
     self->QueryObb(a0, a1, a2, filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
@@ -24679,7 +24692,7 @@ extern "C" __declspec(dllexport) void SF_hkbCharacter_DeleteWorldFromModel_Set(R
 extern "C" __declspec(dllexport) RE::hkRefVariant* SF_hkbCharacter_EventQueue_Get(RE::hkbCharacter* self) { return &self->eventQueue; }
 extern "C" __declspec(dllexport) RE::hkbFootIkDriver* SF_hkbCharacter_FootIkDriver_Get(RE::hkbCharacter* self) { return self->footIkDriver.get(); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkbCharacter_GetNearbyCharacters(RE::hkbCharacter* self, float a0, RE::hkbCharacter ** buffer, std::int32_t capacity) {
-    RE::hkArray<RE::hkbCharacter*> filledContainer{};
+    SF_HkArrayOwner<RE::hkbCharacter*> filledContainer{};
     self->GetNearbyCharacters(a0, filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
@@ -25221,12 +25234,12 @@ extern "C" __declspec(dllexport) void SF_hkpAabbPhantom_setAabb(RE::hkpAabbPhant
 extern "C" __declspec(dllexport) void SF_hkpAction_ApplyAction(RE::hkpAction* self, const RE::hkStepInfo& a0) { self->ApplyAction(a0); }
 extern "C" __declspec(dllexport) void SF_hkpAction_EntityRemovedCallback(RE::hkpAction* self, RE::hkpEntity* a0) { self->EntityRemovedCallback(a0); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpAction_GetEntities(RE::hkpAction* self, RE::hkpEntity ** buffer, std::int32_t capacity) {
-    RE::hkArray<RE::hkpEntity*> filledContainer{};
+    SF_HkArrayOwner<RE::hkpEntity*> filledContainer{};
     self->GetEntities(filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpAction_GetPhantoms(RE::hkpAction* self, RE::hkpPhantom ** buffer, std::int32_t capacity) {
-    RE::hkArray<RE::hkpPhantom*> filledContainer{};
+    SF_HkArrayOwner<RE::hkpPhantom*> filledContainer{};
     self->GetPhantoms(filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
@@ -25361,7 +25374,7 @@ extern "C" __declspec(dllexport) RE::hkpBroadPhaseHandle* SF_hkpBroadPhaseHandle
 extern "C" __declspec(dllexport) unsigned char SF_hkpBvTreeShape_BvTreeType_Get(RE::hkpBvTreeShape* self) { return self->bvTreeType.underlying(); }
 extern "C" __declspec(dllexport) void SF_hkpBvTreeShape_BvTreeType_Set(RE::hkpBvTreeShape* self, unsigned char value) { self->bvTreeType = static_cast<decltype(self->bvTreeType)::enum_type>(value); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpBvTreeShape_QueryAabb(RE::hkpBvTreeShape* self, const RE::hkAabb& a0, unsigned int* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned int> filledContainer{};
+    SF_HkArrayOwner<unsigned int> filledContainer{};
     self->QueryAabb(a0, filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
@@ -25550,12 +25563,12 @@ extern "C" __declspec(dllexport) RE::hkpCharacterRigidBody::VertPointInfo* SF_hk
 extern "C" __declspec(dllexport) RE::hkContactPoint* SF_hkpCharacterRigidBody__VertPointInfo_VertPoint_Get(RE::hkpCharacterRigidBody::VertPointInfo* self) { return &self->vertPoint; }
 extern "C" __declspec(dllexport) void SF_hkpCharacterRigidBodyListener_CharacterCallback(RE::hkpCharacterRigidBodyListener* self, RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1) { self->CharacterCallback(a0, a1); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpCharacterRigidBodyListener_ConsiderCollisionEntryForSlope(RE::hkpCharacterRigidBodyListener* self, const RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1, const RE::hkpLinkedCollidable::CollisionEntry& a2, RE::hkpSimpleConstraintContactMgr* a3, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer{};
+    SF_HkArrayOwner<unsigned short> filledContainer{};
     self->ConsiderCollisionEntryForSlope(a0, a1, a2, a3, filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpCharacterRigidBodyListener_ProcessActualPoints(RE::hkpCharacterRigidBodyListener* self, const RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1, const RE::hkpLinkedCollidable::CollisionEntry& a2, RE::hkpSimpleConstraintContactMgr* a3, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer{};
+    SF_HkArrayOwner<unsigned short> filledContainer{};
     self->ProcessActualPoints(a0, a1, a2, a3, filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
@@ -25919,13 +25932,13 @@ extern "C" __declspec(dllexport) std::int32_t SF_hkpConvexVerticesShape_RotatedV
     return SF_CopyEntries(self->rotatedVertices, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; });
 }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpDynamicsContactMgr_ConfirmToi(RE::hkpDynamicsContactMgr* self, RE::hkpToiEvent& a0, float a1, RE::hkpEntity ** buffer, std::int32_t capacity) {
-    RE::hkArray<RE::hkpEntity*> filledContainer{};
+    SF_HkArrayOwner<RE::hkpEntity*> filledContainer{};
     self->ConfirmToi(a0, a1, filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }
 extern "C" __declspec(dllexport) bool SF_hkpDynamicsContactMgr_FireCallbacksForEarliestToi(RE::hkpDynamicsContactMgr* self, RE::hkpToiEvent& a0, float* a1) { return self->FireCallbacksForEarliestToi(a0, *a1); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpDynamicsContactMgr_GetAllContactPointIds(RE::hkpDynamicsContactMgr* self, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer{};
+    SF_HkArrayOwner<unsigned short> filledContainer{};
     self->GetAllContactPointIds(filledContainer);
     return SF_CopyEntries(filledContainer, buffer, capacity);
 }

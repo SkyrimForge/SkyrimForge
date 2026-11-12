@@ -13,11 +13,7 @@ public static class GFxTranslator__LineFormatDescBindings
         public void SetAlignment(GFxTranslator.LineFormatDesc.Alignment value) => NativeBindings.SF_GFxTranslator__LineFormatDesc_Alignment_Set(self.Address, (byte)value);
         public float CurrentLineWidth { get => NativeBindings.SF_GFxTranslator__LineFormatDesc_CurrentLineWidth_Get(self.Address); set => NativeBindings.SF_GFxTranslator__LineFormatDesc_CurrentLineWidth_Set(self.Address, value); }
         public float DashSymbolWidth { get => NativeBindings.SF_GFxTranslator__LineFormatDesc_DashSymbolWidth_Get(self.Address); set => NativeBindings.SF_GFxTranslator__LineFormatDesc_DashSymbolWidth_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GFxTranslator__LineFormatDesc_Delete(self.Address);
         public ulong LineStartPos { get => NativeBindings.SF_GFxTranslator__LineFormatDesc_LineStartPos_Get(self.Address); set => NativeBindings.SF_GFxTranslator__LineFormatDesc_LineStartPos_Set(self.Address, value); }
         public float LineWidthBeforeWordWrap { get => NativeBindings.SF_GFxTranslator__LineFormatDesc_LineWidthBeforeWordWrap_Get(self.Address); set => NativeBindings.SF_GFxTranslator__LineFormatDesc_LineWidthBeforeWordWrap_Set(self.Address, value); }
@@ -32,7 +28,7 @@ public static class GFxTranslator__LineFormatDescBindings
     extension(GFxTranslator.LineFormatDesc)
     {
         /// <summary>Allocates RE::GFxTranslator::LineFormatDesc on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GFxTranslator.LineFormatDesc New() => GFxTranslator.LineFormatDesc.FromAddress(NativeBindings.SF_GFxTranslator__LineFormatDesc_New());
     }
 }

@@ -10,11 +10,7 @@ public static class BGSMessage__MESSAGEBOX_BUTTONBindings
     extension(Message.MESSAGEBOX_BUTTON self)
     {
         public TESCondition Conditions => TESCondition.FromAddress(NativeBindings.SF_BGSMessage__MESSAGEBOX_BUTTON_Conditions_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSMessage__MESSAGEBOX_BUTTON_Delete(self.Address);
         public string Text { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BGSMessage__MESSAGEBOX_BUTTON_Text_Get(self.Address)); set => NativeBindings.SF_BGSMessage__MESSAGEBOX_BUTTON_Text_Set(self.Address, value); }
     }
@@ -22,7 +18,7 @@ public static class BGSMessage__MESSAGEBOX_BUTTONBindings
     extension(Message.MESSAGEBOX_BUTTON)
     {
         /// <summary>Allocates RE::BGSMessage::MESSAGEBOX_BUTTON on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static Message.MESSAGEBOX_BUTTON New() => Message.MESSAGEBOX_BUTTON.FromAddress(NativeBindings.SF_BGSMessage__MESSAGEBOX_BUTTON_New());
     }
 }

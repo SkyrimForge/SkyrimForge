@@ -11,11 +11,7 @@ public static class ActionOutputBindings
     {
         public string AnimEvent { get => BindingUtility.CopyNonNullString(NativeBindings.SF_ActionOutput_AnimEvent_Get(self.Address)); set => NativeBindings.SF_ActionOutput_AnimEvent_Set(self.Address, value); }
         public Idle? AnimObjIdle => Idle.OrNull(NativeBindings.SF_ActionOutput_AnimObjIdle_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ActionOutput_Delete(self.Address);
         public int Result { get => NativeBindings.SF_ActionOutput_Result_Get(self.Address); set => NativeBindings.SF_ActionOutput_Result_Set(self.Address, value); }
         public Idle? Sequence { get => Idle.OrNull(NativeBindings.SF_ActionOutput_Sequence_Get(self.Address)); set => NativeBindings.SF_ActionOutput_Sequence_Set(self.Address, value?.Address ?? 0); }
@@ -26,7 +22,7 @@ public static class ActionOutputBindings
     extension(ActionOutput)
     {
         /// <summary>Allocates RE::ActionOutput on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ActionOutput New() => ActionOutput.FromAddress(NativeBindings.SF_ActionOutput_New());
     }
 }

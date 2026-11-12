@@ -10,10 +10,7 @@ public static class ExtraMagicLightBindings
     extension(ExtraMagicLight)
     {
         /// <summary>Allocates RE::ExtraMagicLight on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraMagicLight New() => ExtraMagicLight.FromAddress(NativeBindings.SF_ExtraMagicLight_New());
     }
 }

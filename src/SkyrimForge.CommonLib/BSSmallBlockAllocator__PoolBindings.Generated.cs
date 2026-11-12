@@ -15,7 +15,7 @@ public static class BSSmallBlockAllocator__PoolBindings
     extension(BSSmallBlockAllocator.Pool)
     {
         /// <summary>Allocates RE::BSSmallBlockAllocator::Pool on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSSmallBlockAllocator.Pool New() => BSSmallBlockAllocator.Pool.FromAddress(NativeBindings.SF_BSSmallBlockAllocator__Pool_New());
     }
 }

@@ -12,11 +12,7 @@ public static class NiControllerSequence__IDTagBindings
         public string AvObjectName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_NiControllerSequence__IDTag_AvObjectName_Get(self.Address)); set => NativeBindings.SF_NiControllerSequence__IDTag_AvObjectName_Set(self.Address, value); }
         public string CtlrID { get => BindingUtility.CopyNonNullString(NativeBindings.SF_NiControllerSequence__IDTag_CtlrID_Get(self.Address)); set => NativeBindings.SF_NiControllerSequence__IDTag_CtlrID_Set(self.Address, value); }
         public string CtlrType { get => BindingUtility.CopyNonNullString(NativeBindings.SF_NiControllerSequence__IDTag_CtlrType_Get(self.Address)); set => NativeBindings.SF_NiControllerSequence__IDTag_CtlrType_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiControllerSequence__IDTag_Delete(self.Address);
         public string InterpolatorID { get => BindingUtility.CopyNonNullString(NativeBindings.SF_NiControllerSequence__IDTag_InterpolatorID_Get(self.Address)); set => NativeBindings.SF_NiControllerSequence__IDTag_InterpolatorID_Set(self.Address, value); }
         public string PropertyType { get => BindingUtility.CopyNonNullString(NativeBindings.SF_NiControllerSequence__IDTag_PropertyType_Get(self.Address)); set => NativeBindings.SF_NiControllerSequence__IDTag_PropertyType_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class NiControllerSequence__IDTagBindings
     extension(NiControllerSequence.IDTag)
     {
         /// <summary>Allocates RE::NiControllerSequence::IDTag on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiControllerSequence.IDTag New() => NiControllerSequence.IDTag.FromAddress(NativeBindings.SF_NiControllerSequence__IDTag_New());
     }
 }

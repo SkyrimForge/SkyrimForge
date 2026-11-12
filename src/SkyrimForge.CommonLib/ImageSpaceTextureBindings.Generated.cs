@@ -10,11 +10,7 @@ public static class ImageSpaceTextureBindings
     extension(ImageSpaceTexture self)
     {
         public BSGraphics.TextureAddressMode ClampMode { get => NativeBindings.SF_ImageSpaceTexture_ClampMode_Get(self.Address); set => NativeBindings.SF_ImageSpaceTexture_ClampMode_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ImageSpaceTexture_Delete(self.Address);
         public BSGraphics.TextureFilterMode FilterMode { get => NativeBindings.SF_ImageSpaceTexture_FilterMode_Get(self.Address); set => NativeBindings.SF_ImageSpaceTexture_FilterMode_Set(self.Address, value); }
         public bool IsAcquired { get => NativeBindings.SF_ImageSpaceTexture_IsAcquired_Get(self.Address); set => NativeBindings.SF_ImageSpaceTexture_IsAcquired_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class ImageSpaceTextureBindings
     extension(ImageSpaceTexture)
     {
         /// <summary>Allocates RE::ImageSpaceTexture on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ImageSpaceTexture New() => ImageSpaceTexture.FromAddress(NativeBindings.SF_ImageSpaceTexture_New());
     }
 }

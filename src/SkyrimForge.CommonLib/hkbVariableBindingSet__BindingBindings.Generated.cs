@@ -14,11 +14,7 @@ public static class hkbVariableBindingSet__BindingBindings
         public hkbVariableBindingSet.BindingMode BindingMode { get => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingMode_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingMode_Set(self.Address, value); }
         public uint BindingPath { get => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingPath_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingPath_Set(self.Address, value); }
         public byte BitIndex { get => NativeBindings.SF_hkbVariableBindingSet__Binding_BitIndex_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_BitIndex_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkbVariableBindingSet__Binding_Delete(self.Address);
         public byte Flags { get => NativeBindings.SF_hkbVariableBindingSet__Binding_Flags_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_Flags_Set(self.Address, value); }
         public int MemberOffset { get => NativeBindings.SF_hkbVariableBindingSet__Binding_MemberOffset_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_MemberOffset_Set(self.Address, value); }
@@ -29,7 +25,7 @@ public static class hkbVariableBindingSet__BindingBindings
     extension(hkbVariableBindingSet.Binding)
     {
         /// <summary>Allocates RE::hkbVariableBindingSet::Binding on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkbVariableBindingSet.Binding New() => hkbVariableBindingSet.Binding.FromAddress(NativeBindings.SF_hkbVariableBindingSet__Binding_New());
     }
 }

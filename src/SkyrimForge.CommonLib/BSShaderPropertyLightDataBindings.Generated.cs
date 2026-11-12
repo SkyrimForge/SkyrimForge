@@ -10,11 +10,7 @@ public static class BSShaderPropertyLightDataBindings
     extension(BSShaderPropertyLightData self)
     {
         public uint ActiveLightMask { get => NativeBindings.SF_BSShaderPropertyLightData_ActiveLightMask_Get(self.Address); set => NativeBindings.SF_BSShaderPropertyLightData_ActiveLightMask_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSShaderPropertyLightData_Delete(self.Address);
         public bool LightListChanged { get => NativeBindings.SF_BSShaderPropertyLightData_LightListChanged_Get(self.Address); set => NativeBindings.SF_BSShaderPropertyLightData_LightListChanged_Set(self.Address, value); }
         public int LightListFence { get => NativeBindings.SF_BSShaderPropertyLightData_LightListFence_Get(self.Address); set => NativeBindings.SF_BSShaderPropertyLightData_LightListFence_Set(self.Address, value); }
@@ -24,7 +20,7 @@ public static class BSShaderPropertyLightDataBindings
     extension(BSShaderPropertyLightData)
     {
         /// <summary>Allocates RE::BSShaderPropertyLightData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSShaderPropertyLightData New() => BSShaderPropertyLightData.FromAddress(NativeBindings.SF_BSShaderPropertyLightData_New());
     }
 }

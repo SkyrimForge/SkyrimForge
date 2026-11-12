@@ -9,11 +9,7 @@ public static class BGSMusicSingleTrack__LoopDataBindings
 {
     extension(BGSMusicSingleTrack.LoopData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSMusicSingleTrack__LoopData_Delete(self.Address);
         public float LoopBegin { get => NativeBindings.SF_BGSMusicSingleTrack__LoopData_LoopBegin_Get(self.Address); set => NativeBindings.SF_BGSMusicSingleTrack__LoopData_LoopBegin_Set(self.Address, value); }
         public uint LoopCount { get => NativeBindings.SF_BGSMusicSingleTrack__LoopData_LoopCount_Get(self.Address); set => NativeBindings.SF_BGSMusicSingleTrack__LoopData_LoopCount_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class BGSMusicSingleTrack__LoopDataBindings
     extension(BGSMusicSingleTrack.LoopData)
     {
         /// <summary>Allocates RE::BGSMusicSingleTrack::LoopData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSMusicSingleTrack.LoopData New() => BGSMusicSingleTrack.LoopData.FromAddress(NativeBindings.SF_BGSMusicSingleTrack__LoopData_New());
     }
 }

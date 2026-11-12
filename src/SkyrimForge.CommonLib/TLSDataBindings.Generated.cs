@@ -13,11 +13,7 @@ public static class TLSDataBindings
         public ExtraDataList? CachedExtraDataList { get => ExtraDataList.OrNull(NativeBindings.SF_TLSData_CachedExtraDataList_Get(self.Address)); set => NativeBindings.SF_TLSData_CachedExtraDataList_Set(self.Address, value?.Address ?? 0); }
         public CombatBehaviorThread? CombatAIThread { get => CombatBehaviorThread.OrNull(NativeBindings.SF_TLSData_CombatAIThread_Get(self.Address)); set => NativeBindings.SF_TLSData_CombatAIThread_Set(self.Address, value?.Address ?? 0); }
         public bool ConsoleMode { get => NativeBindings.SF_TLSData_ConsoleMode_Get(self.Address); set => NativeBindings.SF_TLSData_ConsoleMode_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TLSData_Delete(self.Address);
         public uint StateCounter { get => NativeBindings.SF_TLSData_StateCounter_Get(self.Address); set => NativeBindings.SF_TLSData_StateCounter_Set(self.Address, value); }
         public uint TaskFlag { get => NativeBindings.SF_TLSData_TaskFlag_Get(self.Address); set => NativeBindings.SF_TLSData_TaskFlag_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class TLSDataBindings
     extension(TLSData)
     {
         /// <summary>Allocates RE::TLSData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static TLSData New() => TLSData.FromAddress(NativeBindings.SF_TLSData_New());
     }
 }

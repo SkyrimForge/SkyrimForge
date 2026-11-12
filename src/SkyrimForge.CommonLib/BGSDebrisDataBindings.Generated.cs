@@ -11,11 +11,7 @@ public static class BGSDebrisDataBindings
     extension(BGSDebrisData self)
     {
         public GameList<uint> Addons => new(self.Address, static address => Sequences.Read((ref uint first, int capacity) => NativeBindings.SF_BGSDebrisData_Addons(address, ref first, capacity), entry => (uint?)entry), static address => GameListUtility.Count<uint>(address, NativeBindings.SF_BGSDebrisData_Addons), static (address, value) => NativeBindings.SF_BGSDebrisData_Addons_PushBack(address, value), static address => NativeBindings.SF_BGSDebrisData_Addons_Clear(address), static (address, index) => NativeBindings.SF_BGSDebrisData_Addons_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref uint first, int capacity) => NativeBindings.SF_BGSDebrisData_Addons(address, ref first, capacity), entry => (uint?)entry) };
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSDebrisData_Delete(self.Address);
         public string? FileName => Marshal.PtrToStringUTF8(NativeBindings.SF_BGSDebrisData_FileName_Get(self.Address));
         public BGSDebrisData.BGSDebrisDataFlags Flags { get => (BGSDebrisData.BGSDebrisDataFlags)NativeBindings.SF_BGSDebrisData_Flags_Get(self.Address); set => NativeBindings.SF_BGSDebrisData_Flags_Set(self.Address, (byte)value); }
@@ -26,7 +22,7 @@ public static class BGSDebrisDataBindings
     extension(BGSDebrisData)
     {
         /// <summary>Allocates RE::BGSDebrisData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSDebrisData New() => BGSDebrisData.FromAddress(NativeBindings.SF_BGSDebrisData_New());
     }
 }

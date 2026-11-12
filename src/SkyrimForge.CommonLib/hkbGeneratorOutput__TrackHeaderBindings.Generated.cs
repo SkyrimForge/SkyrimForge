@@ -11,11 +11,7 @@ public static class hkbGeneratorOutput__TrackHeaderBindings
     {
         public short Capacity { get => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_Capacity_Get(self.Address); set => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_Capacity_Set(self.Address, value); }
         public short DataOffset { get => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_DataOffset_Get(self.Address); set => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_DataOffset_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_Delete(self.Address);
         public short ElementSizeBytes { get => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_ElementSizeBytes_Get(self.Address); set => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_ElementSizeBytes_Set(self.Address, value); }
         public hkbGeneratorOutput.TrackFlag Flags { get => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_Flags_Get(self.Address); set => NativeBindings.SF_hkbGeneratorOutput__TrackHeader_Flags_Set(self.Address, value); }
@@ -27,7 +23,7 @@ public static class hkbGeneratorOutput__TrackHeaderBindings
     extension(hkbGeneratorOutput.TrackHeader)
     {
         /// <summary>Allocates RE::hkbGeneratorOutput::TrackHeader on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkbGeneratorOutput.TrackHeader New() => hkbGeneratorOutput.TrackHeader.FromAddress(NativeBindings.SF_hkbGeneratorOutput__TrackHeader_New());
     }
 }

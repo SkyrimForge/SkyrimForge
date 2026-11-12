@@ -9,11 +9,7 @@ public static class BGSImpactManager__SoundHandlePoolBindings
 {
     extension(BGSImpactManager.SoundHandlePool self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSImpactManager__SoundHandlePool_Delete(self.Address);
         public GameList<BGSImpactManager.SoundHandlePool.HandleEntry> Entries => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSImpactManager__SoundHandlePool_Entries(address, ref first, capacity), BGSImpactManager.SoundHandlePool.HandleEntry.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSImpactManager__SoundHandlePool_Entries), static (address, value) => NativeBindings.SF_BGSImpactManager__SoundHandlePool_Entries_PushBack(address, value.Address), static address => NativeBindings.SF_BGSImpactManager__SoundHandlePool_Entries_Clear(address), static (address, index) => NativeBindings.SF_BGSImpactManager__SoundHandlePool_Entries_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSImpactManager__SoundHandlePool_Entries(address, ref first, capacity), BGSImpactManager.SoundHandlePool.HandleEntry.OrNull) };
     }
@@ -21,7 +17,7 @@ public static class BGSImpactManager__SoundHandlePoolBindings
     extension(BGSImpactManager.SoundHandlePool)
     {
         /// <summary>Allocates RE::BGSImpactManager::SoundHandlePool on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSImpactManager.SoundHandlePool New() => BGSImpactManager.SoundHandlePool.FromAddress(NativeBindings.SF_BGSImpactManager__SoundHandlePool_New());
     }
 }

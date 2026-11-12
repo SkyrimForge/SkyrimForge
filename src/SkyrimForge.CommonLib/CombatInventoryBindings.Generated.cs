@@ -12,11 +12,7 @@ public static class CombatInventoryBindings
     {
         public float ActorCollisionExtents { get => NativeBindings.SF_CombatInventory_ActorCollisionExtents_Get(self.Address); set => NativeBindings.SF_CombatInventory_ActorCollisionExtents_Set(self.Address, value); }
         public float ActorExtents { get => NativeBindings.SF_CombatInventory_ActorExtents_Get(self.Address); set => NativeBindings.SF_CombatInventory_ActorExtents_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CombatInventory_Delete(self.Address);
         public bool Dirty { get => NativeBindings.SF_CombatInventory_Dirty_Get(self.Address); set => NativeBindings.SF_CombatInventory_Dirty_Set(self.Address, value); }
         public GameList<CombatEquippedItem> EquippedItems => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_CombatInventory_EquippedItems(address, ref first, capacity), CombatEquippedItem.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_CombatInventory_EquippedItems), static (address, value) => NativeBindings.SF_CombatInventory_EquippedItems_PushBack(address, value.Address), static address => NativeBindings.SF_CombatInventory_EquippedItems_Clear(address), static (address, index) => NativeBindings.SF_CombatInventory_EquippedItems_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_CombatInventory_EquippedItems(address, ref first, capacity), CombatEquippedItem.OrNull) };
@@ -40,7 +36,7 @@ public static class CombatInventoryBindings
     extension(CombatInventory)
     {
         /// <summary>Allocates RE::CombatInventory on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CombatInventory New() => CombatInventory.FromAddress(NativeBindings.SF_CombatInventory_New());
     }
 }

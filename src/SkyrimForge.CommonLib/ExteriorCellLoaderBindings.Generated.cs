@@ -10,11 +10,7 @@ public static class ExteriorCellLoaderBindings
 {
     extension(ExteriorCellLoader self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExteriorCellLoader_Delete(self.Address);
         public BSReadWriteLock Lock => BSReadWriteLock.FromAddress(NativeBindings.SF_ExteriorCellLoader_Lock_Get(self.Address));
         public void QueueCellLoad(WorldSpace space, short x, short y, bool unk) => NativeBindings.SF_ExteriorCellLoader_QueueCellLoad(self.Address, space.Address, x, y, unk);
@@ -25,7 +21,7 @@ public static class ExteriorCellLoaderBindings
     {
         public static ExteriorCellLoader? GetSingleton() => ExteriorCellLoader.OrNull(NativeBindings.SF_ExteriorCellLoader_GetSingleton());
         /// <summary>Allocates RE::ExteriorCellLoader on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ExteriorCellLoader New() => ExteriorCellLoader.FromAddress(NativeBindings.SF_ExteriorCellLoader_New());
     }
 }

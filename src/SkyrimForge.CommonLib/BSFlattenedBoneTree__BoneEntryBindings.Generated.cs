@@ -10,11 +10,7 @@ public static class BSFlattenedBoneTree__BoneEntryBindings
     extension(BSFlattenedBoneTree.BoneEntry self)
     {
         public ushort ChildCount { get => NativeBindings.SF_BSFlattenedBoneTree__BoneEntry_ChildCount_Get(self.Address); set => NativeBindings.SF_BSFlattenedBoneTree__BoneEntry_ChildCount_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSFlattenedBoneTree__BoneEntry_Delete(self.Address);
         public NiTransform Local => NiTransform.FromAddress(NativeBindings.SF_BSFlattenedBoneTree__BoneEntry_Local_Get(self.Address));
         public short NextSiblingIndex { get => NativeBindings.SF_BSFlattenedBoneTree__BoneEntry_NextSiblingIndex_Get(self.Address); set => NativeBindings.SF_BSFlattenedBoneTree__BoneEntry_NextSiblingIndex_Set(self.Address, value); }
@@ -27,7 +23,7 @@ public static class BSFlattenedBoneTree__BoneEntryBindings
     extension(BSFlattenedBoneTree.BoneEntry)
     {
         /// <summary>Allocates RE::BSFlattenedBoneTree::BoneEntry on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSFlattenedBoneTree.BoneEntry New() => BSFlattenedBoneTree.BoneEntry.FromAddress(NativeBindings.SF_BSFlattenedBoneTree__BoneEntry_New());
     }
 }

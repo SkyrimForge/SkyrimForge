@@ -9,11 +9,7 @@ public static class ExtraPersistentCellBindings
 {
     extension(ExtraPersistentCell self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraPersistentCell_Delete(self.Address);
         public Cell? PersistentCell { get => Cell.OrNull(NativeBindings.SF_ExtraPersistentCell_PersistentCell_Get(self.Address)); set => NativeBindings.SF_ExtraPersistentCell_PersistentCell_Set(self.Address, value?.Address ?? 0); }
     }
@@ -21,10 +17,7 @@ public static class ExtraPersistentCellBindings
     extension(ExtraPersistentCell)
     {
         /// <summary>Allocates RE::ExtraPersistentCell on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraPersistentCell New() => ExtraPersistentCell.FromAddress(NativeBindings.SF_ExtraPersistentCell_New());
     }
 }

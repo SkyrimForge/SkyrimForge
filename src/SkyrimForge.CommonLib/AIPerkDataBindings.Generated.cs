@@ -11,11 +11,7 @@ public static class AIPerkDataBindings
     extension(AIPerkData self)
     {
         public IReadOnlyList<BGSPerkEntry> At(BGSEntryPoint.ENTRY_POINTS.ENTRY_POINT pos) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_AIPerkData_at(self.Address, pos, ref first, capacity), BGSPerkEntry.OrNull);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_AIPerkData_Delete(self.Address);
         public IReadOnlyList<BGSPerkEntry> GetPerkEntryArrays(int index) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_AIPerkData_PerkEntryArrays(self.Address, index, ref first, capacity), BGSPerkEntry.OrNull);
     }
@@ -23,7 +19,7 @@ public static class AIPerkDataBindings
     extension(AIPerkData)
     {
         /// <summary>Allocates RE::AIPerkData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static AIPerkData New() => AIPerkData.FromAddress(NativeBindings.SF_AIPerkData_New());
     }
 }

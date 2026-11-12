@@ -12,11 +12,7 @@ public static class hkpCollisionQualityInfoBindings
         public ushort ConstraintPriority { get => NativeBindings.SF_hkpCollisionQualityInfo_ConstraintPriority_Get(self.Address); set => NativeBindings.SF_hkpCollisionQualityInfo_ConstraintPriority_Set(self.Address, value); }
         public float Create4dContact { get => NativeBindings.SF_hkpCollisionQualityInfo_Create4dContact_Get(self.Address); set => NativeBindings.SF_hkpCollisionQualityInfo_Create4dContact_Set(self.Address, value); }
         public float CreateContact { get => NativeBindings.SF_hkpCollisionQualityInfo_CreateContact_Get(self.Address); set => NativeBindings.SF_hkpCollisionQualityInfo_CreateContact_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpCollisionQualityInfo_Delete(self.Address);
         public bool EnableToiWeldRejection { get => NativeBindings.SF_hkpCollisionQualityInfo_EnableToiWeldRejection_Get(self.Address); set => NativeBindings.SF_hkpCollisionQualityInfo_EnableToiWeldRejection_Set(self.Address, value); }
         public float KeepContact { get => NativeBindings.SF_hkpCollisionQualityInfo_KeepContact_Get(self.Address); set => NativeBindings.SF_hkpCollisionQualityInfo_KeepContact_Set(self.Address, value); }
@@ -37,7 +33,7 @@ public static class hkpCollisionQualityInfoBindings
     extension(hkpCollisionQualityInfo)
     {
         /// <summary>Allocates RE::hkpCollisionQualityInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpCollisionQualityInfo New() => hkpCollisionQualityInfo.FromAddress(NativeBindings.SF_hkpCollisionQualityInfo_New());
     }
 }

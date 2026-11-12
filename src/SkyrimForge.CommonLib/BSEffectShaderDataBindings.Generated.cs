@@ -41,7 +41,7 @@ public static class BSEffectShaderDataBindings
     extension(BSEffectShaderData)
     {
         /// <summary>Allocates RE::BSEffectShaderData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSEffectShaderData New() => BSEffectShaderData.FromAddress(NativeBindings.SF_BSEffectShaderData_New());
     }
 }

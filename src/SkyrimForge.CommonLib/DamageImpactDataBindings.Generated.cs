@@ -10,11 +10,7 @@ public static class DamageImpactDataBindings
     extension(DamageImpactData self)
     {
         public bhkRigidBody? Body => bhkRigidBody.OrNull(NativeBindings.SF_DamageImpactData_Body_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_DamageImpactData_Delete(self.Address);
         public NiPoint3 Location { get => NativeBindings.SF_DamageImpactData_Location_Get(self.Address); set => NativeBindings.SF_DamageImpactData_Location_Set(self.Address, value); }
         public NiPoint3 Normal { get => NativeBindings.SF_DamageImpactData_Normal_Get(self.Address); set => NativeBindings.SF_DamageImpactData_Normal_Set(self.Address, value); }
@@ -24,7 +20,7 @@ public static class DamageImpactDataBindings
     extension(DamageImpactData)
     {
         /// <summary>Allocates RE::DamageImpactData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static DamageImpactData New() => DamageImpactData.FromAddress(NativeBindings.SF_DamageImpactData_New());
     }
 }

@@ -11,11 +11,7 @@ public static class HighProcessData__MuzzleFlashBindings
     {
         public NiPointLight? AttachedLight => NiPointLight.OrNull(NativeBindings.SF_HighProcessData__MuzzleFlash_AttachedLight_Get(self.Address));
         public BGSProjectile? BaseProjectile { get => BGSProjectile.OrNull(NativeBindings.SF_HighProcessData__MuzzleFlash_BaseProjectile_Get(self.Address)); set => NativeBindings.SF_HighProcessData__MuzzleFlash_BaseProjectile_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_HighProcessData__MuzzleFlash_Delete(self.Address);
         public float EnableTimer { get => NativeBindings.SF_HighProcessData__MuzzleFlash_EnableTimer_Get(self.Address); set => NativeBindings.SF_HighProcessData__MuzzleFlash_EnableTimer_Set(self.Address, value); }
         public bool Enabled { get => NativeBindings.SF_HighProcessData__MuzzleFlash_Enabled_Get(self.Address); set => NativeBindings.SF_HighProcessData__MuzzleFlash_Enabled_Set(self.Address, value); }
@@ -31,7 +27,7 @@ public static class HighProcessData__MuzzleFlashBindings
     extension(HighProcessData.MuzzleFlash)
     {
         /// <summary>Allocates RE::HighProcessData::MuzzleFlash on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static HighProcessData.MuzzleFlash New() => HighProcessData.MuzzleFlash.FromAddress(NativeBindings.SF_HighProcessData__MuzzleFlash_New());
     }
 }

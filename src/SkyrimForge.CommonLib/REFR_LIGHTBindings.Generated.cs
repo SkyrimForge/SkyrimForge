@@ -9,11 +9,7 @@ public static class REFR_LIGHTBindings
 {
     extension(REFR_LIGHT self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_REFR_LIGHT_Delete(self.Address);
         public NiLight? Light => NiLight.OrNull(NativeBindings.SF_REFR_LIGHT_Light_Get(self.Address));
         public float WantDimmer { get => NativeBindings.SF_REFR_LIGHT_WantDimmer_Get(self.Address); set => NativeBindings.SF_REFR_LIGHT_WantDimmer_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class REFR_LIGHTBindings
     extension(REFR_LIGHT)
     {
         /// <summary>Allocates RE::REFR_LIGHT on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static REFR_LIGHT New() => REFR_LIGHT.FromAddress(NativeBindings.SF_REFR_LIGHT_New());
     }
 }

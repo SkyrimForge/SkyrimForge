@@ -10,11 +10,7 @@ public static class DetectionEventBindings
     extension(DetectionEvent self)
     {
         public uint ActionValue { get => NativeBindings.SF_DetectionEvent_ActionValue_Get(self.Address); set => NativeBindings.SF_DetectionEvent_ActionValue_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_DetectionEvent_Delete(self.Address);
         public NiPoint3 Location { get => NativeBindings.SF_DetectionEvent_Location_Get(self.Address); set => NativeBindings.SF_DetectionEvent_Location_Set(self.Address, value); }
         public ObjectReference? Ref { get => ObjectReference.OrNull(NativeBindings.SF_DetectionEvent_Ref_Get(self.Address)); set => NativeBindings.SF_DetectionEvent_Ref_Set(self.Address, value?.Address ?? 0); }
@@ -24,7 +20,7 @@ public static class DetectionEventBindings
     extension(DetectionEvent)
     {
         /// <summary>Allocates RE::DetectionEvent on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static DetectionEvent New() => DetectionEvent.FromAddress(NativeBindings.SF_DetectionEvent_New());
     }
 }

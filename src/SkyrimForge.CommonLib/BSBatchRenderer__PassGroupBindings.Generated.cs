@@ -9,11 +9,7 @@ public static class BSBatchRenderer__PassGroupBindings
 {
     extension(BSBatchRenderer.PassGroup self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSBatchRenderer__PassGroup_Delete(self.Address);
         public IndexSettableGameList<BSRenderPass?> Passes => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSBatchRenderer__PassGroup_Passes(address, ref first, capacity), BSRenderPass.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSBatchRenderer__PassGroup_Passes), static (address, index, value) => NativeBindings.SF_BSBatchRenderer__PassGroup_Passes_Set(address, index, value?.Address ?? 0));
         public uint ValidPassBits { get => NativeBindings.SF_BSBatchRenderer__PassGroup_ValidPassBits_Get(self.Address); set => NativeBindings.SF_BSBatchRenderer__PassGroup_ValidPassBits_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class BSBatchRenderer__PassGroupBindings
     extension(BSBatchRenderer.PassGroup)
     {
         /// <summary>Allocates RE::BSBatchRenderer::PassGroup on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSBatchRenderer.PassGroup New() => BSBatchRenderer.PassGroup.FromAddress(NativeBindings.SF_BSBatchRenderer__PassGroup_New());
     }
 }

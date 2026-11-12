@@ -10,11 +10,7 @@ public static class tWAVEFORMATEXBindings
     extension(tWAVEFORMATEX self)
     {
         public ushort CbSize { get => NativeBindings.SF_tWAVEFORMATEX_CbSize_Get(self.Address); set => NativeBindings.SF_tWAVEFORMATEX_CbSize_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_tWAVEFORMATEX_Delete(self.Address);
         public uint NAvgBytesPerSec { get => NativeBindings.SF_tWAVEFORMATEX_NAvgBytesPerSec_Get(self.Address); set => NativeBindings.SF_tWAVEFORMATEX_NAvgBytesPerSec_Set(self.Address, value); }
         public ushort NBlockAlign { get => NativeBindings.SF_tWAVEFORMATEX_NBlockAlign_Get(self.Address); set => NativeBindings.SF_tWAVEFORMATEX_NBlockAlign_Set(self.Address, value); }
@@ -27,7 +23,7 @@ public static class tWAVEFORMATEXBindings
     extension(tWAVEFORMATEX)
     {
         /// <summary>Allocates RE::tWAVEFORMATEX on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static tWAVEFORMATEX New() => tWAVEFORMATEX.FromAddress(NativeBindings.SF_tWAVEFORMATEX_New());
     }
 }

@@ -10,11 +10,7 @@ public static class BSScript__UnlinkedTypes__FunctionDebugInfoBindings
     extension(BSScript.UnlinkedTypes.FunctionDebugInfo self)
     {
         public string ClassName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__FunctionDebugInfo_ClassName_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__FunctionDebugInfo_ClassName_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__UnlinkedTypes__FunctionDebugInfo_Delete(self.Address);
         public string FunctionName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__FunctionDebugInfo_FunctionName_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__FunctionDebugInfo_FunctionName_Set(self.Address, value); }
         public uint FunctionType { get => NativeBindings.SF_BSScript__UnlinkedTypes__FunctionDebugInfo_FunctionType_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__FunctionDebugInfo_FunctionType_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class BSScript__UnlinkedTypes__FunctionDebugInfoBindings
     extension(BSScript.UnlinkedTypes.FunctionDebugInfo)
     {
         /// <summary>Allocates RE::BSScript::UnlinkedTypes::FunctionDebugInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSScript.UnlinkedTypes.FunctionDebugInfo New() => BSScript.UnlinkedTypes.FunctionDebugInfo.FromAddress(NativeBindings.SF_BSScript__UnlinkedTypes__FunctionDebugInfo_New());
     }
 }

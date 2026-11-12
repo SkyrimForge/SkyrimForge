@@ -10,11 +10,7 @@ public static class NiPlaneBindings
     extension(NiPlane self)
     {
         public float Constant { get => NativeBindings.SF_NiPlane_Constant_Get(self.Address); set => NativeBindings.SF_NiPlane_Constant_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiPlane_Delete(self.Address);
         public NiPoint3 Normal { get => NativeBindings.SF_NiPlane_Normal_Get(self.Address); set => NativeBindings.SF_NiPlane_Normal_Set(self.Address, value); }
     }
@@ -22,7 +18,7 @@ public static class NiPlaneBindings
     extension(NiPlane)
     {
         /// <summary>Allocates RE::NiPlane on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiPlane New() => NiPlane.FromAddress(NativeBindings.SF_NiPlane_New());
     }
 }

@@ -10,11 +10,7 @@ public static class BGSPackageDataListBindings
     extension(BGSPackageDataList self)
     {
         public ushort DataSize { get => NativeBindings.SF_BGSPackageDataList_DataSize_Get(self.Address); set => NativeBindings.SF_BGSPackageDataList_DataSize_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSPackageDataList_Delete(self.Address);
         public sbyte NextUID { get => NativeBindings.SF_BGSPackageDataList_NextUID_Get(self.Address); set => NativeBindings.SF_BGSPackageDataList_NextUID_Set(self.Address, value); }
     }
@@ -22,7 +18,7 @@ public static class BGSPackageDataListBindings
     extension(BGSPackageDataList)
     {
         /// <summary>Allocates RE::BGSPackageDataList on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSPackageDataList New() => BGSPackageDataList.FromAddress(NativeBindings.SF_BGSPackageDataList_New());
     }
 }

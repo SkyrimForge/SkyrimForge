@@ -11,11 +11,7 @@ public static class TESQuestTargetBindings
     {
         public uint Alias { get => NativeBindings.SF_TESQuestTarget_Alias_Get(self.Address); set => NativeBindings.SF_TESQuestTarget_Alias_Set(self.Address, value); }
         public TESCondition Conditions => TESCondition.FromAddress(NativeBindings.SF_TESQuestTarget_Conditions_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESQuestTarget_Delete(self.Address);
         public TESQuestTarget.Flag Flags { get => (TESQuestTarget.Flag)NativeBindings.SF_TESQuestTarget_Flags_Get(self.Address); set => NativeBindings.SF_TESQuestTarget_Flags_Set(self.Address, (byte)value); }
         public ObjectReference? GetTargetRef(bool allowPickUpActor, Quest quest) => ObjectReference.OrNull(NativeBindings.SF_TESQuestTarget_GetTargetRef(self.Address, allowPickUpActor, quest.Address));
@@ -26,7 +22,7 @@ public static class TESQuestTargetBindings
     extension(TESQuestTarget)
     {
         /// <summary>Allocates RE::TESQuestTarget on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static TESQuestTarget New() => TESQuestTarget.FromAddress(NativeBindings.SF_TESQuestTarget_New());
     }
 }

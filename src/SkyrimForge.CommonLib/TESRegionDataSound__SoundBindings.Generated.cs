@@ -10,11 +10,7 @@ public static class TESRegionDataSound__SoundBindings
     extension(TESRegionDataSound.Sound self)
     {
         public float Chance { get => NativeBindings.SF_TESRegionDataSound__Sound_Chance_Get(self.Address); set => NativeBindings.SF_TESRegionDataSound__Sound_Chance_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESRegionDataSound__Sound_Delete(self.Address);
         public TESRegionDataSound.Sound.Flag Flags { get => (TESRegionDataSound.Sound.Flag)NativeBindings.SF_TESRegionDataSound__Sound_Flags_Get(self.Address); set => NativeBindings.SF_TESRegionDataSound__Sound_Flags_Set(self.Address, (uint)value); }
         public SoundDescriptor? SoundSoundDescriptor { get => SoundDescriptor.OrNull(NativeBindings.SF_TESRegionDataSound__Sound_Sound_Get(self.Address)); set => NativeBindings.SF_TESRegionDataSound__Sound_Sound_Set(self.Address, value?.Address ?? 0); }
@@ -23,7 +19,7 @@ public static class TESRegionDataSound__SoundBindings
     extension(TESRegionDataSound.Sound)
     {
         /// <summary>Allocates RE::TESRegionDataSound::Sound on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static TESRegionDataSound.Sound New() => TESRegionDataSound.Sound.FromAddress(NativeBindings.SF_TESRegionDataSound__Sound_New());
     }
 }

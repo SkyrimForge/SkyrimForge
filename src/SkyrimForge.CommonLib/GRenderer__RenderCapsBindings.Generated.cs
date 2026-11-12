@@ -11,11 +11,7 @@ public static class GRenderer__RenderCapsBindings
     {
         public uint BlendModes { get => NativeBindings.SF_GRenderer__RenderCaps_BlendModes_Get(self.Address); set => NativeBindings.SF_GRenderer__RenderCaps_BlendModes_Set(self.Address, value); }
         public GRenderer.RenderCapBits CapBits { get => (GRenderer.RenderCapBits)NativeBindings.SF_GRenderer__RenderCaps_CapBits_Get(self.Address); set => NativeBindings.SF_GRenderer__RenderCaps_CapBits_Set(self.Address, (uint)value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GRenderer__RenderCaps_Delete(self.Address);
         public uint MaxTextureSize { get => NativeBindings.SF_GRenderer__RenderCaps_MaxTextureSize_Get(self.Address); set => NativeBindings.SF_GRenderer__RenderCaps_MaxTextureSize_Set(self.Address, value); }
         public uint VertexFormats { get => NativeBindings.SF_GRenderer__RenderCaps_VertexFormats_Get(self.Address); set => NativeBindings.SF_GRenderer__RenderCaps_VertexFormats_Set(self.Address, value); }
@@ -24,7 +20,7 @@ public static class GRenderer__RenderCapsBindings
     extension(GRenderer.RenderCaps)
     {
         /// <summary>Allocates RE::GRenderer::RenderCaps on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GRenderer.RenderCaps New() => GRenderer.RenderCaps.FromAddress(NativeBindings.SF_GRenderer__RenderCaps_New());
     }
 }

@@ -32,7 +32,7 @@ public static class BSScript__StackBindings
     extension(BSScript.Stack)
     {
         /// <summary>Allocates RE::BSScript::Stack on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSScript.Stack New() => BSScript.Stack.FromAddress(NativeBindings.SF_BSScript__Stack_New());
     }
 }

@@ -11,11 +11,7 @@ public static class BSCurrent__ActionArrayBindings
     {
         public uint BufferSize { get => NativeBindings.SF_BSCurrent__ActionArray_BufferSize_Get(self.Address); set => NativeBindings.SF_BSCurrent__ActionArray_BufferSize_Set(self.Address, value); }
         public uint Count { get => NativeBindings.SF_BSCurrent__ActionArray_Count_Get(self.Address); set => NativeBindings.SF_BSCurrent__ActionArray_Count_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSCurrent__ActionArray_Delete(self.Address);
         public uint EffectiveSize { get => NativeBindings.SF_BSCurrent__ActionArray_EffectiveSize_Get(self.Address); set => NativeBindings.SF_BSCurrent__ActionArray_EffectiveSize_Set(self.Address, value); }
     }
@@ -23,7 +19,7 @@ public static class BSCurrent__ActionArrayBindings
     extension(BSCurrent.ActionArray)
     {
         /// <summary>Allocates RE::BSCurrent::ActionArray on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSCurrent.ActionArray New() => BSCurrent.ActionArray.FromAddress(NativeBindings.SF_BSCurrent__ActionArray_New());
     }
 }

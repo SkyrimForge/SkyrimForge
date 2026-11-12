@@ -9,11 +9,7 @@ public static class BSScript__StackFrameBindings
 {
     extension(BSScript.StackFrame self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__StackFrame_Delete(self.Address);
         public uint GetPageForFrame() => NativeBindings.SF_BSScript__StackFrame_GetPageForFrame(self.Address);
         public BSScript.Variable? GetStackFrameVariable(uint index, uint pageHint) => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__StackFrame_GetStackFrameVariable(self.Address, index, pageHint));
@@ -30,7 +26,7 @@ public static class BSScript__StackFrameBindings
     extension(BSScript.StackFrame)
     {
         /// <summary>Allocates RE::BSScript::StackFrame on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSScript.StackFrame New() => BSScript.StackFrame.FromAddress(NativeBindings.SF_BSScript__StackFrame_New());
     }
 }

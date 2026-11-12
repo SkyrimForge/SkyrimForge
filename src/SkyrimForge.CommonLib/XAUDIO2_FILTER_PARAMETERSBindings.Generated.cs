@@ -9,11 +9,7 @@ public static class XAUDIO2_FILTER_PARAMETERSBindings
 {
     extension(XAUDIO2_FILTER_PARAMETERS self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_XAUDIO2_FILTER_PARAMETERS_Delete(self.Address);
         public float Frequency { get => NativeBindings.SF_XAUDIO2_FILTER_PARAMETERS_Frequency_Get(self.Address); set => NativeBindings.SF_XAUDIO2_FILTER_PARAMETERS_Frequency_Set(self.Address, value); }
         public float OneOverQ { get => NativeBindings.SF_XAUDIO2_FILTER_PARAMETERS_OneOverQ_Get(self.Address); set => NativeBindings.SF_XAUDIO2_FILTER_PARAMETERS_OneOverQ_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class XAUDIO2_FILTER_PARAMETERSBindings
     extension(XAUDIO2_FILTER_PARAMETERS)
     {
         /// <summary>Allocates RE::XAUDIO2_FILTER_PARAMETERS on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static XAUDIO2_FILTER_PARAMETERS New() => XAUDIO2_FILTER_PARAMETERS.FromAddress(NativeBindings.SF_XAUDIO2_FILTER_PARAMETERS_New());
     }
 }

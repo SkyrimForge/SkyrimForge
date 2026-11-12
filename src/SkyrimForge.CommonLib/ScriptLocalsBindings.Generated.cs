@@ -10,11 +10,7 @@ public static class ScriptLocalsBindings
     extension(ScriptLocals self)
     {
         public ReadableGameList<ACTION_OBJECT> ActionList => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ScriptLocals_ActionList(address, ref first, capacity), ACTION_OBJECT.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ScriptLocals_ActionList)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ScriptLocals_ActionList(address, ref first, capacity), ACTION_OBJECT.OrNull) };
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ScriptLocals_Delete(self.Address);
         public sbyte Flags { get => NativeBindings.SF_ScriptLocals_Flags_Get(self.Address); set => NativeBindings.SF_ScriptLocals_Flags_Set(self.Address, value); }
         public ReadableGameList<SCRIPT_LOCAL> LocalList => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ScriptLocals_LocalList(address, ref first, capacity), SCRIPT_LOCAL.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ScriptLocals_LocalList)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ScriptLocals_LocalList(address, ref first, capacity), SCRIPT_LOCAL.OrNull) };
@@ -25,7 +21,7 @@ public static class ScriptLocalsBindings
     extension(ScriptLocals)
     {
         /// <summary>Allocates RE::ScriptLocals on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ScriptLocals New() => ScriptLocals.FromAddress(NativeBindings.SF_ScriptLocals_New());
     }
 }

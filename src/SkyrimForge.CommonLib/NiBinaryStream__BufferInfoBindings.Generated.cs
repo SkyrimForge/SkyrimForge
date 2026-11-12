@@ -13,11 +13,7 @@ public static class NiBinaryStream__BufferInfoBindings
         public uint BufferAllocSize { get => NativeBindings.SF_NiBinaryStream__BufferInfo_BufferAllocSize_Get(self.Address); set => NativeBindings.SF_NiBinaryStream__BufferInfo_BufferAllocSize_Set(self.Address, value); }
         public uint BufferPos { get => NativeBindings.SF_NiBinaryStream__BufferInfo_BufferPos_Get(self.Address); set => NativeBindings.SF_NiBinaryStream__BufferInfo_BufferPos_Set(self.Address, value); }
         public uint BufferReadSize { get => NativeBindings.SF_NiBinaryStream__BufferInfo_BufferReadSize_Get(self.Address); set => NativeBindings.SF_NiBinaryStream__BufferInfo_BufferReadSize_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiBinaryStream__BufferInfo_Delete(self.Address);
         public uint StreamPos { get => NativeBindings.SF_NiBinaryStream__BufferInfo_StreamPos_Get(self.Address); set => NativeBindings.SF_NiBinaryStream__BufferInfo_StreamPos_Set(self.Address, value); }
         public uint TotalSize { get => NativeBindings.SF_NiBinaryStream__BufferInfo_TotalSize_Get(self.Address); set => NativeBindings.SF_NiBinaryStream__BufferInfo_TotalSize_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class NiBinaryStream__BufferInfoBindings
     extension(NiBinaryStream.BufferInfo)
     {
         /// <summary>Allocates RE::NiBinaryStream::BufferInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiBinaryStream.BufferInfo New() => NiBinaryStream.BufferInfo.FromAddress(NativeBindings.SF_NiBinaryStream__BufferInfo_New());
     }
 }

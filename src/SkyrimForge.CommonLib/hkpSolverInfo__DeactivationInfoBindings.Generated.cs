@@ -10,11 +10,7 @@ public static class hkpSolverInfo__DeactivationInfoBindings
     extension(hkpSolverInfo.DeactivationInfo self)
     {
         public float AngularVelocityThresholdInv { get => NativeBindings.SF_hkpSolverInfo__DeactivationInfo_AngularVelocityThresholdInv_Get(self.Address); set => NativeBindings.SF_hkpSolverInfo__DeactivationInfo_AngularVelocityThresholdInv_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpSolverInfo__DeactivationInfo_Delete(self.Address);
         public float LinearVelocityThresholdInv { get => NativeBindings.SF_hkpSolverInfo__DeactivationInfo_LinearVelocityThresholdInv_Get(self.Address); set => NativeBindings.SF_hkpSolverInfo__DeactivationInfo_LinearVelocityThresholdInv_Set(self.Address, value); }
         public IndexSettableGameList<float> MaxDistSqrd => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_hkpSolverInfo__DeactivationInfo_MaxDistSqrd(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_hkpSolverInfo__DeactivationInfo_MaxDistSqrd), static (address, index, value) => NativeBindings.SF_hkpSolverInfo__DeactivationInfo_MaxDistSqrd_Set(address, index, value));
@@ -26,7 +22,7 @@ public static class hkpSolverInfo__DeactivationInfoBindings
     extension(hkpSolverInfo.DeactivationInfo)
     {
         /// <summary>Allocates RE::hkpSolverInfo::DeactivationInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpSolverInfo.DeactivationInfo New() => hkpSolverInfo.DeactivationInfo.FromAddress(NativeBindings.SF_hkpSolverInfo__DeactivationInfo_New());
     }
 }

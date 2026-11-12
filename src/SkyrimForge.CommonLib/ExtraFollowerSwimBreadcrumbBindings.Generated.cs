@@ -9,11 +9,7 @@ public static class ExtraFollowerSwimBreadcrumbBindings
 {
     extension(ExtraFollowerSwimBreadcrumb self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraFollowerSwimBreadcrumb_Delete(self.Address);
         public NiPoint3 EndLocation { get => NativeBindings.SF_ExtraFollowerSwimBreadcrumb_EndLocation_Get(self.Address); set => NativeBindings.SF_ExtraFollowerSwimBreadcrumb_EndLocation_Set(self.Address, value); }
         public uint EndNavMeshID { get => NativeBindings.SF_ExtraFollowerSwimBreadcrumb_EndNavMeshID_Get(self.Address); set => NativeBindings.SF_ExtraFollowerSwimBreadcrumb_EndNavMeshID_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class ExtraFollowerSwimBreadcrumbBindings
     extension(ExtraFollowerSwimBreadcrumb)
     {
         /// <summary>Allocates RE::ExtraFollowerSwimBreadcrumb on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ExtraFollowerSwimBreadcrumb New() => ExtraFollowerSwimBreadcrumb.FromAddress(NativeBindings.SF_ExtraFollowerSwimBreadcrumb_New());
     }
 }

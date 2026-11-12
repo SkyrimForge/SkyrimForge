@@ -9,11 +9,7 @@ public static class hkpCompressedMeshShape__ChunkBindings
 {
     extension(hkpCompressedMeshShape.Chunk self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpCompressedMeshShape__Chunk_Delete(self.Address);
         public ReadableGameList<ushort> Indices => new(self.Address, static address => Sequences.Read((ref ushort first, int capacity) => NativeBindings.SF_hkpCompressedMeshShape__Chunk_Indices(address, ref first, capacity), entry => (ushort?)entry), static address => GameListUtility.Count<ushort>(address, NativeBindings.SF_hkpCompressedMeshShape__Chunk_Indices)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref ushort first, int capacity) => NativeBindings.SF_hkpCompressedMeshShape__Chunk_Indices(address, ref first, capacity), entry => (ushort?)entry) };
         public uint MaterialInfo { get => NativeBindings.SF_hkpCompressedMeshShape__Chunk_MaterialInfo_Get(self.Address); set => NativeBindings.SF_hkpCompressedMeshShape__Chunk_MaterialInfo_Set(self.Address, value); }
@@ -28,7 +24,7 @@ public static class hkpCompressedMeshShape__ChunkBindings
     extension(hkpCompressedMeshShape.Chunk)
     {
         /// <summary>Allocates RE::hkpCompressedMeshShape::Chunk on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpCompressedMeshShape.Chunk New() => hkpCompressedMeshShape.Chunk.FromAddress(NativeBindings.SF_hkpCompressedMeshShape__Chunk_New());
     }
 }

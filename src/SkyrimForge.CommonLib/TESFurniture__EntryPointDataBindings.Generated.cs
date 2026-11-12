@@ -9,11 +9,7 @@ public static class TESFurniture__EntryPointDataBindings
 {
     extension(Furniture.EntryPointData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESFurniture__EntryPointData_Delete(self.Address);
         public Furniture.EntryPointData.DisabledEntryPoint DisabledEntryPoints => Furniture.EntryPointData.DisabledEntryPoint.FromAddress(NativeBindings.SF_TESFurniture__EntryPointData_DisabledEntryPoints_Get(self.Address));
         public uint EntryPoint { get => NativeBindings.SF_TESFurniture__EntryPointData_EntryPoint_Get(self.Address); set => NativeBindings.SF_TESFurniture__EntryPointData_EntryPoint_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class TESFurniture__EntryPointDataBindings
     extension(Furniture.EntryPointData)
     {
         /// <summary>Allocates RE::TESFurniture::EntryPointData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static Furniture.EntryPointData New() => Furniture.EntryPointData.FromAddress(NativeBindings.SF_TESFurniture__EntryPointData_New());
     }
 }

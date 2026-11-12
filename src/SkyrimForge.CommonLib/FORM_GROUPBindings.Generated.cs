@@ -9,11 +9,7 @@ public static class FORM_GROUPBindings
 {
     extension(FORM_GROUP self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_FORM_GROUP_Delete(self.Address);
         public FORM GroupData => FORM.FromAddress(NativeBindings.SF_FORM_GROUP_GroupData_Get(self.Address));
         public ulong GroupOffset { get => NativeBindings.SF_FORM_GROUP_GroupOffset_Get(self.Address); set => NativeBindings.SF_FORM_GROUP_GroupOffset_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class FORM_GROUPBindings
     extension(FORM_GROUP)
     {
         /// <summary>Allocates RE::FORM_GROUP on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static FORM_GROUP New() => FORM_GROUP.FromAddress(NativeBindings.SF_FORM_GROUP_New());
     }
 }

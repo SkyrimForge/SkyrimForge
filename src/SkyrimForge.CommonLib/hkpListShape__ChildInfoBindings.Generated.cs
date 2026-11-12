@@ -10,11 +10,7 @@ public static class hkpListShape__ChildInfoBindings
     extension(hkpListShape.ChildInfo self)
     {
         public CFilter CollisionFilterInfo => CFilter.FromAddress(NativeBindings.SF_hkpListShape__ChildInfo_CollisionFilterInfo_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpListShape__ChildInfo_Delete(self.Address);
         public int NumChildShapes { get => NativeBindings.SF_hkpListShape__ChildInfo_NumChildShapes_Get(self.Address); set => NativeBindings.SF_hkpListShape__ChildInfo_NumChildShapes_Set(self.Address, value); }
         public hkpShape? Shape => hkpShape.OrNull(NativeBindings.SF_hkpListShape__ChildInfo_Shape_Get(self.Address));
@@ -24,7 +20,7 @@ public static class hkpListShape__ChildInfoBindings
     extension(hkpListShape.ChildInfo)
     {
         /// <summary>Allocates RE::hkpListShape::ChildInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpListShape.ChildInfo New() => hkpListShape.ChildInfo.FromAddress(NativeBindings.SF_hkpListShape__ChildInfo_New());
     }
 }

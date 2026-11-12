@@ -10,11 +10,7 @@ public static class NiFrustumBindings
     extension(NiFrustum self)
     {
         public bool BOrtho { get => NativeBindings.SF_NiFrustum_BOrtho_Get(self.Address); set => NativeBindings.SF_NiFrustum_BOrtho_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiFrustum_Delete(self.Address);
         public float FBottom { get => NativeBindings.SF_NiFrustum_FBottom_Get(self.Address); set => NativeBindings.SF_NiFrustum_FBottom_Set(self.Address, value); }
         public float FFar { get => NativeBindings.SF_NiFrustum_FFar_Get(self.Address); set => NativeBindings.SF_NiFrustum_FFar_Set(self.Address, value); }
@@ -27,7 +23,7 @@ public static class NiFrustumBindings
     extension(NiFrustum)
     {
         /// <summary>Allocates RE::NiFrustum on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiFrustum New() => NiFrustum.FromAddress(NativeBindings.SF_NiFrustum_New());
     }
 }

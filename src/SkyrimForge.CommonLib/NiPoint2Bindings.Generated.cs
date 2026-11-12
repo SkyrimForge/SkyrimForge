@@ -10,11 +10,7 @@ public static class NiPoint2Bindings
     extension(NiPoint2 self)
     {
         public float Cross(NiPoint2 pt) => NativeBindings.SF_NiPoint2_Cross(self.Address, pt.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiPoint2_Delete(self.Address);
         public float Dot(NiPoint2 pt) => NativeBindings.SF_NiPoint2_Dot(self.Address, pt.Address);
         public float GetDistance(NiPoint2 pt) => NativeBindings.SF_NiPoint2_GetDistance(self.Address, pt.Address);
@@ -29,7 +25,7 @@ public static class NiPoint2Bindings
     extension(NiPoint2)
     {
         /// <summary>Allocates RE::NiPoint2 on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiPoint2 New() => NiPoint2.FromAddress(NativeBindings.SF_NiPoint2_New());
     }
 }

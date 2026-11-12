@@ -9,11 +9,7 @@ public static class BSGraphics__CubeMapRenderTargetPropertiesBindings
 {
     extension(BSGraphics.CubeMapRenderTargetProperties self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__CubeMapRenderTargetProperties_Delete(self.Address);
         public BSGraphics.Format Format { get => (BSGraphics.Format)NativeBindings.SF_BSGraphics__CubeMapRenderTargetProperties_Format_Get(self.Address); set => NativeBindings.SF_BSGraphics__CubeMapRenderTargetProperties_Format_Set(self.Address, (uint)value); }
         public uint Height { get => NativeBindings.SF_BSGraphics__CubeMapRenderTargetProperties_Height_Get(self.Address); set => NativeBindings.SF_BSGraphics__CubeMapRenderTargetProperties_Height_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class BSGraphics__CubeMapRenderTargetPropertiesBindings
     extension(BSGraphics.CubeMapRenderTargetProperties)
     {
         /// <summary>Allocates RE::BSGraphics::CubeMapRenderTargetProperties on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.CubeMapRenderTargetProperties New() => BSGraphics.CubeMapRenderTargetProperties.FromAddress(NativeBindings.SF_BSGraphics__CubeMapRenderTargetProperties_New());
     }
 }

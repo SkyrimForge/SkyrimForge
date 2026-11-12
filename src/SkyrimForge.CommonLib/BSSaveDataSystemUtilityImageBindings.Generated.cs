@@ -10,11 +10,7 @@ public static class BSSaveDataSystemUtilityImageBindings
     extension(BSSaveDataSystemUtilityImage self)
     {
         public nint Buffer => NativeBindings.SF_BSSaveDataSystemUtilityImage_Buffer_Get(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSSaveDataSystemUtilityImage_Delete(self.Address);
         public uint Height { get => NativeBindings.SF_BSSaveDataSystemUtilityImage_Height_Get(self.Address); set => NativeBindings.SF_BSSaveDataSystemUtilityImage_Height_Set(self.Address, value); }
         public uint Size { get => NativeBindings.SF_BSSaveDataSystemUtilityImage_Size_Get(self.Address); set => NativeBindings.SF_BSSaveDataSystemUtilityImage_Size_Set(self.Address, value); }
@@ -24,7 +20,7 @@ public static class BSSaveDataSystemUtilityImageBindings
     extension(BSSaveDataSystemUtilityImage)
     {
         /// <summary>Allocates RE::BSSaveDataSystemUtilityImage on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSSaveDataSystemUtilityImage New() => BSSaveDataSystemUtilityImage.FromAddress(NativeBindings.SF_BSSaveDataSystemUtilityImage_New());
     }
 }

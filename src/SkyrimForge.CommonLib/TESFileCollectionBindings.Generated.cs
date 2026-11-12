@@ -9,11 +9,7 @@ public static class TESFileCollectionBindings
 {
     extension(TESFileCollection self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESFileCollection_Delete(self.Address);
         public GameList<TESFile> Files => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESFileCollection_Files(address, ref first, capacity), TESFile.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESFileCollection_Files), static (address, value) => NativeBindings.SF_TESFileCollection_Files_PushBack(address, value.Address), static address => NativeBindings.SF_TESFileCollection_Files_Clear(address), static (address, index) => NativeBindings.SF_TESFileCollection_Files_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESFileCollection_Files(address, ref first, capacity), TESFile.OrNull) };
         public GameList<TESFile> SmallFiles => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESFileCollection_SmallFiles(address, ref first, capacity), TESFile.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESFileCollection_SmallFiles), static (address, value) => NativeBindings.SF_TESFileCollection_SmallFiles_PushBack(address, value.Address), static address => NativeBindings.SF_TESFileCollection_SmallFiles_Clear(address), static (address, index) => NativeBindings.SF_TESFileCollection_SmallFiles_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESFileCollection_SmallFiles(address, ref first, capacity), TESFile.OrNull) };
@@ -22,7 +18,7 @@ public static class TESFileCollectionBindings
     extension(TESFileCollection)
     {
         /// <summary>Allocates RE::TESFileCollection on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static TESFileCollection New() => TESFileCollection.FromAddress(NativeBindings.SF_TESFileCollection_New());
     }
 }

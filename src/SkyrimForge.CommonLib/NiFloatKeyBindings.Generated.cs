@@ -16,7 +16,7 @@ public static class NiFloatKeyBindings
     extension(NiFloatKey)
     {
         /// <summary>Allocates RE::NiFloatKey on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiFloatKey New() => NiFloatKey.FromAddress(NativeBindings.SF_NiFloatKey_New());
     }
 }

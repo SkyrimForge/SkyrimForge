@@ -12,11 +12,7 @@ public static class UIRenderManagerBindings
         public NiCamera? Camera => NiCamera.OrNull(NativeBindings.SF_UIRenderManager_Camera_Get(self.Address));
         public BSCullingProcess? CullingProcess { get => BSCullingProcess.OrNull(NativeBindings.SF_UIRenderManager_CullingProcess_Get(self.Address)); set => NativeBindings.SF_UIRenderManager_CullingProcess_Set(self.Address, value?.Address ?? 0); }
         public uint CurrentMenu { get => NativeBindings.SF_UIRenderManager_CurrentMenu_Get(self.Address); set => NativeBindings.SF_UIRenderManager_CurrentMenu_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_UIRenderManager_Delete(self.Address);
         public GameList<UIRenderManager.UILightData> LightData => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_UIRenderManager_LightData(address, ref first, capacity), UIRenderManager.UILightData.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_UIRenderManager_LightData), static (address, value) => NativeBindings.SF_UIRenderManager_LightData_PushBack(address, value.Address), static address => NativeBindings.SF_UIRenderManager_LightData_Clear(address), static (address, index) => NativeBindings.SF_UIRenderManager_LightData_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_UIRenderManager_LightData(address, ref first, capacity), UIRenderManager.UILightData.OrNull) };
         public BSSpinLock Lock => BSSpinLock.FromAddress(NativeBindings.SF_UIRenderManager_Lock_Get(self.Address));
@@ -29,7 +25,7 @@ public static class UIRenderManagerBindings
     extension(UIRenderManager)
     {
         /// <summary>Allocates RE::UIRenderManager on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static UIRenderManager New() => UIRenderManager.FromAddress(NativeBindings.SF_UIRenderManager_New());
     }
 }

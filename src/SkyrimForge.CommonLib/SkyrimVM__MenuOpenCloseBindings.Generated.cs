@@ -16,7 +16,7 @@ public static class SkyrimVM__MenuOpenCloseBindings
     extension(SkyrimVM.MenuOpenClose)
     {
         /// <summary>Allocates RE::SkyrimVM::MenuOpenClose on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static SkyrimVM.MenuOpenClose New() => SkyrimVM.MenuOpenClose.FromAddress(NativeBindings.SF_SkyrimVM__MenuOpenClose_New());
     }
 }

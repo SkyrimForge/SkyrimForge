@@ -10,11 +10,7 @@ public static class hkpPropertyBindings
     extension(hkpProperty self)
     {
         public uint AlignmentPadding { get => NativeBindings.SF_hkpProperty_AlignmentPadding_Get(self.Address); set => NativeBindings.SF_hkpProperty_AlignmentPadding_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpProperty_Delete(self.Address);
         public uint Key { get => NativeBindings.SF_hkpProperty_Key_Get(self.Address); set => NativeBindings.SF_hkpProperty_Key_Set(self.Address, value); }
         public hkpPropertyValue Value => hkpPropertyValue.FromAddress(NativeBindings.SF_hkpProperty_Value_Get(self.Address));
@@ -23,7 +19,7 @@ public static class hkpPropertyBindings
     extension(hkpProperty)
     {
         /// <summary>Allocates RE::hkpProperty on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpProperty New() => hkpProperty.FromAddress(NativeBindings.SF_hkpProperty_New());
     }
 }

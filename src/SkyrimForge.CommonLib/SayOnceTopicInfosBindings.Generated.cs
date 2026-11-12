@@ -10,11 +10,7 @@ public static class SayOnceTopicInfosBindings
     extension(SayOnceTopicInfos self)
     {
         public int DateStamp { get => NativeBindings.SF_SayOnceTopicInfos_DateStamp_Get(self.Address); set => NativeBindings.SF_SayOnceTopicInfos_DateStamp_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_SayOnceTopicInfos_Delete(self.Address);
         public float HourStamp { get => NativeBindings.SF_SayOnceTopicInfos_HourStamp_Get(self.Address); set => NativeBindings.SF_SayOnceTopicInfos_HourStamp_Set(self.Address, value); }
         public TopicInfo? Info { get => TopicInfo.OrNull(NativeBindings.SF_SayOnceTopicInfos_Info_Get(self.Address)); set => NativeBindings.SF_SayOnceTopicInfos_Info_Set(self.Address, value?.Address ?? 0); }
@@ -23,7 +19,7 @@ public static class SayOnceTopicInfosBindings
     extension(SayOnceTopicInfos)
     {
         /// <summary>Allocates RE::SayOnceTopicInfos on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static SayOnceTopicInfos New() => SayOnceTopicInfos.FromAddress(NativeBindings.SF_SayOnceTopicInfos_New());
     }
 }

@@ -9,11 +9,7 @@ public static class ExtraFriendHitsBindings
 {
     extension(ExtraFriendHits self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraFriendHits_Delete(self.Address);
         public GameList<AITimeStamp> Hits => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraFriendHits_Hits(address, ref first, capacity), AITimeStamp.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraFriendHits_Hits), static (address, value) => NativeBindings.SF_ExtraFriendHits_Hits_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraFriendHits_Hits_Clear(address), static (address, index) => NativeBindings.SF_ExtraFriendHits_Hits_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraFriendHits_Hits(address, ref first, capacity), AITimeStamp.OrNull) };
     }
@@ -21,10 +17,7 @@ public static class ExtraFriendHitsBindings
     extension(ExtraFriendHits)
     {
         /// <summary>Allocates RE::ExtraFriendHits on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraFriendHits New() => ExtraFriendHits.FromAddress(NativeBindings.SF_ExtraFriendHits_New());
     }
 }

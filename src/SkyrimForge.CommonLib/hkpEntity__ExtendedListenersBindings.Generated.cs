@@ -9,18 +9,14 @@ public static class hkpEntity__ExtendedListenersBindings
 {
     extension(hkpEntity.ExtendedListeners self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpEntity__ExtendedListeners_Delete(self.Address);
     }
 
     extension(hkpEntity.ExtendedListeners)
     {
         /// <summary>Allocates RE::hkpEntity::ExtendedListeners on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpEntity.ExtendedListeners New() => hkpEntity.ExtendedListeners.FromAddress(NativeBindings.SF_hkpEntity__ExtendedListeners_New());
     }
 }

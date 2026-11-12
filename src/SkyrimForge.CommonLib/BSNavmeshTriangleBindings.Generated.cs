@@ -9,11 +9,7 @@ public static class BSNavmeshTriangleBindings
 {
     extension(BSNavmeshTriangle self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSNavmeshTriangle_Delete(self.Address);
         public BSNavmeshTriangle.TraversalFlag TraversalFlags { get => (BSNavmeshTriangle.TraversalFlag)NativeBindings.SF_BSNavmeshTriangle_TraversalFlags_Get(self.Address); set => NativeBindings.SF_BSNavmeshTriangle_TraversalFlags_Set(self.Address, (ushort)value); }
         public BSNavmeshTriangle.TriangleFlag TriangleFlags { get => (BSNavmeshTriangle.TriangleFlag)NativeBindings.SF_BSNavmeshTriangle_TriangleFlags_Get(self.Address); set => NativeBindings.SF_BSNavmeshTriangle_TriangleFlags_Set(self.Address, (ushort)value); }
@@ -24,7 +20,7 @@ public static class BSNavmeshTriangleBindings
     extension(BSNavmeshTriangle)
     {
         /// <summary>Allocates RE::BSNavmeshTriangle on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSNavmeshTriangle New() => BSNavmeshTriangle.FromAddress(NativeBindings.SF_BSNavmeshTriangle_New());
     }
 }

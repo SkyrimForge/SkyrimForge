@@ -21,11 +21,7 @@ public static class AIProcessBindings
         public ActorPackage CurrentPackage => ActorPackage.FromAddress(NativeBindings.SF_AIProcess_CurrentPackage_Get(self.Address));
         public float DateLastProcessed { get => NativeBindings.SF_AIProcess_DateLastProcessed_Get(self.Address); set => NativeBindings.SF_AIProcess_DateLastProcessed_Set(self.Address, value); }
         public float DeathTime { get => NativeBindings.SF_AIProcess_DeathTime_Get(self.Address); set => NativeBindings.SF_AIProcess_DeathTime_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_AIProcess_Delete(self.Address);
         public bool EndAlarmOnActor { get => NativeBindings.SF_AIProcess_EndAlarmOnActor_Get(self.Address); set => NativeBindings.SF_AIProcess_EndAlarmOnActor_Set(self.Address, value); }
         public GameList<AIProcess.EquippedObject> EquippedForms => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_AIProcess_EquippedForms(address, ref first, capacity), AIProcess.EquippedObject.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_AIProcess_EquippedForms), static (address, value) => NativeBindings.SF_AIProcess_EquippedForms_PushBack(address, value.Address), static address => NativeBindings.SF_AIProcess_EquippedForms_Clear(address), static (address, index) => NativeBindings.SF_AIProcess_EquippedForms_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_AIProcess_EquippedForms(address, ref first, capacity), AIProcess.EquippedObject.OrNull) };
@@ -94,7 +90,7 @@ public static class AIProcessBindings
     extension(AIProcess)
     {
         /// <summary>Allocates RE::AIProcess on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static AIProcess New() => AIProcess.FromAddress(NativeBindings.SF_AIProcess_New());
     }
 }

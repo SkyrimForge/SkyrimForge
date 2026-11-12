@@ -11,11 +11,7 @@ public static class PlayerCharacter__VRPlayerHandDataBindings
     {
         public NiPoint3 CachedHandPosition { get => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_CachedHandPosition_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_CachedHandPosition_Set(self.Address, value); }
         public ushort CollisionFilterBit14Desired { get => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_CollisionFilterBit14Desired_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_CollisionFilterBit14Desired_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_Delete(self.Address);
         public uint DeviceIndex { get => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_DeviceIndex_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_DeviceIndex_Set(self.Address, value); }
         public GameList<NiPoint3> HandPositionSamples => new(self.Address, static address => Sequences.Read((ref NiPoint3 first, int capacity) => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_HandPositionSamples(address, ref first, capacity), entry => (NiPoint3?)entry), static address => GameListUtility.Count<NiPoint3>(address, NativeBindings.SF_PlayerCharacter__VRPlayerHandData_HandPositionSamples), static (address, value) => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_HandPositionSamples_PushBack(address, value), static address => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_HandPositionSamples_Clear(address), static (address, index) => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_HandPositionSamples_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref NiPoint3 first, int capacity) => NativeBindings.SF_PlayerCharacter__VRPlayerHandData_HandPositionSamples(address, ref first, capacity), entry => (NiPoint3?)entry) };
@@ -29,7 +25,7 @@ public static class PlayerCharacter__VRPlayerHandDataBindings
     extension(PlayerCharacter.VRPlayerHandData)
     {
         /// <summary>Allocates RE::PlayerCharacter::VRPlayerHandData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static PlayerCharacter.VRPlayerHandData New() => PlayerCharacter.VRPlayerHandData.FromAddress(NativeBindings.SF_PlayerCharacter__VRPlayerHandData_New());
     }
 }

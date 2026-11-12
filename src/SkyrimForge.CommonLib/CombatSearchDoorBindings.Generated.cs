@@ -9,11 +9,7 @@ public static class CombatSearchDoorBindings
 {
     extension(CombatSearchDoor self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CombatSearchDoor_Delete(self.Address);
         public ObjectReference? DoorHandle { get => ObjectReference.OrNull(NativeBindings.SF_CombatSearchDoor_DoorHandle_Get(self.Address)); set => NativeBindings.SF_CombatSearchDoor_DoorHandle_Set(self.Address, value?.Address ?? 0); }
         public ObjectReference? LinkedDoorHandle { get => ObjectReference.OrNull(NativeBindings.SF_CombatSearchDoor_LinkedDoorHandle_Get(self.Address)); set => NativeBindings.SF_CombatSearchDoor_LinkedDoorHandle_Set(self.Address, value?.Address ?? 0); }
@@ -22,7 +18,7 @@ public static class CombatSearchDoorBindings
     extension(CombatSearchDoor)
     {
         /// <summary>Allocates RE::CombatSearchDoor on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CombatSearchDoor New() => CombatSearchDoor.FromAddress(NativeBindings.SF_CombatSearchDoor_New());
     }
 }

@@ -11,11 +11,7 @@ public static class ImageSpaceDataBindings
     {
         public float BaseAmount { get => NativeBindings.SF_ImageSpaceData_BaseAmount_Get(self.Address); set => NativeBindings.SF_ImageSpaceData_BaseAmount_Set(self.Address, value); }
         public ImageSpaceBaseData BaseData => ImageSpaceBaseData.FromAddress(NativeBindings.SF_ImageSpaceData_BaseData_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ImageSpaceData_Delete(self.Address);
         public float ModAmount { get => NativeBindings.SF_ImageSpaceData_ModAmount_Get(self.Address); set => NativeBindings.SF_ImageSpaceData_ModAmount_Set(self.Address, value); }
         public ImageSpaceModData ModData => ImageSpaceModData.FromAddress(NativeBindings.SF_ImageSpaceData_ModData_Get(self.Address));
@@ -24,7 +20,7 @@ public static class ImageSpaceDataBindings
     extension(ImageSpaceData)
     {
         /// <summary>Allocates RE::ImageSpaceData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ImageSpaceData New() => ImageSpaceData.FromAddress(NativeBindings.SF_ImageSpaceData_New());
     }
 }

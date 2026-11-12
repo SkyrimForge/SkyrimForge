@@ -29,10 +29,7 @@ internal static partial class NativeBindings
 /// <summary>
 /// Checked casts from BGSOpenCloseForm to the types derived from it.
 /// </summary>
-/// <remarks>
-/// A cast is declared only on the views it can succeed from.
-/// It returns the view itself if the receiver's type makes it certain. Otherwise it returns null unless the object is that type.
-/// </remarks>
+/// <include file="Documentation.Generated.xml" path="docs/cast/*"/>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BGSOpenCloseFormCasts
 {

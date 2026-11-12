@@ -9,11 +9,7 @@ public static class ExtraSayToTopicInfoBindings
 {
     extension(ExtraSayToTopicInfo self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraSayToTopicInfo_Delete(self.Address);
         public BGSDialogueBranch? ExclusiveBranch { get => BGSDialogueBranch.OrNull(NativeBindings.SF_ExtraSayToTopicInfo_ExclusiveBranch_Get(self.Address)); set => NativeBindings.SF_ExtraSayToTopicInfo_ExclusiveBranch_Set(self.Address, value?.Address ?? 0); }
         public DialogueItem? Item { get => DialogueItem.OrNull(NativeBindings.SF_ExtraSayToTopicInfo_Item_Get(self.Address)); set => NativeBindings.SF_ExtraSayToTopicInfo_Item_Set(self.Address, value?.Address ?? 0); }
@@ -26,10 +22,7 @@ public static class ExtraSayToTopicInfoBindings
     extension(ExtraSayToTopicInfo)
     {
         /// <summary>Allocates RE::ExtraSayToTopicInfo on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraSayToTopicInfo New() => ExtraSayToTopicInfo.FromAddress(NativeBindings.SF_ExtraSayToTopicInfo_New());
     }
 }

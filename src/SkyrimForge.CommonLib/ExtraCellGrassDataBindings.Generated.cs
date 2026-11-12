@@ -10,11 +10,7 @@ public static class ExtraCellGrassDataBindings
     extension(ExtraCellGrassData self)
     {
         public AddCellGrassTask? AddGrassTask => AddCellGrassTask.OrNull(NativeBindings.SF_ExtraCellGrassData_AddGrassTask_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraCellGrassData_Delete(self.Address);
         public GameList<CellGrassData> GrassHandles => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraCellGrassData_GrassHandles(address, ref first, capacity), CellGrassData.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraCellGrassData_GrassHandles), static (address, value) => NativeBindings.SF_ExtraCellGrassData_GrassHandles_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraCellGrassData_GrassHandles_Clear(address), static (address, index) => NativeBindings.SF_ExtraCellGrassData_GrassHandles_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraCellGrassData_GrassHandles(address, ref first, capacity), CellGrassData.OrNull) };
     }
@@ -22,10 +18,7 @@ public static class ExtraCellGrassDataBindings
     extension(ExtraCellGrassData)
     {
         /// <summary>Allocates RE::ExtraCellGrassData on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraCellGrassData New() => ExtraCellGrassData.FromAddress(NativeBindings.SF_ExtraCellGrassData_New());
     }
 }

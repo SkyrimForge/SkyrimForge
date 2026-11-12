@@ -9,11 +9,7 @@ public static class BGSConstructFormsMapBindings
 {
     extension(BGSConstructFormsMap self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSConstructFormsMap_Delete(self.Address);
         public uint Flags { get => NativeBindings.SF_BGSConstructFormsMap_Flags_Get(self.Address); set => NativeBindings.SF_BGSConstructFormsMap_Flags_Set(self.Address, value); }
     }
@@ -21,7 +17,7 @@ public static class BGSConstructFormsMapBindings
     extension(BGSConstructFormsMap)
     {
         /// <summary>Allocates RE::BGSConstructFormsMap on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSConstructFormsMap New() => BGSConstructFormsMap.FromAddress(NativeBindings.SF_BGSConstructFormsMap_New());
     }
 }

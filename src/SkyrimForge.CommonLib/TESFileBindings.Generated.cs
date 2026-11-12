@@ -23,11 +23,7 @@ public static class TESFileBindings
         public FORM Currentform => FORM.FromAddress(NativeBindings.SF_TESFile_Currentform_Get(self.Address));
         public nint DecompressedFormBuffer => NativeBindings.SF_TESFile_DecompressedFormBuffer_Get(self.Address);
         public uint DecompressedFormBufferSize { get => NativeBindings.SF_TESFile_DecompressedFormBufferSize_Get(self.Address); set => NativeBindings.SF_TESFile_DecompressedFormBufferSize_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESFile_Delete(self.Address);
         public ulong DeletedFormTime => NativeBindings.SF_TESFile_DeletedFormTime_Get(self.Address);
         public TESFile? Duplicate(uint cacheSize) => TESFile.OrNull(NativeBindings.SF_TESFile_Duplicate(self.Address, cacheSize));
@@ -87,7 +83,7 @@ public static class TESFileBindings
     extension(TESFile)
     {
         /// <summary>Allocates RE::TESFile on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static TESFile New() => TESFile.FromAddress(NativeBindings.SF_TESFile_New());
     }
 }

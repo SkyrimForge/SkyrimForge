@@ -10,11 +10,7 @@ public static class ExtraFactionChangesBindings
     extension(ExtraFactionChanges self)
     {
         public Faction? CrimeFaction { get => Faction.OrNull(NativeBindings.SF_ExtraFactionChanges_CrimeFaction_Get(self.Address)); set => NativeBindings.SF_ExtraFactionChanges_CrimeFaction_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraFactionChanges_Delete(self.Address);
         public GameList<FACTION_RANK> FactionChanges => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraFactionChanges_FactionChanges(address, ref first, capacity), FACTION_RANK.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraFactionChanges_FactionChanges), static (address, value) => NativeBindings.SF_ExtraFactionChanges_FactionChanges_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraFactionChanges_FactionChanges_Clear(address), static (address, index) => NativeBindings.SF_ExtraFactionChanges_FactionChanges_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraFactionChanges_FactionChanges(address, ref first, capacity), FACTION_RANK.OrNull) };
         public bool RemoveCrimeFaction { get => NativeBindings.SF_ExtraFactionChanges_RemoveCrimeFaction_Get(self.Address); set => NativeBindings.SF_ExtraFactionChanges_RemoveCrimeFaction_Set(self.Address, value); }
@@ -23,10 +19,7 @@ public static class ExtraFactionChangesBindings
     extension(ExtraFactionChanges)
     {
         /// <summary>Allocates RE::ExtraFactionChanges on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraFactionChanges New() => ExtraFactionChanges.FromAddress(NativeBindings.SF_ExtraFactionChanges_New());
     }
 }

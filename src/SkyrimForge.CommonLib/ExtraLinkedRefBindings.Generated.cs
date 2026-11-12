@@ -9,11 +9,7 @@ public static class ExtraLinkedRefBindings
 {
     extension(ExtraLinkedRef self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraLinkedRef_Delete(self.Address);
         public GameList<ExtraLinkedRef.LinkedRef> LinkedRefs => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraLinkedRef_LinkedRefs(address, ref first, capacity), ExtraLinkedRef.LinkedRef.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraLinkedRef_LinkedRefs), static (address, value) => NativeBindings.SF_ExtraLinkedRef_LinkedRefs_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraLinkedRef_LinkedRefs_Clear(address), static (address, index) => NativeBindings.SF_ExtraLinkedRef_LinkedRefs_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraLinkedRef_LinkedRefs(address, ref first, capacity), ExtraLinkedRef.LinkedRef.OrNull) };
     }
@@ -21,10 +17,7 @@ public static class ExtraLinkedRefBindings
     extension(ExtraLinkedRef)
     {
         /// <summary>Allocates RE::ExtraLinkedRef on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraLinkedRef New() => ExtraLinkedRef.FromAddress(NativeBindings.SF_ExtraLinkedRef_New());
     }
 }

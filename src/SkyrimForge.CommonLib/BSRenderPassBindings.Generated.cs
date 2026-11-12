@@ -12,11 +12,7 @@ public static class BSRenderPassBindings
         public byte AccumulationHint { get => NativeBindings.SF_BSRenderPass_AccumulationHint_Get(self.Address); set => NativeBindings.SF_BSRenderPass_AccumulationHint_Set(self.Address, value); }
         public uint CachePoolId { get => NativeBindings.SF_BSRenderPass_CachePoolId_Get(self.Address); set => NativeBindings.SF_BSRenderPass_CachePoolId_Set(self.Address, value); }
         public void ClearRenderPass() => NativeBindings.SF_BSRenderPass_ClearRenderPass(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSRenderPass_Delete(self.Address);
         public byte ExtraParam { get => NativeBindings.SF_BSRenderPass_ExtraParam_Get(self.Address); set => NativeBindings.SF_BSRenderPass_ExtraParam_Set(self.Address, value); }
         public BSGeometry? Geometry { get => BSGeometry.OrNull(NativeBindings.SF_BSRenderPass_Geometry_Get(self.Address)); set => NativeBindings.SF_BSRenderPass_Geometry_Set(self.Address, value?.Address ?? 0); }
@@ -32,7 +28,7 @@ public static class BSRenderPassBindings
     extension(BSRenderPass)
     {
         /// <summary>Allocates RE::BSRenderPass on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSRenderPass New() => BSRenderPass.FromAddress(NativeBindings.SF_BSRenderPass_New());
     }
 }

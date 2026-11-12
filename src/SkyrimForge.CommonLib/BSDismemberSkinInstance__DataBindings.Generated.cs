@@ -9,11 +9,7 @@ public static class BSDismemberSkinInstance__DataBindings
 {
     extension(BSDismemberSkinInstance.Data self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSDismemberSkinInstance__Data_Delete(self.Address);
         public ushort Slot { get => NativeBindings.SF_BSDismemberSkinInstance__Data_Slot_Get(self.Address); set => NativeBindings.SF_BSDismemberSkinInstance__Data_Slot_Set(self.Address, value); }
         public bool StartNetBoneSet { get => NativeBindings.SF_BSDismemberSkinInstance__Data_StartNetBoneSet_Get(self.Address); set => NativeBindings.SF_BSDismemberSkinInstance__Data_StartNetBoneSet_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class BSDismemberSkinInstance__DataBindings
     extension(BSDismemberSkinInstance.Data)
     {
         /// <summary>Allocates RE::BSDismemberSkinInstance::Data on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSDismemberSkinInstance.Data New() => BSDismemberSkinInstance.Data.FromAddress(NativeBindings.SF_BSDismemberSkinInstance__Data_New());
     }
 }

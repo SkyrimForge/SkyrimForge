@@ -7,7 +7,7 @@ namespace SkyrimForge.Game.ActiveEffectFactory
     /// <summary>
     /// A view over RE::ActiveEffectFactory::CheckTargetArgs. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CheckTargetArgs : IAddressable, IEquatable<CheckTargetArgs>
+    public readonly partial record struct CheckTargetArgs : IAddressable
     {
         private readonly nint address;
 
@@ -27,21 +27,6 @@ namespace SkyrimForge.Game.ActiveEffectFactory
         internal static CheckTargetArgs FromAddress(nint address) => new CheckTargetArgs(address);
 
         internal static CheckTargetArgs? OrNull(nint address) => address != 0 ? new CheckTargetArgs(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CheckTargetArgs left, CheckTargetArgs right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CheckTargetArgs left, CheckTargetArgs right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(CheckTargetArgs other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CheckTargetArgs other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -72,7 +57,7 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
     /// <summary>
     /// A view over RE::BGSWaterCollisionManager::BGSWaterUpdateI. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct BGSWaterUpdateI : IAddressable, IEquatable<BGSWaterUpdateI>
+    public readonly partial record struct BGSWaterUpdateI : IAddressable
     {
         private readonly nint address;
 
@@ -93,21 +78,6 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
 
         internal static BGSWaterUpdateI? OrNull(nint address) => address != 0 ? new BGSWaterUpdateI(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(BGSWaterUpdateI left, BGSWaterUpdateI right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(BGSWaterUpdateI left, BGSWaterUpdateI right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(BGSWaterUpdateI other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is BGSWaterUpdateI other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>Mirrors RE::BGSWaterCollisionManager::BGSWaterUpdateI::Flag.</summary>
         public enum Flag : uint
         {
@@ -120,7 +90,7 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
     /// <summary>
     /// A view over RE::BGSWaterCollisionManager::bhkPlaceableWater. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct bhkPlaceableWater : IhkpPhantomCallbackShape, IEquatable<bhkPlaceableWater>
+    public readonly partial record struct bhkPlaceableWater : IhkpPhantomCallbackShape
     {
         private readonly nint address;
 
@@ -141,12 +111,6 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
 
         internal static bhkPlaceableWater? OrNull(nint address) => address != 0 ? new bhkPlaceableWater(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(bhkPlaceableWater left, bhkPlaceableWater right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(bhkPlaceableWater left, bhkPlaceableWater right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="hkpPhantomCallbackShape"/> it derives from, at the same address.</summary>
         public static implicit operator hkpPhantomCallbackShape(bhkPlaceableWater view) => hkpPhantomCallbackShape.FromAddress(view.address);
 
@@ -158,21 +122,12 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="hkBaseObject"/> it derives from, at the same address.</summary>
         public static implicit operator hkBaseObject(bhkPlaceableWater view) => hkBaseObject.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(bhkPlaceableWater other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is bhkPlaceableWater other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BGSWaterCollisionManager::bhkWaterfall. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct bhkWaterfall : IhkpPhantomCallbackShape, IEquatable<bhkWaterfall>
+    public readonly partial record struct bhkWaterfall : IhkpPhantomCallbackShape
     {
         private readonly nint address;
 
@@ -193,12 +148,6 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
 
         internal static bhkWaterfall? OrNull(nint address) => address != 0 ? new bhkWaterfall(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(bhkWaterfall left, bhkWaterfall right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(bhkWaterfall left, bhkWaterfall right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="hkpPhantomCallbackShape"/> it derives from, at the same address.</summary>
         public static implicit operator hkpPhantomCallbackShape(bhkWaterfall view) => hkpPhantomCallbackShape.FromAddress(view.address);
 
@@ -210,21 +159,12 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="hkBaseObject"/> it derives from, at the same address.</summary>
         public static implicit operator hkBaseObject(bhkWaterfall view) => hkBaseObject.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(bhkWaterfall other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is bhkWaterfall other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BGSWaterCollisionManager::bshkAutoWater. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct bshkAutoWater : IhkpAabbPhantom, IEquatable<bshkAutoWater>
+    public readonly partial record struct bshkAutoWater : IhkpAabbPhantom
     {
         private readonly nint address;
 
@@ -245,12 +185,6 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
 
         internal static bshkAutoWater? OrNull(nint address) => address != 0 ? new bshkAutoWater(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(bshkAutoWater left, bshkAutoWater right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(bshkAutoWater left, bshkAutoWater right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="hkpAabbPhantom"/> it derives from, at the same address.</summary>
         public static implicit operator hkpAabbPhantom(bshkAutoWater view) => hkpAabbPhantom.FromAddress(view.address);
 
@@ -265,15 +199,6 @@ namespace SkyrimForge.Game.BGSWaterCollisionManager
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="hkBaseObject"/> it derives from, at the same address.</summary>
         public static implicit operator hkBaseObject(bshkAutoWater view) => hkBaseObject.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(bshkAutoWater other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is bshkAutoWater other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -283,7 +208,7 @@ namespace SkyrimForge.Game.BSAttachTechniques
     /// <summary>
     /// A view over RE::BSAttachTechniques::AttachTechniqueInput. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct AttachTechniqueInput : BSAttachTechniques.IAttachTechniqueInput, IEquatable<AttachTechniqueInput>
+    public readonly partial record struct AttachTechniqueInput : BSAttachTechniques.IAttachTechniqueInput
     {
         private readonly nint address;
 
@@ -303,21 +228,6 @@ namespace SkyrimForge.Game.BSAttachTechniques
         internal static AttachTechniqueInput FromAddress(nint address) => new AttachTechniqueInput(address);
 
         internal static AttachTechniqueInput? OrNull(nint address) => address != 0 ? new AttachTechniqueInput(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(AttachTechniqueInput left, AttachTechniqueInput right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(AttachTechniqueInput left, AttachTechniqueInput right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(AttachTechniqueInput other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is AttachTechniqueInput other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -333,7 +243,7 @@ namespace SkyrimForge.Game.BSAttachTechniques
 namespace SkyrimForge.Game.BSAudioMonitor
 {
     /// <summary>A view over RE::BSAudioMonitor::Request. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Request : IAddressable, IEquatable<Request>
+    public readonly partial record struct Request : IAddressable
     {
         private readonly nint address;
 
@@ -353,21 +263,6 @@ namespace SkyrimForge.Game.BSAudioMonitor
         internal static Request FromAddress(nint address) => new Request(address);
 
         internal static Request? OrNull(nint address) => address != 0 ? new Request(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Request left, Request right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Request left, Request right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Request other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Request other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -375,7 +270,7 @@ namespace SkyrimForge.Game.BSAudioMonitor
 namespace SkyrimForge.Game.BSCurrent
 {
     /// <summary>A view over RE::BSCurrent::Action. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Action : IAddressable, IEquatable<Action>
+    public readonly partial record struct Action : IAddressable
     {
         private readonly nint address;
 
@@ -395,25 +290,10 @@ namespace SkyrimForge.Game.BSCurrent
         internal static Action FromAddress(nint address) => new Action(address);
 
         internal static Action? OrNull(nint address) => address != 0 ? new Action(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Action left, Action right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Action left, Action right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Action other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Action other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSCurrent::ActionArray. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ActionArray : IAddressable, IEquatable<ActionArray>
+    public readonly partial record struct ActionArray : IAddressable
     {
         private readonly nint address;
 
@@ -433,21 +313,6 @@ namespace SkyrimForge.Game.BSCurrent
         internal static ActionArray FromAddress(nint address) => new ActionArray(address);
 
         internal static ActionArray? OrNull(nint address) => address != 0 ? new ActionArray(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ActionArray left, ActionArray right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ActionArray left, ActionArray right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ActionArray other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ActionArray other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -457,7 +322,7 @@ namespace SkyrimForge.Game.BSExternalAudioIO
     /// <summary>
     /// A view over RE::BSExternalAudioIO::ExternalIOInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct ExternalIOInterface : IAddressable, IEquatable<ExternalIOInterface>
+    public readonly partial record struct ExternalIOInterface : IAddressable
     {
         private readonly nint address;
 
@@ -477,21 +342,6 @@ namespace SkyrimForge.Game.BSExternalAudioIO
         internal static ExternalIOInterface FromAddress(nint address) => new ExternalIOInterface(address);
 
         internal static ExternalIOInterface? OrNull(nint address) => address != 0 ? new ExternalIOInterface(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ExternalIOInterface left, ExternalIOInterface right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ExternalIOInterface left, ExternalIOInterface right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ExternalIOInterface other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ExternalIOInterface other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -501,7 +351,7 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::CAMERASTATE_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CAMERASTATE_RUNTIME_DATA : IAddressable, IEquatable<CAMERASTATE_RUNTIME_DATA>
+    public readonly partial record struct CAMERASTATE_RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
 
@@ -521,25 +371,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static CAMERASTATE_RUNTIME_DATA FromAddress(nint address) => new CAMERASTATE_RUNTIME_DATA(address);
 
         internal static CAMERASTATE_RUNTIME_DATA? OrNull(nint address) => address != 0 ? new CAMERASTATE_RUNTIME_DATA(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CAMERASTATE_RUNTIME_DATA left, CAMERASTATE_RUNTIME_DATA right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CAMERASTATE_RUNTIME_DATA left, CAMERASTATE_RUNTIME_DATA right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(CAMERASTATE_RUNTIME_DATA other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CAMERASTATE_RUNTIME_DATA other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::CameraStateData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct CameraStateData : IAddressable, IEquatable<CameraStateData>
+    public readonly partial record struct CameraStateData : IAddressable
     {
         private readonly nint address;
 
@@ -559,25 +394,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static CameraStateData FromAddress(nint address) => new CameraStateData(address);
 
         internal static CameraStateData? OrNull(nint address) => address != 0 ? new CameraStateData(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CameraStateData left, CameraStateData right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CameraStateData left, CameraStateData right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(CameraStateData other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CameraStateData other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::ComputeShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ComputeShader : IAddressable, IEquatable<ComputeShader>
+    public readonly partial record struct ComputeShader : IAddressable
     {
         private readonly nint address;
 
@@ -597,25 +417,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static ComputeShader FromAddress(nint address) => new ComputeShader(address);
 
         internal static ComputeShader? OrNull(nint address) => address != 0 ? new ComputeShader(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ComputeShader left, ComputeShader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ComputeShader left, ComputeShader right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ComputeShader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ComputeShader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::ConstantGroup. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ConstantGroup : IAddressable, IEquatable<ConstantGroup>
+    public readonly partial record struct ConstantGroup : IAddressable
     {
         private readonly nint address;
 
@@ -635,21 +440,6 @@ namespace SkyrimForge.Game.BSGraphics
         internal static ConstantGroup FromAddress(nint address) => new ConstantGroup(address);
 
         internal static ConstantGroup? OrNull(nint address) => address != 0 ? new ConstantGroup(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ConstantGroup left, ConstantGroup right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ConstantGroup left, ConstantGroup right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ConstantGroup other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ConstantGroup other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>Mirrors RE::BSGraphics::ConstantGroupLevel.</summary>
@@ -668,7 +458,7 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::CubeMapRenderTargetProperties. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CubeMapRenderTargetProperties : IAddressable, IEquatable<CubeMapRenderTargetProperties>
+    public readonly partial record struct CubeMapRenderTargetProperties : IAddressable
     {
         private readonly nint address;
 
@@ -688,27 +478,12 @@ namespace SkyrimForge.Game.BSGraphics
         internal static CubeMapRenderTargetProperties FromAddress(nint address) => new CubeMapRenderTargetProperties(address);
 
         internal static CubeMapRenderTargetProperties? OrNull(nint address) => address != 0 ? new CubeMapRenderTargetProperties(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CubeMapRenderTargetProperties left, CubeMapRenderTargetProperties right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CubeMapRenderTargetProperties left, CubeMapRenderTargetProperties right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(CubeMapRenderTargetProperties other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CubeMapRenderTargetProperties other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSGraphics::CubemapRenderTargetData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CubemapRenderTargetData : IAddressable, IEquatable<CubemapRenderTargetData>
+    public readonly partial record struct CubemapRenderTargetData : IAddressable
     {
         private readonly nint address;
 
@@ -728,21 +503,6 @@ namespace SkyrimForge.Game.BSGraphics
         internal static CubemapRenderTargetData FromAddress(nint address) => new CubemapRenderTargetData(address);
 
         internal static CubemapRenderTargetData? OrNull(nint address) => address != 0 ? new CubemapRenderTargetData(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CubemapRenderTargetData left, CubemapRenderTargetData right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CubemapRenderTargetData left, CubemapRenderTargetData right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(CubemapRenderTargetData other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CubemapRenderTargetData other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>Mirrors RE::BSGraphics::DepthStencilDepthMode.</summary>
@@ -760,7 +520,7 @@ namespace SkyrimForge.Game.BSGraphics
     /// <summary>
     /// A view over RE::BSGraphics::DepthStencilRuntimeData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct DepthStencilRuntimeData : IAddressable, IEquatable<DepthStencilRuntimeData>
+    public readonly partial record struct DepthStencilRuntimeData : IAddressable
     {
         private readonly nint address;
 
@@ -780,27 +540,12 @@ namespace SkyrimForge.Game.BSGraphics
         internal static DepthStencilRuntimeData FromAddress(nint address) => new DepthStencilRuntimeData(address);
 
         internal static DepthStencilRuntimeData? OrNull(nint address) => address != 0 ? new DepthStencilRuntimeData(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(DepthStencilRuntimeData left, DepthStencilRuntimeData right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(DepthStencilRuntimeData left, DepthStencilRuntimeData right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(DepthStencilRuntimeData other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is DepthStencilRuntimeData other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSGraphics::DepthStencilTargetProperties. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct DepthStencilTargetProperties : IAddressable, IEquatable<DepthStencilTargetProperties>
+    public readonly partial record struct DepthStencilTargetProperties : IAddressable
     {
         private readonly nint address;
 
@@ -820,21 +565,6 @@ namespace SkyrimForge.Game.BSGraphics
         internal static DepthStencilTargetProperties FromAddress(nint address) => new DepthStencilTargetProperties(address);
 
         internal static DepthStencilTargetProperties? OrNull(nint address) => address != 0 ? new DepthStencilTargetProperties(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(DepthStencilTargetProperties left, DepthStencilTargetProperties right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(DepthStencilTargetProperties left, DepthStencilTargetProperties right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(DepthStencilTargetProperties other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is DepthStencilTargetProperties other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>Mirrors RE::BSGraphics::Format.</summary>
@@ -963,7 +693,7 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::IndexBuffer. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IndexBuffer : IAddressable, IEquatable<IndexBuffer>
+    public readonly partial record struct IndexBuffer : IAddressable
     {
         private readonly nint address;
 
@@ -983,25 +713,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static IndexBuffer FromAddress(nint address) => new IndexBuffer(address);
 
         internal static IndexBuffer? OrNull(nint address) => address != 0 ? new IndexBuffer(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IndexBuffer left, IndexBuffer right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IndexBuffer left, IndexBuffer right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IndexBuffer other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IndexBuffer other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::OcclusionQuery. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct OcclusionQuery : IAddressable, IEquatable<OcclusionQuery>
+    public readonly partial record struct OcclusionQuery : IAddressable
     {
         private readonly nint address;
 
@@ -1021,25 +736,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static OcclusionQuery FromAddress(nint address) => new OcclusionQuery(address);
 
         internal static OcclusionQuery? OrNull(nint address) => address != 0 ? new OcclusionQuery(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(OcclusionQuery left, OcclusionQuery right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(OcclusionQuery left, OcclusionQuery right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(OcclusionQuery other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is OcclusionQuery other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::PixelShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct PixelShader : IAddressable, IEquatable<PixelShader>
+    public readonly partial record struct PixelShader : IAddressable
     {
         private readonly nint address;
 
@@ -1059,25 +759,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static PixelShader FromAddress(nint address) => new PixelShader(address);
 
         internal static PixelShader? OrNull(nint address) => address != 0 ? new PixelShader(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(PixelShader left, PixelShader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(PixelShader left, PixelShader right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(PixelShader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is PixelShader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::RenderTargetManager. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct RenderTargetManager : IAddressable, IEquatable<RenderTargetManager>
+    public readonly partial record struct RenderTargetManager : IAddressable
     {
         private readonly nint address;
 
@@ -1097,27 +782,12 @@ namespace SkyrimForge.Game.BSGraphics
         internal static RenderTargetManager FromAddress(nint address) => new RenderTargetManager(address);
 
         internal static RenderTargetManager? OrNull(nint address) => address != 0 ? new RenderTargetManager(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(RenderTargetManager left, RenderTargetManager right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(RenderTargetManager left, RenderTargetManager right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(RenderTargetManager other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is RenderTargetManager other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSGraphics::RenderTargetProperties. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct RenderTargetProperties : IAddressable, IEquatable<RenderTargetProperties>
+    public readonly partial record struct RenderTargetProperties : IAddressable
     {
         private readonly nint address;
 
@@ -1137,25 +807,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static RenderTargetProperties FromAddress(nint address) => new RenderTargetProperties(address);
 
         internal static RenderTargetProperties? OrNull(nint address) => address != 0 ? new RenderTargetProperties(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(RenderTargetProperties left, RenderTargetProperties right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(RenderTargetProperties left, RenderTargetProperties right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(RenderTargetProperties other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is RenderTargetProperties other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::Renderer. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Renderer : IAddressable, IEquatable<Renderer>
+    public readonly partial record struct Renderer : IAddressable
     {
         private readonly nint address;
 
@@ -1175,25 +830,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static Renderer FromAddress(nint address) => new Renderer(address);
 
         internal static Renderer? OrNull(nint address) => address != 0 ? new Renderer(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Renderer left, Renderer right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Renderer left, Renderer right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Renderer other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Renderer other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::RendererData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct RendererData : IAddressable, IEquatable<RendererData>
+    public readonly partial record struct RendererData : IAddressable
     {
         private readonly nint address;
 
@@ -1213,25 +853,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static RendererData FromAddress(nint address) => new RendererData(address);
 
         internal static RendererData? OrNull(nint address) => address != 0 ? new RendererData(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(RendererData left, RendererData right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(RendererData left, RendererData right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(RendererData other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is RendererData other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::RendererData2. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct RendererData2 : IAddressable, IEquatable<RendererData2>
+    public readonly partial record struct RendererData2 : IAddressable
     {
         private readonly nint address;
 
@@ -1251,25 +876,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static RendererData2 FromAddress(nint address) => new RendererData2(address);
 
         internal static RendererData2? OrNull(nint address) => address != 0 ? new RendererData2(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(RendererData2 left, RendererData2 right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(RendererData2 left, RendererData2 right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(RendererData2 other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is RendererData2 other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::RendererWindow. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct RendererWindow : IAddressable, IEquatable<RendererWindow>
+    public readonly partial record struct RendererWindow : IAddressable
     {
         private readonly nint address;
 
@@ -1289,21 +899,6 @@ namespace SkyrimForge.Game.BSGraphics
         internal static RendererWindow FromAddress(nint address) => new RendererWindow(address);
 
         internal static RendererWindow? OrNull(nint address) => address != 0 ? new RendererWindow(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(RendererWindow left, RendererWindow right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(RendererWindow left, RendererWindow right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(RendererWindow other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is RendererWindow other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>Mirrors RE::BSGraphics::SetRenderTargetMode.</summary>
@@ -1319,7 +914,7 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::State. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct State : IAddressable, IEquatable<State>
+    public readonly partial record struct State : IAddressable
     {
         private readonly nint address;
 
@@ -1340,25 +935,10 @@ namespace SkyrimForge.Game.BSGraphics
 
         internal static State? OrNull(nint address) => address != 0 ? new State(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(State left, State right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(State left, State right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(State other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is State other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>
         /// A view over RE::BSGraphics::State::FRAME_STATE_1799. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct FRAME_STATE_1799 : IAddressable, IEquatable<FRAME_STATE_1799>
+        public readonly partial record struct FRAME_STATE_1799 : IAddressable
         {
             private readonly nint address;
 
@@ -1378,27 +958,12 @@ namespace SkyrimForge.Game.BSGraphics
             internal static FRAME_STATE_1799 FromAddress(nint address) => new FRAME_STATE_1799(address);
 
             internal static FRAME_STATE_1799? OrNull(nint address) => address != 0 ? new FRAME_STATE_1799(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(FRAME_STATE_1799 left, FRAME_STATE_1799 right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(FRAME_STATE_1799 left, FRAME_STATE_1799 right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(FRAME_STATE_1799 other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is FRAME_STATE_1799 other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::BSGraphics::State::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct RUNTIME_DATA : IAddressable, IEquatable<RUNTIME_DATA>
+        public readonly partial record struct RUNTIME_DATA : IAddressable
         {
             private readonly nint address;
 
@@ -1418,27 +983,12 @@ namespace SkyrimForge.Game.BSGraphics
             internal static RUNTIME_DATA FromAddress(nint address) => new RUNTIME_DATA(address);
 
             internal static RUNTIME_DATA? OrNull(nint address) => address != 0 ? new RUNTIME_DATA(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(RUNTIME_DATA left, RUNTIME_DATA right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(RUNTIME_DATA left, RUNTIME_DATA right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(RUNTIME_DATA other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is RUNTIME_DATA other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
 
     /// <summary>A view over RE::BSGraphics::Texture. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Texture : IAddressable, IEquatable<Texture>
+    public readonly partial record struct Texture : IAddressable
     {
         private readonly nint address;
 
@@ -1458,25 +1008,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static Texture FromAddress(nint address) => new Texture(address);
 
         internal static Texture? OrNull(nint address) => address != 0 ? new Texture(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Texture left, Texture right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Texture left, Texture right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Texture other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Texture other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::Texture3DTargetData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Texture3DTargetData : IAddressable, IEquatable<Texture3DTargetData>
+    public readonly partial record struct Texture3DTargetData : IAddressable
     {
         private readonly nint address;
 
@@ -1496,21 +1031,6 @@ namespace SkyrimForge.Game.BSGraphics
         internal static Texture3DTargetData FromAddress(nint address) => new Texture3DTargetData(address);
 
         internal static Texture3DTargetData? OrNull(nint address) => address != 0 ? new Texture3DTargetData(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Texture3DTargetData left, Texture3DTargetData right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Texture3DTargetData left, Texture3DTargetData right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Texture3DTargetData other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Texture3DTargetData other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>Mirrors RE::BSGraphics::TextureAddressMode.</summary>
@@ -1544,7 +1064,7 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::TriShape. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct TriShape : IAddressable, IEquatable<TriShape>
+    public readonly partial record struct TriShape : IAddressable
     {
         private readonly nint address;
 
@@ -1564,21 +1084,6 @@ namespace SkyrimForge.Game.BSGraphics
         internal static TriShape FromAddress(nint address) => new TriShape(address);
 
         internal static TriShape? OrNull(nint address) => address != 0 ? new TriShape(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(TriShape left, TriShape right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(TriShape left, TriShape right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(TriShape other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is TriShape other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     public static class Vertex
@@ -1619,7 +1124,7 @@ namespace SkyrimForge.Game.BSGraphics
     }
 
     /// <summary>A view over RE::BSGraphics::VertexBuffer. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct VertexBuffer : IAddressable, IEquatable<VertexBuffer>
+    public readonly partial record struct VertexBuffer : IAddressable
     {
         private readonly nint address;
 
@@ -1639,25 +1144,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static VertexBuffer FromAddress(nint address) => new VertexBuffer(address);
 
         internal static VertexBuffer? OrNull(nint address) => address != 0 ? new VertexBuffer(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(VertexBuffer left, VertexBuffer right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(VertexBuffer left, VertexBuffer right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(VertexBuffer other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is VertexBuffer other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::VertexDesc. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct VertexDesc : IAddressable, IEquatable<VertexDesc>
+    public readonly partial record struct VertexDesc : IAddressable
     {
         private readonly nint address;
 
@@ -1677,25 +1167,10 @@ namespace SkyrimForge.Game.BSGraphics
         internal static VertexDesc FromAddress(nint address) => new VertexDesc(address);
 
         internal static VertexDesc? OrNull(nint address) => address != 0 ? new VertexDesc(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(VertexDesc left, VertexDesc right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(VertexDesc left, VertexDesc right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(VertexDesc other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is VertexDesc other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSGraphics::VertexShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct VertexShader : IAddressable, IEquatable<VertexShader>
+    public readonly partial record struct VertexShader : IAddressable
     {
         private readonly nint address;
 
@@ -1715,21 +1190,6 @@ namespace SkyrimForge.Game.BSGraphics
         internal static VertexShader FromAddress(nint address) => new VertexShader(address);
 
         internal static VertexShader? OrNull(nint address) => address != 0 ? new VertexShader(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(VertexShader left, VertexShader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(VertexShader left, VertexShader right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(VertexShader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is VertexShader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -1741,7 +1201,7 @@ namespace SkyrimForge.Game.BSModelDB
         /// <summary>
         /// A view over RE::BSModelDB::DBTraits::ArgsType. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct ArgsType : IAddressable, IEquatable<ArgsType>
+        public readonly partial record struct ArgsType : IAddressable
         {
             private readonly nint address;
 
@@ -1761,21 +1221,6 @@ namespace SkyrimForge.Game.BSModelDB
             internal static ArgsType FromAddress(nint address) => new ArgsType(address);
 
             internal static ArgsType? OrNull(nint address) => address != 0 ? new ArgsType(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(ArgsType left, ArgsType right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(ArgsType left, ArgsType right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(ArgsType other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is ArgsType other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -1785,7 +1230,7 @@ namespace SkyrimForge.Game.BSModelDB
 namespace SkyrimForge.Game.BSResource
 {
     /// <summary>A view over RE::BSResource::ArchiveStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ArchiveStream : BSResource.IArchiveStream, IEquatable<ArchiveStream>
+    public readonly partial record struct ArchiveStream : BSResource.IArchiveStream
     {
         private readonly nint address;
 
@@ -1806,30 +1251,15 @@ namespace SkyrimForge.Game.BSResource
 
         internal static ArchiveStream? OrNull(nint address) => address != 0 ? new ArchiveStream(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ArchiveStream left, ArchiveStream right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ArchiveStream left, ArchiveStream right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Stream"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.Stream(ArchiveStream view) => BSResource.Stream.FromAddress(view.address);
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.StreamBase"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.StreamBase(ArchiveStream view) => BSResource.StreamBase.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(ArchiveStream other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ArchiveStream other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::AsyncStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct AsyncStream : BSResource.IStreamBase, IEquatable<AsyncStream>
+    public readonly partial record struct AsyncStream : BSResource.IStreamBase
     {
         private readonly nint address;
 
@@ -1850,27 +1280,12 @@ namespace SkyrimForge.Game.BSResource
 
         internal static AsyncStream? OrNull(nint address) => address != 0 ? new AsyncStream(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(AsyncStream left, AsyncStream right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(AsyncStream left, AsyncStream right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.StreamBase"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.StreamBase(AsyncStream view) => BSResource.StreamBase.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(AsyncStream other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is AsyncStream other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::BSSystemFile. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct BSSystemFile : IAddressable, IEquatable<BSSystemFile>
+    public readonly partial record struct BSSystemFile : IAddressable
     {
         private readonly nint address;
 
@@ -1890,27 +1305,12 @@ namespace SkyrimForge.Game.BSResource
         internal static BSSystemFile FromAddress(nint address) => new BSSystemFile(address);
 
         internal static BSSystemFile? OrNull(nint address) => address != 0 ? new BSSystemFile(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(BSSystemFile left, BSSystemFile right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(BSSystemFile left, BSSystemFile right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(BSSystemFile other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is BSSystemFile other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSResource::CompressedArchiveStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CompressedArchiveStream : BSResource.IArchiveStream, IEquatable<CompressedArchiveStream>
+    public readonly partial record struct CompressedArchiveStream : BSResource.IArchiveStream
     {
         private readonly nint address;
 
@@ -1931,12 +1331,6 @@ namespace SkyrimForge.Game.BSResource
 
         internal static CompressedArchiveStream? OrNull(nint address) => address != 0 ? new CompressedArchiveStream(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CompressedArchiveStream left, CompressedArchiveStream right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CompressedArchiveStream left, CompressedArchiveStream right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.ArchiveStream"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.ArchiveStream(CompressedArchiveStream view) => BSResource.ArchiveStream.FromAddress(view.address);
 
@@ -1945,19 +1339,10 @@ namespace SkyrimForge.Game.BSResource
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.StreamBase"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.StreamBase(CompressedArchiveStream view) => BSResource.StreamBase.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(CompressedArchiveStream other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CompressedArchiveStream other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::DevNull. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DevNull : BSResource.ILocation, IEquatable<DevNull>
+    public readonly partial record struct DevNull : BSResource.ILocation
     {
         private readonly nint address;
 
@@ -1978,23 +1363,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal static DevNull? OrNull(nint address) => address != 0 ? new DevNull(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(DevNull left, DevNull right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(DevNull left, DevNull right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.Location(DevNull view) => BSResource.Location.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(DevNull other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is DevNull other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>Mirrors RE::BSResource::ErrorCode.</summary>
@@ -2012,7 +1382,7 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::FileID. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct FileID : BSResource.IFileID, IEquatable<FileID>
+    public readonly partial record struct FileID : BSResource.IFileID
     {
         private readonly nint address;
 
@@ -2032,25 +1402,10 @@ namespace SkyrimForge.Game.BSResource
         internal static FileID FromAddress(nint address) => new FileID(address);
 
         internal static FileID? OrNull(nint address) => address != 0 ? new FileID(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(FileID left, FileID right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(FileID left, FileID right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(FileID other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is FileID other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::GlobalLocations. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct GlobalLocations : BSResource.ILocation, IEquatable<GlobalLocations>
+    public readonly partial record struct GlobalLocations : BSResource.ILocation
     {
         private readonly nint address;
 
@@ -2071,28 +1426,13 @@ namespace SkyrimForge.Game.BSResource
 
         internal static GlobalLocations? OrNull(nint address) => address != 0 ? new GlobalLocations(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(GlobalLocations left, GlobalLocations right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(GlobalLocations left, GlobalLocations right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.Location(GlobalLocations view) => BSResource.Location.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(GlobalLocations other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is GlobalLocations other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>
         /// A view over RE::BSResource::GlobalLocations::Entry. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct Entry : IAddressable, IEquatable<Entry>
+        public readonly partial record struct Entry : IAddressable
         {
             private readonly nint address;
 
@@ -2112,27 +1452,12 @@ namespace SkyrimForge.Game.BSResource
             internal static Entry FromAddress(nint address) => new Entry(address);
 
             internal static Entry? OrNull(nint address) => address != 0 ? new Entry(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(Entry left, Entry right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(Entry left, Entry right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(Entry other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is Entry other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
 
     /// <summary>A view over RE::BSResource::GlobalPaths. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct GlobalPaths : BSResource.ILocation, IEquatable<GlobalPaths>
+    public readonly partial record struct GlobalPaths : BSResource.ILocation
     {
         private readonly nint address;
 
@@ -2153,23 +1478,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal static GlobalPaths? OrNull(nint address) => address != 0 ? new GlobalPaths(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(GlobalPaths left, GlobalPaths right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(GlobalPaths left, GlobalPaths right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.Location(GlobalPaths view) => BSResource.Location.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(GlobalPaths other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is GlobalPaths other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -2181,7 +1491,7 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::ID. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID : BSResource.IFileID, IEquatable<ID>
+    public readonly partial record struct ID : BSResource.IFileID
     {
         private readonly nint address;
 
@@ -2202,23 +1512,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal static ID? OrNull(nint address) => address != 0 ? new ID(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID left, ID right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID left, ID right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.FileID"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.FileID(ID view) => BSResource.FileID.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(ID other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     public static class IEntryDB
@@ -2226,7 +1521,7 @@ namespace SkyrimForge.Game.BSResource
         /// <summary>
         /// A view over RE::BSResource::IEntryDB::PostFlushNotify. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct PostFlushNotify : IAddressable, IEquatable<PostFlushNotify>
+        public readonly partial record struct PostFlushNotify : IAddressable
         {
             private readonly nint address;
 
@@ -2246,21 +1541,6 @@ namespace SkyrimForge.Game.BSResource
             internal static PostFlushNotify FromAddress(nint address) => new PostFlushNotify(address);
 
             internal static PostFlushNotify? OrNull(nint address) => address != 0 ? new PostFlushNotify(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(PostFlushNotify left, PostFlushNotify right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(PostFlushNotify left, PostFlushNotify right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(PostFlushNotify other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is PostFlushNotify other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -2306,7 +1586,7 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::Info. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Info : IAddressable, IEquatable<Info>
+    public readonly partial record struct Info : IAddressable
     {
         private readonly nint address;
 
@@ -2326,25 +1606,10 @@ namespace SkyrimForge.Game.BSResource
         internal static Info FromAddress(nint address) => new Info(address);
 
         internal static Info? OrNull(nint address) => address != 0 ? new Info(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Info left, Info right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Info left, Info right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Info other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Info other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::Location. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Location : BSResource.ILocation, IEquatable<Location>
+    public readonly partial record struct Location : BSResource.ILocation
     {
         private readonly nint address;
 
@@ -2364,25 +1629,10 @@ namespace SkyrimForge.Game.BSResource
         internal static Location FromAddress(nint address) => new Location(address);
 
         internal static Location? OrNull(nint address) => address != 0 ? new Location(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Location left, Location right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Location left, Location right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Location other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Location other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::LocationTraverser. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct LocationTraverser : BSResource.ILocationTraverser, IEquatable<LocationTraverser>
+    public readonly partial record struct LocationTraverser : BSResource.ILocationTraverser
     {
         private readonly nint address;
 
@@ -2402,25 +1652,10 @@ namespace SkyrimForge.Game.BSResource
         internal static LocationTraverser FromAddress(nint address) => new LocationTraverser(address);
 
         internal static LocationTraverser? OrNull(nint address) => address != 0 ? new LocationTraverser(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(LocationTraverser left, LocationTraverser right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(LocationTraverser left, LocationTraverser right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(LocationTraverser other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is LocationTraverser other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::LocationTree. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct LocationTree : BSResource.ILocation, IEquatable<LocationTree>
+    public readonly partial record struct LocationTree : BSResource.ILocation
     {
         private readonly nint address;
 
@@ -2441,27 +1676,12 @@ namespace SkyrimForge.Game.BSResource
 
         internal static LocationTree? OrNull(nint address) => address != 0 ? new LocationTree(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(LocationTree left, LocationTree right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(LocationTree left, LocationTree right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.Location(LocationTree view) => BSResource.Location.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(LocationTree other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is LocationTree other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::LooseFileLocation. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct LooseFileLocation : BSResource.ILocation, IEquatable<LooseFileLocation>
+    public readonly partial record struct LooseFileLocation : BSResource.ILocation
     {
         private readonly nint address;
 
@@ -2482,27 +1702,12 @@ namespace SkyrimForge.Game.BSResource
 
         internal static LooseFileLocation? OrNull(nint address) => address != 0 ? new LooseFileLocation(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(LooseFileLocation left, LooseFileLocation right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(LooseFileLocation left, LooseFileLocation right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Location"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.Location(LooseFileLocation view) => BSResource.Location.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(LooseFileLocation other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is LooseFileLocation other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::LooseFileStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct LooseFileStream : BSResource.IStream, IEquatable<LooseFileStream>
+    public readonly partial record struct LooseFileStream : BSResource.IStream
     {
         private readonly nint address;
 
@@ -2523,30 +1728,15 @@ namespace SkyrimForge.Game.BSResource
 
         internal static LooseFileStream? OrNull(nint address) => address != 0 ? new LooseFileStream(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(LooseFileStream left, LooseFileStream right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(LooseFileStream left, LooseFileStream right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.Stream"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.Stream(LooseFileStream view) => BSResource.Stream.FromAddress(view.address);
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.StreamBase"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.StreamBase(LooseFileStream view) => BSResource.StreamBase.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(LooseFileStream other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is LooseFileStream other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::LooseFileStreamBase. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct LooseFileStreamBase : IAddressable, IEquatable<LooseFileStreamBase>
+    public readonly partial record struct LooseFileStreamBase : IAddressable
     {
         private readonly nint address;
 
@@ -2566,21 +1756,6 @@ namespace SkyrimForge.Game.BSResource
         internal static LooseFileStreamBase FromAddress(nint address) => new LooseFileStreamBase(address);
 
         internal static LooseFileStreamBase? OrNull(nint address) => address != 0 ? new LooseFileStreamBase(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(LooseFileStreamBase left, LooseFileStreamBase right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(LooseFileStreamBase left, LooseFileStreamBase right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(LooseFileStreamBase other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is LooseFileStreamBase other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>Mirrors RE::BSResource::SeekMode.</summary>
@@ -2592,7 +1767,7 @@ namespace SkyrimForge.Game.BSResource
     }
 
     /// <summary>A view over RE::BSResource::Stream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Stream : BSResource.IStream, IEquatable<Stream>
+    public readonly partial record struct Stream : BSResource.IStream
     {
         private readonly nint address;
 
@@ -2613,27 +1788,12 @@ namespace SkyrimForge.Game.BSResource
 
         internal static Stream? OrNull(nint address) => address != 0 ? new Stream(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Stream left, Stream right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Stream left, Stream right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.StreamBase"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.StreamBase(Stream view) => BSResource.StreamBase.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Stream other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Stream other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSResource::StreamBase. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct StreamBase : BSResource.IStreamBase, IEquatable<StreamBase>
+    public readonly partial record struct StreamBase : BSResource.IStreamBase
     {
         private readonly nint address;
 
@@ -2654,25 +1814,10 @@ namespace SkyrimForge.Game.BSResource
 
         internal static StreamBase? OrNull(nint address) => address != 0 ? new StreamBase(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(StreamBase left, StreamBase right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(StreamBase left, StreamBase right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(StreamBase other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is StreamBase other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>
         /// A view over RE::BSResource::StreamBase::AE_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct AE_RUNTIME_DATA : IAddressable, IEquatable<AE_RUNTIME_DATA>
+        public readonly partial record struct AE_RUNTIME_DATA : IAddressable
         {
             private readonly nint address;
 
@@ -2692,27 +1837,12 @@ namespace SkyrimForge.Game.BSResource
             internal static AE_RUNTIME_DATA FromAddress(nint address) => new AE_RUNTIME_DATA(address);
 
             internal static AE_RUNTIME_DATA? OrNull(nint address) => address != 0 ? new AE_RUNTIME_DATA(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(AE_RUNTIME_DATA left, AE_RUNTIME_DATA right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(AE_RUNTIME_DATA left, AE_RUNTIME_DATA right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(AE_RUNTIME_DATA other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is AE_RUNTIME_DATA other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
 
     /// <summary>A view over RE::BSResource::Traverser. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Traverser : BSResource.ILocationTraverser, IEquatable<Traverser>
+    public readonly partial record struct Traverser : BSResource.ILocationTraverser
     {
         private readonly nint address;
 
@@ -2733,23 +1863,8 @@ namespace SkyrimForge.Game.BSResource
 
         internal static Traverser? OrNull(nint address) => address != 0 ? new Traverser(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Traverser left, Traverser right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Traverser left, Traverser right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSResource.LocationTraverser"/> it derives from, at the same address.</summary>
         public static implicit operator BSResource.LocationTraverser(Traverser view) => BSResource.LocationTraverser.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Traverser other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Traverser other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -2757,7 +1872,7 @@ namespace SkyrimForge.Game.BSResource
 namespace SkyrimForge.Game.BSScript
 {
     /// <summary>A view over RE::BSScript::Array. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Array_ : IBSIntrusiveRefCounted, IEquatable<Array_>
+    public readonly partial record struct Array_ : IBSIntrusiveRefCounted
     {
         private readonly nint address;
 
@@ -2778,27 +1893,12 @@ namespace SkyrimForge.Game.BSScript
 
         internal static Array_? OrNull(nint address) => address != 0 ? new Array_(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Array_ left, Array_ right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Array_ left, Array_ right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
         public static implicit operator BSIntrusiveRefCounted(Array_ view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Array_ other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Array_ other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::CompiledScriptLoader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct CompiledScriptLoader : BSScript.ILoader_, IEquatable<CompiledScriptLoader>
+    public readonly partial record struct CompiledScriptLoader : BSScript.ILoader_
     {
         private readonly nint address;
 
@@ -2819,27 +1919,12 @@ namespace SkyrimForge.Game.BSScript
 
         internal static CompiledScriptLoader? OrNull(nint address) => address != 0 ? new CompiledScriptLoader(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CompiledScriptLoader left, CompiledScriptLoader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CompiledScriptLoader left, CompiledScriptLoader right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.ILoader"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.ILoader(CompiledScriptLoader view) => BSScript.ILoader.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(CompiledScriptLoader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CompiledScriptLoader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::ErrorLogger. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ErrorLogger : BSScript.IErrorLogger, IEquatable<ErrorLogger>
+    public readonly partial record struct ErrorLogger : BSScript.IErrorLogger
     {
         private readonly nint address;
 
@@ -2860,25 +1945,10 @@ namespace SkyrimForge.Game.BSScript
 
         internal static ErrorLogger? OrNull(nint address) => address != 0 ? new ErrorLogger(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ErrorLogger left, ErrorLogger right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ErrorLogger left, ErrorLogger right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ErrorLogger other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ErrorLogger other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>
         /// A view over RE::BSScript::ErrorLogger::PerThreadErrorCounts. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct PerThreadErrorCounts : IAddressable, IEquatable<PerThreadErrorCounts>
+        public readonly partial record struct PerThreadErrorCounts : IAddressable
         {
             private readonly nint address;
 
@@ -2898,21 +1968,6 @@ namespace SkyrimForge.Game.BSScript
             internal static PerThreadErrorCounts FromAddress(nint address) => new PerThreadErrorCounts(address);
 
             internal static PerThreadErrorCounts? OrNull(nint address) => address != 0 ? new PerThreadErrorCounts(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(PerThreadErrorCounts left, PerThreadErrorCounts right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(PerThreadErrorCounts left, PerThreadErrorCounts right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(PerThreadErrorCounts other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is PerThreadErrorCounts other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>Mirrors RE::BSScript::ErrorLogger::Severity.</summary>
@@ -2937,7 +1992,7 @@ namespace SkyrimForge.Game.BSScript
     /// <summary>
     /// A view over RE::BSScript::IForEachScriptObjectFunctor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct IForEachScriptObjectFunctor : IAddressable, IEquatable<IForEachScriptObjectFunctor>
+    public readonly partial record struct IForEachScriptObjectFunctor : IAddressable
     {
         private readonly nint address;
 
@@ -2957,25 +2012,10 @@ namespace SkyrimForge.Game.BSScript
         internal static IForEachScriptObjectFunctor FromAddress(nint address) => new IForEachScriptObjectFunctor(address);
 
         internal static IForEachScriptObjectFunctor? OrNull(nint address) => address != 0 ? new IForEachScriptObjectFunctor(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IForEachScriptObjectFunctor left, IForEachScriptObjectFunctor right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IForEachScriptObjectFunctor left, IForEachScriptObjectFunctor right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IForEachScriptObjectFunctor other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IForEachScriptObjectFunctor other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::IFreezeQuery. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFreezeQuery : BSScript.IFreezeQuery_, IEquatable<IFreezeQuery>
+    public readonly partial record struct IFreezeQuery : BSScript.IFreezeQuery_
     {
         private readonly nint address;
 
@@ -2995,21 +2035,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IFreezeQuery FromAddress(nint address) => new IFreezeQuery(address);
 
         internal static IFreezeQuery? OrNull(nint address) => address != 0 ? new IFreezeQuery(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IFreezeQuery left, IFreezeQuery right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IFreezeQuery left, IFreezeQuery right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IFreezeQuery other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IFreezeQuery other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3021,7 +2046,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IFunction. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFunction : BSScript.IFunction_, IEquatable<IFunction>
+    public readonly partial record struct IFunction : BSScript.IFunction_
     {
         private readonly nint address;
 
@@ -3041,21 +2066,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IFunction FromAddress(nint address) => new IFunction(address);
 
         internal static IFunction? OrNull(nint address) => address != 0 ? new IFunction(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IFunction left, IFunction right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IFunction left, IFunction right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IFunction other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IFunction other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>Mirrors RE::BSScript::IFunction::CallResult.</summary>
         public enum CallResult : int
@@ -3078,7 +2088,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IFunctionArguments. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IFunctionArguments : BSScript.IFunctionArguments_, IEquatable<IFunctionArguments>
+    public readonly partial record struct IFunctionArguments : BSScript.IFunctionArguments_
     {
         private readonly nint address;
 
@@ -3098,21 +2108,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IFunctionArguments FromAddress(nint address) => new IFunctionArguments(address);
 
         internal static IFunctionArguments? OrNull(nint address) => address != 0 ? new IFunctionArguments(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IFunctionArguments left, IFunctionArguments right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IFunctionArguments left, IFunctionArguments right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IFunctionArguments other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IFunctionArguments other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3132,7 +2127,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IHandleReaderWriter. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IHandleReaderWriter : BSScript.IHandleReaderWriter_, IEquatable<IHandleReaderWriter>
+    public readonly partial record struct IHandleReaderWriter : BSScript.IHandleReaderWriter_
     {
         private readonly nint address;
 
@@ -3152,21 +2147,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IHandleReaderWriter FromAddress(nint address) => new IHandleReaderWriter(address);
 
         internal static IHandleReaderWriter? OrNull(nint address) => address != 0 ? new IHandleReaderWriter(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IHandleReaderWriter left, IHandleReaderWriter right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IHandleReaderWriter left, IHandleReaderWriter right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IHandleReaderWriter other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IHandleReaderWriter other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3178,7 +2158,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::ILoader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ILoader : BSScript.ILoader_, IEquatable<ILoader>
+    public readonly partial record struct ILoader : BSScript.ILoader_
     {
         private readonly nint address;
 
@@ -3198,21 +2178,6 @@ namespace SkyrimForge.Game.BSScript
         internal static ILoader FromAddress(nint address) => new ILoader(address);
 
         internal static ILoader? OrNull(nint address) => address != 0 ? new ILoader(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ILoader left, ILoader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ILoader left, ILoader right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ILoader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ILoader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3224,7 +2189,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IMemoryPagePolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IMemoryPagePolicy : BSScript.IMemoryPagePolicy_, IEquatable<IMemoryPagePolicy>
+    public readonly partial record struct IMemoryPagePolicy : BSScript.IMemoryPagePolicy_
     {
         private readonly nint address;
 
@@ -3244,21 +2209,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IMemoryPagePolicy FromAddress(nint address) => new IMemoryPagePolicy(address);
 
         internal static IMemoryPagePolicy? OrNull(nint address) => address != 0 ? new IMemoryPagePolicy(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IMemoryPagePolicy left, IMemoryPagePolicy right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IMemoryPagePolicy left, IMemoryPagePolicy right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IMemoryPagePolicy other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IMemoryPagePolicy other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3278,7 +2228,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IObjectHandlePolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IObjectHandlePolicy : BSScript.IObjectHandlePolicy_, IEquatable<IObjectHandlePolicy>
+    public readonly partial record struct IObjectHandlePolicy : BSScript.IObjectHandlePolicy_
     {
         private readonly nint address;
 
@@ -3298,21 +2248,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IObjectHandlePolicy FromAddress(nint address) => new IObjectHandlePolicy(address);
 
         internal static IObjectHandlePolicy? OrNull(nint address) => address != 0 ? new IObjectHandlePolicy(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IObjectHandlePolicy left, IObjectHandlePolicy right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IObjectHandlePolicy left, IObjectHandlePolicy right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IObjectHandlePolicy other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IObjectHandlePolicy other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3324,7 +2259,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IObjectProcessor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IObjectProcessor : BSScript.IObjectProcessor_, IEquatable<IObjectProcessor>
+    public readonly partial record struct IObjectProcessor : BSScript.IObjectProcessor_
     {
         private readonly nint address;
 
@@ -3344,21 +2279,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IObjectProcessor FromAddress(nint address) => new IObjectProcessor(address);
 
         internal static IObjectProcessor? OrNull(nint address) => address != 0 ? new IObjectProcessor(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IObjectProcessor left, IObjectProcessor right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IObjectProcessor left, IObjectProcessor right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IObjectProcessor other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IObjectProcessor other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3370,7 +2290,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IProfilePolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IProfilePolicy : BSScript.IProfilePolicy_, IEquatable<IProfilePolicy>
+    public readonly partial record struct IProfilePolicy : BSScript.IProfilePolicy_
     {
         private readonly nint address;
 
@@ -3390,21 +2310,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IProfilePolicy FromAddress(nint address) => new IProfilePolicy(address);
 
         internal static IProfilePolicy? OrNull(nint address) => address != 0 ? new IProfilePolicy(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IProfilePolicy left, IProfilePolicy right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IProfilePolicy left, IProfilePolicy right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IProfilePolicy other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IProfilePolicy other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3416,7 +2321,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::ISavePatcherInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ISavePatcherInterface : BSScript.ISavePatcherInterface_, IEquatable<ISavePatcherInterface>
+    public readonly partial record struct ISavePatcherInterface : BSScript.ISavePatcherInterface_
     {
         private readonly nint address;
 
@@ -3436,21 +2341,6 @@ namespace SkyrimForge.Game.BSScript
         internal static ISavePatcherInterface FromAddress(nint address) => new ISavePatcherInterface(address);
 
         internal static ISavePatcherInterface? OrNull(nint address) => address != 0 ? new ISavePatcherInterface(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ISavePatcherInterface left, ISavePatcherInterface right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ISavePatcherInterface left, ISavePatcherInterface right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ISavePatcherInterface other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ISavePatcherInterface other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3462,7 +2352,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::IStackCallbackFunctor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IStackCallbackFunctor : IAddressable, IEquatable<IStackCallbackFunctor>
+    public readonly partial record struct IStackCallbackFunctor : IAddressable
     {
         private readonly nint address;
 
@@ -3482,27 +2372,12 @@ namespace SkyrimForge.Game.BSScript
         internal static IStackCallbackFunctor FromAddress(nint address) => new IStackCallbackFunctor(address);
 
         internal static IStackCallbackFunctor? OrNull(nint address) => address != 0 ? new IStackCallbackFunctor(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IStackCallbackFunctor left, IStackCallbackFunctor right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IStackCallbackFunctor left, IStackCallbackFunctor right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IStackCallbackFunctor other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IStackCallbackFunctor other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSScript::IStackCallbackSaveInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct IStackCallbackSaveInterface : IAddressable, IEquatable<IStackCallbackSaveInterface>
+    public readonly partial record struct IStackCallbackSaveInterface : IAddressable
     {
         private readonly nint address;
 
@@ -3522,25 +2397,10 @@ namespace SkyrimForge.Game.BSScript
         internal static IStackCallbackSaveInterface FromAddress(nint address) => new IStackCallbackSaveInterface(address);
 
         internal static IStackCallbackSaveInterface? OrNull(nint address) => address != 0 ? new IStackCallbackSaveInterface(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IStackCallbackSaveInterface left, IStackCallbackSaveInterface right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IStackCallbackSaveInterface left, IStackCallbackSaveInterface right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IStackCallbackSaveInterface other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IStackCallbackSaveInterface other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::IStore. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IStore : BSScript.IStore_, IEquatable<IStore>
+    public readonly partial record struct IStore : BSScript.IStore_
     {
         private readonly nint address;
 
@@ -3561,23 +2421,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal static IStore? OrNull(nint address) => address != 0 ? new IStore(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IStore left, IStore right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IStore left, IStore right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSStorage"/> it derives from, at the same address.</summary>
         public static implicit operator BSStorage(IStore view) => BSStorage.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(IStore other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IStore other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3589,7 +2434,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::ITypeLinkedCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ITypeLinkedCallback : IAddressable, IEquatable<ITypeLinkedCallback>
+    public readonly partial record struct ITypeLinkedCallback : IAddressable
     {
         private readonly nint address;
 
@@ -3609,25 +2454,10 @@ namespace SkyrimForge.Game.BSScript
         internal static ITypeLinkedCallback FromAddress(nint address) => new ITypeLinkedCallback(address);
 
         internal static ITypeLinkedCallback? OrNull(nint address) => address != 0 ? new ITypeLinkedCallback(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ITypeLinkedCallback left, ITypeLinkedCallback right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ITypeLinkedCallback left, ITypeLinkedCallback right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ITypeLinkedCallback other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ITypeLinkedCallback other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::IVMDebugInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IVMDebugInterface : IAddressable, IEquatable<IVMDebugInterface>
+    public readonly partial record struct IVMDebugInterface : IAddressable
     {
         private readonly nint address;
 
@@ -3647,25 +2477,10 @@ namespace SkyrimForge.Game.BSScript
         internal static IVMDebugInterface FromAddress(nint address) => new IVMDebugInterface(address);
 
         internal static IVMDebugInterface? OrNull(nint address) => address != 0 ? new IVMDebugInterface(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IVMDebugInterface left, IVMDebugInterface right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IVMDebugInterface left, IVMDebugInterface right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IVMDebugInterface other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IVMDebugInterface other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::IVMObjectBindInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IVMObjectBindInterface : IAddressable, IEquatable<IVMObjectBindInterface>
+    public readonly partial record struct IVMObjectBindInterface : IAddressable
     {
         private readonly nint address;
 
@@ -3685,25 +2500,10 @@ namespace SkyrimForge.Game.BSScript
         internal static IVMObjectBindInterface FromAddress(nint address) => new IVMObjectBindInterface(address);
 
         internal static IVMObjectBindInterface? OrNull(nint address) => address != 0 ? new IVMObjectBindInterface(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IVMObjectBindInterface left, IVMObjectBindInterface right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IVMObjectBindInterface left, IVMObjectBindInterface right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IVMObjectBindInterface other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IVMObjectBindInterface other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::IVMSaveLoadInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IVMSaveLoadInterface : IAddressable, IEquatable<IVMSaveLoadInterface>
+    public readonly partial record struct IVMSaveLoadInterface : IAddressable
     {
         private readonly nint address;
 
@@ -3723,25 +2523,10 @@ namespace SkyrimForge.Game.BSScript
         internal static IVMSaveLoadInterface FromAddress(nint address) => new IVMSaveLoadInterface(address);
 
         internal static IVMSaveLoadInterface? OrNull(nint address) => address != 0 ? new IVMSaveLoadInterface(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IVMSaveLoadInterface left, IVMSaveLoadInterface right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IVMSaveLoadInterface left, IVMSaveLoadInterface right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IVMSaveLoadInterface other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IVMSaveLoadInterface other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::IVirtualMachine. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IVirtualMachine : BSScript.IVirtualMachine_, IEquatable<IVirtualMachine>
+    public readonly partial record struct IVirtualMachine : BSScript.IVirtualMachine_
     {
         private readonly nint address;
 
@@ -3761,21 +2546,6 @@ namespace SkyrimForge.Game.BSScript
         internal static IVirtualMachine FromAddress(nint address) => new IVirtualMachine(address);
 
         internal static IVirtualMachine? OrNull(nint address) => address != 0 ? new IVirtualMachine(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IVirtualMachine left, IVirtualMachine right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IVirtualMachine left, IVirtualMachine right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IVirtualMachine other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IVirtualMachine other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -3787,7 +2557,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::LinkerProcessor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct LinkerProcessor : BSScript.IObjectProcessor_, IEquatable<LinkerProcessor>
+    public readonly partial record struct LinkerProcessor : BSScript.IObjectProcessor_
     {
         private readonly nint address;
 
@@ -3808,27 +2578,12 @@ namespace SkyrimForge.Game.BSScript
 
         internal static LinkerProcessor? OrNull(nint address) => address != 0 ? new LinkerProcessor(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(LinkerProcessor left, LinkerProcessor right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(LinkerProcessor left, LinkerProcessor right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IObjectProcessor"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IObjectProcessor(LinkerProcessor view) => BSScript.IObjectProcessor.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(LinkerProcessor other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is LinkerProcessor other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::ObjectBindPolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ObjectBindPolicy : BSScript.IObjectBindPolicy, IEquatable<ObjectBindPolicy>
+    public readonly partial record struct ObjectBindPolicy : BSScript.IObjectBindPolicy
     {
         private readonly nint address;
 
@@ -3848,25 +2603,10 @@ namespace SkyrimForge.Game.BSScript
         internal static ObjectBindPolicy FromAddress(nint address) => new ObjectBindPolicy(address);
 
         internal static ObjectBindPolicy? OrNull(nint address) => address != 0 ? new ObjectBindPolicy(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ObjectBindPolicy left, ObjectBindPolicy right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ObjectBindPolicy left, ObjectBindPolicy right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ObjectBindPolicy other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ObjectBindPolicy other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::ObjectTypeInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ObjectTypeInfo : IBSIntrusiveRefCounted, IEquatable<ObjectTypeInfo>
+    public readonly partial record struct ObjectTypeInfo : IBSIntrusiveRefCounted
     {
         private readonly nint address;
 
@@ -3887,28 +2627,13 @@ namespace SkyrimForge.Game.BSScript
 
         internal static ObjectTypeInfo? OrNull(nint address) => address != 0 ? new ObjectTypeInfo(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ObjectTypeInfo left, ObjectTypeInfo right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ObjectTypeInfo left, ObjectTypeInfo right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
         public static implicit operator BSIntrusiveRefCounted(ObjectTypeInfo view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(ObjectTypeInfo other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ObjectTypeInfo other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::GlobalFuncInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct GlobalFuncInfo : IAddressable, IEquatable<GlobalFuncInfo>
+        public readonly partial record struct GlobalFuncInfo : IAddressable
         {
             private readonly nint address;
 
@@ -3928,27 +2653,12 @@ namespace SkyrimForge.Game.BSScript
             internal static GlobalFuncInfo FromAddress(nint address) => new GlobalFuncInfo(address);
 
             internal static GlobalFuncInfo? OrNull(nint address) => address != 0 ? new GlobalFuncInfo(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(GlobalFuncInfo left, GlobalFuncInfo right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(GlobalFuncInfo left, GlobalFuncInfo right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(GlobalFuncInfo other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is GlobalFuncInfo other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::InitialValueInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct InitialValueInfo : IAddressable, IEquatable<InitialValueInfo>
+        public readonly partial record struct InitialValueInfo : IAddressable
         {
             private readonly nint address;
 
@@ -3968,21 +2678,6 @@ namespace SkyrimForge.Game.BSScript
             internal static InitialValueInfo FromAddress(nint address) => new InitialValueInfo(address);
 
             internal static InitialValueInfo? OrNull(nint address) => address != 0 ? new InitialValueInfo(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(InitialValueInfo left, InitialValueInfo right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(InitialValueInfo left, InitialValueInfo right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(InitialValueInfo other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is InitialValueInfo other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>Mirrors RE::BSScript::ObjectTypeInfo::LinkValidState.</summary>
@@ -3997,7 +2692,7 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::MemberFuncInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct MemberFuncInfo : IAddressable, IEquatable<MemberFuncInfo>
+        public readonly partial record struct MemberFuncInfo : IAddressable
         {
             private readonly nint address;
 
@@ -4017,27 +2712,12 @@ namespace SkyrimForge.Game.BSScript
             internal static MemberFuncInfo FromAddress(nint address) => new MemberFuncInfo(address);
 
             internal static MemberFuncInfo? OrNull(nint address) => address != 0 ? new MemberFuncInfo(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(MemberFuncInfo left, MemberFuncInfo right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(MemberFuncInfo left, MemberFuncInfo right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(MemberFuncInfo other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is MemberFuncInfo other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::NamedStateInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct NamedStateInfo : IAddressable, IEquatable<NamedStateInfo>
+        public readonly partial record struct NamedStateInfo : IAddressable
         {
             private readonly nint address;
 
@@ -4058,26 +2738,11 @@ namespace SkyrimForge.Game.BSScript
 
             internal static NamedStateInfo? OrNull(nint address) => address != 0 ? new NamedStateInfo(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(NamedStateInfo left, NamedStateInfo right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(NamedStateInfo left, NamedStateInfo right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(NamedStateInfo other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is NamedStateInfo other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
-
             /// <summary>
             /// A view over RE::BSScript::ObjectTypeInfo::NamedStateInfo::Func. It stores only the address, so it is valid until the game frees the object.
             /// Its members are extensions.
             /// </summary>
-            public readonly partial struct Func : IAddressable, IEquatable<Func>
+            public readonly partial record struct Func : IAddressable
             {
                 private readonly nint address;
 
@@ -4097,21 +2762,6 @@ namespace SkyrimForge.Game.BSScript
                 internal static Func FromAddress(nint address) => new Func(address);
 
                 internal static Func? OrNull(nint address) => address != 0 ? new Func(address) : null;
-
-                /// <summary>Whether both views are over one address.</summary>
-                public static bool operator ==(Func left, Func right) => left.address == right.address;
-
-                /// <summary>Whether the views are over different addresses.</summary>
-                public static bool operator !=(Func left, Func right) => left.address != right.address;
-
-                /// <inheritdoc/>
-                public bool Equals(Func other) => address == other.address;
-
-                /// <inheritdoc/>
-                public override bool Equals(object? obj) => obj is Func other && address == other.address;
-
-                /// <inheritdoc/>
-                public override int GetHashCode() => address.GetHashCode();
             }
 
         }
@@ -4119,7 +2769,7 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::PropertyInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct PropertyInfo : IAddressable, IEquatable<PropertyInfo>
+        public readonly partial record struct PropertyInfo : IAddressable
         {
             private readonly nint address;
 
@@ -4139,28 +2789,13 @@ namespace SkyrimForge.Game.BSScript
             internal static PropertyInfo FromAddress(nint address) => new PropertyInfo(address);
 
             internal static PropertyInfo? OrNull(nint address) => address != 0 ? new PropertyInfo(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(PropertyInfo left, PropertyInfo right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(PropertyInfo left, PropertyInfo right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(PropertyInfo other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is PropertyInfo other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::UnlinkedNativeFunction. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct UnlinkedNativeFunction : IAddressable, IEquatable<UnlinkedNativeFunction>
+        public readonly partial record struct UnlinkedNativeFunction : IAddressable
         {
             private readonly nint address;
 
@@ -4180,27 +2815,12 @@ namespace SkyrimForge.Game.BSScript
             internal static UnlinkedNativeFunction FromAddress(nint address) => new UnlinkedNativeFunction(address);
 
             internal static UnlinkedNativeFunction? OrNull(nint address) => address != 0 ? new UnlinkedNativeFunction(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(UnlinkedNativeFunction left, UnlinkedNativeFunction right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(UnlinkedNativeFunction left, UnlinkedNativeFunction right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(UnlinkedNativeFunction other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is UnlinkedNativeFunction other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::UserFlagInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct UserFlagInfo : IAddressable, IEquatable<UserFlagInfo>
+        public readonly partial record struct UserFlagInfo : IAddressable
         {
             private readonly nint address;
 
@@ -4220,27 +2840,12 @@ namespace SkyrimForge.Game.BSScript
             internal static UserFlagInfo FromAddress(nint address) => new UserFlagInfo(address);
 
             internal static UserFlagInfo? OrNull(nint address) => address != 0 ? new UserFlagInfo(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(UserFlagInfo left, UserFlagInfo right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(UserFlagInfo left, UserFlagInfo right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(UserFlagInfo other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is UserFlagInfo other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::BSScript::ObjectTypeInfo::VariableInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct VariableInfo : IAddressable, IEquatable<VariableInfo>
+        public readonly partial record struct VariableInfo : IAddressable
         {
             private readonly nint address;
 
@@ -4260,27 +2865,12 @@ namespace SkyrimForge.Game.BSScript
             internal static VariableInfo FromAddress(nint address) => new VariableInfo(address);
 
             internal static VariableInfo? OrNull(nint address) => address != 0 ? new VariableInfo(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(VariableInfo left, VariableInfo right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(VariableInfo left, VariableInfo right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(VariableInfo other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is VariableInfo other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
 
     /// <summary>A view over RE::BSScript::Object. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Object_ : IAddressable, IEquatable<Object_>
+    public readonly partial record struct Object_ : IAddressable
     {
         private readonly nint address;
 
@@ -4300,25 +2890,10 @@ namespace SkyrimForge.Game.BSScript
         internal static Object_ FromAddress(nint address) => new Object_(address);
 
         internal static Object_? OrNull(nint address) => address != 0 ? new Object_(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Object_ left, Object_ right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Object_ left, Object_ right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Object_ other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Object_ other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::PropertyTypeInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct PropertyTypeInfo : IAddressable, IEquatable<PropertyTypeInfo>
+    public readonly partial record struct PropertyTypeInfo : IAddressable
     {
         private readonly nint address;
 
@@ -4338,25 +2913,10 @@ namespace SkyrimForge.Game.BSScript
         internal static PropertyTypeInfo FromAddress(nint address) => new PropertyTypeInfo(address);
 
         internal static PropertyTypeInfo? OrNull(nint address) => address != 0 ? new PropertyTypeInfo(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(PropertyTypeInfo left, PropertyTypeInfo right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(PropertyTypeInfo left, PropertyTypeInfo right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(PropertyTypeInfo other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is PropertyTypeInfo other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::ReadableStringTable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ReadableStringTable : IAddressable, IEquatable<ReadableStringTable>
+    public readonly partial record struct ReadableStringTable : IAddressable
     {
         private readonly nint address;
 
@@ -4377,25 +2937,10 @@ namespace SkyrimForge.Game.BSScript
 
         internal static ReadableStringTable? OrNull(nint address) => address != 0 ? new ReadableStringTable(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ReadableStringTable left, ReadableStringTable right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ReadableStringTable left, ReadableStringTable right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ReadableStringTable other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ReadableStringTable other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>
         /// A view over RE::BSScript::ReadableStringTable::StringEntry. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct StringEntry : IAddressable, IEquatable<StringEntry>
+        public readonly partial record struct StringEntry : IAddressable
         {
             private readonly nint address;
 
@@ -4415,21 +2960,6 @@ namespace SkyrimForge.Game.BSScript
             internal static StringEntry FromAddress(nint address) => new StringEntry(address);
 
             internal static StringEntry? OrNull(nint address) => address != 0 ? new StringEntry(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(StringEntry left, StringEntry right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(StringEntry left, StringEntry right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(StringEntry other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is StringEntry other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -4437,7 +2967,7 @@ namespace SkyrimForge.Game.BSScript
     /// <summary>
     /// A view over RE::BSScript::SimpleAllocMemoryPagePolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct SimpleAllocMemoryPagePolicy : BSScript.IMemoryPagePolicy_, IEquatable<SimpleAllocMemoryPagePolicy>
+    public readonly partial record struct SimpleAllocMemoryPagePolicy : BSScript.IMemoryPagePolicy_
     {
         private readonly nint address;
 
@@ -4458,27 +2988,12 @@ namespace SkyrimForge.Game.BSScript
 
         internal static SimpleAllocMemoryPagePolicy? OrNull(nint address) => address != 0 ? new SimpleAllocMemoryPagePolicy(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(SimpleAllocMemoryPagePolicy left, SimpleAllocMemoryPagePolicy right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(SimpleAllocMemoryPagePolicy left, SimpleAllocMemoryPagePolicy right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IMemoryPagePolicy"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IMemoryPagePolicy(SimpleAllocMemoryPagePolicy view) => BSScript.IMemoryPagePolicy.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(SimpleAllocMemoryPagePolicy other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is SimpleAllocMemoryPagePolicy other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::Stack. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Stack : IBSIntrusiveRefCounted, IEquatable<Stack>
+    public readonly partial record struct Stack : IBSIntrusiveRefCounted
     {
         private readonly nint address;
 
@@ -4499,23 +3014,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal static Stack? OrNull(nint address) => address != 0 ? new Stack(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Stack left, Stack right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Stack left, Stack right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSIntrusiveRefCounted"/> it derives from, at the same address.</summary>
         public static implicit operator BSIntrusiveRefCounted(Stack view) => BSIntrusiveRefCounted.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Stack other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Stack other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>Mirrors RE::BSScript::Stack::FreezeState.</summary>
         public enum FreezeState : int
@@ -4528,7 +3028,7 @@ namespace SkyrimForge.Game.BSScript
         /// <summary>
         /// A view over RE::BSScript::Stack::MemoryPageData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct MemoryPageData : IAddressable, IEquatable<MemoryPageData>
+        public readonly partial record struct MemoryPageData : IAddressable
         {
             private readonly nint address;
 
@@ -4548,21 +3048,6 @@ namespace SkyrimForge.Game.BSScript
             internal static MemoryPageData FromAddress(nint address) => new MemoryPageData(address);
 
             internal static MemoryPageData? OrNull(nint address) => address != 0 ? new MemoryPageData(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(MemoryPageData left, MemoryPageData right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(MemoryPageData left, MemoryPageData right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(MemoryPageData other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is MemoryPageData other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>Mirrors RE::BSScript::Stack::StackType.</summary>
@@ -4590,7 +3075,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::StackFrame. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct StackFrame : IAddressable, IEquatable<StackFrame>
+    public readonly partial record struct StackFrame : IAddressable
     {
         private readonly nint address;
 
@@ -4610,25 +3095,10 @@ namespace SkyrimForge.Game.BSScript
         internal static StackFrame FromAddress(nint address) => new StackFrame(address);
 
         internal static StackFrame? OrNull(nint address) => address != 0 ? new StackFrame(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(StackFrame left, StackFrame right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(StackFrame left, StackFrame right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(StackFrame other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is StackFrame other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::StringChunk. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct StringChunk : IAddressable, IEquatable<StringChunk>
+    public readonly partial record struct StringChunk : IAddressable
     {
         private readonly nint address;
 
@@ -4648,21 +3118,6 @@ namespace SkyrimForge.Game.BSScript
         internal static StringChunk FromAddress(nint address) => new StringChunk(address);
 
         internal static StringChunk? OrNull(nint address) => address != 0 ? new StringChunk(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(StringChunk left, StringChunk right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(StringChunk left, StringChunk right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(StringChunk other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is StringChunk other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>Mirrors RE::BSScript::StringIndexSize.</summary>
@@ -4673,7 +3128,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::TypeInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct TypeInfo : IAddressable, IEquatable<TypeInfo>
+    public readonly partial record struct TypeInfo : IAddressable
     {
         private readonly nint address;
 
@@ -4693,21 +3148,6 @@ namespace SkyrimForge.Game.BSScript
         internal static TypeInfo FromAddress(nint address) => new TypeInfo(address);
 
         internal static TypeInfo? OrNull(nint address) => address != 0 ? new TypeInfo(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(TypeInfo left, TypeInfo right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(TypeInfo left, TypeInfo right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(TypeInfo other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is TypeInfo other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>Mirrors RE::BSScript::TypeInfo::RawType.</summary>
         public enum RawType : ulong
@@ -4730,7 +3170,7 @@ namespace SkyrimForge.Game.BSScript
     }
 
     /// <summary>A view over RE::BSScript::Variable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Variable : IAddressable, IEquatable<Variable>
+    public readonly partial record struct Variable : IAddressable
     {
         private readonly nint address;
 
@@ -4750,25 +3190,10 @@ namespace SkyrimForge.Game.BSScript
         internal static Variable FromAddress(nint address) => new Variable(address);
 
         internal static Variable? OrNull(nint address) => address != 0 ? new Variable(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Variable left, Variable right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Variable left, Variable right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Variable other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Variable other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::WritableStringArray. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct WritableStringArray : IAddressable, IEquatable<WritableStringArray>
+    public readonly partial record struct WritableStringArray : IAddressable
     {
         private readonly nint address;
 
@@ -4788,25 +3213,10 @@ namespace SkyrimForge.Game.BSScript
         internal static WritableStringArray FromAddress(nint address) => new WritableStringArray(address);
 
         internal static WritableStringArray? OrNull(nint address) => address != 0 ? new WritableStringArray(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(WritableStringArray left, WritableStringArray right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(WritableStringArray left, WritableStringArray right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(WritableStringArray other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is WritableStringArray other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::WritableStringTable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct WritableStringTable : IAddressable, IEquatable<WritableStringTable>
+    public readonly partial record struct WritableStringTable : IAddressable
     {
         private readonly nint address;
 
@@ -4826,25 +3236,10 @@ namespace SkyrimForge.Game.BSScript
         internal static WritableStringTable FromAddress(nint address) => new WritableStringTable(address);
 
         internal static WritableStringTable? OrNull(nint address) => address != 0 ? new WritableStringTable(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(WritableStringTable left, WritableStringTable right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(WritableStringTable left, WritableStringTable right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(WritableStringTable other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is WritableStringTable other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::ZeroFunctionArguments. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ZeroFunctionArguments : BSScript.IFunctionArguments_, IEquatable<ZeroFunctionArguments>
+    public readonly partial record struct ZeroFunctionArguments : BSScript.IFunctionArguments_
     {
         private readonly nint address;
 
@@ -4865,23 +3260,8 @@ namespace SkyrimForge.Game.BSScript
 
         internal static ZeroFunctionArguments? OrNull(nint address) => address != 0 ? new ZeroFunctionArguments(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ZeroFunctionArguments left, ZeroFunctionArguments right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ZeroFunctionArguments left, ZeroFunctionArguments right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IFunctionArguments"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IFunctionArguments(ZeroFunctionArguments view) => BSScript.IFunctionArguments.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(ZeroFunctionArguments other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ZeroFunctionArguments other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -4889,7 +3269,7 @@ namespace SkyrimForge.Game.BSScript
 namespace SkyrimForge.Game.BSScript.ByteCode
 {
     /// <summary>A view over RE::BSScript::ByteCode::Argument. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Argument : IAddressable, IEquatable<Argument>
+    public readonly partial record struct Argument : IAddressable
     {
         private readonly nint address;
 
@@ -4910,21 +3290,6 @@ namespace SkyrimForge.Game.BSScript.ByteCode
 
         internal static Argument? OrNull(nint address) => address != 0 ? new Argument(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Argument left, Argument right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Argument left, Argument right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Argument other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Argument other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>Mirrors RE::BSScript::ByteCode::Argument::Type.</summary>
         public enum Type : uint
         {
@@ -4942,7 +3307,7 @@ namespace SkyrimForge.Game.BSScript.ByteCode
         /// A view over RE::BSScript::ByteCode::Argument::Value. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// It is a union: one member is live at a time, and its owner states which.
         /// </summary>
-        public readonly partial struct Value : IAddressable, IEquatable<Value>
+        public readonly partial record struct Value : IAddressable
         {
             private readonly nint address;
 
@@ -4962,21 +3327,6 @@ namespace SkyrimForge.Game.BSScript.ByteCode
             internal static Value FromAddress(nint address) => new Value(address);
 
             internal static Value? OrNull(nint address) => address != 0 ? new Value(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(Value left, Value right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(Value left, Value right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(Value other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is Value other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -4984,7 +3334,7 @@ namespace SkyrimForge.Game.BSScript.ByteCode
     /// <summary>
     /// A view over RE::BSScript::ByteCode::PackedInstructionStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct PackedInstructionStream : IAddressable, IEquatable<PackedInstructionStream>
+    public readonly partial record struct PackedInstructionStream : IAddressable
     {
         private readonly nint address;
 
@@ -5004,21 +3354,6 @@ namespace SkyrimForge.Game.BSScript.ByteCode
         internal static PackedInstructionStream FromAddress(nint address) => new PackedInstructionStream(address);
 
         internal static PackedInstructionStream? OrNull(nint address) => address != 0 ? new PackedInstructionStream(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(PackedInstructionStream left, PackedInstructionStream right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(PackedInstructionStream left, PackedInstructionStream right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(PackedInstructionStream other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is PackedInstructionStream other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -5028,7 +3363,7 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// <summary>
     /// A view over RE::BSScript::Internal::AttachedScript. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct AttachedScript : IAddressable, IEquatable<AttachedScript>
+    public readonly partial record struct AttachedScript : IAddressable
     {
         private readonly nint address;
 
@@ -5048,25 +3383,10 @@ namespace SkyrimForge.Game.BSScript.Internal
         internal static AttachedScript FromAddress(nint address) => new AttachedScript(address);
 
         internal static AttachedScript? OrNull(nint address) => address != 0 ? new AttachedScript(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(AttachedScript left, AttachedScript right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(AttachedScript left, AttachedScript right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(AttachedScript other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is AttachedScript other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::Internal::CodeTasklet. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct CodeTasklet : BSScript.Internal.IFuncCallQuery_, IEquatable<CodeTasklet>
+    public readonly partial record struct CodeTasklet : BSScript.Internal.IFuncCallQuery_
     {
         private readonly nint address;
 
@@ -5087,23 +3407,8 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         internal static CodeTasklet? OrNull(nint address) => address != 0 ? new CodeTasklet(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CodeTasklet left, CodeTasklet right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CodeTasklet left, CodeTasklet right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.Internal.IFuncCallQuery"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.Internal.IFuncCallQuery(CodeTasklet view) => BSScript.Internal.IFuncCallQuery.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(CodeTasklet other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CodeTasklet other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>Mirrors RE::BSScript::Internal::CodeTasklet::ResumeReason.</summary>
         public enum ResumeReason : int
@@ -5121,7 +3426,7 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// <summary>
     /// A view over RE::BSScript::Internal::FunctionMessage. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct FunctionMessage : IAddressable, IEquatable<FunctionMessage>
+    public readonly partial record struct FunctionMessage : IAddressable
     {
         private readonly nint address;
 
@@ -5142,21 +3447,6 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         internal static FunctionMessage? OrNull(nint address) => address != 0 ? new FunctionMessage(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(FunctionMessage left, FunctionMessage right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(FunctionMessage left, FunctionMessage right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(FunctionMessage other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is FunctionMessage other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>Mirrors RE::BSScript::Internal::FunctionMessage::Type.</summary>
         public enum Type : int
         {
@@ -5170,7 +3460,7 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// <summary>
     /// A view over RE::BSScript::Internal::IFuncCallQuery. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct IFuncCallQuery : BSScript.Internal.IFuncCallQuery_, IEquatable<IFuncCallQuery>
+    public readonly partial record struct IFuncCallQuery : BSScript.Internal.IFuncCallQuery_
     {
         private readonly nint address;
 
@@ -5190,21 +3480,6 @@ namespace SkyrimForge.Game.BSScript.Internal
         internal static IFuncCallQuery FromAddress(nint address) => new IFuncCallQuery(address);
 
         internal static IFuncCallQuery? OrNull(nint address) => address != 0 ? new IFuncCallQuery(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IFuncCallQuery left, IFuncCallQuery right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IFuncCallQuery left, IFuncCallQuery right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IFuncCallQuery other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IFuncCallQuery other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>Mirrors RE::BSScript::Internal::IFuncCallQuery::CallType.</summary>
         public enum CallType : int
@@ -5228,7 +3503,7 @@ namespace SkyrimForge.Game.BSScript.Internal
     /// <summary>
     /// A view over RE::BSScript::Internal::RawFuncCallQuery. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct RawFuncCallQuery : BSScript.Internal.IFuncCallQuery_, IEquatable<RawFuncCallQuery>
+    public readonly partial record struct RawFuncCallQuery : BSScript.Internal.IFuncCallQuery_
     {
         private readonly nint address;
 
@@ -5249,29 +3524,14 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         internal static RawFuncCallQuery? OrNull(nint address) => address != 0 ? new RawFuncCallQuery(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(RawFuncCallQuery left, RawFuncCallQuery right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(RawFuncCallQuery left, RawFuncCallQuery right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.Internal.IFuncCallQuery"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.Internal.IFuncCallQuery(RawFuncCallQuery view) => BSScript.Internal.IFuncCallQuery.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(RawFuncCallQuery other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is RawFuncCallQuery other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSScript::Internal::ScriptFunction. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct ScriptFunction : BSScript.IFunction_, IEquatable<ScriptFunction>
+    public readonly partial record struct ScriptFunction : BSScript.IFunction_
     {
         private readonly nint address;
 
@@ -5292,29 +3552,14 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         internal static ScriptFunction? OrNull(nint address) => address != 0 ? new ScriptFunction(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ScriptFunction left, ScriptFunction right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ScriptFunction left, ScriptFunction right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IFunction"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IFunction(ScriptFunction view) => BSScript.IFunction.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(ScriptFunction other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ScriptFunction other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSScript::Internal::SuspendedStack. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct SuspendedStack : IAddressable, IEquatable<SuspendedStack>
+    public readonly partial record struct SuspendedStack : IAddressable
     {
         private readonly nint address;
 
@@ -5334,25 +3579,10 @@ namespace SkyrimForge.Game.BSScript.Internal
         internal static SuspendedStack FromAddress(nint address) => new SuspendedStack(address);
 
         internal static SuspendedStack? OrNull(nint address) => address != 0 ? new SuspendedStack(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(SuspendedStack left, SuspendedStack right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(SuspendedStack left, SuspendedStack right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(SuspendedStack other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is SuspendedStack other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::Internal::VDescTable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct VDescTable : IAddressable, IEquatable<VDescTable>
+    public readonly partial record struct VDescTable : IAddressable
     {
         private readonly nint address;
 
@@ -5372,27 +3602,12 @@ namespace SkyrimForge.Game.BSScript.Internal
         internal static VDescTable FromAddress(nint address) => new VDescTable(address);
 
         internal static VDescTable? OrNull(nint address) => address != 0 ? new VDescTable(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(VDescTable left, VDescTable right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(VDescTable left, VDescTable right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(VDescTable other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is VDescTable other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSScript::Internal::VirtualMachine. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct VirtualMachine : BSScript.IVirtualMachine_, IEquatable<VirtualMachine>
+    public readonly partial record struct VirtualMachine : BSScript.IVirtualMachine_
     {
         private readonly nint address;
 
@@ -5413,23 +3628,8 @@ namespace SkyrimForge.Game.BSScript.Internal
 
         internal static VirtualMachine? OrNull(nint address) => address != 0 ? new VirtualMachine(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(VirtualMachine left, VirtualMachine right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(VirtualMachine left, VirtualMachine right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IVirtualMachine"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IVirtualMachine(VirtualMachine view) => BSScript.IVirtualMachine.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(VirtualMachine other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is VirtualMachine other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>Mirrors RE::BSScript::Internal::VirtualMachine::FreezeState.</summary>
         public enum FreezeState : int
@@ -5443,7 +3643,7 @@ namespace SkyrimForge.Game.BSScript.Internal
         /// A view over RE::BSScript::Internal::VirtualMachine::QueuedUnbindRefs. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct QueuedUnbindRefs : IAddressable, IEquatable<QueuedUnbindRefs>
+        public readonly partial record struct QueuedUnbindRefs : IAddressable
         {
             private readonly nint address;
 
@@ -5463,21 +3663,6 @@ namespace SkyrimForge.Game.BSScript.Internal
             internal static QueuedUnbindRefs FromAddress(nint address) => new QueuedUnbindRefs(address);
 
             internal static QueuedUnbindRefs? OrNull(nint address) => address != 0 ? new QueuedUnbindRefs(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(QueuedUnbindRefs left, QueuedUnbindRefs right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(QueuedUnbindRefs left, QueuedUnbindRefs right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(QueuedUnbindRefs other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is QueuedUnbindRefs other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -5489,7 +3674,7 @@ namespace SkyrimForge.Game.BSScript.NF_util
     /// <summary>
     /// A view over RE::BSScript::NF_util::NativeFunctionBase. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct NativeFunctionBase : BSScript.IFunction_, IEquatable<NativeFunctionBase>
+    public readonly partial record struct NativeFunctionBase : BSScript.IFunction_
     {
         private readonly nint address;
 
@@ -5510,23 +3695,8 @@ namespace SkyrimForge.Game.BSScript.NF_util
 
         internal static NativeFunctionBase? OrNull(nint address) => address != 0 ? new NativeFunctionBase(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(NativeFunctionBase left, NativeFunctionBase right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(NativeFunctionBase left, NativeFunctionBase right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IFunction"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IFunction(NativeFunctionBase view) => BSScript.IFunction.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(NativeFunctionBase other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is NativeFunctionBase other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -5536,7 +3706,7 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
     /// <summary>
     /// A view over RE::BSScript::UnlinkedTypes::Function. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct Function : IAddressable, IEquatable<Function>
+    public readonly partial record struct Function : IAddressable
     {
         private readonly nint address;
 
@@ -5556,27 +3726,12 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
         internal static Function FromAddress(nint address) => new Function(address);
 
         internal static Function? OrNull(nint address) => address != 0 ? new Function(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Function left, Function right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Function left, Function right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Function other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Function other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSScript::UnlinkedTypes::FunctionDebugInfo. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct FunctionDebugInfo : IAddressable, IEquatable<FunctionDebugInfo>
+    public readonly partial record struct FunctionDebugInfo : IAddressable
     {
         private readonly nint address;
 
@@ -5596,27 +3751,12 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
         internal static FunctionDebugInfo FromAddress(nint address) => new FunctionDebugInfo(address);
 
         internal static FunctionDebugInfo? OrNull(nint address) => address != 0 ? new FunctionDebugInfo(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(FunctionDebugInfo left, FunctionDebugInfo right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(FunctionDebugInfo left, FunctionDebugInfo right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(FunctionDebugInfo other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is FunctionDebugInfo other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSScript::UnlinkedTypes::InstructionStream. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct InstructionStream : IAddressable, IEquatable<InstructionStream>
+    public readonly partial record struct InstructionStream : IAddressable
     {
         private readonly nint address;
 
@@ -5636,25 +3776,10 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
         internal static InstructionStream FromAddress(nint address) => new InstructionStream(address);
 
         internal static InstructionStream? OrNull(nint address) => address != 0 ? new InstructionStream(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(InstructionStream left, InstructionStream right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(InstructionStream left, InstructionStream right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(InstructionStream other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is InstructionStream other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::BSScript::UnlinkedTypes::Object. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Object_ : IAddressable, IEquatable<Object_>
+    public readonly partial record struct Object_ : IAddressable
     {
         private readonly nint address;
 
@@ -5674,27 +3799,12 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
         internal static Object_ FromAddress(nint address) => new Object_(address);
 
         internal static Object_? OrNull(nint address) => address != 0 ? new Object_(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Object_ left, Object_ right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Object_ left, Object_ right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Object_ other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Object_ other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSScript::UnlinkedTypes::Property. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct Property : IAddressable, IEquatable<Property>
+    public readonly partial record struct Property : IAddressable
     {
         private readonly nint address;
 
@@ -5714,21 +3824,6 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
         internal static Property FromAddress(nint address) => new Property(address);
 
         internal static Property? OrNull(nint address) => address != 0 ? new Property(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Property left, Property right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Property left, Property right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Property other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Property other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -5738,7 +3833,7 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
     /// <summary>
     /// A view over RE::BSSmallBlockAllocatorUtil::BlockPage. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct BlockPage : IAddressable, IEquatable<BlockPage>
+    public readonly partial record struct BlockPage : IAddressable
     {
         private readonly nint address;
 
@@ -5758,27 +3853,12 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
         internal static BlockPage FromAddress(nint address) => new BlockPage(address);
 
         internal static BlockPage? OrNull(nint address) => address != 0 ? new BlockPage(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(BlockPage left, BlockPage right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(BlockPage left, BlockPage right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(BlockPage other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is BlockPage other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::BSSmallBlockAllocatorUtil::FreeBlock. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct FreeBlock : IAddressable, IEquatable<FreeBlock>
+    public readonly partial record struct FreeBlock : IAddressable
     {
         private readonly nint address;
 
@@ -5798,21 +3878,6 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
         internal static FreeBlock FromAddress(nint address) => new FreeBlock(address);
 
         internal static FreeBlock? OrNull(nint address) => address != 0 ? new FreeBlock(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(FreeBlock left, FreeBlock right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(FreeBlock left, FreeBlock right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(FreeBlock other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is FreeBlock other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -5824,7 +3889,7 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
     }
 
     /// <summary>A view over RE::BSSmallBlockAllocatorUtil::Pool. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Pool : BSSmallBlockAllocatorUtil.IPool, IEquatable<Pool>
+    public readonly partial record struct Pool : BSSmallBlockAllocatorUtil.IPool
     {
         private readonly nint address;
 
@@ -5844,21 +3909,6 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
         internal static Pool FromAddress(nint address) => new Pool(address);
 
         internal static Pool? OrNull(nint address) => address != 0 ? new Pool(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Pool left, Pool right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Pool left, Pool right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(Pool other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Pool other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -5896,7 +3946,7 @@ namespace SkyrimForge.Game.ColorUtil
 namespace SkyrimForge.Game.CompactingStore
 {
     /// <summary>A view over RE::CompactingStore::BlockHeader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct BlockHeader : IAddressable, IEquatable<BlockHeader>
+    public readonly partial record struct BlockHeader : IAddressable
     {
         private readonly nint address;
 
@@ -5916,25 +3966,10 @@ namespace SkyrimForge.Game.CompactingStore
         internal static BlockHeader FromAddress(nint address) => new BlockHeader(address);
 
         internal static BlockHeader? OrNull(nint address) => address != 0 ? new BlockHeader(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(BlockHeader left, BlockHeader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(BlockHeader left, BlockHeader right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(BlockHeader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is BlockHeader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::CompactingStore::FreeBlock. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct FreeBlock : IAddressable, IEquatable<FreeBlock>
+    public readonly partial record struct FreeBlock : IAddressable
     {
         private readonly nint address;
 
@@ -5954,25 +3989,10 @@ namespace SkyrimForge.Game.CompactingStore
         internal static FreeBlock FromAddress(nint address) => new FreeBlock(address);
 
         internal static FreeBlock? OrNull(nint address) => address != 0 ? new FreeBlock(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(FreeBlock left, FreeBlock right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(FreeBlock left, FreeBlock right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(FreeBlock other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is FreeBlock other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::CompactingStore::Store. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Store : IMemoryStoreBase_, IEquatable<Store>
+    public readonly partial record struct Store : IMemoryStoreBase_
     {
         private readonly nint address;
 
@@ -5993,27 +4013,12 @@ namespace SkyrimForge.Game.CompactingStore
 
         internal static Store? OrNull(nint address) => address != 0 ? new Store(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Store left, Store right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Store left, Store right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="IMemoryStoreBase"/> it derives from, at the same address.</summary>
         public static implicit operator IMemoryStoreBase(Store view) => IMemoryStoreBase.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Store other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Store other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::CompactingStore::StoreBlock. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct StoreBlock : IAddressable, IEquatable<StoreBlock>
+    public readonly partial record struct StoreBlock : IAddressable
     {
         private readonly nint address;
 
@@ -6033,21 +4038,6 @@ namespace SkyrimForge.Game.CompactingStore
         internal static StoreBlock FromAddress(nint address) => new StoreBlock(address);
 
         internal static StoreBlock? OrNull(nint address) => address != 0 ? new StoreBlock(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(StoreBlock left, StoreBlock right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(StoreBlock left, StoreBlock right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(StoreBlock other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is StoreBlock other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -6055,7 +4045,7 @@ namespace SkyrimForge.Game.CompactingStore
 namespace SkyrimForge.Game.CraftingSubMenus
 {
     /// <summary>A view over RE::CraftingSubMenus::AlchemyMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct AlchemyMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<AlchemyMenu>
+    public readonly partial record struct AlchemyMenu : CraftingSubMenus.ICraftingSubMenu
     {
         private readonly nint address;
 
@@ -6076,32 +4066,17 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
         internal static AlchemyMenu? OrNull(nint address) => address != 0 ? new AlchemyMenu(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(AlchemyMenu left, AlchemyMenu right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(AlchemyMenu left, AlchemyMenu right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.CraftingSubMenu"/> it derives from, at the same address.</summary>
         public static implicit operator CraftingSubMenus.CraftingSubMenu(AlchemyMenu view) => CraftingSubMenus.CraftingSubMenu.FromAddress(view.address);
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
         public static implicit operator FxDelegateHandler(AlchemyMenu view) => FxDelegateHandler.FromAddress(view.address);
 
-        /// <inheritdoc/>
-        public bool Equals(AlchemyMenu other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is AlchemyMenu other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>
         /// A view over RE::CraftingSubMenus::AlchemyMenu::CraftItemCallback. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct CraftItemCallback : IMessageBoxCallback_, IEquatable<CraftItemCallback>
+        public readonly partial record struct CraftItemCallback : IMessageBoxCallback_
         {
             private readonly nint address;
 
@@ -6122,30 +4097,15 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static CraftItemCallback? OrNull(nint address) => address != 0 ? new CraftItemCallback(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(CraftItemCallback left, CraftItemCallback right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(CraftItemCallback left, CraftItemCallback right) => left.address != right.address;
-
             /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
             public static implicit operator IMessageBoxCallback(CraftItemCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(CraftItemCallback other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is CraftItemCallback other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::AlchemyMenu::MenuIngredientEntry. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct MenuIngredientEntry : IAddressable, IEquatable<MenuIngredientEntry>
+        public readonly partial record struct MenuIngredientEntry : IAddressable
         {
             private readonly nint address;
 
@@ -6165,28 +4125,13 @@ namespace SkyrimForge.Game.CraftingSubMenus
             internal static MenuIngredientEntry FromAddress(nint address) => new MenuIngredientEntry(address);
 
             internal static MenuIngredientEntry? OrNull(nint address) => address != 0 ? new MenuIngredientEntry(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(MenuIngredientEntry left, MenuIngredientEntry right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(MenuIngredientEntry left, MenuIngredientEntry right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(MenuIngredientEntry other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is MenuIngredientEntry other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::AlchemyMenu::PotionCreationData. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct PotionCreationData : IAddressable, IEquatable<PotionCreationData>
+        public readonly partial record struct PotionCreationData : IAddressable
         {
             private readonly nint address;
 
@@ -6206,27 +4151,12 @@ namespace SkyrimForge.Game.CraftingSubMenus
             internal static PotionCreationData FromAddress(nint address) => new PotionCreationData(address);
 
             internal static PotionCreationData? OrNull(nint address) => address != 0 ? new PotionCreationData(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(PotionCreationData left, PotionCreationData right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(PotionCreationData left, PotionCreationData right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(PotionCreationData other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is PotionCreationData other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::AlchemyMenu::QuitMenuCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct QuitMenuCallback : IMessageBoxCallback_, IEquatable<QuitMenuCallback>
+        public readonly partial record struct QuitMenuCallback : IMessageBoxCallback_
         {
             private readonly nint address;
 
@@ -6247,29 +4177,14 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static QuitMenuCallback? OrNull(nint address) => address != 0 ? new QuitMenuCallback(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(QuitMenuCallback left, QuitMenuCallback right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(QuitMenuCallback left, QuitMenuCallback right) => left.address != right.address;
-
             /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
             public static implicit operator IMessageBoxCallback(QuitMenuCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(QuitMenuCallback other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is QuitMenuCallback other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::AlchemyMenu::UsableEffectMap. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct UsableEffectMap : IAddressable, IEquatable<UsableEffectMap>
+        public readonly partial record struct UsableEffectMap : IAddressable
         {
             private readonly nint address;
 
@@ -6289,21 +4204,6 @@ namespace SkyrimForge.Game.CraftingSubMenus
             internal static UsableEffectMap FromAddress(nint address) => new UsableEffectMap(address);
 
             internal static UsableEffectMap? OrNull(nint address) => address != 0 ? new UsableEffectMap(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(UsableEffectMap left, UsableEffectMap right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(UsableEffectMap left, UsableEffectMap right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(UsableEffectMap other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is UsableEffectMap other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -6311,7 +4211,7 @@ namespace SkyrimForge.Game.CraftingSubMenus
     /// <summary>
     /// A view over RE::CraftingSubMenus::ConstructibleObjectMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct ConstructibleObjectMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<ConstructibleObjectMenu>
+    public readonly partial record struct ConstructibleObjectMenu : CraftingSubMenus.ICraftingSubMenu
     {
         private readonly nint address;
 
@@ -6332,32 +4232,17 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
         internal static ConstructibleObjectMenu? OrNull(nint address) => address != 0 ? new ConstructibleObjectMenu(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ConstructibleObjectMenu left, ConstructibleObjectMenu right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ConstructibleObjectMenu left, ConstructibleObjectMenu right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.CraftingSubMenu"/> it derives from, at the same address.</summary>
         public static implicit operator CraftingSubMenus.CraftingSubMenu(ConstructibleObjectMenu view) => CraftingSubMenus.CraftingSubMenu.FromAddress(view.address);
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
         public static implicit operator FxDelegateHandler(ConstructibleObjectMenu view) => FxDelegateHandler.FromAddress(view.address);
 
-        /// <inheritdoc/>
-        public bool Equals(ConstructibleObjectMenu other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ConstructibleObjectMenu other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>
         /// A view over RE::CraftingSubMenus::ConstructibleObjectMenu::CreationConfirmCallback. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct CreationConfirmCallback : IMessageBoxCallback_, IEquatable<CreationConfirmCallback>
+        public readonly partial record struct CreationConfirmCallback : IMessageBoxCallback_
         {
             private readonly nint address;
 
@@ -6378,23 +4263,8 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static CreationConfirmCallback? OrNull(nint address) => address != 0 ? new CreationConfirmCallback(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(CreationConfirmCallback left, CreationConfirmCallback right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(CreationConfirmCallback left, CreationConfirmCallback right) => left.address != right.address;
-
             /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
             public static implicit operator IMessageBoxCallback(CreationConfirmCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(CreationConfirmCallback other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is CreationConfirmCallback other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>Mirrors RE::CraftingSubMenus::ConstructibleObjectMenu::FilterFlags.</summary>
@@ -6436,7 +4306,7 @@ namespace SkyrimForge.Game.CraftingSubMenus
         /// A view over RE::CraftingSubMenus::ConstructibleObjectMenu::ItemEntry. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct ItemEntry : IAddressable, IEquatable<ItemEntry>
+        public readonly partial record struct ItemEntry : IAddressable
         {
             private readonly nint address;
 
@@ -6456,21 +4326,6 @@ namespace SkyrimForge.Game.CraftingSubMenus
             internal static ItemEntry FromAddress(nint address) => new ItemEntry(address);
 
             internal static ItemEntry? OrNull(nint address) => address != 0 ? new ItemEntry(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(ItemEntry left, ItemEntry right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(ItemEntry left, ItemEntry right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(ItemEntry other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is ItemEntry other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -6478,7 +4333,7 @@ namespace SkyrimForge.Game.CraftingSubMenus
     /// <summary>
     /// A view over RE::CraftingSubMenus::CraftingSubMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct CraftingSubMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<CraftingSubMenu>
+    public readonly partial record struct CraftingSubMenu : CraftingSubMenus.ICraftingSubMenu
     {
         private readonly nint address;
 
@@ -6499,29 +4354,14 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
         internal static CraftingSubMenu? OrNull(nint address) => address != 0 ? new CraftingSubMenu(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CraftingSubMenu left, CraftingSubMenu right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CraftingSubMenu left, CraftingSubMenu right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
         public static implicit operator FxDelegateHandler(CraftingSubMenu view) => FxDelegateHandler.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(CraftingSubMenu other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CraftingSubMenu other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::CraftingSubMenus::EnchantConstructMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct EnchantConstructMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<EnchantConstructMenu>
+    public readonly partial record struct EnchantConstructMenu : CraftingSubMenus.ICraftingSubMenu
     {
         private readonly nint address;
 
@@ -6542,26 +4382,11 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
         internal static EnchantConstructMenu? OrNull(nint address) => address != 0 ? new EnchantConstructMenu(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(EnchantConstructMenu left, EnchantConstructMenu right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(EnchantConstructMenu left, EnchantConstructMenu right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.CraftingSubMenu"/> it derives from, at the same address.</summary>
         public static implicit operator CraftingSubMenus.CraftingSubMenu(EnchantConstructMenu view) => CraftingSubMenus.CraftingSubMenu.FromAddress(view.address);
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
         public static implicit operator FxDelegateHandler(EnchantConstructMenu view) => FxDelegateHandler.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(EnchantConstructMenu other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is EnchantConstructMenu other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>Mirrors RE::CraftingSubMenus::EnchantConstructMenu::Category.</summary>
         public enum Category : int
@@ -6576,7 +4401,7 @@ namespace SkyrimForge.Game.CraftingSubMenus
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::CategoryListEntry. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct CategoryListEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry, IEquatable<CategoryListEntry>
+        public readonly partial record struct CategoryListEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry
         {
             private readonly nint address;
 
@@ -6596,28 +4421,13 @@ namespace SkyrimForge.Game.CraftingSubMenus
             internal static CategoryListEntry FromAddress(nint address) => new CategoryListEntry(address);
 
             internal static CategoryListEntry? OrNull(nint address) => address != 0 ? new CategoryListEntry(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(CategoryListEntry left, CategoryListEntry right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(CategoryListEntry left, CategoryListEntry right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(CategoryListEntry other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is CategoryListEntry other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::CreateEffectFunctor. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct CreateEffectFunctor : IMagicItemTraversalFunctor, IEquatable<CreateEffectFunctor>
+        public readonly partial record struct CreateEffectFunctor : IMagicItemTraversalFunctor
         {
             private readonly nint address;
 
@@ -6638,30 +4448,15 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static CreateEffectFunctor? OrNull(nint address) => address != 0 ? new CreateEffectFunctor(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(CreateEffectFunctor left, CreateEffectFunctor right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(CreateEffectFunctor left, CreateEffectFunctor right) => left.address != right.address;
-
             /// <summary>Converts <paramref name="view"/> to the <see cref="MagicItemTraversalFunctor"/> it derives from, at the same address.</summary>
             public static implicit operator MagicItemTraversalFunctor(CreateEffectFunctor view) => MagicItemTraversalFunctor.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(CreateEffectFunctor other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is CreateEffectFunctor other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuCallback. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct EnchantMenuCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback, IEquatable<EnchantMenuCallback>
+        public readonly partial record struct EnchantMenuCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback
         {
             private readonly nint address;
 
@@ -6682,30 +4477,15 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static EnchantMenuCallback? OrNull(nint address) => address != 0 ? new EnchantMenuCallback(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(EnchantMenuCallback left, EnchantMenuCallback right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(EnchantMenuCallback left, EnchantMenuCallback right) => left.address != right.address;
-
             /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
             public static implicit operator IMessageBoxCallback(EnchantMenuCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(EnchantMenuCallback other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is EnchantMenuCallback other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuCraftCallback. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct EnchantMenuCraftCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback, IEquatable<EnchantMenuCraftCallback>
+        public readonly partial record struct EnchantMenuCraftCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback
         {
             private readonly nint address;
 
@@ -6726,12 +4506,6 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static EnchantMenuCraftCallback? OrNull(nint address) => address != 0 ? new EnchantMenuCraftCallback(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(EnchantMenuCraftCallback left, EnchantMenuCraftCallback right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(EnchantMenuCraftCallback left, EnchantMenuCraftCallback right) => left.address != right.address;
-
             /// <summary>
             /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback"/> it derives from, at the same address.
             /// </summary>
@@ -6739,22 +4513,13 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
             public static implicit operator IMessageBoxCallback(EnchantMenuCraftCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(EnchantMenuCraftCallback other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is EnchantMenuCraftCallback other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuDisenchantCallback. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct EnchantMenuDisenchantCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback, IEquatable<EnchantMenuDisenchantCallback>
+        public readonly partial record struct EnchantMenuDisenchantCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback
         {
             private readonly nint address;
 
@@ -6775,12 +4540,6 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static EnchantMenuDisenchantCallback? OrNull(nint address) => address != 0 ? new EnchantMenuDisenchantCallback(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(EnchantMenuDisenchantCallback left, EnchantMenuDisenchantCallback right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(EnchantMenuDisenchantCallback left, EnchantMenuDisenchantCallback right) => left.address != right.address;
-
             /// <summary>
             /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback"/> it derives from, at the same address.
             /// </summary>
@@ -6788,22 +4547,13 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
             public static implicit operator IMessageBoxCallback(EnchantMenuDisenchantCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(EnchantMenuDisenchantCallback other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is EnchantMenuDisenchantCallback other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantMenuExitCallback. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct EnchantMenuExitCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback, IEquatable<EnchantMenuExitCallback>
+        public readonly partial record struct EnchantMenuExitCallback : CraftingSubMenus.EnchantConstructMenu.IEnchantMenuCallback
         {
             private readonly nint address;
 
@@ -6824,12 +4574,6 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static EnchantMenuExitCallback? OrNull(nint address) => address != 0 ? new EnchantMenuExitCallback(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(EnchantMenuExitCallback left, EnchantMenuExitCallback right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(EnchantMenuExitCallback left, EnchantMenuExitCallback right) => left.address != right.address;
-
             /// <summary>
             /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.EnchantMenuCallback"/> it derives from, at the same address.
             /// </summary>
@@ -6837,22 +4581,13 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
             public static implicit operator IMessageBoxCallback(EnchantMenuExitCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(EnchantMenuExitCallback other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is EnchantMenuExitCallback other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::EnchantmentEntry. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct EnchantmentEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry, IEquatable<EnchantmentEntry>
+        public readonly partial record struct EnchantmentEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry
         {
             private readonly nint address;
 
@@ -6873,25 +4608,10 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static EnchantmentEntry? OrNull(nint address) => address != 0 ? new EnchantmentEntry(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(EnchantmentEntry left, EnchantmentEntry right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(EnchantmentEntry left, EnchantmentEntry right) => left.address != right.address;
-
             /// <summary>
             /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.CategoryListEntry"/> it derives from, at the same address.
             /// </summary>
             public static implicit operator CraftingSubMenus.EnchantConstructMenu.CategoryListEntry(EnchantmentEntry view) => CraftingSubMenus.EnchantConstructMenu.CategoryListEntry.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(EnchantmentEntry other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is EnchantmentEntry other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>Mirrors RE::CraftingSubMenus::EnchantConstructMenu::FilterFlag.</summary>
@@ -6927,7 +4647,7 @@ namespace SkyrimForge.Game.CraftingSubMenus
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct ItemChangeEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry, IEquatable<ItemChangeEntry>
+        public readonly partial record struct ItemChangeEntry : CraftingSubMenus.EnchantConstructMenu.ICategoryListEntry
         {
             private readonly nint address;
 
@@ -6948,32 +4668,17 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static ItemChangeEntry? OrNull(nint address) => address != 0 ? new ItemChangeEntry(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(ItemChangeEntry left, ItemChangeEntry right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(ItemChangeEntry left, ItemChangeEntry right) => left.address != right.address;
-
             /// <summary>
             /// Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.EnchantConstructMenu.CategoryListEntry"/> it derives from, at the same address.
             /// </summary>
             public static implicit operator CraftingSubMenus.EnchantConstructMenu.CategoryListEntry(ItemChangeEntry view) => CraftingSubMenus.EnchantConstructMenu.CategoryListEntry.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(ItemChangeEntry other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is ItemChangeEntry other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::EnchantConstructMenu::Selections. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct Selections : IAddressable, IEquatable<Selections>
+        public readonly partial record struct Selections : IAddressable
         {
             private readonly nint address;
 
@@ -6993,21 +4698,6 @@ namespace SkyrimForge.Game.CraftingSubMenus
             internal static Selections FromAddress(nint address) => new Selections(address);
 
             internal static Selections? OrNull(nint address) => address != 0 ? new Selections(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(Selections left, Selections right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(Selections left, Selections right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(Selections other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is Selections other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -7021,7 +4711,7 @@ namespace SkyrimForge.Game.CraftingSubMenus
     }
 
     /// <summary>A view over RE::CraftingSubMenus::SmithingMenu. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct SmithingMenu : CraftingSubMenus.ICraftingSubMenu, IEquatable<SmithingMenu>
+    public readonly partial record struct SmithingMenu : CraftingSubMenus.ICraftingSubMenu
     {
         private readonly nint address;
 
@@ -7042,32 +4732,17 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
         internal static SmithingMenu? OrNull(nint address) => address != 0 ? new SmithingMenu(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(SmithingMenu left, SmithingMenu right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(SmithingMenu left, SmithingMenu right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="CraftingSubMenus.CraftingSubMenu"/> it derives from, at the same address.</summary>
         public static implicit operator CraftingSubMenus.CraftingSubMenu(SmithingMenu view) => CraftingSubMenus.CraftingSubMenu.FromAddress(view.address);
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
         public static implicit operator FxDelegateHandler(SmithingMenu view) => FxDelegateHandler.FromAddress(view.address);
 
-        /// <inheritdoc/>
-        public bool Equals(SmithingMenu other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is SmithingMenu other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
-
         /// <summary>
         /// A view over RE::CraftingSubMenus::SmithingMenu::SmithingConfirmCallback. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct SmithingConfirmCallback : IMessageBoxCallback_, IEquatable<SmithingConfirmCallback>
+        public readonly partial record struct SmithingConfirmCallback : IMessageBoxCallback_
         {
             private readonly nint address;
 
@@ -7088,30 +4763,15 @@ namespace SkyrimForge.Game.CraftingSubMenus
 
             internal static SmithingConfirmCallback? OrNull(nint address) => address != 0 ? new SmithingConfirmCallback(address) : null;
 
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(SmithingConfirmCallback left, SmithingConfirmCallback right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(SmithingConfirmCallback left, SmithingConfirmCallback right) => left.address != right.address;
-
             /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
             public static implicit operator IMessageBoxCallback(SmithingConfirmCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-            /// <inheritdoc/>
-            public bool Equals(SmithingConfirmCallback other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is SmithingConfirmCallback other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
         /// <summary>
         /// A view over RE::CraftingSubMenus::SmithingMenu::SmithingItemEntry. It stores only the address, so it is valid until the game frees the object.
         /// Its members are extensions.
         /// </summary>
-        public readonly partial struct SmithingItemEntry : IAddressable, IEquatable<SmithingItemEntry>
+        public readonly partial record struct SmithingItemEntry : IAddressable
         {
             private readonly nint address;
 
@@ -7131,21 +4791,6 @@ namespace SkyrimForge.Game.CraftingSubMenus
             internal static SmithingItemEntry FromAddress(nint address) => new SmithingItemEntry(address);
 
             internal static SmithingItemEntry? OrNull(nint address) => address != 0 ? new SmithingItemEntry(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(SmithingItemEntry left, SmithingItemEntry right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(SmithingItemEntry left, SmithingItemEntry right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(SmithingItemEntry other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is SmithingItemEntry other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -7245,7 +4890,7 @@ namespace SkyrimForge.Game.MagicSystem
 namespace SkyrimForge.Game.MapCameraStates
 {
     /// <summary>A view over RE::MapCameraStates::Exit. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Exit : ITESCameraState, IEquatable<Exit>
+    public readonly partial record struct Exit : ITESCameraState
     {
         private readonly nint address;
 
@@ -7266,27 +4911,12 @@ namespace SkyrimForge.Game.MapCameraStates
 
         internal static Exit? OrNull(nint address) => address != 0 ? new Exit(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Exit left, Exit right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Exit left, Exit right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="TESCameraState"/> it derives from, at the same address.</summary>
         public static implicit operator TESCameraState(Exit view) => TESCameraState.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Exit other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Exit other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::MapCameraStates::Transition. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Transition : ITESCameraState, IEquatable<Transition>
+    public readonly partial record struct Transition : ITESCameraState
     {
         private readonly nint address;
 
@@ -7307,27 +4937,12 @@ namespace SkyrimForge.Game.MapCameraStates
 
         internal static Transition? OrNull(nint address) => address != 0 ? new Transition(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Transition left, Transition right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Transition left, Transition right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="TESCameraState"/> it derives from, at the same address.</summary>
         public static implicit operator TESCameraState(Transition view) => TESCameraState.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Transition other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Transition other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::MapCameraStates::World. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct World : ITESCameraState, IEquatable<World>
+    public readonly partial record struct World : ITESCameraState
     {
         private readonly nint address;
 
@@ -7348,28 +4963,13 @@ namespace SkyrimForge.Game.MapCameraStates
 
         internal static World? OrNull(nint address) => address != 0 ? new World(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(World left, World right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(World left, World right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="TESCameraState"/> it derives from, at the same address.</summary>
         public static implicit operator TESCameraState(World view) => TESCameraState.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(World other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is World other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
 
         /// <summary>
         /// A view over RE::MapCameraStates::World::MapData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
         /// </summary>
-        public readonly partial struct MapData : IAddressable, IEquatable<MapData>
+        public readonly partial record struct MapData : IAddressable
         {
             private readonly nint address;
 
@@ -7389,21 +4989,6 @@ namespace SkyrimForge.Game.MapCameraStates
             internal static MapData FromAddress(nint address) => new MapData(address);
 
             internal static MapData? OrNull(nint address) => address != 0 ? new MapData(address) : null;
-
-            /// <summary>Whether both views are over one address.</summary>
-            public static bool operator ==(MapData left, MapData right) => left.address == right.address;
-
-            /// <summary>Whether the views are over different addresses.</summary>
-            public static bool operator !=(MapData left, MapData right) => left.address != right.address;
-
-            /// <inheritdoc/>
-            public bool Equals(MapData other) => address == other.address;
-
-            /// <inheritdoc/>
-            public override bool Equals(object? obj) => obj is MapData other && address == other.address;
-
-            /// <inheritdoc/>
-            public override int GetHashCode() => address.GetHashCode();
         }
 
     }
@@ -7413,7 +4998,7 @@ namespace SkyrimForge.Game.MapCameraStates
 namespace SkyrimForge.Game.Movement
 {
     /// <summary>A view over RE::Movement::MaxSpeeds. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct MaxSpeeds : IAddressable, IEquatable<MaxSpeeds>
+    public readonly partial record struct MaxSpeeds : IAddressable
     {
         private readonly nint address;
 
@@ -7433,25 +5018,10 @@ namespace SkyrimForge.Game.Movement
         internal static MaxSpeeds FromAddress(nint address) => new MaxSpeeds(address);
 
         internal static MaxSpeeds? OrNull(nint address) => address != 0 ? new MaxSpeeds(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(MaxSpeeds left, MaxSpeeds right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(MaxSpeeds left, MaxSpeeds right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(MaxSpeeds other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is MaxSpeeds other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::Movement::TypeData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct TypeData : IAddressable, IEquatable<TypeData>
+    public readonly partial record struct TypeData : IAddressable
     {
         private readonly nint address;
 
@@ -7471,21 +5041,6 @@ namespace SkyrimForge.Game.Movement
         internal static TypeData FromAddress(nint address) => new TypeData(address);
 
         internal static TypeData? OrNull(nint address) => address != 0 ? new TypeData(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(TypeData left, TypeData right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(TypeData left, TypeData right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(TypeData other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is TypeData other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -7495,7 +5050,7 @@ namespace SkyrimForge.Game.REFREventCallbacks
     /// <summary>
     /// A view over RE::REFREventCallbacks::IEventCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct IEventCallback : IAddressable, IEquatable<IEventCallback>
+    public readonly partial record struct IEventCallback : IAddressable
     {
         private readonly nint address;
 
@@ -7515,21 +5070,6 @@ namespace SkyrimForge.Game.REFREventCallbacks
         internal static IEventCallback FromAddress(nint address) => new IEventCallback(address);
 
         internal static IEventCallback? OrNull(nint address) => address != 0 ? new IEventCallback(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IEventCallback left, IEventCallback right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IEventCallback left, IEventCallback right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IEventCallback other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IEventCallback other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -7539,7 +5079,7 @@ namespace SkyrimForge.Game.SkyrimScript
     /// <summary>
     /// A view over RE::SkyrimScript::BaseHandleReaderWriter. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct BaseHandleReaderWriter : SkyrimScript.IBaseHandleReaderWriter, IEquatable<BaseHandleReaderWriter>
+    public readonly partial record struct BaseHandleReaderWriter : SkyrimScript.IBaseHandleReaderWriter
     {
         private readonly nint address;
 
@@ -7560,27 +5100,12 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static BaseHandleReaderWriter? OrNull(nint address) => address != 0 ? new BaseHandleReaderWriter(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(BaseHandleReaderWriter left, BaseHandleReaderWriter right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(BaseHandleReaderWriter left, BaseHandleReaderWriter right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IHandleReaderWriter"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IHandleReaderWriter(BaseHandleReaderWriter view) => BSScript.IHandleReaderWriter.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(BaseHandleReaderWriter other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is BaseHandleReaderWriter other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::SkyrimScript::FragmentSystem. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct FragmentSystem : IAddressable, IEquatable<FragmentSystem>
+    public readonly partial record struct FragmentSystem : IAddressable
     {
         private readonly nint address;
 
@@ -7600,27 +5125,12 @@ namespace SkyrimForge.Game.SkyrimScript
         internal static FragmentSystem FromAddress(nint address) => new FragmentSystem(address);
 
         internal static FragmentSystem? OrNull(nint address) => address != 0 ? new FragmentSystem(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(FragmentSystem left, FragmentSystem right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(FragmentSystem left, FragmentSystem right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(FragmentSystem other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is FragmentSystem other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::SkyrimScript::GiftMenuCallbackFunc. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct GiftMenuCallbackFunc : IGiftMenuScriptCallback_, IEquatable<GiftMenuCallbackFunc>
+    public readonly partial record struct GiftMenuCallbackFunc : IGiftMenuScriptCallback_
     {
         private readonly nint address;
 
@@ -7641,27 +5151,12 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static GiftMenuCallbackFunc? OrNull(nint address) => address != 0 ? new GiftMenuCallbackFunc(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(GiftMenuCallbackFunc left, GiftMenuCallbackFunc right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(GiftMenuCallbackFunc left, GiftMenuCallbackFunc right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="IGiftMenuScriptCallback"/> it derives from, at the same address.</summary>
         public static implicit operator IGiftMenuScriptCallback(GiftMenuCallbackFunc view) => IGiftMenuScriptCallback.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(GiftMenuCallbackFunc other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is GiftMenuCallbackFunc other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::SkyrimScript::HandlePolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct HandlePolicy : BSScript.IObjectHandlePolicy_, IEquatable<HandlePolicy>
+    public readonly partial record struct HandlePolicy : BSScript.IObjectHandlePolicy_
     {
         private readonly nint address;
 
@@ -7682,23 +5177,8 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static HandlePolicy? OrNull(nint address) => address != 0 ? new HandlePolicy(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(HandlePolicy left, HandlePolicy right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(HandlePolicy left, HandlePolicy right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IObjectHandlePolicy"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IObjectHandlePolicy(HandlePolicy view) => BSScript.IObjectHandlePolicy.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(HandlePolicy other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is HandlePolicy other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
@@ -7710,7 +5190,7 @@ namespace SkyrimForge.Game.SkyrimScript
     }
 
     /// <summary>A view over RE::SkyrimScript::Logger. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Logger : BSScript.IErrorLogger, IEquatable<Logger>
+    public readonly partial record struct Logger : BSScript.IErrorLogger
     {
         private readonly nint address;
 
@@ -7731,27 +5211,12 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static Logger? OrNull(nint address) => address != 0 ? new Logger(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Logger left, Logger right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Logger left, Logger right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.ErrorLogger"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.ErrorLogger(Logger view) => BSScript.ErrorLogger.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Logger other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Logger other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::SkyrimScript::ObjectBindPolicy. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ObjectBindPolicy : BSScript.IObjectBindPolicy, IEquatable<ObjectBindPolicy>
+    public readonly partial record struct ObjectBindPolicy : BSScript.IObjectBindPolicy
     {
         private readonly nint address;
 
@@ -7772,27 +5237,12 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static ObjectBindPolicy? OrNull(nint address) => address != 0 ? new ObjectBindPolicy(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ObjectBindPolicy left, ObjectBindPolicy right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ObjectBindPolicy left, ObjectBindPolicy right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.ObjectBindPolicy"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.ObjectBindPolicy(ObjectBindPolicy view) => BSScript.ObjectBindPolicy.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(ObjectBindPolicy other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ObjectBindPolicy other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::SkyrimScript::Profiler. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Profiler : BSScript.IProfilePolicy_, IEquatable<Profiler>
+    public readonly partial record struct Profiler : BSScript.IProfilePolicy_
     {
         private readonly nint address;
 
@@ -7813,29 +5263,14 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static Profiler? OrNull(nint address) => address != 0 ? new Profiler(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Profiler left, Profiler right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Profiler left, Profiler right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IProfilePolicy"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IProfilePolicy(Profiler view) => BSScript.IProfilePolicy.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Profiler other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Profiler other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::SkyrimScript::SaveFileHandleReaderWriter. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct SaveFileHandleReaderWriter : SkyrimScript.IBaseHandleReaderWriter, IEquatable<SaveFileHandleReaderWriter>
+    public readonly partial record struct SaveFileHandleReaderWriter : SkyrimScript.IBaseHandleReaderWriter
     {
         private readonly nint address;
 
@@ -7856,30 +5291,15 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static SaveFileHandleReaderWriter? OrNull(nint address) => address != 0 ? new SaveFileHandleReaderWriter(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(SaveFileHandleReaderWriter left, SaveFileHandleReaderWriter right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(SaveFileHandleReaderWriter left, SaveFileHandleReaderWriter right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="SkyrimScript.BaseHandleReaderWriter"/> it derives from, at the same address.</summary>
         public static implicit operator SkyrimScript.BaseHandleReaderWriter(SaveFileHandleReaderWriter view) => SkyrimScript.BaseHandleReaderWriter.FromAddress(view.address);
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IHandleReaderWriter"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IHandleReaderWriter(SaveFileHandleReaderWriter view) => BSScript.IHandleReaderWriter.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(SaveFileHandleReaderWriter other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is SaveFileHandleReaderWriter other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::SkyrimScript::SavePatcher. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct SavePatcher : BSScript.ISavePatcherInterface_, IEquatable<SavePatcher>
+    public readonly partial record struct SavePatcher : BSScript.ISavePatcherInterface_
     {
         private readonly nint address;
 
@@ -7900,29 +5320,14 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static SavePatcher? OrNull(nint address) => address != 0 ? new SavePatcher(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(SavePatcher left, SavePatcher right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(SavePatcher left, SavePatcher right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.ISavePatcherInterface"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.ISavePatcherInterface(SavePatcher view) => BSScript.ISavePatcherInterface.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(SavePatcher other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is SavePatcher other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>
     /// A view over RE::SkyrimScript::ScriptMessageBoxCallback. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
-    public readonly partial struct ScriptMessageBoxCallback : IMessageBoxCallback_, IEquatable<ScriptMessageBoxCallback>
+    public readonly partial record struct ScriptMessageBoxCallback : IMessageBoxCallback_
     {
         private readonly nint address;
 
@@ -7943,27 +5348,12 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static ScriptMessageBoxCallback? OrNull(nint address) => address != 0 ? new ScriptMessageBoxCallback(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ScriptMessageBoxCallback left, ScriptMessageBoxCallback right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ScriptMessageBoxCallback left, ScriptMessageBoxCallback right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="IMessageBoxCallback"/> it derives from, at the same address.</summary>
         public static implicit operator IMessageBoxCallback(ScriptMessageBoxCallback view) => IMessageBoxCallback.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(ScriptMessageBoxCallback other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ScriptMessageBoxCallback other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over RE::SkyrimScript::Store. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct Store : BSScript.IStore_, IEquatable<Store>
+    public readonly partial record struct Store : BSScript.IStore_
     {
         private readonly nint address;
 
@@ -7984,26 +5374,11 @@ namespace SkyrimForge.Game.SkyrimScript
 
         internal static Store? OrNull(nint address) => address != 0 ? new Store(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(Store left, Store right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(Store left, Store right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSScript.IStore"/> it derives from, at the same address.</summary>
         public static implicit operator BSScript.IStore(Store view) => BSScript.IStore.FromAddress(view.address);
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSStorage"/> it derives from, at the same address.</summary>
         public static implicit operator BSStorage(Store view) => BSStorage.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(Store other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is Store other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -8011,7 +5386,7 @@ namespace SkyrimForge.Game.SkyrimScript
 namespace SkyrimForge.Game.TESModelDB
 {
     /// <summary>A view over RE::TESModelDB::TESQueuedHandles. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct TESQueuedHandles : IBSQueuedResourceCollectionBase, IEquatable<TESQueuedHandles>
+    public readonly partial record struct TESQueuedHandles : IBSQueuedResourceCollectionBase
     {
         private readonly nint address;
 
@@ -8032,12 +5407,6 @@ namespace SkyrimForge.Game.TESModelDB
 
         internal static TESQueuedHandles? OrNull(nint address) => address != 0 ? new TESQueuedHandles(address) : null;
 
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(TESQueuedHandles left, TESQueuedHandles right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(TESQueuedHandles left, TESQueuedHandles right) => left.address != right.address;
-
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSQueuedResourceCollectionBase"/> it derives from, at the same address.</summary>
         public static implicit operator BSQueuedResourceCollectionBase(TESQueuedHandles view) => BSQueuedResourceCollectionBase.FromAddress(view.address);
 
@@ -8049,15 +5418,6 @@ namespace SkyrimForge.Game.TESModelDB
 
         /// <summary>Converts <paramref name="view"/> to the <see cref="BSTask"/> it derives from, at the same address.</summary>
         public static implicit operator BSTask(TESQueuedHandles view) => BSTask.FromAddress(view.address);
-
-        /// <inheritdoc/>
-        public bool Equals(TESQueuedHandles other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is TESQueuedHandles other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }
@@ -8065,7 +5425,7 @@ namespace SkyrimForge.Game.TESModelDB
 namespace SkyrimForge.Game.W32
 {
     /// <summary>A view over REX::W32::CRITICAL_SECTION. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct CRITICAL_SECTION : IAddressable, IEquatable<CRITICAL_SECTION>
+    public readonly partial record struct CRITICAL_SECTION : IAddressable
     {
         private readonly nint address;
 
@@ -8085,25 +5445,10 @@ namespace SkyrimForge.Game.W32
         internal static CRITICAL_SECTION FromAddress(nint address) => new CRITICAL_SECTION(address);
 
         internal static CRITICAL_SECTION? OrNull(nint address) => address != 0 ? new CRITICAL_SECTION(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(CRITICAL_SECTION left, CRITICAL_SECTION right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(CRITICAL_SECTION left, CRITICAL_SECTION right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(CRITICAL_SECTION other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is CRITICAL_SECTION other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::D3DVECTOR. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct D3DVECTOR : IAddressable, IEquatable<D3DVECTOR>
+    public readonly partial record struct D3DVECTOR : IAddressable
     {
         private readonly nint address;
 
@@ -8123,25 +5468,10 @@ namespace SkyrimForge.Game.W32
         internal static D3DVECTOR FromAddress(nint address) => new D3DVECTOR(address);
 
         internal static D3DVECTOR? OrNull(nint address) => address != 0 ? new D3DVECTOR(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(D3DVECTOR left, D3DVECTOR right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(D3DVECTOR left, D3DVECTOR right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(D3DVECTOR other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is D3DVECTOR other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::D3DXMatrix. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct D3DXMatrix : IAddressable, IEquatable<D3DXMatrix>
+    public readonly partial record struct D3DXMatrix : IAddressable
     {
         private readonly nint address;
 
@@ -8161,25 +5491,10 @@ namespace SkyrimForge.Game.W32
         internal static D3DXMatrix FromAddress(nint address) => new D3DXMatrix(address);
 
         internal static D3DXMatrix? OrNull(nint address) => address != 0 ? new D3DXMatrix(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(D3DXMatrix left, D3DXMatrix right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(D3DXMatrix left, D3DXMatrix right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(D3DXMatrix other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is D3DXMatrix other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::D3D_SHADER_MACRO. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct D3D_SHADER_MACRO : IAddressable, IEquatable<D3D_SHADER_MACRO>
+    public readonly partial record struct D3D_SHADER_MACRO : IAddressable
     {
         private readonly nint address;
 
@@ -8199,25 +5514,10 @@ namespace SkyrimForge.Game.W32
         internal static D3D_SHADER_MACRO FromAddress(nint address) => new D3D_SHADER_MACRO(address);
 
         internal static D3D_SHADER_MACRO? OrNull(nint address) => address != 0 ? new D3D_SHADER_MACRO(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(D3D_SHADER_MACRO left, D3D_SHADER_MACRO right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(D3D_SHADER_MACRO left, D3D_SHADER_MACRO right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(D3D_SHADER_MACRO other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is D3D_SHADER_MACRO other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::DIMOUSESTATE2. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DIMOUSESTATE2 : IAddressable, IEquatable<DIMOUSESTATE2>
+    public readonly partial record struct DIMOUSESTATE2 : IAddressable
     {
         private readonly nint address;
 
@@ -8237,25 +5537,10 @@ namespace SkyrimForge.Game.W32
         internal static DIMOUSESTATE2 FromAddress(nint address) => new DIMOUSESTATE2(address);
 
         internal static DIMOUSESTATE2? OrNull(nint address) => address != 0 ? new DIMOUSESTATE2(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(DIMOUSESTATE2 left, DIMOUSESTATE2 right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(DIMOUSESTATE2 left, DIMOUSESTATE2 right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(DIMOUSESTATE2 other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is DIMOUSESTATE2 other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::DXGI_MODE_SCALING. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DXGI_MODE_SCALING : IAddressable, IEquatable<DXGI_MODE_SCALING>
+    public readonly partial record struct DXGI_MODE_SCALING : IAddressable
     {
         private readonly nint address;
 
@@ -8275,25 +5560,10 @@ namespace SkyrimForge.Game.W32
         internal static DXGI_MODE_SCALING FromAddress(nint address) => new DXGI_MODE_SCALING(address);
 
         internal static DXGI_MODE_SCALING? OrNull(nint address) => address != 0 ? new DXGI_MODE_SCALING(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(DXGI_MODE_SCALING left, DXGI_MODE_SCALING right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(DXGI_MODE_SCALING left, DXGI_MODE_SCALING right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(DXGI_MODE_SCALING other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is DXGI_MODE_SCALING other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::DXGI_MODE_SCANLINE_ORDER. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DXGI_MODE_SCANLINE_ORDER : IAddressable, IEquatable<DXGI_MODE_SCANLINE_ORDER>
+    public readonly partial record struct DXGI_MODE_SCANLINE_ORDER : IAddressable
     {
         private readonly nint address;
 
@@ -8313,25 +5583,10 @@ namespace SkyrimForge.Game.W32
         internal static DXGI_MODE_SCANLINE_ORDER FromAddress(nint address) => new DXGI_MODE_SCANLINE_ORDER(address);
 
         internal static DXGI_MODE_SCANLINE_ORDER? OrNull(nint address) => address != 0 ? new DXGI_MODE_SCANLINE_ORDER(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(DXGI_MODE_SCANLINE_ORDER left, DXGI_MODE_SCANLINE_ORDER right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(DXGI_MODE_SCANLINE_ORDER left, DXGI_MODE_SCANLINE_ORDER right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(DXGI_MODE_SCANLINE_ORDER other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is DXGI_MODE_SCANLINE_ORDER other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::DXGI_RATIONAL. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct DXGI_RATIONAL : IAddressable, IEquatable<DXGI_RATIONAL>
+    public readonly partial record struct DXGI_RATIONAL : IAddressable
     {
         private readonly nint address;
 
@@ -8351,25 +5606,10 @@ namespace SkyrimForge.Game.W32
         internal static DXGI_RATIONAL FromAddress(nint address) => new DXGI_RATIONAL(address);
 
         internal static DXGI_RATIONAL? OrNull(nint address) => address != 0 ? new DXGI_RATIONAL(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(DXGI_RATIONAL left, DXGI_RATIONAL right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(DXGI_RATIONAL left, DXGI_RATIONAL right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(DXGI_RATIONAL other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is DXGI_RATIONAL other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::GUID. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct GUID : IAddressable, IEquatable<GUID>
+    public readonly partial record struct GUID : IAddressable
     {
         private readonly nint address;
 
@@ -8389,25 +5629,10 @@ namespace SkyrimForge.Game.W32
         internal static GUID FromAddress(nint address) => new GUID(address);
 
         internal static GUID? OrNull(nint address) => address != 0 ? new GUID(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(GUID left, GUID right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(GUID left, GUID right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(GUID other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is GUID other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::HINSTANCE__. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct HINSTANCE__ : IAddressable, IEquatable<HINSTANCE__>
+    public readonly partial record struct HINSTANCE__ : IAddressable
     {
         private readonly nint address;
 
@@ -8427,25 +5652,10 @@ namespace SkyrimForge.Game.W32
         internal static HINSTANCE__ FromAddress(nint address) => new HINSTANCE__(address);
 
         internal static HINSTANCE__? OrNull(nint address) => address != 0 ? new HINSTANCE__(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(HINSTANCE__ left, HINSTANCE__ right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(HINSTANCE__ left, HINSTANCE__ right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(HINSTANCE__ other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is HINSTANCE__ other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::HWND__. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct HWND__ : IAddressable, IEquatable<HWND__>
+    public readonly partial record struct HWND__ : IAddressable
     {
         private readonly nint address;
 
@@ -8465,25 +5675,10 @@ namespace SkyrimForge.Game.W32
         internal static HWND__ FromAddress(nint address) => new HWND__(address);
 
         internal static HWND__? OrNull(nint address) => address != 0 ? new HWND__(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(HWND__ left, HWND__ right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(HWND__ left, HWND__ right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(HWND__ other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is HWND__ other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11Buffer. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Buffer : IAddressable, IEquatable<ID3D11Buffer>
+    public readonly partial record struct ID3D11Buffer : IAddressable
     {
         private readonly nint address;
 
@@ -8503,25 +5698,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11Buffer FromAddress(nint address) => new ID3D11Buffer(address);
 
         internal static ID3D11Buffer? OrNull(nint address) => address != 0 ? new ID3D11Buffer(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11Buffer left, ID3D11Buffer right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11Buffer left, ID3D11Buffer right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11Buffer other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11Buffer other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11ComputeShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11ComputeShader : IAddressable, IEquatable<ID3D11ComputeShader>
+    public readonly partial record struct ID3D11ComputeShader : IAddressable
     {
         private readonly nint address;
 
@@ -8541,25 +5721,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11ComputeShader FromAddress(nint address) => new ID3D11ComputeShader(address);
 
         internal static ID3D11ComputeShader? OrNull(nint address) => address != 0 ? new ID3D11ComputeShader(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11ComputeShader left, ID3D11ComputeShader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11ComputeShader left, ID3D11ComputeShader right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11ComputeShader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11ComputeShader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11Device. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Device : IAddressable, IEquatable<ID3D11Device>
+    public readonly partial record struct ID3D11Device : IAddressable
     {
         private readonly nint address;
 
@@ -8579,25 +5744,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11Device FromAddress(nint address) => new ID3D11Device(address);
 
         internal static ID3D11Device? OrNull(nint address) => address != 0 ? new ID3D11Device(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11Device left, ID3D11Device right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11Device left, ID3D11Device right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11Device other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11Device other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11DeviceContext. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11DeviceContext : IAddressable, IEquatable<ID3D11DeviceContext>
+    public readonly partial record struct ID3D11DeviceContext : IAddressable
     {
         private readonly nint address;
 
@@ -8617,25 +5767,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11DeviceContext FromAddress(nint address) => new ID3D11DeviceContext(address);
 
         internal static ID3D11DeviceContext? OrNull(nint address) => address != 0 ? new ID3D11DeviceContext(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11DeviceContext left, ID3D11DeviceContext right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11DeviceContext left, ID3D11DeviceContext right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11DeviceContext other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11DeviceContext other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11PixelShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11PixelShader : IAddressable, IEquatable<ID3D11PixelShader>
+    public readonly partial record struct ID3D11PixelShader : IAddressable
     {
         private readonly nint address;
 
@@ -8655,25 +5790,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11PixelShader FromAddress(nint address) => new ID3D11PixelShader(address);
 
         internal static ID3D11PixelShader? OrNull(nint address) => address != 0 ? new ID3D11PixelShader(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11PixelShader left, ID3D11PixelShader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11PixelShader left, ID3D11PixelShader right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11PixelShader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11PixelShader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11Query. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Query : IAddressable, IEquatable<ID3D11Query>
+    public readonly partial record struct ID3D11Query : IAddressable
     {
         private readonly nint address;
 
@@ -8693,25 +5813,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11Query FromAddress(nint address) => new ID3D11Query(address);
 
         internal static ID3D11Query? OrNull(nint address) => address != 0 ? new ID3D11Query(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11Query left, ID3D11Query right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11Query left, ID3D11Query right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11Query other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11Query other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11RenderTargetView. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11RenderTargetView : IAddressable, IEquatable<ID3D11RenderTargetView>
+    public readonly partial record struct ID3D11RenderTargetView : IAddressable
     {
         private readonly nint address;
 
@@ -8731,25 +5836,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11RenderTargetView FromAddress(nint address) => new ID3D11RenderTargetView(address);
 
         internal static ID3D11RenderTargetView? OrNull(nint address) => address != 0 ? new ID3D11RenderTargetView(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11RenderTargetView left, ID3D11RenderTargetView right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11RenderTargetView left, ID3D11RenderTargetView right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11RenderTargetView other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11RenderTargetView other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11RenderTargetView1. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11RenderTargetView1 : IAddressable, IEquatable<ID3D11RenderTargetView1>
+    public readonly partial record struct ID3D11RenderTargetView1 : IAddressable
     {
         private readonly nint address;
 
@@ -8769,25 +5859,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11RenderTargetView1 FromAddress(nint address) => new ID3D11RenderTargetView1(address);
 
         internal static ID3D11RenderTargetView1? OrNull(nint address) => address != 0 ? new ID3D11RenderTargetView1(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11RenderTargetView1 left, ID3D11RenderTargetView1 right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11RenderTargetView1 left, ID3D11RenderTargetView1 right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11RenderTargetView1 other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11RenderTargetView1 other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11Resource. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Resource : IAddressable, IEquatable<ID3D11Resource>
+    public readonly partial record struct ID3D11Resource : IAddressable
     {
         private readonly nint address;
 
@@ -8807,25 +5882,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11Resource FromAddress(nint address) => new ID3D11Resource(address);
 
         internal static ID3D11Resource? OrNull(nint address) => address != 0 ? new ID3D11Resource(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11Resource left, ID3D11Resource right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11Resource left, ID3D11Resource right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11Resource other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11Resource other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11ShaderResourceView. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11ShaderResourceView : IAddressable, IEquatable<ID3D11ShaderResourceView>
+    public readonly partial record struct ID3D11ShaderResourceView : IAddressable
     {
         private readonly nint address;
 
@@ -8845,25 +5905,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11ShaderResourceView FromAddress(nint address) => new ID3D11ShaderResourceView(address);
 
         internal static ID3D11ShaderResourceView? OrNull(nint address) => address != 0 ? new ID3D11ShaderResourceView(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11ShaderResourceView left, ID3D11ShaderResourceView right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11ShaderResourceView left, ID3D11ShaderResourceView right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11ShaderResourceView other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11ShaderResourceView other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11ShaderResourceView1. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11ShaderResourceView1 : IAddressable, IEquatable<ID3D11ShaderResourceView1>
+    public readonly partial record struct ID3D11ShaderResourceView1 : IAddressable
     {
         private readonly nint address;
 
@@ -8883,25 +5928,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11ShaderResourceView1 FromAddress(nint address) => new ID3D11ShaderResourceView1(address);
 
         internal static ID3D11ShaderResourceView1? OrNull(nint address) => address != 0 ? new ID3D11ShaderResourceView1(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11ShaderResourceView1 left, ID3D11ShaderResourceView1 right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11ShaderResourceView1 left, ID3D11ShaderResourceView1 right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11ShaderResourceView1 other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11ShaderResourceView1 other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11Texture2D. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11Texture2D : IAddressable, IEquatable<ID3D11Texture2D>
+    public readonly partial record struct ID3D11Texture2D : IAddressable
     {
         private readonly nint address;
 
@@ -8921,25 +5951,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11Texture2D FromAddress(nint address) => new ID3D11Texture2D(address);
 
         internal static ID3D11Texture2D? OrNull(nint address) => address != 0 ? new ID3D11Texture2D(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11Texture2D left, ID3D11Texture2D right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11Texture2D left, ID3D11Texture2D right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11Texture2D other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11Texture2D other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11UnorderedAccessView. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11UnorderedAccessView : IAddressable, IEquatable<ID3D11UnorderedAccessView>
+    public readonly partial record struct ID3D11UnorderedAccessView : IAddressable
     {
         private readonly nint address;
 
@@ -8959,25 +5974,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11UnorderedAccessView FromAddress(nint address) => new ID3D11UnorderedAccessView(address);
 
         internal static ID3D11UnorderedAccessView? OrNull(nint address) => address != 0 ? new ID3D11UnorderedAccessView(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11UnorderedAccessView left, ID3D11UnorderedAccessView right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11UnorderedAccessView left, ID3D11UnorderedAccessView right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11UnorderedAccessView other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11UnorderedAccessView other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::ID3D11VertexShader. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct ID3D11VertexShader : IAddressable, IEquatable<ID3D11VertexShader>
+    public readonly partial record struct ID3D11VertexShader : IAddressable
     {
         private readonly nint address;
 
@@ -8997,25 +5997,10 @@ namespace SkyrimForge.Game.W32
         internal static ID3D11VertexShader FromAddress(nint address) => new ID3D11VertexShader(address);
 
         internal static ID3D11VertexShader? OrNull(nint address) => address != 0 ? new ID3D11VertexShader(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(ID3D11VertexShader left, ID3D11VertexShader right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(ID3D11VertexShader left, ID3D11VertexShader right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(ID3D11VertexShader other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is ID3D11VertexShader other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::IDXGISwapChain. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IDXGISwapChain : IAddressable, IEquatable<IDXGISwapChain>
+    public readonly partial record struct IDXGISwapChain : IAddressable
     {
         private readonly nint address;
 
@@ -9035,25 +6020,10 @@ namespace SkyrimForge.Game.W32
         internal static IDXGISwapChain FromAddress(nint address) => new IDXGISwapChain(address);
 
         internal static IDXGISwapChain? OrNull(nint address) => address != 0 ? new IDXGISwapChain(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IDXGISwapChain left, IDXGISwapChain right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IDXGISwapChain left, IDXGISwapChain right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IDXGISwapChain other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IDXGISwapChain other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::IDirectInput8A. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IDirectInput8A : IAddressable, IEquatable<IDirectInput8A>
+    public readonly partial record struct IDirectInput8A : IAddressable
     {
         private readonly nint address;
 
@@ -9073,25 +6043,10 @@ namespace SkyrimForge.Game.W32
         internal static IDirectInput8A FromAddress(nint address) => new IDirectInput8A(address);
 
         internal static IDirectInput8A? OrNull(nint address) => address != 0 ? new IDirectInput8A(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IDirectInput8A left, IDirectInput8A right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IDirectInput8A left, IDirectInput8A right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IDirectInput8A other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IDirectInput8A other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::IDirectInputDevice8A. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct IDirectInputDevice8A : IAddressable, IEquatable<IDirectInputDevice8A>
+    public readonly partial record struct IDirectInputDevice8A : IAddressable
     {
         private readonly nint address;
 
@@ -9111,25 +6066,10 @@ namespace SkyrimForge.Game.W32
         internal static IDirectInputDevice8A FromAddress(nint address) => new IDirectInputDevice8A(address);
 
         internal static IDirectInputDevice8A? OrNull(nint address) => address != 0 ? new IDirectInputDevice8A(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(IDirectInputDevice8A left, IDirectInputDevice8A right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(IDirectInputDevice8A left, IDirectInputDevice8A right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(IDirectInputDevice8A other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is IDirectInputDevice8A other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::XINPUT_GAMEPAD. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct XINPUT_GAMEPAD : IAddressable, IEquatable<XINPUT_GAMEPAD>
+    public readonly partial record struct XINPUT_GAMEPAD : IAddressable
     {
         private readonly nint address;
 
@@ -9149,25 +6089,10 @@ namespace SkyrimForge.Game.W32
         internal static XINPUT_GAMEPAD FromAddress(nint address) => new XINPUT_GAMEPAD(address);
 
         internal static XINPUT_GAMEPAD? OrNull(nint address) => address != 0 ? new XINPUT_GAMEPAD(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(XINPUT_GAMEPAD left, XINPUT_GAMEPAD right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(XINPUT_GAMEPAD left, XINPUT_GAMEPAD right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(XINPUT_GAMEPAD other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is XINPUT_GAMEPAD other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::XINPUT_STATE. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct XINPUT_STATE : IAddressable, IEquatable<XINPUT_STATE>
+    public readonly partial record struct XINPUT_STATE : IAddressable
     {
         private readonly nint address;
 
@@ -9187,25 +6112,10 @@ namespace SkyrimForge.Game.W32
         internal static XINPUT_STATE FromAddress(nint address) => new XINPUT_STATE(address);
 
         internal static XINPUT_STATE? OrNull(nint address) => address != 0 ? new XINPUT_STATE(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(XINPUT_STATE left, XINPUT_STATE right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(XINPUT_STATE left, XINPUT_STATE right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(XINPUT_STATE other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is XINPUT_STATE other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
     /// <summary>A view over REX::W32::XMFLOAT4X4. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-    public readonly partial struct XMFLOAT4X4 : IAddressable, IEquatable<XMFLOAT4X4>
+    public readonly partial record struct XMFLOAT4X4 : IAddressable
     {
         private readonly nint address;
 
@@ -9225,21 +6135,6 @@ namespace SkyrimForge.Game.W32
         internal static XMFLOAT4X4 FromAddress(nint address) => new XMFLOAT4X4(address);
 
         internal static XMFLOAT4X4? OrNull(nint address) => address != 0 ? new XMFLOAT4X4(address) : null;
-
-        /// <summary>Whether both views are over one address.</summary>
-        public static bool operator ==(XMFLOAT4X4 left, XMFLOAT4X4 right) => left.address == right.address;
-
-        /// <summary>Whether the views are over different addresses.</summary>
-        public static bool operator !=(XMFLOAT4X4 left, XMFLOAT4X4 right) => left.address != right.address;
-
-        /// <inheritdoc/>
-        public bool Equals(XMFLOAT4X4 other) => address == other.address;
-
-        /// <inheritdoc/>
-        public override bool Equals(object? obj) => obj is XMFLOAT4X4 other && address == other.address;
-
-        /// <inheritdoc/>
-        public override int GetHashCode() => address.GetHashCode();
     }
 
 }

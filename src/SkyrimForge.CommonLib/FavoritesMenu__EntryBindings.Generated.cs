@@ -9,11 +9,7 @@ public static class FavoritesMenu__EntryBindings
 {
     extension(FavoritesMenu.Entry self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_FavoritesMenu__Entry_Delete(self.Address);
         public InventoryEntryData? EntryData { get => InventoryEntryData.OrNull(NativeBindings.SF_FavoritesMenu__Entry_EntryData_Get(self.Address)); set => NativeBindings.SF_FavoritesMenu__Entry_EntryData_Set(self.Address, value?.Address ?? 0); }
         public Form? Item { get => Form.OrNull(NativeBindings.SF_FavoritesMenu__Entry_Item_Get(self.Address)); set => NativeBindings.SF_FavoritesMenu__Entry_Item_Set(self.Address, value?.Address ?? 0); }
@@ -22,7 +18,7 @@ public static class FavoritesMenu__EntryBindings
     extension(FavoritesMenu.Entry)
     {
         /// <summary>Allocates RE::FavoritesMenu::Entry on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static FavoritesMenu.Entry New() => FavoritesMenu.Entry.FromAddress(NativeBindings.SF_FavoritesMenu__Entry_New());
     }
 }

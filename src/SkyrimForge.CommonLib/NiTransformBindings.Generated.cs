@@ -9,11 +9,7 @@ public static class NiTransformBindings
 {
     extension(NiTransform self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiTransform_Delete(self.Address);
         public float GetHeadingAngle(NiPoint3 targPos, bool bAbs = false) => NativeBindings.SF_NiTransform_GetHeadingAngle(self.Address, targPos, bAbs);
         public NiMatrix3 Rotate => NiMatrix3.FromAddress(NativeBindings.SF_NiTransform_Rotate_Get(self.Address));
@@ -24,7 +20,7 @@ public static class NiTransformBindings
     extension(NiTransform)
     {
         /// <summary>Allocates RE::NiTransform on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiTransform New() => NiTransform.FromAddress(NativeBindings.SF_NiTransform_New());
     }
 }

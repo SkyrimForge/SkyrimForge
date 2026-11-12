@@ -9,11 +9,7 @@ public static class TESNPC__LayerBindings
 {
     extension(ActorBase.Layer self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESNPC__Layer_Delete(self.Address);
         public float GetInterpolationValue() => NativeBindings.SF_TESNPC__Layer_GetInterpolationValue(self.Address);
         public ushort InterpolationValue { get => NativeBindings.SF_TESNPC__Layer_InterpolationValue_Get(self.Address); set => NativeBindings.SF_TESNPC__Layer_InterpolationValue_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class TESNPC__LayerBindings
     extension(ActorBase.Layer)
     {
         /// <summary>Allocates RE::TESNPC::Layer on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ActorBase.Layer New() => ActorBase.Layer.FromAddress(NativeBindings.SF_TESNPC__Layer_New());
     }
 }

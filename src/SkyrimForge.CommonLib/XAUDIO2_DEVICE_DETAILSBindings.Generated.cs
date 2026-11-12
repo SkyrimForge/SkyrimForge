@@ -9,11 +9,7 @@ public static class XAUDIO2_DEVICE_DETAILSBindings
 {
     extension(XAUDIO2_DEVICE_DETAILS self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_XAUDIO2_DEVICE_DETAILS_Delete(self.Address);
         public IndexSettableGameList<char> DeviceID => new(self.Address, static address => Sequences.Read((ref char first, int capacity) => NativeBindings.SF_XAUDIO2_DEVICE_DETAILS_DeviceID(address, ref first, capacity), entry => (char?)entry), static address => GameListUtility.Count<char>(address, NativeBindings.SF_XAUDIO2_DEVICE_DETAILS_DeviceID), static (address, index, value) => NativeBindings.SF_XAUDIO2_DEVICE_DETAILS_DeviceID_Set(address, index, value));
         public IndexSettableGameList<char> DisplayName => new(self.Address, static address => Sequences.Read((ref char first, int capacity) => NativeBindings.SF_XAUDIO2_DEVICE_DETAILS_DisplayName(address, ref first, capacity), entry => (char?)entry), static address => GameListUtility.Count<char>(address, NativeBindings.SF_XAUDIO2_DEVICE_DETAILS_DisplayName), static (address, index, value) => NativeBindings.SF_XAUDIO2_DEVICE_DETAILS_DisplayName_Set(address, index, value));
@@ -24,7 +20,7 @@ public static class XAUDIO2_DEVICE_DETAILSBindings
     extension(XAUDIO2_DEVICE_DETAILS)
     {
         /// <summary>Allocates RE::XAUDIO2_DEVICE_DETAILS on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static XAUDIO2_DEVICE_DETAILS New() => XAUDIO2_DEVICE_DETAILS.FromAddress(NativeBindings.SF_XAUDIO2_DEVICE_DETAILS_New());
     }
 }

@@ -9,11 +9,7 @@ public static class BSNavmeshTriangleDoorPortalBindings
 {
     extension(BSNavmeshTriangleDoorPortal self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSNavmeshTriangleDoorPortal_Delete(self.Address);
         public BSPathingDoor? Door => BSPathingDoor.OrNull(NativeBindings.SF_BSNavmeshTriangleDoorPortal_Door_Get(self.Address));
         public ushort OwningTriangleIndex { get => NativeBindings.SF_BSNavmeshTriangleDoorPortal_OwningTriangleIndex_Get(self.Address); set => NativeBindings.SF_BSNavmeshTriangleDoorPortal_OwningTriangleIndex_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class BSNavmeshTriangleDoorPortalBindings
     extension(BSNavmeshTriangleDoorPortal)
     {
         /// <summary>Allocates RE::BSNavmeshTriangleDoorPortal on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSNavmeshTriangleDoorPortal New() => BSNavmeshTriangleDoorPortal.FromAddress(NativeBindings.SF_BSNavmeshTriangleDoorPortal_New());
     }
 }

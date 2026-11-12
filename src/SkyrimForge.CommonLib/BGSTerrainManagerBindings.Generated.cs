@@ -10,11 +10,7 @@ public static class BGSTerrainManagerBindings
     extension(BGSTerrainManager self)
     {
         public BGSTerrainManager.CullState CachedCullState => BGSTerrainManager.CullState.FromAddress(NativeBindings.SF_BGSTerrainManager_CachedCullState_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSTerrainManager_Delete(self.Address);
         public bool HasLOD { get => NativeBindings.SF_BGSTerrainManager_HasLOD_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_HasLOD_Set(self.Address, value); }
         public BSSpinLock ImmediateUpdateLock => BSSpinLock.FromAddress(NativeBindings.SF_BGSTerrainManager_ImmediateUpdateLock_Get(self.Address));
@@ -51,7 +47,7 @@ public static class BGSTerrainManagerBindings
         public static NiNode? GetWaterNode() => NiNode.OrNull(NativeBindings.SF_BGSTerrainManager_GetWaterNode());
         public static bool LoadScreenUp() => NativeBindings.SF_BGSTerrainManager_LoadScreenUp();
         /// <summary>Allocates RE::BGSTerrainManager on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSTerrainManager New() => BGSTerrainManager.FromAddress(NativeBindings.SF_BGSTerrainManager_New());
     }
 }

@@ -10,11 +10,7 @@ public static class bhkThreadMemorySource__RowBindings
     extension(bhkThreadMemorySource.Row self)
     {
         public bhkThreadMemorySource.BlockPage? CurrAlloc { get => bhkThreadMemorySource.BlockPage.OrNull(NativeBindings.SF_bhkThreadMemorySource__Row_CurrAlloc_Get(self.Address)); set => NativeBindings.SF_bhkThreadMemorySource__Row_CurrAlloc_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_bhkThreadMemorySource__Row_Delete(self.Address);
         public int ElemSize { get => NativeBindings.SF_bhkThreadMemorySource__Row_ElemSize_Get(self.Address); set => NativeBindings.SF_bhkThreadMemorySource__Row_ElemSize_Set(self.Address, value); }
         public bhkThreadMemorySource.BlockPage? PageList { get => bhkThreadMemorySource.BlockPage.OrNull(NativeBindings.SF_bhkThreadMemorySource__Row_PageList_Get(self.Address)); set => NativeBindings.SF_bhkThreadMemorySource__Row_PageList_Set(self.Address, value?.Address ?? 0); }
@@ -26,7 +22,7 @@ public static class bhkThreadMemorySource__RowBindings
     extension(bhkThreadMemorySource.Row)
     {
         /// <summary>Allocates RE::bhkThreadMemorySource::Row on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static bhkThreadMemorySource.Row New() => bhkThreadMemorySource.Row.FromAddress(NativeBindings.SF_bhkThreadMemorySource__Row_New());
     }
 }

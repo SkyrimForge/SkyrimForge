@@ -11,18 +11,14 @@ public static class hkpAgent1nSectorBindings
     {
         public uint BytesAllocated { get => NativeBindings.SF_hkpAgent1nSector_BytesAllocated_Get(self.Address); set => NativeBindings.SF_hkpAgent1nSector_BytesAllocated_Set(self.Address, value); }
         public IndexSettableGameList<byte> Data => new(self.Address, static address => Sequences.Read((ref byte first, int capacity) => NativeBindings.SF_hkpAgent1nSector_Data(address, ref first, capacity), entry => (byte?)entry), static address => GameListUtility.Count<byte>(address, NativeBindings.SF_hkpAgent1nSector_Data), static (address, index, value) => NativeBindings.SF_hkpAgent1nSector_Data_Set(address, index, value));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpAgent1nSector_Delete(self.Address);
     }
 
     extension(hkpAgent1nSector)
     {
         /// <summary>Allocates RE::hkpAgent1nSector on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpAgent1nSector New() => hkpAgent1nSector.FromAddress(NativeBindings.SF_hkpAgent1nSector_New());
     }
 }

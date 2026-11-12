@@ -10,11 +10,7 @@ public static class MarkerUsedDataBindings
     extension(MarkerUsedData self)
     {
         public Actor? ActorinMarker { get => Actor.OrNull(NativeBindings.SF_MarkerUsedData_ActorinMarker_Get(self.Address)); set => NativeBindings.SF_MarkerUsedData_ActorinMarker_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_MarkerUsedData_Delete(self.Address);
         public AITimeStamp Expiration => AITimeStamp.FromAddress(NativeBindings.SF_MarkerUsedData_Expiration_Get(self.Address));
         public uint MarkerID { get => NativeBindings.SF_MarkerUsedData_MarkerID_Get(self.Address); set => NativeBindings.SF_MarkerUsedData_MarkerID_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class MarkerUsedDataBindings
     extension(MarkerUsedData)
     {
         /// <summary>Allocates RE::MarkerUsedData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static MarkerUsedData New() => MarkerUsedData.FromAddress(NativeBindings.SF_MarkerUsedData_New());
     }
 }

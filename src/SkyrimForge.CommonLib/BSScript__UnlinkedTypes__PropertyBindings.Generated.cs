@@ -10,11 +10,7 @@ public static class BSScript__UnlinkedTypes__PropertyBindings
     extension(BSScript.UnlinkedTypes.Property self)
     {
         public string AutoVarName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__Property_AutoVarName_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__Property_AutoVarName_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__UnlinkedTypes__Property_Delete(self.Address);
         public string DocString { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__Property_DocString_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__Property_DocString_Set(self.Address, value); }
         public uint Flags { get => NativeBindings.SF_BSScript__UnlinkedTypes__Property_Flags_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__Property_Flags_Set(self.Address, value); }
@@ -27,7 +23,7 @@ public static class BSScript__UnlinkedTypes__PropertyBindings
     extension(BSScript.UnlinkedTypes.Property)
     {
         /// <summary>Allocates RE::BSScript::UnlinkedTypes::Property on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSScript.UnlinkedTypes.Property New() => BSScript.UnlinkedTypes.Property.FromAddress(NativeBindings.SF_BSScript__UnlinkedTypes__Property_New());
     }
 }

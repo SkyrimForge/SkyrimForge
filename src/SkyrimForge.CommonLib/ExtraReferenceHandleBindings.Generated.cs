@@ -10,11 +10,7 @@ public static class ExtraReferenceHandleBindings
     extension(ExtraReferenceHandle self)
     {
         public ObjectReference? ContainerRef { get => ObjectReference.OrNull(NativeBindings.SF_ExtraReferenceHandle_ContainerRef_Get(self.Address)); set => NativeBindings.SF_ExtraReferenceHandle_ContainerRef_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraReferenceHandle_Delete(self.Address);
         public ObjectReference? GetOriginalReference() => ObjectReference.OrNull(NativeBindings.SF_ExtraReferenceHandle_GetOriginalReference(self.Address));
     }
@@ -22,10 +18,7 @@ public static class ExtraReferenceHandleBindings
     extension(ExtraReferenceHandle)
     {
         /// <summary>Allocates RE::ExtraReferenceHandle on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraReferenceHandle New() => ExtraReferenceHandle.FromAddress(NativeBindings.SF_ExtraReferenceHandle_New());
     }
 }

@@ -11,11 +11,7 @@ public static class ExtraPackageBindings
     {
         public bool ActionComplete { get => NativeBindings.SF_ExtraPackage_ActionComplete_Get(self.Address); set => NativeBindings.SF_ExtraPackage_ActionComplete_Set(self.Address, value); }
         public bool Activated { get => NativeBindings.SF_ExtraPackage_Activated_Get(self.Address); set => NativeBindings.SF_ExtraPackage_Activated_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraPackage_Delete(self.Address);
         public bool DoneOnce { get => NativeBindings.SF_ExtraPackage_DoneOnce_Get(self.Address); set => NativeBindings.SF_ExtraPackage_DoneOnce_Set(self.Address, value); }
         public int Index { get => NativeBindings.SF_ExtraPackage_Index_Get(self.Address); set => NativeBindings.SF_ExtraPackage_Index_Set(self.Address, value); }
@@ -25,10 +21,7 @@ public static class ExtraPackageBindings
     extension(ExtraPackage)
     {
         /// <summary>Allocates RE::ExtraPackage on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraPackage New() => ExtraPackage.FromAddress(NativeBindings.SF_ExtraPackage_New());
     }
 }

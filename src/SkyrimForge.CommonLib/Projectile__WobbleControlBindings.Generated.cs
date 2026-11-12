@@ -9,11 +9,7 @@ public static class Projectile__WobbleControlBindings
 {
     extension(Projectile.WobbleControl self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_Projectile__WobbleControl_Delete(self.Address);
         public Projectile? Handle { get => Projectile.OrNull(NativeBindings.SF_Projectile__WobbleControl_Handle_Get(self.Address)); set => NativeBindings.SF_Projectile__WobbleControl_Handle_Set(self.Address, value?.Address ?? 0); }
         public float Wobble { get => NativeBindings.SF_Projectile__WobbleControl_Wobble_Get(self.Address); set => NativeBindings.SF_Projectile__WobbleControl_Wobble_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class Projectile__WobbleControlBindings
     extension(Projectile.WobbleControl)
     {
         /// <summary>Allocates RE::Projectile::WobbleControl on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static Projectile.WobbleControl New() => Projectile.WobbleControl.FromAddress(NativeBindings.SF_Projectile__WobbleControl_New());
     }
 }

@@ -13,11 +13,7 @@ public static class InventoryEntryDataBindings
         public void AddExtraList(ExtraDataList extra) => NativeBindings.SF_InventoryEntryData_AddExtraList(self.Address, extra.Address);
         public int CountDelta { get => NativeBindings.SF_InventoryEntryData_CountDelta_Get(self.Address); set => NativeBindings.SF_InventoryEntryData_CountDelta_Set(self.Address, value); }
         public InventoryEntryData? DeepCopy(InventoryEntryData other) => InventoryEntryData.OrNull(NativeBindings.SF_InventoryEntryData_DeepCopy(self.Address, other.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_InventoryEntryData_Delete(self.Address);
         public ReadableGameList<ExtraDataList> ExtraLists => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_InventoryEntryData_ExtraLists(address, ref first, capacity), ExtraDataList.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_InventoryEntryData_ExtraLists)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_InventoryEntryData_ExtraLists(address, ref first, capacity), ExtraDataList.OrNull) };
         public float GetArmorFinalRating(float armorPerks, float skillMultiplier) => NativeBindings.SF_InventoryEntryData_GetArmorFinalRating(self.Address, armorPerks, skillMultiplier);
@@ -47,7 +43,7 @@ public static class InventoryEntryDataBindings
     extension(InventoryEntryData)
     {
         /// <summary>Allocates RE::InventoryEntryData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static InventoryEntryData New() => InventoryEntryData.FromAddress(NativeBindings.SF_InventoryEntryData_New());
     }
 }

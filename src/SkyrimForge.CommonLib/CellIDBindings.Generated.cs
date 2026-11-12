@@ -9,11 +9,7 @@ public static class CellIDBindings
 {
     extension(CellID self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CellID_Delete(self.Address);
         public short X { get => NativeBindings.SF_CellID_X_Get(self.Address); set => NativeBindings.SF_CellID_X_Set(self.Address, value); }
         public short Y { get => NativeBindings.SF_CellID_Y_Get(self.Address); set => NativeBindings.SF_CellID_Y_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class CellIDBindings
     extension(CellID)
     {
         /// <summary>Allocates RE::CellID on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CellID New() => CellID.FromAddress(NativeBindings.SF_CellID_New());
     }
 }

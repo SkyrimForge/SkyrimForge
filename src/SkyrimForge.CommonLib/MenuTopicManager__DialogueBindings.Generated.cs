@@ -9,11 +9,7 @@ public static class MenuTopicManager__DialogueBindings
 {
     extension(MenuTopicManager.Dialogue self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_MenuTopicManager__Dialogue_Delete(self.Address);
         public bool NeverSaid { get => NativeBindings.SF_MenuTopicManager__Dialogue_NeverSaid_Get(self.Address); set => NativeBindings.SF_MenuTopicManager__Dialogue_NeverSaid_Set(self.Address, value); }
         public Quest? ParentQuest { get => Quest.OrNull(NativeBindings.SF_MenuTopicManager__Dialogue_ParentQuest_Get(self.Address)); set => NativeBindings.SF_MenuTopicManager__Dialogue_ParentQuest_Set(self.Address, value?.Address ?? 0); }
@@ -26,7 +22,7 @@ public static class MenuTopicManager__DialogueBindings
     extension(MenuTopicManager.Dialogue)
     {
         /// <summary>Allocates RE::MenuTopicManager::Dialogue on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static MenuTopicManager.Dialogue New() => MenuTopicManager.Dialogue.FromAddress(NativeBindings.SF_MenuTopicManager__Dialogue_New());
     }
 }

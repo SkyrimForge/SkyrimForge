@@ -9,11 +9,7 @@ public static class ControlMap__LinkedMappingBindings
 {
     extension(ControlMap.LinkedMapping self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ControlMap__LinkedMapping_Delete(self.Address);
         public INPUT_DEVICES.INPUT_DEVICE Device { get => NativeBindings.SF_ControlMap__LinkedMapping_Device_Get(self.Address); set => NativeBindings.SF_ControlMap__LinkedMapping_Device_Set(self.Address, value); }
         public UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID LinkFromContext { get => NativeBindings.SF_ControlMap__LinkedMapping_LinkFromContext_Get(self.Address); set => NativeBindings.SF_ControlMap__LinkedMapping_LinkFromContext_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class ControlMap__LinkedMappingBindings
     extension(ControlMap.LinkedMapping)
     {
         /// <summary>Allocates RE::ControlMap::LinkedMapping on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ControlMap.LinkedMapping New() => ControlMap.LinkedMapping.FromAddress(NativeBindings.SF_ControlMap__LinkedMapping_New());
     }
 }

@@ -9,11 +9,7 @@ public static class BSAnimNoteListener__BSAnimReceiverTypeBindings
 {
     extension(BSAnimNoteListener.BSAnimReceiverType self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSAnimNoteListener__BSAnimReceiverType_Delete(self.Address);
         public BSAnimNote.AnimNoteType NoteType { get => (BSAnimNote.AnimNoteType)NativeBindings.SF_BSAnimNoteListener__BSAnimReceiverType_NoteType_Get(self.Address); set => NativeBindings.SF_BSAnimNoteListener__BSAnimReceiverType_NoteType_Set(self.Address, (uint)value); }
         public IBSAnimNoteReceiver? Receiver { get => IBSAnimNoteReceiver.OrNull(NativeBindings.SF_BSAnimNoteListener__BSAnimReceiverType_Receiver_Get(self.Address)); set => NativeBindings.SF_BSAnimNoteListener__BSAnimReceiverType_Receiver_Set(self.Address, value?.Address ?? 0); }
@@ -22,7 +18,7 @@ public static class BSAnimNoteListener__BSAnimReceiverTypeBindings
     extension(BSAnimNoteListener.BSAnimReceiverType)
     {
         /// <summary>Allocates RE::BSAnimNoteListener::BSAnimReceiverType on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSAnimNoteListener.BSAnimReceiverType New() => BSAnimNoteListener.BSAnimReceiverType.FromAddress(NativeBindings.SF_BSAnimNoteListener__BSAnimReceiverType_New());
     }
 }

@@ -10,11 +10,7 @@ public static class GMatrix2DBindings
     extension(GMatrix2D self)
     {
         public ReadableGameList<float> Data => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_GMatrix2D_Data(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_GMatrix2D_Data)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref float first, int capacity) => NativeBindings.SF_GMatrix2D_Data(address, ref first, capacity), entry => (float?)entry) };
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GMatrix2D_Delete(self.Address);
         public void SetIdentity() => NativeBindings.SF_GMatrix2D_SetIdentity(self.Address);
         public void SetMatrix(GMatrix2D matrix) => NativeBindings.SF_GMatrix2D_SetMatrix(self.Address, matrix.Address);
@@ -24,7 +20,7 @@ public static class GMatrix2DBindings
     extension(GMatrix2D)
     {
         /// <summary>Allocates RE::GMatrix2D on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GMatrix2D New() => GMatrix2D.FromAddress(NativeBindings.SF_GMatrix2D_New());
     }
 }

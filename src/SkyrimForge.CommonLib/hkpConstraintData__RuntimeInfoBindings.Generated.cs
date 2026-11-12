@@ -9,11 +9,7 @@ public static class hkpConstraintData__RuntimeInfoBindings
 {
     extension(hkpConstraintData.RuntimeInfo self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpConstraintData__RuntimeInfo_Delete(self.Address);
         public int NumSolverResults { get => NativeBindings.SF_hkpConstraintData__RuntimeInfo_NumSolverResults_Get(self.Address); set => NativeBindings.SF_hkpConstraintData__RuntimeInfo_NumSolverResults_Set(self.Address, value); }
         public int SizeOfExternalRuntime { get => NativeBindings.SF_hkpConstraintData__RuntimeInfo_SizeOfExternalRuntime_Get(self.Address); set => NativeBindings.SF_hkpConstraintData__RuntimeInfo_SizeOfExternalRuntime_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class hkpConstraintData__RuntimeInfoBindings
     extension(hkpConstraintData.RuntimeInfo)
     {
         /// <summary>Allocates RE::hkpConstraintData::RuntimeInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpConstraintData.RuntimeInfo New() => hkpConstraintData.RuntimeInfo.FromAddress(NativeBindings.SF_hkpConstraintData__RuntimeInfo_New());
     }
 }

@@ -10,11 +10,7 @@ public static class GImageBaseBindings
     extension(GImageBase self)
     {
         public uint DataSize { get => NativeBindings.SF_GImageBase_DataSize_Get(self.Address); set => NativeBindings.SF_GImageBase_DataSize_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GImageBase_Delete(self.Address);
         public GImageBase.ImageFormat Format { get => (GImageBase.ImageFormat)NativeBindings.SF_GImageBase_Format_Get(self.Address); set => NativeBindings.SF_GImageBase_Format_Set(self.Address, (uint)value); }
         public uint Height { get => NativeBindings.SF_GImageBase_Height_Get(self.Address); set => NativeBindings.SF_GImageBase_Height_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class GImageBaseBindings
     extension(GImageBase)
     {
         /// <summary>Allocates RE::GImageBase on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GImageBase New() => GImageBase.FromAddress(NativeBindings.SF_GImageBase_New());
     }
 }

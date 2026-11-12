@@ -11,11 +11,7 @@ public static class ShadowSceneNode__LIGHT_CREATE_PARAMSBindings
     {
         public bool AffectLand { get => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectLand_Get(self.Address); set => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectLand_Set(self.Address, value); }
         public bool AffectWater { get => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectWater_Get(self.Address); set => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectWater_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_Delete(self.Address);
         public float DepthBias { get => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_DepthBias_Get(self.Address); set => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_DepthBias_Set(self.Address, value); }
         public bool Dynamic { get => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_Dynamic_Get(self.Address); set => NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_Dynamic_Set(self.Address, value); }
@@ -33,7 +29,7 @@ public static class ShadowSceneNode__LIGHT_CREATE_PARAMSBindings
     extension(ShadowSceneNode.LIGHT_CREATE_PARAMS)
     {
         /// <summary>Allocates RE::ShadowSceneNode::LIGHT_CREATE_PARAMS on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ShadowSceneNode.LIGHT_CREATE_PARAMS New() => ShadowSceneNode.LIGHT_CREATE_PARAMS.FromAddress(NativeBindings.SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_New());
     }
 }

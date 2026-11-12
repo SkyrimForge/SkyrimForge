@@ -11,11 +11,7 @@ public static class BSVirtualKeyboardDevice__kbInfoBindings
     extension(BSVirtualKeyboardDevice.kbInfo self)
     {
         public nint CancelCallback => NativeBindings.SF_BSVirtualKeyboardDevice__kbInfo_CancelCallback_Get(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSVirtualKeyboardDevice__kbInfo_Delete(self.Address);
         public nint DoneCallback => NativeBindings.SF_BSVirtualKeyboardDevice__kbInfo_DoneCallback_Get(self.Address);
         public uint MaxChars { get => NativeBindings.SF_BSVirtualKeyboardDevice__kbInfo_MaxChars_Get(self.Address); set => NativeBindings.SF_BSVirtualKeyboardDevice__kbInfo_MaxChars_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class BSVirtualKeyboardDevice__kbInfoBindings
     extension(BSVirtualKeyboardDevice.kbInfo)
     {
         /// <summary>Allocates RE::BSVirtualKeyboardDevice::kbInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSVirtualKeyboardDevice.kbInfo New() => BSVirtualKeyboardDevice.kbInfo.FromAddress(NativeBindings.SF_BSVirtualKeyboardDevice__kbInfo_New());
     }
 }

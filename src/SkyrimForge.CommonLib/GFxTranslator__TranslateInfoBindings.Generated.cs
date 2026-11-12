@@ -10,11 +10,7 @@ public static class GFxTranslator__TranslateInfoBindings
 {
     extension(GFxTranslator.TranslateInfo self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GFxTranslator__TranslateInfo_Delete(self.Address);
         public GFxTranslator.TranslateInfo.Flag Flags { get => (GFxTranslator.TranslateInfo.Flag)NativeBindings.SF_GFxTranslator__TranslateInfo_Flags_Get(self.Address); set => NativeBindings.SF_GFxTranslator__TranslateInfo_Flags_Set(self.Address, (byte)value); }
         public string? InstanceName => Marshal.PtrToStringUTF8(NativeBindings.SF_GFxTranslator__TranslateInfo_InstanceName_Get(self.Address));
@@ -28,7 +24,7 @@ public static class GFxTranslator__TranslateInfoBindings
     extension(GFxTranslator.TranslateInfo)
     {
         /// <summary>Allocates RE::GFxTranslator::TranslateInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GFxTranslator.TranslateInfo New() => GFxTranslator.TranslateInfo.FromAddress(NativeBindings.SF_GFxTranslator__TranslateInfo_New());
     }
 }

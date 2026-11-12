@@ -21,10 +21,7 @@ internal static partial class NativeBindings
 /// Checked casts from a scene's action to the kind it actually is.
 /// Scene.Actions returns the BGSSceneAction base. A line of dialogue, a package, and a timer each store what they act on in a derived type.
 /// </summary>
-/// <remarks>
-/// A cast is declared only on the views it can succeed from.
-/// It returns the view itself if the receiver's type makes it certain. Otherwise it returns null unless the object is that type.
-/// </remarks>
+/// <include file="Documentation.Generated.xml" path="docs/cast/*"/>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class SceneActionCasts
 {

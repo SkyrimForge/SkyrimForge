@@ -9,11 +9,7 @@ public static class BGSStoryEventBindings
 {
     extension(BGSStoryEvent self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSStoryEvent_Delete(self.Address);
         public uint Id { get => NativeBindings.SF_BGSStoryEvent_Id_Get(self.Address); set => NativeBindings.SF_BGSStoryEvent_Id_Set(self.Address, value); }
         public uint Index { get => NativeBindings.SF_BGSStoryEvent_Index_Get(self.Address); set => NativeBindings.SF_BGSStoryEvent_Index_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class BGSStoryEventBindings
     extension(BGSStoryEvent)
     {
         /// <summary>Allocates RE::BGSStoryEvent on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSStoryEvent New() => BGSStoryEvent.FromAddress(NativeBindings.SF_BGSStoryEvent_New());
     }
 }

@@ -9,11 +9,7 @@ public static class hkp3AxisSweep__hkpBpEndPointBindings
 {
     extension(hkp3AxisSweep.hkpBpEndPoint self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkp3AxisSweep__hkpBpEndPoint_Delete(self.Address);
         public ushort NodeIndex { get => NativeBindings.SF_hkp3AxisSweep__hkpBpEndPoint_NodeIndex_Get(self.Address); set => NativeBindings.SF_hkp3AxisSweep__hkpBpEndPoint_NodeIndex_Set(self.Address, value); }
         public ushort Value { get => NativeBindings.SF_hkp3AxisSweep__hkpBpEndPoint_Value_Get(self.Address); set => NativeBindings.SF_hkp3AxisSweep__hkpBpEndPoint_Value_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class hkp3AxisSweep__hkpBpEndPointBindings
     extension(hkp3AxisSweep.hkpBpEndPoint)
     {
         /// <summary>Allocates RE::hkp3AxisSweep::hkpBpEndPoint on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkp3AxisSweep.hkpBpEndPoint New() => hkp3AxisSweep.hkpBpEndPoint.FromAddress(NativeBindings.SF_hkp3AxisSweep__hkpBpEndPoint_New());
     }
 }

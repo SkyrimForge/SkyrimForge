@@ -10,11 +10,7 @@ public static class XAUDIO2_BUFFERBindings
     extension(XAUDIO2_BUFFER self)
     {
         public uint AudioBytes { get => NativeBindings.SF_XAUDIO2_BUFFER_AudioBytes_Get(self.Address); set => NativeBindings.SF_XAUDIO2_BUFFER_AudioBytes_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_XAUDIO2_BUFFER_Delete(self.Address);
         public uint Flags { get => NativeBindings.SF_XAUDIO2_BUFFER_Flags_Get(self.Address); set => NativeBindings.SF_XAUDIO2_BUFFER_Flags_Set(self.Address, value); }
         public uint LoopBegin { get => NativeBindings.SF_XAUDIO2_BUFFER_LoopBegin_Get(self.Address); set => NativeBindings.SF_XAUDIO2_BUFFER_LoopBegin_Set(self.Address, value); }
@@ -28,7 +24,7 @@ public static class XAUDIO2_BUFFERBindings
     extension(XAUDIO2_BUFFER)
     {
         /// <summary>Allocates RE::XAUDIO2_BUFFER on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static XAUDIO2_BUFFER New() => XAUDIO2_BUFFER.FromAddress(NativeBindings.SF_XAUDIO2_BUFFER_New());
     }
 }

@@ -10,11 +10,7 @@ public static class BGSLoadFormDataBindings
     extension(BGSLoadFormData self)
     {
         public uint ChangeFlags { get => NativeBindings.SF_BGSLoadFormData_ChangeFlags_Get(self.Address); set => NativeBindings.SF_BGSLoadFormData_ChangeFlags_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSLoadFormData_Delete(self.Address);
         public BGSLoadFormData.Flags GetFlags() => (BGSLoadFormData.Flags)NativeBindings.SF_BGSLoadFormData_Flags_Get(self.Address);
         public void SetFlags(BGSLoadFormData.Flags value) => NativeBindings.SF_BGSLoadFormData_Flags_Set(self.Address, (uint)value);
@@ -29,7 +25,7 @@ public static class BGSLoadFormDataBindings
     extension(BGSLoadFormData)
     {
         /// <summary>Allocates RE::BGSLoadFormData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSLoadFormData New() => BGSLoadFormData.FromAddress(NativeBindings.SF_BGSLoadFormData_New());
     }
 }

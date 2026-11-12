@@ -14,11 +14,7 @@ public static class BSShadowLight__ShadowmapDescriptorBindings
         public NiFrustumPlanes ClipPlanes => NiFrustumPlanes.FromAddress(NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_ClipPlanes_Get(self.Address));
         public uint CullingMode { get => NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_CullingMode_Get(self.Address); set => NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_CullingMode_Set(self.Address, value); }
         public BSCullingProcess? CullingProcess { get => BSCullingProcess.OrNull(NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_CullingProcess_Get(self.Address)); set => NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_CullingProcess_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_Delete(self.Address);
         public bool IsEnabled { get => NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_IsEnabled_Get(self.Address); set => NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_IsEnabled_Set(self.Address, value); }
         public W32.XMFLOAT4X4 LightTransform => W32.XMFLOAT4X4.FromAddress(NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_LightTransform_Get(self.Address));
@@ -31,7 +27,7 @@ public static class BSShadowLight__ShadowmapDescriptorBindings
     extension(BSShadowLight.ShadowmapDescriptor)
     {
         /// <summary>Allocates RE::BSShadowLight::ShadowmapDescriptor on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSShadowLight.ShadowmapDescriptor New() => BSShadowLight.ShadowmapDescriptor.FromAddress(NativeBindings.SF_BSShadowLight__ShadowmapDescriptor_New());
     }
 }

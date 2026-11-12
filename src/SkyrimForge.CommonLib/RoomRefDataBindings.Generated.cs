@@ -9,11 +9,7 @@ public static class RoomRefDataBindings
 {
     extension(RoomRefData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_RoomRefData_Delete(self.Address);
         public TESImageSpace? ImageSpace { get => TESImageSpace.OrNull(NativeBindings.SF_RoomRefData_ImageSpace_Get(self.Address)); set => NativeBindings.SF_RoomRefData_ImageSpace_Set(self.Address, value?.Address ?? 0); }
         public BGSLightingTemplate? LightingTemplate { get => BGSLightingTemplate.OrNull(NativeBindings.SF_RoomRefData_LightingTemplate_Get(self.Address)); set => NativeBindings.SF_RoomRefData_LightingTemplate_Set(self.Address, value?.Address ?? 0); }
@@ -25,7 +21,7 @@ public static class RoomRefDataBindings
     extension(RoomRefData)
     {
         /// <summary>Allocates RE::RoomRefData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static RoomRefData New() => RoomRefData.FromAddress(NativeBindings.SF_RoomRefData_New());
     }
 }

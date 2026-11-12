@@ -11,11 +11,7 @@ public static class NiVisibleArrayBindings
     {
         public uint AllocatedSize { get => NativeBindings.SF_NiVisibleArray_AllocatedSize_Get(self.Address); set => NativeBindings.SF_NiVisibleArray_AllocatedSize_Set(self.Address, value); }
         public uint CurrentSize { get => NativeBindings.SF_NiVisibleArray_CurrentSize_Get(self.Address); set => NativeBindings.SF_NiVisibleArray_CurrentSize_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiVisibleArray_Delete(self.Address);
         public uint GrowBy { get => NativeBindings.SF_NiVisibleArray_GrowBy_Get(self.Address); set => NativeBindings.SF_NiVisibleArray_GrowBy_Set(self.Address, value); }
     }
@@ -23,7 +19,7 @@ public static class NiVisibleArrayBindings
     extension(NiVisibleArray)
     {
         /// <summary>Allocates RE::NiVisibleArray on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiVisibleArray New() => NiVisibleArray.FromAddress(NativeBindings.SF_NiVisibleArray_New());
     }
 }

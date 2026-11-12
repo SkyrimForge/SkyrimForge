@@ -10,11 +10,7 @@ public static class BGSDecalGroupBindings
     extension(BGSDecalGroup self)
     {
         public GameList<uint> DecalGroups => new(self.Address, static address => Sequences.Read((ref uint first, int capacity) => NativeBindings.SF_BGSDecalGroup_DecalGroups(address, ref first, capacity), entry => (uint?)entry), static address => GameListUtility.Count<uint>(address, NativeBindings.SF_BGSDecalGroup_DecalGroups), static (address, value) => NativeBindings.SF_BGSDecalGroup_DecalGroups_PushBack(address, value), static address => NativeBindings.SF_BGSDecalGroup_DecalGroups_Clear(address), static (address, index) => NativeBindings.SF_BGSDecalGroup_DecalGroups_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref uint first, int capacity) => NativeBindings.SF_BGSDecalGroup_DecalGroups(address, ref first, capacity), entry => (uint?)entry) };
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSDecalGroup_Delete(self.Address);
         public bool ManualSaveLoad { get => NativeBindings.SF_BGSDecalGroup_ManualSaveLoad_Get(self.Address); set => NativeBindings.SF_BGSDecalGroup_ManualSaveLoad_Set(self.Address, value); }
         public GameList<DECAL_CREATION_DATA> PendingDecals => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSDecalGroup_PendingDecals(address, ref first, capacity), DECAL_CREATION_DATA.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSDecalGroup_PendingDecals), static (address, value) => NativeBindings.SF_BGSDecalGroup_PendingDecals_PushBack(address, value.Address), static address => NativeBindings.SF_BGSDecalGroup_PendingDecals_Clear(address), static (address, index) => NativeBindings.SF_BGSDecalGroup_PendingDecals_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSDecalGroup_PendingDecals(address, ref first, capacity), DECAL_CREATION_DATA.OrNull) };
@@ -24,7 +20,7 @@ public static class BGSDecalGroupBindings
     extension(BGSDecalGroup)
     {
         /// <summary>Allocates RE::BGSDecalGroup on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSDecalGroup New() => BGSDecalGroup.FromAddress(NativeBindings.SF_BGSDecalGroup_New());
     }
 }

@@ -9,11 +9,7 @@ public static class hkp3AxisSweep__hkpBpMarkerBindings
 {
     extension(hkp3AxisSweep.hkpBpMarker self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkp3AxisSweep__hkpBpMarker_Delete(self.Address);
         public ushort NodeIndex { get => NativeBindings.SF_hkp3AxisSweep__hkpBpMarker_NodeIndex_Get(self.Address); set => NativeBindings.SF_hkp3AxisSweep__hkpBpMarker_NodeIndex_Set(self.Address, value); }
         public ReadableGameList<ushort> OverlappingObjects => new(self.Address, static address => Sequences.Read((ref ushort first, int capacity) => NativeBindings.SF_hkp3AxisSweep__hkpBpMarker_OverlappingObjects(address, ref first, capacity), entry => (ushort?)entry), static address => GameListUtility.Count<ushort>(address, NativeBindings.SF_hkp3AxisSweep__hkpBpMarker_OverlappingObjects)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref ushort first, int capacity) => NativeBindings.SF_hkp3AxisSweep__hkpBpMarker_OverlappingObjects(address, ref first, capacity), entry => (ushort?)entry) };
@@ -23,7 +19,7 @@ public static class hkp3AxisSweep__hkpBpMarkerBindings
     extension(hkp3AxisSweep.hkpBpMarker)
     {
         /// <summary>Allocates RE::hkp3AxisSweep::hkpBpMarker on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkp3AxisSweep.hkpBpMarker New() => hkp3AxisSweep.hkpBpMarker.FromAddress(NativeBindings.SF_hkp3AxisSweep__hkpBpMarker_New());
     }
 }

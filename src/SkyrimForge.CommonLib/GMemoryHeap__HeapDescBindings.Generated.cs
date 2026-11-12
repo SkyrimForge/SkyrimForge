@@ -11,11 +11,7 @@ public static class GMemoryHeap__HeapDescBindings
     {
         public ulong Arena { get => NativeBindings.SF_GMemoryHeap__HeapDesc_Arena_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_Arena_Set(self.Address, value); }
         public void Clear() => NativeBindings.SF_GMemoryHeap__HeapDesc_Clear(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GMemoryHeap__HeapDesc_Delete(self.Address);
         public GMemoryHeap.HeapFlags Flags { get => (GMemoryHeap.HeapFlags)NativeBindings.SF_GMemoryHeap__HeapDesc_Flags_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_Flags_Set(self.Address, (uint)value); }
         public ulong Granularity { get => NativeBindings.SF_GMemoryHeap__HeapDesc_Granularity_Get(self.Address); set => NativeBindings.SF_GMemoryHeap__HeapDesc_Granularity_Set(self.Address, value); }
@@ -29,7 +25,7 @@ public static class GMemoryHeap__HeapDescBindings
     extension(GMemoryHeap.HeapDesc)
     {
         /// <summary>Allocates RE::GMemoryHeap::HeapDesc on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GMemoryHeap.HeapDesc New() => GMemoryHeap.HeapDesc.FromAddress(NativeBindings.SF_GMemoryHeap__HeapDesc_New());
     }
 }

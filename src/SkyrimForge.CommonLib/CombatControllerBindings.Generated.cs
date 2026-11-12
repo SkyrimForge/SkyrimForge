@@ -27,11 +27,7 @@ public static class CombatControllerBindings
         public bool CheckStraightPath(ref NiPoint3 dst, float dist, float minDist = -1f) => NativeBindings.SF_CombatController_CheckStraightPath(self.Address, ref dst, dist, minDist);
         public CombatGroup? CombatGroup { get => CombatGroup.OrNull(NativeBindings.SF_CombatController_CombatGroup_Get(self.Address)); set => NativeBindings.SF_CombatController_CombatGroup_Set(self.Address, value?.Address ?? 0); }
         public CombatStyle? CombatStyle { get => CombatStyle.OrNull(NativeBindings.SF_CombatController_CombatStyle_Get(self.Address)); set => NativeBindings.SF_CombatController_CombatStyle_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CombatController_Delete(self.Address);
         public CombatController.AE_RUNTIME_DATA? GetAERuntimeData() => CombatController.AE_RUNTIME_DATA.OrNull(NativeBindings.SF_CombatController_GetAERuntimeData(self.Address));
         public bool IgnoringCombat { get => NativeBindings.SF_CombatController_IgnoringCombat_Get(self.Address); set => NativeBindings.SF_CombatController_IgnoringCombat_Set(self.Address, value); }
@@ -51,7 +47,7 @@ public static class CombatControllerBindings
     extension(CombatController)
     {
         /// <summary>Allocates RE::CombatController on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CombatController New() => CombatController.FromAddress(NativeBindings.SF_CombatController_New());
     }
 }

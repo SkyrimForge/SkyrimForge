@@ -13,11 +13,7 @@ public static class InventoryChangesBindings
         public void AddEntryData(InventoryEntryData entry) => NativeBindings.SF_InventoryChanges_AddEntryData(self.Address, entry.Address);
         public float ArmorWeight { get => NativeBindings.SF_InventoryChanges_ArmorWeight_Get(self.Address); set => NativeBindings.SF_InventoryChanges_ArmorWeight_Set(self.Address, value); }
         public bool Changed { get => NativeBindings.SF_InventoryChanges_Changed_Get(self.Address); set => NativeBindings.SF_InventoryChanges_Changed_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_InventoryChanges_Delete(self.Address);
         public ExtraDataList? EnchantObject<TTESBoundObject>(TTESBoundObject obj, ExtraDataList extraList, Enchantment enchantment, ushort charge) where TTESBoundObject : ITESBoundObject => ExtraDataList.OrNull(NativeBindings.SF_InventoryChanges_EnchantObject(self.Address, obj.Address, extraList.Address, enchantment.Address, charge));
         public ReadableGameList<InventoryEntryData> EntryList => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_InventoryChanges_EntryList(address, ref first, capacity), InventoryEntryData.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_InventoryChanges_EntryList)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_InventoryChanges_EntryList(address, ref first, capacity), InventoryEntryData.OrNull) };
@@ -52,7 +48,7 @@ public static class InventoryChangesBindings
     extension(InventoryChanges)
     {
         /// <summary>Allocates RE::InventoryChanges on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static InventoryChanges New() => InventoryChanges.FromAddress(NativeBindings.SF_InventoryChanges_New());
     }
 }

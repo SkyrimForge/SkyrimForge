@@ -11,11 +11,7 @@ public static class BSXAudio2DataSrc__StreamPacketBindings
     {
         public IndexSettableGameList<byte> Data => new(self.Address, static address => Sequences.Read((ref byte first, int capacity) => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Data(address, ref first, capacity), entry => (byte?)entry), static address => GameListUtility.Count<byte>(address, NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Data), static (address, index, value) => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Data_Set(address, index, value));
         public uint DataOffset { get => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_DataOffset_Get(self.Address); set => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_DataOffset_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Delete(self.Address);
         public uint Size { get => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Size_Get(self.Address); set => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Size_Set(self.Address, value); }
     }
@@ -23,7 +19,7 @@ public static class BSXAudio2DataSrc__StreamPacketBindings
     extension(BSXAudio2DataSrc.StreamPacket)
     {
         /// <summary>Allocates RE::BSXAudio2DataSrc::StreamPacket on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSXAudio2DataSrc.StreamPacket New() => BSXAudio2DataSrc.StreamPacket.FromAddress(NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_New());
     }
 }

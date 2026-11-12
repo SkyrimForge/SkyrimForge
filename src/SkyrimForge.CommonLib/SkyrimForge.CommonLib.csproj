@@ -21,4 +21,9 @@
     <InternalsVisibleTo Include="SkyrimForge.ApiSanityCheck" />
   </ItemGroup>
 
+  <!-- Generated doc comments include text from this file, so a change to it alone must recompile the project. -->
+  <ItemGroup>
+    <CustomAdditionalCompileInputs Include="Documentation.Generated.xml" />
+  </ItemGroup>
+
 </Project>

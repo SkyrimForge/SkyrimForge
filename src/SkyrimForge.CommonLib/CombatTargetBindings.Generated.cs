@@ -11,11 +11,7 @@ public static class CombatTargetBindings
     {
         public Actor? AttackedMember { get => Actor.OrNull(NativeBindings.SF_CombatTarget_AttackedMember_Get(self.Address)); set => NativeBindings.SF_CombatTarget_AttackedMember_Set(self.Address, value?.Address ?? 0); }
         public ushort AttackerCount { get => NativeBindings.SF_CombatTarget_AttackerCount_Get(self.Address); set => NativeBindings.SF_CombatTarget_AttackerCount_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CombatTarget_Delete(self.Address);
         public int DetectLevel { get => NativeBindings.SF_CombatTarget_DetectLevel_Get(self.Address); set => NativeBindings.SF_CombatTarget_DetectLevel_Set(self.Address, value); }
         public CombatTarget.Flags GetFlags() => (CombatTarget.Flags)NativeBindings.SF_CombatTarget_Flags_Get(self.Address);
@@ -30,7 +26,7 @@ public static class CombatTargetBindings
     extension(CombatTarget)
     {
         /// <summary>Allocates RE::CombatTarget on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CombatTarget New() => CombatTarget.FromAddress(NativeBindings.SF_CombatTarget_New());
     }
 }

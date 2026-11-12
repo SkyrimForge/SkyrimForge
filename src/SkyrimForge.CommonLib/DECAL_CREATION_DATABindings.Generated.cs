@@ -17,11 +17,7 @@ public static class DECAL_CREATION_DATABindings
         public float ColorB { get => NativeBindings.SF_DECAL_CREATION_DATA_ColorB_Get(self.Address); set => NativeBindings.SF_DECAL_CREATION_DATA_ColorB_Set(self.Address, value); }
         public float ColorG { get => NativeBindings.SF_DECAL_CREATION_DATA_ColorG_Get(self.Address); set => NativeBindings.SF_DECAL_CREATION_DATA_ColorG_Set(self.Address, value); }
         public float ColorR { get => NativeBindings.SF_DECAL_CREATION_DATA_ColorR_Get(self.Address); set => NativeBindings.SF_DECAL_CREATION_DATA_ColorR_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_DECAL_CREATION_DATA_Delete(self.Address);
         public float Depth { get => NativeBindings.SF_DECAL_CREATION_DATA_Depth_Get(self.Address); set => NativeBindings.SF_DECAL_CREATION_DATA_Depth_Set(self.Address, value); }
         public NiPoint3 Direction { get => NativeBindings.SF_DECAL_CREATION_DATA_Direction_Get(self.Address); set => NativeBindings.SF_DECAL_CREATION_DATA_Direction_Set(self.Address, value); }
@@ -42,7 +38,7 @@ public static class DECAL_CREATION_DATABindings
     extension(DECAL_CREATION_DATA)
     {
         /// <summary>Allocates RE::DECAL_CREATION_DATA on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static DECAL_CREATION_DATA New() => DECAL_CREATION_DATA.FromAddress(NativeBindings.SF_DECAL_CREATION_DATA_New());
     }
 }

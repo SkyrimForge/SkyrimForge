@@ -9,11 +9,7 @@ public static class hkbFootIkDriver__InternalLegDataBindings
 {
     extension(hkbFootIkDriver.InternalLegData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkbFootIkDriver__InternalLegData_Delete(self.Address);
         public hkaFootPlacementIkSolver? FootIkSolver { get => hkaFootPlacementIkSolver.OrNull(NativeBindings.SF_hkbFootIkDriver__InternalLegData_FootIkSolver_Get(self.Address)); set => NativeBindings.SF_hkbFootIkDriver__InternalLegData_FootIkSolver_Set(self.Address, value?.Address ?? 0); }
         public IndexSettableGameList<float> GroundNormal => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_hkbFootIkDriver__InternalLegData_GroundNormal(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_hkbFootIkDriver__InternalLegData_GroundNormal), static (address, index, value) => NativeBindings.SF_hkbFootIkDriver__InternalLegData_GroundNormal_Set(address, index, value));
@@ -26,7 +22,7 @@ public static class hkbFootIkDriver__InternalLegDataBindings
     extension(hkbFootIkDriver.InternalLegData)
     {
         /// <summary>Allocates RE::hkbFootIkDriver::InternalLegData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkbFootIkDriver.InternalLegData New() => hkbFootIkDriver.InternalLegData.FromAddress(NativeBindings.SF_hkbFootIkDriver__InternalLegData_New());
     }
 }

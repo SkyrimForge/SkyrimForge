@@ -9,11 +9,7 @@ public static class CombatMemberBindings
 {
     extension(CombatMember self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CombatMember_Delete(self.Address);
         public float GroupStrengthUpdateTimer { get => NativeBindings.SF_CombatMember_GroupStrengthUpdateTimer_Get(self.Address); set => NativeBindings.SF_CombatMember_GroupStrengthUpdateTimer_Set(self.Address, value); }
         public Actor? MemberHandle { get => Actor.OrNull(NativeBindings.SF_CombatMember_MemberHandle_Get(self.Address)); set => NativeBindings.SF_CombatMember_MemberHandle_Set(self.Address, value?.Address ?? 0); }
@@ -23,7 +19,7 @@ public static class CombatMemberBindings
     extension(CombatMember)
     {
         /// <summary>Allocates RE::CombatMember on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CombatMember New() => CombatMember.FromAddress(NativeBindings.SF_CombatMember_New());
     }
 }

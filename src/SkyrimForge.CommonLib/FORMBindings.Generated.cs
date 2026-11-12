@@ -9,11 +9,7 @@ public static class FORMBindings
 {
     extension(FORM self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_FORM_Delete(self.Address);
         public uint Flags { get => NativeBindings.SF_FORM_Flags_Get(self.Address); set => NativeBindings.SF_FORM_Flags_Set(self.Address, value); }
         public uint Form { get => NativeBindings.SF_FORM_Form_Get(self.Address); set => NativeBindings.SF_FORM_Form_Set(self.Address, value); }
@@ -27,7 +23,7 @@ public static class FORMBindings
     extension(FORM)
     {
         /// <summary>Allocates RE::FORM on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static FORM New() => FORM.FromAddress(NativeBindings.SF_FORM_New());
     }
 }

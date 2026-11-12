@@ -10,11 +10,7 @@ public static class PlayerControlsDataBindings
     extension(PlayerControlsData self)
     {
         public bool AutoMove { get => NativeBindings.SF_PlayerControlsData_AutoMove_Get(self.Address); set => NativeBindings.SF_PlayerControlsData_AutoMove_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_PlayerControlsData_Delete(self.Address);
         public bool FovSlideMode { get => NativeBindings.SF_PlayerControlsData_FovSlideMode_Get(self.Address); set => NativeBindings.SF_PlayerControlsData_FovSlideMode_Set(self.Address, value); }
         public NiPoint2 LookInputVec => NiPoint2.FromAddress(NativeBindings.SF_PlayerControlsData_LookInputVec_Get(self.Address));
@@ -31,7 +27,7 @@ public static class PlayerControlsDataBindings
     extension(PlayerControlsData)
     {
         /// <summary>Allocates RE::PlayerControlsData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static PlayerControlsData New() => PlayerControlsData.FromAddress(NativeBindings.SF_PlayerControlsData_New());
     }
 }

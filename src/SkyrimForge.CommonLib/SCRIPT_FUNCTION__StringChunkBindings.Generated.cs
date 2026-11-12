@@ -19,7 +19,7 @@ public static class SCRIPT_FUNCTION__StringChunkBindings
     extension(SCRIPT_FUNCTION.StringChunk)
     {
         /// <summary>Allocates RE::SCRIPT_FUNCTION::StringChunk on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static SCRIPT_FUNCTION.StringChunk New() => SCRIPT_FUNCTION.StringChunk.FromAddress(NativeBindings.SF_SCRIPT_FUNCTION__StringChunk_New());
     }
 }

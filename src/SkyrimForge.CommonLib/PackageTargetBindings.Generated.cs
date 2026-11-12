@@ -9,11 +9,7 @@ public static class PackageTargetBindings
 {
     extension(PackageTarget self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_PackageTarget_Delete(self.Address);
         public sbyte TargType { get => NativeBindings.SF_PackageTarget_TargType_Get(self.Address); set => NativeBindings.SF_PackageTarget_TargType_Set(self.Address, value); }
         public PackageTarget.Target GetTarget() => PackageTarget.Target.FromAddress(NativeBindings.SF_PackageTarget_Target_Get(self.Address));
@@ -23,7 +19,7 @@ public static class PackageTargetBindings
     extension(PackageTarget)
     {
         /// <summary>Allocates RE::PackageTarget on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static PackageTarget New() => PackageTarget.FromAddress(NativeBindings.SF_PackageTarget_New());
     }
 }

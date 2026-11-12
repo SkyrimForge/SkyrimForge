@@ -9,11 +9,7 @@ public static class TESRegionPointList__ScaleResultBindings
 {
     extension(TESRegionPointList.ScaleResult self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESRegionPointList__ScaleResult_Delete(self.Address);
         public float Dist { get => NativeBindings.SF_TESRegionPointList__ScaleResult_Dist_Get(self.Address); set => NativeBindings.SF_TESRegionPointList__ScaleResult_Dist_Set(self.Address, value); }
         public TESRegionPoint Point => TESRegionPoint.FromAddress(NativeBindings.SF_TESRegionPointList__ScaleResult_Point_Get(self.Address));
@@ -23,7 +19,7 @@ public static class TESRegionPointList__ScaleResultBindings
     extension(TESRegionPointList.ScaleResult)
     {
         /// <summary>Allocates RE::TESRegionPointList::ScaleResult on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static TESRegionPointList.ScaleResult New() => TESRegionPointList.ScaleResult.FromAddress(NativeBindings.SF_TESRegionPointList__ScaleResult_New());
     }
 }

@@ -10,11 +10,7 @@ public static class UIMessageBindings
     extension(UIMessage self)
     {
         public IUIMessageData? Data { get => IUIMessageData.OrNull(NativeBindings.SF_UIMessage_Data_Get(self.Address)); set => NativeBindings.SF_UIMessage_Data_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_UIMessage_Delete(self.Address);
         public bool IsPooled { get => NativeBindings.SF_UIMessage_IsPooled_Get(self.Address); set => NativeBindings.SF_UIMessage_IsPooled_Set(self.Address, value); }
         public string Menu { get => BindingUtility.CopyNonNullString(NativeBindings.SF_UIMessage_Menu_Get(self.Address)); set => NativeBindings.SF_UIMessage_Menu_Set(self.Address, value); }
@@ -24,7 +20,7 @@ public static class UIMessageBindings
     extension(UIMessage)
     {
         /// <summary>Allocates RE::UIMessage on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static UIMessage New() => UIMessage.FromAddress(NativeBindings.SF_UIMessage_New());
     }
 }

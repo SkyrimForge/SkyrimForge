@@ -9,11 +9,7 @@ public static class GSysAllocPaged__InfoBindings
 {
     extension(GSysAllocPaged.Info self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GSysAllocPaged__Info_Delete(self.Address);
         public ulong Granularity { get => NativeBindings.SF_GSysAllocPaged__Info_Granularity_Get(self.Address); set => NativeBindings.SF_GSysAllocPaged__Info_Granularity_Set(self.Address, value); }
         public bool HasRealloc { get => NativeBindings.SF_GSysAllocPaged__Info_HasRealloc_Get(self.Address); set => NativeBindings.SF_GSysAllocPaged__Info_HasRealloc_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class GSysAllocPaged__InfoBindings
     extension(GSysAllocPaged.Info)
     {
         /// <summary>Allocates RE::GSysAllocPaged::Info on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GSysAllocPaged.Info New() => GSysAllocPaged.Info.FromAddress(NativeBindings.SF_GSysAllocPaged__Info_New());
     }
 }

@@ -11,18 +11,14 @@ public static class BSGraphics__ConstantGroupBindings
     {
         public W32.ID3D11Buffer? Buffer { get => W32.ID3D11Buffer.OrNull(NativeBindings.SF_BSGraphics__ConstantGroup_Buffer_Get(self.Address)); set => NativeBindings.SF_BSGraphics__ConstantGroup_Buffer_Set(self.Address, value?.Address ?? 0); }
         public nint Data => NativeBindings.SF_BSGraphics__ConstantGroup_Data_Get(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__ConstantGroup_Delete(self.Address);
     }
 
     extension(BSGraphics.ConstantGroup)
     {
         /// <summary>Allocates RE::BSGraphics::ConstantGroup on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.ConstantGroup New() => BSGraphics.ConstantGroup.FromAddress(NativeBindings.SF_BSGraphics__ConstantGroup_New());
     }
 }

@@ -11,11 +11,7 @@ public static class BSSmallBlockAllocator__MegaBlockPageBindings
     {
         public ReadableGameList<BlockPageInternal> BlockPages => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_BlockPages(address, ref first, capacity), BlockPageInternal.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_BlockPages));
         public bool Decommitted { get => NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_Decommitted_Get(self.Address); set => NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_Decommitted_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_Delete(self.Address);
         public ReplaceableGameList<BSSmallBlockAllocatorUtil.BlockPage> FreeBlockPages => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_FreeBlockPages(address, ref first, capacity), BSSmallBlockAllocatorUtil.BlockPage.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_FreeBlockPages), static (address, entries) => NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_FreeBlockPages_Set(address, [.. System.Linq.Enumerable.Select(entries, entry => entry.Address)], entries.Count)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_FreeBlockPages(address, ref first, capacity), BSSmallBlockAllocatorUtil.BlockPage.OrNull) };
         public BSSmallBlockAllocator.MegaBlockPage? Left { get => BSSmallBlockAllocator.MegaBlockPage.OrNull(NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_Left_Get(self.Address)); set => NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_Left_Set(self.Address, value?.Address ?? 0); }
@@ -28,7 +24,7 @@ public static class BSSmallBlockAllocator__MegaBlockPageBindings
     extension(BSSmallBlockAllocator.MegaBlockPage)
     {
         /// <summary>Allocates RE::BSSmallBlockAllocator::MegaBlockPage on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSSmallBlockAllocator.MegaBlockPage New() => BSSmallBlockAllocator.MegaBlockPage.FromAddress(NativeBindings.SF_BSSmallBlockAllocator__MegaBlockPage_New());
     }
 }

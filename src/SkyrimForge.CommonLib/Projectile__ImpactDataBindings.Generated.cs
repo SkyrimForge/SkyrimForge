@@ -14,11 +14,7 @@ public static class Projectile__ImpactDataBindings
         public ObjectReference? Collidee { get => ObjectReference.OrNull(NativeBindings.SF_Projectile__ImpactData_Collidee_Get(self.Address)); set => NativeBindings.SF_Projectile__ImpactData_Collidee_Set(self.Address, value?.Address ?? 0); }
         public NiNode? DamageRootNode { get => NiNode.OrNull(NativeBindings.SF_Projectile__ImpactData_DamageRootNode_Get(self.Address)); set => NativeBindings.SF_Projectile__ImpactData_DamageRootNode_Set(self.Address, value?.Address ?? 0); }
         public int DamageRootNodeType { get => NativeBindings.SF_Projectile__ImpactData_DamageRootNodeType_Get(self.Address); set => NativeBindings.SF_Projectile__ImpactData_DamageRootNodeType_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_Projectile__ImpactData_Delete(self.Address);
         public NiPoint3 DesiredTargetLoc { get => NativeBindings.SF_Projectile__ImpactData_DesiredTargetLoc_Get(self.Address); set => NativeBindings.SF_Projectile__ImpactData_DesiredTargetLoc_Set(self.Address, value); }
         public ImpactResult ImpactResult { get => NativeBindings.SF_Projectile__ImpactData_ImpactResult_Get(self.Address); set => NativeBindings.SF_Projectile__ImpactData_ImpactResult_Set(self.Address, value); }
@@ -29,7 +25,7 @@ public static class Projectile__ImpactDataBindings
     extension(Projectile.ImpactData)
     {
         /// <summary>Allocates RE::Projectile::ImpactData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static Projectile.ImpactData New() => Projectile.ImpactData.FromAddress(NativeBindings.SF_Projectile__ImpactData_New());
     }
 }

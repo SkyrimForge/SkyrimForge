@@ -12,11 +12,7 @@ public static class BSScript__ObjectBindings
         public uint Constructed { get => NativeBindings.SF_BSScript__Object_Constructed_Get(self.Address); set => NativeBindings.SF_BSScript__Object_Constructed_Set(self.Address, value); }
         public string CurrentState { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__Object_CurrentState_Get(self.Address)); set => NativeBindings.SF_BSScript__Object_CurrentState_Set(self.Address, value); }
         public uint DecRef() => NativeBindings.SF_BSScript__Object_DecRef(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__Object_Delete(self.Address);
         public ulong GetHandle() => NativeBindings.SF_BSScript__Object_GetHandle(self.Address);
         public BSScript.Variable? GetProperty(string name) => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Object_GetProperty(self.Address, name ?? throw new System.ArgumentNullException(nameof(name))));
@@ -39,7 +35,7 @@ public static class BSScript__ObjectBindings
     extension(BSScript.Object_)
     {
         /// <summary>Allocates RE::BSScript::Object on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSScript.Object_ New() => BSScript.Object_.FromAddress(NativeBindings.SF_BSScript__Object_New());
     }
 }

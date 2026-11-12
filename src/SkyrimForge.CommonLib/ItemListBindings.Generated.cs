@@ -9,11 +9,7 @@ public static class ItemListBindings
 {
     extension(ItemList self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ItemList_Delete(self.Address);
         public GFxValue EntryList => GFxValue.FromAddress(NativeBindings.SF_ItemList_EntryList_Get(self.Address));
         public ItemList.Item? GetSelectedItem() => ItemList.Item.OrNull(NativeBindings.SF_ItemList_GetSelectedItem(self.Address));
@@ -28,7 +24,7 @@ public static class ItemListBindings
     extension(ItemList)
     {
         /// <summary>Allocates RE::ItemList on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ItemList New() => ItemList.FromAddress(NativeBindings.SF_ItemList_New());
     }
 }

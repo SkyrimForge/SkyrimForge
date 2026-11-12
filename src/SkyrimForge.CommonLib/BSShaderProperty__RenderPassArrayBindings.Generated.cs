@@ -10,11 +10,7 @@ public static class BSShaderProperty__RenderPassArrayBindings
     extension(BSShaderProperty.RenderPassArray self)
     {
         public void Clear() => NativeBindings.SF_BSShaderProperty__RenderPassArray_Clear(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSShaderProperty__RenderPassArray_Delete(self.Address);
         public BSRenderPass? EmplacePass<TBSShader, TBSShaderProperty, TBSGeometry>(TBSShader shader, TBSShaderProperty property, TBSGeometry geometry, uint technique, byte numLights = 0, BSLight? light0 = null, BSLight? light1 = null, BSLight? light2 = null, BSLight? light3 = null) where TBSShader : IBSShader where TBSShaderProperty : IBSShaderProperty where TBSGeometry : IBSGeometry => BSRenderPass.OrNull(NativeBindings.SF_BSShaderProperty__RenderPassArray_EmplacePass(self.Address, shader.Address, property.Address, geometry.Address, technique, numLights, light0?.Address ?? 0, light1?.Address ?? 0, light2?.Address ?? 0, light3?.Address ?? 0));
         public BSRenderPass? Head { get => BSRenderPass.OrNull(NativeBindings.SF_BSShaderProperty__RenderPassArray_Head_Get(self.Address)); set => NativeBindings.SF_BSShaderProperty__RenderPassArray_Head_Set(self.Address, value?.Address ?? 0); }
@@ -23,7 +19,7 @@ public static class BSShaderProperty__RenderPassArrayBindings
     extension(BSShaderProperty.RenderPassArray)
     {
         /// <summary>Allocates RE::BSShaderProperty::RenderPassArray on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSShaderProperty.RenderPassArray New() => BSShaderProperty.RenderPassArray.FromAddress(NativeBindings.SF_BSShaderProperty__RenderPassArray_New());
     }
 }

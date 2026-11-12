@@ -9,11 +9,7 @@ public static class BGSQuestInstanceTextBindings
 {
     extension(BGSQuestInstanceText self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSQuestInstanceText_Delete(self.Address);
         public uint Id { get => NativeBindings.SF_BGSQuestInstanceText_Id_Get(self.Address); set => NativeBindings.SF_BGSQuestInstanceText_Id_Set(self.Address, value); }
         public ushort JournalStage { get => NativeBindings.SF_BGSQuestInstanceText_JournalStage_Get(self.Address); set => NativeBindings.SF_BGSQuestInstanceText_JournalStage_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class BGSQuestInstanceTextBindings
     extension(BGSQuestInstanceText)
     {
         /// <summary>Allocates RE::BGSQuestInstanceText on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSQuestInstanceText New() => BGSQuestInstanceText.FromAddress(NativeBindings.SF_BGSQuestInstanceText_New());
     }
 }

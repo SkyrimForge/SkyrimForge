@@ -9,11 +9,7 @@ public static class NiSkinData__BoneVertDataBindings
 {
     extension(NiSkinData.BoneVertData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiSkinData__BoneVertData_Delete(self.Address);
         public ushort Vert { get => NativeBindings.SF_NiSkinData__BoneVertData_Vert_Get(self.Address); set => NativeBindings.SF_NiSkinData__BoneVertData_Vert_Set(self.Address, value); }
         public float Weight { get => NativeBindings.SF_NiSkinData__BoneVertData_Weight_Get(self.Address); set => NativeBindings.SF_NiSkinData__BoneVertData_Weight_Set(self.Address, value); }
@@ -22,7 +18,7 @@ public static class NiSkinData__BoneVertDataBindings
     extension(NiSkinData.BoneVertData)
     {
         /// <summary>Allocates RE::NiSkinData::BoneVertData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiSkinData.BoneVertData New() => NiSkinData.BoneVertData.FromAddress(NativeBindings.SF_NiSkinData__BoneVertData_New());
     }
 }

@@ -26,11 +26,7 @@ public static class CombatStateBindings
         public bool CheckShouldHide() => NativeBindings.SF_CombatState_CheckShouldHide(self.Address);
         public RemoveOnlyGameList<CombatThreat> CombatThreats => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_CombatState_CombatThreats(address, ref first, capacity), CombatThreat.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_CombatState_CombatThreats), static address => NativeBindings.SF_CombatState_CombatThreats_Clear(address), static (address, index) => NativeBindings.SF_CombatState_CombatThreats_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_CombatState_CombatThreats(address, ref first, capacity), CombatThreat.OrNull) };
         public float ConfidenceModifier { get => NativeBindings.SF_CombatState_ConfidenceModifier_Get(self.Address); set => NativeBindings.SF_CombatState_ConfidenceModifier_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CombatState_Delete(self.Address);
         public AITimer FleeDialogueTimer => AITimer.FromAddress(NativeBindings.SF_CombatState_FleeDialogueTimer_Get(self.Address));
         public bool IsDetected { get => NativeBindings.SF_CombatState_IsDetected_Get(self.Address); set => NativeBindings.SF_CombatState_IsDetected_Set(self.Address, value); }
@@ -54,7 +50,7 @@ public static class CombatStateBindings
     extension(CombatState)
     {
         /// <summary>Allocates RE::CombatState on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CombatState New() => CombatState.FromAddress(NativeBindings.SF_CombatState_New());
     }
 }

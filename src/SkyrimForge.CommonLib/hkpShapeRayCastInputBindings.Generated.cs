@@ -10,11 +10,7 @@ public static class hkpShapeRayCastInputBindings
     extension(hkpShapeRayCastInput self)
     {
         public CFilter CollisionFilterInfo => CFilter.FromAddress(NativeBindings.SF_hkpShapeRayCastInput_CollisionFilterInfo_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpShapeRayCastInput_Delete(self.Address);
         public hkVector4 From => hkVector4.FromAddress(NativeBindings.SF_hkpShapeRayCastInput_From_Get(self.Address));
         public hkpRayShapeCollectionFilter? RayShapeCollectionFilter => hkpRayShapeCollectionFilter.OrNull(NativeBindings.SF_hkpShapeRayCastInput_RayShapeCollectionFilter_Get(self.Address));
@@ -24,7 +20,7 @@ public static class hkpShapeRayCastInputBindings
     extension(hkpShapeRayCastInput)
     {
         /// <summary>Allocates RE::hkpShapeRayCastInput on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpShapeRayCastInput New() => hkpShapeRayCastInput.FromAddress(NativeBindings.SF_hkpShapeRayCastInput_New());
     }
 }

@@ -9,11 +9,7 @@ public static class PerkDataBindings
 {
     extension(PerkData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_PerkData_Delete(self.Address);
         public bool Hidden { get => NativeBindings.SF_PerkData_Hidden_Get(self.Address); set => NativeBindings.SF_PerkData_Hidden_Set(self.Address, value); }
         public byte Level { get => NativeBindings.SF_PerkData_Level_Get(self.Address); set => NativeBindings.SF_PerkData_Level_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class PerkDataBindings
     extension(PerkData)
     {
         /// <summary>Allocates RE::PerkData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static PerkData New() => PerkData.FromAddress(NativeBindings.SF_PerkData_New());
     }
 }

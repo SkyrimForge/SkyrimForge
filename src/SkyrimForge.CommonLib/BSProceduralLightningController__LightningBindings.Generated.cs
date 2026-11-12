@@ -12,18 +12,14 @@ public static class BSProceduralLightningController__LightningBindings
         public ushort A { get => NativeBindings.SF_BSProceduralLightningController__Lightning_A_Get(self.Address); set => NativeBindings.SF_BSProceduralLightningController__Lightning_A_Set(self.Address, value); }
         public ushort B { get => NativeBindings.SF_BSProceduralLightningController__Lightning_B_Get(self.Address); set => NativeBindings.SF_BSProceduralLightningController__Lightning_B_Set(self.Address, value); }
         public ushort C { get => NativeBindings.SF_BSProceduralLightningController__Lightning_C_Get(self.Address); set => NativeBindings.SF_BSProceduralLightningController__Lightning_C_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSProceduralLightningController__Lightning_Delete(self.Address);
     }
 
     extension(BSProceduralLightningController.Lightning)
     {
         /// <summary>Allocates RE::BSProceduralLightningController::Lightning on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSProceduralLightningController.Lightning New() => BSProceduralLightningController.Lightning.FromAddress(NativeBindings.SF_BSProceduralLightningController__Lightning_New());
     }
 }

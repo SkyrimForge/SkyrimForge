@@ -10,11 +10,7 @@ public static class ContainerItemExtraBindings
     extension(ContainerItemExtra self)
     {
         public ContainerItemExtra.Conditional GetConditional() => ContainerItemExtra.Conditional.FromAddress(NativeBindings.SF_ContainerItemExtra_Conditional_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ContainerItemExtra_Delete(self.Address);
         public float HealthMult { get => NativeBindings.SF_ContainerItemExtra_HealthMult_Get(self.Address); set => NativeBindings.SF_ContainerItemExtra_HealthMult_Set(self.Address, value); }
         public Form? Owner { get => Form.OrNull(NativeBindings.SF_ContainerItemExtra_Owner_Get(self.Address)); set => NativeBindings.SF_ContainerItemExtra_Owner_Set(self.Address, value?.Address ?? 0); }
@@ -23,7 +19,7 @@ public static class ContainerItemExtraBindings
     extension(ContainerItemExtra)
     {
         /// <summary>Allocates RE::ContainerItemExtra on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ContainerItemExtra New() => ContainerItemExtra.FromAddress(NativeBindings.SF_ContainerItemExtra_New());
     }
 }

@@ -16,6 +16,6 @@ public interface IPapyrusKeyword : IKeyword { }
 /// </summary>
 public interface IPapyrusSpell : ISpell { }
 
-public readonly partial struct Keyword : IPapyrusKeyword { }
-public readonly partial struct LocationRefType : IPapyrusKeyword { }
-public readonly partial struct Spell : IPapyrusSpell { }
+public readonly partial record struct Keyword : IPapyrusKeyword { }
+public readonly partial record struct LocationRefType : IPapyrusKeyword { }
+public readonly partial record struct Spell : IPapyrusSpell { }

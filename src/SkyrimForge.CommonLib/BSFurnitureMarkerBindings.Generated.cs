@@ -11,11 +11,7 @@ public static class BSFurnitureMarkerBindings
     {
         public BSFurnitureMarker.AnimationType GetAnimationType() => (BSFurnitureMarker.AnimationType)NativeBindings.SF_BSFurnitureMarker_AnimationType_Get(self.Address);
         public void SetAnimationType(BSFurnitureMarker.AnimationType value) => NativeBindings.SF_BSFurnitureMarker_AnimationType_Set(self.Address, (ushort)value);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSFurnitureMarker_Delete(self.Address);
         public BSFurnitureMarker.EntryProperties GetEntryProperties() => (BSFurnitureMarker.EntryProperties)NativeBindings.SF_BSFurnitureMarker_EntryProperties_Get(self.Address);
         public void SetEntryProperties(BSFurnitureMarker.EntryProperties value) => NativeBindings.SF_BSFurnitureMarker_EntryProperties_Set(self.Address, (ushort)value);
@@ -26,7 +22,7 @@ public static class BSFurnitureMarkerBindings
     extension(BSFurnitureMarker)
     {
         /// <summary>Allocates RE::BSFurnitureMarker on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSFurnitureMarker New() => BSFurnitureMarker.FromAddress(NativeBindings.SF_BSFurnitureMarker_New());
     }
 }

@@ -16,7 +16,7 @@ public static class ScrapHeap__FreeBlockBindings
     extension(ScrapHeap.FreeBlock)
     {
         /// <summary>Allocates RE::ScrapHeap::FreeBlock on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ScrapHeap.FreeBlock New() => ScrapHeap.FreeBlock.FromAddress(NativeBindings.SF_ScrapHeap__FreeBlock_New());
     }
 }

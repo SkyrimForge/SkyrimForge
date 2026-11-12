@@ -9,11 +9,7 @@ public static class QueuedItemBindings
 {
     extension(QueuedItem self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_QueuedItem_Delete(self.Address);
         public bool Equip { get => NativeBindings.SF_QueuedItem_Equip_Get(self.Address); set => NativeBindings.SF_QueuedItem_Equip_Set(self.Address, value); }
         public ObjectEquipParams EquipParams => ObjectEquipParams.FromAddress(NativeBindings.SF_QueuedItem_EquipParams_Get(self.Address));
@@ -25,7 +21,7 @@ public static class QueuedItemBindings
     extension(QueuedItem)
     {
         /// <summary>Allocates RE::QueuedItem on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static QueuedItem New() => QueuedItem.FromAddress(NativeBindings.SF_QueuedItem_New());
     }
 }

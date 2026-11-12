@@ -17,7 +17,7 @@ public static class ScrapHeap__FreeTreeNodeBindings
     extension(ScrapHeap.FreeTreeNode)
     {
         /// <summary>Allocates RE::ScrapHeap::FreeTreeNode on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ScrapHeap.FreeTreeNode New() => ScrapHeap.FreeTreeNode.FromAddress(NativeBindings.SF_ScrapHeap__FreeTreeNode_New());
     }
 }

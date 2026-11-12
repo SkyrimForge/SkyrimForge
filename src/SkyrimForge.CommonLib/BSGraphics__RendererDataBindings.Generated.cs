@@ -12,11 +12,7 @@ public static class BSGraphics__RendererDataBindings
         public W32.DXGI_RATIONAL ActualRefreshRate => W32.DXGI_RATIONAL.FromAddress(NativeBindings.SF_BSGraphics__RendererData_ActualRefreshRate_Get(self.Address));
         public bool BorderlessDisplay { get => NativeBindings.SF_BSGraphics__RendererData_BorderlessDisplay_Get(self.Address); set => NativeBindings.SF_BSGraphics__RendererData_BorderlessDisplay_Set(self.Address, value); }
         public W32.ID3D11DeviceContext? Context { get => W32.ID3D11DeviceContext.OrNull(NativeBindings.SF_BSGraphics__RendererData_Context_Get(self.Address)); set => NativeBindings.SF_BSGraphics__RendererData_Context_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__RendererData_Delete(self.Address);
         public W32.DXGI_RATIONAL DesiredRefreshRate => W32.DXGI_RATIONAL.FromAddress(NativeBindings.SF_BSGraphics__RendererData_DesiredRefreshRate_Get(self.Address));
         public W32.ID3D11Device? Forwarder { get => W32.ID3D11Device.OrNull(NativeBindings.SF_BSGraphics__RendererData_Forwarder_Get(self.Address)); set => NativeBindings.SF_BSGraphics__RendererData_Forwarder_Set(self.Address, value?.Address ?? 0); }
@@ -37,7 +33,7 @@ public static class BSGraphics__RendererDataBindings
     extension(BSGraphics.RendererData)
     {
         /// <summary>Allocates RE::BSGraphics::RendererData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.RendererData New() => BSGraphics.RendererData.FromAddress(NativeBindings.SF_BSGraphics__RendererData_New());
     }
 }

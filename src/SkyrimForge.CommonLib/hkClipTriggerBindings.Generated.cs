@@ -10,11 +10,7 @@ public static class hkClipTriggerBindings
     extension(hkClipTrigger self)
     {
         public bool Acyclic { get => NativeBindings.SF_hkClipTrigger_Acyclic_Get(self.Address); set => NativeBindings.SF_hkClipTrigger_Acyclic_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkClipTrigger_Delete(self.Address);
         public hkbEventProperty Event => hkbEventProperty.FromAddress(NativeBindings.SF_hkClipTrigger_Event_Get(self.Address));
         public bool IsAnnotation { get => NativeBindings.SF_hkClipTrigger_IsAnnotation_Get(self.Address); set => NativeBindings.SF_hkClipTrigger_IsAnnotation_Set(self.Address, value); }
@@ -25,7 +21,7 @@ public static class hkClipTriggerBindings
     extension(hkClipTrigger)
     {
         /// <summary>Allocates RE::hkClipTrigger on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkClipTrigger New() => hkClipTrigger.FromAddress(NativeBindings.SF_hkClipTrigger_New());
     }
 }

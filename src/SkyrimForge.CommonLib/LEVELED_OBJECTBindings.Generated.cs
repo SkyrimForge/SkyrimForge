@@ -10,11 +10,7 @@ public static class LEVELED_OBJECTBindings
     extension(LEVELED_OBJECT self)
     {
         public ushort Count { get => NativeBindings.SF_LEVELED_OBJECT_Count_Get(self.Address); set => NativeBindings.SF_LEVELED_OBJECT_Count_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_LEVELED_OBJECT_Delete(self.Address);
         public Form? Form { get => Form.OrNull(NativeBindings.SF_LEVELED_OBJECT_Form_Get(self.Address)); set => NativeBindings.SF_LEVELED_OBJECT_Form_Set(self.Address, value?.Address ?? 0); }
         public ContainerItemExtra? ItemExtra { get => ContainerItemExtra.OrNull(NativeBindings.SF_LEVELED_OBJECT_ItemExtra_Get(self.Address)); set => NativeBindings.SF_LEVELED_OBJECT_ItemExtra_Set(self.Address, value?.Address ?? 0); }
@@ -24,7 +20,7 @@ public static class LEVELED_OBJECTBindings
     extension(LEVELED_OBJECT)
     {
         /// <summary>Allocates RE::LEVELED_OBJECT on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static LEVELED_OBJECT New() => LEVELED_OBJECT.FromAddress(NativeBindings.SF_LEVELED_OBJECT_New());
     }
 }

@@ -10,11 +10,7 @@ public static class WeatherTypeBindings
     extension(WeatherType self)
     {
         public uint Chance { get => NativeBindings.SF_WeatherType_Chance_Get(self.Address); set => NativeBindings.SF_WeatherType_Chance_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_WeatherType_Delete(self.Address);
         public GlobalVariable? Global { get => GlobalVariable.OrNull(NativeBindings.SF_WeatherType_Global_Get(self.Address)); set => NativeBindings.SF_WeatherType_Global_Set(self.Address, value?.Address ?? 0); }
         public Weather? Weather { get => Weather.OrNull(NativeBindings.SF_WeatherType_Weather_Get(self.Address)); set => NativeBindings.SF_WeatherType_Weather_Set(self.Address, value?.Address ?? 0); }
@@ -23,7 +19,7 @@ public static class WeatherTypeBindings
     extension(WeatherType)
     {
         /// <summary>Allocates RE::WeatherType on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static WeatherType New() => WeatherType.FromAddress(NativeBindings.SF_WeatherType_New());
     }
 }

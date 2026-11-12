@@ -13,11 +13,7 @@ public static class NiCloningProcessBindings
         public sbyte AppendChar { get => NativeBindings.SF_NiCloningProcess_AppendChar_Get(self.Address); set => NativeBindings.SF_NiCloningProcess_AppendChar_Set(self.Address, value); }
         public ReadableGameList<KeyValuePair<NiObject, NiObject>> CloneMap => new(self.Address, static address => Sequences.Read((ref Entry_NiObject_NiObject first, int capacity) => NativeBindings.SF_NiCloningProcess_CloneMap(address, ref first, capacity), entry => NiObject.OrNull(entry.Key) is { } k && NiObject.OrNull(entry.Value) is { } v ? new KeyValuePair<NiObject, NiObject>(k, v) : (KeyValuePair<NiObject, NiObject>?)null), static address => GameListUtility.Count<Entry_NiObject_NiObject>(address, NativeBindings.SF_NiCloningProcess_CloneMap));
         public uint CopyType { get => NativeBindings.SF_NiCloningProcess_CopyType_Get(self.Address); set => NativeBindings.SF_NiCloningProcess_CopyType_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiCloningProcess_Delete(self.Address);
         public ReadableGameList<KeyValuePair<NiObject, bool>> ProcessMap => new(self.Address, static address => Sequences.Read((ref Entry_NiObject_bool first, int capacity) => NativeBindings.SF_NiCloningProcess_ProcessMap(address, ref first, capacity), entry => NiObject.OrNull(entry.Key) is { } k ? new KeyValuePair<NiObject, bool>(k, entry.Value) : (KeyValuePair<NiObject, bool>?)null), static address => GameListUtility.Count<Entry_NiObject_bool>(address, NativeBindings.SF_NiCloningProcess_ProcessMap));
         public NiPoint3 Scale { get => NativeBindings.SF_NiCloningProcess_Scale_Get(self.Address); set => NativeBindings.SF_NiCloningProcess_Scale_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class NiCloningProcessBindings
     extension(NiCloningProcess)
     {
         /// <summary>Allocates RE::NiCloningProcess on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiCloningProcess New() => NiCloningProcess.FromAddress(NativeBindings.SF_NiCloningProcess_New());
     }
 }

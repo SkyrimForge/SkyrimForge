@@ -9,11 +9,7 @@ public static class CraftingSubMenus__AlchemyMenu__MenuIngredientEntryBindings
 {
     extension(CraftingSubMenus.AlchemyMenu.MenuIngredientEntry self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Delete(self.Address);
         public byte Effect1FilterID { get => NativeBindings.SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect1FilterID_Get(self.Address); set => NativeBindings.SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect1FilterID_Set(self.Address, value); }
         public byte Effect2FilterID { get => NativeBindings.SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect2FilterID_Get(self.Address); set => NativeBindings.SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_Effect2FilterID_Set(self.Address, value); }
@@ -27,7 +23,7 @@ public static class CraftingSubMenus__AlchemyMenu__MenuIngredientEntryBindings
     extension(CraftingSubMenus.AlchemyMenu.MenuIngredientEntry)
     {
         /// <summary>Allocates RE::CraftingSubMenus::AlchemyMenu::MenuIngredientEntry on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CraftingSubMenus.AlchemyMenu.MenuIngredientEntry New() => CraftingSubMenus.AlchemyMenu.MenuIngredientEntry.FromAddress(NativeBindings.SF_CraftingSubMenus__AlchemyMenu__MenuIngredientEntry_New());
     }
 }

@@ -11,11 +11,7 @@ public static class HeapStatsBindings
     extension(HeapStats self)
     {
         public ulong BlockOverhead { get => NativeBindings.SF_HeapStats_BlockOverhead_Get(self.Address); set => NativeBindings.SF_HeapStats_BlockOverhead_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_HeapStats_Delete(self.Address);
         public ulong FreeListOverhead { get => NativeBindings.SF_HeapStats_FreeListOverhead_Get(self.Address); set => NativeBindings.SF_HeapStats_FreeListOverhead_Set(self.Address, value); }
         public string? HeapName => Marshal.PtrToStringUTF8(NativeBindings.SF_HeapStats_HeapName_Get(self.Address));
@@ -35,7 +31,7 @@ public static class HeapStatsBindings
     extension(HeapStats)
     {
         /// <summary>Allocates RE::HeapStats on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static HeapStats New() => HeapStats.FromAddress(NativeBindings.SF_HeapStats_New());
     }
 }

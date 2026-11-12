@@ -12,11 +12,7 @@ public static class hkpCompressedMeshShape__BigTriangleBindings
         public ushort A { get => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_A_Get(self.Address); set => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_A_Set(self.Address, value); }
         public ushort B { get => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_B_Get(self.Address); set => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_B_Set(self.Address, value); }
         public ushort C { get => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_C_Get(self.Address); set => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_C_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_Delete(self.Address);
         public uint Material { get => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_Material_Get(self.Address); set => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_Material_Set(self.Address, value); }
         public ushort TransformIndex { get => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_TransformIndex_Get(self.Address); set => NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_TransformIndex_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class hkpCompressedMeshShape__BigTriangleBindings
     extension(hkpCompressedMeshShape.BigTriangle)
     {
         /// <summary>Allocates RE::hkpCompressedMeshShape::BigTriangle on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpCompressedMeshShape.BigTriangle New() => hkpCompressedMeshShape.BigTriangle.FromAddress(NativeBindings.SF_hkpCompressedMeshShape__BigTriangle_New());
     }
 }

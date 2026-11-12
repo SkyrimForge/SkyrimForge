@@ -16,7 +16,7 @@ public static class BSResource__IDBindings
     extension(BSResource.ID)
     {
         /// <summary>Allocates RE::BSResource::ID on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSResource.ID New() => BSResource.ID.FromAddress(NativeBindings.SF_BSResource__ID_New());
     }
 }

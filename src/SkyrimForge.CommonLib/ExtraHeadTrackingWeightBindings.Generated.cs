@@ -9,11 +9,7 @@ public static class ExtraHeadTrackingWeightBindings
 {
     extension(ExtraHeadTrackingWeight self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraHeadTrackingWeight_Delete(self.Address);
         public float Weight { get => NativeBindings.SF_ExtraHeadTrackingWeight_Weight_Get(self.Address); set => NativeBindings.SF_ExtraHeadTrackingWeight_Weight_Set(self.Address, value); }
     }
@@ -21,10 +17,7 @@ public static class ExtraHeadTrackingWeightBindings
     extension(ExtraHeadTrackingWeight)
     {
         /// <summary>Allocates RE::ExtraHeadTrackingWeight on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraHeadTrackingWeight New() => ExtraHeadTrackingWeight.FromAddress(NativeBindings.SF_ExtraHeadTrackingWeight_New());
     }
 }

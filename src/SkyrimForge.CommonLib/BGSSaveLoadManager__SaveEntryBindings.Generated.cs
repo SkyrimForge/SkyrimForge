@@ -14,11 +14,7 @@ public static class BGSSaveLoadManager__SaveEntryBindings
         public uint AutoSaveCount { get => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaveCount_Get(self.Address); set => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaveCount_Set(self.Address, value); }
         public ReadableGameList<KeyValuePair<uint, string>> AutoSaves => new(self.Address, static address => Sequences.Read((ref Entry_uint_string first, int capacity) => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaves(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Value) is { } v ? new KeyValuePair<uint, string>(entry.Key, v) : (KeyValuePair<uint, string>?)null), static address => GameListUtility.Count<Entry_uint_string>(address, NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaves));
         public uint CharacterID { get => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_CharacterID_Get(self.Address); set => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_CharacterID_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_Delete(self.Address);
         public uint IsModded { get => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_IsModded_Get(self.Address); set => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_IsModded_Set(self.Address, value); }
         public string LastQuicksave { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BGSSaveLoadManager__SaveEntry_LastQuicksave_Get(self.Address)); set => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_LastQuicksave_Set(self.Address, value); }
@@ -28,7 +24,7 @@ public static class BGSSaveLoadManager__SaveEntryBindings
     extension(BGSSaveLoadManager.SaveEntry)
     {
         /// <summary>Allocates RE::BGSSaveLoadManager::SaveEntry on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSSaveLoadManager.SaveEntry New() => BGSSaveLoadManager.SaveEntry.FromAddress(NativeBindings.SF_BGSSaveLoadManager__SaveEntry_New());
     }
 }

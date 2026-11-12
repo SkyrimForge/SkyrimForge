@@ -9,11 +9,7 @@ public static class ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPERBindings
 {
     extension(ImageSpaceManager.VR_HIERARCHICAL_DEPTH_HELPER self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_Delete(self.Address);
         public ImageSpaceEffect? DiffScaleDownsampleCS { get => ImageSpaceEffect.OrNull(NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_DiffScaleDownsampleCS_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_DiffScaleDownsampleCS_Set(self.Address, value?.Address ?? 0); }
         public bool Enabled { get => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_Enabled_Get(self.Address); set => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_Enabled_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPERBindings
     extension(ImageSpaceManager.VR_HIERARCHICAL_DEPTH_HELPER)
     {
         /// <summary>Allocates RE::ImageSpaceManager::VR_HIERARCHICAL_DEPTH_HELPER on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ImageSpaceManager.VR_HIERARCHICAL_DEPTH_HELPER New() => ImageSpaceManager.VR_HIERARCHICAL_DEPTH_HELPER.FromAddress(NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_New());
     }
 }

@@ -10,11 +10,7 @@ public static class SCRIPT_FUNCTION__ScriptDataBindings
     extension(SCRIPT_FUNCTION.ScriptData self)
     {
         public ushort ChunkSize { get => NativeBindings.SF_SCRIPT_FUNCTION__ScriptData_ChunkSize_Get(self.Address); set => NativeBindings.SF_SCRIPT_FUNCTION__ScriptData_ChunkSize_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_SCRIPT_FUNCTION__ScriptData_Delete(self.Address);
         public SCRIPT_FUNCTION.Chunk? GetChunk() => SCRIPT_FUNCTION.Chunk.OrNull(NativeBindings.SF_SCRIPT_FUNCTION__ScriptData_GetChunk(self.Address));
         public SCRIPT_FUNCTION.IntegerChunk? GetIntegerChunk() => SCRIPT_FUNCTION.IntegerChunk.OrNull(NativeBindings.SF_SCRIPT_FUNCTION__ScriptData_GetIntegerChunk(self.Address));
@@ -26,7 +22,7 @@ public static class SCRIPT_FUNCTION__ScriptDataBindings
     extension(SCRIPT_FUNCTION.ScriptData)
     {
         /// <summary>Allocates RE::SCRIPT_FUNCTION::ScriptData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static SCRIPT_FUNCTION.ScriptData New() => SCRIPT_FUNCTION.ScriptData.FromAddress(NativeBindings.SF_SCRIPT_FUNCTION__ScriptData_New());
     }
 }

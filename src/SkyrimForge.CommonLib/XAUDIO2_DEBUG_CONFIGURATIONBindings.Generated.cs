@@ -10,11 +10,7 @@ public static class XAUDIO2_DEBUG_CONFIGURATIONBindings
     extension(XAUDIO2_DEBUG_CONFIGURATION self)
     {
         public uint BreakMask { get => NativeBindings.SF_XAUDIO2_DEBUG_CONFIGURATION_BreakMask_Get(self.Address); set => NativeBindings.SF_XAUDIO2_DEBUG_CONFIGURATION_BreakMask_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_XAUDIO2_DEBUG_CONFIGURATION_Delete(self.Address);
         public int LogFileline { get => NativeBindings.SF_XAUDIO2_DEBUG_CONFIGURATION_LogFileline_Get(self.Address); set => NativeBindings.SF_XAUDIO2_DEBUG_CONFIGURATION_LogFileline_Set(self.Address, value); }
         public int LogFunctionName { get => NativeBindings.SF_XAUDIO2_DEBUG_CONFIGURATION_LogFunctionName_Get(self.Address); set => NativeBindings.SF_XAUDIO2_DEBUG_CONFIGURATION_LogFunctionName_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class XAUDIO2_DEBUG_CONFIGURATIONBindings
     extension(XAUDIO2_DEBUG_CONFIGURATION)
     {
         /// <summary>Allocates RE::XAUDIO2_DEBUG_CONFIGURATION on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static XAUDIO2_DEBUG_CONFIGURATION New() => XAUDIO2_DEBUG_CONFIGURATION.FromAddress(NativeBindings.SF_XAUDIO2_DEBUG_CONFIGURATION_New());
     }
 }

@@ -11,11 +11,7 @@ public static class hkpBroadPhase__hkpCastAabbInputBindings
     extension(hkpBroadPhase.hkpCastAabbInput self)
     {
         public string? AabbCacheInfo => Marshal.PtrToStringUTF8(NativeBindings.SF_hkpBroadPhase__hkpCastAabbInput_AabbCacheInfo_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpBroadPhase__hkpCastAabbInput_Delete(self.Address);
         public hkVector4 From => hkVector4.FromAddress(NativeBindings.SF_hkpBroadPhase__hkpCastAabbInput_From_Get(self.Address));
         public hkVector4 HalfExtents => hkVector4.FromAddress(NativeBindings.SF_hkpBroadPhase__hkpCastAabbInput_HalfExtents_Get(self.Address));
@@ -25,7 +21,7 @@ public static class hkpBroadPhase__hkpCastAabbInputBindings
     extension(hkpBroadPhase.hkpCastAabbInput)
     {
         /// <summary>Allocates RE::hkpBroadPhase::hkpCastAabbInput on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpBroadPhase.hkpCastAabbInput New() => hkpBroadPhase.hkpCastAabbInput.FromAddress(NativeBindings.SF_hkpBroadPhase__hkpCastAabbInput_New());
     }
 }

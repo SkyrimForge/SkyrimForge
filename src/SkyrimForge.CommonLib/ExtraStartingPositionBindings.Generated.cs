@@ -9,11 +9,7 @@ public static class ExtraStartingPositionBindings
 {
     extension(ExtraStartingPosition self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraStartingPosition_Delete(self.Address);
         public Location? Location { get => Location.OrNull(NativeBindings.SF_ExtraStartingPosition_Location_Get(self.Address)); set => NativeBindings.SF_ExtraStartingPosition_Location_Set(self.Address, value?.Address ?? 0); }
         public FILE_POS_ROT StartPosition => FILE_POS_ROT.FromAddress(NativeBindings.SF_ExtraStartingPosition_StartPosition_Get(self.Address));
@@ -22,10 +18,7 @@ public static class ExtraStartingPositionBindings
     extension(ExtraStartingPosition)
     {
         /// <summary>Allocates RE::ExtraStartingPosition on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraStartingPosition New() => ExtraStartingPosition.FromAddress(NativeBindings.SF_ExtraStartingPosition_New());
     }
 }

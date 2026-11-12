@@ -9,11 +9,7 @@ public static class NiSkinPartition__DrawContextBindings
 {
     extension(NiSkinPartition.DrawContext self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiSkinPartition__DrawContext_Delete(self.Address);
         public int DynamicBufferOffset { get => NativeBindings.SF_NiSkinPartition__DrawContext_DynamicBufferOffset_Get(self.Address); set => NativeBindings.SF_NiSkinPartition__DrawContext_DynamicBufferOffset_Set(self.Address, value); }
         public BSGeometry? Geometry { get => BSGeometry.OrNull(NativeBindings.SF_NiSkinPartition__DrawContext_Geometry_Get(self.Address)); set => NativeBindings.SF_NiSkinPartition__DrawContext_Geometry_Set(self.Address, value?.Address ?? 0); }
@@ -25,7 +21,7 @@ public static class NiSkinPartition__DrawContextBindings
     extension(NiSkinPartition.DrawContext)
     {
         /// <summary>Allocates RE::NiSkinPartition::DrawContext on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiSkinPartition.DrawContext New() => NiSkinPartition.DrawContext.FromAddress(NativeBindings.SF_NiSkinPartition__DrawContext_New());
     }
 }

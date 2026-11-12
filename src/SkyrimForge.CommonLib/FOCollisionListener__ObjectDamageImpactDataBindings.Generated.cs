@@ -12,18 +12,14 @@ public static class FOCollisionListener__ObjectDamageImpactDataBindings
         public ActorCause? ActorCause => ActorCause.OrNull(NativeBindings.SF_FOCollisionListener__ObjectDamageImpactData_ActorCause_Get(self.Address));
         public bhkRigidBody? Body => bhkRigidBody.OrNull(NativeBindings.SF_FOCollisionListener__ObjectDamageImpactData_Body_Get(self.Address));
         public float Damage { get => NativeBindings.SF_FOCollisionListener__ObjectDamageImpactData_Damage_Get(self.Address); set => NativeBindings.SF_FOCollisionListener__ObjectDamageImpactData_Damage_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_FOCollisionListener__ObjectDamageImpactData_Delete(self.Address);
     }
 
     extension(FOCollisionListener.ObjectDamageImpactData)
     {
         /// <summary>Allocates RE::FOCollisionListener::ObjectDamageImpactData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static FOCollisionListener.ObjectDamageImpactData New() => FOCollisionListener.ObjectDamageImpactData.FromAddress(NativeBindings.SF_FOCollisionListener__ObjectDamageImpactData_New());
     }
 }

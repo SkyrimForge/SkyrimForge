@@ -12,11 +12,7 @@ public static class LOADED_REF_DATABindings
         public float CachedRadius { get => NativeBindings.SF_LOADED_REF_DATA_CachedRadius_Get(self.Address); set => NativeBindings.SF_LOADED_REF_DATA_CachedRadius_Set(self.Address, value); }
         public TESWaterForm? CurrentWaterType { get => TESWaterForm.OrNull(NativeBindings.SF_LOADED_REF_DATA_CurrentWaterType_Get(self.Address)); set => NativeBindings.SF_LOADED_REF_DATA_CurrentWaterType_Set(self.Address, value?.Address ?? 0); }
         public NiAVObject? Data3D => NiAVObject.OrNull(NativeBindings.SF_LOADED_REF_DATA_Data3D_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_LOADED_REF_DATA_Delete(self.Address);
         public ushort Flags { get => NativeBindings.SF_LOADED_REF_DATA_Flags_Get(self.Address); set => NativeBindings.SF_LOADED_REF_DATA_Flags_Set(self.Address, value); }
         public float RelevantWaterHeight { get => NativeBindings.SF_LOADED_REF_DATA_RelevantWaterHeight_Get(self.Address); set => NativeBindings.SF_LOADED_REF_DATA_RelevantWaterHeight_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class LOADED_REF_DATABindings
     extension(LOADED_REF_DATA)
     {
         /// <summary>Allocates RE::LOADED_REF_DATA on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static LOADED_REF_DATA New() => LOADED_REF_DATA.FromAddress(NativeBindings.SF_LOADED_REF_DATA_New());
     }
 }

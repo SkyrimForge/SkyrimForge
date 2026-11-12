@@ -9,11 +9,7 @@ public static class BGSPackageDataNameMap__NameMapDataBindings
 {
     extension(BGSPackageDataNameMap.NameMapData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSPackageDataNameMap__NameMapData_Delete(self.Address);
         public bool IsPublic { get => NativeBindings.SF_BGSPackageDataNameMap__NameMapData_IsPublic_Get(self.Address); set => NativeBindings.SF_BGSPackageDataNameMap__NameMapData_IsPublic_Set(self.Address, value); }
         public string Name { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BGSPackageDataNameMap__NameMapData_Name_Get(self.Address)); set => NativeBindings.SF_BGSPackageDataNameMap__NameMapData_Name_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class BGSPackageDataNameMap__NameMapDataBindings
     extension(BGSPackageDataNameMap.NameMapData)
     {
         /// <summary>Allocates RE::BGSPackageDataNameMap::NameMapData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSPackageDataNameMap.NameMapData New() => BGSPackageDataNameMap.NameMapData.FromAddress(NativeBindings.SF_BGSPackageDataNameMap__NameMapData_New());
     }
 }

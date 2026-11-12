@@ -15,7 +15,7 @@ public static class BGSPackageDataNameMapBindings
     extension(BGSPackageDataNameMap)
     {
         /// <summary>Allocates RE::BGSPackageDataNameMap on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSPackageDataNameMap New() => BGSPackageDataNameMap.FromAddress(NativeBindings.SF_BGSPackageDataNameMap_New());
     }
 }

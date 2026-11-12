@@ -11,11 +11,7 @@ public static class BGSTerrainNodeBindings
     {
         public short BaseCellX { get => NativeBindings.SF_BGSTerrainNode_BaseCellX_Get(self.Address); set => NativeBindings.SF_BGSTerrainNode_BaseCellX_Set(self.Address, value); }
         public short BaseCellY { get => NativeBindings.SF_BGSTerrainNode_BaseCellY_Get(self.Address); set => NativeBindings.SF_BGSTerrainNode_BaseCellY_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSTerrainNode_Delete(self.Address);
         public uint GetLODLevel() => NativeBindings.SF_BGSTerrainNode_GetLODLevel(self.Address);
         public BGSTerrainManager? Manager { get => BGSTerrainManager.OrNull(NativeBindings.SF_BGSTerrainNode_Manager_Get(self.Address)); set => NativeBindings.SF_BGSTerrainNode_Manager_Set(self.Address, value?.Address ?? 0); }
@@ -27,7 +23,7 @@ public static class BGSTerrainNodeBindings
     extension(BGSTerrainNode)
     {
         /// <summary>Allocates RE::BGSTerrainNode on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSTerrainNode New() => BGSTerrainNode.FromAddress(NativeBindings.SF_BGSTerrainNode_New());
     }
 }

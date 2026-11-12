@@ -11,11 +11,7 @@ public static class DestructibleObjectStageBindings
     {
         public BGSDebris? Debris { get => BGSDebris.OrNull(NativeBindings.SF_DestructibleObjectStage_Debris_Get(self.Address)); set => NativeBindings.SF_DestructibleObjectStage_Debris_Set(self.Address, value?.Address ?? 0); }
         public uint DebrisCount { get => NativeBindings.SF_DestructibleObjectStage_DebrisCount_Get(self.Address); set => NativeBindings.SF_DestructibleObjectStage_DebrisCount_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_DestructibleObjectStage_Delete(self.Address);
         public BGSExplosion? Explosion { get => BGSExplosion.OrNull(NativeBindings.SF_DestructibleObjectStage_Explosion_Get(self.Address)); set => NativeBindings.SF_DestructibleObjectStage_Explosion_Set(self.Address, value?.Address ?? 0); }
         public DestructibleObjectStage.DESTRUCTIBLE_OBJECT_STAGE_FLAGS Flags { get => (DestructibleObjectStage.DESTRUCTIBLE_OBJECT_STAGE_FLAGS)NativeBindings.SF_DestructibleObjectStage_Flags_Get(self.Address); set => NativeBindings.SF_DestructibleObjectStage_Flags_Set(self.Address, (byte)value); }
@@ -28,7 +24,7 @@ public static class DestructibleObjectStageBindings
     extension(DestructibleObjectStage)
     {
         /// <summary>Allocates RE::DestructibleObjectStage on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static DestructibleObjectStage New() => DestructibleObjectStage.FromAddress(NativeBindings.SF_DestructibleObjectStage_New());
     }
 }

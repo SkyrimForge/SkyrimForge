@@ -12,18 +12,14 @@ public static class NiFrustumPlanesBindings
         public NiFrustumPlanes.ActivePlane ActivePlanes { get => (NiFrustumPlanes.ActivePlane)NativeBindings.SF_NiFrustumPlanes_ActivePlanes_Get(self.Address); set => NativeBindings.SF_NiFrustumPlanes_ActivePlanes_Set(self.Address, (uint)value); }
         public uint BasePlaneStates { get => NativeBindings.SF_NiFrustumPlanes_BasePlaneStates_Get(self.Address); set => NativeBindings.SF_NiFrustumPlanes_BasePlaneStates_Set(self.Address, value); }
         public ReadableGameList<NiPlane> CullingPlanes => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_NiFrustumPlanes_CullingPlanes(address, ref first, capacity), NiPlane.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_NiFrustumPlanes_CullingPlanes));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiFrustumPlanes_Delete(self.Address);
     }
 
     extension(NiFrustumPlanes)
     {
         /// <summary>Allocates RE::NiFrustumPlanes on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static NiFrustumPlanes New() => NiFrustumPlanes.FromAddress(NativeBindings.SF_NiFrustumPlanes_New());
     }
 }

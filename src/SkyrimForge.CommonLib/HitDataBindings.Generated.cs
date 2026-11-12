@@ -14,11 +14,7 @@ public static class HitDataBindings
         public Spell? AttackDataSpell { get => Spell.OrNull(NativeBindings.SF_HitData_AttackDataSpell_Get(self.Address)); set => NativeBindings.SF_HitData_AttackDataSpell_Set(self.Address, value?.Address ?? 0); }
         public float BonusHealthDamageMult { get => NativeBindings.SF_HitData_BonusHealthDamageMult_Get(self.Address); set => NativeBindings.SF_HitData_BonusHealthDamageMult_Set(self.Address, value); }
         public MagicItem? CriticalEffect { get => MagicItem.OrNull(NativeBindings.SF_HitData_CriticalEffect_Get(self.Address)); set => NativeBindings.SF_HitData_CriticalEffect_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_HitData_Delete(self.Address);
         public uint EquipIndex { get => NativeBindings.SF_HitData_EquipIndex_Get(self.Address); set => NativeBindings.SF_HitData_EquipIndex_Set(self.Address, value); }
         public HitData.Flag Flags { get => (HitData.Flag)NativeBindings.SF_HitData_Flags_Get(self.Address); set => NativeBindings.SF_HitData_Flags_Set(self.Address, (uint)value); }
@@ -45,7 +41,7 @@ public static class HitDataBindings
     {
         public static HitData? Create<TAggressor, TTarget>(TAggressor aggressor, TTarget target, InventoryEntryData weapon, bool bIsLeftHand = false) where TAggressor : IActor where TTarget : IActor => HitData.OrNull(NativeBindings.SF_HitData_Create(aggressor.Address, target.Address, weapon.Address, bIsLeftHand));
         /// <summary>Allocates RE::HitData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static HitData New() => HitData.FromAddress(NativeBindings.SF_HitData_New());
     }
 }

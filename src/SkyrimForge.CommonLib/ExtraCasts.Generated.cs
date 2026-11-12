@@ -513,10 +513,7 @@ internal static partial class NativeBindings
 /// Checked casts from one of an item's extra data to the kind it actually is.
 /// An ExtraDataList returns the base, which reports only which kind it is. This is how the rest of it is read.
 /// </summary>
-/// <remarks>
-/// A cast is declared only on the views it can succeed from.
-/// It returns the view itself if the receiver's type makes it certain. Otherwise it returns null unless the object is that type.
-/// </remarks>
+/// <include file="Documentation.Generated.xml" path="docs/cast/*"/>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class ExtraCasts
 {

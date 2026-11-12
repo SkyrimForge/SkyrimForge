@@ -11,11 +11,7 @@ public static class hkMotionStateBindings
     {
         public hkHalf AngularDamping => hkHalf.FromAddress(NativeBindings.SF_hkMotionState_AngularDamping_Get(self.Address));
         public byte DeactivationClass { get => NativeBindings.SF_hkMotionState_DeactivationClass_Get(self.Address); set => NativeBindings.SF_hkMotionState_DeactivationClass_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkMotionState_Delete(self.Address);
         public hkVector4 DeltaAngle => hkVector4.FromAddress(NativeBindings.SF_hkMotionState_DeltaAngle_Get(self.Address));
         public hkHalf LinearDamping => hkHalf.FromAddress(NativeBindings.SF_hkMotionState_LinearDamping_Get(self.Address));
@@ -30,7 +26,7 @@ public static class hkMotionStateBindings
     extension(hkMotionState)
     {
         /// <summary>Allocates RE::hkMotionState on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkMotionState New() => hkMotionState.FromAddress(NativeBindings.SF_hkMotionState_New());
     }
 }

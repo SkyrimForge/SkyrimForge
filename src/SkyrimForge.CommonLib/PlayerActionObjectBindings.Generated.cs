@@ -9,11 +9,7 @@ public static class PlayerActionObjectBindings
 {
     extension(PlayerActionObject self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_PlayerActionObject_Delete(self.Address);
         public PLAYER_ACTION Next { get => (PLAYER_ACTION)NativeBindings.SF_PlayerActionObject_Next_Get(self.Address); set => NativeBindings.SF_PlayerActionObject_Next_Set(self.Address, (uint)value); }
         public uint RefObj { get => NativeBindings.SF_PlayerActionObject_RefObj_Get(self.Address); set => NativeBindings.SF_PlayerActionObject_RefObj_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class PlayerActionObjectBindings
     extension(PlayerActionObject)
     {
         /// <summary>Allocates RE::PlayerActionObject on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static PlayerActionObject New() => PlayerActionObject.FromAddress(NativeBindings.SF_PlayerActionObject_New());
     }
 }

@@ -11,11 +11,7 @@ public static class ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAABinding
     {
         public BSImagespaceShader? BSImagespaceShaderISTemporalAAUI { get => BSImagespaceShader.OrNull(NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_BSImagespaceShaderISTemporalAAUI_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_BSImagespaceShaderISTemporalAAUI_Set(self.Address, value?.Address ?? 0); }
         public BSImagespaceShader? BSImagespaceShaderISTemporalAAWater { get => BSImagespaceShader.OrNull(NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_BSImagespaceShaderISTemporalAAWater_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_BSImagespaceShaderISTemporalAAWater_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_Delete(self.Address);
         public BSImagespaceShaderISTemporalAA? Shader { get => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_Shader_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_Shader_Set(self.Address, value?.Address ?? 0); }
         public bool TaaEnabled { get => NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_TaaEnabled_Get(self.Address); set => NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_TaaEnabled_Set(self.Address, value); }
@@ -24,7 +20,7 @@ public static class ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAABinding
     extension(ImageSpaceManager.UNK_BSImagespaceShaderISTemporalAA)
     {
         /// <summary>Allocates RE::ImageSpaceManager::UNK_BSImagespaceShaderISTemporalAA on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ImageSpaceManager.UNK_BSImagespaceShaderISTemporalAA New() => ImageSpaceManager.UNK_BSImagespaceShaderISTemporalAA.FromAddress(NativeBindings.SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_New());
     }
 }

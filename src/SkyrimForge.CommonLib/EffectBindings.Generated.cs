@@ -13,11 +13,7 @@ public static class EffectBindings
         public TESCondition Conditions => TESCondition.FromAddress(NativeBindings.SF_Effect_Conditions_Get(self.Address));
         public void Copy(Effect other) => NativeBindings.SF_Effect_Copy(self.Address, other.Address);
         public float Cost { get => NativeBindings.SF_Effect_Cost_Get(self.Address); set => NativeBindings.SF_Effect_Cost_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_Effect_Delete(self.Address);
         public Effect.EffectItem GetEffectItem() => Effect.EffectItem.FromAddress(NativeBindings.SF_Effect_EffectItem_Get(self.Address));
         public uint GetArea() => NativeBindings.SF_Effect_GetArea(self.Address);
@@ -32,7 +28,7 @@ public static class EffectBindings
     extension(Effect)
     {
         /// <summary>Allocates RE::Effect on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static Effect New() => Effect.FromAddress(NativeBindings.SF_Effect_New());
     }
 }

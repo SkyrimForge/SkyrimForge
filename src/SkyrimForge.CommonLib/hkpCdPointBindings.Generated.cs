@@ -12,11 +12,7 @@ public static class hkpCdPointBindings
         public hkpCdBody? CdBodyA => hkpCdBody.OrNull(NativeBindings.SF_hkpCdPoint_CdBodyA_Get(self.Address));
         public hkpCdBody? CdBodyB => hkpCdBody.OrNull(NativeBindings.SF_hkpCdPoint_CdBodyB_Get(self.Address));
         public hkContactPoint Contact => hkContactPoint.FromAddress(NativeBindings.SF_hkpCdPoint_Contact_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpCdPoint_Delete(self.Address);
         public hkVector4 UnweldedNormal => hkVector4.FromAddress(NativeBindings.SF_hkpCdPoint_UnweldedNormal_Get(self.Address));
     }
@@ -24,7 +20,7 @@ public static class hkpCdPointBindings
     extension(hkpCdPoint)
     {
         /// <summary>Allocates RE::hkpCdPoint on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpCdPoint New() => hkpCdPoint.FromAddress(NativeBindings.SF_hkpCdPoint_New());
     }
 }

@@ -10,11 +10,7 @@ public static class BSLookAtModifierBoneDataBindings
     extension(BSLookAtModifierBoneData self)
     {
         public IndexSettableGameList<float> CurrentForwardAxisLS => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_BSLookAtModifierBoneData_CurrentForwardAxisLS(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_BSLookAtModifierBoneData_CurrentForwardAxisLS), static (address, index, value) => NativeBindings.SF_BSLookAtModifierBoneData_CurrentForwardAxisLS_Set(address, index, value));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSLookAtModifierBoneData_Delete(self.Address);
         public bool Enabled { get => NativeBindings.SF_BSLookAtModifierBoneData_Enabled_Get(self.Address); set => NativeBindings.SF_BSLookAtModifierBoneData_Enabled_Set(self.Address, value); }
         public IndexSettableGameList<float> ForwardAxisLS => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_BSLookAtModifierBoneData_ForwardAxisLS(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_BSLookAtModifierBoneData_ForwardAxisLS), static (address, index, value) => NativeBindings.SF_BSLookAtModifierBoneData_ForwardAxisLS_Set(address, index, value));
@@ -27,7 +23,7 @@ public static class BSLookAtModifierBoneDataBindings
     extension(BSLookAtModifierBoneData)
     {
         /// <summary>Allocates RE::BSLookAtModifierBoneData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSLookAtModifierBoneData New() => BSLookAtModifierBoneData.FromAddress(NativeBindings.SF_BSLookAtModifierBoneData_New());
     }
 }

@@ -9,11 +9,7 @@ public static class BSAnimationGraphVariableCacheBindings
 {
     extension(BSAnimationGraphVariableCache self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSAnimationGraphVariableCache_Delete(self.Address);
         public BShkbAnimationGraph? GetAnimationGraph() => BShkbAnimationGraph.OrNull(NativeBindings.SF_BSAnimationGraphVariableCache_GetAnimationGraph(self.Address));
         public BSSpinLock? GetGraphLock() => BSSpinLock.OrNull(NativeBindings.SF_BSAnimationGraphVariableCache_GetGraphLock(self.Address));
@@ -24,7 +20,7 @@ public static class BSAnimationGraphVariableCacheBindings
     extension(BSAnimationGraphVariableCache)
     {
         /// <summary>Allocates RE::BSAnimationGraphVariableCache on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSAnimationGraphVariableCache New() => BSAnimationGraphVariableCache.FromAddress(NativeBindings.SF_BSAnimationGraphVariableCache_New());
     }
 }

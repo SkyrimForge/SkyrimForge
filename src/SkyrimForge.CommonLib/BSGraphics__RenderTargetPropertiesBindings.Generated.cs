@@ -11,11 +11,7 @@ public static class BSGraphics__RenderTargetPropertiesBindings
     {
         public bool AllowMipGeneration { get => NativeBindings.SF_BSGraphics__RenderTargetProperties_AllowMipGeneration_Get(self.Address); set => NativeBindings.SF_BSGraphics__RenderTargetProperties_AllowMipGeneration_Set(self.Address, value); }
         public bool Copyable { get => NativeBindings.SF_BSGraphics__RenderTargetProperties_Copyable_Get(self.Address); set => NativeBindings.SF_BSGraphics__RenderTargetProperties_Copyable_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__RenderTargetProperties_Delete(self.Address);
         public BSGraphics.Format Format { get => (BSGraphics.Format)NativeBindings.SF_BSGraphics__RenderTargetProperties_Format_Get(self.Address); set => NativeBindings.SF_BSGraphics__RenderTargetProperties_Format_Set(self.Address, (uint)value); }
         public uint Height { get => NativeBindings.SF_BSGraphics__RenderTargetProperties_Height_Get(self.Address); set => NativeBindings.SF_BSGraphics__RenderTargetProperties_Height_Set(self.Address, value); }
@@ -28,7 +24,7 @@ public static class BSGraphics__RenderTargetPropertiesBindings
     extension(BSGraphics.RenderTargetProperties)
     {
         /// <summary>Allocates RE::BSGraphics::RenderTargetProperties on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.RenderTargetProperties New() => BSGraphics.RenderTargetProperties.FromAddress(NativeBindings.SF_BSGraphics__RenderTargetProperties_New());
     }
 }

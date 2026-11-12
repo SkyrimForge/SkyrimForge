@@ -17,11 +17,7 @@ public static class XAUDIO2_PERFORMANCE_DATABindings
         public uint ActiveXmaStreams { get => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaStreams_Get(self.Address); set => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaStreams_Set(self.Address, value); }
         public ulong AudioCyclesSinceLastQuery { get => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_AudioCyclesSinceLastQuery_Get(self.Address); set => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_AudioCyclesSinceLastQuery_Set(self.Address, value); }
         public uint CurrentLatencyInSamples { get => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_CurrentLatencyInSamples_Get(self.Address); set => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_CurrentLatencyInSamples_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_Delete(self.Address);
         public uint GlitchesSinceEngineStarted { get => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_GlitchesSinceEngineStarted_Get(self.Address); set => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_GlitchesSinceEngineStarted_Set(self.Address, value); }
         public uint MaximumCyclesPerQuantum { get => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_MaximumCyclesPerQuantum_Get(self.Address); set => NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_MaximumCyclesPerQuantum_Set(self.Address, value); }
@@ -34,7 +30,7 @@ public static class XAUDIO2_PERFORMANCE_DATABindings
     extension(XAUDIO2_PERFORMANCE_DATA)
     {
         /// <summary>Allocates RE::XAUDIO2_PERFORMANCE_DATA on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static XAUDIO2_PERFORMANCE_DATA New() => XAUDIO2_PERFORMANCE_DATA.FromAddress(NativeBindings.SF_XAUDIO2_PERFORMANCE_DATA_New());
     }
 }

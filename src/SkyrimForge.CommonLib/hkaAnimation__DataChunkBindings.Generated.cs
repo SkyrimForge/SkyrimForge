@@ -10,11 +10,7 @@ public static class hkaAnimation__DataChunkBindings
     extension(hkaAnimation.DataChunk self)
     {
         public nint Data => NativeBindings.SF_hkaAnimation__DataChunk_Data_Get(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkaAnimation__DataChunk_Delete(self.Address);
         public byte Offset { get => NativeBindings.SF_hkaAnimation__DataChunk_Offset_Get(self.Address); set => NativeBindings.SF_hkaAnimation__DataChunk_Offset_Set(self.Address, value); }
         public uint Size { get => NativeBindings.SF_hkaAnimation__DataChunk_Size_Get(self.Address); set => NativeBindings.SF_hkaAnimation__DataChunk_Size_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class hkaAnimation__DataChunkBindings
     extension(hkaAnimation.DataChunk)
     {
         /// <summary>Allocates RE::hkaAnimation::DataChunk on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkaAnimation.DataChunk New() => hkaAnimation.DataChunk.FromAddress(NativeBindings.SF_hkaAnimation__DataChunk_New());
     }
 }

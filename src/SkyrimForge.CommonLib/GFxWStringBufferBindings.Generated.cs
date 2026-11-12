@@ -14,11 +14,7 @@ public static class GFxWStringBufferBindings
         public string? CStr() => Marshal.PtrToStringUni(NativeBindings.SF_GFxWStringBuffer_c_str(self.Address));
         public void Clear() => NativeBindings.SF_GFxWStringBuffer_clear(self.Address);
         public string? Data() => Marshal.PtrToStringUni(NativeBindings.SF_GFxWStringBuffer_data(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GFxWStringBuffer_Delete(self.Address);
         public bool Empty() => NativeBindings.SF_GFxWStringBuffer_empty(self.Address);
         public char Front() => NativeBindings.SF_GFxWStringBuffer_front(self.Address);
@@ -30,7 +26,7 @@ public static class GFxWStringBufferBindings
     extension(GFxWStringBuffer)
     {
         /// <summary>Allocates RE::GFxWStringBuffer on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GFxWStringBuffer New() => GFxWStringBuffer.FromAddress(NativeBindings.SF_GFxWStringBuffer_New());
     }
 }

@@ -11,11 +11,7 @@ public static class hkpCharacterInputBindings
     {
         public bool AtLadder { get => NativeBindings.SF_hkpCharacterInput_AtLadder_Get(self.Address); set => NativeBindings.SF_hkpCharacterInput_AtLadder_Set(self.Address, value); }
         public hkVector4 CharacterGravity => hkVector4.FromAddress(NativeBindings.SF_hkpCharacterInput_CharacterGravity_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpCharacterInput_Delete(self.Address);
         public hkVector4 Forward => hkVector4.FromAddress(NativeBindings.SF_hkpCharacterInput_Forward_Get(self.Address));
         public float InputLR { get => NativeBindings.SF_hkpCharacterInput_InputLR_Get(self.Address); set => NativeBindings.SF_hkpCharacterInput_InputLR_Set(self.Address, value); }
@@ -32,7 +28,7 @@ public static class hkpCharacterInputBindings
     extension(hkpCharacterInput)
     {
         /// <summary>Allocates RE::hkpCharacterInput on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpCharacterInput New() => hkpCharacterInput.FromAddress(NativeBindings.SF_hkpCharacterInput_New());
     }
 }

@@ -14,11 +14,7 @@ public static class hkClassBindings
         public ReadableGameList<hkClassEnum> DeclaredEnums => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkClass_DeclaredEnums(address, ref first, capacity), hkClassEnum.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkClass_DeclaredEnums)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkClass_DeclaredEnums(address, ref first, capacity), hkClassEnum.OrNull) };
         public ReadableGameList<hkClassMember> DeclaredMembers => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkClass_DeclaredMembers(address, ref first, capacity), hkClassMember.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkClass_DeclaredMembers)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkClass_DeclaredMembers(address, ref first, capacity), hkClassMember.OrNull) };
         public nint Defaults => NativeBindings.SF_hkClass_Defaults_Get(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkClass_Delete(self.Address);
         public int DescribedVersion { get => NativeBindings.SF_hkClass_DescribedVersion_Get(self.Address); set => NativeBindings.SF_hkClass_DescribedVersion_Set(self.Address, value); }
         public hkClass.FlagValues Flags { get => (hkClass.FlagValues)NativeBindings.SF_hkClass_Flags_Get(self.Address); set => NativeBindings.SF_hkClass_Flags_Set(self.Address, (uint)value); }
@@ -33,7 +29,7 @@ public static class hkClassBindings
     extension(hkClass)
     {
         /// <summary>Allocates RE::hkClass on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkClass New() => hkClass.FromAddress(NativeBindings.SF_hkClass_New());
     }
 }

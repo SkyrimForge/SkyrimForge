@@ -11,11 +11,7 @@ public static class BSGraphics__RenderTargetManagerBindings
     {
         public void CreateCubeMapRenderTarget(RENDER_TARGETS_CUBEMAP.RENDER_TARGET_CUBEMAP renderTarget, BSGraphics.CubeMapRenderTargetProperties properties) => NativeBindings.SF_BSGraphics__RenderTargetManager_CreateCubeMapRenderTarget(self.Address, renderTarget, properties.Address);
         public void CreateDepthStencilTarget(RENDER_TARGETS_DEPTHSTENCIL.RENDER_TARGET_DEPTHSTENCIL renderTarget, BSGraphics.DepthStencilTargetProperties properties) => NativeBindings.SF_BSGraphics__RenderTargetManager_CreateDepthStencilTarget(self.Address, renderTarget, properties.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__RenderTargetManager_Delete(self.Address);
         public BSGraphics.CubeMapRenderTargetProperties? GetCubeMapRenderTargetData() => BSGraphics.CubeMapRenderTargetProperties.OrNull(NativeBindings.SF_BSGraphics__RenderTargetManager_GetCubeMapRenderTargetData(self.Address));
         public BSGraphics.DepthStencilTargetProperties? GetDepthStencilTargetData() => BSGraphics.DepthStencilTargetProperties.OrNull(NativeBindings.SF_BSGraphics__RenderTargetManager_GetDepthStencilTargetData(self.Address));
@@ -27,7 +23,7 @@ public static class BSGraphics__RenderTargetManagerBindings
     extension(BSGraphics.RenderTargetManager)
     {
         /// <summary>Allocates RE::BSGraphics::RenderTargetManager on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.RenderTargetManager New() => BSGraphics.RenderTargetManager.FromAddress(NativeBindings.SF_BSGraphics__RenderTargetManager_New());
     }
 }

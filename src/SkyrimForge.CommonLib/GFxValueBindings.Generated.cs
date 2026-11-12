@@ -14,11 +14,7 @@ public static class GFxValueBindings
         public bool AttachMovie(GFxValue movieClip, string symbolName, string instanceName, int depth = -1, GFxValue? initObj = null) => NativeBindings.SF_GFxValue_AttachMovie(self.Address, movieClip.Address, symbolName ?? throw new System.ArgumentNullException(nameof(symbolName)), instanceName ?? throw new System.ArgumentNullException(nameof(instanceName)), depth, initObj?.Address ?? 0);
         public bool ClearElements() => NativeBindings.SF_GFxValue_ClearElements(self.Address);
         public bool CreateEmptyMovieClip(GFxValue movieClip, string instanceName, int depth = -1) => NativeBindings.SF_GFxValue_CreateEmptyMovieClip(self.Address, movieClip.Address, instanceName ?? throw new System.ArgumentNullException(nameof(instanceName)), depth);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GFxValue_Delete(self.Address);
         public bool DeleteMember(string name) => NativeBindings.SF_GFxValue_DeleteMember(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)));
         public uint GetArraySize() => NativeBindings.SF_GFxValue_GetArraySize(self.Address);
@@ -74,7 +70,7 @@ public static class GFxValueBindings
     extension(GFxValue)
     {
         /// <summary>Allocates RE::GFxValue on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GFxValue New() => GFxValue.FromAddress(NativeBindings.SF_GFxValue_New());
     }
 }

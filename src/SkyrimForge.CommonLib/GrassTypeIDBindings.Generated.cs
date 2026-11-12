@@ -11,11 +11,7 @@ public static class GrassTypeIDBindings
     {
         public short CellX { get => NativeBindings.SF_GrassTypeID_CellX_Get(self.Address); set => NativeBindings.SF_GrassTypeID_CellX_Set(self.Address, value); }
         public short CellY { get => NativeBindings.SF_GrassTypeID_CellY_Get(self.Address); set => NativeBindings.SF_GrassTypeID_CellY_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GrassTypeID_Delete(self.Address);
         public uint FormID { get => NativeBindings.SF_GrassTypeID_FormID_Get(self.Address); set => NativeBindings.SF_GrassTypeID_FormID_Set(self.Address, value); }
     }
@@ -23,7 +19,7 @@ public static class GrassTypeIDBindings
     extension(GrassTypeID)
     {
         /// <summary>Allocates RE::GrassTypeID on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GrassTypeID New() => GrassTypeID.FromAddress(NativeBindings.SF_GrassTypeID_New());
     }
 }

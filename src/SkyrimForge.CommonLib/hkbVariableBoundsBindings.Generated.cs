@@ -9,11 +9,7 @@ public static class hkbVariableBoundsBindings
 {
     extension(hkbVariableBounds self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkbVariableBounds_Delete(self.Address);
         public hkbVariableValue Max => hkbVariableValue.FromAddress(NativeBindings.SF_hkbVariableBounds_Max_Get(self.Address));
         public hkbVariableValue Min => hkbVariableValue.FromAddress(NativeBindings.SF_hkbVariableBounds_Min_Get(self.Address));
@@ -22,7 +18,7 @@ public static class hkbVariableBoundsBindings
     extension(hkbVariableBounds)
     {
         /// <summary>Allocates RE::hkbVariableBounds on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkbVariableBounds New() => hkbVariableBounds.FromAddress(NativeBindings.SF_hkbVariableBounds_New());
     }
 }

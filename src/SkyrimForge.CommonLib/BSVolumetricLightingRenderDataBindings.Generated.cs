@@ -11,11 +11,7 @@ public static class BSVolumetricLightingRenderDataBindings
     {
         public NiColor Color { get => NativeBindings.SF_BSVolumetricLightingRenderData_Color_Get(self.Address); set => NativeBindings.SF_BSVolumetricLightingRenderData_Color_Set(self.Address, value); }
         public BSVolumetricLightingRenderData.CustomColor GetCustomColor() => BSVolumetricLightingRenderData.CustomColor.FromAddress(NativeBindings.SF_BSVolumetricLightingRenderData_CustomColor_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSVolumetricLightingRenderData_Delete(self.Address);
         public BSVolumetricLightingRenderData.Density GetDensity() => BSVolumetricLightingRenderData.Density.FromAddress(NativeBindings.SF_BSVolumetricLightingRenderData_Density_Get(self.Address));
         public float Intensity { get => NativeBindings.SF_BSVolumetricLightingRenderData_Intensity_Get(self.Address); set => NativeBindings.SF_BSVolumetricLightingRenderData_Intensity_Set(self.Address, value); }
@@ -27,7 +23,7 @@ public static class BSVolumetricLightingRenderDataBindings
     {
         public static BSVolumetricLightingRenderData? GetCurrentRenderData() => BSVolumetricLightingRenderData.OrNull(NativeBindings.SF_BSVolumetricLightingRenderData_GetCurrentRenderData());
         /// <summary>Allocates RE::BSVolumetricLightingRenderData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSVolumetricLightingRenderData New() => BSVolumetricLightingRenderData.FromAddress(NativeBindings.SF_BSVolumetricLightingRenderData_New());
     }
 }

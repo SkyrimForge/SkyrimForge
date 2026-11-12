@@ -9,11 +9,7 @@ public static class BGSConstructCellBlocksMapBindings
 {
     extension(BGSConstructCellBlocksMap self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSConstructCellBlocksMap_Delete(self.Address);
         public bool IsExteriors { get => NativeBindings.SF_BGSConstructCellBlocksMap_IsExteriors_Get(self.Address); set => NativeBindings.SF_BGSConstructCellBlocksMap_IsExteriors_Set(self.Address, value); }
         public BGSConstructFormsMap? PersistentCell { get => BGSConstructFormsMap.OrNull(NativeBindings.SF_BGSConstructCellBlocksMap_PersistentCell_Get(self.Address)); set => NativeBindings.SF_BGSConstructCellBlocksMap_PersistentCell_Set(self.Address, value?.Address ?? 0); }
@@ -22,7 +18,7 @@ public static class BGSConstructCellBlocksMapBindings
     extension(BGSConstructCellBlocksMap)
     {
         /// <summary>Allocates RE::BGSConstructCellBlocksMap on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSConstructCellBlocksMap New() => BGSConstructCellBlocksMap.FromAddress(NativeBindings.SF_BGSConstructCellBlocksMap_New());
     }
 }

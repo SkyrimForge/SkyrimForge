@@ -9,11 +9,7 @@ public static class hkpCompressedMeshShape__ConvexPieceBindings
 {
     extension(hkpCompressedMeshShape.ConvexPiece self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkpCompressedMeshShape__ConvexPiece_Delete(self.Address);
         public ReadableGameList<ushort> FaceOffsets => new(self.Address, static address => Sequences.Read((ref ushort first, int capacity) => NativeBindings.SF_hkpCompressedMeshShape__ConvexPiece_FaceOffsets(address, ref first, capacity), entry => (ushort?)entry), static address => GameListUtility.Count<ushort>(address, NativeBindings.SF_hkpCompressedMeshShape__ConvexPiece_FaceOffsets)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref ushort first, int capacity) => NativeBindings.SF_hkpCompressedMeshShape__ConvexPiece_FaceOffsets(address, ref first, capacity), entry => (ushort?)entry) };
         public ReadableGameList<ushort> FaceVertices => new(self.Address, static address => Sequences.Read((ref ushort first, int capacity) => NativeBindings.SF_hkpCompressedMeshShape__ConvexPiece_FaceVertices(address, ref first, capacity), entry => (ushort?)entry), static address => GameListUtility.Count<ushort>(address, NativeBindings.SF_hkpCompressedMeshShape__ConvexPiece_FaceVertices)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref ushort first, int capacity) => NativeBindings.SF_hkpCompressedMeshShape__ConvexPiece_FaceVertices(address, ref first, capacity), entry => (ushort?)entry) };
@@ -26,7 +22,7 @@ public static class hkpCompressedMeshShape__ConvexPieceBindings
     extension(hkpCompressedMeshShape.ConvexPiece)
     {
         /// <summary>Allocates RE::hkpCompressedMeshShape::ConvexPiece on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpCompressedMeshShape.ConvexPiece New() => hkpCompressedMeshShape.ConvexPiece.FromAddress(NativeBindings.SF_hkpCompressedMeshShape__ConvexPiece_New());
     }
 }

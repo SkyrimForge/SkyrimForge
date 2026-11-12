@@ -36,10 +36,7 @@ internal static partial class NativeBindings
 /// Checked casts from a Havok world object to the kind it actually is.
 /// bhkCharacterController.GetRigidBody returns the hkpWorldObject base. The object is a rigid body or a phantom, depending on the controller.
 /// </summary>
-/// <remarks>
-/// A cast is declared only on the views it can succeed from.
-/// It returns the view itself if the receiver's type makes it certain. Otherwise it returns null unless the object is that type.
-/// </remarks>
+/// <include file="Documentation.Generated.xml" path="docs/cast/*"/>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class WorldObjectCasts
 {

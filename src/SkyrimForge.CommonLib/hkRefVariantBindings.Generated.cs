@@ -9,18 +9,14 @@ public static class hkRefVariantBindings
 {
     extension(hkRefVariant self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkRefVariant_Delete(self.Address);
     }
 
     extension(hkRefVariant)
     {
         /// <summary>Allocates RE::hkRefVariant on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkRefVariant New() => hkRefVariant.FromAddress(NativeBindings.SF_hkRefVariant_New());
     }
 }

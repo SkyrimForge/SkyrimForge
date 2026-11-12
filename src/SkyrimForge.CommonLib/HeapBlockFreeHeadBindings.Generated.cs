@@ -17,7 +17,7 @@ public static class HeapBlockFreeHeadBindings
     extension(HeapBlockFreeHead)
     {
         /// <summary>Allocates RE::HeapBlockFreeHead on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static HeapBlockFreeHead New() => HeapBlockFreeHead.FromAddress(NativeBindings.SF_HeapBlockFreeHead_New());
     }
 }

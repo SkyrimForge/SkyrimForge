@@ -11,11 +11,7 @@ public static class XAPO_REGISTRATION_PROPERTIESBindings
     {
         public W32.GUID Clsid => W32.GUID.FromAddress(NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_Clsid_Get(self.Address));
         public IndexSettableGameList<char> CopyrightInfo => new(self.Address, static address => Sequences.Read((ref char first, int capacity) => NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_CopyrightInfo(address, ref first, capacity), entry => (char?)entry), static address => GameListUtility.Count<char>(address, NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_CopyrightInfo), static (address, index, value) => NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_CopyrightInfo_Set(address, index, value));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_Delete(self.Address);
         public uint Flags { get => NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_Flags_Get(self.Address); set => NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_Flags_Set(self.Address, value); }
         public IndexSettableGameList<char> FriendlyName => new(self.Address, static address => Sequences.Read((ref char first, int capacity) => NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_FriendlyName(address, ref first, capacity), entry => (char?)entry), static address => GameListUtility.Count<char>(address, NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_FriendlyName), static (address, index, value) => NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_FriendlyName_Set(address, index, value));
@@ -30,7 +26,7 @@ public static class XAPO_REGISTRATION_PROPERTIESBindings
     extension(XAPO_REGISTRATION_PROPERTIES)
     {
         /// <summary>Allocates RE::XAPO_REGISTRATION_PROPERTIES on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static XAPO_REGISTRATION_PROPERTIES New() => XAPO_REGISTRATION_PROPERTIES.FromAddress(NativeBindings.SF_XAPO_REGISTRATION_PROPERTIES_New());
     }
 }

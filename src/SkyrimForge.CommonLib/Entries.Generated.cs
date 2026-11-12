@@ -4,9 +4,10 @@ using System.Runtime.InteropServices;
 
 namespace SkyrimForge.Game;
 
-// One entry of the container const RE::TESNPC* keys, as the native shim writes it.
 // Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
 // and a struct declaring anything else disagrees with it by bytes.
+
+// One entry of the container const RE::TESNPC* keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ActorBase_uint
 {
@@ -16,8 +17,6 @@ internal struct Entry_ActorBase_uint
 }
 
 // One entry of the container RE::Actor* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Actor_WadingWaterData
 {
@@ -27,8 +26,6 @@ internal struct Entry_Actor_WadingWaterData
 }
 
 // One entry of the container RE::Actor* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Actor_ulong
 {
@@ -38,8 +35,6 @@ internal struct Entry_Actor_ulong
 }
 
 // One entry of the container RE::BGSDialogueBranch* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_BGSDialogueBranch_Topic
 {
@@ -49,8 +44,6 @@ internal struct Entry_BGSDialogueBranch_Topic
 }
 
 // One entry of the container const RE::BGSMaterialType* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_BGSMaterialType_BGSImpactData
 {
@@ -60,8 +53,6 @@ internal struct Entry_BGSMaterialType_BGSImpactData
 }
 
 // One entry of the container RE::BSMultiBoundNode* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_BSMultiBoundNode_ObjectReference
 {
@@ -71,8 +62,6 @@ internal struct Entry_BSMultiBoundNode_ObjectReference
 }
 
 // One entry of the container const RE::BSNavmeshInfo* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_BSNavmeshInfo_uint
 {
@@ -82,8 +71,6 @@ internal struct Entry_BSNavmeshInfo_uint
 }
 
 // One entry of the container const RE::CellID* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_CellID_Cell
 {
@@ -93,8 +80,6 @@ internal struct Entry_CellID_Cell
 }
 
 // One entry of the container const RE::CombatBlackboardKeyBase* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_CombatBlackboardKeyBase_uint
 {
@@ -104,8 +89,6 @@ internal struct Entry_CombatBlackboardKeyBase_uint
 }
 
 // One entry of the container const RE::TESFaction* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Faction_CrimeGoldStruct
 {
@@ -115,8 +98,6 @@ internal struct Entry_Faction_CrimeGoldStruct
 }
 
 // One entry of the container const RE::TESFaction* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Faction_FriendshipFactionsStruct
 {
@@ -126,8 +107,6 @@ internal struct Entry_Faction_FriendshipFactionsStruct
 }
 
 // One entry of the container const RE::TESFaction* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Faction_StolenItemValueStruct
 {
@@ -137,8 +116,6 @@ internal struct Entry_Faction_StolenItemValueStruct
 }
 
 // One entry of the container RE::TESFaction* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Faction_sbyte
 {
@@ -148,8 +125,6 @@ internal struct Entry_Faction_sbyte
 }
 
 // One entry of the container RE::TESForm* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Form_BGSLoadGameSubBuffer
 {
@@ -159,8 +134,6 @@ internal struct Entry_Form_BGSLoadGameSubBuffer
 }
 
 // One entry of the container RE::TESForm* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Form_ObjectReference
 {
@@ -170,8 +143,6 @@ internal struct Entry_Form_ObjectReference
 }
 
 // One entry of the container const RE::GrassTypeID* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_GrassTypeID_GrassType
 {
@@ -181,8 +152,6 @@ internal struct Entry_GrassTypeID_GrassType
 }
 
 // One entry of the container const RE::NiAVObject* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_NiAVObject_BSISoundOutputModel
 {
@@ -192,8 +161,6 @@ internal struct Entry_NiAVObject_BSISoundOutputModel
 }
 
 // One entry of the container RE::NiAVObject* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_NiAVObject_bool
 {
@@ -204,8 +171,6 @@ internal struct Entry_NiAVObject_bool
 }
 
 // One entry of the container RE::NiFloatInterpolator* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_NiFloatInterpolator_NiFloatInterpolator
 {
@@ -215,8 +180,6 @@ internal struct Entry_NiFloatInterpolator_NiFloatInterpolator
 }
 
 // One entry of the container RE::NiNode* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_NiNode_BSCompoundFrustum
 {
@@ -226,8 +189,6 @@ internal struct Entry_NiNode_BSCompoundFrustum
 }
 
 // One entry of the container RE::NiObject* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_NiObject_NiObject
 {
@@ -237,8 +198,6 @@ internal struct Entry_NiObject_NiObject
 }
 
 // One entry of the container RE::NiObject* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_NiObject_bool
 {
@@ -249,8 +208,6 @@ internal struct Entry_NiObject_bool
 }
 
 // One entry of the container const RE::NiObject* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_NiObject_uint
 {
@@ -260,8 +217,6 @@ internal struct Entry_NiObject_uint
 }
 
 // One entry of the container RE::TESObjectREFR* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ObjectReference_BSCurrent_Action
 {
@@ -271,8 +226,6 @@ internal struct Entry_ObjectReference_BSCurrent_Action
 }
 
 // One entry of the container RE::TESObjectREFR* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ObjectReference_BSMultiBoundNode
 {
@@ -282,8 +235,6 @@ internal struct Entry_ObjectReference_BSMultiBoundNode
 }
 
 // One entry of the container RE::TESObjectREFR* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ObjectReference_NiNode
 {
@@ -293,8 +244,6 @@ internal struct Entry_ObjectReference_NiNode
 }
 
 // One entry of the container RE::TESQuest* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Quest_TESQuestTarget
 {
@@ -304,8 +253,6 @@ internal struct Entry_Quest_TESQuestTarget
 }
 
 // One entry of the container RE::TESQuest* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Quest_float
 {
@@ -315,8 +262,6 @@ internal struct Entry_Quest_float
 }
 
 // One entry of the container RE::TESQuest* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Quest_uint
 {
@@ -326,8 +271,6 @@ internal struct Entry_Quest_uint
 }
 
 // One entry of the container RE::TESBoundObject* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_TESBoundObject_int
 {
@@ -337,8 +280,6 @@ internal struct Entry_TESBoundObject_int
 }
 
 // One entry of the container RE::TESBoundObject* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_TESBoundObject_int_InventoryEntryData
 {
@@ -350,8 +291,6 @@ internal struct Entry_TESBoundObject_int_InventoryEntryData
 }
 
 // One entry of the container RE::TESBoundObject* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_TESBoundObject_int_ObjectReference
 {
@@ -363,8 +302,6 @@ internal struct Entry_TESBoundObject_int_ObjectReference
 }
 
 // One entry of the container RE::TESFile* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_TESFile_BGSConstructFormsInFileMap
 {
@@ -374,8 +311,6 @@ internal struct Entry_TESFile_BGSConstructFormsInFileMap
 }
 
 // One entry of the container RE::bhkRigidBody* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_bhkRigidBody_DamageImpactData
 {
@@ -385,8 +320,6 @@ internal struct Entry_bhkRigidBody_DamageImpactData
 }
 
 // One entry of the container std::int32_t keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_int_BSNavmeshInfo
 {
@@ -396,8 +329,6 @@ internal struct Entry_int_BSNavmeshInfo
 }
 
 // One entry of the container std::int32_t keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_int_ushort
 {
@@ -407,8 +338,6 @@ internal struct Entry_int_ushort
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BGSActionData
 {
@@ -418,8 +347,6 @@ internal struct Entry_string_BGSActionData
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BGSAttackData
 {
@@ -429,8 +356,6 @@ internal struct Entry_string_BGSAttackData
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BSFaceGenModelMap_Entry
 {
@@ -440,8 +365,6 @@ internal struct Entry_string_BSFaceGenModelMap_Entry
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BSScript_ByteCode_Argument
 {
@@ -451,8 +374,6 @@ internal struct Entry_string_BSScript_ByteCode_Argument
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BSScript_ObjectTypeInfo
 {
@@ -462,8 +383,6 @@ internal struct Entry_string_BSScript_ObjectTypeInfo
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BSScript_TypeInfo
 {
@@ -473,8 +392,6 @@ internal struct Entry_string_BSScript_TypeInfo
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BSScript_UnlinkedTypes_Function
 {
@@ -484,8 +401,6 @@ internal struct Entry_string_BSScript_UnlinkedTypes_Function
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BSScript_UnlinkedTypes_Property
 {
@@ -495,8 +410,6 @@ internal struct Entry_string_BSScript_UnlinkedTypes_Property
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_CombatBehaviorResource
 {
@@ -506,8 +419,6 @@ internal struct Entry_string_CombatBehaviorResource
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_Form
 {
@@ -517,8 +428,6 @@ internal struct Entry_string_Form
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_NiAVObject
 {
@@ -528,8 +437,6 @@ internal struct Entry_string_NiAVObject
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_NiControllerSequence
 {
@@ -539,8 +446,6 @@ internal struct Entry_string_NiControllerSequence
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_SkyrimScript_Logger
 {
@@ -550,8 +455,6 @@ internal struct Entry_string_SkyrimScript_Logger
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_UI_UIMenuEntry
 {
@@ -561,8 +464,6 @@ internal struct Entry_string_UI_UIMenuEntry
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_byte
 {
@@ -572,8 +473,6 @@ internal struct Entry_string_byte
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_int
 {
@@ -583,8 +482,6 @@ internal struct Entry_string_int
 }
 
 // One entry of the container const char* keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_uint
 {
@@ -594,8 +491,6 @@ internal struct Entry_string_uint
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_Actor
 {
@@ -605,8 +500,6 @@ internal struct Entry_uint_Actor
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BGSCellNumericIDArrayMap
 {
@@ -616,8 +509,6 @@ internal struct Entry_uint_BGSCellNumericIDArrayMap
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BGSCreatedObjectManager_CreatedMagicItemData
 {
@@ -627,8 +518,6 @@ internal struct Entry_uint_BGSCreatedObjectManager_CreatedMagicItemData
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BSGameSound
 {
@@ -638,8 +527,6 @@ internal struct Entry_uint_BSGameSound
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BSGraphics_ComputeShader
 {
@@ -649,8 +536,6 @@ internal struct Entry_uint_BSGraphics_ComputeShader
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BSInputDevice_InputButton
 {
@@ -660,8 +545,6 @@ internal struct Entry_uint_BSInputDevice_InputButton
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BSScaleformImageLoader_TextureEntry
 {
@@ -671,8 +554,6 @@ internal struct Entry_uint_BSScaleformImageLoader_TextureEntry
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BSScript_ErrorLogger_PerThreadErrorCounts
 {
@@ -682,8 +563,6 @@ internal struct Entry_uint_BSScript_ErrorLogger_PerThreadErrorCounts
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BSScript_Stack
 {
@@ -693,8 +572,6 @@ internal struct Entry_uint_BSScript_Stack
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BSSoundInfo
 {
@@ -704,8 +581,6 @@ internal struct Entry_uint_BSSoundInfo
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_CellID
 {
@@ -715,8 +590,6 @@ internal struct Entry_uint_CellID
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_CellLoaderTask
 {
@@ -726,8 +599,6 @@ internal struct Entry_uint_CellLoaderTask
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_CombatThreat
 {
@@ -737,8 +608,6 @@ internal struct Entry_uint_CombatThreat
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_CraftingSubMenus_ConstructibleObjectMenu_FilterFlags
 {
@@ -748,8 +617,6 @@ internal struct Entry_uint_CraftingSubMenus_ConstructibleObjectMenu_FilterFlags
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_Form
 {
@@ -759,8 +626,6 @@ internal struct Entry_uint_Form
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_Location
 {
@@ -770,8 +635,6 @@ internal struct Entry_uint_Location
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_NavMeshInfo
 {
@@ -781,8 +644,6 @@ internal struct Entry_uint_NavMeshInfo
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_NiAVObject
 {
@@ -792,8 +653,6 @@ internal struct Entry_uint_NiAVObject
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_ObjectReference
 {
@@ -803,8 +662,6 @@ internal struct Entry_uint_ObjectReference
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_byte
 {
@@ -814,8 +671,6 @@ internal struct Entry_uint_byte
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_string
 {
@@ -825,8 +680,6 @@ internal struct Entry_uint_string
 }
 
 // One entry of the container unsigned int keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_uint
 {
@@ -836,8 +689,6 @@ internal struct Entry_uint_uint
 }
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_BSNavmeshInfo
 {
@@ -847,8 +698,6 @@ internal struct Entry_ulong_BSNavmeshInfo
 }
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_BSScript_Array_
 {
@@ -858,8 +707,6 @@ internal struct Entry_ulong_BSScript_Array_
 }
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_BSScript_Internal_AttachedScript
 {
@@ -869,8 +716,6 @@ internal struct Entry_ulong_BSScript_Internal_AttachedScript
 }
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_BSScript_Object_
 {
@@ -880,8 +725,6 @@ internal struct Entry_ulong_BSScript_Object_
 }
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_SkyrimVM_InventoryEventFilterLists
 {
@@ -891,8 +734,6 @@ internal struct Entry_ulong_SkyrimVM_InventoryEventFilterLists
 }
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_string
 {
@@ -902,8 +743,6 @@ internal struct Entry_ulong_string
 }
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
-// Each field is declared as what is passed, not as what a plugin uses: the shim writes a key of the C++ type's own width,
-// and a struct declaring anything else disagrees with it by bytes.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_ulong
 {

@@ -9,11 +9,7 @@ public static class BGSWorldLocationBindings
 {
     extension(BGSWorldLocation self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSWorldLocation_Delete(self.Address);
         public float GetDistance(BGSWorldLocation rhs) => NativeBindings.SF_BGSWorldLocation_GetDistance(self.Address, rhs.Address);
         public float GetSquaredDistance(BGSWorldLocation rhs) => NativeBindings.SF_BGSWorldLocation_GetSquaredDistance(self.Address, rhs.Address);
@@ -24,7 +20,7 @@ public static class BGSWorldLocationBindings
     extension(BGSWorldLocation)
     {
         /// <summary>Allocates RE::BGSWorldLocation on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSWorldLocation New() => BGSWorldLocation.FromAddress(NativeBindings.SF_BGSWorldLocation_New());
     }
 }

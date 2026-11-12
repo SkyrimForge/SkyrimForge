@@ -14,11 +14,7 @@ public static class BSShadowLight__ShadowmapDescriptorVRBindings
         public NiFrustumPlanes ClipPlanes => NiFrustumPlanes.FromAddress(NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_ClipPlanes_Get(self.Address));
         public uint CullingMode { get => NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_CullingMode_Get(self.Address); set => NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_CullingMode_Set(self.Address, value); }
         public BSCullingProcess? CullingProcess { get => BSCullingProcess.OrNull(NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_CullingProcess_Get(self.Address)); set => NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_CullingProcess_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_Delete(self.Address);
         public bool IsEnabled { get => NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_IsEnabled_Get(self.Address); set => NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_IsEnabled_Set(self.Address, value); }
         public W32.XMFLOAT4X4 LightTransform => W32.XMFLOAT4X4.FromAddress(NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_LightTransform_Get(self.Address));
@@ -32,7 +28,7 @@ public static class BSShadowLight__ShadowmapDescriptorVRBindings
     extension(BSShadowLight.ShadowmapDescriptorVR)
     {
         /// <summary>Allocates RE::BSShadowLight::ShadowmapDescriptorVR on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSShadowLight.ShadowmapDescriptorVR New() => BSShadowLight.ShadowmapDescriptorVR.FromAddress(NativeBindings.SF_BSShadowLight__ShadowmapDescriptorVR_New());
     }
 }

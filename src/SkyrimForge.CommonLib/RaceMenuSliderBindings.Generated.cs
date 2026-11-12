@@ -12,11 +12,7 @@ public static class RaceMenuSliderBindings
     {
         public string Callback => BindingUtility.CopyFixedString(NativeBindings.SF_RaceMenuSlider_Callback_Get(self.Address), 260);
         public float CurrentValue { get => NativeBindings.SF_RaceMenuSlider_CurrentValue_Get(self.Address); set => NativeBindings.SF_RaceMenuSlider_CurrentValue_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_RaceMenuSlider_Delete(self.Address);
         public uint FilterFlag { get => NativeBindings.SF_RaceMenuSlider_FilterFlag_Get(self.Address); set => NativeBindings.SF_RaceMenuSlider_FilterFlag_Set(self.Address, value); }
         public uint Id { get => NativeBindings.SF_RaceMenuSlider_Id_Get(self.Address); set => NativeBindings.SF_RaceMenuSlider_Id_Set(self.Address, value); }
@@ -32,7 +28,7 @@ public static class RaceMenuSliderBindings
     extension(RaceMenuSlider)
     {
         /// <summary>Allocates RE::RaceMenuSlider on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static RaceMenuSlider New() => RaceMenuSlider.FromAddress(NativeBindings.SF_RaceMenuSlider_New());
     }
 }

@@ -9,11 +9,7 @@ public static class hkp3AxisSweep__hkpBpAxisBindings
 {
     extension(hkp3AxisSweep.hkpBpAxis self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkp3AxisSweep__hkpBpAxis_Delete(self.Address);
         public ReadableGameList<hkp3AxisSweep.hkpBpEndPoint> EndPoints => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkp3AxisSweep__hkpBpAxis_EndPoints(address, ref first, capacity), hkp3AxisSweep.hkpBpEndPoint.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkp3AxisSweep__hkpBpAxis_EndPoints)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkp3AxisSweep__hkpBpAxis_EndPoints(address, ref first, capacity), hkp3AxisSweep.hkpBpEndPoint.OrNull) };
     }
@@ -21,7 +17,7 @@ public static class hkp3AxisSweep__hkpBpAxisBindings
     extension(hkp3AxisSweep.hkpBpAxis)
     {
         /// <summary>Allocates RE::hkp3AxisSweep::hkpBpAxis on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkp3AxisSweep.hkpBpAxis New() => hkp3AxisSweep.hkpBpAxis.FromAddress(NativeBindings.SF_hkp3AxisSweep__hkpBpAxis_New());
     }
 }

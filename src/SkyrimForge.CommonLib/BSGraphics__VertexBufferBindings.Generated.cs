@@ -12,18 +12,14 @@ public static class BSGraphics__VertexBufferBindings
         public W32.ID3D11Buffer? Buffer { get => W32.ID3D11Buffer.OrNull(NativeBindings.SF_BSGraphics__VertexBuffer_Buffer_Get(self.Address)); set => NativeBindings.SF_BSGraphics__VertexBuffer_Buffer_Set(self.Address, value?.Address ?? 0); }
         public ulong ByteWidth { get => NativeBindings.SF_BSGraphics__VertexBuffer_ByteWidth_Get(self.Address); set => NativeBindings.SF_BSGraphics__VertexBuffer_ByteWidth_Set(self.Address, value); }
         public nint Data => NativeBindings.SF_BSGraphics__VertexBuffer_Data_Get(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__VertexBuffer_Delete(self.Address);
     }
 
     extension(BSGraphics.VertexBuffer)
     {
         /// <summary>Allocates RE::BSGraphics::VertexBuffer on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.VertexBuffer New() => BSGraphics.VertexBuffer.FromAddress(NativeBindings.SF_BSGraphics__VertexBuffer_New());
     }
 }

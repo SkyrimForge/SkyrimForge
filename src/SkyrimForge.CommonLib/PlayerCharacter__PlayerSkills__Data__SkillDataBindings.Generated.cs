@@ -9,11 +9,7 @@ public static class PlayerCharacter__PlayerSkills__Data__SkillDataBindings
 {
     extension(PlayerCharacter.PlayerSkills.Data.SkillData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_PlayerCharacter__PlayerSkills__Data__SkillData_Delete(self.Address);
         public float Level { get => NativeBindings.SF_PlayerCharacter__PlayerSkills__Data__SkillData_Level_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PlayerSkills__Data__SkillData_Level_Set(self.Address, value); }
         public float LevelThreshold { get => NativeBindings.SF_PlayerCharacter__PlayerSkills__Data__SkillData_LevelThreshold_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PlayerSkills__Data__SkillData_LevelThreshold_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class PlayerCharacter__PlayerSkills__Data__SkillDataBindings
     extension(PlayerCharacter.PlayerSkills.Data.SkillData)
     {
         /// <summary>Allocates RE::PlayerCharacter::PlayerSkills::Data::SkillData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static PlayerCharacter.PlayerSkills.Data.SkillData New() => PlayerCharacter.PlayerSkills.Data.SkillData.FromAddress(NativeBindings.SF_PlayerCharacter__PlayerSkills__Data__SkillData_New());
     }
 }

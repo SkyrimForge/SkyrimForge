@@ -11,11 +11,7 @@ public static class bhkThreadMemorySource__MegaBlockPageBindings
     {
         public ReadableGameList<bhkThreadMemorySource.BlockPage> BlockPages => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_BlockPages(address, ref first, capacity), bhkThreadMemorySource.BlockPage.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_BlockPages));
         public bool Decommitted { get => NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_Decommitted_Get(self.Address); set => NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_Decommitted_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_Delete(self.Address);
         public ReplaceableGameList<bhkThreadMemorySource.BlockPage> FreeBlockPages => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_FreeBlockPages(address, ref first, capacity), bhkThreadMemorySource.BlockPage.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_FreeBlockPages), static (address, entries) => NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_FreeBlockPages_Set(address, [.. System.Linq.Enumerable.Select(entries, entry => entry.Address)], entries.Count)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_FreeBlockPages(address, ref first, capacity), bhkThreadMemorySource.BlockPage.OrNull) };
         public bhkThreadMemorySource.MegaBlockPage? Left { get => bhkThreadMemorySource.MegaBlockPage.OrNull(NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_Left_Get(self.Address)); set => NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_Left_Set(self.Address, value?.Address ?? 0); }
@@ -28,7 +24,7 @@ public static class bhkThreadMemorySource__MegaBlockPageBindings
     extension(bhkThreadMemorySource.MegaBlockPage)
     {
         /// <summary>Allocates RE::bhkThreadMemorySource::MegaBlockPage on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static bhkThreadMemorySource.MegaBlockPage New() => bhkThreadMemorySource.MegaBlockPage.FromAddress(NativeBindings.SF_bhkThreadMemorySource__MegaBlockPage_New());
     }
 }

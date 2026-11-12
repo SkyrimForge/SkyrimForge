@@ -14,11 +14,7 @@ public static class BSGraphics__RendererData2Bindings
         public IndexSettableGameList<float> ClearColor => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_BSGraphics__RendererData2_ClearColor(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_BSGraphics__RendererData2_ClearColor), static (address, index, value) => NativeBindings.SF_BSGraphics__RendererData2_ClearColor_Set(address, index, value));
         public byte ClearStencil { get => NativeBindings.SF_BSGraphics__RendererData2_ClearStencil_Get(self.Address); set => NativeBindings.SF_BSGraphics__RendererData2_ClearStencil_Set(self.Address, value); }
         public ReadableGameList<BSGraphics.CubemapRenderTargetData> CubemapRenderTargets => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSGraphics__RendererData2_CubemapRenderTargets(address, ref first, capacity), BSGraphics.CubemapRenderTargetData.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSGraphics__RendererData2_CubemapRenderTargets));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__RendererData2_Delete(self.Address);
         public W32.HINSTANCE__? HInstance { get => W32.HINSTANCE__.OrNull(NativeBindings.SF_BSGraphics__RendererData2_HInstance_Get(self.Address)); set => NativeBindings.SF_BSGraphics__RendererData2_HInstance_Set(self.Address, value?.Address ?? 0); }
         public W32.CRITICAL_SECTION Lock => W32.CRITICAL_SECTION.FromAddress(NativeBindings.SF_BSGraphics__RendererData2_Lock_Get(self.Address));
@@ -28,7 +24,7 @@ public static class BSGraphics__RendererData2Bindings
     extension(BSGraphics.RendererData2)
     {
         /// <summary>Allocates RE::BSGraphics::RendererData2 on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.RendererData2 New() => BSGraphics.RendererData2.FromAddress(NativeBindings.SF_BSGraphics__RendererData2_New());
     }
 }

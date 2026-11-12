@@ -9,11 +9,7 @@ public static class BGSStoryEventMemberBindings
 {
     extension(BGSStoryEventMember self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSStoryEventMember_Delete(self.Address);
         public string Name { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BGSStoryEventMember_Name_Get(self.Address)); set => NativeBindings.SF_BGSStoryEventMember_Name_Set(self.Address, value); }
         public BGSStoryEventMember.DATA_TYPE Type { get => (BGSStoryEventMember.DATA_TYPE)NativeBindings.SF_BGSStoryEventMember_Type_Get(self.Address); set => NativeBindings.SF_BGSStoryEventMember_Type_Set(self.Address, (uint)value); }
@@ -23,7 +19,7 @@ public static class BGSStoryEventMemberBindings
     extension(BGSStoryEventMember)
     {
         /// <summary>Allocates RE::BGSStoryEventMember on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSStoryEventMember New() => BGSStoryEventMember.FromAddress(NativeBindings.SF_BGSStoryEventMember_New());
     }
 }

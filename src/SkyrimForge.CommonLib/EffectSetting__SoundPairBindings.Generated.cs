@@ -9,11 +9,7 @@ public static class EffectSetting__SoundPairBindings
 {
     extension(MagicEffect.SoundPair self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_EffectSetting__SoundPair_Delete(self.Address);
         public MagicSystem.SoundID Id { get => NativeBindings.SF_EffectSetting__SoundPair_Id_Get(self.Address); set => NativeBindings.SF_EffectSetting__SoundPair_Id_Set(self.Address, value); }
         public SoundDescriptor? Sound { get => SoundDescriptor.OrNull(NativeBindings.SF_EffectSetting__SoundPair_Sound_Get(self.Address)); set => NativeBindings.SF_EffectSetting__SoundPair_Sound_Set(self.Address, value?.Address ?? 0); }
@@ -22,7 +18,7 @@ public static class EffectSetting__SoundPairBindings
     extension(MagicEffect.SoundPair)
     {
         /// <summary>Allocates RE::EffectSetting::SoundPair on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static MagicEffect.SoundPair New() => MagicEffect.SoundPair.FromAddress(NativeBindings.SF_EffectSetting__SoundPair_New());
     }
 }

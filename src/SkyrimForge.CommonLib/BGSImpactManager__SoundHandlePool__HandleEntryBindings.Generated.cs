@@ -9,11 +9,7 @@ public static class BGSImpactManager__SoundHandlePool__HandleEntryBindings
 {
     extension(BGSImpactManager.SoundHandlePool.HandleEntry self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSImpactManager__SoundHandlePool__HandleEntry_Delete(self.Address);
         public BSSoundHandle Sound => BSSoundHandle.FromAddress(NativeBindings.SF_BGSImpactManager__SoundHandlePool__HandleEntry_Sound_Get(self.Address));
         public float SquaredAudibleFactor { get => NativeBindings.SF_BGSImpactManager__SoundHandlePool__HandleEntry_SquaredAudibleFactor_Get(self.Address); set => NativeBindings.SF_BGSImpactManager__SoundHandlePool__HandleEntry_SquaredAudibleFactor_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class BGSImpactManager__SoundHandlePool__HandleEntryBindings
     extension(BGSImpactManager.SoundHandlePool.HandleEntry)
     {
         /// <summary>Allocates RE::BGSImpactManager::SoundHandlePool::HandleEntry on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSImpactManager.SoundHandlePool.HandleEntry New() => BGSImpactManager.SoundHandlePool.HandleEntry.FromAddress(NativeBindings.SF_BGSImpactManager__SoundHandlePool__HandleEntry_New());
     }
 }

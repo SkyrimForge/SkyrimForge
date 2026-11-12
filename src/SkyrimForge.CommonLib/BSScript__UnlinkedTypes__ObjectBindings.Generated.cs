@@ -15,11 +15,7 @@ public static class BSScript__UnlinkedTypes__ObjectBindings
         public string ClassName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__Object_ClassName_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__Object_ClassName_Set(self.Address, value); }
         public ulong CompilationTime { get => NativeBindings.SF_BSScript__UnlinkedTypes__Object_CompilationTime_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__Object_CompilationTime_Set(self.Address, value); }
         public string ComputerName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__Object_ComputerName_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__Object_ComputerName_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__UnlinkedTypes__Object_Delete(self.Address);
         public string DocString { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__Object_DocString_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__Object_DocString_Set(self.Address, value); }
         public string FileName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__Object_FileName_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__Object_FileName_Set(self.Address, value); }
@@ -41,7 +37,7 @@ public static class BSScript__UnlinkedTypes__ObjectBindings
     {
         public static BSScript.UnlinkedTypes.Object_? Create() => BSScript.UnlinkedTypes.Object_.OrNull(NativeBindings.SF_BSScript__UnlinkedTypes__Object_Create());
         /// <summary>Allocates RE::BSScript::UnlinkedTypes::Object on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSScript.UnlinkedTypes.Object_ New() => BSScript.UnlinkedTypes.Object_.FromAddress(NativeBindings.SF_BSScript__UnlinkedTypes__Object_New());
     }
 }

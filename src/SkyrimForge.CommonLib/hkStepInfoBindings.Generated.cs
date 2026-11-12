@@ -9,11 +9,7 @@ public static class hkStepInfoBindings
 {
     extension(hkStepInfo self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkStepInfo_Delete(self.Address);
         public float DeltaTime { get => NativeBindings.SF_hkStepInfo_DeltaTime_Get(self.Address); set => NativeBindings.SF_hkStepInfo_DeltaTime_Set(self.Address, value); }
         public float EndTime { get => NativeBindings.SF_hkStepInfo_EndTime_Get(self.Address); set => NativeBindings.SF_hkStepInfo_EndTime_Set(self.Address, value); }
@@ -24,7 +20,7 @@ public static class hkStepInfoBindings
     extension(hkStepInfo)
     {
         /// <summary>Allocates RE::hkStepInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkStepInfo New() => hkStepInfo.FromAddress(NativeBindings.SF_hkStepInfo_New());
     }
 }

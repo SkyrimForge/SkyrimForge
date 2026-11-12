@@ -16,11 +16,7 @@ public static class TESSpellList__SpellDataBindings
         public bool AddShouts(IReadOnlyList<Shout> shouts) => NativeBindings.SF_TESSpellList__SpellData_AddShouts(self.Address, shouts.Addresses, shouts.Count);
         public bool AddSpell<TSpell>(TSpell spell) where TSpell : ISpell => NativeBindings.SF_TESSpellList__SpellData_AddSpell(self.Address, spell.Address);
         public bool AddSpells(IReadOnlyList<Spell> spells) => NativeBindings.SF_TESSpellList__SpellData_AddSpells(self.Address, spells.Addresses, spells.Count);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESSpellList__SpellData_Delete(self.Address);
         public uint? GetIndex<TSpell>(TSpell spell) where TSpell : ISpell => NativeBindings.SF_TESSpellList__SpellData_GetIndex(self.Address, spell.Address, out uint returnValue) ? returnValue : null;
         public ReplaceableGameList<LeveledSpell> LevSpells => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESSpellList__SpellData_LevSpells(address, ref first, capacity), LeveledSpell.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESSpellList__SpellData_LevSpells), static (address, entries) => NativeBindings.SF_TESSpellList__SpellData_LevSpells_Set(address, [.. System.Linq.Enumerable.Select(entries, entry => entry.Address)], entries.Count)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESSpellList__SpellData_LevSpells(address, ref first, capacity), LeveledSpell.OrNull) };
@@ -40,7 +36,7 @@ public static class TESSpellList__SpellDataBindings
     extension(TESSpellList.SpellData)
     {
         /// <summary>Allocates RE::TESSpellList::SpellData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static TESSpellList.SpellData New() => TESSpellList.SpellData.FromAddress(NativeBindings.SF_TESSpellList__SpellData_New());
     }
 }

@@ -10,11 +10,7 @@ public static class DialogueResponseBindings
     extension(DialogueResponse self)
     {
         public EmotionType AnimFaceArchType { get => (EmotionType)NativeBindings.SF_DialogueResponse_AnimFaceArchType_Get(self.Address); set => NativeBindings.SF_DialogueResponse_AnimFaceArchType_Set(self.Address, (uint)value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_DialogueResponse_Delete(self.Address);
         public Idle? ListenIdle { get => Idle.OrNull(NativeBindings.SF_DialogueResponse_ListenIdle_Get(self.Address)); set => NativeBindings.SF_DialogueResponse_ListenIdle_Set(self.Address, value?.Address ?? 0); }
         public ushort Percent { get => NativeBindings.SF_DialogueResponse_Percent_Get(self.Address); set => NativeBindings.SF_DialogueResponse_Percent_Set(self.Address, value); }
@@ -29,7 +25,7 @@ public static class DialogueResponseBindings
     extension(DialogueResponse)
     {
         /// <summary>Allocates RE::DialogueResponse on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static DialogueResponse New() => DialogueResponse.FromAddress(NativeBindings.SF_DialogueResponse_New());
     }
 }

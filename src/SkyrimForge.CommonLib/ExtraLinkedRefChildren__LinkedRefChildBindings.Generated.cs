@@ -9,11 +9,7 @@ public static class ExtraLinkedRefChildren__LinkedRefChildBindings
 {
     extension(ExtraLinkedRefChildren.LinkedRefChild self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraLinkedRefChildren__LinkedRefChild_Delete(self.Address);
         public Keyword? Keyword { get => Keyword.OrNull(NativeBindings.SF_ExtraLinkedRefChildren__LinkedRefChild_Keyword_Get(self.Address)); set => NativeBindings.SF_ExtraLinkedRefChildren__LinkedRefChild_Keyword_Set(self.Address, value?.Address ?? 0); }
         public ObjectReference? Refr { get => ObjectReference.OrNull(NativeBindings.SF_ExtraLinkedRefChildren__LinkedRefChild_Refr_Get(self.Address)); set => NativeBindings.SF_ExtraLinkedRefChildren__LinkedRefChild_Refr_Set(self.Address, value?.Address ?? 0); }
@@ -22,7 +18,7 @@ public static class ExtraLinkedRefChildren__LinkedRefChildBindings
     extension(ExtraLinkedRefChildren.LinkedRefChild)
     {
         /// <summary>Allocates RE::ExtraLinkedRefChildren::LinkedRefChild on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ExtraLinkedRefChildren.LinkedRefChild New() => ExtraLinkedRefChildren.LinkedRefChild.FromAddress(NativeBindings.SF_ExtraLinkedRefChildren__LinkedRefChild_New());
     }
 }

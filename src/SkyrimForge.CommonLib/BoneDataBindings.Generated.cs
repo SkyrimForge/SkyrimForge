@@ -9,11 +9,7 @@ public static class BoneDataBindings
 {
     extension(BoneData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BoneData_Delete(self.Address);
         public NiMatrix3 LocalBoneRotation => NiMatrix3.FromAddress(NativeBindings.SF_BoneData_LocalBoneRotation_Get(self.Address));
         public uint ParentWorldBoneRotationIndex { get => NativeBindings.SF_BoneData_ParentWorldBoneRotationIndex_Get(self.Address); set => NativeBindings.SF_BoneData_ParentWorldBoneRotationIndex_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class BoneDataBindings
     extension(BoneData)
     {
         /// <summary>Allocates RE::BoneData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BoneData New() => BoneData.FromAddress(NativeBindings.SF_BoneData_New());
     }
 }

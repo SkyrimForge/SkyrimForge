@@ -11,11 +11,7 @@ public static class hkMemoryAllocator__MemoryStatisticsBindings
     {
         public long Allocated { get => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_Allocated_Get(self.Address); set => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_Allocated_Set(self.Address, value); }
         public long Available { get => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_Available_Get(self.Address); set => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_Available_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_Delete(self.Address);
         public long InUse { get => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_InUse_Get(self.Address); set => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_InUse_Set(self.Address, value); }
         public long LargestBlock { get => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_LargestBlock_Get(self.Address); set => NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_LargestBlock_Set(self.Address, value); }
@@ -26,7 +22,7 @@ public static class hkMemoryAllocator__MemoryStatisticsBindings
     extension(hkMemoryAllocator.MemoryStatistics)
     {
         /// <summary>Allocates RE::hkMemoryAllocator::MemoryStatistics on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkMemoryAllocator.MemoryStatistics New() => hkMemoryAllocator.MemoryStatistics.FromAddress(NativeBindings.SF_hkMemoryAllocator__MemoryStatistics_New());
     }
 }

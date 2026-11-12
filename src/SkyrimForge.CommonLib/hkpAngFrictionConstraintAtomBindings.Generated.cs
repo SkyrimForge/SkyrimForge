@@ -18,7 +18,7 @@ public static class hkpAngFrictionConstraintAtomBindings
     extension(hkpAngFrictionConstraintAtom)
     {
         /// <summary>Allocates RE::hkpAngFrictionConstraintAtom on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpAngFrictionConstraintAtom New() => hkpAngFrictionConstraintAtom.FromAddress(NativeBindings.SF_hkpAngFrictionConstraintAtom_New());
     }
 }

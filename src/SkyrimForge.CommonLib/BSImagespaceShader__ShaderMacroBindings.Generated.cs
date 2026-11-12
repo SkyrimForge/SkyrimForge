@@ -11,11 +11,7 @@ public static class BSImagespaceShader__ShaderMacroBindings
     extension(BSImagespaceShader.ShaderMacro self)
     {
         public string? Definition => Marshal.PtrToStringUTF8(NativeBindings.SF_BSImagespaceShader__ShaderMacro_Definition_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSImagespaceShader__ShaderMacro_Delete(self.Address);
         public string? Name => Marshal.PtrToStringUTF8(NativeBindings.SF_BSImagespaceShader__ShaderMacro_Name_Get(self.Address));
     }
@@ -23,7 +19,7 @@ public static class BSImagespaceShader__ShaderMacroBindings
     extension(BSImagespaceShader.ShaderMacro)
     {
         /// <summary>Allocates RE::BSImagespaceShader::ShaderMacro on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSImagespaceShader.ShaderMacro New() => BSImagespaceShader.ShaderMacro.FromAddress(NativeBindings.SF_BSImagespaceShader__ShaderMacro_New());
     }
 }

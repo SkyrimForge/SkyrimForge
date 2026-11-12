@@ -10,11 +10,7 @@ public static class IProcedureTreeItem__ExecStateContextBindings
     extension(IProcedureTreeItem.ExecStateContext self)
     {
         public IProcedureTreeItem.ProcedureExecContext? Context { get => IProcedureTreeItem.ProcedureExecContext.OrNull(NativeBindings.SF_IProcedureTreeItem__ExecStateContext_Context_Get(self.Address)); set => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_Context_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_Delete(self.Address);
         public IProcedureTreeExecState? NodeState { get => IProcedureTreeExecState.OrNull(NativeBindings.SF_IProcedureTreeItem__ExecStateContext_NodeState_Get(self.Address)); set => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_NodeState_Set(self.Address, value?.Address ?? 0); }
     }
@@ -22,7 +18,7 @@ public static class IProcedureTreeItem__ExecStateContextBindings
     extension(IProcedureTreeItem.ExecStateContext)
     {
         /// <summary>Allocates RE::IProcedureTreeItem::ExecStateContext on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static IProcedureTreeItem.ExecStateContext New() => IProcedureTreeItem.ExecStateContext.FromAddress(NativeBindings.SF_IProcedureTreeItem__ExecStateContext_New());
     }
 }

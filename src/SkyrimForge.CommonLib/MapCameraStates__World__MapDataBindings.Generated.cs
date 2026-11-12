@@ -9,11 +9,7 @@ public static class MapCameraStates__World__MapDataBindings
 {
     extension(MapCameraStates.World.MapData self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_MapCameraStates__World__MapData_Delete(self.Address);
         public NiPoint2 MaximumCoordinates => NiPoint2.FromAddress(NativeBindings.SF_MapCameraStates__World__MapData_MaximumCoordinates_Get(self.Address));
         public NiPoint2 MinimumCoordinates => NiPoint2.FromAddress(NativeBindings.SF_MapCameraStates__World__MapData_MinimumCoordinates_Get(self.Address));
@@ -22,7 +18,7 @@ public static class MapCameraStates__World__MapDataBindings
     extension(MapCameraStates.World.MapData)
     {
         /// <summary>Allocates RE::MapCameraStates::World::MapData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static MapCameraStates.World.MapData New() => MapCameraStates.World.MapData.FromAddress(NativeBindings.SF_MapCameraStates__World__MapData_New());
     }
 }

@@ -9,11 +9,7 @@ public static class BSGraphics__TextureBindings
 {
     extension(BSGraphics.Texture self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__Texture_Delete(self.Address);
         public byte Format { get => NativeBindings.SF_BSGraphics__Texture_Format_Get(self.Address); set => NativeBindings.SF_BSGraphics__Texture_Format_Set(self.Address, value); }
         public ushort Height { get => NativeBindings.SF_BSGraphics__Texture_Height_Get(self.Address); set => NativeBindings.SF_BSGraphics__Texture_Height_Set(self.Address, value); }
@@ -28,7 +24,7 @@ public static class BSGraphics__TextureBindings
     extension(BSGraphics.Texture)
     {
         /// <summary>Allocates RE::BSGraphics::Texture on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.Texture New() => BSGraphics.Texture.FromAddress(NativeBindings.SF_BSGraphics__Texture_New());
     }
 }

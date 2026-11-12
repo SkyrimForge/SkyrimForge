@@ -10,11 +10,7 @@ public static class GFxValue__DisplayInfoBindings
     extension(GFxValue.DisplayInfo self)
     {
         public void Clear() => NativeBindings.SF_GFxValue__DisplayInfo_Clear(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GFxValue__DisplayInfo_Delete(self.Address);
         public double GetAlpha() => NativeBindings.SF_GFxValue__DisplayInfo_GetAlpha(self.Address);
         public double GetFOV() => NativeBindings.SF_GFxValue__DisplayInfo_GetFOV(self.Address);
@@ -55,7 +51,7 @@ public static class GFxValue__DisplayInfoBindings
     extension(GFxValue.DisplayInfo)
     {
         /// <summary>Allocates RE::GFxValue::DisplayInfo on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GFxValue.DisplayInfo New() => GFxValue.DisplayInfo.FromAddress(NativeBindings.SF_GFxValue__DisplayInfo_New());
     }
 }

@@ -21,11 +21,7 @@ public static class CachedValuesBindings
         public float CachedRunSpeed { get => NativeBindings.SF_CachedValues_CachedRunSpeed_Get(self.Address); set => NativeBindings.SF_CachedValues_CachedRunSpeed_Set(self.Address, value); }
         public float CachedWalkSpeed { get => NativeBindings.SF_CachedValues_CachedWalkSpeed_Get(self.Address); set => NativeBindings.SF_CachedValues_CachedWalkSpeed_Set(self.Address, value); }
         public float CachedWidth { get => NativeBindings.SF_CachedValues_CachedWidth_Get(self.Address); set => NativeBindings.SF_CachedValues_CachedWidth_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_CachedValues_Delete(self.Address);
         public CachedValues.Flags GetFlags() => (CachedValues.Flags)NativeBindings.SF_CachedValues_Flags_Get(self.Address);
         public void SetFlags(CachedValues.Flags value) => NativeBindings.SF_CachedValues_Flags_Set(self.Address, (uint)value);
@@ -35,7 +31,7 @@ public static class CachedValuesBindings
     extension(CachedValues)
     {
         /// <summary>Allocates RE::CachedValues on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static CachedValues New() => CachedValues.FromAddress(NativeBindings.SF_CachedValues_New());
     }
 }

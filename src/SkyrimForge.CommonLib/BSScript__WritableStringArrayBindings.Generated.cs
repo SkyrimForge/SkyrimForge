@@ -11,11 +11,7 @@ public static class BSScript__WritableStringArrayBindings
     {
         public uint Count { get => NativeBindings.SF_BSScript__WritableStringArray_Count_Get(self.Address); set => NativeBindings.SF_BSScript__WritableStringArray_Count_Set(self.Address, value); }
         public nint CurPos => NativeBindings.SF_BSScript__WritableStringArray_CurPos_Get(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__WritableStringArray_Delete(self.Address);
         public BSScript.StringChunk? FirstChunk { get => BSScript.StringChunk.OrNull(NativeBindings.SF_BSScript__WritableStringArray_FirstChunk_Get(self.Address)); set => NativeBindings.SF_BSScript__WritableStringArray_FirstChunk_Set(self.Address, value?.Address ?? 0); }
         public BSScript.StringChunk? FreeList { get => BSScript.StringChunk.OrNull(NativeBindings.SF_BSScript__WritableStringArray_FreeList_Get(self.Address)); set => NativeBindings.SF_BSScript__WritableStringArray_FreeList_Set(self.Address, value?.Address ?? 0); }
@@ -27,7 +23,7 @@ public static class BSScript__WritableStringArrayBindings
     extension(BSScript.WritableStringArray)
     {
         /// <summary>Allocates RE::BSScript::WritableStringArray on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSScript.WritableStringArray New() => BSScript.WritableStringArray.FromAddress(NativeBindings.SF_BSScript__WritableStringArray_New());
     }
 }

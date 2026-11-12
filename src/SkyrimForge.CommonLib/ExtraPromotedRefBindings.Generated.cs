@@ -9,11 +9,7 @@ public static class ExtraPromotedRefBindings
 {
     extension(ExtraPromotedRef self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraPromotedRef_Delete(self.Address);
         public GameList<Form> PromotedRefOwners => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraPromotedRef_PromotedRefOwners(address, ref first, capacity), Form.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraPromotedRef_PromotedRefOwners), static (address, value) => NativeBindings.SF_ExtraPromotedRef_PromotedRefOwners_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraPromotedRef_PromotedRefOwners_Clear(address), static (address, index) => NativeBindings.SF_ExtraPromotedRef_PromotedRefOwners_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraPromotedRef_PromotedRefOwners(address, ref first, capacity), Form.OrNull) };
     }
@@ -21,10 +17,7 @@ public static class ExtraPromotedRefBindings
     extension(ExtraPromotedRef)
     {
         /// <summary>Allocates RE::ExtraPromotedRef on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraPromotedRef New() => ExtraPromotedRef.FromAddress(NativeBindings.SF_ExtraPromotedRef_New());
     }
 }

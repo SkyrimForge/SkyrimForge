@@ -19,7 +19,7 @@ public static class SkyrimVM__LOSDataEventBindings
     extension(SkyrimVM.LOSDataEvent)
     {
         /// <summary>Allocates RE::SkyrimVM::LOSDataEvent on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static SkyrimVM.LOSDataEvent New() => SkyrimVM.LOSDataEvent.FromAddress(NativeBindings.SF_SkyrimVM__LOSDataEvent_New());
     }
 }

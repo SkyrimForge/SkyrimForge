@@ -9,11 +9,7 @@ public static class SkyrimVM__WaitCallBindings
 {
     extension(SkyrimVM.WaitCall self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_SkyrimVM__WaitCall_Delete(self.Address);
         public uint StackID { get => NativeBindings.SF_SkyrimVM__WaitCall_StackID_Get(self.Address); set => NativeBindings.SF_SkyrimVM__WaitCall_StackID_Set(self.Address, value); }
         public uint TimeToSendEvent { get => NativeBindings.SF_SkyrimVM__WaitCall_TimeToSendEvent_Get(self.Address); set => NativeBindings.SF_SkyrimVM__WaitCall_TimeToSendEvent_Set(self.Address, value); }
@@ -23,7 +19,7 @@ public static class SkyrimVM__WaitCallBindings
     extension(SkyrimVM.WaitCall)
     {
         /// <summary>Allocates RE::SkyrimVM::WaitCall on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static SkyrimVM.WaitCall New() => SkyrimVM.WaitCall.FromAddress(NativeBindings.SF_SkyrimVM__WaitCall_New());
     }
 }

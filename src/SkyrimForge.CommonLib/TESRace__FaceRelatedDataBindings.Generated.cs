@@ -13,11 +13,7 @@ public static class TESRace__FaceRelatedDataBindings
         public ReadableGameList<Race.FaceRelatedData.Morph> AvailableMorphs => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESRace__FaceRelatedData_AvailableMorphs(address, ref first, capacity), Race.FaceRelatedData.Morph.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESRace__FaceRelatedData_AvailableMorphs));
         public TextureSet? DefaultFaceDetailsTextureSet { get => TextureSet.OrNull(NativeBindings.SF_TESRace__FaceRelatedData_DefaultFaceDetailsTextureSet_Get(self.Address)); set => NativeBindings.SF_TESRace__FaceRelatedData_DefaultFaceDetailsTextureSet_Set(self.Address, value?.Address ?? 0); }
         public ColorForm? DefaultHairColor { get => ColorForm.OrNull(NativeBindings.SF_TESRace__FaceRelatedData_DefaultHairColor_Get(self.Address)); set => NativeBindings.SF_TESRace__FaceRelatedData_DefaultHairColor_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESRace__FaceRelatedData_Delete(self.Address);
         public ReadableGameList<TextureSet> FaceDetailsTextureSets => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESRace__FaceRelatedData_FaceDetailsTextureSets(address, ref first, capacity), TextureSet.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESRace__FaceRelatedData_FaceDetailsTextureSets)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESRace__FaceRelatedData_FaceDetailsTextureSets(address, ref first, capacity), TextureSet.OrNull) };
         public ReadableGameList<HeadPart> HeadParts => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESRace__FaceRelatedData_HeadParts(address, ref first, capacity), HeadPart.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESRace__FaceRelatedData_HeadParts)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESRace__FaceRelatedData_HeadParts(address, ref first, capacity), HeadPart.OrNull) };
@@ -29,7 +25,7 @@ public static class TESRace__FaceRelatedDataBindings
     extension(Race.FaceRelatedData)
     {
         /// <summary>Allocates RE::TESRace::FaceRelatedData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static Race.FaceRelatedData New() => Race.FaceRelatedData.FromAddress(NativeBindings.SF_TESRace__FaceRelatedData_New());
     }
 }

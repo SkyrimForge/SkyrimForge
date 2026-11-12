@@ -10,11 +10,7 @@ public static class ExtraDismemberedLimbsBindings
     extension(ExtraDismemberedLimbs self)
     {
         public Form? DeathObject { get => Form.OrNull(NativeBindings.SF_ExtraDismemberedLimbs_DeathObject_Get(self.Address)); set => NativeBindings.SF_ExtraDismemberedLimbs_DeathObject_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraDismemberedLimbs_Delete(self.Address);
         public GameList<DismemberedLimb> DismemberedLimbs => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraDismemberedLimbs_DismemberedLimbs(address, ref first, capacity), DismemberedLimb.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraDismemberedLimbs_DismemberedLimbs), static (address, value) => NativeBindings.SF_ExtraDismemberedLimbs_DismemberedLimbs_PushBack(address, value.Address), static address => NativeBindings.SF_ExtraDismemberedLimbs_DismemberedLimbs_Clear(address), static (address, index) => NativeBindings.SF_ExtraDismemberedLimbs_DismemberedLimbs_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraDismemberedLimbs_DismemberedLimbs(address, ref first, capacity), DismemberedLimb.OrNull) };
         public bool Eaten { get => NativeBindings.SF_ExtraDismemberedLimbs_Eaten_Get(self.Address); set => NativeBindings.SF_ExtraDismemberedLimbs_Eaten_Set(self.Address, value); }
@@ -25,10 +21,7 @@ public static class ExtraDismemberedLimbsBindings
     extension(ExtraDismemberedLimbs)
     {
         /// <summary>Allocates RE::ExtraDismemberedLimbs on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraDismemberedLimbs New() => ExtraDismemberedLimbs.FromAddress(NativeBindings.SF_ExtraDismemberedLimbs_New());
     }
 }

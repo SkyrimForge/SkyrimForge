@@ -9,11 +9,7 @@ public static class ExtraLocationRefTypeBindings
 {
     extension(ExtraLocationRefType self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraLocationRefType_Delete(self.Address);
         public LocationRefType? LocRefType { get => LocationRefType.OrNull(NativeBindings.SF_ExtraLocationRefType_LocRefType_Get(self.Address)); set => NativeBindings.SF_ExtraLocationRefType_LocRefType_Set(self.Address, value?.Address ?? 0); }
     }
@@ -21,10 +17,7 @@ public static class ExtraLocationRefTypeBindings
     extension(ExtraLocationRefType)
     {
         /// <summary>Allocates RE::ExtraLocationRefType on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraLocationRefType New() => ExtraLocationRefType.FromAddress(NativeBindings.SF_ExtraLocationRefType_New());
     }
 }

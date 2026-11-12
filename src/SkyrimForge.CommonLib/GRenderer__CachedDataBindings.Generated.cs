@@ -10,11 +10,7 @@ public static class GRenderer__CachedDataBindings
     extension(GRenderer.CachedData self)
     {
         public nint Data => NativeBindings.SF_GRenderer__CachedData_Data_Get(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GRenderer__CachedData_Delete(self.Address);
         public nint GetRendererData() => NativeBindings.SF_GRenderer__CachedData_GetRendererData(self.Address);
         public void ReleaseData(GRenderer.CachedDataType type) => NativeBindings.SF_GRenderer__CachedData_ReleaseData(self.Address, type);
@@ -26,7 +22,7 @@ public static class GRenderer__CachedDataBindings
     extension(GRenderer.CachedData)
     {
         /// <summary>Allocates RE::GRenderer::CachedData on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GRenderer.CachedData New() => GRenderer.CachedData.FromAddress(NativeBindings.SF_GRenderer__CachedData_New());
     }
 }

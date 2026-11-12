@@ -12,11 +12,7 @@ public static class GViewportBindings
         public float AspectRatio { get => NativeBindings.SF_GViewport_AspectRatio_Get(self.Address); set => NativeBindings.SF_GViewport_AspectRatio_Set(self.Address, value); }
         public int BufferHeight { get => NativeBindings.SF_GViewport_BufferHeight_Get(self.Address); set => NativeBindings.SF_GViewport_BufferHeight_Set(self.Address, value); }
         public int BufferWidth { get => NativeBindings.SF_GViewport_BufferWidth_Get(self.Address); set => NativeBindings.SF_GViewport_BufferWidth_Set(self.Address, value); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GViewport_Delete(self.Address);
         public GViewport.Flag Flags { get => (GViewport.Flag)NativeBindings.SF_GViewport_Flags_Get(self.Address); set => NativeBindings.SF_GViewport_Flags_Set(self.Address, (uint)value); }
         public int Height { get => NativeBindings.SF_GViewport_Height_Get(self.Address); set => NativeBindings.SF_GViewport_Height_Set(self.Address, value); }
@@ -35,7 +31,7 @@ public static class GViewportBindings
     extension(GViewport)
     {
         /// <summary>Allocates RE::GViewport on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GViewport New() => GViewport.FromAddress(NativeBindings.SF_GViewport_New());
     }
 }

@@ -9,11 +9,7 @@ public static class ShaderReferenceEffect__ParticleShaderBindings
 {
     extension(ShaderReferenceEffect.ParticleShader self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ShaderReferenceEffect__ParticleShader_Delete(self.Address);
         public BSParticleShaderObjectEmitter? ParticleEmitter => BSParticleShaderObjectEmitter.OrNull(NativeBindings.SF_ShaderReferenceEffect__ParticleShader_ParticleEmitter_Get(self.Address));
         public BSParticleShaderProperty? ParticleShaderProp => BSParticleShaderProperty.OrNull(NativeBindings.SF_ShaderReferenceEffect__ParticleShader_ParticleShaderProp_Get(self.Address));
@@ -22,7 +18,7 @@ public static class ShaderReferenceEffect__ParticleShaderBindings
     extension(ShaderReferenceEffect.ParticleShader)
     {
         /// <summary>Allocates RE::ShaderReferenceEffect::ParticleShader on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ShaderReferenceEffect.ParticleShader New() => ShaderReferenceEffect.ParticleShader.FromAddress(NativeBindings.SF_ShaderReferenceEffect__ParticleShader_New());
     }
 }

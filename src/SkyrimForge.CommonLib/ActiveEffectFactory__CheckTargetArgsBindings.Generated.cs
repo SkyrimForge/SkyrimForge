@@ -10,11 +10,7 @@ public static class ActiveEffectFactory__CheckTargetArgsBindings
     extension(ActiveEffectFactory.CheckTargetArgs self)
     {
         public Actor? Caster { get => Actor.OrNull(NativeBindings.SF_ActiveEffectFactory__CheckTargetArgs_Caster_Get(self.Address)); set => NativeBindings.SF_ActiveEffectFactory__CheckTargetArgs_Caster_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ActiveEffectFactory__CheckTargetArgs_Delete(self.Address);
         public bool DualCast { get => NativeBindings.SF_ActiveEffectFactory__CheckTargetArgs_DualCast_Get(self.Address); set => NativeBindings.SF_ActiveEffectFactory__CheckTargetArgs_DualCast_Set(self.Address, value); }
         public MagicEffect? EffectSetting { get => MagicEffect.OrNull(NativeBindings.SF_ActiveEffectFactory__CheckTargetArgs_EffectSetting_Get(self.Address)); set => NativeBindings.SF_ActiveEffectFactory__CheckTargetArgs_EffectSetting_Set(self.Address, value?.Address ?? 0); }
@@ -26,7 +22,7 @@ public static class ActiveEffectFactory__CheckTargetArgsBindings
     extension(ActiveEffectFactory.CheckTargetArgs)
     {
         /// <summary>Allocates RE::ActiveEffectFactory::CheckTargetArgs on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ActiveEffectFactory.CheckTargetArgs New() => ActiveEffectFactory.CheckTargetArgs.FromAddress(NativeBindings.SF_ActiveEffectFactory__CheckTargetArgs_New());
     }
 }

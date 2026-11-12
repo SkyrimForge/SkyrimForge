@@ -12,11 +12,7 @@ public static class ActorCauseBindings
         public Actor? Actor { get => Actor.OrNull(NativeBindings.SF_ActorCause_Actor_Get(self.Address)); set => NativeBindings.SF_ActorCause_Actor_Set(self.Address, value?.Address ?? 0); }
         public uint ActorCauseID { get => NativeBindings.SF_ActorCause_ActorCauseID_Get(self.Address); set => NativeBindings.SF_ActorCause_ActorCauseID_Set(self.Address, value); }
         public int DecRefCount() => NativeBindings.SF_ActorCause_DecRefCount(self.Address);
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ActorCause_Delete(self.Address);
         public int GetRefCount() => NativeBindings.SF_ActorCause_GetRefCount(self.Address);
         public int IncRefCount() => NativeBindings.SF_ActorCause_IncRefCount(self.Address);
@@ -27,7 +23,7 @@ public static class ActorCauseBindings
     extension(ActorCause)
     {
         /// <summary>Allocates RE::ActorCause on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ActorCause New() => ActorCause.FromAddress(NativeBindings.SF_ActorCause_New());
     }
 }

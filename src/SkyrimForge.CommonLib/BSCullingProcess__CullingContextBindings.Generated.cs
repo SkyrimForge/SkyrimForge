@@ -15,11 +15,7 @@ public static class BSCullingProcess__CullingContextBindings
         public BSCompoundFrustum? CompoundFrustum { get => BSCompoundFrustum.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_CompoundFrustum_Get(self.Address)); set => NativeBindings.SF_BSCullingProcess__CullingContext_CompoundFrustum_Set(self.Address, value?.Address ?? 0); }
         public NiCullingProcess? CullingProcess { get => NiCullingProcess.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_CullingProcess_Get(self.Address)); set => NativeBindings.SF_BSCullingProcess__CullingContext_CullingProcess_Set(self.Address, value?.Address ?? 0); }
         public NiFrustumPlanes? CustomCullPlanes => NiFrustumPlanes.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_CustomCullPlanes_Get(self.Address));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSCullingProcess__CullingContext_Delete(self.Address);
         public bool DoCustomCullPlanes { get => NativeBindings.SF_BSCullingProcess__CullingContext_DoCustomCullPlanes_Get(self.Address); set => NativeBindings.SF_BSCullingProcess__CullingContext_DoCustomCullPlanes_Set(self.Address, value); }
         public NiFrustum? Frustum => NiFrustum.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_Frustum_Get(self.Address));
@@ -34,7 +30,7 @@ public static class BSCullingProcess__CullingContextBindings
     extension(BSCullingProcess.CullingContext)
     {
         /// <summary>Allocates RE::BSCullingProcess::CullingContext on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSCullingProcess.CullingContext New() => BSCullingProcess.CullingContext.FromAddress(NativeBindings.SF_BSCullingProcess__CullingContext_New());
     }
 }

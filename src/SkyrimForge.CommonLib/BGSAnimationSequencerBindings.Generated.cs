@@ -12,11 +12,7 @@ public static class BGSAnimationSequencerBindings
     extension(BGSAnimationSequencer self)
     {
         public ReadableGameList<KeyValuePair<string, BGSActionData>> Actions => new(self.Address, static address => Sequences.Read((ref Entry_string_BGSActionData first, int capacity) => NativeBindings.SF_BGSAnimationSequencer_Actions(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && BGSActionData.OrNull(entry.Value) is { } v ? new KeyValuePair<string, BGSActionData>(k, v) : (KeyValuePair<string, BGSActionData>?)null), static address => GameListUtility.Count<Entry_string_BGSActionData>(address, NativeBindings.SF_BGSAnimationSequencer_Actions));
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSAnimationSequencer_Delete(self.Address);
         public uint NumSequences { get => NativeBindings.SF_BGSAnimationSequencer_NumSequences_Get(self.Address); set => NativeBindings.SF_BGSAnimationSequencer_NumSequences_Set(self.Address, value); }
     }
@@ -24,7 +20,7 @@ public static class BGSAnimationSequencerBindings
     extension(BGSAnimationSequencer)
     {
         /// <summary>Allocates RE::BGSAnimationSequencer on the game's heap.</summary>
-        /// <remarks>Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.</remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSAnimationSequencer New() => BGSAnimationSequencer.FromAddress(NativeBindings.SF_BGSAnimationSequencer_New());
     }
 }

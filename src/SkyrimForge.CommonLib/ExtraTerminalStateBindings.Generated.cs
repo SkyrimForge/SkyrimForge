@@ -9,11 +9,7 @@ public static class ExtraTerminalStateBindings
 {
     extension(ExtraTerminalState self)
     {
-        /// <summary>Frees this object on the game's heap.</summary>
-        /// <remarks>
-        /// The caller must ensure that neither the game nor another view still uses it, since this cannot determine either.
-        /// Every view over the address, this one included, then addresses freed memory, and reading one is undefined.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraTerminalState_Delete(self.Address);
         public byte Flags { get => NativeBindings.SF_ExtraTerminalState_Flags_Get(self.Address); set => NativeBindings.SF_ExtraTerminalState_Flags_Set(self.Address, value); }
         public byte LockLevel { get => NativeBindings.SF_ExtraTerminalState_LockLevel_Get(self.Address); set => NativeBindings.SF_ExtraTerminalState_LockLevel_Set(self.Address, value); }
@@ -22,10 +18,7 @@ public static class ExtraTerminalStateBindings
     extension(ExtraTerminalState)
     {
         /// <summary>Allocates RE::ExtraTerminalState on the game's heap.</summary>
-        /// <remarks>
-        /// Nothing frees it but Delete. An instance never deleted, appended to a container, or assigned to a field is lost until the process exits.
-        /// Its fields start at zero, as CommonLib's BSExtraData::Create leaves them, where CommonLib's constructors for some types set other values.
-        /// </remarks>
+        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
         public static ExtraTerminalState New() => ExtraTerminalState.FromAddress(NativeBindings.SF_ExtraTerminalState_New());
     }
 }

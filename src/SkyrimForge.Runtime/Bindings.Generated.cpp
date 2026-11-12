@@ -26562,6 +26562,7 @@ SF_EXPORT void* SF_TypeDescriptor_BSWin32MouseDevice() { return REL::Relocation<
 SF_EXPORT void* SF_TypeDescriptor_BSWin32VirtualKeyboardDevice() { return REL::Relocation<void*>{ RE::BSWin32VirtualKeyboardDevice::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSXAudio2DataSrc() { return REL::Relocation<void*>{ RE::BSXAudio2DataSrc::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BShkbAnimationGraph() { return REL::Relocation<void*>{ RE::BShkbAnimationGraph::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_ButtonEvent() { return REL::Relocation<void*>{ RE::ButtonEvent::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CellMopp() { return REL::Relocation<void*>{ RE::CellMopp::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CharEvent() { return REL::Relocation<void*>{ RE::CharEvent::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_ClickHandler() { return REL::Relocation<void*>{ RE::ClickHandler::RTTI }.get(); }

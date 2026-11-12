@@ -598,6 +598,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BShkbAnimationGraph();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_ButtonEvent();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_CellMopp();
 
     [LibraryImport(library)]

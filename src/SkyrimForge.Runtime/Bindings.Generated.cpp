@@ -5643,7 +5643,7 @@ extern "C" __declspec(dllexport) unsigned int SF_BSInstanceTriShape_AddGroup(RE:
 extern "C" __declspec(dllexport) void SF_BSInstanceTriShape_AddInstances(RE::BSInstanceTriShape* self, unsigned int a0, unsigned short* a1) { self->AddInstances(a0, *a1); }
 extern "C" __declspec(dllexport) void SF_BSInstanceTriShape_BeginAddingInstances(RE::BSInstanceTriShape* self, unsigned int a0) { self->BeginAddingInstances(a0); }
 extern "C" __declspec(dllexport) std::int32_t SF_BSInstanceTriShape_DoneAddingInstances(RE::BSInstanceTriShape* self, unsigned int* buffer, std::int32_t capacity) {
-    RE::BSTArray<unsigned int> filledContainer;
+    RE::BSTArray<unsigned int> filledContainer{};
     self->DoneAddingInstances(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -6386,7 +6386,7 @@ extern "C" __declspec(dllexport) void SF_BSNavmeshInfo_PreferredStartIndex_Set(R
 extern "C" __declspec(dllexport) unsigned char SF_BSNavmeshInfo_UiFlags_Get(RE::BSNavmeshInfo* self) { return self->uiFlags; }
 extern "C" __declspec(dllexport) void SF_BSNavmeshInfo_UiFlags_Set(RE::BSNavmeshInfo* self, unsigned char value) { self->uiFlags = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_BSNavmeshInfoMap_BuildListOfConnectedInfos(RE::BSNavmeshInfoMap* self, const RE::BSNavmeshInfo* a0, RE::BSNavmeshInfo ** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::BSNavmeshInfo*> filledContainer;
+    RE::BSTArray<RE::BSNavmeshInfo*> filledContainer{};
     self->BuildListOfConnectedInfos(a0, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -6396,7 +6396,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_BSNavmeshInfoMap_BuildListOfCon
     return total;
 }
 extern "C" __declspec(dllexport) std::int32_t SF_BSNavmeshInfoMap_GetAllNavMeshInfo(RE::BSNavmeshInfoMap* self, RE::BSNavmeshInfo ** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::BSNavmeshInfo*> filledContainer;
+    RE::BSTArray<RE::BSNavmeshInfo*> filledContainer{};
     self->GetAllNavMeshInfo(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -7599,7 +7599,7 @@ extern "C" __declspec(dllexport) bool SF_BSScript__IVirtualMachine_GetScriptObje
 extern "C" __declspec(dllexport) bool SF_BSScript__IVirtualMachine_GetScriptObjectTypeNoLoad(RE::BSScript::IVirtualMachine* self, const char* a0, RE::BSScript::ObjectTypeInfo** a1) { RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> local1; auto returnValue = self->GetScriptObjectTypeNoLoad(RE::BSFixedString(a0), local1); *a1 = local1.get(); return returnValue; }
 extern "C" __declspec(dllexport) bool SF_BSScript__IVirtualMachine_GetScriptObjectTypeNoLoad_2(RE::BSScript::IVirtualMachine* self, unsigned int a0, RE::BSScript::ObjectTypeInfo** a1) { RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> local1; auto returnValue = self->GetScriptObjectTypeNoLoad(a0, local1); *a1 = local1.get(); return returnValue; }
 extern "C" __declspec(dllexport) std::int32_t SF_BSScript__IVirtualMachine_GetScriptObjectsWithATypeID(RE::BSScript::IVirtualMachine* self, const char** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::detail::BSFixedString<char>, RE::BSScrapArrayAllocator> filledContainer;
+    RE::BSTArray<RE::detail::BSFixedString<char>, RE::BSScrapArrayAllocator> filledContainer{};
     self->GetScriptObjectsWithATypeID(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -15642,7 +15642,7 @@ extern "C" __declspec(dllexport) RE::PackageLocation* SF_IAIWorldLocationHandle_
 extern "C" __declspec(dllexport) bool SF_IAIWorldLocationHandle_IsRefAtLocation(RE::IAIWorldLocationHandle* self, RE::AIWorldLocationContext* a0, RE::TESObjectREFR* a1) { return self->IsRefAtLocation(a0, a1); }
 extern "C" __declspec(dllexport) bool SF_IAnimationGraphManagerHolder_ConstructAnimationGraph(RE::IAnimationGraphManagerHolder* self, RE::BShkbAnimationGraph** a0) { RE::BSTSmartPointer<RE::BShkbAnimationGraph> local0; auto returnValue = self->ConstructAnimationGraph(local0); *a0 = local0.get(); return returnValue; }
 extern "C" __declspec(dllexport) std::int32_t SF_IAnimationGraphManagerHolder_CreateAnimationChannels(RE::IAnimationGraphManagerHolder* self, RE::BSAnimationGraphChannel** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::BSTSmartPointer<RE::BSAnimationGraphChannel>, RE::BSScrapArrayAllocator> filledContainer;
+    RE::BSTArray<RE::BSTSmartPointer<RE::BSAnimationGraphChannel>, RE::BSScrapArrayAllocator> filledContainer{};
     self->CreateAnimationChannels(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -15663,7 +15663,7 @@ extern "C" __declspec(dllexport) bool SF_IAnimationGraphManagerHolder_GetGraphVa
 extern "C" __declspec(dllexport) bool SF_IAnimationGraphManagerHolder_GetGraphVariableNiPoint3(RE::IAnimationGraphManagerHolder* self, const char* a0, RE::NiPoint3* a1) { return self->GetGraphVariableNiPoint3(RE::BSFixedString(a0), *a1); }
 extern "C" __declspec(dllexport) bool SF_IAnimationGraphManagerHolder_NotifyAnimationGraph(RE::IAnimationGraphManagerHolder* self, const char* a0) { return self->NotifyAnimationGraph(RE::BSFixedString(a0)); }
 extern "C" __declspec(dllexport) std::int32_t SF_IAnimationGraphManagerHolder_PopulateGraphNodesToTarget(RE::IAnimationGraphManagerHolder* self, RE::NiAVObject ** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::NiAVObject*, RE::BSScrapArrayAllocator> filledContainer;
+    RE::BSTArray<RE::NiAVObject*, RE::BSScrapArrayAllocator> filledContainer{};
     self->PopulateGraphNodesToTarget(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -18414,7 +18414,7 @@ extern "C" __declspec(dllexport) RE::BGSArtObject* SF_ModelReferenceEffect_ArtOb
 extern "C" __declspec(dllexport) void SF_ModelReferenceEffect_ArtObject_Set(RE::ModelReferenceEffect* self, RE::BGSArtObject* value) { self->artObject = value; }
 extern "C" __declspec(dllexport) RE::NiAVObject* SF_ModelReferenceEffect_ArtObject3D_Get(RE::ModelReferenceEffect* self) { return self->artObject3D.get(); }
 extern "C" __declspec(dllexport) std::int32_t SF_ModelReferenceEffect_CreateAnimationChannels(RE::ModelReferenceEffect* self, RE::BSAnimationGraphChannel** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::BSTSmartPointer<RE::BSAnimationGraphChannel>, RE::BSScrapArrayAllocator> filledContainer;
+    RE::BSTArray<RE::BSTSmartPointer<RE::BSAnimationGraphChannel>, RE::BSScrapArrayAllocator> filledContainer{};
     self->CreateAnimationChannels(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -18536,7 +18536,7 @@ extern "C" __declspec(dllexport) void SF_NavMesh_Save(RE::NavMesh* self) { self-
 extern "C" __declspec(dllexport) bool SF_NavMesh_SavesBefore(RE::NavMesh* self, RE::FORM* a0) { return self->SavesBefore(a0); }
 extern "C" __declspec(dllexport) RE::NavMeshInfo* SF_NavMeshInfo_New() { return SF_NewOnGameHeap<RE::NavMeshInfo>(); }
 extern "C" __declspec(dllexport) std::int32_t SF_NavMeshInfoMap_BuildListOfConnectedInfos(RE::NavMeshInfoMap* self, const RE::BSNavmeshInfo* a0, RE::BSNavmeshInfo ** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::BSNavmeshInfo*> filledContainer;
+    RE::BSTArray<RE::BSNavmeshInfo*> filledContainer{};
     self->BuildListOfConnectedInfos(a0, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -18559,7 +18559,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_NavMeshInfoMap_CkNavMeshInfoMap
     return total;
 }
 extern "C" __declspec(dllexport) std::int32_t SF_NavMeshInfoMap_GetAllNavMeshInfo(RE::NavMeshInfoMap* self, RE::BSNavmeshInfo ** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::BSNavmeshInfo*> filledContainer;
+    RE::BSTArray<RE::BSNavmeshInfo*> filledContainer{};
     self->GetAllNavMeshInfo(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -24291,7 +24291,7 @@ extern "C" __declspec(dllexport) RE::TESConditionItem* SF_TESConditionItem_Next_
 extern "C" __declspec(dllexport) void SF_TESConditionItem_Next_Set(RE::TESConditionItem* self, RE::TESConditionItem* value) { self->next = value; }
 extern "C" __declspec(dllexport) bool SF_TESContainer_AddObjectToContainer(RE::TESContainer* self, RE::TESBoundObject* a0, int a1, RE::TESForm* a2) { return self->AddObjectToContainer(a0, a1, a2); }
 extern "C" __declspec(dllexport) std::int32_t SF_TESContainer_AddObjectsToContainer(RE::TESContainer* self, RE::TESForm* a1, SF_Entry_TESBoundObject_int* buffer, std::int32_t capacity) {
-    std::map<RE::TESBoundObject*, int> filledContainer;
+    std::map<RE::TESBoundObject*, int> filledContainer{};
     self->AddObjectsToContainer(filledContainer, a1);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -24303,7 +24303,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_TESContainer_AddObjectsToContai
 extern "C" __declspec(dllexport) bool SF_TESContainer_BlockStolenItems_Get(RE::TESContainer* self) { return self->blockStolenItems; }
 extern "C" __declspec(dllexport) void SF_TESContainer_BlockStolenItems_Set(RE::TESContainer* self, bool value) { self->blockStolenItems = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_TESContainer_CollectUniqueInventoryObjects(RE::TESContainer* self, RE::ContainerObject ** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::ContainerObject*, RE::BSScrapArrayAllocator> filledContainer;
+    RE::BSTArray<RE::ContainerObject*, RE::BSScrapArrayAllocator> filledContainer{};
     self->CollectUniqueInventoryObjects(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -25945,7 +25945,7 @@ extern "C" __declspec(dllexport) RE::TESObjectREFR* SF_TESObjectREFR_PlaceObject
 extern "C" __declspec(dllexport) void SF_TESObjectREFR_PlayAnimation(RE::TESObjectREFR* self, RE::NiControllerManager* a0, RE::NiControllerSequence* a1, RE::NiControllerSequence* a2) { self->PlayAnimation(a0, a1, a2); }
 extern "C" __declspec(dllexport) void SF_TESObjectREFR_PlayAnimation_2(RE::TESObjectREFR* self, const char* a0, const char* a1) { self->PlayAnimation(std::string_view(a0), std::string_view(a1)); }
 extern "C" __declspec(dllexport) std::int32_t SF_TESObjectREFR_PopulateGraphNodesToTarget(RE::TESObjectREFR* self, RE::NiAVObject ** buffer, std::int32_t capacity) {
-    RE::BSTArray<RE::NiAVObject*, RE::BSScrapArrayAllocator> filledContainer;
+    RE::BSTArray<RE::NiAVObject*, RE::BSScrapArrayAllocator> filledContainer{};
     self->PopulateGraphNodesToTarget(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -28917,7 +28917,7 @@ extern "C" __declspec(dllexport) void SF_bhkCharProxyController_SetLinearVelocit
 extern "C" __declspec(dllexport) RE::bhkCharacterRigidBody* SF_bhkCharRigidBodyController_CharRigidBody_Get(RE::bhkCharRigidBodyController* self) { return &self->charRigidBody; }
 extern "C" __declspec(dllexport) void SF_bhkCharRigidBodyController_CharacterCallback(RE::bhkCharRigidBodyController* self, RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1) { self->CharacterCallback(a0, a1); }
 extern "C" __declspec(dllexport) std::int32_t SF_bhkCharRigidBodyController_ConsiderCollisionEntryForSlope(RE::bhkCharRigidBodyController* self, const RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1, const RE::hkpLinkedCollidable::CollisionEntry& a2, RE::hkpSimpleConstraintContactMgr* a3, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer;
+    RE::hkArray<unsigned short> filledContainer{};
     self->ConsiderCollisionEntryForSlope(a0, a1, a2, a3, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -28928,7 +28928,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_bhkCharRigidBodyController_Cons
 }
 extern "C" __declspec(dllexport) float SF_bhkCharRigidBodyController_GetSupportMass(RE::bhkCharRigidBodyController* self) { return self->GetSupportMass(); }
 extern "C" __declspec(dllexport) std::int32_t SF_bhkCharRigidBodyController_ProcessActualPoints(RE::bhkCharRigidBodyController* self, const RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1, const RE::hkpLinkedCollidable::CollisionEntry& a2, RE::hkpSimpleConstraintContactMgr* a3, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer;
+    RE::hkArray<unsigned short> filledContainer{};
     self->ProcessActualPoints(a0, a1, a2, a3, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -29592,7 +29592,7 @@ extern "C" __declspec(dllexport) RE::hkVector4* SF_hkMoppBvTreeShapeBase_CodeInf
 extern "C" __declspec(dllexport) unsigned int SF_hkMoppBvTreeShapeBase_MoppDataSize_Get(RE::hkMoppBvTreeShapeBase* self) { return self->moppDataSize; }
 extern "C" __declspec(dllexport) void SF_hkMoppBvTreeShapeBase_MoppDataSize_Set(RE::hkMoppBvTreeShapeBase* self, unsigned int value) { self->moppDataSize = value; }
 extern "C" __declspec(dllexport) std::int32_t SF_hkMoppBvTreeShapeBase_QueryObb(RE::hkMoppBvTreeShapeBase* self, const RE::hkTransform& a0, const RE::hkVector4& a1, float a2, unsigned int* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned int> filledContainer;
+    RE::hkArray<unsigned int> filledContainer{};
     self->QueryObb(a0, a1, a2, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -30230,7 +30230,7 @@ extern "C" __declspec(dllexport) void SF_hkbCharacter_DeleteWorldFromModel_Set(R
 extern "C" __declspec(dllexport) RE::hkRefVariant* SF_hkbCharacter_EventQueue_Get(RE::hkbCharacter* self) { return &self->eventQueue; }
 extern "C" __declspec(dllexport) RE::hkbFootIkDriver* SF_hkbCharacter_FootIkDriver_Get(RE::hkbCharacter* self) { return self->footIkDriver.get(); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkbCharacter_GetNearbyCharacters(RE::hkbCharacter* self, float a0, RE::hkbCharacter ** buffer, std::int32_t capacity) {
-    RE::hkArray<RE::hkbCharacter*> filledContainer;
+    RE::hkArray<RE::hkbCharacter*> filledContainer{};
     self->GetNearbyCharacters(a0, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -31049,7 +31049,7 @@ extern "C" __declspec(dllexport) void SF_hkpAabbPhantom_setAabb(RE::hkpAabbPhant
 extern "C" __declspec(dllexport) void SF_hkpAction_ApplyAction(RE::hkpAction* self, const RE::hkStepInfo& a0) { self->ApplyAction(a0); }
 extern "C" __declspec(dllexport) void SF_hkpAction_EntityRemovedCallback(RE::hkpAction* self, RE::hkpEntity* a0) { self->EntityRemovedCallback(a0); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpAction_GetEntities(RE::hkpAction* self, RE::hkpEntity ** buffer, std::int32_t capacity) {
-    RE::hkArray<RE::hkpEntity*> filledContainer;
+    RE::hkArray<RE::hkpEntity*> filledContainer{};
     self->GetEntities(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -31059,7 +31059,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_hkpAction_GetEntities(RE::hkpAc
     return total;
 }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpAction_GetPhantoms(RE::hkpAction* self, RE::hkpPhantom ** buffer, std::int32_t capacity) {
-    RE::hkArray<RE::hkpPhantom*> filledContainer;
+    RE::hkArray<RE::hkpPhantom*> filledContainer{};
     self->GetPhantoms(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -31235,7 +31235,7 @@ extern "C" __declspec(dllexport) RE::hkpBroadPhaseHandle* SF_hkpBroadPhaseHandle
 extern "C" __declspec(dllexport) unsigned char SF_hkpBvTreeShape_BvTreeType_Get(RE::hkpBvTreeShape* self) { return self->bvTreeType.underlying(); }
 extern "C" __declspec(dllexport) void SF_hkpBvTreeShape_BvTreeType_Set(RE::hkpBvTreeShape* self, unsigned char value) { self->bvTreeType = static_cast<decltype(self->bvTreeType)::enum_type>(value); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpBvTreeShape_QueryAabb(RE::hkpBvTreeShape* self, const RE::hkAabb& a0, unsigned int* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned int> filledContainer;
+    RE::hkArray<unsigned int> filledContainer{};
     self->QueryAabb(a0, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -31471,7 +31471,7 @@ extern "C" __declspec(dllexport) RE::hkpCharacterRigidBody::VertPointInfo* SF_hk
 extern "C" __declspec(dllexport) RE::hkContactPoint* SF_hkpCharacterRigidBody__VertPointInfo_VertPoint_Get(RE::hkpCharacterRigidBody::VertPointInfo* self) { return &self->vertPoint; }
 extern "C" __declspec(dllexport) void SF_hkpCharacterRigidBodyListener_CharacterCallback(RE::hkpCharacterRigidBodyListener* self, RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1) { self->CharacterCallback(a0, a1); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpCharacterRigidBodyListener_ConsiderCollisionEntryForSlope(RE::hkpCharacterRigidBodyListener* self, const RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1, const RE::hkpLinkedCollidable::CollisionEntry& a2, RE::hkpSimpleConstraintContactMgr* a3, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer;
+    RE::hkArray<unsigned short> filledContainer{};
     self->ConsiderCollisionEntryForSlope(a0, a1, a2, a3, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -31481,7 +31481,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_hkpCharacterRigidBodyListener_C
     return total;
 }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpCharacterRigidBodyListener_ProcessActualPoints(RE::hkpCharacterRigidBodyListener* self, const RE::hkpWorld* a0, RE::hkpCharacterRigidBody* a1, const RE::hkpLinkedCollidable::CollisionEntry& a2, RE::hkpSimpleConstraintContactMgr* a3, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer;
+    RE::hkArray<unsigned short> filledContainer{};
     self->ProcessActualPoints(a0, a1, a2, a3, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -32000,7 +32000,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_hkpConvexVerticesShape_RotatedV
     return total;
 }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpDynamicsContactMgr_ConfirmToi(RE::hkpDynamicsContactMgr* self, RE::hkpToiEvent& a0, float a1, RE::hkpEntity ** buffer, std::int32_t capacity) {
-    RE::hkArray<RE::hkpEntity*> filledContainer;
+    RE::hkArray<RE::hkpEntity*> filledContainer{};
     self->ConfirmToi(a0, a1, filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -32011,7 +32011,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_hkpDynamicsContactMgr_ConfirmTo
 }
 extern "C" __declspec(dllexport) bool SF_hkpDynamicsContactMgr_FireCallbacksForEarliestToi(RE::hkpDynamicsContactMgr* self, RE::hkpToiEvent& a0, float* a1) { return self->FireCallbacksForEarliestToi(a0, *a1); }
 extern "C" __declspec(dllexport) std::int32_t SF_hkpDynamicsContactMgr_GetAllContactPointIds(RE::hkpDynamicsContactMgr* self, unsigned short* buffer, std::int32_t capacity) {
-    RE::hkArray<unsigned short> filledContainer;
+    RE::hkArray<unsigned short> filledContainer{};
     self->GetAllContactPointIds(filledContainer);
     std::int32_t total = 0;
     for (const auto& entry : filledContainer) {
@@ -34945,6 +34945,7 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_FavoritesHandler() { re
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_FxDelegate() { return REL::Relocation<void*>{ RE::FxDelegate::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_FxDelegateHandler() { return REL::Relocation<void*>{ RE::FxDelegateHandler::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_GFxFunctionHandler() { return REL::Relocation<void*>{ RE::GFxFunctionHandler::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_GFxState() { return REL::Relocation<void*>{ RE::GFxState::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_GridCellArray() { return REL::Relocation<void*>{ RE::GridCellArray::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_HUDObject() { return REL::Relocation<void*>{ RE::HUDObject::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_HeldStateHandler() { return REL::Relocation<void*>{ RE::HeldStateHandler::RTTI }.get(); }
@@ -34952,6 +34953,7 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_IDEvent() { return REL:
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_IMemoryHeap() { return REL::Relocation<void*>{ RE::IMemoryHeap::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_IMenu() { return REL::Relocation<void*>{ RE::IMenu::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_IMessageBoxCallback() { return REL::Relocation<void*>{ RE::IMessageBoxCallback::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_IMovementInterface() { return REL::Relocation<void*>{ RE::IMovementInterface::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_IPostAnimationChannelUpdateFunctor() { return REL::Relocation<void*>{ RE::IPostAnimationChannelUpdateFunctor::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_IProcedureTreeExecState() { return REL::Relocation<void*>{ RE::IProcedureTreeExecState::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_IProcedureTreeItem() { return REL::Relocation<void*>{ RE::IProcedureTreeItem::RTTI }.get(); }
@@ -35008,6 +35010,7 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_NiControllerManager() {
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_NiControllerSequence() { return REL::Relocation<void*>{ RE::NiControllerSequence::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_NiCullingProcess() { return REL::Relocation<void*>{ RE::NiCullingProcess::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_NiDirectionalLight() { return REL::Relocation<void*>{ RE::NiDirectionalLight::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_NiExtraData() { return REL::Relocation<void*>{ RE::NiExtraData::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_NiFloatData() { return REL::Relocation<void*>{ RE::NiFloatData::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_NiFloatInterpolator() { return REL::Relocation<void*>{ RE::NiFloatInterpolator::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_NiFogProperty() { return REL::Relocation<void*>{ RE::NiFogProperty::RTTI }.get(); }
@@ -35055,6 +35058,7 @@ extern "C" __declspec(dllexport) void* SF_TypeDescriptor_RunHandler() { return R
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_ScrapHeap() { return REL::Relocation<void*>{ RE::ScrapHeap::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_ScreenshotHandler() { return REL::Relocation<void*>{ RE::ScreenshotHandler::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_Script() { return REL::Relocation<void*>{ RE::Script::RTTI }.get(); }
+extern "C" __declspec(dllexport) void* SF_TypeDescriptor_Setting() { return REL::Relocation<void*>{ RE::Setting::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_ShaderReferenceEffect() { return REL::Relocation<void*>{ RE::ShaderReferenceEffect::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_ShadowSceneNode() { return REL::Relocation<void*>{ RE::ShadowSceneNode::RTTI }.get(); }
 extern "C" __declspec(dllexport) void* SF_TypeDescriptor_ShoutHandler() { return REL::Relocation<void*>{ RE::ShoutHandler::RTTI }.get(); }

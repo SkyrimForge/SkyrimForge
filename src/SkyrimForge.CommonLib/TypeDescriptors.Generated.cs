@@ -712,6 +712,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_GFxFunctionHandler();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_GFxState();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_GridCellArray();
 
     [LibraryImport(library)]
@@ -731,6 +734,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_IMessageBoxCallback();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_IMovementInterface();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_IPostAnimationChannelUpdateFunctor();
@@ -901,6 +907,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_NiDirectionalLight();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_NiExtraData();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_NiFloatData();
 
     [LibraryImport(library)]
@@ -1040,6 +1049,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_Script();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_Setting();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_ShaderReferenceEffect();

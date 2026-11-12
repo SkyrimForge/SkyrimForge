@@ -26,17 +26,17 @@ namespace
 	};
 }
 
-extern "C" __declspec(dllexport) void SF_Events_RegisterAnimationGraph(AnimationGraphHandler handler)
+SF_EXPORT void SF_Events_RegisterAnimationGraph(AnimationGraphHandler handler)
 {
 	g_animationGraphHandler = handler;
 }
 
-extern "C" __declspec(dllexport) bool SF_Actor_AddAnimationGraphEventSink(RE::Actor* self)
+SF_EXPORT bool SF_Actor_AddAnimationGraphEventSink(RE::Actor* self)
 {
 	return self != nullptr && self->AddAnimationGraphEventSink(AnimationGraphEventSink::GetSingleton());
 }
 
-extern "C" __declspec(dllexport) void SF_Actor_RemoveAnimationGraphEventSink(RE::Actor* self)
+SF_EXPORT void SF_Actor_RemoveAnimationGraphEventSink(RE::Actor* self)
 {
 	self->RemoveAnimationGraphEventSink(AnimationGraphEventSink::GetSingleton());
 }

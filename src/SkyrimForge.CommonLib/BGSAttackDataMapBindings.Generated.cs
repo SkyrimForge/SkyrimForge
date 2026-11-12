@@ -11,7 +11,7 @@ public static class BGSAttackDataMapBindings
 {
     extension(BGSAttackDataMap self)
     {
-        public ReadableGameList<KeyValuePair<string, BGSAttackData>> AttackDataMap => new(self.Address, static address => Sequences.Read((ref Entry_string_BGSAttackData first, int capacity) => NativeBindings.SF_BGSAttackDataMap_AttackDataMap(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && BGSAttackData.OrNull(entry.Value) is { } v ? new KeyValuePair<string, BGSAttackData>(k, v) : (KeyValuePair<string, BGSAttackData>?)null), static address => GameListUtility.Count<Entry_string_BGSAttackData>(address, NativeBindings.SF_BGSAttackDataMap_AttackDataMap));
+        public ReadableGameList<KeyValuePair<string, BGSAttackData>> AttackDataMap => new(self.Address, static address => Sequences.Read((ref Entry_string_BGSAttackData first, int capacity) => NativeBindings.SF_BGSAttackDataMap_AttackDataMap(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && BGSAttackData.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null), static address => GameListUtility.Count<Entry_string_BGSAttackData>(address, NativeBindings.SF_BGSAttackDataMap_AttackDataMap));
         public Race? DefaultDataRace { get => Race.OrNull(NativeBindings.SF_BGSAttackDataMap_DefaultDataRace_Get(self.Address)); set => NativeBindings.SF_BGSAttackDataMap_DefaultDataRace_Set(self.Address, value?.Address ?? 0); }
     }
 }

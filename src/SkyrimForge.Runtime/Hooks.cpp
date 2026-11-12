@@ -108,7 +108,7 @@ namespace
 	}
 }
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr)
+SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr)
 {
 	const std::uint64_t identifier = REL::Relocate(se, ae, vr);
 	if (!IsAddressLibraryIdentifier(identifier))
@@ -120,26 +120,26 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FunctionAddress(std::uin
 }
 
 // CommonLib writes 0 if it states no identifier for this runtime.
-extern "C" __declspec(dllexport) bool SF_AddressLibrary_Names(std::uint64_t se, std::uint64_t ae, std::uint64_t vr)
+SF_EXPORT bool SF_AddressLibrary_Names(std::uint64_t se, std::uint64_t ae, std::uint64_t vr)
 {
 	const std::uint64_t identifier = REL::Relocate(se, ae, vr);
 	return identifier != 0 && IsAddressLibraryIdentifier(identifier);
 }
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_VTable(const char* name, std::uint32_t table)
+SF_EXPORT std::uintptr_t SF_Hook_VTable(const char* name, std::uint32_t table)
 {
 	return SF_VTable_Lookup(name, table);
 }
 
 // Valid until this thread's next hook.
-extern "C" __declspec(dllexport) PatchFault SF_Hook_Fault()
+SF_EXPORT PatchFault SF_Hook_Fault()
 {
 	return t_hookFault;
 }
 
 // An entry an earlier hook replaced is replaced again, and the earlier replacement is returned.
 // Otherwise the entry must address code. An index past the table's end can address an entry of the next table, which passes this test.
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteVirtual(std::uintptr_t vtable, std::uint32_t index, std::uintptr_t replacement, const char* owner)
+SF_EXPORT std::uintptr_t SF_Hook_WriteVirtual(std::uintptr_t vtable, std::uint32_t index, std::uintptr_t replacement, const char* owner)
 {
 	SF_Code_ClearConflictOwner();
 	t_hookFault = PatchFault::None;
@@ -165,7 +165,7 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteVirtual(std::uintpt
 
 // A data byte equal to E8 is decoded as a call too, and is rejected unless its computed target is the callee.
 // A call SF_Hook_WriteCall replaced is found if one of its replacements displaced the callee, as the first does unless another patch changed the call before it.
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FindCall(std::uintptr_t caller, std::uintptr_t callee, std::uint32_t occurrence, std::uint32_t searchLength)
+SF_EXPORT std::uintptr_t SF_Hook_FindCall(std::uintptr_t caller, std::uintptr_t callee, std::uint32_t occurrence, std::uint32_t searchLength)
 {
 	if (caller == 0 || callee == 0)
 	{
@@ -185,26 +185,26 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FindCall(std::uintptr_t 
 }
 
 // Finds a call another SKSE plugin replaced, which SF_Hook_FindCall does not find.
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_CallAt(std::uintptr_t function, std::uint32_t seOffset, std::uint32_t aeOffset, std::uint32_t vrOffset)
+SF_EXPORT std::uintptr_t SF_Hook_CallAt(std::uintptr_t function, std::uint32_t seOffset, std::uint32_t aeOffset, std::uint32_t vrOffset)
 {
 	const std::uint32_t offset = REL::Relocate(seOffset, aeOffset, vrOffset);
 	const std::uintptr_t site = function + offset;
 	return GetBranchTarget(site, callOpcode, false) != 0 ? site : 0;
 }
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteCall(std::uintptr_t site, std::uintptr_t replacement, const char* owner)
+SF_EXPORT std::uintptr_t SF_Hook_WriteCall(std::uintptr_t site, std::uintptr_t replacement, const char* owner)
 {
 	return WriteBranch(callOpcode, site, replacement, owner);
 }
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteJump(std::uintptr_t site, std::uintptr_t replacement, const char* owner)
+SF_EXPORT std::uintptr_t SF_Hook_WriteJump(std::uintptr_t site, std::uintptr_t replacement, const char* owner)
 {
 	return WriteBranch(jumpOpcode, site, replacement, owner);
 }
 
 // SafetyHook moves the instructions its jump overwrites to the trampoline returned. A jump an earlier hook or another module wrote at the entry is moved the same way,
 // so the trampoline jumps to that hook. A recorded write at the entry is accepted only if it begins with such a jump, since SafetyHook then moves the jump alone.
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteEntry(std::uintptr_t target, std::uintptr_t replacement, const char* owner)
+SF_EXPORT std::uintptr_t SF_Hook_WriteEntry(std::uintptr_t target, std::uintptr_t replacement, const char* owner)
 {
 	SF_Code_ClearConflictOwner();
 	t_hookFault = PatchFault::None;

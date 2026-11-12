@@ -13,6 +13,6 @@ public static class BSFaceGenModelMapBindings
     {
         public bool HasFaceGenData { get => NativeBindings.SF_BSFaceGenModelMap_HasFaceGenData_Get(self.Address); set => NativeBindings.SF_BSFaceGenModelMap_HasFaceGenData_Set(self.Address, value); }
         public BSReadWriteLock Lock => BSReadWriteLock.FromAddress(NativeBindings.SF_BSFaceGenModelMap_Lock_Get(self.Address));
-        public ReadableGameList<KeyValuePair<string, BSFaceGenModelMap.Entry>> Map => new(self.Address, static address => Sequences.Read((ref Entry_string_BSFaceGenModelMap_Entry first, int capacity) => NativeBindings.SF_BSFaceGenModelMap_Map(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && BSFaceGenModelMap.Entry.OrNull(entry.Value) is { } v ? new KeyValuePair<string, BSFaceGenModelMap.Entry>(k, v) : (KeyValuePair<string, BSFaceGenModelMap.Entry>?)null), static address => GameListUtility.Count<Entry_string_BSFaceGenModelMap_Entry>(address, NativeBindings.SF_BSFaceGenModelMap_Map));
+        public ReadableGameList<KeyValuePair<string, BSFaceGenModelMap.Entry>> Map => new(self.Address, static address => Sequences.Read((ref Entry_string_BSFaceGenModelMap_Entry first, int capacity) => NativeBindings.SF_BSFaceGenModelMap_Map(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && BSFaceGenModelMap.Entry.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null), static address => GameListUtility.Count<Entry_string_BSFaceGenModelMap_Entry>(address, NativeBindings.SF_BSFaceGenModelMap_Map));
     }
 }

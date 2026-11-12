@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-extern "C" __declspec(dllexport) void SF_Player_SetQuestTargets(RE::TESQuest* quest, RE::TESQuestTarget** targets, std::int32_t count)
+SF_EXPORT void SF_Player_SetQuestTargets(RE::TESQuest* quest, RE::TESQuestTarget** targets, std::int32_t count)
 {
 	RE::PlayerCharacter* player = RE::PlayerCharacter::GetSingleton();
 	if (player == nullptr || quest == nullptr || count < 0 || (count > 0 && targets == nullptr))
@@ -36,7 +36,7 @@ extern "C" __declspec(dllexport) void SF_Player_SetQuestTargets(RE::TESQuest* qu
 	flags.forceQuestTargetRepath = true;
 }
 
-extern "C" __declspec(dllexport) void SF_Quest_WriteJournalText(RE::BSString* text, const char* description)
+SF_EXPORT void SF_Quest_WriteJournalText(RE::BSString* text, const char* description)
 {
 	if (text != nullptr && description != nullptr)
 	{
@@ -93,7 +93,7 @@ namespace
 
 // A reference has a second instance of the alias once the alias's quest has started, so the package is set on the first only.
 // A load of a save written before the alias was forced leaves the alias filled and the reference without an instance, so one is created.
-extern "C" __declspec(dllexport) void SF_AliasInstance_SetPackage(RE::TESObjectREFR* reference, RE::TESQuest* quest, const RE::BGSBaseAlias* alias, RE::TESPackage* package)
+SF_EXPORT void SF_AliasInstance_SetPackage(RE::TESObjectREFR* reference, RE::TESQuest* quest, const RE::BGSBaseAlias* alias, RE::TESPackage* package)
 {
 	if (reference == nullptr)
 	{
@@ -121,7 +121,7 @@ extern "C" __declspec(dllexport) void SF_AliasInstance_SetPackage(RE::TESObjectR
 }
 
 // ForceRefTo adds no instance to the reference the alias object is already forced to.
-extern "C" __declspec(dllexport) void SF_AliasInstance_Add(RE::TESObjectREFR* reference, RE::TESQuest* quest, const RE::BGSBaseAlias* alias)
+SF_EXPORT void SF_AliasInstance_Add(RE::TESObjectREFR* reference, RE::TESQuest* quest, const RE::BGSBaseAlias* alias)
 {
 	if (reference == nullptr)
 	{
@@ -139,7 +139,7 @@ extern "C" __declspec(dllexport) void SF_AliasInstance_Add(RE::TESObjectREFR* re
 	AddInstance(*instances, quest, alias);
 }
 
-extern "C" __declspec(dllexport) void SF_AliasInstance_Remove(RE::TESObjectREFR* reference, const RE::TESQuest* quest, const RE::BGSBaseAlias* alias)
+SF_EXPORT void SF_AliasInstance_Remove(RE::TESObjectREFR* reference, const RE::TESQuest* quest, const RE::BGSBaseAlias* alias)
 {
 	if (reference == nullptr)
 	{

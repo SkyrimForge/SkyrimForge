@@ -24,24 +24,16 @@ public static class BookMenuBindings
         public static Book? GetTargetForm() => Book.OrNull(NativeBindings.SF_BookMenu_GetTargetForm());
         public static ObjectReference? GetTargetReference() => ObjectReference.OrNull(NativeBindings.SF_BookMenu_GetTargetReference());
         public static void OpenBookMenu(string description, ExtraDataList? extraList, ObjectReference? @ref, Book book, NiPoint3 pos, NiMatrix3 rot, float scale, bool useDefaultPos) => NativeBindings.SF_BookMenu_OpenBookMenu(description ?? throw new System.ArgumentNullException(nameof(description)), extraList?.Address ?? 0, @ref?.Address ?? 0, book.Address, pos, rot.Address, scale, useDefaultPos);
-        /// <summary>
-        /// Crashes on Skyrim VR, where the game reads an argument CommonLib does not pass. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/BookMenuVrArgument/*"/>
         [System.Obsolete(HazardWarnings.BookMenuVrArgument, DiagnosticId = "SF0002")]
         public static void OpenMenuFromBaseForm(Book book) => NativeBindings.SF_BookMenu_OpenMenuFromBaseForm(book.Address);
-        /// <summary>
-        /// Crashes on Skyrim VR, where the game reads an argument CommonLib does not pass. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/BookMenuVrArgument/*"/>
         [System.Obsolete(HazardWarnings.BookMenuVrArgument, DiagnosticId = "SF0002")]
         public static void OpenMenuFromBaseForm(Book book, ExtraDataList? extraList, NiPoint3 pos, NiMatrix3 rot, float scale, bool useDefaultPos) => NativeBindings.SF_BookMenu_OpenMenuFromBaseForm_2(book.Address, extraList?.Address ?? 0, pos, rot.Address, scale, useDefaultPos);
-        /// <summary>
-        /// Crashes on Skyrim VR, where the game reads an argument CommonLib does not pass. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/BookMenuVrArgument/*"/>
         [System.Obsolete(HazardWarnings.BookMenuVrArgument, DiagnosticId = "SF0002")]
         public static void OpenMenuFromReference<TObjectReference>(TObjectReference reference) where TObjectReference : IObjectReference => NativeBindings.SF_BookMenu_OpenMenuFromReference(reference.Address);
-        /// <summary>
-        /// Crashes on Skyrim VR, where the game reads an argument CommonLib does not pass. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/BookMenuVrArgument/*"/>
         [System.Obsolete(HazardWarnings.BookMenuVrArgument, DiagnosticId = "SF0002")]
         public static void OpenMenuFromReference<TObjectReference>(TObjectReference reference, NiPoint3 pos, NiMatrix3 rot, float scale, bool useDefaultPos) where TObjectReference : IObjectReference => NativeBindings.SF_BookMenu_OpenMenuFromReference_2(reference.Address, pos, rot.Address, scale, useDefaultPos);
     }

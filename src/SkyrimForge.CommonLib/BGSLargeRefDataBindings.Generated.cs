@@ -10,6 +10,6 @@ public static class BGSLargeRefDataBindings
 {
     extension(BGSLargeRefData self)
     {
-        public ReadableGameList<KeyValuePair<uint, CellID>> FormIDCellMap => new(self.Address, static address => Sequences.Read((ref Entry_uint_CellID first, int capacity) => NativeBindings.SF_BGSLargeRefData_FormIDCellMap(address, ref first, capacity), entry => CellID.OrNull(entry.Value) is { } v ? new KeyValuePair<uint, CellID>(entry.Key, v) : (KeyValuePair<uint, CellID>?)null), static address => GameListUtility.Count<Entry_uint_CellID>(address, NativeBindings.SF_BGSLargeRefData_FormIDCellMap));
+        public ReadableGameList<KeyValuePair<uint, CellID>> FormIDCellMap => new(self.Address, static address => Sequences.Read((ref Entry_uint_CellID first, int capacity) => NativeBindings.SF_BGSLargeRefData_FormIDCellMap(address, ref first, capacity), entry => CellID.OrNull(entry.Value) is { } v ? Sequences.Pair(entry.Key, v) : null), static address => GameListUtility.Count<Entry_uint_CellID>(address, NativeBindings.SF_BGSLargeRefData_FormIDCellMap));
     }
 }

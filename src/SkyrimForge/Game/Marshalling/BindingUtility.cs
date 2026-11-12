@@ -38,6 +38,9 @@ internal static class BindingUtility
 
     internal static int WidenEnum(ushort stored) => stored == ushort.MaxValue ? -1 : stored;
 
+    internal static T RequireBase<T>(T? view) where T : struct =>
+        view ?? throw new InvalidCastException($"The game's type information does not list {typeof(T).Name} as a base of this object.");
+
     // Callers rely on C# evaluating arguments left to right. The view passed in reads an address the preceding argument assigns.
     internal static TReturned WriteBack<TReturned, T>(TReturned returnValue, T view, out T target)
     {

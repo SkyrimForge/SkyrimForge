@@ -1,5 +1,5 @@
 ﻿// The command table is a fixed array, so a command replaces a disabled entry, one whose name begins with a space.
-#include <RE/Skyrim.h>
+#include "Shared.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -88,12 +88,12 @@ namespace
 	}
 }
 
-extern "C" __declspec(dllexport) void SF_ConsoleCommand_SetHandler(CommandHandler handler)
+SF_EXPORT void SF_ConsoleCommand_SetHandler(CommandHandler handler)
 {
 	g_commandHandler = handler;
 }
 
-extern "C" __declspec(dllexport) std::int64_t SF_ConsoleCommand_Add(const char* name, const char* shortName, const char* help,
+SF_EXPORT std::int64_t SF_ConsoleCommand_Add(const char* name, const char* shortName, const char* help,
 	const char* const* parameterNames, std::int32_t count)
 {
 	if (count > 0xFFFF)

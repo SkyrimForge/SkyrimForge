@@ -15,7 +15,7 @@ public static class BSLightingShaderBindings
         public uint CurrentRawTechnique { get => NativeBindings.SF_BSLightingShader_CurrentRawTechnique_Get(self.Address); set => NativeBindings.SF_BSLightingShader_CurrentRawTechnique_Set(self.Address, value); }
         public byte IblUp { get => NativeBindings.SF_BSLightingShader_IblUp_Get(self.Address); set => NativeBindings.SF_BSLightingShader_IblUp_Set(self.Address, value); }
         public NiColorA SkyColor0 { get => NativeBindings.SF_BSLightingShader_SkyColor0_Get(self.Address); set => NativeBindings.SF_BSLightingShader_SkyColor0_Set(self.Address, value); }
-        public ReadableGameList<KeyValuePair<uint, uint>> TechniqueRefCounts => new(self.Address, static address => Sequences.Read((ref Entry_uint_uint first, int capacity) => NativeBindings.SF_BSLightingShader_TechniqueRefCounts(address, ref first, capacity), entry => (KeyValuePair<uint, uint>?)new KeyValuePair<uint, uint>(entry.Key, entry.Value)), static address => GameListUtility.Count<Entry_uint_uint>(address, NativeBindings.SF_BSLightingShader_TechniqueRefCounts));
+        public ReadableGameList<KeyValuePair<uint, uint>> TechniqueRefCounts => new(self.Address, static address => Sequences.Read((ref Entry_uint_uint first, int capacity) => NativeBindings.SF_BSLightingShader_TechniqueRefCounts(address, ref first, capacity), entry => Sequences.Pair(entry.Key, entry.Value)), static address => GameListUtility.Count<Entry_uint_uint>(address, NativeBindings.SF_BSLightingShader_TechniqueRefCounts));
     }
 
     extension(BSLightingShader)

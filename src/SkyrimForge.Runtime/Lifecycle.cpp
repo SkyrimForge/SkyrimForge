@@ -19,7 +19,7 @@ void SF_Lifecycle_Forward(SKSE::MessagingInterface::Message* message)
 	g_sessionHandler(static_cast<std::int32_t>(message->type), named ? static_cast<const char*>(message->data) : nullptr, named ? static_cast<std::int32_t>(message->dataLen) : 0);
 }
 
-extern "C" __declspec(dllexport) void SF_Lifecycle_Register(void (*handler)(std::int32_t, const char*, std::int32_t))
+SF_EXPORT void SF_Lifecycle_Register(void (*handler)(std::int32_t, const char*, std::int32_t))
 {
 	g_sessionHandler = handler;
 }

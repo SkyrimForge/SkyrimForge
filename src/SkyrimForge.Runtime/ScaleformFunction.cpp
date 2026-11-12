@@ -1,5 +1,4 @@
-﻿#include <RE/Skyrim.h>
-#include <SKSE/SKSE.h>
+﻿#include "Shared.h"
 
 #include <cstdint>
 
@@ -53,7 +52,7 @@ namespace
 
 // The call handler runs on the thread that advances the movie with the game stopped, so it may call the game directly.
 // The release handler runs on the thread that releases the last reference to the function.
-extern "C" __declspec(dllexport) void SF_Scaleform_SetFunctionHandlers(void (*callHandler)(std::int32_t, RE::GFxFunctionHandler::Params*),
+SF_EXPORT void SF_Scaleform_SetFunctionHandlers(void (*callHandler)(std::int32_t, RE::GFxFunctionHandler::Params*),
 	void (*releaseHandler)(std::int32_t))
 {
 	g_callHandler = callHandler;
@@ -61,14 +60,14 @@ extern "C" __declspec(dllexport) void SF_Scaleform_SetFunctionHandlers(void (*ca
 }
 
 // The function takes its own reference to the handler, so the handler is deleted with the function.
-extern "C" __declspec(dllexport) void SF_Scaleform_CreateFunction(RE::GFxMovie* movie, RE::GFxValue* function, std::int32_t token)
+SF_EXPORT void SF_Scaleform_CreateFunction(RE::GFxMovie* movie, RE::GFxValue* function, std::int32_t token)
 {
 	auto* handler = new ManagedFunction(token);
 	movie->CreateFunction(function, handler);
 	handler->Release();
 }
 
-extern "C" __declspec(dllexport) bool SF_Scaleform_SetMovieHandler(void (*handler)(RE::GFxMovieView*, RE::GFxValue*))
+SF_EXPORT bool SF_Scaleform_SetMovieHandler(void (*handler)(RE::GFxMovieView*, RE::GFxValue*))
 {
 	g_movieHandler = handler;
 

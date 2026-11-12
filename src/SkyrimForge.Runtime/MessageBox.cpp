@@ -63,14 +63,14 @@ namespace
 	}
 }
 
-extern "C" __declspec(dllexport) void SF_MessageBoxData_SetCallback(
+SF_EXPORT void SF_MessageBoxData_SetCallback(
 	void (*handler)(std::int32_t, std::uint32_t, std::uint8_t))
 {
 	g_buttonHandler = handler;
 }
 
 // The message data and its callback are not freed if Queue fails.
-extern "C" __declspec(dllexport) std::int32_t SF_MessageBoxData_QueueMessage(const char* message, std::int32_t token,
+SF_EXPORT std::int32_t SF_MessageBoxData_QueueMessage(const char* message, std::int32_t token,
 	const char* const* buttonTexts, std::int32_t count)
 {
 	RE::InterfaceStrings* strings = RE::InterfaceStrings::GetSingleton();

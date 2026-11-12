@@ -9,14 +9,10 @@ public static class BSInputEventQueueBindings
 {
     extension(BSInputEventQueue self)
     {
-        /// <summary>
-        /// Does nothing on Skyrim SE and AE, where CommonLib adds the event on Skyrim VR alone. Works on Skyrim VR. Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrOnlyEvent/*"/>
         [System.Obsolete(HazardWarnings.VrOnlyEvent, DiagnosticId = "SF0002")]
         public void AddButtonEvent(INPUT_DEVICES.INPUT_DEVICE device, int arg2, int id, float value, float duration, string userEvent) => NativeBindings.SF_BSInputEventQueue_AddButtonEvent(self.Address, device, arg2, id, value, duration, userEvent ?? throw new System.ArgumentNullException(nameof(userEvent)));
-        /// <summary>
-        /// Does nothing on Skyrim SE and AE, where CommonLib adds the event on Skyrim VR alone. Works on Skyrim VR. Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrOnlyEvent/*"/>
         [System.Obsolete(HazardWarnings.VrOnlyEvent, DiagnosticId = "SF0002")]
         public void AddThumbstickEvent(ThumbstickEvent.InputTypes.InputType id, INPUT_DEVICES.INPUT_DEVICE device, float xValue, float yValue) => NativeBindings.SF_BSInputEventQueue_AddThumbstickEvent(self.Address, id, device, xValue, yValue);
         public uint ButtonEventCount { get => NativeBindings.SF_BSInputEventQueue_ButtonEventCount_Get(self.Address); set => NativeBindings.SF_BSInputEventQueue_ButtonEventCount_Set(self.Address, value); }

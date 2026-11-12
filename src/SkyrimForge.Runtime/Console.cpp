@@ -1,10 +1,10 @@
-﻿#include <RE/Skyrim.h>
+﻿#include "Shared.h"
 
 #include <cstddef>
 #include <cstdint>
 
 // The generator does not bind ConsoleLog::Print because it is variadic. The fixed "%s" prevents a % in the message from being read as a format.
-extern "C" __declspec(dllexport) void SF_ConsoleLog_Print(const char* message)
+SF_EXPORT void SF_ConsoleLog_Print(const char* message)
 {
 	if (RE::ConsoleLog* console = RE::ConsoleLog::GetSingleton())
 	{
@@ -55,13 +55,13 @@ namespace
 	}
 }
 
-extern "C" __declspec(dllexport) std::int64_t SF_SCRIPT_FUNCTION_LocateConsoleCommand(const char* name)
+SF_EXPORT std::int64_t SF_SCRIPT_FUNCTION_LocateConsoleCommand(const char* name)
 {
 	return reinterpret_cast<std::int64_t>(Locate(name).function);
 }
 
 // An empty parameter block is passed, since a command whose parameters are all optional dereferences it.
-extern "C" __declspec(dllexport) std::int32_t SF_SCRIPT_FUNCTION_ExecuteFunction(const char* name, RE::TESObjectREFR* reference, double* result)
+SF_EXPORT std::int32_t SF_SCRIPT_FUNCTION_ExecuteFunction(const char* name, RE::TESObjectREFR* reference, double* result)
 {
 	*result = 0.0;
 	const LocatedCommand locatedCommand = Locate(name);
@@ -90,20 +90,20 @@ extern "C" __declspec(dllexport) std::int32_t SF_SCRIPT_FUNCTION_ExecuteFunction
 	return succeeded ? 0 : 1;
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_SCRIPT_FUNCTION_NumParams(const char* name)
+SF_EXPORT std::int32_t SF_SCRIPT_FUNCTION_NumParams(const char* name)
 {
 	RE::SCRIPT_FUNCTION* command = Locate(name).function;
 	return command != nullptr ? static_cast<std::int32_t>(command->numParams) : -1;
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_SCRIPT_FUNCTION_RequiredParams(const char* name)
+SF_EXPORT std::int32_t SF_SCRIPT_FUNCTION_RequiredParams(const char* name)
 {
 	RE::SCRIPT_FUNCTION* command = Locate(name).function;
 	return command != nullptr ? static_cast<std::int32_t>(CountRequiredParameters(command)) : -1;
 }
 
 // The generator cannot bind the template form factory.
-extern "C" __declspec(dllexport) bool SF_Console_RunCommandLine(const char* commandLine, RE::TESObjectREFR* reference)
+SF_EXPORT bool SF_Console_RunCommandLine(const char* commandLine, RE::TESObjectREFR* reference)
 {
 	RE::ConcreteFormFactory<RE::Script, RE::FormType::Script>* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::Script>();
 	if (factory == nullptr)

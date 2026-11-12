@@ -437,7 +437,7 @@ std::uintptr_t SF_Code_AllocateJump(std::uintptr_t branch, std::uintptr_t destin
 	return address;
 }
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Code_Allocate(std::uintptr_t address, std::uint32_t length, const char* owner)
+SF_EXPORT std::uintptr_t SF_Code_Allocate(std::uintptr_t address, std::uint32_t length, const char* owner)
 {
 	SF_Code_ClearConflictOwner();
 	std::scoped_lock lock{ g_codeWritesLock };
@@ -454,13 +454,13 @@ extern "C" __declspec(dllexport) std::uintptr_t SF_Code_Allocate(std::uintptr_t 
 }
 
 // Called before the first instruction hook is written.
-extern "C" __declspec(dllexport) void SF_Hook_SetInstructionHandler(InstructionHandler handler)
+SF_EXPORT void SF_Hook_SetInstructionHandler(InstructionHandler handler)
 {
 	g_instructionHandler.store(handler);
 }
 
 // Writes every patch or none. The exception is HookNotRemoved, where an enabled hook could not be disabled after a later hook failed, and remains written and recorded.
-extern "C" __declspec(dllexport) PatchFault SF_Code_WritePatches(const CodePatch* patches, std::uint32_t count, const char* owner, std::uint32_t* failedIndex)
+SF_EXPORT PatchFault SF_Code_WritePatches(const CodePatch* patches, std::uint32_t count, const char* owner, std::uint32_t* failedIndex)
 {
 	SF_Code_ClearConflictOwner();
 	const std::span patchSpan{ patches, count };

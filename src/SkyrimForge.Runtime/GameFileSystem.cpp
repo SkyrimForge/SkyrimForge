@@ -1,18 +1,18 @@
 ﻿// Each stream is a local, since the game's virtual table makes delete call the game's deleting destructor on memory the game did not allocate.
-#include <RE/Skyrim.h>
+#include "Shared.h"
 
 #include <cstdint>
 #include <memory>
 #include <vector>
 
-extern "C" __declspec(dllexport) bool SF_GameFileSystem_Exists(const char* path)
+SF_EXPORT bool SF_GameFileSystem_Exists(const char* path)
 {
 	const RE::BSResourceNiBinaryStream file{ path };
 	return file.good();
 }
 
 // ErrorCode has no end-of-file value, so a read returning kNone and no bytes is taken as the end of the file.
-extern "C" __declspec(dllexport) RE::BSResource::ErrorCode SF_GameFileSystem_ReadAll(
+SF_EXPORT RE::BSResource::ErrorCode SF_GameFileSystem_ReadAll(
 	const char* path, std::vector<std::uint8_t>** buffer, const std::uint8_t** data, std::uint64_t* length)
 {
 	*buffer = nullptr;
@@ -46,7 +46,7 @@ extern "C" __declspec(dllexport) RE::BSResource::ErrorCode SF_GameFileSystem_Rea
 	return RE::BSResource::ErrorCode::kNone;
 }
 
-extern "C" __declspec(dllexport) void SF_GameFileSystem_Release(std::vector<std::uint8_t>* buffer)
+SF_EXPORT void SF_GameFileSystem_Release(std::vector<std::uint8_t>* buffer)
 {
 	delete buffer;
 }

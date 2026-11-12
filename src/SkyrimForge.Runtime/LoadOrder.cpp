@@ -1,5 +1,5 @@
 ﻿// GetLoadedMods returns a bare TESFile**, which the generator does not bind.
-#include <RE/Skyrim.h>
+#include "Shared.h"
 #include <algorithm>
 #include <cstdint>
 namespace
@@ -14,13 +14,13 @@ namespace
 		return total;
 	}
 }
-extern "C" __declspec(dllexport) std::int32_t SF_TESDataHandler_GetLoadedMods(
+SF_EXPORT std::int32_t SF_TESDataHandler_GetLoadedMods(
 	const RE::TESDataHandler* self, const RE::TESFile** buffer, std::int32_t capacity)
 {
 	return CopyFiles(self->GetLoadedMods(), self->GetLoadedModCount(), buffer, capacity);
 }
 // On VR, GetLoadedLightMods returns null if SkyrimVRESL is not installed.
-extern "C" __declspec(dllexport) std::int32_t SF_TESDataHandler_GetLoadedLightMods(
+SF_EXPORT std::int32_t SF_TESDataHandler_GetLoadedLightMods(
 	const RE::TESDataHandler* self, const RE::TESFile** buffer, std::int32_t capacity)
 {
 	return CopyFiles(self->GetLoadedLightMods(), self->GetLoadedLightModCount(), buffer, capacity);

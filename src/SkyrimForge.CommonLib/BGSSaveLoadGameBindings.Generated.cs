@@ -24,10 +24,7 @@ public static class BGSSaveLoadGameBindings
         /// </summary>
         [System.Obsolete(HazardWarnings.BGSSaveLoadGame_GetRuntimeData2, DiagnosticId = "SF0002")]
         public BGSSaveLoadGame.RUNTIME_DATA2 RuntimeData2 => BGSSaveLoadGame.RUNTIME_DATA2.FromAddress(NativeBindings.SF_BGSSaveLoadGame_GetRuntimeData2(self.Address));
-        /// <summary>
-        /// Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]
         public BGSSaveLoadGame.VR_RUNTIME_DATA VRRuntimeData => BGSSaveLoadGame.VR_RUNTIME_DATA.FromAddress(NativeBindings.SF_BGSSaveLoadGame_GetVRRuntimeData(self.Address));
     }

@@ -15,10 +15,7 @@ public static class NiCameraBindings
         public bool PointInFrustum(NiPoint3 point, float radius) => NativeBindings.SF_NiCamera_PointInFrustum(self.Address, point, radius);
         public NiCamera.RUNTIME_DATA RuntimeData => NiCamera.RUNTIME_DATA.FromAddress(NativeBindings.SF_NiCamera_GetRuntimeData(self.Address));
         public NiCamera.RUNTIME_DATA2 RuntimeData2 => NiCamera.RUNTIME_DATA2.FromAddress(NativeBindings.SF_NiCamera_GetRuntimeData2(self.Address));
-        /// <summary>
-        /// Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]
         public NiCamera.RUNTIME_DATA_VR VRRuntimeData => NiCamera.RUNTIME_DATA_VR.FromAddress(NativeBindings.SF_NiCamera_GetVRRuntimeData(self.Address));
         public bool WindowPointToRay(int x, int y, ref NiPoint3 origin, ref NiPoint3 dir, float windowWidth, float windowHeight) => NativeBindings.SF_NiCamera_WindowPointToRay(self.Address, x, y, ref origin, ref dir, windowWidth, windowHeight);

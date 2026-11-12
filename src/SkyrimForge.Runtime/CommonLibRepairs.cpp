@@ -90,7 +90,7 @@ void SF_Repair_BSTScatterTable_WrapNextFree(RE::PlayerCharacter::QuestTargetsMap
 }
 
 // The topic array is allocated on the game's heap and never freed.
-extern "C" __declspec(dllexport) bool SF_Repair_TESQuest_BranchedDialogue_Emplace(
+SF_EXPORT bool SF_Repair_TESQuest_BranchedDialogue_Emplace(
 	RE::TESQuest* quest, std::int32_t type, RE::BGSDialogueBranch* branch, RE::TESTopic* topic)
 {
 	if (quest == nullptr || branch == nullptr || topic == nullptr || type < 0 || type >= static_cast<std::int32_t>(RE::DIALOGUE_TYPE::kBranchedTotal))

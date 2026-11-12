@@ -9,10 +9,7 @@ public static class IMovementStateBindings
 {
     extension<T>(T self) where T : IMovementState_
     {
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CanStrafe() => NativeBindings.SF_IMovementState_CanStrafe(self.Address);
         public void DoGetMovementRotation(ref NiPoint3 rotation) => NativeBindings.SF_IMovementState_DoGetMovementRotation(self.Address, ref rotation);

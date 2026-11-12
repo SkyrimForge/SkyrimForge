@@ -55,7 +55,7 @@ namespace
 }
 
 // A call an earlier SKSE plugin replaced is found at the per-runtime offset, and the hook then calls that plugin's replacement.
-extern "C" __declspec(dllexport) bool SF_Frame_Register(void (*handler)(float), std::uintptr_t mainLoop, std::uintptr_t mainUpdate, std::uint32_t seOffset,
+SF_EXPORT bool SF_Frame_Register(void (*handler)(float), std::uintptr_t mainLoop, std::uintptr_t mainUpdate, std::uint32_t seOffset,
 	std::uint32_t aeOffset, std::uint32_t vrOffset)
 {
 	g_frameHandler = handler;

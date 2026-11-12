@@ -44,13 +44,13 @@ namespace
 	}
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_Package_DataCount(RE::TESPackage* package)
+SF_EXPORT std::int32_t SF_Package_DataCount(RE::TESPackage* package)
 {
 	RE::TESCustomPackageData* data = GetCustomData(package);
 	return data && data->data.data ? data->data.dataSize : 0;
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_Package_DataName(RE::TESPackage* package, std::int32_t index, char* buffer, std::int32_t capacity)
+SF_EXPORT std::int32_t SF_Package_DataName(RE::TESPackage* package, std::int32_t index, char* buffer, std::int32_t capacity)
 {
 	RE::TESCustomPackageData* data = GetCustomData(package);
 	if (!GetEntry(package, index) || !data->data.uids)
@@ -60,13 +60,13 @@ extern "C" __declspec(dllexport) std::int32_t SF_Package_DataName(RE::TESPackage
 	return Copy(GetName(data, data->data.uids[index]), buffer, capacity);
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_Package_DataTypeName(RE::TESPackage* package, std::int32_t index, char* buffer, std::int32_t capacity)
+SF_EXPORT std::int32_t SF_Package_DataTypeName(RE::TESPackage* package, std::int32_t index, char* buffer, std::int32_t capacity)
 {
 	RE::IPackageData* entry = GetEntry(package, index);
 	return entry ? Copy(entry->GetTypeName().c_str(), buffer, capacity) : 0;
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_Package_DataValue(RE::TESPackage* package, std::int32_t index, char* buffer, std::int32_t capacity)
+SF_EXPORT std::int32_t SF_Package_DataValue(RE::TESPackage* package, std::int32_t index, char* buffer, std::int32_t capacity)
 {
 	RE::IPackageData* entry = GetEntry(package, index);
 	if (!entry)

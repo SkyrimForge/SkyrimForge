@@ -14,7 +14,7 @@ public static class CombatThreatMapBindings
         public void Delete() => NativeBindings.SF_CombatThreatMap_Delete(self.Address);
         public AITimeStamp LastThreatAddedTimeStamp => AITimeStamp.FromAddress(NativeBindings.SF_CombatThreatMap_LastThreatAddedTimeStamp_Get(self.Address));
         public BSReadWriteLock Lock => BSReadWriteLock.FromAddress(NativeBindings.SF_CombatThreatMap_Lock_Get(self.Address));
-        public ReadableGameList<KeyValuePair<uint, CombatThreat>> Threats => new(self.Address, static address => Sequences.Read((ref Entry_uint_CombatThreat first, int capacity) => NativeBindings.SF_CombatThreatMap_Threats(address, ref first, capacity), entry => CombatThreat.OrNull(entry.Value) is { } v ? new KeyValuePair<uint, CombatThreat>(entry.Key, v) : (KeyValuePair<uint, CombatThreat>?)null), static address => GameListUtility.Count<Entry_uint_CombatThreat>(address, NativeBindings.SF_CombatThreatMap_Threats));
+        public ReadableGameList<KeyValuePair<uint, CombatThreat>> Threats => new(self.Address, static address => Sequences.Read((ref Entry_uint_CombatThreat first, int capacity) => NativeBindings.SF_CombatThreatMap_Threats(address, ref first, capacity), entry => CombatThreat.OrNull(entry.Value) is { } v ? Sequences.Pair(entry.Key, v) : null), static address => GameListUtility.Count<Entry_uint_CombatThreat>(address, NativeBindings.SF_CombatThreatMap_Threats));
     }
 
     extension(CombatThreatMap)

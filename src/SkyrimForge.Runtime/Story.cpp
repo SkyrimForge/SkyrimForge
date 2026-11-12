@@ -44,7 +44,7 @@ namespace
 	}
 }
 
-extern "C" __declspec(dllexport) bool SF_Story_Register(void (*handler)(std::uint32_t, const std::uint64_t*, std::int32_t), std::uintptr_t addEvent)
+SF_EXPORT bool SF_Story_Register(void (*handler)(std::uint32_t, const std::uint64_t*, std::int32_t), std::uintptr_t addEvent)
 {
 	g_storyHandler = handler;
 	if (g_originalAddEvent != nullptr)

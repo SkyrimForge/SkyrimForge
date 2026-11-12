@@ -54,7 +54,7 @@ namespace
 		return property->autoVarIndex == static_cast<std::uint32_t>(-1) ? 4 : 0;
 	}
 }
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_BindScript(RE::TESForm* receiver,
+SF_EXPORT std::int32_t SF_Papyrus_BindScript(RE::TESForm* receiver,
 	const char* className)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
@@ -101,7 +101,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_BindScript(RE::TESForm*
 	return machine->FindBoundObject(handle, className, scriptObject) && scriptObject ? 0 : 5;
 }
 // Dispatching a member function of a class with no object bound ends the process.
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_HasBoundObject(std::uint64_t receiverHandle,
+SF_EXPORT std::int32_t SF_Papyrus_HasBoundObject(std::uint64_t receiverHandle,
 	const char* className)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
@@ -114,7 +114,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_HasBoundObject(std::uin
 	return machine->FindBoundObject(static_cast<RE::VMHandle>(receiverHandle), className, object) && object ? 0 : 3;
 }
 // The returned pointer is valid while the object is bound.
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_PropertySlot(RE::TESForm* receiver,
+SF_EXPORT std::int32_t SF_Papyrus_PropertySlot(RE::TESForm* receiver,
 	const char* className, const char* propertyName, RE::BSScript::Variable** variable)
 {
 	*variable = nullptr;
@@ -133,7 +133,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_PropertySlot(RE::TESFor
 	return 0;
 }
 // Writes a None array of the declared type, as the VM does for an assignment of None. SetNone would write the plain None type.
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_ClearPropertyArray(RE::TESForm* receiver,
+SF_EXPORT std::int32_t SF_Papyrus_ClearPropertyArray(RE::TESForm* receiver,
 	const char* className, const char* propertyName)
 {
 	RE::BSTSmartPointer<RE::BSScript::Object> object;
@@ -154,7 +154,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_ClearPropertyArray(RE::
 	return 0;
 }
 // The type ID of the class a property declares. The VM does not report a form packed against the wrong class.
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_PropertyClass(const char* className,
+SF_EXPORT std::int32_t SF_Papyrus_PropertyClass(const char* className,
 	const char* propertyName, std::int32_t* typeId)
 {
 	*typeId = 0;
@@ -190,7 +190,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_PropertyClass(const cha
 	*typeId = id;
 	return 0;
 }
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_PropertyArray(const char* className,
+SF_EXPORT std::int32_t SF_Papyrus_PropertyArray(const char* className,
 	const char* propertyName, RE::BSScript::Variable* variable, std::uint32_t size,
 	RE::BSScript::Array** array, std::int32_t* elementType)
 {
@@ -237,7 +237,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_PropertyArray(const cha
 	*array = allocatedArray.get();
 	return 0;
 }
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_GetPropertyIntoCallback(RE::TESForm* receiver,
+SF_EXPORT std::int32_t SF_Papyrus_GetPropertyIntoCallback(RE::TESForm* receiver,
 	const char* className, const char* propertyName, RE::BSScript::IStackCallbackFunctor* callback)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
@@ -253,7 +253,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_GetPropertyIntoCallback
 	return SF_Repair_BSScript__IVirtualMachine_GetPropertyValue(machine, object.get(), propertyName, callback) ? 0 : 3;
 }
 // The VM copies the value during this call and releases the callback as it returns, before the setter runs.
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_SetPropertyIntoCallback(RE::TESForm* receiver,
+SF_EXPORT std::int32_t SF_Papyrus_SetPropertyIntoCallback(RE::TESForm* receiver,
 	const char* className, const char* propertyName, RE::BSScript::Variable* value,
 	RE::BSScript::IStackCallbackFunctor* callback)
 {

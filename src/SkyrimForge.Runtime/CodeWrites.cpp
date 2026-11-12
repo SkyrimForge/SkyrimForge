@@ -184,14 +184,14 @@ void SF_Code_RecordWrite(std::uintptr_t begin, std::size_t length, const char* o
 }
 
 // Valid until this thread's next write.
-extern "C" __declspec(dllexport) const char* SF_Hook_ConflictOwner()
+SF_EXPORT const char* SF_Hook_ConflictOwner()
 {
 	return t_conflictOwner.c_str();
 }
 
 // The string is valid until the process exits.
 // Takes no lock, since an instruction handler calls it while another thread may have acquired g_codeWritesLock and SafetyHook may have suspended the calling thread.
-extern "C" __declspec(dllexport) const char* SF_Code_InteriorOwner(std::uintptr_t address)
+SF_EXPORT const char* SF_Code_InteriorOwner(std::uintptr_t address)
 {
 	const CodeWrite* write = FindWrite([address](const CodeWrite& entry) { return IsGuardedInterior(entry, address); });
 	return write != nullptr ? write->owner.c_str() : nullptr;
@@ -199,7 +199,7 @@ extern "C" __declspec(dllexport) const char* SF_Code_InteriorOwner(std::uintptr_
 
 // Takes no lock, since entries are complete before they are published and never change.
 // A byte a later write covers is compared only against that write, since a hook chained to an earlier one overwrites the earlier one's bytes.
-extern "C" __declspec(dllexport) std::uint32_t SF_Code_VerifyWrites()
+SF_EXPORT std::uint32_t SF_Code_VerifyWrites()
 {
 	std::uint32_t writeCount = 0;
 	std::uint32_t changedCount = 0;

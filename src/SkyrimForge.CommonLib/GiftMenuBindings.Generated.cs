@@ -10,10 +10,7 @@ public static class GiftMenuBindings
     extension(GiftMenu self)
     {
         public bool IsPlayerGifting() => NativeBindings.SF_GiftMenu_IsPlayerGifting(self.Address);
-        /// <summary>
-        /// Crashes on Skyrim VR, whose address library omits the Special Edition identifier of the data CommonLib reads. Works on Skyrim SE and AE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrDataAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.VrDataAddressMissing, DiagnosticId = "SF0002")]
         public bool IsPlayerReceiving() => NativeBindings.SF_GiftMenu_IsPlayerReceiving(self.Address);
         public GiftMenu.RUNTIME_DATA RuntimeData => GiftMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_GiftMenu_GetRuntimeData(self.Address));

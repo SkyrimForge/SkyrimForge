@@ -4,6 +4,8 @@
 #include <RE/Skyrim.h>
 #include <SKSE/SKSE.h>
 
+#define SF_EXPORT extern "C" __declspec(dllexport)
+
 // Returns null on success and a message otherwise. report must not be null.
 extern "C" const char* StartClr(void (*report)(const char*), const char* logDirectory);
 
@@ -23,21 +25,21 @@ std::string SF_Faults_DescribeAddress(const void* address);
 // Returns the base address of the loaded module containing the address, or 0 if none does.
 std::uintptr_t SF_Code_ModuleBase(std::uintptr_t address);
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FindCall(std::uintptr_t callerAddress, std::uintptr_t calleeAddress, std::uint32_t occurrence, std::uint32_t searchLength);
+SF_EXPORT std::uintptr_t SF_Hook_FindCall(std::uintptr_t callerAddress, std::uintptr_t calleeAddress, std::uint32_t occurrence, std::uint32_t searchLength);
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_CallAt(std::uintptr_t function, std::uint32_t seOffset, std::uint32_t aeOffset, std::uint32_t vrOffset);
+SF_EXPORT std::uintptr_t SF_Hook_CallAt(std::uintptr_t function, std::uint32_t seOffset, std::uint32_t aeOffset, std::uint32_t vrOffset);
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteCall(std::uintptr_t site, std::uintptr_t replacement, const char* owner);
+SF_EXPORT std::uintptr_t SF_Hook_WriteCall(std::uintptr_t site, std::uintptr_t replacement, const char* owner);
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteEntry(std::uintptr_t target, std::uintptr_t replacement, const char* owner);
+SF_EXPORT std::uintptr_t SF_Hook_WriteEntry(std::uintptr_t target, std::uintptr_t replacement, const char* owner);
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_WriteVirtual(std::uintptr_t vtable, std::uint32_t index, std::uintptr_t replacement, const char* owner);
+SF_EXPORT std::uintptr_t SF_Hook_WriteVirtual(std::uintptr_t vtable, std::uint32_t index, std::uintptr_t replacement, const char* owner);
 
-extern "C" __declspec(dllexport) std::uint32_t SF_Code_VerifyWrites();
+SF_EXPORT std::uint32_t SF_Code_VerifyWrites();
 
-extern "C" __declspec(dllexport) bool SF_Code_FunctionBounds(std::uintptr_t address, std::uintptr_t* begin, std::uintptr_t* end);
+SF_EXPORT bool SF_Code_FunctionBounds(std::uintptr_t address, std::uintptr_t* begin, std::uintptr_t* end);
 
-extern "C" __declspec(dllexport) bool SF_Code_IsInstructionStart(std::uintptr_t begin, std::uintptr_t address);
+SF_EXPORT bool SF_Code_IsInstructionStart(std::uintptr_t begin, std::uintptr_t address);
 
 extern "C" bool SF_Code_BranchesInto(std::uintptr_t begin, std::uintptr_t end);
 
@@ -83,4 +85,4 @@ void SF_Repair_BSTScatterTable_WrapNextFree(RE::BSTHashMap<RE::BGSDialogueBranch
 void SF_Repair_BSTScatterTable_WrapNextFree(RE::PlayerCharacter::QuestTargetsMap& table);
 
 // Returns 0 if the address library lacks the ID. CommonLib would end the process.
-extern "C" __declspec(dllexport) std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr);
+SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr);

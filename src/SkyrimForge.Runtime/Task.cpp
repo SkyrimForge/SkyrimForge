@@ -1,4 +1,4 @@
-﻿#include <SKSE/SKSE.h>
+﻿#include "Shared.h"
 
 namespace
 {
@@ -26,22 +26,22 @@ namespace
     }
 }
 
-extern "C" __declspec(dllexport) void SF_Task_SetHandler(RunHandler handler)
+SF_EXPORT void SF_Task_SetHandler(RunHandler handler)
 {
     g_runHandler = handler;
 }
 
-extern "C" __declspec(dllexport) bool SF_Task_IsAvailable()
+SF_EXPORT bool SF_Task_IsAvailable()
 {
     return SKSE::GetTaskInterface() != nullptr;
 }
 
-extern "C" __declspec(dllexport) bool SF_Task_Add(std::uint64_t token)
+SF_EXPORT bool SF_Task_Add(std::uint64_t token)
 {
     return Queue(token, false);
 }
 
-extern "C" __declspec(dllexport) bool SF_Task_AddUI(std::uint64_t token)
+SF_EXPORT bool SF_Task_AddUI(std::uint64_t token)
 {
     return Queue(token, true);
 }

@@ -24,10 +24,7 @@ public static class BSShadowLightBindings
         public uint ShadowMapCount => NativeBindings.SF_BSShadowLight_ShadowMapCount_Get(self.Address);
         public void TransformClipSpacePlanes(W32.D3DXMatrix matrix1, W32.D3DXMatrix matrix2) => NativeBindings.SF_BSShadowLight_TransformClipSpacePlanes(self.Address, matrix1.Address, matrix2.Address);
         public bool UpdateCamera<TNiCamera>(TNiCamera viewCamera) where TNiCamera : INiCamera => NativeBindings.SF_BSShadowLight_UpdateCamera(self.Address, viewCamera.Address);
-        /// <summary>
-        /// Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]
         public BSShadowLight.RUNTIME_DATA_VR VRRuntimeData => BSShadowLight.RUNTIME_DATA_VR.FromAddress(NativeBindings.SF_BSShadowLight_GetVRRuntimeData(self.Address));
     }

@@ -21,10 +21,7 @@ public static class CombatGroupBindings
         public uint GroupID { get => NativeBindings.SF_CombatGroup_GroupID_Get(self.Address); set => NativeBindings.SF_CombatGroup_GroupID_Set(self.Address, value); }
         public uint GroupIndex { get => NativeBindings.SF_CombatGroup_GroupIndex_Get(self.Address); set => NativeBindings.SF_CombatGroup_GroupIndex_Set(self.Address, value); }
         public uint InitializedMemberCount { get => NativeBindings.SF_CombatGroup_InitializedMemberCount_Get(self.Address); set => NativeBindings.SF_CombatGroup_InitializedMemberCount_Set(self.Address, value); }
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool IsSearching() => NativeBindings.SF_CombatGroup_IsSearching(self.Address);
         public BSReadWriteLock Lock => BSReadWriteLock.FromAddress(NativeBindings.SF_CombatGroup_Lock_Get(self.Address));

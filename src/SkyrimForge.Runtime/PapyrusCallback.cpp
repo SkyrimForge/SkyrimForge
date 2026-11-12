@@ -1,5 +1,5 @@
 ﻿// The destructor also notifies the managed side, since a dispatch that returned false never calls the functor.
-#include <RE/Skyrim.h>
+#include "Shared.h"
 
 #include <cstdint>
 
@@ -45,20 +45,20 @@ namespace
 	};
 }
 
-extern "C" __declspec(dllexport) void SF_Papyrus_SetReturnOrDestructionCallback(
+SF_EXPORT void SF_Papyrus_SetReturnOrDestructionCallback(
 	void (*handler)(std::int32_t, const RE::BSScript::Variable*))
 {
 	g_returnOrDestructionHandler = handler;
 }
 
 // Refcounted from zero. The dispatch takes the first reference, and the last release deletes the callback and its argument list.
-extern "C" __declspec(dllexport) RE::BSScript::IStackCallbackFunctor* SF_Papyrus_BeginCallback(
+SF_EXPORT RE::BSScript::IStackCallbackFunctor* SF_Papyrus_BeginCallback(
 	std::int32_t token, RE::BSScript::IFunctionArguments* arguments)
 {
 	return new ManagedCallback(token, arguments);
 }
 
-extern "C" __declspec(dllexport) void SF_Papyrus_DeleteCallback(
+SF_EXPORT void SF_Papyrus_DeleteCallback(
 	RE::BSScript::IStackCallbackFunctor* callback)
 {
 	delete callback;

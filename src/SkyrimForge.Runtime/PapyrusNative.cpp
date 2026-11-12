@@ -118,13 +118,13 @@ namespace
 	}
 }
 
-extern "C" __declspec(dllexport) void SF_Papyrus_SetCallback(
+SF_EXPORT void SF_Papyrus_SetCallback(
 	std::uint8_t (*handler)(std::int32_t, RE::BSScript::Variable*, const RE::BSScript::StackFrame*, RE::BSScript::Variable*, RE::VMStackID))
 {
 	g_callHandler = handler;
 }
 
-extern "C" __declspec(dllexport) bool SF_Papyrus_ReturnLatent(RE::VMStackID stackId, const RE::BSScript::Variable* value)
+SF_EXPORT bool SF_Papyrus_ReturnLatent(RE::VMStackID stackId, const RE::BSScript::Variable* value)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
 	if (machine == nullptr)
@@ -135,7 +135,7 @@ extern "C" __declspec(dllexport) bool SF_Papyrus_ReturnLatent(RE::VMStackID stac
 	return true;
 }
 
-extern "C" __declspec(dllexport) RE::BSScript::Array* SF_Papyrus_SetVariableArray(
+SF_EXPORT RE::BSScript::Array* SF_Papyrus_SetVariableArray(
 	RE::BSScript::Variable* variable, RE::BSScript::TypeInfo::RawType rawType, std::int32_t objectType, std::uint32_t size)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
@@ -155,7 +155,7 @@ extern "C" __declspec(dllexport) RE::BSScript::Array* SF_Papyrus_SetVariableArra
 	return array.get();
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_BindFunction(const char* className, const char* functionName,
+SF_EXPORT std::int32_t SF_Papyrus_BindFunction(const char* className, const char* functionName,
 	const RE::BSScript::TypeInfo::RawType* parameterRawTypes, const std::int32_t* parameterObjectTypes, std::int32_t parameterCount,
 	RE::BSScript::TypeInfo::RawType returnRawType, std::int32_t returnObjectType, std::int32_t token, bool isStatic,
 	bool isLatent)
@@ -193,7 +193,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_BindFunction(const char
 	return machine->BindNativeMethod(managedFunction) ? 0 : 3;
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_GetBinding(const char* className, const char* functionName, std::int32_t token,
+SF_EXPORT std::int32_t SF_Papyrus_GetBinding(const char* className, const char* functionName, std::int32_t token,
 	char* scriptDeclaration, char* registration, std::int32_t bufferSize)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();

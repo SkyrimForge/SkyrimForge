@@ -258,18 +258,18 @@ namespace
 }
 
 // The handler runs on the game's interface thread with the game stopped, so it may call the game directly.
-extern "C" __declspec(dllexport) void SF_ManagedMenu_SetHandler(std::int32_t (*handler)(std::int32_t, std::uint32_t))
+SF_EXPORT void SF_ManagedMenu_SetHandler(std::int32_t (*handler)(std::int32_t, std::uint32_t))
 {
 	g_messageHandler = handler;
 }
 
 // The handler runs on the game's interface thread with the game stopped, so it may call the game directly.
-extern "C" __declspec(dllexport) void SF_MenuCall_SetHandler(void (*handler)(std::int32_t, const RE::FxDelegateArgs*, RE::FxDelegateHandler::CallbackFn*))
+SF_EXPORT void SF_MenuCall_SetHandler(void (*handler)(std::int32_t, const RE::FxDelegateArgs*, RE::FxDelegateHandler::CallbackFn*))
 {
 	g_callHandler = handler;
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_UI_RegisterManagedMenu(const char* name, std::int32_t token, const char* movieFile, std::uint32_t flags, std::int8_t depth,
+SF_EXPORT std::int32_t SF_UI_RegisterManagedMenu(const char* name, std::int32_t token, const char* movieFile, std::uint32_t flags, std::int8_t depth,
 	std::uint32_t context, const char* const* callNames, const std::int32_t* callTokens, std::uint32_t callCount)
 {
 	RE::UI* ui = RE::UI::GetSingleton();
@@ -315,7 +315,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_UI_RegisterManagedMenu(const ch
 }
 
 // The replacement of a type's Accept entry remains until the process exits.
-extern "C" __declspec(dllexport) std::int32_t SF_UI_RegisterMenuCall(const char* handlerType, const char* name, std::int32_t token)
+SF_EXPORT std::int32_t SF_UI_RegisterMenuCall(const char* handlerType, const char* name, std::int32_t token)
 {
 	const std::uintptr_t handlerTable = SF_VTable_Lookup(handlerType, 0);
 	if (handlerTable == 0)
@@ -345,12 +345,12 @@ extern "C" __declspec(dllexport) std::int32_t SF_UI_RegisterMenuCall(const char*
 	return 0;
 }
 
-extern "C" __declspec(dllexport) const RE::GFxValue* SF_FxDelegateArgs_Arg(const RE::FxDelegateArgs* args, std::uint32_t index)
+SF_EXPORT const RE::GFxValue* SF_FxDelegateArgs_Arg(const RE::FxDelegateArgs* args, std::uint32_t index)
 {
 	return &(*args)[index];
 }
 
-extern "C" __declspec(dllexport) void SF_FxDelegateArgs_RespondWith(const RE::FxDelegateArgs* args, const RE::GFxValue* const* values, std::int32_t count)
+SF_EXPORT void SF_FxDelegateArgs_RespondWith(const RE::FxDelegateArgs* args, const RE::GFxValue* const* values, std::int32_t count)
 {
 	ResponseValues response{ { values, static_cast<std::size_t>(count) } };
 	args->Respond(response);

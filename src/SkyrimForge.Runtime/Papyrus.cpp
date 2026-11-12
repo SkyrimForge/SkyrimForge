@@ -124,34 +124,34 @@ bool SF_Papyrus_DeclaredClassSafely(RE::BSScript::Internal::VirtualMachine* mach
 	}
 }
 // The dispatch is asynchronous and the VM does not delete the list, so ManagedCallback's destructor deletes it.
-extern "C" __declspec(dllexport) RE::BSScript::IFunctionArguments* SF_Papyrus_BeginArguments()
+SF_EXPORT RE::BSScript::IFunctionArguments* SF_Papyrus_BeginArguments()
 {
 	return new SuppliedArguments();
 }
-extern "C" __declspec(dllexport) void SF_Papyrus_DeleteArguments(RE::BSScript::IFunctionArguments* args)
+SF_EXPORT void SF_Papyrus_DeleteArguments(RE::BSScript::IFunctionArguments* args)
 {
 	delete args;
 }
-extern "C" __declspec(dllexport) RE::BSScript::Variable* SF_Papyrus_AppendArgument(
+SF_EXPORT RE::BSScript::Variable* SF_Papyrus_AppendArgument(
 	RE::BSScript::IFunctionArguments* args)
 {
 	return &AsArgumentList(args)->arguments.emplace_back().value;
 }
 // The Variable stays None until SF_Papyrus_BindArgumentsFor binds the form to the declared class.
-extern "C" __declspec(dllexport) void SF_Papyrus_AppendForm(RE::BSScript::IFunctionArguments* args,
+SF_EXPORT void SF_Papyrus_AppendForm(RE::BSScript::IFunctionArguments* args,
 	RE::TESForm* form)
 {
 	AsArgumentList(args)->arguments.push_back({ .pendingBinding = PendingBinding::Form, .forms = { form } });
 }
 // SF_Papyrus_BindArgumentsFor allocates the array, since CreateArray requires the declared element class.
-extern "C" __declspec(dllexport) void SF_Papyrus_AppendFormArray(RE::BSScript::IFunctionArguments* args,
+SF_EXPORT void SF_Papyrus_AppendFormArray(RE::BSScript::IFunctionArguments* args,
 	RE::TESForm* const* forms, std::int32_t count)
 {
 	AsArgumentList(args)->arguments.push_back({ .pendingBinding = PendingBinding::FormArray, .forms = std::vector<RE::TESForm*>(forms, forms + count) });
 }
 // An object bound to any other class makes the VM accept the dispatch, skip the function, and return None.
 // The function is looked up first, since dispatching an unresolvable name crashes the VM.
-extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_BindArgumentsFor(
+SF_EXPORT std::int32_t SF_Papyrus_BindArgumentsFor(
 	RE::BSScript::IFunctionArguments* args, const char* className, const char* functionName,
 	std::int32_t* declaredCount, std::int32_t* returnObjectType)
 {
@@ -240,7 +240,7 @@ extern "C" __declspec(dllexport) std::int32_t SF_Papyrus_BindArgumentsFor(
 	}
 	return 0;
 }
-extern "C" __declspec(dllexport) void SF_Papyrus_SetVariableForm(RE::BSScript::Variable* variable,
+SF_EXPORT void SF_Papyrus_SetVariableForm(RE::BSScript::Variable* variable,
 	RE::TESForm* form, std::int32_t typeId)
 {
 	RE::BSScript::PackHandle(variable, form, static_cast<RE::VMTypeID>(typeId));

@@ -11,7 +11,7 @@ public static class BGSAnimationSequencerBindings
 {
     extension(BGSAnimationSequencer self)
     {
-        public ReadableGameList<KeyValuePair<string, BGSActionData>> Actions => new(self.Address, static address => Sequences.Read((ref Entry_string_BGSActionData first, int capacity) => NativeBindings.SF_BGSAnimationSequencer_Actions(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && BGSActionData.OrNull(entry.Value) is { } v ? new KeyValuePair<string, BGSActionData>(k, v) : (KeyValuePair<string, BGSActionData>?)null), static address => GameListUtility.Count<Entry_string_BGSActionData>(address, NativeBindings.SF_BGSAnimationSequencer_Actions));
+        public ReadableGameList<KeyValuePair<string, BGSActionData>> Actions => new(self.Address, static address => Sequences.Read((ref Entry_string_BGSActionData first, int capacity) => NativeBindings.SF_BGSAnimationSequencer_Actions(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && BGSActionData.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null), static address => GameListUtility.Count<Entry_string_BGSActionData>(address, NativeBindings.SF_BGSAnimationSequencer_Actions));
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSAnimationSequencer_Delete(self.Address);
         public uint NumSequences { get => NativeBindings.SF_BGSAnimationSequencer_NumSequences_Get(self.Address); set => NativeBindings.SF_BGSAnimationSequencer_NumSequences_Set(self.Address, value); }

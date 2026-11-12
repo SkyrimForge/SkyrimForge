@@ -39,22 +39,22 @@ extern "C" bool SF_FrameworkRunning()
 }
 
 // 1 for AE, 2 for SE, 4 for VR, and 0 for none, as REL::Module::Runtime defines them.
-extern "C" __declspec(dllexport) std::uint8_t SF_Module_Edition()
+SF_EXPORT std::uint8_t SF_Module_Edition()
 {
     return static_cast<std::uint8_t>(REL::Module::GetRuntime());
 }
 
-extern "C" __declspec(dllexport) std::uintptr_t SF_Module_Base()
+SF_EXPORT std::uintptr_t SF_Module_Base()
 {
     return REL::Module::get().base();
 }
 
-extern "C" __declspec(dllexport) void SF_Module_Version(std::uint16_t* parts)
+SF_EXPORT void SF_Module_Version(std::uint16_t* parts)
 {
     std::ranges::copy(REL::Module::get().version(), parts);
 }
 
-extern "C" __declspec(dllexport) void SF_Module_Segment(std::uint32_t name, std::uintptr_t* address, std::size_t* size)
+SF_EXPORT void SF_Module_Segment(std::uint32_t name, std::uintptr_t* address, std::size_t* size)
 {
     const REL::Segment segment = REL::Module::get().segment(static_cast<REL::Segment::Name>(name));
     *address = segment.address();

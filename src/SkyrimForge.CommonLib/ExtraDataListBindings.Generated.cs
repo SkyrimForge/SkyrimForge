@@ -21,10 +21,7 @@ public static class ExtraDataListBindings
         public IReadOnlyList<BSExtraData> GetExtraData() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraDataList_ExtraData(self.Address, ref first, capacity), BSExtraData.OrNull);
         public ExtraTextDisplayData? GetExtraTextDisplayData() => ExtraTextDisplayData.OrNull(NativeBindings.SF_ExtraDataList_GetExtraTextDisplayData(self.Address));
         public ObjectReference? GetLinkedRef(Keyword? keyword = null) => ObjectReference.OrNull(NativeBindings.SF_ExtraDataList_GetLinkedRef(self.Address, keyword?.Address ?? 0));
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public float GetObjectHealth() => NativeBindings.SF_ExtraDataList_GetObjectHealth(self.Address);
         public Form? GetOwner() => Form.OrNull(NativeBindings.SF_ExtraDataList_GetOwner(self.Address));

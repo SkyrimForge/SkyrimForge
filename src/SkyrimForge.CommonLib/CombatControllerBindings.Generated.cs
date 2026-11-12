@@ -13,16 +13,10 @@ public static class CombatControllerBindings
         public Actor? AttackerHandle { get => Actor.OrNull(NativeBindings.SF_CombatController_AttackerHandle_Get(self.Address)); set => NativeBindings.SF_CombatController_AttackerHandle_Set(self.Address, value?.Address ?? 0); }
         public CombatBehaviorController? BehaviorController { get => CombatBehaviorController.OrNull(NativeBindings.SF_CombatController_BehaviorController_Get(self.Address)); set => NativeBindings.SF_CombatController_BehaviorController_Set(self.Address, value?.Address ?? 0); }
         public CombatBlackboard? Blackboard { get => CombatBlackboard.OrNull(NativeBindings.SF_CombatController_Blackboard_Get(self.Address)); set => NativeBindings.SF_CombatController_Blackboard_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CheckCombatArea<TActor>(TActor atatcker) where TActor : IActor => NativeBindings.SF_CombatController_CheckCombatArea(self.Address, atatcker.Address);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CheckStraightPath(ref NiPoint3 dst, float dist, float minDist = -1f) => NativeBindings.SF_CombatController_CheckStraightPath(self.Address, ref dst, dist, minDist);
         public CombatGroup? CombatGroup { get => CombatGroup.OrNull(NativeBindings.SF_CombatController_CombatGroup_Get(self.Address)); set => NativeBindings.SF_CombatController_CombatGroup_Set(self.Address, value?.Address ?? 0); }

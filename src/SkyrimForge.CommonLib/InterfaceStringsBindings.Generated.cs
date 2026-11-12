@@ -9,10 +9,7 @@ public static class InterfaceStringsBindings
 {
     extension(InterfaceStrings self)
     {
-        /// <summary>
-        /// Reads the Skyrim AE layout, which Skyrim SE and VR do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim AE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.AeBlockElsewhere, DiagnosticId = "SF0002")]
         public InterfaceStrings.AE_RUNTIME_DATA AERuntimeData => InterfaceStrings.AE_RUNTIME_DATA.FromAddress(NativeBindings.SF_InterfaceStrings_GetAERuntimeData(self.Address));
         public string BarterMenu { get => BindingUtility.CopyNonNullString(NativeBindings.SF_InterfaceStrings_BarterMenu_Get(self.Address)); set => NativeBindings.SF_InterfaceStrings_BarterMenu_Set(self.Address, value); }
@@ -72,10 +69,7 @@ public static class InterfaceStringsBindings
         public string TrainingMenu { get => BindingUtility.CopyNonNullString(NativeBindings.SF_InterfaceStrings_TrainingMenu_Get(self.Address)); set => NativeBindings.SF_InterfaceStrings_TrainingMenu_Set(self.Address, value); }
         public string TutorialMenu { get => BindingUtility.CopyNonNullString(NativeBindings.SF_InterfaceStrings_TutorialMenu_Get(self.Address)); set => NativeBindings.SF_InterfaceStrings_TutorialMenu_Set(self.Address, value); }
         public string TweenMenu { get => BindingUtility.CopyNonNullString(NativeBindings.SF_InterfaceStrings_TweenMenu_Get(self.Address)); set => NativeBindings.SF_InterfaceStrings_TweenMenu_Set(self.Address, value); }
-        /// <summary>
-        /// Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]
         public InterfaceStrings.VR_RUNTIME_DATA VRRuntimeData => InterfaceStrings.VR_RUNTIME_DATA.FromAddress(NativeBindings.SF_InterfaceStrings_GetVRRuntimeData(self.Address));
     }

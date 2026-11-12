@@ -14,7 +14,7 @@ public static class CombatBlackboardBindings
         public void Delete() => NativeBindings.SF_CombatBlackboard_Delete(self.Address);
         public uint Flags { get => NativeBindings.SF_CombatBlackboard_Flags_Get(self.Address); set => NativeBindings.SF_CombatBlackboard_Flags_Set(self.Address, value); }
         public CombatBehaviorStack Stack => CombatBehaviorStack.FromAddress(NativeBindings.SF_CombatBlackboard_Stack_Get(self.Address));
-        public ReadableGameList<KeyValuePair<CombatBlackboardKeyBase, uint>> StackOffsets => new(self.Address, static address => Sequences.Read((ref Entry_CombatBlackboardKeyBase_uint first, int capacity) => NativeBindings.SF_CombatBlackboard_StackOffsets(address, ref first, capacity), entry => CombatBlackboardKeyBase.OrNull(entry.Key) is { } k ? new KeyValuePair<CombatBlackboardKeyBase, uint>(k, entry.Value) : (KeyValuePair<CombatBlackboardKeyBase, uint>?)null), static address => GameListUtility.Count<Entry_CombatBlackboardKeyBase_uint>(address, NativeBindings.SF_CombatBlackboard_StackOffsets));
+        public ReadableGameList<KeyValuePair<CombatBlackboardKeyBase, uint>> StackOffsets => new(self.Address, static address => Sequences.Read((ref Entry_CombatBlackboardKeyBase_uint first, int capacity) => NativeBindings.SF_CombatBlackboard_StackOffsets(address, ref first, capacity), entry => CombatBlackboardKeyBase.OrNull(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null), static address => GameListUtility.Count<Entry_CombatBlackboardKeyBase_uint>(address, NativeBindings.SF_CombatBlackboard_StackOffsets));
     }
 
     extension(CombatBlackboard)

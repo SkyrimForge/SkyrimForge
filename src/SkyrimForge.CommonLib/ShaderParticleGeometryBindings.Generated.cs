@@ -11,10 +11,7 @@ public static class ShaderParticleGeometryBindings
     {
         public ShaderParticleGeometry.SETTING_VALUE? GetSettingRef(ShaderParticleGeometry.DataID id) => ShaderParticleGeometry.SETTING_VALUE.OrNull(NativeBindings.SF_BGSShaderParticleGeometryData_GetSettingRef(self.Address, id));
         public ShaderParticleGeometry.RUNTIME_DATA RuntimeData => ShaderParticleGeometry.RUNTIME_DATA.FromAddress(NativeBindings.SF_BGSShaderParticleGeometryData_GetRuntimeData(self.Address));
-        /// <summary>
-        /// Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]
         public ShaderParticleGeometry.RUNTIME_DATA_VR VRRuntimeData => ShaderParticleGeometry.RUNTIME_DATA_VR.FromAddress(NativeBindings.SF_BGSShaderParticleGeometryData_GetVRRuntimeData(self.Address));
     }

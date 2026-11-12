@@ -16,7 +16,7 @@ public static class BarterMenuBindings
     extension(BarterMenu)
     {
         public static uint GetTargetRefHandle() => NativeBindings.SF_BarterMenu_GetTargetRefHandle();
-        /// <summary>Crashes on Skyrim SE and VR, where CommonLib supplies no address. Works on Skyrim AE. Test CurrentGameEdition.Value before using it.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/SeAndVrAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.SeAndVrAddressMissing, DiagnosticId = "SF0002")]
         public static void OpenMenu<TActor>(TActor targetActor) where TActor : IActor => NativeBindings.SF_BarterMenu_OpenMenu(targetActor.Address);
     }

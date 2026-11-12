@@ -112,8 +112,8 @@ public static class FormBindings
     extension(Form)
     {
         public static void AddCompileIndex(ref uint id, TESFile file) => NativeBindings.SF_TESForm_AddCompileIndex(ref id, file.Address);
-        public static IReadOnlyList<KeyValuePair<uint, Form>> GetAllForms() => Sequences.Read((ref Entry_uint_Form first, int capacity) => NativeBindings.SF_TESForm_GetAllForms(ref first, capacity), entry => Form.OrNull(entry.Value) is { } v ? new KeyValuePair<uint, Form>(entry.Key, v) : (KeyValuePair<uint, Form>?)null);
-        public static IReadOnlyList<KeyValuePair<string, Form>> GetAllFormsByEditorID() => Sequences.Read((ref Entry_string_Form first, int capacity) => NativeBindings.SF_TESForm_GetAllFormsByEditorID(ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && Form.OrNull(entry.Value) is { } v ? new KeyValuePair<string, Form>(k, v) : (KeyValuePair<string, Form>?)null);
+        public static IReadOnlyList<KeyValuePair<uint, Form>> GetAllForms() => Sequences.Read((ref Entry_uint_Form first, int capacity) => NativeBindings.SF_TESForm_GetAllForms(ref first, capacity), entry => Form.OrNull(entry.Value) is { } v ? Sequences.Pair(entry.Key, v) : null);
+        public static IReadOnlyList<KeyValuePair<string, Form>> GetAllFormsByEditorID() => Sequences.Read((ref Entry_string_Form first, int capacity) => NativeBindings.SF_TESForm_GetAllFormsByEditorID(ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && Form.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null);
         public static Form? LookupByEditorID(string editorID) => Form.OrNull(NativeBindings.SF_TESForm_LookupByEditorID(editorID ?? throw new System.ArgumentNullException(nameof(editorID))));
         public static Form? LookupByID(uint formID) => Form.OrNull(NativeBindings.SF_TESForm_LookupByID(formID));
     }

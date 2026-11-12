@@ -1,7 +1,6 @@
-﻿#include <RE/Skyrim.h>
-#include <SKSE/SKSE.h>
+﻿#include "Shared.h"
 
-extern "C" __declspec(dllexport) void SF_Messaging_SendModEvent(const char* eventName, const char* stringArgument, float numberArgument, RE::TESForm* sender)
+SF_EXPORT void SF_Messaging_SendModEvent(const char* eventName, const char* stringArgument, float numberArgument, RE::TESForm* sender)
 {
     RE::BSTEventSource<SKSE::ModCallbackEvent>* source = SKSE::GetModCallbackEventSource();
     if (source == nullptr)
@@ -19,12 +18,12 @@ namespace
     void (*managedHandler)(std::uint32_t, void*, std::uint32_t, const char*) = nullptr;
 }
 
-extern "C" __declspec(dllexport) void SF_Messaging_SetHandler(void (*handler)(std::uint32_t, void*, std::uint32_t, const char*))
+SF_EXPORT void SF_Messaging_SetHandler(void (*handler)(std::uint32_t, void*, std::uint32_t, const char*))
 {
     managedHandler = handler;
 }
 
-extern "C" __declspec(dllexport) bool SF_Messaging_Listen(const char* sender)
+SF_EXPORT bool SF_Messaging_Listen(const char* sender)
 {
     return SKSE::GetMessagingInterface()->RegisterListener(sender, [](SKSE::MessagingInterface::Message* message)
         {
@@ -36,7 +35,7 @@ extern "C" __declspec(dllexport) bool SF_Messaging_Listen(const char* sender)
         });
 }
 
-extern "C" __declspec(dllexport) bool SF_Messaging_Dispatch(std::uint32_t messageType, void* data, std::uint32_t length, const char* receiver)
+SF_EXPORT bool SF_Messaging_Dispatch(std::uint32_t messageType, void* data, std::uint32_t length, const char* receiver)
 {
     return SKSE::GetMessagingInterface()->Dispatch(messageType, data, length, receiver);
 }

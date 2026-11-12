@@ -97,52 +97,52 @@ namespace
 	}
 }
 
-extern "C" __declspec(dllexport) void* SF_PapyrusEvents_Declare(const char* eventName)
+SF_EXPORT void* SF_PapyrusEvents_Declare(const char* eventName)
 {
 	return FindOrCreateSet(eventName);
 }
 
-extern "C" __declspec(dllexport) bool SF_PapyrusEvents_AddForm(void* set, RE::TESForm* form)
+SF_EXPORT bool SF_PapyrusEvents_AddForm(void* set, RE::TESForm* form)
 {
 	return form != nullptr && AsSet(set)->Register(form);
 }
 
-extern "C" __declspec(dllexport) bool SF_PapyrusEvents_AddAlias(void* set, RE::BGSBaseAlias* alias)
+SF_EXPORT bool SF_PapyrusEvents_AddAlias(void* set, RE::BGSBaseAlias* alias)
 {
 	return alias != nullptr && AsSet(set)->Register(alias);
 }
 
-extern "C" __declspec(dllexport) bool SF_PapyrusEvents_AddActiveEffect(void* set, RE::ActiveEffect* effect)
+SF_EXPORT bool SF_PapyrusEvents_AddActiveEffect(void* set, RE::ActiveEffect* effect)
 {
 	return effect != nullptr && AsSet(set)->Register(effect);
 }
 
-extern "C" __declspec(dllexport) bool SF_PapyrusEvents_RemoveForm(void* set, RE::TESForm* form)
+SF_EXPORT bool SF_PapyrusEvents_RemoveForm(void* set, RE::TESForm* form)
 {
 	return form != nullptr && AsSet(set)->Unregister(form);
 }
 
-extern "C" __declspec(dllexport) bool SF_PapyrusEvents_RemoveAlias(void* set, RE::BGSBaseAlias* alias)
+SF_EXPORT bool SF_PapyrusEvents_RemoveAlias(void* set, RE::BGSBaseAlias* alias)
 {
 	return alias != nullptr && AsSet(set)->Unregister(alias);
 }
 
-extern "C" __declspec(dllexport) bool SF_PapyrusEvents_RemoveActiveEffect(void* set, RE::ActiveEffect* effect)
+SF_EXPORT bool SF_PapyrusEvents_RemoveActiveEffect(void* set, RE::ActiveEffect* effect)
 {
 	return effect != nullptr && AsSet(set)->Unregister(effect);
 }
 
-extern "C" __declspec(dllexport) void SF_PapyrusEvents_Clear(void* set)
+SF_EXPORT void SF_PapyrusEvents_Clear(void* set)
 {
 	AsSet(set)->Clear();
 }
 
-extern "C" __declspec(dllexport) std::int32_t SF_PapyrusEvents_Count(void* set)
+SF_EXPORT std::int32_t SF_PapyrusEvents_Count(void* set)
 {
 	return static_cast<std::int32_t>(AsSet(set)->Count());
 }
 
-extern "C" __declspec(dllexport) bool SF_PapyrusEvents_Send(void* set, RE::BSScript::IFunctionArguments* arguments)
+SF_EXPORT bool SF_PapyrusEvents_Send(void* set, RE::BSScript::IFunctionArguments* arguments)
 {
 	return AsSet(set)->Send(arguments);
 }

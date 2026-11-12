@@ -68,26 +68,26 @@ namespace
     }
 }
 
-extern "C" __declspec(dllexport) void SF_Saving_SetHandlers(SaveHandler save, LoadHandler load, RevertHandler revert)
+SF_EXPORT void SF_Saving_SetHandlers(SaveHandler save, LoadHandler load, RevertHandler revert)
 {
     g_saveHandler = save;
     g_loadHandler = load;
     g_revertHandler = revert;
 }
 
-extern "C" __declspec(dllexport) bool SF_Saving_WriteRecord(std::uint32_t type, std::uint32_t version, const void* data, std::uint32_t length)
+SF_EXPORT bool SF_Saving_WriteRecord(std::uint32_t type, std::uint32_t version, const void* data, std::uint32_t length)
 {
     return g_writingInterface != nullptr && g_writingInterface->WriteRecord(type, version, data, length);
 }
 
-extern "C" __declspec(dllexport) bool SF_Saving_ResolveFormId(std::uint32_t storedFormId, std::uint32_t* currentFormId)
+SF_EXPORT bool SF_Saving_ResolveFormId(std::uint32_t storedFormId, std::uint32_t* currentFormId)
 {
     *currentFormId = 0;
     return g_loadingInterface != nullptr && g_loadingInterface->ResolveFormID(storedFormId, *currentFormId);
 }
 
 // Must match the folder SKSE's MakeSavePath builds.
-extern "C" __declspec(dllexport) std::int32_t SF_Saving_SaveFolder(char* buffer, std::int32_t capacity)
+SF_EXPORT std::int32_t SF_Saving_SaveFolder(char* buffer, std::int32_t capacity)
 {
     const std::optional<std::filesystem::path> logDirectory = SKSE::log::log_directory();
     if (!logDirectory)

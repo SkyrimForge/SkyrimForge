@@ -37,10 +37,7 @@ public static class ActorBindings
         public NiAVObject? CalculateLOS(NiPoint3 targetPosition, NiPoint3 rayHitPosition, float viewCone) => NiAVObject.OrNull(NativeBindings.SF_Actor_CalculateLOS_2(self.Address, targetPosition, rayHitPosition, viewCone));
         public NiPoint3 CalculateLOSLocation(ACTOR_LOS_LOCATION location) => NativeBindings.SF_Actor_CalculateLOSLocation(self.Address, location);
         public bool CanAttackActor<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_Actor_CanAttackActor(self.Address, actor.Address);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CanFly() => NativeBindings.SF_Actor_CanFly(self.Address);
         public bool CanFlyHere() => NativeBindings.SF_Actor_CanFlyHere(self.Address);
@@ -80,10 +77,7 @@ public static class ActorBindings
         public void EndDialogue() => NativeBindings.SF_Actor_EndDialogue(self.Address);
         public void EndInterruptPackage(bool skipDialogue) => NativeBindings.SF_Actor_EndInterruptPackage(self.Address, skipDialogue);
         public void EvaluatePackage(bool immediate = false, bool resetAI = false) => NativeBindings.SF_Actor_EvaluatePackage(self.Address, immediate, resetAI);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool FightsInWater() => NativeBindings.SF_Actor_FightsInWater(self.Address);
         public float GetAcrobatics() => NativeBindings.SF_Actor_GetAcrobatics(self.Address);
@@ -93,7 +87,7 @@ public static class ActorBindings
         public float GetAimAngle() => NativeBindings.SF_Actor_GetAimAngle(self.Address);
         public float GetAimHeading() => NativeBindings.SF_Actor_GetAimHeading(self.Address);
         public float GetAlpha() => NativeBindings.SF_Actor_GetAlpha(self.Address);
-        public IReadOnlyList<KeyValuePair<NiAVObject, bool>> GetArmorAddonNodes(Armor armor, ArmorAddon arma) => Sequences.Read((ref Entry_NiAVObject_bool first, int capacity) => NativeBindings.SF_Actor_VisitArmorAddon(self.Address, armor.Address, arma.Address, ref first, capacity), entry => NiAVObject.OrNull(entry.Key) is { } k ? new KeyValuePair<NiAVObject, bool>(k, entry.Value) : (KeyValuePair<NiAVObject, bool>?)null);
+        public IReadOnlyList<KeyValuePair<NiAVObject, bool>> GetArmorAddonNodes(Armor armor, ArmorAddon arma) => Sequences.Read((ref Entry_NiAVObject_bool first, int capacity) => NativeBindings.SF_Actor_VisitArmorAddon(self.Address, armor.Address, arma.Address, ref first, capacity), entry => NiAVObject.OrNull(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null);
         public float GetArmorBaseFactorSum() => NativeBindings.SF_Actor_GetArmorBaseFactorSum(self.Address);
         public float GetAttackChance<TActor>(TActor targ, BGSAttackData atkData) where TActor : IActor => NativeBindings.SF_Actor_GetAttackChance(self.Address, targ.Address, atkData.Address);
         public float GetAttackReach() => NativeBindings.SF_Actor_GetAttackReach(self.Address);
@@ -119,7 +113,7 @@ public static class ActorBindings
         public void GetEyeVector(out NiPoint3 origin, out NiPoint3 direction, bool includeCameraOffset) => NativeBindings.SF_Actor_GetEyeVector(self.Address, out origin, out direction, includeCameraOffset);
         public int GetFactionRank(Faction faction, bool isPlayer) => NativeBindings.SF_Actor_GetFactionRank(self.Address, faction.Address, isPlayer);
         public FIGHT_REACTION GetFactionReaction<TActor>(TActor other) where TActor : IActor => NativeBindings.SF_Actor_GetFactionReaction(self.Address, other.Address);
-        public IReadOnlyList<KeyValuePair<Faction, sbyte>> GetFactions() => Sequences.Read((ref Entry_Faction_sbyte first, int capacity) => NativeBindings.SF_Actor_VisitFactions(self.Address, ref first, capacity), entry => Faction.OrNull(entry.Key) is { } k ? new KeyValuePair<Faction, sbyte>(k, entry.Value) : (KeyValuePair<Faction, sbyte>?)null);
+        public IReadOnlyList<KeyValuePair<Faction, sbyte>> GetFactions() => Sequences.Read((ref Entry_Faction_sbyte first, int capacity) => NativeBindings.SF_Actor_VisitFactions(self.Address, ref first, capacity), entry => Faction.OrNull(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null);
         public float GetFastWalkSpeed() => NativeBindings.SF_Actor_GetFastWalkSpeed(self.Address);
         public int GetGoldAmount(bool noInit = false) => NativeBindings.SF_Actor_GetGoldAmount(self.Address, noInit);
         public NiAVObject? GetHeadPartObject(HeadPart.HeadPartType type) => NiAVObject.OrNull(NativeBindings.SF_Actor_GetHeadPartObject(self.Address, type));
@@ -195,20 +189,14 @@ public static class ActorBindings
         public bool IsDoingFavor() => NativeBindings.SF_Actor_IsDoingFavor(self.Address);
         public bool IsDualCasting() => NativeBindings.SF_Actor_IsDualCasting(self.Address);
         public bool IsEssential() => NativeBindings.SF_Actor_IsEssential(self.Address);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool IsEssentialDown() => NativeBindings.SF_Actor_IsEssentialDown(self.Address);
         public bool IsFactionInCrimeGroup(Faction faction) => NativeBindings.SF_Actor_IsFactionInCrimeGroup(self.Address, faction.Address);
         public bool IsGhost() => NativeBindings.SF_Actor_IsGhost(self.Address);
         public bool IsGuard() => NativeBindings.SF_Actor_IsGuard(self.Address);
         public bool IsHostileToActor<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_Actor_IsHostileToActor(self.Address, actor.Address);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool IsInBleedout() => NativeBindings.SF_Actor_IsInBleedout(self.Address);
         public bool IsInCastPowerList<TSpell>(TSpell power) where TSpell : ISpell => NativeBindings.SF_Actor_IsInCastPowerList(self.Address, power.Address);
@@ -223,10 +211,7 @@ public static class ActorBindings
         public bool IsMovementAnimationDriven() => NativeBindings.SF_Actor_IsMovementAnimationDriven(self.Address);
         public bool IsMoving() => NativeBindings.SF_Actor_IsMoving(self.Address);
         public bool IsOnMount() => NativeBindings.SF_Actor_IsOnMount(self.Address);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool IsOnWaterTriangle() => NativeBindings.SF_Actor_IsOnWaterTriangle(self.Address);
         public bool IsOverEncumbered() => NativeBindings.SF_Actor_IsOverEncumbered(self.Address);

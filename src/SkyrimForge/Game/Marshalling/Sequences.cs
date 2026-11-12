@@ -22,6 +22,9 @@ internal static class Sequences
         return [.. buffer.Take(total).Select(selector)];
     }
 
+    // Nullable, so a generated selector's null branch converts without naming the type.
+    internal static KeyValuePair<TKey, TValue>? Pair<TKey, TValue>(TKey key, TValue value) => new(key, value);
+
     internal static IReadOnlyList<string> ReadStrings(Copy<nint> copy)
     {
         nint[] buffer = Gather(copy, out int total);

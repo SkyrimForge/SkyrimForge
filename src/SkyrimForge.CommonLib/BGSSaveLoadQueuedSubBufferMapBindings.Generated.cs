@@ -10,6 +10,6 @@ public static class BGSSaveLoadQueuedSubBufferMapBindings
 {
     extension(BGSSaveLoadQueuedSubBufferMap self)
     {
-        public IReadOnlyList<KeyValuePair<Form, BGSLoadGameSubBuffer>> GetMaps(int index) => Sequences.Read((ref Entry_Form_BGSLoadGameSubBuffer first, int capacity) => NativeBindings.SF_BGSSaveLoadQueuedSubBufferMap_Maps(self.Address, index, ref first, capacity), entry => Form.OrNull(entry.Key) is { } k && BGSLoadGameSubBuffer.OrNull(entry.Value) is { } v ? new KeyValuePair<Form, BGSLoadGameSubBuffer>(k, v) : (KeyValuePair<Form, BGSLoadGameSubBuffer>?)null);
+        public IReadOnlyList<KeyValuePair<Form, BGSLoadGameSubBuffer>> GetMaps(int index) => Sequences.Read((ref Entry_Form_BGSLoadGameSubBuffer first, int capacity) => NativeBindings.SF_BGSSaveLoadQueuedSubBufferMap_Maps(self.Address, index, ref first, capacity), entry => Form.OrNull(entry.Key) is { } k && BGSLoadGameSubBuffer.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null);
     }
 }

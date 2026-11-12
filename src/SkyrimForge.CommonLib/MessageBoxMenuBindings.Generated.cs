@@ -16,7 +16,7 @@ public static class MessageBoxMenuBindings
     extension(MessageBoxMenu)
     {
         public static MessageBoxData? GetCurrentMessageBoxData() => MessageBoxData.OrNull(NativeBindings.SF_MessageBoxMenu_GetCurrentMessageBoxData());
-        /// <summary>Crashes on Skyrim SE and VR, where CommonLib supplies no address. Works on Skyrim AE. Test CurrentGameEdition.Value before using it.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/SeAndVrAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.SeAndVrAddressMissing, DiagnosticId = "SF0002")]
         public static MessageBoxMenu? GetCurrentMessageBoxMenu() => MessageBoxMenu.OrNull(NativeBindings.SF_MessageBoxMenu_GetCurrentMessageBoxMenu());
         public static IReadOnlyList<MessageBoxData> GetQueue() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_MessageBoxMenu_GetQueue(ref first, capacity), MessageBoxData.OrNull);
@@ -24,10 +24,7 @@ public static class MessageBoxMenuBindings
         public static uint GetQueueSize() => NativeBindings.SF_MessageBoxMenu_GetQueueSize();
         public static void QueueMessage(MessageBoxData data) => NativeBindings.SF_MessageBoxMenu_QueueMessage(data.Address);
         public static void RemoveMessageFromQueue(MessageBoxData data) => NativeBindings.SF_MessageBoxMenu_RemoveMessageFromQueue(data.Address);
-        /// <summary>
-        /// Crashes on Skyrim VR, whose address library omits the Special Edition identifier of the data CommonLib reads. Works on Skyrim SE and AE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrDataAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.VrDataAddressMissing, DiagnosticId = "SF0002")]
         public static void SelectOption(int buttonIndex) => NativeBindings.SF_MessageBoxMenu_SelectOption(buttonIndex);
     }

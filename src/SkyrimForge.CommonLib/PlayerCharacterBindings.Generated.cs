@@ -28,7 +28,7 @@ public static class PlayerCharacterBindings
         public Actor? GetActorDoingPlayerCommand() => Actor.OrNull(NativeBindings.SF_PlayerCharacter_GetActorDoingPlayerCommand(self.Address));
         public float GetArmorValue(InventoryEntryData form) => NativeBindings.SF_PlayerCharacter_GetArmorValue(self.Address, form.Address);
         public float GetDamage(InventoryEntryData form) => NativeBindings.SF_PlayerCharacter_GetDamage(self.Address, form.Address);
-        /// <summary>Crashes on Skyrim SE and VR, where CommonLib supplies no address. Works on Skyrim AE. Test CurrentGameEdition.Value before using it.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/SeAndVrAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.SeAndVrAddressMissing, DiagnosticId = "SF0002")]
         public float GetEquippedWeaponsDamage() => NativeBindings.SF_PlayerCharacter_GetEquippedWeaponsDamage(self.Address);
         public ObjectReference? GetGrabbedRef(VRControls.VR_DEVICE device = VRControls.VR_DEVICE.kLeftController) => ObjectReference.OrNull(NativeBindings.SF_PlayerCharacter_GetGrabbedRef(self.Address, (uint)device < (uint)VRControls.VR_DEVICE.kTotal ? device : throw new System.ArgumentOutOfRangeException(nameof(device), device, "Must be less than VRControls.VR_DEVICE.kTotal.")));
@@ -36,7 +36,7 @@ public static class PlayerCharacterBindings
         public uint GetNonViolentCrimeGoldValue(Faction faction) => NativeBindings.SF_PlayerCharacter_GetNonViolentCrimeGoldValue(self.Address, faction.Address);
         public uint GetNumTints(uint tintType) => NativeBindings.SF_PlayerCharacter_GetNumTints(self.Address, tintType);
         public IReadOnlyList<TESQuestStageItem> GetQuestLog() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_PlayerCharacter_GetQuestLog(self.Address, ref first, capacity), TESQuestStageItem.OrNull);
-        public IReadOnlyList<KeyValuePair<Quest, TESQuestTarget>> GetQuestTargets() => Sequences.Read((ref Entry_Quest_TESQuestTarget first, int capacity) => NativeBindings.SF_PlayerCharacter_GetQuestTargets(self.Address, ref first, capacity), entry => Quest.OrNull(entry.Key) is { } k && TESQuestTarget.OrNull(entry.Value) is { } v ? new KeyValuePair<Quest, TESQuestTarget>(k, v) : (KeyValuePair<Quest, TESQuestTarget>?)null);
+        public IReadOnlyList<KeyValuePair<Quest, TESQuestTarget>> GetQuestTargets() => Sequences.Read((ref Entry_Quest_TESQuestTarget first, int capacity) => NativeBindings.SF_PlayerCharacter_GetQuestTargets(self.Address, ref first, capacity), entry => Quest.OrNull(entry.Key) is { } k && TESQuestTarget.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null);
         public BSSpinLock? GetQuestTargetsLock() => BSSpinLock.OrNull(NativeBindings.SF_PlayerCharacter_GetQuestTargetsLock(self.Address));
         public TintMask? GetTintMask(uint tintType, uint index) => TintMask.OrNull(NativeBindings.SF_PlayerCharacter_GetTintMask(self.Address, tintType, index));
         public PlayerCharacter.VR_INFO_RUNTIME_DATA? GetVRInfoRuntimeData() => PlayerCharacter.VR_INFO_RUNTIME_DATA.OrNull(NativeBindings.SF_PlayerCharacter_GetVRInfoRuntimeData(self.Address));

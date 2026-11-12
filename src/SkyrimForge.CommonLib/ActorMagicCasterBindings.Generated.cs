@@ -21,10 +21,7 @@ public static class ActorMagicCasterBindings
         public BSLight? Light => BSLight.OrNull(NativeBindings.SF_ActorMagicCaster_Light_Get(self.Address));
         public BGSLoadGameSubBuffer LoadGameSubBuffer => BGSLoadGameSubBuffer.FromAddress(NativeBindings.SF_ActorMagicCaster_LoadGameSubBuffer_Get(self.Address));
         public NiNode? MagicNode { get => NiNode.OrNull(NativeBindings.SF_ActorMagicCaster_MagicNode_Get(self.Address)); set => NativeBindings.SF_ActorMagicCaster_MagicNode_Set(self.Address, value?.Address ?? 0); }
-        /// <summary>
-        /// Calls a different virtual function on Skyrim VR, due to a fault in CommonLib, so its effect is undefined there. Works on Skyrim SE and AE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/CrossVrEntryOnVr/*"/>
         [System.Obsolete(HazardWarnings.CrossVrEntryOnVr, DiagnosticId = "SF0002")]
         public void Update(float delta) => NativeBindings.SF_ActorMagicCaster_Update(self.Address, delta);
         public ReferenceEffectController? WeaponEnchantmentController { get => ReferenceEffectController.OrNull(NativeBindings.SF_ActorMagicCaster_WeaponEnchantmentController_Get(self.Address)); set => NativeBindings.SF_ActorMagicCaster_WeaponEnchantmentController_Set(self.Address, value?.Address ?? 0); }

@@ -38,7 +38,7 @@ namespace
 }
 
 // A leaf function that allocates no stack has no exception directory entry. A split function has an entry for each part.
-extern "C" __declspec(dllexport) bool SF_Code_FunctionBounds(std::uintptr_t address, std::uintptr_t* begin, std::uintptr_t* end)
+SF_EXPORT bool SF_Code_FunctionBounds(std::uintptr_t address, std::uintptr_t* begin, std::uintptr_t* end)
 {
 	DWORD64 imageBase = 0;
 	const RUNTIME_FUNCTION* function = RtlLookupFunctionEntry(address, &imageBase, nullptr);
@@ -52,7 +52,7 @@ extern "C" __declspec(dllexport) bool SF_Code_FunctionBounds(std::uintptr_t addr
 }
 
 // False if an instruction spans address or a byte sequence does not decode. Nothing at or past address is read.
-extern "C" __declspec(dllexport) bool SF_Code_IsInstructionStart(std::uintptr_t begin, std::uintptr_t address)
+SF_EXPORT bool SF_Code_IsInstructionStart(std::uintptr_t begin, std::uintptr_t address)
 {
 	if (begin > address)
 	{

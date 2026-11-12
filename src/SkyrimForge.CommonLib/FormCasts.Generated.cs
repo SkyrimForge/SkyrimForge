@@ -670,108 +670,108 @@ public static class FormCasts
 
     extension(ActorValueInfo self)
     {
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
     }
 
     extension(Potion self)
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSEquipType AsBGSEquipType() => BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSEquipType as a base of this object.");
-        public BGSMessageIcon AsBGSMessageIcon() => BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMessageIcon as a base of this object.");
-        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPickupPutdownSounds as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSEquipType AsBGSEquipType() => BindingUtility.RequireBase(BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)));
+        public BGSMessageIcon AsBGSMessageIcon() => BindingUtility.RequireBase(BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)));
+        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BindingUtility.RequireBase(BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 
     extension(BGSAddonNode self)
     {
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
     }
 
     extension(Apparatus self)
     {
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESQualityForm AsTESQualityForm() => TESQualityForm.OrNull(NativeBindings.SF_Cast_TESQualityForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESQualityForm as a base of this object.");
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESQualityForm AsTESQualityForm() => BindingUtility.RequireBase(TESQualityForm.OrNull(NativeBindings.SF_Cast_TESQualityForm(self.Address)));
     }
 
     extension(Art self)
     {
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
     }
 
     extension(BGSBodyPartData self)
     {
-        public BGSPreloadable AsBGSPreloadable() => BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPreloadable as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public BGSPreloadable AsBGSPreloadable() => BindingUtility.RequireBase(BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(BGSCameraShot self)
     {
-        public TESImageSpaceModifiableForm AsTESImageSpaceModifiableForm() => TESImageSpaceModifiableForm.OrNull(NativeBindings.SF_Cast_TESImageSpaceModifiableForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESImageSpaceModifiableForm as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public TESImageSpaceModifiableForm AsTESImageSpaceModifiableForm() => BindingUtility.RequireBase(TESImageSpaceModifiableForm.OrNull(NativeBindings.SF_Cast_TESImageSpaceModifiableForm(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(BGSCollisionLayer self)
     {
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
     }
 
     extension(ColorForm self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(BGSDebris self)
     {
-        public BGSPreloadable AsBGSPreloadable() => BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPreloadable as a base of this object.");
+        public BGSPreloadable AsBGSPreloadable() => BindingUtility.RequireBase(BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)));
     }
 
     extension(BGSExplosion self)
     {
-        public BGSPreloadable AsBGSPreloadable() => BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPreloadable as a base of this object.");
-        public TESEnchantableForm AsTESEnchantableForm() => TESEnchantableForm.OrNull(NativeBindings.SF_Cast_TESEnchantableForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESEnchantableForm as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESImageSpaceModifiableForm AsTESImageSpaceModifiableForm() => TESImageSpaceModifiableForm.OrNull(NativeBindings.SF_Cast_TESImageSpaceModifiableForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESImageSpaceModifiableForm as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public BGSPreloadable AsBGSPreloadable() => BindingUtility.RequireBase(BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)));
+        public TESEnchantableForm AsTESEnchantableForm() => BindingUtility.RequireBase(TESEnchantableForm.OrNull(NativeBindings.SF_Cast_TESEnchantableForm(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESImageSpaceModifiableForm AsTESImageSpaceModifiableForm() => BindingUtility.RequireBase(TESImageSpaceModifiableForm.OrNull(NativeBindings.SF_Cast_TESImageSpaceModifiableForm(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(BGSHazard self)
     {
-        public BGSPreloadable AsBGSPreloadable() => BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPreloadable as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESImageSpaceModifiableForm AsTESImageSpaceModifiableForm() => TESImageSpaceModifiableForm.OrNull(NativeBindings.SF_Cast_TESImageSpaceModifiableForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESImageSpaceModifiableForm as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public BGSPreloadable AsBGSPreloadable() => BindingUtility.RequireBase(BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESImageSpaceModifiableForm AsTESImageSpaceModifiableForm() => BindingUtility.RequireBase(TESImageSpaceModifiableForm.OrNull(NativeBindings.SF_Cast_TESImageSpaceModifiableForm(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(HeadPart self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
     }
 
     extension(BGSIdleMarker self)
     {
-        public BGSIdleCollection AsBGSIdleCollection() => BGSIdleCollection.OrNull(NativeBindings.SF_Cast_BGSIdleCollection(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSIdleCollection as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public BGSIdleCollection AsBGSIdleCollection() => BindingUtility.RequireBase(BGSIdleCollection.OrNull(NativeBindings.SF_Cast_BGSIdleCollection(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(BGSImpactData self)
     {
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(ImpactDataSet self)
     {
-        public BGSPreloadable AsBGSPreloadable() => BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPreloadable as a base of this object.");
+        public BGSPreloadable AsBGSPreloadable() => BindingUtility.RequireBase(BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)));
     }
 
     extension(Keyword self)
@@ -782,93 +782,93 @@ public static class FormCasts
 
     extension(Location self)
     {
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(BGSMaterialObject self)
     {
-        public BSMaterialObject AsBSMaterialObject() => BSMaterialObject.OrNull(NativeBindings.SF_Cast_BSMaterialObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSMaterialObject as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public BSMaterialObject AsBSMaterialObject() => BindingUtility.RequireBase(BSMaterialObject.OrNull(NativeBindings.SF_Cast_BSMaterialObject(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(BGSMenuIcon self)
     {
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
     }
 
     extension(Message self)
     {
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(BGSMusicTrackFormWrapper self)
     {
-        public BSIMusicTrack AsBSIMusicTrack() => BSIMusicTrack.OrNull(NativeBindings.SF_Cast_BSIMusicTrack(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSIMusicTrack as a base of this object.");
+        public BSIMusicTrack AsBSIMusicTrack() => BindingUtility.RequireBase(BSIMusicTrack.OrNull(NativeBindings.SF_Cast_BSIMusicTrack(self.Address)));
     }
 
     extension(MusicType self)
     {
-        public BSIMusicType AsBSIMusicType() => BSIMusicType.OrNull(NativeBindings.SF_Cast_BSIMusicType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSIMusicType as a base of this object.");
+        public BSIMusicType AsBSIMusicType() => BindingUtility.RequireBase(BSIMusicType.OrNull(NativeBindings.SF_Cast_BSIMusicType(self.Address)));
     }
 
     extension(BGSNote self)
     {
-        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPickupPutdownSounds as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
+        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BindingUtility.RequireBase(BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
     }
 
     extension(Perk self)
     {
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
     }
 
     extension(BGSProjectile self)
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSPreloadable AsBGSPreloadable() => BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPreloadable as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSPreloadable AsBGSPreloadable() => BindingUtility.RequireBase(BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(BGSRagdoll self)
     {
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(BGSReverbParameters self)
     {
-        public BSIReverbType AsBSIReverbType() => BSIReverbType.OrNull(NativeBindings.SF_Cast_BSIReverbType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSIReverbType as a base of this object.");
+        public BSIReverbType AsBSIReverbType() => BindingUtility.RequireBase(BSIReverbType.OrNull(NativeBindings.SF_Cast_BSIReverbType(self.Address)));
     }
 
     extension(SoundCategory self)
     {
-        public BSISoundCategory AsBSISoundCategory() => BSISoundCategory.OrNull(NativeBindings.SF_Cast_BSISoundCategory(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSISoundCategory as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public BSISoundCategory AsBSISoundCategory() => BindingUtility.RequireBase(BSISoundCategory.OrNull(NativeBindings.SF_Cast_BSISoundCategory(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(SoundDescriptor self)
     {
-        public BSISoundDescriptor AsBSISoundDescriptor() => BSISoundDescriptor.OrNull(NativeBindings.SF_Cast_BSISoundDescriptor(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSISoundDescriptor as a base of this object.");
+        public BSISoundDescriptor AsBSISoundDescriptor() => BindingUtility.RequireBase(BSISoundDescriptor.OrNull(NativeBindings.SF_Cast_BSISoundDescriptor(self.Address)));
     }
 
     extension(BGSSoundOutput self)
     {
-        public BSISoundOutputModel AsBSISoundOutputModel() => BSISoundOutputModel.OrNull(NativeBindings.SF_Cast_BSISoundOutputModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSISoundOutputModel as a base of this object.");
+        public BSISoundOutputModel AsBSISoundOutputModel() => BindingUtility.RequireBase(BSISoundOutputModel.OrNull(NativeBindings.SF_Cast_BSISoundOutputModel(self.Address)));
     }
 
     extension(BGSStaticCollection self)
     {
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
     }
 
     extension(BGSStoryManagerBranchNode self)
@@ -895,8 +895,8 @@ public static class FormCasts
 
     extension(TextureSet self)
     {
-        public BSTextureSet AsBSTextureSet() => BSTextureSet.OrNull(NativeBindings.SF_Cast_BSTextureSet(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSTextureSet as a base of this object.");
-        public NiRefObject AsNiRefObject() => NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list NiRefObject as a base of this object.");
+        public BSTextureSet AsBSTextureSet() => BindingUtility.RequireBase(BSTextureSet.OrNull(NativeBindings.SF_Cast_BSTextureSet(self.Address)));
+        public NiRefObject AsNiRefObject() => BindingUtility.RequireBase(NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address)));
     }
 
     extension(Character self)
@@ -906,9 +906,9 @@ public static class FormCasts
 
     extension(MagicEffect self)
     {
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public BGSMenuDisplayObject AsBGSMenuDisplayObject() => BGSMenuDisplayObject.OrNull(NativeBindings.SF_Cast_BGSMenuDisplayObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMenuDisplayObject as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public BGSMenuDisplayObject AsBGSMenuDisplayObject() => BindingUtility.RequireBase(BGSMenuDisplayObject.OrNull(NativeBindings.SF_Cast_BGSMenuDisplayObject(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(Explosion self)
@@ -918,15 +918,15 @@ public static class FormCasts
 
     extension(Ingredient self)
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSEquipType AsBGSEquipType() => BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSEquipType as a base of this object.");
-        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPickupPutdownSounds as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
-        public TESValueForm AsTESValueForm() => TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESValueForm as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSEquipType AsBGSEquipType() => BindingUtility.RequireBase(BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)));
+        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BindingUtility.RequireBase(BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
+        public TESValueForm AsTESValueForm() => BindingUtility.RequireBase(TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 
     extension(MagicItem self)
@@ -957,13 +957,13 @@ public static class FormCasts
 
     extension(NavMesh self)
     {
-        public BSNavmesh AsBSNavmesh() => BSNavmesh.OrNull(NativeBindings.SF_Cast_BSNavmesh(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSNavmesh as a base of this object.");
-        public TESChildCell AsTESChildCell() => TESChildCell.OrNull(NativeBindings.SF_Cast_TESChildCell(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESChildCell as a base of this object.");
+        public BSNavmesh AsBSNavmesh() => BindingUtility.RequireBase(BSNavmesh.OrNull(NativeBindings.SF_Cast_BSNavmesh(self.Address)));
+        public TESChildCell AsTESChildCell() => BindingUtility.RequireBase(TESChildCell.OrNull(NativeBindings.SF_Cast_TESChildCell(self.Address)));
     }
 
     extension(NavMeshInfoMap self)
     {
-        public BSNavmeshInfoMap AsBSNavmeshInfoMap() => BSNavmeshInfoMap.OrNull(NativeBindings.SF_Cast_BSNavmeshInfoMap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSNavmeshInfoMap as a base of this object.");
+        public BSNavmeshInfoMap AsBSNavmeshInfoMap() => BindingUtility.RequireBase(BSNavmeshInfoMap.OrNull(NativeBindings.SF_Cast_BSNavmeshInfoMap(self.Address)));
     }
 
     extension(Projectile self)
@@ -979,12 +979,12 @@ public static class FormCasts
 
     extension(Scroll self)
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPickupPutdownSounds as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
-        public TESValueForm AsTESValueForm() => TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESValueForm as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BindingUtility.RequireBase(BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
+        public TESValueForm AsTESValueForm() => BindingUtility.RequireBase(TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 
     extension(Spell self)
@@ -1007,13 +1007,13 @@ public static class FormCasts
 
     extension(Ammo self)
     {
-        public BGSMessageIcon AsBGSMessageIcon() => BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMessageIcon as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
-        public TESValueForm AsTESValueForm() => TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESValueForm as a base of this object.");
+        public BGSMessageIcon AsBGSMessageIcon() => BindingUtility.RequireBase(BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
+        public TESValueForm AsTESValueForm() => BindingUtility.RequireBase(TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)));
     }
 
     extension(TESBoundAnimObject self)
@@ -1140,26 +1140,26 @@ public static class FormCasts
 
     extension(Class self)
     {
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
     }
 
     extension(TESEyes self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
     }
 
     extension(Faction self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESReactionForm AsTESReactionForm() => TESReactionForm.OrNull(NativeBindings.SF_Cast_TESReactionForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESReactionForm as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESReactionForm AsTESReactionForm() => BindingUtility.RequireBase(TESReactionForm.OrNull(NativeBindings.SF_Cast_TESReactionForm(self.Address)));
     }
 
     extension(Flora self)
     {
-        public TESProduceForm AsTESProduceForm() => TESProduceForm.OrNull(NativeBindings.SF_Cast_TESProduceForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESProduceForm as a base of this object.");
+        public TESProduceForm AsTESProduceForm() => BindingUtility.RequireBase(TESProduceForm.OrNull(NativeBindings.SF_Cast_TESProduceForm(self.Address)));
     }
 
     extension(Form self)
@@ -1363,30 +1363,30 @@ public static class FormCasts
 
     extension(TESGrass self)
     {
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     extension(LeveledActor self)
     {
-        public TESLeveledList AsTESLeveledList() => TESLeveledList.OrNull(NativeBindings.SF_Cast_TESLeveledList(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESLeveledList as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public TESLeveledList AsTESLeveledList() => BindingUtility.RequireBase(TESLeveledList.OrNull(NativeBindings.SF_Cast_TESLeveledList(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
     }
 
     extension(LeveledItem self)
     {
-        public TESLeveledList AsTESLeveledList() => TESLeveledList.OrNull(NativeBindings.SF_Cast_TESLeveledList(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESLeveledList as a base of this object.");
+        public TESLeveledList AsTESLeveledList() => BindingUtility.RequireBase(TESLeveledList.OrNull(NativeBindings.SF_Cast_TESLeveledList(self.Address)));
     }
 
     extension(LeveledSpell self)
     {
-        public TESLeveledList AsTESLeveledList() => TESLeveledList.OrNull(NativeBindings.SF_Cast_TESLeveledList(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESLeveledList as a base of this object.");
+        public TESLeveledList AsTESLeveledList() => BindingUtility.RequireBase(TESLeveledList.OrNull(NativeBindings.SF_Cast_TESLeveledList(self.Address)));
     }
 
     extension(ActorBase self)
     {
-        public BGSOverridePackCollection AsBGSOverridePackCollection() => BGSOverridePackCollection.OrNull(NativeBindings.SF_Cast_BGSOverridePackCollection(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSOverridePackCollection as a base of this object.");
-        public TESRaceForm AsTESRaceForm() => TESRaceForm.OrNull(NativeBindings.SF_Cast_TESRaceForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESRaceForm as a base of this object.");
+        public BGSOverridePackCollection AsBGSOverridePackCollection() => BindingUtility.RequireBase(BGSOverridePackCollection.OrNull(NativeBindings.SF_Cast_BGSOverridePackCollection(self.Address)));
+        public TESRaceForm AsTESRaceForm() => BindingUtility.RequireBase(TESRaceForm.OrNull(NativeBindings.SF_Cast_TESRaceForm(self.Address)));
     }
 
     extension(TESObject self)
@@ -1485,91 +1485,91 @@ public static class FormCasts
 
     extension(TESObjectANIO self)
     {
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
     }
 
     extension(ArmorAddon self)
     {
-        public BGSBipedObjectForm AsBGSBipedObjectForm() => BGSBipedObjectForm.OrNull(NativeBindings.SF_Cast_BGSBipedObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSBipedObjectForm as a base of this object.");
-        public TESRaceForm AsTESRaceForm() => TESRaceForm.OrNull(NativeBindings.SF_Cast_TESRaceForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESRaceForm as a base of this object.");
+        public BGSBipedObjectForm AsBGSBipedObjectForm() => BindingUtility.RequireBase(BGSBipedObjectForm.OrNull(NativeBindings.SF_Cast_BGSBipedObjectForm(self.Address)));
+        public TESRaceForm AsTESRaceForm() => BindingUtility.RequireBase(TESRaceForm.OrNull(NativeBindings.SF_Cast_TESRaceForm(self.Address)));
     }
 
     extension(Armor self)
     {
-        public BGSBipedObjectForm AsBGSBipedObjectForm() => BGSBipedObjectForm.OrNull(NativeBindings.SF_Cast_BGSBipedObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSBipedObjectForm as a base of this object.");
-        public BGSBlockBashData AsBGSBlockBashData() => BGSBlockBashData.OrNull(NativeBindings.SF_Cast_BGSBlockBashData(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSBlockBashData as a base of this object.");
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSEquipType AsBGSEquipType() => BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSEquipType as a base of this object.");
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPickupPutdownSounds as a base of this object.");
-        public TESBipedModelForm AsTESBipedModelForm() => TESBipedModelForm.OrNull(NativeBindings.SF_Cast_TESBipedModelForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESBipedModelForm as a base of this object.");
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESEnchantableForm AsTESEnchantableForm() => TESEnchantableForm.OrNull(NativeBindings.SF_Cast_TESEnchantableForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESEnchantableForm as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESRaceForm AsTESRaceForm() => TESRaceForm.OrNull(NativeBindings.SF_Cast_TESRaceForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESRaceForm as a base of this object.");
-        public TESValueForm AsTESValueForm() => TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESValueForm as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public BGSBipedObjectForm AsBGSBipedObjectForm() => BindingUtility.RequireBase(BGSBipedObjectForm.OrNull(NativeBindings.SF_Cast_BGSBipedObjectForm(self.Address)));
+        public BGSBlockBashData AsBGSBlockBashData() => BindingUtility.RequireBase(BGSBlockBashData.OrNull(NativeBindings.SF_Cast_BGSBlockBashData(self.Address)));
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSEquipType AsBGSEquipType() => BindingUtility.RequireBase(BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)));
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BindingUtility.RequireBase(BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)));
+        public TESBipedModelForm AsTESBipedModelForm() => BindingUtility.RequireBase(TESBipedModelForm.OrNull(NativeBindings.SF_Cast_TESBipedModelForm(self.Address)));
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESEnchantableForm AsTESEnchantableForm() => BindingUtility.RequireBase(TESEnchantableForm.OrNull(NativeBindings.SF_Cast_TESEnchantableForm(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESRaceForm AsTESRaceForm() => BindingUtility.RequireBase(TESRaceForm.OrNull(NativeBindings.SF_Cast_TESRaceForm(self.Address)));
+        public TESValueForm AsTESValueForm() => BindingUtility.RequireBase(TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 
     extension(Book self)
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public BGSMessageIcon AsBGSMessageIcon() => BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMessageIcon as a base of this object.");
-        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPickupPutdownSounds as a base of this object.");
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
-        public TESValueForm AsTESValueForm() => TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESValueForm as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public BGSMessageIcon AsBGSMessageIcon() => BindingUtility.RequireBase(BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)));
+        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BindingUtility.RequireBase(BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)));
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
+        public TESValueForm AsTESValueForm() => BindingUtility.RequireBase(TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 
     extension(Cell self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(Container self)
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSOpenCloseForm AsBGSOpenCloseForm() => BGSOpenCloseForm.OrNull(NativeBindings.SF_Cast_BGSOpenCloseForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSOpenCloseForm as a base of this object.");
-        public TESContainer AsTESContainer() => TESContainer.OrNull(NativeBindings.SF_Cast_TESContainer(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESContainer as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSOpenCloseForm AsBGSOpenCloseForm() => BindingUtility.RequireBase(BGSOpenCloseForm.OrNull(NativeBindings.SF_Cast_BGSOpenCloseForm(self.Address)));
+        public TESContainer AsTESContainer() => BindingUtility.RequireBase(TESContainer.OrNull(NativeBindings.SF_Cast_TESContainer(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 
     extension(Door self)
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSOpenCloseForm AsBGSOpenCloseForm() => BGSOpenCloseForm.OrNull(NativeBindings.SF_Cast_BGSOpenCloseForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSOpenCloseForm as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSOpenCloseForm AsBGSOpenCloseForm() => BindingUtility.RequireBase(BGSOpenCloseForm.OrNull(NativeBindings.SF_Cast_BGSOpenCloseForm(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
     }
 
     extension(TESObjectLAND self)
     {
-        public TESChildCell AsTESChildCell() => TESChildCell.OrNull(NativeBindings.SF_Cast_TESChildCell(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESChildCell as a base of this object.");
+        public TESChildCell AsTESChildCell() => BindingUtility.RequireBase(TESChildCell.OrNull(NativeBindings.SF_Cast_TESChildCell(self.Address)));
     }
 
     extension(Light self)
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSEquipType AsBGSEquipType() => BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSEquipType as a base of this object.");
-        public BGSMessageIcon AsBGSMessageIcon() => BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMessageIcon as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
-        public TESValueForm AsTESValueForm() => TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESValueForm as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSEquipType AsBGSEquipType() => BindingUtility.RequireBase(BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)));
+        public BGSMessageIcon AsBGSMessageIcon() => BindingUtility.RequireBase(BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
+        public TESValueForm AsTESValueForm() => BindingUtility.RequireBase(TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 
     extension(MiscObject self)
@@ -1602,36 +1602,36 @@ public static class FormCasts
         public BGSDestructibleObjectForm? AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address));
         public BGSMovableStatic? AsBGSMovableStatic() => BGSMovableStatic.OrNull(NativeBindings.SF_Cast_BGSMovableStatic(self.Address));
         public TESFullName? AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address));
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
     }
 
     extension(TreeObject self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESProduceForm AsTESProduceForm() => TESProduceForm.OrNull(NativeBindings.SF_Cast_TESProduceForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESProduceForm as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESProduceForm AsTESProduceForm() => BindingUtility.RequireBase(TESProduceForm.OrNull(NativeBindings.SF_Cast_TESProduceForm(self.Address)));
     }
 
     extension(Weapon self)
     {
-        public BGSBlockBashData AsBGSBlockBashData() => BGSBlockBashData.OrNull(NativeBindings.SF_Cast_BGSBlockBashData(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSBlockBashData as a base of this object.");
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSEquipType AsBGSEquipType() => BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSEquipType as a base of this object.");
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public BGSMessageIcon AsBGSMessageIcon() => BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMessageIcon as a base of this object.");
-        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPickupPutdownSounds as a base of this object.");
-        public BGSPreloadable AsBGSPreloadable() => BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPreloadable as a base of this object.");
-        public TESAttackDamageForm AsTESAttackDamageForm() => TESAttackDamageForm.OrNull(NativeBindings.SF_Cast_TESAttackDamageForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESAttackDamageForm as a base of this object.");
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESEnchantableForm AsTESEnchantableForm() => TESEnchantableForm.OrNull(NativeBindings.SF_Cast_TESEnchantableForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESEnchantableForm as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
-        public TESValueForm AsTESValueForm() => TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESValueForm as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public BGSBlockBashData AsBGSBlockBashData() => BindingUtility.RequireBase(BGSBlockBashData.OrNull(NativeBindings.SF_Cast_BGSBlockBashData(self.Address)));
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSEquipType AsBGSEquipType() => BindingUtility.RequireBase(BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)));
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public BGSMessageIcon AsBGSMessageIcon() => BindingUtility.RequireBase(BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)));
+        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BindingUtility.RequireBase(BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)));
+        public BGSPreloadable AsBGSPreloadable() => BindingUtility.RequireBase(BGSPreloadable.OrNull(NativeBindings.SF_Cast_BGSPreloadable(self.Address)));
+        public TESAttackDamageForm AsTESAttackDamageForm() => BindingUtility.RequireBase(TESAttackDamageForm.OrNull(NativeBindings.SF_Cast_TESAttackDamageForm(self.Address)));
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESEnchantableForm AsTESEnchantableForm() => BindingUtility.RequireBase(TESEnchantableForm.OrNull(NativeBindings.SF_Cast_TESEnchantableForm(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
+        public TESValueForm AsTESValueForm() => BindingUtility.RequireBase(TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 
     extension(Package self)
@@ -1641,48 +1641,48 @@ public static class FormCasts
 
     extension(Quest self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(Race self)
     {
-        public BGSAttackDataForm AsBGSAttackDataForm() => BGSAttackDataForm.OrNull(NativeBindings.SF_Cast_BGSAttackDataForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSAttackDataForm as a base of this object.");
-        public BGSBipedObjectForm AsBGSBipedObjectForm() => BGSBipedObjectForm.OrNull(NativeBindings.SF_Cast_BGSBipedObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSBipedObjectForm as a base of this object.");
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public BGSSkinForm AsBGSSkinForm() => BGSSkinForm.OrNull(NativeBindings.SF_Cast_BGSSkinForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSSkinForm as a base of this object.");
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESSpellList AsTESSpellList() => TESSpellList.OrNull(NativeBindings.SF_Cast_TESSpellList(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESSpellList as a base of this object.");
+        public BGSAttackDataForm AsBGSAttackDataForm() => BindingUtility.RequireBase(BGSAttackDataForm.OrNull(NativeBindings.SF_Cast_BGSAttackDataForm(self.Address)));
+        public BGSBipedObjectForm AsBGSBipedObjectForm() => BindingUtility.RequireBase(BGSBipedObjectForm.OrNull(NativeBindings.SF_Cast_BGSBipedObjectForm(self.Address)));
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public BGSSkinForm AsBGSSkinForm() => BindingUtility.RequireBase(BGSSkinForm.OrNull(NativeBindings.SF_Cast_BGSSkinForm(self.Address)));
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESSpellList AsTESSpellList() => BindingUtility.RequireBase(TESSpellList.OrNull(NativeBindings.SF_Cast_TESSpellList(self.Address)));
     }
 
     extension(Shout self)
     {
-        public BGSEquipType AsBGSEquipType() => BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSEquipType as a base of this object.");
-        public BGSMenuDisplayObject AsBGSMenuDisplayObject() => BGSMenuDisplayObject.OrNull(NativeBindings.SF_Cast_BGSMenuDisplayObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMenuDisplayObject as a base of this object.");
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public BGSEquipType AsBGSEquipType() => BindingUtility.RequireBase(BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)));
+        public BGSMenuDisplayObject AsBGSMenuDisplayObject() => BindingUtility.RequireBase(BGSMenuDisplayObject.OrNull(NativeBindings.SF_Cast_BGSMenuDisplayObject(self.Address)));
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(Topic self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(TESWaterForm self)
     {
-        public TESAttackDamageForm AsTESAttackDamageForm() => TESAttackDamageForm.OrNull(NativeBindings.SF_Cast_TESAttackDamageForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESAttackDamageForm as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public TESAttackDamageForm AsTESAttackDamageForm() => BindingUtility.RequireBase(TESAttackDamageForm.OrNull(NativeBindings.SF_Cast_TESAttackDamageForm(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(WordOfPower self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 
     extension(WorldSpace self)
     {
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
     }
 
     // The cast to a type specified by a type parameter. Each comparison is a constant for a given TTo, so the JIT removes every other cast.
@@ -2024,9 +2024,9 @@ public static class MagicItemCasts
 {
     extension<T>(T self) where T : IMagicItem
     {
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
         public MagicItem AsMagicItem() => MagicItem.FromAddress(self.Address);
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
     }
 }
 
@@ -2062,10 +2062,10 @@ public static class SpellCasts
 {
     extension<T>(T self) where T : ISpell
     {
-        public BGSEquipType AsBGSEquipType() => BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSEquipType as a base of this object.");
-        public BGSMenuDisplayObject AsBGSMenuDisplayObject() => BGSMenuDisplayObject.OrNull(NativeBindings.SF_Cast_BGSMenuDisplayObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMenuDisplayObject as a base of this object.");
+        public BGSEquipType AsBGSEquipType() => BindingUtility.RequireBase(BGSEquipType.OrNull(NativeBindings.SF_Cast_BGSEquipType(self.Address)));
+        public BGSMenuDisplayObject AsBGSMenuDisplayObject() => BindingUtility.RequireBase(BGSMenuDisplayObject.OrNull(NativeBindings.SF_Cast_BGSMenuDisplayObject(self.Address)));
         public Spell AsSpell() => Spell.FromAddress(self.Address);
-        public TESDescription AsTESDescription() => TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESDescription as a base of this object.");
+        public TESDescription AsTESDescription() => BindingUtility.RequireBase(TESDescription.OrNull(NativeBindings.SF_Cast_TESDescription(self.Address)));
     }
 }
 
@@ -2077,17 +2077,17 @@ public static class TESActorBaseCasts
 {
     extension<T>(T self) where T : ITESActorBase
     {
-        public BGSAttackDataForm AsBGSAttackDataForm() => BGSAttackDataForm.OrNull(NativeBindings.SF_Cast_BGSAttackDataForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSAttackDataForm as a base of this object.");
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public BGSPerkRankArray AsBGSPerkRankArray() => BGSPerkRankArray.OrNull(NativeBindings.SF_Cast_BGSPerkRankArray(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPerkRankArray as a base of this object.");
-        public BGSSkinForm AsBGSSkinForm() => BGSSkinForm.OrNull(NativeBindings.SF_Cast_BGSSkinForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSSkinForm as a base of this object.");
-        public TESAIForm AsTESAIForm() => TESAIForm.OrNull(NativeBindings.SF_Cast_TESAIForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESAIForm as a base of this object.");
+        public BGSAttackDataForm AsBGSAttackDataForm() => BindingUtility.RequireBase(BGSAttackDataForm.OrNull(NativeBindings.SF_Cast_BGSAttackDataForm(self.Address)));
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public BGSPerkRankArray AsBGSPerkRankArray() => BindingUtility.RequireBase(BGSPerkRankArray.OrNull(NativeBindings.SF_Cast_BGSPerkRankArray(self.Address)));
+        public BGSSkinForm AsBGSSkinForm() => BindingUtility.RequireBase(BGSSkinForm.OrNull(NativeBindings.SF_Cast_BGSSkinForm(self.Address)));
+        public TESAIForm AsTESAIForm() => BindingUtility.RequireBase(TESAIForm.OrNull(NativeBindings.SF_Cast_TESAIForm(self.Address)));
         public TESActorBase AsTESActorBase() => TESActorBase.FromAddress(self.Address);
-        public TESActorBaseData AsTESActorBaseData() => TESActorBaseData.OrNull(NativeBindings.SF_Cast_TESActorBaseData(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESActorBaseData as a base of this object.");
-        public TESContainer AsTESContainer() => TESContainer.OrNull(NativeBindings.SF_Cast_TESContainer(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESContainer as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESSpellList AsTESSpellList() => TESSpellList.OrNull(NativeBindings.SF_Cast_TESSpellList(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESSpellList as a base of this object.");
+        public TESActorBaseData AsTESActorBaseData() => BindingUtility.RequireBase(TESActorBaseData.OrNull(NativeBindings.SF_Cast_TESActorBaseData(self.Address)));
+        public TESContainer AsTESContainer() => BindingUtility.RequireBase(TESContainer.OrNull(NativeBindings.SF_Cast_TESContainer(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESSpellList AsTESSpellList() => BindingUtility.RequireBase(TESSpellList.OrNull(NativeBindings.SF_Cast_TESSpellList(self.Address)));
     }
 }
 
@@ -2159,12 +2159,12 @@ public static class TESObjectACTICasts
 {
     extension<T>(T self) where T : ITESObjectACTI
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public BGSOpenCloseForm AsBGSOpenCloseForm() => BGSOpenCloseForm.OrNull(NativeBindings.SF_Cast_BGSOpenCloseForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSOpenCloseForm as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public BGSOpenCloseForm AsBGSOpenCloseForm() => BindingUtility.RequireBase(BGSOpenCloseForm.OrNull(NativeBindings.SF_Cast_BGSOpenCloseForm(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
         public TESObjectACTI AsTESObjectACTI() => TESObjectACTI.FromAddress(self.Address);
     }
 }
@@ -2177,18 +2177,18 @@ public static class MiscObjectCasts
 {
     extension<T>(T self) where T : IMiscObject
     {
-        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSDestructibleObjectForm as a base of this object.");
-        public BGSKeywordForm AsBGSKeywordForm() => BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSKeywordForm as a base of this object.");
-        public BGSMessageIcon AsBGSMessageIcon() => BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSMessageIcon as a base of this object.");
-        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BGSPickupPutdownSounds as a base of this object.");
-        public TESFullName AsTESFullName() => TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESFullName as a base of this object.");
-        public TESIcon AsTESIcon() => TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESIcon as a base of this object.");
-        public TESModel AsTESModel() => TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModel as a base of this object.");
-        public TESModelTextureSwap AsTESModelTextureSwap() => TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESModelTextureSwap as a base of this object.");
+        public BGSDestructibleObjectForm AsBGSDestructibleObjectForm() => BindingUtility.RequireBase(BGSDestructibleObjectForm.OrNull(NativeBindings.SF_Cast_BGSDestructibleObjectForm(self.Address)));
+        public BGSKeywordForm AsBGSKeywordForm() => BindingUtility.RequireBase(BGSKeywordForm.OrNull(NativeBindings.SF_Cast_BGSKeywordForm(self.Address)));
+        public BGSMessageIcon AsBGSMessageIcon() => BindingUtility.RequireBase(BGSMessageIcon.OrNull(NativeBindings.SF_Cast_BGSMessageIcon(self.Address)));
+        public BGSPickupPutdownSounds AsBGSPickupPutdownSounds() => BindingUtility.RequireBase(BGSPickupPutdownSounds.OrNull(NativeBindings.SF_Cast_BGSPickupPutdownSounds(self.Address)));
+        public TESFullName AsTESFullName() => BindingUtility.RequireBase(TESFullName.OrNull(NativeBindings.SF_Cast_TESFullName(self.Address)));
+        public TESIcon AsTESIcon() => BindingUtility.RequireBase(TESIcon.OrNull(NativeBindings.SF_Cast_TESIcon(self.Address)));
+        public TESModel AsTESModel() => BindingUtility.RequireBase(TESModel.OrNull(NativeBindings.SF_Cast_TESModel(self.Address)));
+        public TESModelTextureSwap AsTESModelTextureSwap() => BindingUtility.RequireBase(TESModelTextureSwap.OrNull(NativeBindings.SF_Cast_TESModelTextureSwap(self.Address)));
         public MiscObject AsMiscObject() => MiscObject.FromAddress(self.Address);
-        public TESTexture AsTESTexture() => TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESTexture as a base of this object.");
-        public TESValueForm AsTESValueForm() => TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESValueForm as a base of this object.");
-        public TESWeightForm AsTESWeightForm() => TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)) ?? throw new InvalidCastException("The game's type information does not list TESWeightForm as a base of this object.");
+        public TESTexture AsTESTexture() => BindingUtility.RequireBase(TESTexture.OrNull(NativeBindings.SF_Cast_TESTexture(self.Address)));
+        public TESValueForm AsTESValueForm() => BindingUtility.RequireBase(TESValueForm.OrNull(NativeBindings.SF_Cast_TESValueForm(self.Address)));
+        public TESWeightForm AsTESWeightForm() => BindingUtility.RequireBase(TESWeightForm.OrNull(NativeBindings.SF_Cast_TESWeightForm(self.Address)));
     }
 }
 
@@ -2200,9 +2200,9 @@ public static class ObjectReferenceCasts
 {
     extension<T>(T self) where T : IObjectReference
     {
-        public BSHandleRefObject AsBSHandleRefObject() => BSHandleRefObject.OrNull(NativeBindings.SF_Cast_BSHandleRefObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list BSHandleRefObject as a base of this object.");
-        public IAnimationGraphManagerHolder AsIAnimationGraphManagerHolder() => IAnimationGraphManagerHolder.OrNull(NativeBindings.SF_Cast_IAnimationGraphManagerHolder(self.Address)) ?? throw new InvalidCastException("The game's type information does not list IAnimationGraphManagerHolder as a base of this object.");
-        public NiRefObject AsNiRefObject() => NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address)) ?? throw new InvalidCastException("The game's type information does not list NiRefObject as a base of this object.");
+        public BSHandleRefObject AsBSHandleRefObject() => BindingUtility.RequireBase(BSHandleRefObject.OrNull(NativeBindings.SF_Cast_BSHandleRefObject(self.Address)));
+        public IAnimationGraphManagerHolder AsIAnimationGraphManagerHolder() => BindingUtility.RequireBase(IAnimationGraphManagerHolder.OrNull(NativeBindings.SF_Cast_IAnimationGraphManagerHolder(self.Address)));
+        public NiRefObject AsNiRefObject() => BindingUtility.RequireBase(NiRefObject.OrNull(NativeBindings.SF_Cast_NiRefObject(self.Address)));
         public ObjectReference AsObjectReference() => ObjectReference.FromAddress(self.Address);
     }
 }

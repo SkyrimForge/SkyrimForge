@@ -14,7 +14,7 @@ public static class ExteriorCellLoaderBindings
         public void Delete() => NativeBindings.SF_ExteriorCellLoader_Delete(self.Address);
         public BSReadWriteLock Lock => BSReadWriteLock.FromAddress(NativeBindings.SF_ExteriorCellLoader_Lock_Get(self.Address));
         public void QueueCellLoad(WorldSpace space, short x, short y, bool unk) => NativeBindings.SF_ExteriorCellLoader_QueueCellLoad(self.Address, space.Address, x, y, unk);
-        public ReadableGameList<KeyValuePair<uint, CellLoaderTask>> QueuedCellMap => new(self.Address, static address => Sequences.Read((ref Entry_uint_CellLoaderTask first, int capacity) => NativeBindings.SF_ExteriorCellLoader_QueuedCellMap(address, ref first, capacity), entry => CellLoaderTask.OrNull(entry.Value) is { } v ? new KeyValuePair<uint, CellLoaderTask>(entry.Key, v) : (KeyValuePair<uint, CellLoaderTask>?)null), static address => GameListUtility.Count<Entry_uint_CellLoaderTask>(address, NativeBindings.SF_ExteriorCellLoader_QueuedCellMap));
+        public ReadableGameList<KeyValuePair<uint, CellLoaderTask>> QueuedCellMap => new(self.Address, static address => Sequences.Read((ref Entry_uint_CellLoaderTask first, int capacity) => NativeBindings.SF_ExteriorCellLoader_QueuedCellMap(address, ref first, capacity), entry => CellLoaderTask.OrNull(entry.Value) is { } v ? Sequences.Pair(entry.Key, v) : null), static address => GameListUtility.Count<Entry_uint_CellLoaderTask>(address, NativeBindings.SF_ExteriorCellLoader_QueuedCellMap));
     }
 
     extension(ExteriorCellLoader)

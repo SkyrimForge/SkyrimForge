@@ -22,4 +22,52 @@
     It returns the view itself if the receiver's type makes it certain. Otherwise it returns null unless the object is that type.
     </remarks>
   </cast>
+  <AeAddressMissing>
+    <summary>
+    Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
+    Test CurrentGameEdition.Value before using it.
+    </summary>
+  </AeAddressMissing>
+  <AeBlockElsewhere>
+    <summary>
+    Reads the Skyrim AE layout, which Skyrim SE and VR do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim AE.
+    Test CurrentGameEdition.Value before using it.
+    </summary>
+  </AeBlockElsewhere>
+  <BookMenuVrArgument>
+    <summary>Crashes on Skyrim VR, where the game reads an argument CommonLib does not pass. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.</summary>
+  </BookMenuVrArgument>
+  <CrossVrEntryEveryEdition>
+    <summary>Calls a different virtual function, due to a fault in CommonLib, so its effect is undefined.</summary>
+  </CrossVrEntryEveryEdition>
+  <CrossVrEntryOnVr>
+    <summary>
+    Calls a different virtual function on Skyrim VR, due to a fault in CommonLib, so its effect is undefined there. Works on Skyrim SE and AE.
+    Test CurrentGameEdition.Value before using it.
+    </summary>
+  </CrossVrEntryOnVr>
+  <SeAndAeBlockElsewhere>
+    <summary>
+    Reads the Skyrim SE and AE layout, which Skyrim VR does not store at this address, so anything read or written through it there addresses other data. Works on Skyrim SE and AE.
+    Test CurrentGameEdition.Value before using it.
+    </summary>
+  </SeAndAeBlockElsewhere>
+  <SeAndVrAddressMissing>
+    <summary>Crashes on Skyrim SE and VR, where CommonLib supplies no address. Works on Skyrim AE. Test CurrentGameEdition.Value before using it.</summary>
+  </SeAndVrAddressMissing>
+  <VrBlockElsewhere>
+    <summary>
+    Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR.
+    Test CurrentGameEdition.Value before using it.
+    </summary>
+  </VrBlockElsewhere>
+  <VrDataAddressMissing>
+    <summary>
+    Crashes on Skyrim VR, whose address library omits the Special Edition identifier of the data CommonLib reads. Works on Skyrim SE and AE.
+    Test CurrentGameEdition.Value before using it.
+    </summary>
+  </VrDataAddressMissing>
+  <VrOnlyEvent>
+    <summary>Does nothing on Skyrim SE and AE, where CommonLib adds the event on Skyrim VR alone. Works on Skyrim VR. Test CurrentGameEdition.Value before using it.</summary>
+  </VrOnlyEvent>
 </docs>

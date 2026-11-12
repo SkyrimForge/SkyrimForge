@@ -9,10 +9,7 @@ public static class StatsMenuBindings
 {
     extension(StatsMenu self)
     {
-        /// <summary>
-        /// Reads the Skyrim SE and AE layout, which Skyrim VR does not store at this address, so anything read or written through it there addresses other data.
-        /// Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
         public StatsMenu.RUNTIME_DATA RuntimeData => StatsMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_StatsMenu_GetRuntimeData(self.Address));
     }

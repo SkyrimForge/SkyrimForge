@@ -12,7 +12,7 @@ public static class BGSSaveLoadManager__SaveEntryBindings
     extension(BGSSaveLoadManager.SaveEntry self)
     {
         public uint AutoSaveCount { get => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaveCount_Get(self.Address); set => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaveCount_Set(self.Address, value); }
-        public ReadableGameList<KeyValuePair<uint, string>> AutoSaves => new(self.Address, static address => Sequences.Read((ref Entry_uint_string first, int capacity) => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaves(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Value) is { } v ? new KeyValuePair<uint, string>(entry.Key, v) : (KeyValuePair<uint, string>?)null), static address => GameListUtility.Count<Entry_uint_string>(address, NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaves));
+        public ReadableGameList<KeyValuePair<uint, string>> AutoSaves => new(self.Address, static address => Sequences.Read((ref Entry_uint_string first, int capacity) => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaves(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Value) is { } v ? Sequences.Pair(entry.Key, v) : null), static address => GameListUtility.Count<Entry_uint_string>(address, NativeBindings.SF_BGSSaveLoadManager__SaveEntry_AutoSaves));
         public uint CharacterID { get => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_CharacterID_Get(self.Address); set => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_CharacterID_Set(self.Address, value); }
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSSaveLoadManager__SaveEntry_Delete(self.Address);

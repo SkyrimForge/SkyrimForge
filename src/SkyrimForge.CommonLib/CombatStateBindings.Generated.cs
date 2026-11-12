@@ -12,16 +12,10 @@ public static class CombatStateBindings
         public AITimeStamp ActiveCombatantLastSeenTime => AITimeStamp.FromAddress(NativeBindings.SF_CombatState_ActiveCombatantLastSeenTime_Get(self.Address));
         public AITimer AttackDialogueTimer => AITimer.FromAddress(NativeBindings.SF_CombatState_AttackDialogueTimer_Get(self.Address));
         public AITimer BleedOutDialogueTimer => AITimer.FromAddress(NativeBindings.SF_CombatState_BleedOutDialogueTimer_Get(self.Address));
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CheckShouldFlee() => NativeBindings.SF_CombatState_CheckShouldFlee(self.Address);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CheckShouldHide() => NativeBindings.SF_CombatState_CheckShouldHide(self.Address);
         public RemoveOnlyGameList<CombatThreat> CombatThreats => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_CombatState_CombatThreats(address, ref first, capacity), CombatThreat.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_CombatState_CombatThreats), static address => NativeBindings.SF_CombatState_CombatThreats_Clear(address), static (address, index) => NativeBindings.SF_CombatState_CombatThreats_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_CombatState_CombatThreats(address, ref first, capacity), CombatThreat.OrNull) };
@@ -32,10 +26,7 @@ public static class CombatStateBindings
         public bool IsDetected { get => NativeBindings.SF_CombatState_IsDetected_Get(self.Address); set => NativeBindings.SF_CombatState_IsDetected_Set(self.Address, value); }
         public bool IsFleeing { get => NativeBindings.SF_CombatState_IsFleeing_Get(self.Address); set => NativeBindings.SF_CombatState_IsFleeing_Set(self.Address, value); }
         public AITimeStamp LastAttackTimeStamp => AITimeStamp.FromAddress(NativeBindings.SF_CombatState_LastAttackTimeStamp_Get(self.Address));
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool QTargetLost() => NativeBindings.SF_CombatState_QTargetLost(self.Address);
         public AITimer StrengthUpdateTimer => AITimer.FromAddress(NativeBindings.SF_CombatState_StrengthUpdateTimer_Get(self.Address));

@@ -10,10 +10,7 @@ public static class CombatBehaviorThreadBindings
     extension(CombatBehaviorThread self)
     {
         public void Abort() => NativeBindings.SF_CombatBehaviorThread_Abort(self.Address);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public void AddChildThread(CombatBehaviorThread thread) => NativeBindings.SF_CombatBehaviorThread_AddChildThread(self.Address, thread.Address);
         public bool CheckParent(CombatBehaviorThread parent) => NativeBindings.SF_CombatBehaviorThread_CheckParent(self.Address, parent.Address);

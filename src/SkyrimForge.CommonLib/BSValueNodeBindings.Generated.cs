@@ -9,7 +9,7 @@ public static class BSValueNodeBindings
 {
     extension(BSValueNode self)
     {
-        /// <summary>Calls a different virtual function, due to a fault in CommonLib, so its effect is undefined.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/CrossVrEntryEveryEdition/*"/>
         [System.Obsolete(HazardWarnings.CrossVrEntryEveryEdition, DiagnosticId = "SF0001")]
         public bool ParseNameForValue() => NativeBindings.SF_BSValueNode_ParseNameForValue(self.Address);
         public BSValueNode.VALUE_NODE_RUNTIME_DATA ValueNodeRuntimeData => BSValueNode.VALUE_NODE_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSValueNode_GetValueNodeRuntimeData(self.Address));

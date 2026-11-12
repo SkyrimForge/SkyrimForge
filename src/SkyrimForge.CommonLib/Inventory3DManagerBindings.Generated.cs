@@ -24,10 +24,7 @@ public static class Inventory3DManagerBindings
         public ObjectReference? TempRef { get => ObjectReference.OrNull(NativeBindings.SF_Inventory3DManager_TempRef_Get(self.Address)); set => NativeBindings.SF_Inventory3DManager_TempRef_Set(self.Address, value?.Address ?? 0); }
         public bool ToggleItemZoom(VRControls.VR_DEVICE device = VRControls.VR_DEVICE.kTotal) => NativeBindings.SF_Inventory3DManager_ToggleItemZoom(self.Address, device);
         public void UnloadInventoryItem() => NativeBindings.SF_Inventory3DManager_UnloadInventoryItem(self.Address);
-        /// <summary>
-        /// Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/VrBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]
         public Inventory3DManager.VR_RUNTIME_DATA VRRuntimeData => Inventory3DManager.VR_RUNTIME_DATA.FromAddress(NativeBindings.SF_Inventory3DManager_GetVRRuntimeData(self.Address));
     }

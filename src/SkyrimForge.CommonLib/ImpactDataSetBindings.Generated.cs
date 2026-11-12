@@ -10,6 +10,6 @@ public static class ImpactDataSetBindings
 {
     extension(ImpactDataSet self)
     {
-        public ReadableGameList<KeyValuePair<BGSMaterialType, BGSImpactData>> ImpactMap => new(self.Address, static address => Sequences.Read((ref Entry_BGSMaterialType_BGSImpactData first, int capacity) => NativeBindings.SF_BGSImpactDataSet_ImpactMap(address, ref first, capacity), entry => BGSMaterialType.OrNull(entry.Key) is { } k && BGSImpactData.OrNull(entry.Value) is { } v ? new KeyValuePair<BGSMaterialType, BGSImpactData>(k, v) : (KeyValuePair<BGSMaterialType, BGSImpactData>?)null), static address => GameListUtility.Count<Entry_BGSMaterialType_BGSImpactData>(address, NativeBindings.SF_BGSImpactDataSet_ImpactMap));
+        public ReadableGameList<KeyValuePair<BGSMaterialType, BGSImpactData>> ImpactMap => new(self.Address, static address => Sequences.Read((ref Entry_BGSMaterialType_BGSImpactData first, int capacity) => NativeBindings.SF_BGSImpactDataSet_ImpactMap(address, ref first, capacity), entry => BGSMaterialType.OrNull(entry.Key) is { } k && BGSImpactData.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null), static address => GameListUtility.Count<Entry_BGSMaterialType_BGSImpactData>(address, NativeBindings.SF_BGSImpactDataSet_ImpactMap));
     }
 }

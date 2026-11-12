@@ -57,10 +57,7 @@ public static class ObjectReferenceBindings
         public float GetAngleZ() => NativeBindings.SF_TESObjectREFR_GetAngleZ(self.Address);
         public BSAnimNoteReceiver? GetAnimNoteReceiver() => BSAnimNoteReceiver.OrNull(NativeBindings.SF_TESObjectREFR_GetAnimNoteReceiver(self.Address));
         public bool GetAnimationGraphManagerImpl(out BSAnimationGraphManager? @out) => BindingUtility.WriteBack(NativeBindings.SF_TESObjectREFR_GetAnimationGraphManagerImpl(self.Address, out nint @outAddress), BSAnimationGraphManager.OrNull(@outAddress), out @out);
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public float GetAnimationMaxDuration() => NativeBindings.SF_TESObjectREFR_GetAnimationMaxDuration(self.Address);
         public float GetBaseHeight() => NativeBindings.SF_TESObjectREFR_GetBaseHeight(self.Address);
@@ -79,7 +76,7 @@ public static class ObjectReferenceBindings
         public BGSDecalGroup? GetDecalGroup() => BGSDecalGroup.OrNull(NativeBindings.SF_TESObjectREFR_GetDecalGroup(self.Address));
         public string? GetDisplayFullName() => Marshal.PtrToStringUTF8(NativeBindings.SF_TESObjectREFR_GetDisplayFullName(self.Address));
         public float GetDistance<TObjectReference>(TObjectReference other, bool disabledRefs = false, bool ignoreWorldspace = false) where TObjectReference : IObjectReference => NativeBindings.SF_TESObjectREFR_GetDistance(self.Address, other.Address, disabledRefs, ignoreWorldspace);
-        public IReadOnlyList<KeyValuePair<TESBoundObject, (int First, ObjectReference Second)>> GetDroppedInventory() => Sequences.Read((ref Entry_TESBoundObject_int_ObjectReference first, int capacity) => NativeBindings.SF_TESObjectREFR_GetDroppedInventory(self.Address, ref first, capacity), entry => TESBoundObject.OrNull(entry.Key) is { } k && ObjectReference.OrNull(entry.Second) is { } s ? new KeyValuePair<TESBoundObject, (int First, ObjectReference Second)>(k, (entry.Value, s)) : (KeyValuePair<TESBoundObject, (int First, ObjectReference Second)>?)null);
+        public IReadOnlyList<KeyValuePair<TESBoundObject, (int First, ObjectReference Second)>> GetDroppedInventory() => Sequences.Read((ref Entry_TESBoundObject_int_ObjectReference first, int capacity) => NativeBindings.SF_TESObjectREFR_GetDroppedInventory(self.Address, ref first, capacity), entry => TESBoundObject.OrNull(entry.Key) is { } k && ObjectReference.OrNull(entry.Second) is { } s ? Sequences.Pair(k, (entry.Value, s)) : null);
         public Location? GetEditorLocation() => Location.OrNull(NativeBindings.SF_TESObjectREFR_GetEditorLocation(self.Address));
         public bool GetEditorLocation(out NiPoint3 outPos, out NiPoint3 outRot, out Form? outWorldOrCell, Cell fallback) => BindingUtility.WriteBack(NativeBindings.SF_TESObjectREFR_GetEditorLocation_2(self.Address, out outPos, out outRot, out nint outWorldOrCellAddress, fallback.Address), Form.OrNull(outWorldOrCellAddress), out outWorldOrCell);
         public Enchantment? GetEnchantment() => Enchantment.OrNull(NativeBindings.SF_TESObjectREFR_GetEnchantment(self.Address));
@@ -99,10 +96,10 @@ public static class ObjectReferenceBindings
         /// Call <c>Dispose()</c> on the returned list or declare it with a <c>using</c> statement.
         /// An undisposed list remains allocated for the rest of the session.
         /// </remarks>
-        public DisposableGameList<KeyValuePair<TESBoundObject, (int First, InventoryEntryData Second)>> GetInventory() => new(NativeBindings.SF_TESObjectREFR_GetInventory(self.Address), static snapshot => Sequences.Read((ref Entry_TESBoundObject_int_InventoryEntryData first, int capacity) => NativeBindings.SF_Snapshot_Read_Entry_TESBoundObject_int_InventoryEntryData(snapshot, ref first, capacity), entry => TESBoundObject.OrNull(entry.Key) is { } k && InventoryEntryData.OrNull(entry.Second) is { } s ? new KeyValuePair<TESBoundObject, (int First, InventoryEntryData Second)>(k, (entry.Value, s)) : (KeyValuePair<TESBoundObject, (int First, InventoryEntryData Second)>?)null), NativeBindings.SF_Snapshot_Release);
+        public DisposableGameList<KeyValuePair<TESBoundObject, (int First, InventoryEntryData Second)>> GetInventory() => new(NativeBindings.SF_TESObjectREFR_GetInventory(self.Address), static snapshot => Sequences.Read((ref Entry_TESBoundObject_int_InventoryEntryData first, int capacity) => NativeBindings.SF_Snapshot_Read_Entry_TESBoundObject_int_InventoryEntryData(snapshot, ref first, capacity), entry => TESBoundObject.OrNull(entry.Key) is { } k && InventoryEntryData.OrNull(entry.Second) is { } s ? Sequences.Pair(k, (entry.Value, s)) : null), NativeBindings.SF_Snapshot_Release);
         public InventoryChanges? GetInventoryChanges(bool noInit = false) => InventoryChanges.OrNull(NativeBindings.SF_TESObjectREFR_GetInventoryChanges(self.Address, noInit));
         public int GetInventoryCount(bool noInit = false) => NativeBindings.SF_TESObjectREFR_GetInventoryCount(self.Address, noInit);
-        public IReadOnlyList<KeyValuePair<TESBoundObject, int>> GetInventoryCounts() => Sequences.Read((ref Entry_TESBoundObject_int first, int capacity) => NativeBindings.SF_TESObjectREFR_GetInventoryCounts(self.Address, ref first, capacity), entry => TESBoundObject.OrNull(entry.Key) is { } k ? new KeyValuePair<TESBoundObject, int>(k, entry.Value) : (KeyValuePair<TESBoundObject, int>?)null);
+        public IReadOnlyList<KeyValuePair<TESBoundObject, int>> GetInventoryCounts() => Sequences.Read((ref Entry_TESBoundObject_int first, int capacity) => NativeBindings.SF_TESObjectREFR_GetInventoryCounts(self.Address, ref first, capacity), entry => TESBoundObject.OrNull(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null);
         public InventoryEntryData? GetInventoryItemAt(int index, bool isViewingContainer = false) => InventoryEntryData.OrNull(NativeBindings.SF_TESObjectREFR_GetInventoryItemAt(self.Address, index, isViewingContainer));
         public int GetInventoryItemCount(bool isViewingContainer = false, bool playable = true) => NativeBindings.SF_TESObjectREFR_GetInventoryItemCount(self.Address, isViewingContainer, playable);
         public void GetLinearVelocity(out NiPoint3 velocity) => NativeBindings.SF_TESObjectREFR_GetLinearVelocity(self.Address, out velocity);

@@ -13,7 +13,7 @@ public static class FactionBindings
         public bool CanBeOwner() => NativeBindings.SF_TESFaction_CanBeOwner(self.Address);
         public bool CanPayCrimeGold() => NativeBindings.SF_TESFaction_CanPayCrimeGold(self.Address);
         public FACTION_CRIME_DATA CrimeData => FACTION_CRIME_DATA.FromAddress(NativeBindings.SF_TESFaction_CrimeData_Get(self.Address));
-        public ReadableGameList<KeyValuePair<ActorBase, uint>> CrimeGoldMap => new(self.Address, static address => Sequences.Read((ref Entry_ActorBase_uint first, int capacity) => NativeBindings.SF_TESFaction_CrimeGoldMap(address, ref first, capacity), entry => ActorBase.OrNull(entry.Key) is { } k ? new KeyValuePair<ActorBase, uint>(k, entry.Value) : (KeyValuePair<ActorBase, uint>?)null), static address => GameListUtility.Count<Entry_ActorBase_uint>(address, NativeBindings.SF_TESFaction_CrimeGoldMap));
+        public ReadableGameList<KeyValuePair<ActorBase, uint>> CrimeGoldMap => new(self.Address, static address => Sequences.Read((ref Entry_ActorBase_uint first, int capacity) => NativeBindings.SF_TESFaction_CrimeGoldMap(address, ref first, capacity), entry => ActorBase.OrNull(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null), static address => GameListUtility.Count<Entry_ActorBase_uint>(address, NativeBindings.SF_TESFaction_CrimeGoldMap));
         public FACTION_DATA Data => FACTION_DATA.FromAddress(NativeBindings.SF_TESFaction_Data_Get(self.Address));
         public int GetCrimeGold() => NativeBindings.SF_TESFaction_GetCrimeGold(self.Address);
         public int GetCrimeGoldNonViolent() => NativeBindings.SF_TESFaction_GetCrimeGoldNonViolent(self.Address);

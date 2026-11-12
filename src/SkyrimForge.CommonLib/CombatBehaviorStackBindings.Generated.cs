@@ -11,10 +11,7 @@ public static class CombatBehaviorStackBindings
     {
         public nint Buffer => NativeBindings.SF_CombatBehaviorStack_Buffer_Get(self.Address);
         public uint BufferSize { get => NativeBindings.SF_CombatBehaviorStack_BufferSize_Get(self.Address); set => NativeBindings.SF_CombatBehaviorStack_BufferSize_Set(self.Address, value); }
-        /// <summary>
-        /// Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-        /// Test CurrentGameEdition.Value before using it.
-        /// </summary>
+        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public void CheckBuffer(uint size) => NativeBindings.SF_CombatBehaviorStack_CheckBuffer(self.Address, size);
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>

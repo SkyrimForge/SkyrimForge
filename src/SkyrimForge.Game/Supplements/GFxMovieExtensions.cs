@@ -10,9 +10,11 @@ public static class GFxMovieExtensions
         /// <exception cref="System.ArgumentNullException"><paramref name="pathToVar"/> is <c>null</c>.</exception>
         public bool SetVariable(string pathToVar, bool value, GFxMovie.SetVarType setType = GFxMovie.SetVarType.kSticky)
         {
-            using ScaleformValue booleanValue = ScaleformValue.Create();
-            booleanValue.Value.SetBoolean(value);
-            return movie.SetVariable(pathToVar, booleanValue.Value, setType);
+            using (ScaleformValue booleanValue = ScaleformValue.Create())
+            {
+                booleanValue.Value.SetBoolean(value);
+                return movie.SetVariable(pathToVar, booleanValue.Value, setType);
+            }
         }
     }
 }

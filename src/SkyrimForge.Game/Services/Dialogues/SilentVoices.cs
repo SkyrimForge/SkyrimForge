@@ -48,23 +48,25 @@ internal static class SilentVoices
     {
         const int sampleRate = 8000;
         int dataLength = (int)(sampleRate * duration.TotalSeconds) * 2;
-        using var writer = new BinaryWriter(File.Create(path));
-        // The .fuz header: its tag, version 1, and no lip data.
-        writer.Write("FUZE"u8);
-        writer.Write(1);
-        writer.Write(0);
-        writer.Write("RIFF"u8);
-        writer.Write(36 + dataLength);
-        writer.Write("WAVEfmt "u8);
-        writer.Write(16);
-        writer.Write((short)1);
-        writer.Write((short)1);
-        writer.Write(sampleRate);
-        writer.Write(sampleRate * 2);
-        writer.Write((short)2);
-        writer.Write((short)16);
-        writer.Write("data"u8);
-        writer.Write(dataLength);
-        writer.Write(new byte[dataLength]);
+        using (BinaryWriter writer = new(File.Create(path)))
+        {
+            // The .fuz header: its tag, version 1, and no lip data.
+            writer.Write("FUZE"u8);
+            writer.Write(1);
+            writer.Write(0);
+            writer.Write("RIFF"u8);
+            writer.Write(36 + dataLength);
+            writer.Write("WAVEfmt "u8);
+            writer.Write(16);
+            writer.Write((short)1);
+            writer.Write((short)1);
+            writer.Write(sampleRate);
+            writer.Write(sampleRate * 2);
+            writer.Write((short)2);
+            writer.Write((short)16);
+            writer.Write("data"u8);
+            writer.Write(dataLength);
+            writer.Write(new byte[dataLength]);
+        }
     }
 }

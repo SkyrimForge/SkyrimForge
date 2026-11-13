@@ -70,6 +70,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BGSAction();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BGSActionData();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BGSAddonNode();
 
     [LibraryImport(library)]
@@ -334,6 +337,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BSFaceGenModel();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSFaceGenModelMap__Entry();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSFaceGenNiNode();
 
     [LibraryImport(library)]
@@ -344,6 +350,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSFogProperty();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSGameSound();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSGeometry();
@@ -373,6 +382,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_BSISoundOutputModel__BSIAttenuationCharacteristics();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSImagespaceShader();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSImagespaceShaderISTemporalAA();
 
     [LibraryImport(library)]
@@ -392,6 +404,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSMultiBoundNode();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_BSMultiBoundRoom();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_BSMultiBoundShape();
@@ -601,6 +616,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_ButtonEvent();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CellLoaderTask();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_CellMopp();
 
     [LibraryImport(library)]
@@ -616,7 +634,13 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_CombatAimController();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CombatBehaviorResource();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_CombatBehaviorTreeNode();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_CombatBlackboardKeyBase();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_CombatGroupDetectionListener();
@@ -1264,7 +1288,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_TypeDescriptor_TESRegionData();
 
     [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_TESRegionDataLandscape();
+
+    [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_TESRegionDataManager();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_TESRegionDataMap();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_TESRegionDataSound();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TypeDescriptor_TESRegionDataWeather();
 
     [LibraryImport(library)]
     internal static partial nint SF_TypeDescriptor_TESRegionList();

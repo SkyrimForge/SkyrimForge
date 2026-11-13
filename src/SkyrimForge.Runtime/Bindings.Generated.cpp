@@ -26386,6 +26386,7 @@ SF_EXPORT void* SF_TypeDescriptor_AutoMoveHandler() { return REL::Relocation<voi
 SF_EXPORT void* SF_TypeDescriptor_BGSAcousticSpace() { return REL::Relocation<void*>{ RE::BGSAcousticSpace::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BGSAcousticSpaceListener() { return REL::Relocation<void*>{ RE::BGSAcousticSpaceListener::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BGSAction() { return REL::Relocation<void*>{ RE::BGSAction::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_BGSActionData() { return REL::Relocation<void*>{ RE::BGSActionData::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BGSAddonNode() { return REL::Relocation<void*>{ RE::BGSAddonNode::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BGSArtObject() { return REL::Relocation<void*>{ RE::BGSArtObject::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BGSAssociationType() { return REL::Relocation<void*>{ RE::BGSAssociationType::RTTI }.get(); }
@@ -26474,10 +26475,12 @@ SF_EXPORT void* SF_TypeDescriptor_BSExtraData() { return REL::Relocation<void*>{
 SF_EXPORT void* SF_TypeDescriptor_BSFaceGenAnimationData() { return REL::Relocation<void*>{ RE::BSFaceGenAnimationData::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSFaceGenKeyframeMultiple() { return REL::Relocation<void*>{ RE::BSFaceGenKeyframeMultiple::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSFaceGenModel() { return REL::Relocation<void*>{ RE::BSFaceGenModel::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_BSFaceGenModelMap__Entry() { return REL::Relocation<void*>{ RE::RTTI_BSFaceGenModelMap__Entry }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSFaceGenNiNode() { return REL::Relocation<void*>{ RE::BSFaceGenNiNode::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSFadeNode() { return REL::Relocation<void*>{ RE::BSFadeNode::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSFile() { return REL::Relocation<void*>{ RE::BSFile::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSFogProperty() { return REL::Relocation<void*>{ RE::BSFogProperty::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_BSGameSound() { return REL::Relocation<void*>{ RE::BSGameSound::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSGeometry() { return REL::Relocation<void*>{ RE::BSGeometry::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSGeometryListCullingProcess() { return REL::Relocation<void*>{ RE::BSGeometryListCullingProcess::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSIInputDevice() { return REL::Relocation<void*>{ RE::BSIInputDevice::RTTI }.get(); }
@@ -26487,6 +26490,7 @@ SF_EXPORT void* SF_TypeDescriptor_BSISoundCategory() { return REL::Relocation<vo
 SF_EXPORT void* SF_TypeDescriptor_BSISoundDescriptor__BSIPlaybackCharacteristics() { return REL::Relocation<void*>{ RE::BSISoundDescriptor::BSIPlaybackCharacteristics::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSISoundOutputModel() { return REL::Relocation<void*>{ RE::BSISoundOutputModel::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSISoundOutputModel__BSIAttenuationCharacteristics() { return REL::Relocation<void*>{ RE::BSISoundOutputModel::BSIAttenuationCharacteristics::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_BSImagespaceShader() { return REL::Relocation<void*>{ RE::BSImagespaceShader::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSImagespaceShaderISTemporalAA() { return REL::Relocation<void*>{ RE::BSImagespaceShaderISTemporalAA::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSLeafAnimNode() { return REL::Relocation<void*>{ RE::BSLeafAnimNode::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSLight() { return REL::Relocation<void*>{ RE::BSLight::RTTI }.get(); }
@@ -26494,6 +26498,7 @@ SF_EXPORT void* SF_TypeDescriptor_BSLightingShaderProperty() { return REL::Reloc
 SF_EXPORT void* SF_TypeDescriptor_BSMultiBound() { return REL::Relocation<void*>{ RE::BSMultiBound::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSMultiBoundAABB() { return REL::Relocation<void*>{ RE::BSMultiBoundAABB::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSMultiBoundNode() { return REL::Relocation<void*>{ RE::BSMultiBoundNode::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_BSMultiBoundRoom() { return REL::Relocation<void*>{ RE::BSMultiBoundRoom::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSMultiBoundShape() { return REL::Relocation<void*>{ RE::BSMultiBoundShape::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSMultiIndexTriShape() { return REL::Relocation<void*>{ RE::BSMultiIndexTriShape::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BSMultiStreamInstanceTriShape() { return REL::Relocation<void*>{ RE::BSMultiStreamInstanceTriShape::RTTI }.get(); }
@@ -26563,12 +26568,15 @@ SF_EXPORT void* SF_TypeDescriptor_BSWin32VirtualKeyboardDevice() { return REL::R
 SF_EXPORT void* SF_TypeDescriptor_BSXAudio2DataSrc() { return REL::Relocation<void*>{ RE::BSXAudio2DataSrc::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_BShkbAnimationGraph() { return REL::Relocation<void*>{ RE::BShkbAnimationGraph::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_ButtonEvent() { return REL::Relocation<void*>{ RE::ButtonEvent::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_CellLoaderTask() { return REL::Relocation<void*>{ RE::CellLoaderTask::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CellMopp() { return REL::Relocation<void*>{ RE::CellMopp::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CharEvent() { return REL::Relocation<void*>{ RE::CharEvent::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_ClickHandler() { return REL::Relocation<void*>{ RE::ClickHandler::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_Clouds() { return REL::Relocation<void*>{ RE::Clouds::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CombatAimController() { return REL::Relocation<void*>{ RE::CombatAimController::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_CombatBehaviorResource() { return REL::Relocation<void*>{ RE::RTTI_CombatBehaviorResource }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CombatBehaviorTreeNode() { return REL::Relocation<void*>{ RE::CombatBehaviorTreeNode::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_CombatBlackboardKeyBase() { return REL::Relocation<void*>{ RE::RTTI_CombatBlackboardKeyBase }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CombatGroupDetectionListener() { return REL::Relocation<void*>{ RE::CombatGroupDetectionListener::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CombatInventoryItem() { return REL::Relocation<void*>{ RE::CombatInventoryItem::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_CombatInventoryItemMagic() { return REL::Relocation<void*>{ RE::CombatInventoryItemMagic::RTTI }.get(); }
@@ -26784,7 +26792,11 @@ SF_EXPORT void* SF_TypeDescriptor_TESQuest() { return REL::Relocation<void*>{ RE
 SF_EXPORT void* SF_TypeDescriptor_TESRace() { return REL::Relocation<void*>{ RE::TESRace::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_TESRegion() { return REL::Relocation<void*>{ RE::TESRegion::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_TESRegionData() { return REL::Relocation<void*>{ RE::TESRegionData::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_TESRegionDataLandscape() { return REL::Relocation<void*>{ RE::TESRegionDataLandscape::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_TESRegionDataManager() { return REL::Relocation<void*>{ RE::TESRegionDataManager::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_TESRegionDataMap() { return REL::Relocation<void*>{ RE::TESRegionDataMap::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_TESRegionDataSound() { return REL::Relocation<void*>{ RE::TESRegionDataSound::RTTI }.get(); }
+SF_EXPORT void* SF_TypeDescriptor_TESRegionDataWeather() { return REL::Relocation<void*>{ RE::TESRegionDataWeather::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_TESRegionList() { return REL::Relocation<void*>{ RE::TESRegionList::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_TESShout() { return REL::Relocation<void*>{ RE::TESShout::RTTI }.get(); }
 SF_EXPORT void* SF_TypeDescriptor_TESSoulGem() { return REL::Relocation<void*>{ RE::TESSoulGem::RTTI }.get(); }

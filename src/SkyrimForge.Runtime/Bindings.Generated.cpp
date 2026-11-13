@@ -12598,30 +12598,30 @@ SF_EXPORT void SF_ImageSpaceManager__RUNTIME_DATA_UnderwaterBaseData_Set(RE::Ima
 SF_EXPORT RE::NiAVObject* SF_ImageSpaceManager__RUNTIME_DATA_UnderwaterSplitterGeom_Get(RE::ImageSpaceManager* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData()->underwaterSplitterGeom : self->GetRuntimeData().underwaterSplitterGeom).get(); }
 SF_EXPORT bool SF_ImageSpaceManager__RUNTIME_DATA_UsesLDR_Get(RE::ImageSpaceManager* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData()->usesLDR : self->GetRuntimeData().usesLDR); }
 SF_EXPORT void SF_ImageSpaceManager__RUNTIME_DATA_UsesLDR_Set(RE::ImageSpaceManager* self, bool value) { (REL::Module::IsVR() ? self->GetVRRuntimeData()->usesLDR : self->GetRuntimeData().usesLDR) = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_BlurH_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->blurH; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_BlurH_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->blurH = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_BlurV_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->blurV; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_BlurV_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->blurV = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_CameraZ_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->cameraZ; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_CameraZ_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->cameraZ = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_CompositeFog_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->compositeFog; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_CompositeFog_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->compositeFog = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_CompositeSAO_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->compositeSAO; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_CompositeSAO_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->compositeSAO = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_CompositeSAOFog_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->compositeSAOFog; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_CompositeSAOFog_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->compositeSAOFog = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_BlurH_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->blurH; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_BlurH_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->blurH = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_BlurV_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->blurV; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_BlurV_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->blurV = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_CameraZ_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->cameraZ; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_CameraZ_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->cameraZ = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_CompositeFog_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->compositeFog; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_CompositeFog_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->compositeFog = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_CompositeSAO_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->compositeSAO; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_CompositeSAO_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->compositeSAO = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_CompositeSAOFog_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->compositeSAOFog; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_CompositeSAOFog_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->compositeSAOFog = value; }
 SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_Delete(RE::ImageSpaceManager::SAOEffectParams* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_ImageSpaceManager__SAOEffectParams_EnableSAO_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->enableSAO; }
 SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_EnableSAO_Set(RE::ImageSpaceManager::SAOEffectParams* self, bool value) { self->enableSAO = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_Minify_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->minify; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_Minify_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->minify = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_MinifyContrast_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->minifyContrast; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_MinifyContrast_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->minifyContrast = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_Minify_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->minify; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_Minify_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->minify = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_MinifyContrast_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->minifyContrast; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_MinifyContrast_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->minifyContrast = value; }
 SF_EXPORT RE::ImageSpaceManager::SAOEffectParams* SF_ImageSpaceManager__SAOEffectParams_New() { return SF_NewOnGameHeap<RE::ImageSpaceManager::SAOEffectParams>(); }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_RawAO_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->rawAO; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_RawAO_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->rawAO = value; }
-SF_EXPORT RE::ImageSpaceEffect* SF_ImageSpaceManager__SAOEffectParams_RawAONoTemporal_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->rawAONoTemporal; }
-SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_RawAONoTemporal_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::ImageSpaceEffect* value) { self->rawAONoTemporal = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_RawAO_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->rawAO; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_RawAO_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->rawAO = value; }
+SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_RawAONoTemporal_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->rawAONoTemporal; }
+SF_EXPORT void SF_ImageSpaceManager__SAOEffectParams_RawAONoTemporal_Set(RE::ImageSpaceManager::SAOEffectParams* self, RE::BSImagespaceShader* value) { self->rawAONoTemporal = value; }
 SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_BSImagespaceShaderISTemporalAAUI_Get(RE::ImageSpaceManager::UNK_BSImagespaceShaderISTemporalAA* self) { return self->BSImagespaceShaderISTemporalAA_UI; }
 SF_EXPORT void SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_BSImagespaceShaderISTemporalAAUI_Set(RE::ImageSpaceManager::UNK_BSImagespaceShaderISTemporalAA* self, RE::BSImagespaceShader* value) { self->BSImagespaceShaderISTemporalAA_UI = value; }
 SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_BSImagespaceShaderISTemporalAAWater_Get(RE::ImageSpaceManager::UNK_BSImagespaceShaderISTemporalAA* self) { return self->BSImagespaceShaderISTemporalAA_Water; }

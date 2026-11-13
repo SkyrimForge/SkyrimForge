@@ -1,0 +1,31 @@
+diff --git a/include/RE/I/ImageSpaceManager.h b/include/RE/I/ImageSpaceManager.h
+index 1e695d4..1c825f2 100644
+--- a/include/RE/I/ImageSpaceManager.h
++++ b/include/RE/I/ImageSpaceManager.h
+@@ -381,16 +381,16 @@ namespace RE
+ 		// Display-menu ini defaults, incl. bSAOEnable:Display into enableSAO.
+ 		struct SAOEffectParams
+ 		{
+-			ImageSpaceEffect* blurH;            // 00 - ISSAOBlurH (self)
+-			ImageSpaceEffect* blurV;            // 08 - ISSAOBlurV
+-			ImageSpaceEffect* cameraZ;          // 10 - ISSAOCameraZ
+-			ImageSpaceEffect* compositeSAO;     // 18 - ISSAOCompositeSAO
+-			ImageSpaceEffect* compositeFog;     // 20 - ISSAOCompositeFog
+-			ImageSpaceEffect* compositeSAOFog;  // 28 - ISSAOCompositeSAOFog
+-			ImageSpaceEffect* minify;           // 30 - ISMinify
+-			ImageSpaceEffect* minifyContrast;   // 38 - ISMinifyContrast
+-			ImageSpaceEffect* rawAO;            // 40 - ISSAORawAO
+-			ImageSpaceEffect* rawAONoTemporal;  // 48 - ISSAORawAONoTemporal
++			BSImagespaceShader* blurH;            // 00 - ISSAOBlurH (self)
++			BSImagespaceShader* blurV;            // 08 - ISSAOBlurV
++			BSImagespaceShader* cameraZ;          // 10 - ISSAOCameraZ
++			BSImagespaceShader* compositeSAO;     // 18 - ISSAOCompositeSAO
++			BSImagespaceShader* compositeFog;     // 20 - ISSAOCompositeFog
++			BSImagespaceShader* compositeSAOFog;  // 28 - ISSAOCompositeSAOFog
++			BSImagespaceShader* minify;           // 30 - ISMinify
++			BSImagespaceShader* minifyContrast;   // 38 - ISMinifyContrast
++			BSImagespaceShader* rawAO;            // 40 - ISSAORawAO
++			BSImagespaceShader* rawAONoTemporal;  // 48 - ISSAORawAONoTemporal
+ 			bool              enableSAO;        // 50 - from bSAOEnable:Display (low byte of an 8-byte slot)
+ 			std::uint8_t      pad51[3];         // 51
+ 			std::uint32_t     unk54;            // 54 - always 0 at construction

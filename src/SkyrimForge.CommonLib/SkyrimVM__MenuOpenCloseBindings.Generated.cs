@@ -9,6 +9,8 @@ public static class SkyrimVM__MenuOpenCloseBindings
 {
     extension(SkyrimVM.MenuOpenClose self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_SkyrimVM__MenuOpenClose_Delete(self.Address);
         public ulong Handle { get => NativeBindings.SF_SkyrimVM__MenuOpenClose_Handle_Get(self.Address); set => NativeBindings.SF_SkyrimVM__MenuOpenClose_Handle_Set(self.Address, value); }
         public string MenuName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_SkyrimVM__MenuOpenClose_MenuName_Get(self.Address)); set => NativeBindings.SF_SkyrimVM__MenuOpenClose_MenuName_Set(self.Address, value); }
     }

@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class ExtraMagicLightBindings
 {
+    extension(ExtraMagicLight self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_ExtraMagicLight_Delete(self.Address);
+    }
+
     extension(ExtraMagicLight)
     {
         /// <summary>Allocates RE::ExtraMagicLight on the game's heap.</summary>

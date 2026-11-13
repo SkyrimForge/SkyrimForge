@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSSemaphoreBindings
 {
+    extension(BSSemaphore self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSSemaphore_Delete(self.Address);
+    }
+
     extension(BSSemaphore)
     {
         /// <summary>Allocates RE::BSSemaphore on the game's heap.</summary>

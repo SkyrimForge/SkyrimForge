@@ -10,6 +10,8 @@ public static class BSScript__ObjectTypeInfoBindings
     extension(BSScript.ObjectTypeInfo self)
     {
         public nint Data => NativeBindings.SF_BSScript__ObjectTypeInfo_Data_Get(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSScript__ObjectTypeInfo_Delete(self.Address);
         public string DocString { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__ObjectTypeInfo_DocString_Get(self.Address)); set => NativeBindings.SF_BSScript__ObjectTypeInfo_DocString_Set(self.Address, value); }
         public uint EmptyStateMemberFunctionCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_EmptyStateMemberFunctionCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_EmptyStateMemberFunctionCount_Set(self.Address, value); }
         public BSScript.ObjectTypeInfo.GlobalFuncInfo? GetGlobalFuncIter() => BSScript.ObjectTypeInfo.GlobalFuncInfo.OrNull(NativeBindings.SF_BSScript__ObjectTypeInfo_GetGlobalFuncIter(self.Address));

@@ -9,6 +9,8 @@ public static class SkyrimVM__UpdateDataEventBindings
 {
     extension(SkyrimVM.UpdateDataEvent self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_SkyrimVM__UpdateDataEvent_Delete(self.Address);
         public ulong Handle { get => NativeBindings.SF_SkyrimVM__UpdateDataEvent_Handle_Get(self.Address); set => NativeBindings.SF_SkyrimVM__UpdateDataEvent_Handle_Set(self.Address, value); }
         public uint TimeToSendEvent { get => NativeBindings.SF_SkyrimVM__UpdateDataEvent_TimeToSendEvent_Get(self.Address); set => NativeBindings.SF_SkyrimVM__UpdateDataEvent_TimeToSendEvent_Set(self.Address, value); }
         public uint UpdateTime { get => NativeBindings.SF_SkyrimVM__UpdateDataEvent_UpdateTime_Get(self.Address); set => NativeBindings.SF_SkyrimVM__UpdateDataEvent_UpdateTime_Set(self.Address, value); }

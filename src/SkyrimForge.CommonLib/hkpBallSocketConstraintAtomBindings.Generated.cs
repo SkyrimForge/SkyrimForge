@@ -10,6 +10,8 @@ public static class hkpBallSocketConstraintAtomBindings
     extension(hkpBallSocketConstraintAtom self)
     {
         public byte BodiesToNotify { get => NativeBindings.SF_hkpBallSocketConstraintAtom_BodiesToNotify_Get(self.Address); set => NativeBindings.SF_hkpBallSocketConstraintAtom_BodiesToNotify_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpBallSocketConstraintAtom_Delete(self.Address);
         public float InertiaStabilizationFactor { get => NativeBindings.SF_hkpBallSocketConstraintAtom_InertiaStabilizationFactor_Get(self.Address); set => NativeBindings.SF_hkpBallSocketConstraintAtom_InertiaStabilizationFactor_Set(self.Address, value); }
         public float MaxImpulse { get => NativeBindings.SF_hkpBallSocketConstraintAtom_MaxImpulse_Get(self.Address); set => NativeBindings.SF_hkpBallSocketConstraintAtom_MaxImpulse_Set(self.Address, value); }
         public hkpConstraintAtom.SolvingMethod SolvingMethod { get => NativeBindings.SF_hkpBallSocketConstraintAtom_SolvingMethod_Get(self.Address); set => NativeBindings.SF_hkpBallSocketConstraintAtom_SolvingMethod_Set(self.Address, value); }

@@ -9,6 +9,8 @@ public static class HeapBlockFreeHeadBindings
 {
     extension(HeapBlockFreeHead self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_HeapBlockFreeHead_Delete(self.Address);
         public HeapBlockFreeHead? LeftChild { get => HeapBlockFreeHead.OrNull(NativeBindings.SF_HeapBlockFreeHead_LeftChild_Get(self.Address)); set => NativeBindings.SF_HeapBlockFreeHead_LeftChild_Set(self.Address, value?.Address ?? 0); }
         public ulong ParentPtrAndBlackBit { get => NativeBindings.SF_HeapBlockFreeHead_ParentPtrAndBlackBit_Get(self.Address); set => NativeBindings.SF_HeapBlockFreeHead_ParentPtrAndBlackBit_Set(self.Address, value); }
         public HeapBlockFreeHead? RightChild { get => HeapBlockFreeHead.OrNull(NativeBindings.SF_HeapBlockFreeHead_RightChild_Get(self.Address)); set => NativeBindings.SF_HeapBlockFreeHead_RightChild_Set(self.Address, value?.Address ?? 0); }

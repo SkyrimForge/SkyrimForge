@@ -9,6 +9,8 @@ public static class ScrapHeap__FreeTreeNodeBindings
 {
     extension(ScrapHeap.FreeTreeNode self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_ScrapHeap__FreeTreeNode_Delete(self.Address);
         public ScrapHeap.FreeTreeNode? LeftNode { get => ScrapHeap.FreeTreeNode.OrNull(NativeBindings.SF_ScrapHeap__FreeTreeNode_LeftNode_Get(self.Address)); set => NativeBindings.SF_ScrapHeap__FreeTreeNode_LeftNode_Set(self.Address, value?.Address ?? 0); }
         public ulong ParentAndBlack { get => NativeBindings.SF_ScrapHeap__FreeTreeNode_ParentAndBlack_Get(self.Address); set => NativeBindings.SF_ScrapHeap__FreeTreeNode_ParentAndBlack_Set(self.Address, value); }
         public ScrapHeap.FreeTreeNode? RightNode { get => ScrapHeap.FreeTreeNode.OrNull(NativeBindings.SF_ScrapHeap__FreeTreeNode_RightNode_Get(self.Address)); set => NativeBindings.SF_ScrapHeap__FreeTreeNode_RightNode_Set(self.Address, value?.Address ?? 0); }

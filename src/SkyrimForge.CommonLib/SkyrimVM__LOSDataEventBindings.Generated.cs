@@ -11,6 +11,8 @@ public static class SkyrimVM__LOSDataEventBindings
     {
         public uint AkTargetFormID { get => NativeBindings.SF_SkyrimVM__LOSDataEvent_AkTargetFormID_Get(self.Address); set => NativeBindings.SF_SkyrimVM__LOSDataEvent_AkTargetFormID_Set(self.Address, value); }
         public uint AkViewerFormID { get => NativeBindings.SF_SkyrimVM__LOSDataEvent_AkViewerFormID_Get(self.Address); set => NativeBindings.SF_SkyrimVM__LOSDataEvent_AkViewerFormID_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_SkyrimVM__LOSDataEvent_Delete(self.Address);
         public ulong Handle { get => NativeBindings.SF_SkyrimVM__LOSDataEvent_Handle_Get(self.Address); set => NativeBindings.SF_SkyrimVM__LOSDataEvent_Handle_Set(self.Address, value); }
         public SkyrimVM.LOSDataEvent.PreviousLOS LastLOSCheckResult { get => NativeBindings.SF_SkyrimVM__LOSDataEvent_LastLOSCheckResult_Get(self.Address); set => NativeBindings.SF_SkyrimVM__LOSDataEvent_LastLOSCheckResult_Set(self.Address, value); }
         public SkyrimVM.LOSDataEvent.LOSEventType LosEventType { get => NativeBindings.SF_SkyrimVM__LOSDataEvent_LosEventType_Get(self.Address); set => NativeBindings.SF_SkyrimVM__LOSDataEvent_LosEventType_Set(self.Address, value); }

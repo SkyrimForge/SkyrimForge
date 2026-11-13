@@ -5776,6 +5776,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BGSPackageDataList_NextUID_Set(nint self, sbyte value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BGSPackageDataNameMap_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_BGSPackageDataNameMap_NameMap(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -8740,6 +8743,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSArchiveHeader__ArchiveFlag_Flag_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSArchive_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSArchive_New();
 
     [LibraryImport(library)]
@@ -9793,6 +9799,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSEffectShaderData_BoundDiameter_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSEffectShaderData_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial NiAlphaProperty.AlphaFunction SF_BSEffectShaderData_DestBlend_Get(nint self);
@@ -15674,6 +15683,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSResource__GlobalPaths_RootLocation_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSResource__ID_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_BSResource__ID_Dir_Get(nint self);
 
     [LibraryImport(library)]
@@ -16125,6 +16137,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial BSScript.TypeInfo.RawType SF_BSScript_GetRawTypeFromVMType(uint typeID);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Array_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_BSScript__Array_Entries(nint self, ref nint buffer, int capacity);
@@ -17375,6 +17390,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSScript__ObjectTypeInfo_Data_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSScript__ObjectTypeInfo_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSScript__ObjectTypeInfo_DocString_Get(nint self);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
@@ -17833,6 +17851,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__Stack_Callback_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Stack_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial uint SF_BSScript__Stack_Frames_Get(nint self);
@@ -18411,6 +18432,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSSemaphoreBase_Semaphore_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSemaphore_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSSemaphore_New();
@@ -19693,6 +19717,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSSmallBlockAllocator__MegaBlockPage_Right_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSSmallBlockAllocator__Pool_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSSmallBlockAllocator__Pool_Lock_Get(nint self);
@@ -21799,6 +21826,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BaseTreeData_BranchBoneData_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BaseTreeData_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BaseTreeData_New();
 
     [LibraryImport(library)]
@@ -21825,6 +21855,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial int SF_BipedAnim_BufferedObjects(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BipedAnim_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_BipedAnim_GetShieldObject(nint self);
@@ -29274,12 +29307,6 @@ internal static partial class NativeBindings
     internal static partial void SF_ExtraInfoGeneralTopic_Data_Set(nint self, nint value);
 
     [LibraryImport(library)]
-    internal static partial void SF_ExtraInfoGeneralTopic_Delete(nint self);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_ExtraInfoGeneralTopic_New();
-
-    [LibraryImport(library)]
     internal static partial void SF_ExtraInfoGeneralTopic__Data_Delete(nint self);
 
     [LibraryImport(library)]
@@ -29569,6 +29596,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraLock_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_ExtraMagicLight_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraMagicLight_New();
@@ -30225,12 +30255,6 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_ExtraRoom_Room_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial void SF_ExtraRunOncePacks_Delete(nint self);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_ExtraRunOncePacks_New();
 
     [LibraryImport(library)]
     internal static partial int SF_ExtraRunOncePacks_Packages(nint self, ref nint buffer, int capacity);
@@ -35092,6 +35116,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_Hazard__HAZARD_RUNTIME_DATA_TargetTimer_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_HeapBlockFreeHead_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_HeapBlockFreeHead_LeftChild_Get(nint self);
@@ -43315,6 +43342,9 @@ internal static partial class NativeBindings
     internal static partial void SF_NavMeshInfoMap_UpdateAll_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial void SF_NavMeshInfo_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NavMeshInfo_New();
 
     [LibraryImport(library)]
@@ -43910,6 +43940,9 @@ internal static partial class NativeBindings
     internal static partial void SF_NiColorInterpolator_LastIndex_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_NiColorKey_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial NiColorA SF_NiColorKey_GetColor(nint self);
 
     [LibraryImport(library)]
@@ -44452,6 +44485,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_NiFloatInterpolator_LastIndex_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiFloatKey_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial float SF_NiFloatKey_GetValue(nint self);
@@ -50649,6 +50685,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_Precipitation__OcclusionMapData_Projection_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_PrecomputedNavmeshInfoPathMap_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_PrecomputedNavmeshInfoPathMap_New();
 
     [LibraryImport(library)]
@@ -52417,6 +52456,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_SCRIPT_FUNCTION__Chunk_New();
 
     [LibraryImport(library)]
+    internal static partial void SF_SCRIPT_FUNCTION__IntegerChunk_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_SCRIPT_FUNCTION__IntegerChunk_GetInteger(nint self);
 
     [LibraryImport(library)]
@@ -52469,6 +52511,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_SCRIPT_FUNCTION__ScriptData_Opcode_Set(nint self, ushort value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SCRIPT_FUNCTION__StringChunk_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_SCRIPT_FUNCTION__StringChunk_GetNext(nint self);
@@ -52782,6 +52827,9 @@ internal static partial class NativeBindings
     internal static partial void SF_ScrapHeap__Block_SizeFlags_Set(nint self, ulong value);
 
     [LibraryImport(library)]
+    internal static partial void SF_ScrapHeap__FreeBlock_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ScrapHeap__FreeBlock_Left_Get(nint self);
 
     [LibraryImport(library)]
@@ -52795,6 +52843,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ScrapHeap__FreeBlock_Right_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ScrapHeap__FreeTreeNode_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_ScrapHeap__FreeTreeNode_LeftNode_Get(nint self);
@@ -54062,6 +54113,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_SkyrimVM_GetVRRuntimeData(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_SkyrimVM__InventoryEventFilterLists_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_SkyrimVM__InventoryEventFilterLists_ItemListsForFiltering(nint self, ref uint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -54083,6 +54137,9 @@ internal static partial class NativeBindings
     internal static partial void SF_SkyrimVM__LOSDataEvent_AkViewerFormID_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_SkyrimVM__LOSDataEvent_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial ulong SF_SkyrimVM__LOSDataEvent_Handle_Get(nint self);
 
     [LibraryImport(library)]
@@ -54102,6 +54159,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_SkyrimVM__LOSDataEvent_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_SkyrimVM__MenuOpenClose_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial ulong SF_SkyrimVM__MenuOpenClose_Handle_Get(nint self);
@@ -54162,6 +54222,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_SkyrimVM__RUNTIME_DATA_RegisteredSleepEventsLock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SkyrimVM__UpdateDataEvent_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial ulong SF_SkyrimVM__UpdateDataEvent_Handle_Get(nint self);
@@ -65988,6 +66051,9 @@ internal static partial class NativeBindings
     internal static partial void SF_bhkGroupConstraint_CollisionGroup_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_bhkMeshMaterial_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial MATERIAL_ID SF_bhkMeshMaterial_MaterialID_Get(nint self);
 
     [LibraryImport(library)]
@@ -67070,6 +67136,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkReferencedObject_RemoveReference(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkRotation_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkRotation_New();
@@ -68284,7 +68353,13 @@ internal static partial class NativeBindings
     internal static partial bool SF_hkbEventInfo_isSyncPoint(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkbEventProperty_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkbEventProperty_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbEvent_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkbEvent_New();
@@ -69069,6 +69144,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkbWorldFromModelModeData_PoseMatchingBone2_Set(nint self, short value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkp2dAngConstraintAtom_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial byte SF_hkp2dAngConstraintAtom_FreeRotationAxis_Get(nint self);
 
     [LibraryImport(library)]
@@ -69321,6 +69399,9 @@ internal static partial class NativeBindings
     internal static partial int SF_hkpAllRayHitTempCollector_Hits(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpAngFrictionConstraintAtom_Delete(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkpAngFrictionConstraintAtom_Enabled_Get(nint self);
 
@@ -69355,6 +69436,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpAngLimitConstraintAtom_AngularLimitsTauFactor_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpAngLimitConstraintAtom_Delete(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkpAngLimitConstraintAtom_Enabled_Get(nint self);
 
@@ -69387,6 +69471,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpAngMotorConstraintAtom_CorrespondingAngLimitSolverResultOffset_Set(nint self, short value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpAngMotorConstraintAtom_Delete(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -69436,6 +69523,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpBallSocketConstraintAtom_BodiesToNotify_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpBallSocketConstraintAtom_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial float SF_hkpBallSocketConstraintAtom_InertiaStabilizationFactor_Get(nint self);
@@ -70164,6 +70254,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkpCollidable_BroadPhaseHandle_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpCollidable_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial byte SF_hkpCollidable_ForceCollideOntoPpu_Get(nint self);
 
     [LibraryImport(library)]
@@ -70663,6 +70756,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpConeLimitConstraintAtom_AngularLimitsTauFactor_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpConeLimitConstraintAtom_Delete(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkpConeLimitConstraintAtom_Enabled_Get(nint self);
 
@@ -71014,6 +71110,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpContactPointEvent_Type_Set(nint self, hkpContactPointEvent.Type value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpContactPointProperties_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_hkpContactPointProperties_InternalData_Get(nint self);
 
     [LibraryImport(library)]
@@ -71324,6 +71423,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpLinearCastCollisionInput_Config_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpLinearCastCollisionInput_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_hkpLinearCastCollisionInput_MaxExtraPenetration_Get(nint self);
 
     [LibraryImport(library)]
@@ -71358,6 +71460,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial int SF_hkpLinkedCollidable_CollisionEntries(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpLinkedCollidable_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpLinkedCollidable_New();
@@ -71758,6 +71863,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpProcessCollisionInput_Config_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpProcessCollisionInput_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpProcessCollisionInput_DynamicsInfo_Get(nint self);
 
     [LibraryImport(library)]
@@ -71847,6 +71955,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpRagdollConstraintData__Atoms_TwistLimit_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpRagdollMotorConstraintAtom_Delete(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -71940,6 +72051,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpRootCdPoint_ShapeKeyB_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpSetLocalTransformsConstraintAtom_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpSetLocalTransformsConstraintAtom_New();
 
     [LibraryImport(library)]
@@ -71947,6 +72061,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpSetLocalTransformsConstraintAtom_TransformB_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpSetupStabilizationAtom_Delete(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -72095,6 +72212,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpShapeRayCastOutput_ChangeLevel(nint self, int delta);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpShapeRayCastOutput_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpShapeRayCastOutput_New();
@@ -72665,6 +72785,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpTwistLimitConstraintAtom_AngularLimitsTauFactor_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpTwistLimitConstraintAtom_Delete(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_hkpTwistLimitConstraintAtom_Enabled_Get(nint self);
 
@@ -72700,6 +72823,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpTypedBroadPhaseHandle_CollisionFilterInfo_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpTypedBroadPhaseHandle_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpTypedBroadPhaseHandle_New();
@@ -73205,6 +73331,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpWorldRayCastInput_To_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldRayCastOutput_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpWorldRayCastOutput_New();

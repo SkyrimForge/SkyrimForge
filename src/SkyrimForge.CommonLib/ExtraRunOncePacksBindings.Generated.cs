@@ -9,15 +9,6 @@ public static class ExtraRunOncePacksBindings
 {
     extension(ExtraRunOncePacks self)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
-        public void Delete() => NativeBindings.SF_ExtraRunOncePacks_Delete(self.Address);
         public ReadableGameList<RunOncePackage> Packages => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraRunOncePacks_Packages(address, ref first, capacity), RunOncePackage.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ExtraRunOncePacks_Packages)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ExtraRunOncePacks_Packages(address, ref first, capacity), RunOncePackage.OrNull) };
-    }
-
-    extension(ExtraRunOncePacks)
-    {
-        /// <summary>Allocates RE::ExtraRunOncePacks on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
-        public static ExtraRunOncePacks New() => ExtraRunOncePacks.FromAddress(NativeBindings.SF_ExtraRunOncePacks_New());
     }
 }

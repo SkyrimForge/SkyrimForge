@@ -10,6 +10,8 @@ public static class BSScript__StackBindings
     extension(BSScript.Stack self)
     {
         public BSScript.IStackCallbackFunctor? Callback => BSScript.IStackCallbackFunctor.OrNull(NativeBindings.SF_BSScript__Stack_Callback_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSScript__Stack_Delete(self.Address);
         public uint Frames { get => NativeBindings.SF_BSScript__Stack_Frames_Get(self.Address); set => NativeBindings.SF_BSScript__Stack_Frames_Set(self.Address, value); }
         public BSScript.Stack.FreezeState GetFreezeState() => (BSScript.Stack.FreezeState)NativeBindings.SF_BSScript__Stack_FreezeState_Get(self.Address);
         public void SetFreezeState(BSScript.Stack.FreezeState value) => NativeBindings.SF_BSScript__Stack_FreezeState_Set(self.Address, (uint)value);

@@ -10,6 +10,8 @@ public static class hkpTwistLimitConstraintAtomBindings
     extension(hkpTwistLimitConstraintAtom self)
     {
         public float AngularLimitsTauFactor { get => NativeBindings.SF_hkpTwistLimitConstraintAtom_AngularLimitsTauFactor_Get(self.Address); set => NativeBindings.SF_hkpTwistLimitConstraintAtom_AngularLimitsTauFactor_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpTwistLimitConstraintAtom_Delete(self.Address);
         public bool Enabled { get => NativeBindings.SF_hkpTwistLimitConstraintAtom_Enabled_Get(self.Address); set => NativeBindings.SF_hkpTwistLimitConstraintAtom_Enabled_Set(self.Address, value); }
         public float MaxAngle { get => NativeBindings.SF_hkpTwistLimitConstraintAtom_MaxAngle_Get(self.Address); set => NativeBindings.SF_hkpTwistLimitConstraintAtom_MaxAngle_Set(self.Address, value); }
         public float MinAngle { get => NativeBindings.SF_hkpTwistLimitConstraintAtom_MinAngle_Get(self.Address); set => NativeBindings.SF_hkpTwistLimitConstraintAtom_MinAngle_Set(self.Address, value); }

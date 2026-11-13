@@ -10,6 +10,8 @@ public static class hkpLinkedCollidableBindings
     extension(hkpLinkedCollidable self)
     {
         public ReadableGameList<hkpLinkedCollidable.CollisionEntry> CollisionEntries => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkpLinkedCollidable_CollisionEntries(address, ref first, capacity), hkpLinkedCollidable.CollisionEntry.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkpLinkedCollidable_CollisionEntries)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkpLinkedCollidable_CollisionEntries(address, ref first, capacity), hkpLinkedCollidable.CollisionEntry.OrNull) };
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpLinkedCollidable_Delete(self.Address);
     }
 
     extension(hkpLinkedCollidable)

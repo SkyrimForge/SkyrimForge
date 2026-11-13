@@ -9,6 +9,8 @@ public static class BGSPackageDataNameMapBindings
 {
     extension(BGSPackageDataNameMap self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BGSPackageDataNameMap_Delete(self.Address);
         public GameList<BGSPackageDataNameMap.NameMapData> NameMap => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSPackageDataNameMap_NameMap(address, ref first, capacity), BGSPackageDataNameMap.NameMapData.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSPackageDataNameMap_NameMap), static (address, value) => NativeBindings.SF_BGSPackageDataNameMap_NameMap_PushBack(address, value.Address), static address => NativeBindings.SF_BGSPackageDataNameMap_NameMap_Clear(address), static (address, index) => NativeBindings.SF_BGSPackageDataNameMap_NameMap_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSPackageDataNameMap_NameMap(address, ref first, capacity), BGSPackageDataNameMap.NameMapData.OrNull) };
     }
 

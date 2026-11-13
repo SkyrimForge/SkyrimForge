@@ -11,6 +11,8 @@ public static class hkpConeLimitConstraintAtomBindings
     {
         public hkpConeLimitConstraintAtom.MeasurementMode AngleMeasurementMode { get => NativeBindings.SF_hkpConeLimitConstraintAtom_AngleMeasurementMode_Get(self.Address); set => NativeBindings.SF_hkpConeLimitConstraintAtom_AngleMeasurementMode_Set(self.Address, value); }
         public float AngularLimitsTauFactor { get => NativeBindings.SF_hkpConeLimitConstraintAtom_AngularLimitsTauFactor_Get(self.Address); set => NativeBindings.SF_hkpConeLimitConstraintAtom_AngularLimitsTauFactor_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpConeLimitConstraintAtom_Delete(self.Address);
         public bool Enabled { get => NativeBindings.SF_hkpConeLimitConstraintAtom_Enabled_Get(self.Address); set => NativeBindings.SF_hkpConeLimitConstraintAtom_Enabled_Set(self.Address, value); }
         public float MaxAngle { get => NativeBindings.SF_hkpConeLimitConstraintAtom_MaxAngle_Get(self.Address); set => NativeBindings.SF_hkpConeLimitConstraintAtom_MaxAngle_Set(self.Address, value); }
         public byte MemOffsetToAngleOffset { get => NativeBindings.SF_hkpConeLimitConstraintAtom_MemOffsetToAngleOffset_Get(self.Address); set => NativeBindings.SF_hkpConeLimitConstraintAtom_MemOffsetToAngleOffset_Set(self.Address, value); }

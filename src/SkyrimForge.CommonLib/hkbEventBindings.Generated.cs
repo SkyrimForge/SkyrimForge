@@ -9,6 +9,8 @@ public static class hkbEventBindings
 {
     extension(hkbEvent self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkbEvent_Delete(self.Address);
         public hkbNode? Sender { get => hkbNode.OrNull(NativeBindings.SF_hkbEvent_Sender_Get(self.Address)); set => NativeBindings.SF_hkbEvent_Sender_Set(self.Address, value?.Address ?? 0); }
     }
 

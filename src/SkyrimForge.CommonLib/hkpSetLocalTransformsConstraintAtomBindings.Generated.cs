@@ -9,6 +9,8 @@ public static class hkpSetLocalTransformsConstraintAtomBindings
 {
     extension(hkpSetLocalTransformsConstraintAtom self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpSetLocalTransformsConstraintAtom_Delete(self.Address);
         public hkTransform TransformA => hkTransform.FromAddress(NativeBindings.SF_hkpSetLocalTransformsConstraintAtom_TransformA_Get(self.Address));
         public hkTransform TransformB => hkTransform.FromAddress(NativeBindings.SF_hkpSetLocalTransformsConstraintAtom_TransformB_Get(self.Address));
     }

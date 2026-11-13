@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkbEventPropertyBindings
 {
+    extension(hkbEventProperty self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkbEventProperty_Delete(self.Address);
+    }
+
     extension(hkbEventProperty)
     {
         /// <summary>Allocates RE::hkbEventProperty on the game's heap.</summary>

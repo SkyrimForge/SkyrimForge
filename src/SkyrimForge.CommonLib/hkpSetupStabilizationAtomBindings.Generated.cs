@@ -9,6 +9,8 @@ public static class hkpSetupStabilizationAtomBindings
 {
     extension(hkpSetupStabilizationAtom self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpSetupStabilizationAtom_Delete(self.Address);
         public bool Enabled { get => NativeBindings.SF_hkpSetupStabilizationAtom_Enabled_Get(self.Address); set => NativeBindings.SF_hkpSetupStabilizationAtom_Enabled_Set(self.Address, value); }
         public float MaxAngle { get => NativeBindings.SF_hkpSetupStabilizationAtom_MaxAngle_Get(self.Address); set => NativeBindings.SF_hkpSetupStabilizationAtom_MaxAngle_Set(self.Address, value); }
     }

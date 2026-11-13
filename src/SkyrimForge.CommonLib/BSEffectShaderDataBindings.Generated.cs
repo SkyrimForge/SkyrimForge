@@ -18,6 +18,8 @@ public static class BSEffectShaderDataBindings
         public bool BaseTextureProjectedUVs { get => NativeBindings.SF_BSEffectShaderData_BaseTextureProjectedUVs_Get(self.Address); set => NativeBindings.SF_BSEffectShaderData_BaseTextureProjectedUVs_Set(self.Address, value); }
         public NiTexture? BlockOutTexture => NiTexture.OrNull(NativeBindings.SF_BSEffectShaderData_BlockOutTexture_Get(self.Address));
         public float BoundDiameter { get => NativeBindings.SF_BSEffectShaderData_BoundDiameter_Get(self.Address); set => NativeBindings.SF_BSEffectShaderData_BoundDiameter_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSEffectShaderData_Delete(self.Address);
         public NiAlphaProperty.AlphaFunction DestBlend { get => NativeBindings.SF_BSEffectShaderData_DestBlend_Get(self.Address); set => NativeBindings.SF_BSEffectShaderData_DestBlend_Set(self.Address, value); }
         public float EdgeExponent { get => NativeBindings.SF_BSEffectShaderData_EdgeExponent_Get(self.Address); set => NativeBindings.SF_BSEffectShaderData_EdgeExponent_Set(self.Address, value); }
         public NiColorA FillColor { get => NativeBindings.SF_BSEffectShaderData_FillColor_Get(self.Address); set => NativeBindings.SF_BSEffectShaderData_FillColor_Set(self.Address, value); }

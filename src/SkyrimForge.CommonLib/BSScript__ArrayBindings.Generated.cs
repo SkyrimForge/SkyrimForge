@@ -15,6 +15,8 @@ public static class BSScript__ArrayBindings
         public BSScript.Variable? Cbegin() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_cbegin(self.Address));
         public BSScript.Variable? Cend() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_cend(self.Address));
         public BSScript.Variable? Data() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_data(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSScript__Array_Delete(self.Address);
         public bool Empty() => NativeBindings.SF_BSScript__Array_empty(self.Address);
         public BSScript.Variable? End() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_end(self.Address));
         public BSScript.Variable? Front() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_front(self.Address));

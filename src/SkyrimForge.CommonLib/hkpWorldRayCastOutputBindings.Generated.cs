@@ -9,6 +9,8 @@ public static class hkpWorldRayCastOutputBindings
 {
     extension(hkpWorldRayCastOutput self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpWorldRayCastOutput_Delete(self.Address);
         public hkpCollidable? RootCollidable => hkpCollidable.OrNull(NativeBindings.SF_hkpWorldRayCastOutput_RootCollidable_Get(self.Address));
     }
 

@@ -9,6 +9,8 @@ public static class hkpContactPointPropertiesBindings
 {
     extension(hkpContactPointProperties self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpContactPointProperties_Delete(self.Address);
         public float InternalData { get => NativeBindings.SF_hkpContactPointProperties_InternalData_Get(self.Address); set => NativeBindings.SF_hkpContactPointProperties_InternalData_Set(self.Address, value); }
     }
 

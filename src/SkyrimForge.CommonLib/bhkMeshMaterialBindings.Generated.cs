@@ -9,6 +9,8 @@ public static class bhkMeshMaterialBindings
 {
     extension(bhkMeshMaterial self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_bhkMeshMaterial_Delete(self.Address);
         public MATERIAL_ID MaterialID { get => NativeBindings.SF_bhkMeshMaterial_MaterialID_Get(self.Address); set => NativeBindings.SF_bhkMeshMaterial_MaterialID_Set(self.Address, value); }
     }
 

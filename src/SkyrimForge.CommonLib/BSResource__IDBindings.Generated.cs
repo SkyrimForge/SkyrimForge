@@ -9,6 +9,8 @@ public static class BSResource__IDBindings
 {
     extension(BSResource.ID self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSResource__ID_Delete(self.Address);
         public uint Dir { get => NativeBindings.SF_BSResource__ID_Dir_Get(self.Address); set => NativeBindings.SF_BSResource__ID_Dir_Set(self.Address, value); }
         public void GenerateFromPath(string path) => NativeBindings.SF_BSResource__ID_GenerateFromPath(self.Address, path ?? throw new System.ArgumentNullException(nameof(path)));
     }

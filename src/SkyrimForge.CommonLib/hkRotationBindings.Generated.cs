@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class hkRotationBindings
 {
+    extension(hkRotation self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkRotation_Delete(self.Address);
+    }
+
     extension(hkRotation)
     {
         /// <summary>Allocates RE::hkRotation on the game's heap.</summary>

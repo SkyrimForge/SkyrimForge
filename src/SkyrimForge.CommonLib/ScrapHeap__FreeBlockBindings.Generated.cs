@@ -9,6 +9,8 @@ public static class ScrapHeap__FreeBlockBindings
 {
     extension(ScrapHeap.FreeBlock self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_ScrapHeap__FreeBlock_Delete(self.Address);
         public ScrapHeap.FreeBlock? Left { get => ScrapHeap.FreeBlock.OrNull(NativeBindings.SF_ScrapHeap__FreeBlock_Left_Get(self.Address)); set => NativeBindings.SF_ScrapHeap__FreeBlock_Left_Set(self.Address, value?.Address ?? 0); }
         public ScrapHeap.FreeBlock? Right { get => ScrapHeap.FreeBlock.OrNull(NativeBindings.SF_ScrapHeap__FreeBlock_Right_Get(self.Address)); set => NativeBindings.SF_ScrapHeap__FreeBlock_Right_Set(self.Address, value?.Address ?? 0); }
     }

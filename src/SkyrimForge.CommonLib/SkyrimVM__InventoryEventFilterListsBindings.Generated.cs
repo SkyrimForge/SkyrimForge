@@ -9,6 +9,8 @@ public static class SkyrimVM__InventoryEventFilterListsBindings
 {
     extension(SkyrimVM.InventoryEventFilterLists self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_SkyrimVM__InventoryEventFilterLists_Delete(self.Address);
         public ReadableGameList<uint> ItemListsForFiltering => new(self.Address, static address => Sequences.Read((ref uint first, int capacity) => NativeBindings.SF_SkyrimVM__InventoryEventFilterLists_ItemListsForFiltering(address, ref first, capacity), entry => (uint?)entry), static address => GameListUtility.Count<uint>(address, NativeBindings.SF_SkyrimVM__InventoryEventFilterLists_ItemListsForFiltering)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref uint first, int capacity) => NativeBindings.SF_SkyrimVM__InventoryEventFilterLists_ItemListsForFiltering(address, ref first, capacity), entry => (uint?)entry) };
         public ReadableGameList<uint> ItemsForFiltering => new(self.Address, static address => Sequences.Read((ref uint first, int capacity) => NativeBindings.SF_SkyrimVM__InventoryEventFilterLists_ItemsForFiltering(address, ref first, capacity), entry => (uint?)entry), static address => GameListUtility.Count<uint>(address, NativeBindings.SF_SkyrimVM__InventoryEventFilterLists_ItemsForFiltering)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref uint first, int capacity) => NativeBindings.SF_SkyrimVM__InventoryEventFilterLists_ItemsForFiltering(address, ref first, capacity), entry => (uint?)entry) };
     }

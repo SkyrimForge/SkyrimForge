@@ -10,6 +10,8 @@ public static class hkpTypedBroadPhaseHandleBindings
     extension(hkpTypedBroadPhaseHandle self)
     {
         public CFilter CollisionFilterInfo => CFilter.FromAddress(NativeBindings.SF_hkpTypedBroadPhaseHandle_CollisionFilterInfo_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpTypedBroadPhaseHandle_Delete(self.Address);
         public sbyte ObjectQualityType { get => NativeBindings.SF_hkpTypedBroadPhaseHandle_ObjectQualityType_Get(self.Address); set => NativeBindings.SF_hkpTypedBroadPhaseHandle_ObjectQualityType_Set(self.Address, value); }
         public sbyte OwnerOffset { get => NativeBindings.SF_hkpTypedBroadPhaseHandle_OwnerOffset_Get(self.Address); set => NativeBindings.SF_hkpTypedBroadPhaseHandle_OwnerOffset_Set(self.Address, value); }
         public sbyte Type { get => NativeBindings.SF_hkpTypedBroadPhaseHandle_Type_Get(self.Address); set => NativeBindings.SF_hkpTypedBroadPhaseHandle_Type_Set(self.Address, value); }

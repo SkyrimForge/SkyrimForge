@@ -9,6 +9,8 @@ public static class hkpRagdollMotorConstraintAtomBindings
 {
     extension(hkpRagdollMotorConstraintAtom self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpRagdollMotorConstraintAtom_Delete(self.Address);
         public bool Enabled { get => NativeBindings.SF_hkpRagdollMotorConstraintAtom_Enabled_Get(self.Address); set => NativeBindings.SF_hkpRagdollMotorConstraintAtom_Enabled_Set(self.Address, value); }
         public short InitializedOffset { get => NativeBindings.SF_hkpRagdollMotorConstraintAtom_InitializedOffset_Get(self.Address); set => NativeBindings.SF_hkpRagdollMotorConstraintAtom_InitializedOffset_Set(self.Address, value); }
         public IndexSettableGameList<hkpConstraintMotor?> Motors => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkpRagdollMotorConstraintAtom_Motors(address, ref first, capacity), hkpConstraintMotor.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkpRagdollMotorConstraintAtom_Motors), static (address, index, value) => NativeBindings.SF_hkpRagdollMotorConstraintAtom_Motors_Set(address, index, value?.Address ?? 0));

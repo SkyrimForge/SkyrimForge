@@ -10,6 +10,8 @@ public static class SCRIPT_FUNCTION__StringChunkBindings
 {
     extension(SCRIPT_FUNCTION.StringChunk self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_SCRIPT_FUNCTION__StringChunk_Delete(self.Address);
         public SCRIPT_FUNCTION.Chunk? GetNext() => SCRIPT_FUNCTION.Chunk.OrNull(NativeBindings.SF_SCRIPT_FUNCTION__StringChunk_GetNext(self.Address));
         public string? GetString() => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_SCRIPT_FUNCTION__StringChunk_GetString(self.Address, ref first, capacity));
         public ushort Length { get => NativeBindings.SF_SCRIPT_FUNCTION__StringChunk_Length_Get(self.Address); set => NativeBindings.SF_SCRIPT_FUNCTION__StringChunk_Length_Set(self.Address, value); }

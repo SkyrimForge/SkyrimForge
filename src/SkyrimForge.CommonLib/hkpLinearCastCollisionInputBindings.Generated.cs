@@ -11,6 +11,8 @@ public static class hkpLinearCastCollisionInputBindings
     {
         public float CachedPathLength { get => NativeBindings.SF_hkpLinearCastCollisionInput_CachedPathLength_Get(self.Address); set => NativeBindings.SF_hkpLinearCastCollisionInput_CachedPathLength_Set(self.Address, value); }
         public hkpCollisionAgentConfig? Config { get => hkpCollisionAgentConfig.OrNull(NativeBindings.SF_hkpLinearCastCollisionInput_Config_Get(self.Address)); set => NativeBindings.SF_hkpLinearCastCollisionInput_Config_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpLinearCastCollisionInput_Delete(self.Address);
         public float MaxExtraPenetration { get => NativeBindings.SF_hkpLinearCastCollisionInput_MaxExtraPenetration_Get(self.Address); set => NativeBindings.SF_hkpLinearCastCollisionInput_MaxExtraPenetration_Set(self.Address, value); }
         public hkVector4 Path => hkVector4.FromAddress(NativeBindings.SF_hkpLinearCastCollisionInput_Path_Get(self.Address));
     }

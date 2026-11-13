@@ -9,6 +9,8 @@ public static class SCRIPT_FUNCTION__IntegerChunkBindings
 {
     extension(SCRIPT_FUNCTION.IntegerChunk self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_SCRIPT_FUNCTION__IntegerChunk_Delete(self.Address);
         public int GetInteger() => NativeBindings.SF_SCRIPT_FUNCTION__IntegerChunk_GetInteger(self.Address);
         public SCRIPT_FUNCTION.Chunk? GetNext() => SCRIPT_FUNCTION.Chunk.OrNull(NativeBindings.SF_SCRIPT_FUNCTION__IntegerChunk_GetNext(self.Address));
         public sbyte Magic { get => NativeBindings.SF_SCRIPT_FUNCTION__IntegerChunk_Magic_Get(self.Address); set => NativeBindings.SF_SCRIPT_FUNCTION__IntegerChunk_Magic_Set(self.Address, value); }

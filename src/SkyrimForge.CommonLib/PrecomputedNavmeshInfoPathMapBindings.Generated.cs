@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class PrecomputedNavmeshInfoPathMapBindings
 {
+    extension(PrecomputedNavmeshInfoPathMap self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_PrecomputedNavmeshInfoPathMap_Delete(self.Address);
+    }
+
     extension(PrecomputedNavmeshInfoPathMap)
     {
         /// <summary>Allocates RE::PrecomputedNavmeshInfoPathMap on the game's heap.</summary>

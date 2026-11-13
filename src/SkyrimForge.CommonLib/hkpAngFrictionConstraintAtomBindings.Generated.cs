@@ -9,6 +9,8 @@ public static class hkpAngFrictionConstraintAtomBindings
 {
     extension(hkpAngFrictionConstraintAtom self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpAngFrictionConstraintAtom_Delete(self.Address);
         public bool Enabled { get => NativeBindings.SF_hkpAngFrictionConstraintAtom_Enabled_Get(self.Address); set => NativeBindings.SF_hkpAngFrictionConstraintAtom_Enabled_Set(self.Address, value); }
         public byte FirstFrictionAxis { get => NativeBindings.SF_hkpAngFrictionConstraintAtom_FirstFrictionAxis_Get(self.Address); set => NativeBindings.SF_hkpAngFrictionConstraintAtom_FirstFrictionAxis_Set(self.Address, value); }
         public float MaxFrictionTorque { get => NativeBindings.SF_hkpAngFrictionConstraintAtom_MaxFrictionTorque_Get(self.Address); set => NativeBindings.SF_hkpAngFrictionConstraintAtom_MaxFrictionTorque_Set(self.Address, value); }

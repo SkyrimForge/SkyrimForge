@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class NavMeshInfoBindings
 {
+    extension(NavMeshInfo self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_NavMeshInfo_Delete(self.Address);
+    }
+
     extension(NavMeshInfo)
     {
         /// <summary>Allocates RE::NavMeshInfo on the game's heap.</summary>

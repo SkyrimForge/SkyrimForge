@@ -9,6 +9,8 @@ public static class BSSmallBlockAllocator__PoolBindings
 {
     extension(BSSmallBlockAllocator.Pool self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSSmallBlockAllocator__Pool_Delete(self.Address);
         public BSCriticalSection Lock => BSCriticalSection.FromAddress(NativeBindings.SF_BSSmallBlockAllocator__Pool_Lock_Get(self.Address));
     }
 

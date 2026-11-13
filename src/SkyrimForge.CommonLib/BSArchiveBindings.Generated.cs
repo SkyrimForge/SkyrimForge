@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSArchiveBindings
 {
+    extension(BSArchive self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSArchive_Delete(self.Address);
+    }
+
     extension(BSArchive)
     {
         /// <summary>Allocates RE::BSArchive on the game's heap.</summary>

@@ -9,6 +9,8 @@ public static class NiColorKeyBindings
 {
     extension(NiColorKey self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_NiColorKey_Delete(self.Address);
         public NiColorA GetColor() => NativeBindings.SF_NiColorKey_GetColor(self.Address);
         public void SetColor(NiColorA color) => NativeBindings.SF_NiColorKey_SetColor(self.Address, color);
     }

@@ -9,6 +9,8 @@ public static class NiFloatKeyBindings
 {
     extension(NiFloatKey self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_NiFloatKey_Delete(self.Address);
         public float GetValue() => NativeBindings.SF_NiFloatKey_GetValue(self.Address);
         public void SetValue(float value) => NativeBindings.SF_NiFloatKey_SetValue(self.Address, value);
     }

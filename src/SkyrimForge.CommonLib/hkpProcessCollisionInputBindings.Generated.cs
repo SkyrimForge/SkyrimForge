@@ -12,6 +12,8 @@ public static class hkpProcessCollisionInputBindings
         public bool AllowToSkipConfirmedCallbacks { get => NativeBindings.SF_hkpProcessCollisionInput_AllowToSkipConfirmedCallbacks_Get(self.Address); set => NativeBindings.SF_hkpProcessCollisionInput_AllowToSkipConfirmedCallbacks_Set(self.Address, value); }
         public hkpCollisionQualityInfo? CollisionQualityInfo { get => hkpCollisionQualityInfo.OrNull(NativeBindings.SF_hkpProcessCollisionInput_CollisionQualityInfo_Get(self.Address)); set => NativeBindings.SF_hkpProcessCollisionInput_CollisionQualityInfo_Set(self.Address, value?.Address ?? 0); }
         public hkpCollisionAgentConfig? Config { get => hkpCollisionAgentConfig.OrNull(NativeBindings.SF_hkpProcessCollisionInput_Config_Get(self.Address)); set => NativeBindings.SF_hkpProcessCollisionInput_Config_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpProcessCollisionInput_Delete(self.Address);
         public nint DynamicsInfo => NativeBindings.SF_hkpProcessCollisionInput_DynamicsInfo_Get(self.Address);
         public bool EnableDeprecatedWelding { get => NativeBindings.SF_hkpProcessCollisionInput_EnableDeprecatedWelding_Get(self.Address); set => NativeBindings.SF_hkpProcessCollisionInput_EnableDeprecatedWelding_Set(self.Address, value); }
         public hkpAgent1nSector? SpareAgentSector { get => hkpAgent1nSector.OrNull(NativeBindings.SF_hkpProcessCollisionInput_SpareAgentSector_Get(self.Address)); set => NativeBindings.SF_hkpProcessCollisionInput_SpareAgentSector_Set(self.Address, value?.Address ?? 0); }

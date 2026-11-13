@@ -27338,7 +27338,7 @@ public readonly partial record struct ExtraInfoGeneralTopic : IBSExtraData
     private ExtraInfoGeneralTopic(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. Use ExtraInfoGeneralTopic.New(), which allocates one on the game's heap.", error: true)]
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
     public ExtraInfoGeneralTopic() => address = 0;
 
     internal static ExtraInfoGeneralTopic FromAddress(nint address) => new ExtraInfoGeneralTopic(address);
@@ -29150,7 +29150,7 @@ public readonly partial record struct ExtraRunOncePacks : IBSExtraData
     private ExtraRunOncePacks(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. Use ExtraRunOncePacks.New(), which allocates one on the game's heap.", error: true)]
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
     public ExtraRunOncePacks() => address = 0;
 
     internal static ExtraRunOncePacks FromAddress(nint address) => new ExtraRunOncePacks(address);

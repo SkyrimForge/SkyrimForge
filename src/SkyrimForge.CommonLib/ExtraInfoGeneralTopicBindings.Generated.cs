@@ -11,14 +11,5 @@ public static class ExtraInfoGeneralTopicBindings
     {
         public ExtraInfoGeneralTopic.Data? GetData() => ExtraInfoGeneralTopic.Data.OrNull(NativeBindings.SF_ExtraInfoGeneralTopic_Data_Get(self.Address));
         public void SetData(ExtraInfoGeneralTopic.Data? value) => NativeBindings.SF_ExtraInfoGeneralTopic_Data_Set(self.Address, value?.Address ?? 0);
-        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
-        public void Delete() => NativeBindings.SF_ExtraInfoGeneralTopic_Delete(self.Address);
-    }
-
-    extension(ExtraInfoGeneralTopic)
-    {
-        /// <summary>Allocates RE::ExtraInfoGeneralTopic on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/newExtraData/*"/>
-        public static ExtraInfoGeneralTopic New() => ExtraInfoGeneralTopic.FromAddress(NativeBindings.SF_ExtraInfoGeneralTopic_New());
     }
 }

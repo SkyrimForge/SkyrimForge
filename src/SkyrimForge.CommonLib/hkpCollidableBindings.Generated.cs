@@ -25,4 +25,10 @@ public static class hkpCollidableBindings
         /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpCollidable New() => hkpCollidable.FromAddress(NativeBindings.SF_hkpCollidable_New());
     }
+
+    extension(hkpCollidable self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpCollidable_Delete(self.Address);
+    }
 }

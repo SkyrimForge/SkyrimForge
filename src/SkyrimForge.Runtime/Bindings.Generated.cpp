@@ -2145,6 +2145,7 @@ SF_EXPORT void SF_BGSPackageDataList_Delete(RE::BGSPackageDataList* self) { SF_D
 SF_EXPORT RE::BGSPackageDataList* SF_BGSPackageDataList_New() { return SF_NewOnGameHeap<RE::BGSPackageDataList>(); }
 SF_EXPORT signed char SF_BGSPackageDataList_NextUID_Get(RE::BGSPackageDataList* self) { return self->nextUID; }
 SF_EXPORT void SF_BGSPackageDataList_NextUID_Set(RE::BGSPackageDataList* self, signed char value) { self->nextUID = value; }
+SF_EXPORT void SF_BGSPackageDataNameMap_Delete(RE::BGSPackageDataNameMap* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT std::int32_t SF_BGSPackageDataNameMap_NameMap(RE::BGSPackageDataNameMap* self, const RE::BGSPackageDataNameMap::NameMapData** buffer, std::int32_t capacity) { return SF_CopyEntries(self->nameMap, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_BGSPackageDataNameMap_NameMap_Clear(RE::BGSPackageDataNameMap* self) { self->nameMap.clear(); }
 SF_EXPORT bool SF_BGSPackageDataNameMap_NameMap_RemoveAt(RE::BGSPackageDataNameMap* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->nameMap.size()) { self->nameMap.erase(self->nameMap.begin() + index); return true; } return false; }
@@ -3100,6 +3101,7 @@ SF_EXPORT RE::TESObjectREFR* SF_BSAnimationUpdateData_Refr_Get(RE::BSAnimationUp
 SF_EXPORT void SF_BSAnimationUpdateData_Refr_Set(RE::BSAnimationUpdateData* self, RE::TESObjectREFR* value) { self->refr = value; }
 SF_EXPORT RE::IPostAnimationChannelUpdateFunctor* SF_BSAnimationUpdateData_UpdateFunctor_Get(RE::BSAnimationUpdateData* self) { return self->updateFunctor; }
 SF_EXPORT void SF_BSAnimationUpdateData_UpdateFunctor_Set(RE::BSAnimationUpdateData* self, RE::IPostAnimationChannelUpdateFunctor* value) { self->updateFunctor = value; }
+SF_EXPORT void SF_BSArchive_Delete(RE::BSArchive* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BSArchive* SF_BSArchive_New() { return SF_NewOnGameHeap<RE::BSArchive>(); }
 SF_EXPORT unsigned short SF_BSArchiveHeader_ArchiveType_Get(RE::BSArchiveHeader* self) { return self->archiveType; }
 SF_EXPORT void SF_BSArchiveHeader_ArchiveType_Set(RE::BSArchiveHeader* self, unsigned short value) { self->archiveType = value; }
@@ -3471,6 +3473,7 @@ SF_EXPORT void SF_BSEffectShaderData_BaseTextureProjectedUVs_Set(RE::BSEffectSha
 SF_EXPORT RE::NiTexture* SF_BSEffectShaderData_BlockOutTexture_Get(RE::BSEffectShaderData* self) { return self->blockOutTexture.get(); }
 SF_EXPORT float SF_BSEffectShaderData_BoundDiameter_Get(RE::BSEffectShaderData* self) { return self->boundDiameter; }
 SF_EXPORT void SF_BSEffectShaderData_BoundDiameter_Set(RE::BSEffectShaderData* self, float value) { self->boundDiameter = value; }
+SF_EXPORT void SF_BSEffectShaderData_Delete(RE::BSEffectShaderData* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::NiAlphaProperty::AlphaFunction SF_BSEffectShaderData_DestBlend_Get(RE::BSEffectShaderData* self) { return self->destBlend; }
 SF_EXPORT void SF_BSEffectShaderData_DestBlend_Set(RE::BSEffectShaderData* self, RE::NiAlphaProperty::AlphaFunction value) { self->destBlend = value; }
 SF_EXPORT float SF_BSEffectShaderData_EdgeExponent_Get(RE::BSEffectShaderData* self) { return self->edgeExponent; }
@@ -5399,6 +5402,7 @@ SF_EXPORT unsigned int SF_BSResource__GlobalLocations__Entry_Priority_Get(RE::BS
 SF_EXPORT void SF_BSResource__GlobalLocations__Entry_Priority_Set(RE::BSResource::GlobalLocations::Entry* self, unsigned int value) { self->priority = value; }
 SF_EXPORT RE::BSResource::Location* SF_BSResource__GlobalPaths_RootLocation_Get(RE::BSResource::GlobalPaths* self) { return self->rootLocation; }
 SF_EXPORT void SF_BSResource__GlobalPaths_RootLocation_Set(RE::BSResource::GlobalPaths* self, RE::BSResource::Location* value) { self->rootLocation = value; }
+SF_EXPORT void SF_BSResource__ID_Delete(RE::BSResource::ID* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned int SF_BSResource__ID_Dir_Get(RE::BSResource::ID* self) { return self->dir; }
 SF_EXPORT void SF_BSResource__ID_Dir_Set(RE::BSResource::ID* self, unsigned int value) { self->dir = value; }
 SF_EXPORT void SF_BSResource__ID_GenerateFromPath(RE::BSResource::ID* self, const char* a0) { self->GenerateFromPath(a0); }
@@ -5564,6 +5568,7 @@ SF_EXPORT RE::BSScript::Variable* SF_BSScript__Array_begin(RE::BSScript::Array* 
 SF_EXPORT const RE::BSScript::Variable* SF_BSScript__Array_cbegin(RE::BSScript::Array* self) { return self->cbegin(); }
 SF_EXPORT const RE::BSScript::Variable* SF_BSScript__Array_cend(RE::BSScript::Array* self) { return self->cend(); }
 SF_EXPORT RE::BSScript::Variable* SF_BSScript__Array_data(RE::BSScript::Array* self) { return self->data(); }
+SF_EXPORT void SF_BSScript__Array_Delete(RE::BSScript::Array* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_BSScript__Array_empty(RE::BSScript::Array* self) { return self->empty(); }
 SF_EXPORT RE::BSScript::Variable* SF_BSScript__Array_end(RE::BSScript::Array* self) { return self->end(); }
 SF_EXPORT RE::BSScript::Variable& SF_BSScript__Array_front(RE::BSScript::Array* self) { return self->front(); }
@@ -6027,6 +6032,7 @@ SF_EXPORT void SF_BSScript__ObjectBindPolicy_BindObject(RE::BSScript::ObjectBind
 SF_EXPORT RE::BSScript::IVirtualMachine* SF_BSScript__ObjectBindPolicy_Vm_Get(RE::BSScript::ObjectBindPolicy* self) { return self->vm; }
 SF_EXPORT void SF_BSScript__ObjectBindPolicy_Vm_Set(RE::BSScript::ObjectBindPolicy* self, RE::BSScript::IVirtualMachine* value) { self->vm = value; }
 SF_EXPORT void* SF_BSScript__ObjectTypeInfo_Data_Get(RE::BSScript::ObjectTypeInfo* self) { return self->data; }
+SF_EXPORT void SF_BSScript__ObjectTypeInfo_Delete(RE::BSScript::ObjectTypeInfo* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT const char* SF_BSScript__ObjectTypeInfo_DocString_Get(RE::BSScript::ObjectTypeInfo* self) { return self->docString.c_str(); }
 SF_EXPORT void SF_BSScript__ObjectTypeInfo_DocString_Set(RE::BSScript::ObjectTypeInfo* self, const char* value) { self->docString = value != nullptr ? value : ""; }
 SF_EXPORT unsigned int SF_BSScript__ObjectTypeInfo_EmptyStateMemberFunctionCount_Get(RE::BSScript::ObjectTypeInfo* self) { return self->emptyStateMemberFunctionCount; }
@@ -6138,6 +6144,7 @@ SF_EXPORT const unsigned int SF_BSScript__SimpleAllocMemoryPagePolicy_MaxAllocat
 SF_EXPORT const unsigned int SF_BSScript__SimpleAllocMemoryPagePolicy_MaxPageSize_Get(RE::BSScript::SimpleAllocMemoryPagePolicy* self) { return self->maxPageSize; }
 SF_EXPORT const unsigned int SF_BSScript__SimpleAllocMemoryPagePolicy_MinPageSize_Get(RE::BSScript::SimpleAllocMemoryPagePolicy* self) { return self->minPageSize; }
 SF_EXPORT RE::BSScript::IStackCallbackFunctor* SF_BSScript__Stack_Callback_Get(RE::BSScript::Stack* self) { return self->callback.get(); }
+SF_EXPORT void SF_BSScript__Stack_Delete(RE::BSScript::Stack* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned int SF_BSScript__Stack_Frames_Get(RE::BSScript::Stack* self) { return self->frames; }
 SF_EXPORT void SF_BSScript__Stack_Frames_Set(RE::BSScript::Stack* self, unsigned int value) { self->frames = value; }
 SF_EXPORT unsigned int SF_BSScript__Stack_FreezeState_Get(RE::BSScript::Stack* self) { return self->freezeState.underlying(); }
@@ -6345,6 +6352,7 @@ SF_EXPORT void SF_BSScript__WritableStringTable_IndexSize_Set(RE::BSScript::Writ
 SF_EXPORT std::int32_t SF_BSScript__WritableStringTable_ReferenceMap(RE::BSScript::WritableStringTable* self, SF_Entry_string_uint* buffer, std::int32_t capacity) { return SF_CopyEntries(self->referenceMap, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.c_str(), entry.second }; }); }
 SF_EXPORT RE::BSScript::WritableStringArray* SF_BSScript__WritableStringTable_StringArray_Get(RE::BSScript::WritableStringTable* self) { return self->stringArray; }
 SF_EXPORT void SF_BSScript__WritableStringTable_StringArray_Set(RE::BSScript::WritableStringTable* self, RE::BSScript::WritableStringArray* value) { self->stringArray = value; }
+SF_EXPORT void SF_BSSemaphore_Delete(RE::BSSemaphore* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BSSemaphore* SF_BSSemaphore_New() { return SF_NewOnGameHeap<RE::BSSemaphore>(); }
 SF_EXPORT void SF_BSSemaphoreBase_Delete(RE::BSSemaphoreBase* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BSSemaphoreBase* SF_BSSemaphoreBase_New() { return SF_NewOnGameHeap<RE::BSSemaphoreBase>(); }
@@ -6744,6 +6752,7 @@ SF_EXPORT void SF_BSSmallBlockAllocator__MegaBlockPage_NextBlockPageAlloc_Set(RE
 SF_EXPORT unsigned short SF_BSSmallBlockAllocator__MegaBlockPage_NumFreeBlockPages_Get(RE::BSSmallBlockAllocator::MegaBlockPage* self) { return self->numFreeBlockPages; }
 SF_EXPORT RE::BSSmallBlockAllocator::MegaBlockPage* SF_BSSmallBlockAllocator__MegaBlockPage_Right_Get(RE::BSSmallBlockAllocator::MegaBlockPage* self) { return self->right; }
 SF_EXPORT void SF_BSSmallBlockAllocator__MegaBlockPage_Right_Set(RE::BSSmallBlockAllocator::MegaBlockPage* self, RE::BSSmallBlockAllocator::MegaBlockPage* value) { self->right = value; }
+SF_EXPORT void SF_BSSmallBlockAllocator__Pool_Delete(RE::BSSmallBlockAllocator::Pool* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BSCriticalSection* SF_BSSmallBlockAllocator__Pool_Lock_Get(RE::BSSmallBlockAllocator::Pool* self) { return &self->lock; }
 SF_EXPORT RE::BSSmallBlockAllocator::Pool* SF_BSSmallBlockAllocator__Pool_New() { return SF_NewOnGameHeap<RE::BSSmallBlockAllocator::Pool>(); }
 SF_EXPORT RE::BSSmallBlockAllocatorUtil::FreeBlock* SF_BSSmallBlockAllocatorUtil__BlockPage_Blocks_Get(RE::BSSmallBlockAllocatorUtil::BlockPage* self) { return self->blocks; }
@@ -7450,6 +7459,7 @@ SF_EXPORT std::int32_t SF_BaseTreeData_BranchBoneData(RE::BaseTreeData* self, co
 SF_EXPORT void SF_BaseTreeData_BranchBoneData_Clear(RE::BaseTreeData* self) { self->branchBoneData.clear(); }
 SF_EXPORT bool SF_BaseTreeData_BranchBoneData_RemoveAt(RE::BaseTreeData* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->branchBoneData.size()) { self->branchBoneData.erase(self->branchBoneData.begin() + index); return true; } return false; }
 SF_EXPORT void SF_BaseTreeData_BranchBoneData_PushBack(RE::BaseTreeData* self, const RE::BoneData* value) { if (value) { self->branchBoneData.push_back(*value); } }
+SF_EXPORT void SF_BaseTreeData_Delete(RE::BaseTreeData* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BaseTreeData* SF_BaseTreeData_New() { return SF_NewOnGameHeap<RE::BaseTreeData>(); }
 SF_EXPORT std::int32_t SF_BaseTreeData_ParentWorldBoneRotations(RE::BaseTreeData* self, const RE::NiMatrix3** buffer, std::int32_t capacity) { return SF_CopyEntries(self->parentWorldBoneRotations, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_BaseTreeData_ParentWorldBoneRotations_Clear(RE::BaseTreeData* self) { self->parentWorldBoneRotations.clear(); }
@@ -7459,6 +7469,7 @@ SF_EXPORT RE::BeamProjectile::BEAM_RUNTIME_DATA& SF_BeamProjectile_GetBeamRuntim
 SF_EXPORT RE::TESObjectREFR* SF_BipedAnim_ActorRef_Get(RE::BipedAnim* self) { return [](const auto& handle) { return handle.get().get(); }(self->actorRef); }
 SF_EXPORT void SF_BipedAnim_ActorRef_Set(RE::BipedAnim* self, RE::TESObjectREFR* value) { self->actorRef = value != nullptr ? std::remove_cvref_t<decltype(self->actorRef)>(value) : std::remove_cvref_t<decltype(self->actorRef)>(); }
 SF_EXPORT std::int32_t SF_BipedAnim_BufferedObjects(RE::BipedAnim* self, const RE::BIPOBJECT** buffer, std::int32_t capacity) { return SF_CopyEntries(self->bufferedObjects, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT void SF_BipedAnim_Delete(RE::BipedAnim* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BIPOBJECT* SF_BipedAnim_GetShieldObject(RE::BipedAnim* self) { return self->GetShieldObject(); }
 SF_EXPORT RE::BipedAnim* SF_BipedAnim_New() { return SF_NewOnGameHeap<RE::BipedAnim>(); }
 SF_EXPORT std::int32_t SF_BipedAnim_Objects(RE::BipedAnim* self, const RE::BIPOBJECT** buffer, std::int32_t capacity) { return SF_CopyEntries(self->objects, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
@@ -9930,8 +9941,6 @@ SF_EXPORT void SF_ExtraIgnoredBySandbox_Delete(RE::ExtraIgnoredBySandbox* self) 
 SF_EXPORT RE::ExtraIgnoredBySandbox* SF_ExtraIgnoredBySandbox_New() { return SF_NewOnGameHeap<RE::ExtraIgnoredBySandbox>(); }
 SF_EXPORT RE::ExtraInfoGeneralTopic::Data* SF_ExtraInfoGeneralTopic_Data_Get(RE::ExtraInfoGeneralTopic* self) { return self->data; }
 SF_EXPORT void SF_ExtraInfoGeneralTopic_Data_Set(RE::ExtraInfoGeneralTopic* self, RE::ExtraInfoGeneralTopic::Data* value) { self->data = value; }
-SF_EXPORT void SF_ExtraInfoGeneralTopic_Delete(RE::ExtraInfoGeneralTopic* self) { SF_DeleteOnGameHeap(self); }
-SF_EXPORT RE::ExtraInfoGeneralTopic* SF_ExtraInfoGeneralTopic_New() { return SF_NewOnGameHeap<RE::ExtraInfoGeneralTopic>(); }
 SF_EXPORT void SF_ExtraInfoGeneralTopic__Data_Delete(RE::ExtraInfoGeneralTopic::Data* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::ExtraInfoGeneralTopic::Data* SF_ExtraInfoGeneralTopic__Data_New() { return SF_NewOnGameHeap<RE::ExtraInfoGeneralTopic::Data>(); }
 SF_EXPORT void SF_ExtraInteraction_Delete(RE::ExtraInteraction* self) { SF_DeleteOnGameHeap(self); }
@@ -10028,6 +10037,7 @@ SF_EXPORT void SF_ExtraLockList_Delete(RE::ExtraLockList* self) { SF_DeleteOnGam
 SF_EXPORT RE::TESForm* SF_ExtraLockList_List_Get(RE::ExtraLockList* self) { return self->list; }
 SF_EXPORT void SF_ExtraLockList_List_Set(RE::ExtraLockList* self, RE::TESForm* value) { self->list = value; }
 SF_EXPORT RE::ExtraLockList* SF_ExtraLockList_New() { return SF_NewOnGameHeap<RE::ExtraLockList>(); }
+SF_EXPORT void SF_ExtraMagicLight_Delete(RE::ExtraMagicLight* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::ExtraMagicLight* SF_ExtraMagicLight_New() { return SF_NewOnGameHeap<RE::ExtraMagicLight>(); }
 SF_EXPORT void SF_ExtraMapMarker_Delete(RE::ExtraMapMarker* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::MapMarkerData* SF_ExtraMapMarker_MapData_Get(RE::ExtraMapMarker* self) { return self->mapData; }
@@ -10255,8 +10265,6 @@ SF_EXPORT RE::RoomRefData* SF_ExtraRoomRefData_Data_Get(RE::ExtraRoomRefData* se
 SF_EXPORT void SF_ExtraRoomRefData_Data_Set(RE::ExtraRoomRefData* self, RE::RoomRefData* value) { self->data = value; }
 SF_EXPORT void SF_ExtraRoomRefData_Delete(RE::ExtraRoomRefData* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::ExtraRoomRefData* SF_ExtraRoomRefData_New() { return SF_NewOnGameHeap<RE::ExtraRoomRefData>(); }
-SF_EXPORT void SF_ExtraRunOncePacks_Delete(RE::ExtraRunOncePacks* self) { SF_DeleteOnGameHeap(self); }
-SF_EXPORT RE::ExtraRunOncePacks* SF_ExtraRunOncePacks_New() { return SF_NewOnGameHeap<RE::ExtraRunOncePacks>(); }
 SF_EXPORT std::int32_t SF_ExtraRunOncePacks_Packages(RE::ExtraRunOncePacks* self, RE::RunOncePackage ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->packages, buffer, capacity); }
 SF_EXPORT RE::BGSLoadGameSubBuffer* SF_ExtraSavedAnimation_AnimationBuffer_Get(RE::ExtraSavedAnimation* self) { return &self->animationBuffer; }
 SF_EXPORT void SF_ExtraSavedAnimation_Delete(RE::ExtraSavedAnimation* self) { SF_DeleteOnGameHeap(self); }
@@ -11909,6 +11917,7 @@ SF_EXPORT bool SF_HeapBlock__Used_StackTrace8_Get(RE::HeapBlock::Used* self) { r
 SF_EXPORT void SF_HeapBlock__Used_StackTrace8_Set(RE::HeapBlock::Used* self, bool value) { self->stackTrace8 = value; }
 SF_EXPORT bool SF_HeapBlock__Used_StackTrace9_Get(RE::HeapBlock::Used* self) { return self->stackTrace9; }
 SF_EXPORT void SF_HeapBlock__Used_StackTrace9_Set(RE::HeapBlock::Used* self, bool value) { self->stackTrace9 = value; }
+SF_EXPORT void SF_HeapBlockFreeHead_Delete(RE::HeapBlockFreeHead* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::HeapBlockFreeHead* SF_HeapBlockFreeHead_LeftChild_Get(RE::HeapBlockFreeHead* self) { return self->leftChild; }
 SF_EXPORT void SF_HeapBlockFreeHead_LeftChild_Set(RE::HeapBlockFreeHead* self, RE::HeapBlockFreeHead* value) { self->leftChild = value; }
 SF_EXPORT RE::HeapBlockFreeHead* SF_HeapBlockFreeHead_New() { return SF_NewOnGameHeap<RE::HeapBlockFreeHead>(); }
@@ -14549,6 +14558,7 @@ SF_EXPORT void SF_NAVMESH_PORTAL__Nav_NavMeshID_Set(RE::NAVMESH_PORTAL::Nav* sel
 SF_EXPORT bool SF_NavMesh_ProcessBeforeSave(RE::NavMesh* self) { return self->ProcessBeforeSave(); }
 SF_EXPORT void SF_NavMesh_Save(RE::NavMesh* self) { self->Save(); }
 SF_EXPORT bool SF_NavMesh_SavesBefore(RE::NavMesh* self, RE::FORM* a0) { return self->SavesBefore(a0); }
+SF_EXPORT void SF_NavMeshInfo_Delete(RE::NavMeshInfo* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::NavMeshInfo* SF_NavMeshInfo_New() { return SF_NewOnGameHeap<RE::NavMeshInfo>(); }
 SF_EXPORT std::int32_t SF_NavMeshInfoMap_BuildListOfConnectedInfos(RE::NavMeshInfoMap* self, const RE::BSNavmeshInfo* a0, RE::BSNavmeshInfo ** buffer, std::int32_t capacity) {
     RE::BSTArray<RE::BSNavmeshInfo*> filledContainer{};
@@ -14784,6 +14794,7 @@ SF_EXPORT RE::NiColorA SF_NiColorInterpolator_ColorValue_Get(RE::NiColorInterpol
 SF_EXPORT void SF_NiColorInterpolator_ColorValue_Set(RE::NiColorInterpolator* self, RE::NiColorA value) { self->colorValue = value; }
 SF_EXPORT unsigned int SF_NiColorInterpolator_LastIndex_Get(RE::NiColorInterpolator* self) { return self->lastIndex; }
 SF_EXPORT void SF_NiColorInterpolator_LastIndex_Set(RE::NiColorInterpolator* self, unsigned int value) { self->lastIndex = value; }
+SF_EXPORT void SF_NiColorKey_Delete(RE::NiColorKey* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::NiColorA SF_NiColorKey_GetColor(RE::NiColorKey* self) { return self->GetColor(); }
 SF_EXPORT RE::NiColorKey* SF_NiColorKey_New() { return SF_NewOnGameHeap<RE::NiColorKey>(); }
 SF_EXPORT void SF_NiColorKey_SetColor(RE::NiColorKey* self, RE::NiColorA a0) { self->SetColor(a0); }
@@ -14960,6 +14971,7 @@ SF_EXPORT float SF_NiFloatInterpolator_FloatValue_Get(RE::NiFloatInterpolator* s
 SF_EXPORT void SF_NiFloatInterpolator_FloatValue_Set(RE::NiFloatInterpolator* self, float value) { self->floatValue = value; }
 SF_EXPORT unsigned int SF_NiFloatInterpolator_LastIndex_Get(RE::NiFloatInterpolator* self) { return self->lastIndex; }
 SF_EXPORT void SF_NiFloatInterpolator_LastIndex_Set(RE::NiFloatInterpolator* self, unsigned int value) { self->lastIndex = value; }
+SF_EXPORT void SF_NiFloatKey_Delete(RE::NiFloatKey* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT float SF_NiFloatKey_GetValue(RE::NiFloatKey* self) { return self->GetValue(); }
 SF_EXPORT RE::NiFloatKey* SF_NiFloatKey_New() { return SF_NewOnGameHeap<RE::NiFloatKey>(); }
 SF_EXPORT void SF_NiFloatKey_SetValue(RE::NiFloatKey* self, float a0) { self->SetValue(a0); }
@@ -17014,6 +17026,7 @@ SF_EXPORT RE::NiCamera* SF_Precipitation__OcclusionMapData_Camera_Get(RE::Precip
 SF_EXPORT RE::BSGeometryListCullingProcess* SF_Precipitation__OcclusionMapData_CullingProcess_Get(RE::Precipitation::OcclusionMapData* self) { return self->cullingProcess; }
 SF_EXPORT void SF_Precipitation__OcclusionMapData_CullingProcess_Set(RE::Precipitation::OcclusionMapData* self, RE::BSGeometryListCullingProcess* value) { self->cullingProcess = value; }
 SF_EXPORT REX::W32::XMFLOAT4X4* SF_Precipitation__OcclusionMapData_Projection_Get(RE::Precipitation::OcclusionMapData* self) { return &self->projection; }
+SF_EXPORT void SF_PrecomputedNavmeshInfoPathMap_Delete(RE::PrecomputedNavmeshInfoPathMap* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::PrecomputedNavmeshInfoPathMap* SF_PrecomputedNavmeshInfoPathMap_New() { return SF_NewOnGameHeap<RE::PrecomputedNavmeshInfoPathMap>(); }
 SF_EXPORT std::int32_t SF_ProcessLists_AliveActorList(RE::ProcessLists* self, RE::Actor** buffer, std::int32_t capacity) { return SF_CopyHandles(self->aliveActorList, buffer, capacity); }
 SF_EXPORT void SF_ProcessLists_ClearCachedFactionFightReactions(RE::ProcessLists* self) { self->ClearCachedFactionFightReactions(); }
@@ -17623,6 +17636,7 @@ SF_EXPORT RE::SCRIPT_FUNCTION::IntegerChunk* SF_SCRIPT_FUNCTION__Chunk_AsInteger
 SF_EXPORT RE::SCRIPT_FUNCTION::StringChunk* SF_SCRIPT_FUNCTION__Chunk_AsString(RE::SCRIPT_FUNCTION::Chunk* self) { return self->AsString(); }
 SF_EXPORT void SF_SCRIPT_FUNCTION__Chunk_Delete(RE::SCRIPT_FUNCTION::Chunk* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::SCRIPT_FUNCTION::Chunk* SF_SCRIPT_FUNCTION__Chunk_New() { return SF_NewOnGameHeap<RE::SCRIPT_FUNCTION::Chunk>(); }
+SF_EXPORT void SF_SCRIPT_FUNCTION__IntegerChunk_Delete(RE::SCRIPT_FUNCTION::IntegerChunk* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT int SF_SCRIPT_FUNCTION__IntegerChunk_GetInteger(RE::SCRIPT_FUNCTION::IntegerChunk* self) { return self->GetInteger(); }
 SF_EXPORT RE::SCRIPT_FUNCTION::Chunk* SF_SCRIPT_FUNCTION__IntegerChunk_GetNext(RE::SCRIPT_FUNCTION::IntegerChunk* self) { return self->GetNext(); }
 SF_EXPORT char SF_SCRIPT_FUNCTION__IntegerChunk_Magic_Get(RE::SCRIPT_FUNCTION::IntegerChunk* self) { return self->magic; }
@@ -17641,6 +17655,7 @@ SF_EXPORT unsigned short SF_SCRIPT_FUNCTION__ScriptData_NumParams_Get(RE::SCRIPT
 SF_EXPORT void SF_SCRIPT_FUNCTION__ScriptData_NumParams_Set(RE::SCRIPT_FUNCTION::ScriptData* self, unsigned short value) { self->numParams = value; }
 SF_EXPORT unsigned short SF_SCRIPT_FUNCTION__ScriptData_Opcode_Get(RE::SCRIPT_FUNCTION::ScriptData* self) { return self->opcode; }
 SF_EXPORT void SF_SCRIPT_FUNCTION__ScriptData_Opcode_Set(RE::SCRIPT_FUNCTION::ScriptData* self, unsigned short value) { self->opcode = value; }
+SF_EXPORT void SF_SCRIPT_FUNCTION__StringChunk_Delete(RE::SCRIPT_FUNCTION::StringChunk* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::SCRIPT_FUNCTION::Chunk* SF_SCRIPT_FUNCTION__StringChunk_GetNext(RE::SCRIPT_FUNCTION::StringChunk* self) { return self->GetNext(); }
 SF_EXPORT std::int32_t SF_SCRIPT_FUNCTION__StringChunk_GetString(RE::SCRIPT_FUNCTION::StringChunk* self, char* buffer, std::int32_t capacity) {
     auto built = self->GetString();
@@ -17747,11 +17762,13 @@ SF_EXPORT RE::ScrapHeap::Block* SF_ScrapHeap__Block_Prev_Get(RE::ScrapHeap::Bloc
 SF_EXPORT void SF_ScrapHeap__Block_Prev_Set(RE::ScrapHeap::Block* self, RE::ScrapHeap::Block* value) { self->prev = value; }
 SF_EXPORT unsigned long long SF_ScrapHeap__Block_SizeFlags_Get(RE::ScrapHeap::Block* self) { return self->sizeFlags; }
 SF_EXPORT void SF_ScrapHeap__Block_SizeFlags_Set(RE::ScrapHeap::Block* self, unsigned long long value) { self->sizeFlags = value; }
+SF_EXPORT void SF_ScrapHeap__FreeBlock_Delete(RE::ScrapHeap::FreeBlock* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::ScrapHeap::FreeBlock* SF_ScrapHeap__FreeBlock_Left_Get(RE::ScrapHeap::FreeBlock* self) { return self->left; }
 SF_EXPORT void SF_ScrapHeap__FreeBlock_Left_Set(RE::ScrapHeap::FreeBlock* self, RE::ScrapHeap::FreeBlock* value) { self->left = value; }
 SF_EXPORT RE::ScrapHeap::FreeBlock* SF_ScrapHeap__FreeBlock_New() { return SF_NewOnGameHeap<RE::ScrapHeap::FreeBlock>(); }
 SF_EXPORT RE::ScrapHeap::FreeBlock* SF_ScrapHeap__FreeBlock_Right_Get(RE::ScrapHeap::FreeBlock* self) { return self->right; }
 SF_EXPORT void SF_ScrapHeap__FreeBlock_Right_Set(RE::ScrapHeap::FreeBlock* self, RE::ScrapHeap::FreeBlock* value) { self->right = value; }
+SF_EXPORT void SF_ScrapHeap__FreeTreeNode_Delete(RE::ScrapHeap::FreeTreeNode* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::ScrapHeap::FreeTreeNode* SF_ScrapHeap__FreeTreeNode_LeftNode_Get(RE::ScrapHeap::FreeTreeNode* self) { return self->leftNode; }
 SF_EXPORT void SF_ScrapHeap__FreeTreeNode_LeftNode_Set(RE::ScrapHeap::FreeTreeNode* self, RE::ScrapHeap::FreeTreeNode* value) { self->leftNode = value; }
 SF_EXPORT RE::ScrapHeap::FreeTreeNode* SF_ScrapHeap__FreeTreeNode_New() { return SF_NewOnGameHeap<RE::ScrapHeap::FreeTreeNode>(); }
@@ -18167,6 +18184,7 @@ SF_EXPORT RE::SkyrimVM::VR_RUNTIME_DATA* SF_SkyrimVM_GetVRRuntimeData(RE::Skyrim
 SF_EXPORT RE::SkyrimVM* SF_SkyrimVM_GetRuntimeData(RE::SkyrimVM* self) { return self; }
 SF_EXPORT RE::SkyrimVM::RUNTIME_DATA2& SF_SkyrimVM_GetRuntimeData2(RE::SkyrimVM* self) { return self->GetRuntimeData2(); }
 SF_EXPORT RE::SkyrimVM::VM_RUNTIME_DATA& SF_SkyrimVM_GetVMRuntimeData(RE::SkyrimVM* self) { return self->GetVMRuntimeData(); }
+SF_EXPORT void SF_SkyrimVM__InventoryEventFilterLists_Delete(RE::SkyrimVM::InventoryEventFilterLists* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT std::int32_t SF_SkyrimVM__InventoryEventFilterLists_ItemListsForFiltering(RE::SkyrimVM::InventoryEventFilterLists* self, unsigned int* buffer, std::int32_t capacity) { return SF_CopyEntries(self->itemListsForFiltering, buffer, capacity); }
 SF_EXPORT std::int32_t SF_SkyrimVM__InventoryEventFilterLists_ItemsForFiltering(RE::SkyrimVM::InventoryEventFilterLists* self, unsigned int* buffer, std::int32_t capacity) { return SF_CopyEntries(self->itemsForFiltering, buffer, capacity); }
 SF_EXPORT RE::SkyrimVM::InventoryEventFilterLists* SF_SkyrimVM__InventoryEventFilterLists_New() { return SF_NewOnGameHeap<RE::SkyrimVM::InventoryEventFilterLists>(); }
@@ -18174,6 +18192,7 @@ SF_EXPORT unsigned int SF_SkyrimVM__LOSDataEvent_AkTargetFormID_Get(RE::SkyrimVM
 SF_EXPORT void SF_SkyrimVM__LOSDataEvent_AkTargetFormID_Set(RE::SkyrimVM::LOSDataEvent* self, unsigned int value) { self->akTargetFormID = value; }
 SF_EXPORT unsigned int SF_SkyrimVM__LOSDataEvent_AkViewerFormID_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->akViewerFormID; }
 SF_EXPORT void SF_SkyrimVM__LOSDataEvent_AkViewerFormID_Set(RE::SkyrimVM::LOSDataEvent* self, unsigned int value) { self->akViewerFormID = value; }
+SF_EXPORT void SF_SkyrimVM__LOSDataEvent_Delete(RE::SkyrimVM::LOSDataEvent* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned long long SF_SkyrimVM__LOSDataEvent_Handle_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->handle; }
 SF_EXPORT void SF_SkyrimVM__LOSDataEvent_Handle_Set(RE::SkyrimVM::LOSDataEvent* self, unsigned long long value) { self->handle = value; }
 SF_EXPORT RE::SkyrimVM::LOSDataEvent::PreviousLOS SF_SkyrimVM__LOSDataEvent_LastLOSCheckResult_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->lastLOSCheckResult; }
@@ -18181,6 +18200,7 @@ SF_EXPORT void SF_SkyrimVM__LOSDataEvent_LastLOSCheckResult_Set(RE::SkyrimVM::LO
 SF_EXPORT RE::SkyrimVM::LOSDataEvent::LOSEventType SF_SkyrimVM__LOSDataEvent_LosEventType_Get(RE::SkyrimVM::LOSDataEvent* self) { return self->losEventType; }
 SF_EXPORT void SF_SkyrimVM__LOSDataEvent_LosEventType_Set(RE::SkyrimVM::LOSDataEvent* self, RE::SkyrimVM::LOSDataEvent::LOSEventType value) { self->losEventType = value; }
 SF_EXPORT RE::SkyrimVM::LOSDataEvent* SF_SkyrimVM__LOSDataEvent_New() { return SF_NewOnGameHeap<RE::SkyrimVM::LOSDataEvent>(); }
+SF_EXPORT void SF_SkyrimVM__MenuOpenClose_Delete(RE::SkyrimVM::MenuOpenClose* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned long long SF_SkyrimVM__MenuOpenClose_Handle_Get(RE::SkyrimVM::MenuOpenClose* self) { return self->handle; }
 SF_EXPORT void SF_SkyrimVM__MenuOpenClose_Handle_Set(RE::SkyrimVM::MenuOpenClose* self, unsigned long long value) { self->handle = value; }
 SF_EXPORT const char* SF_SkyrimVM__MenuOpenClose_MenuName_Get(RE::SkyrimVM::MenuOpenClose* self) { return self->menuName.c_str(); }
@@ -18201,6 +18221,7 @@ SF_EXPORT RE::BSSpinLock* SF_SkyrimVM__RUNTIME_DATA2_RegisteredStatsEventsLock_G
 SF_EXPORT RE::BSSpinLock* SF_SkyrimVM__RUNTIME_DATA2_RenderSafeQueueLock_Get(RE::SkyrimVM::RUNTIME_DATA2* self) { return &self->renderSafeQueueLock; }
 SF_EXPORT std::int32_t SF_SkyrimVM__RUNTIME_DATA2_UserLogMap(RE::SkyrimVM::RUNTIME_DATA2* self, SF_Entry_string_SkyrimScript_Logger* buffer, std::int32_t capacity) { return SF_CopyEntries(self->userLogMap, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
 SF_EXPORT RE::BSSpinLock* SF_SkyrimVM__RUNTIME_DATA2_UserLogMapLock_Get(RE::SkyrimVM::RUNTIME_DATA2* self) { return &self->userLogMapLock; }
+SF_EXPORT void SF_SkyrimVM__UpdateDataEvent_Delete(RE::SkyrimVM::UpdateDataEvent* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned long long SF_SkyrimVM__UpdateDataEvent_Handle_Get(RE::SkyrimVM::UpdateDataEvent* self) { return self->handle; }
 SF_EXPORT void SF_SkyrimVM__UpdateDataEvent_Handle_Set(RE::SkyrimVM::UpdateDataEvent* self, unsigned long long value) { self->handle = value; }
 SF_EXPORT RE::SkyrimVM::UpdateDataEvent* SF_SkyrimVM__UpdateDataEvent_New() { return SF_NewOnGameHeap<RE::SkyrimVM::UpdateDataEvent>(); }
@@ -22297,6 +22318,7 @@ SF_EXPORT RE::bhkWorldObject* SF_bhkEntityListener_GetMatchingWorldObject(RE::bh
 SF_EXPORT void SF_bhkEntityListener_Update(RE::bhkEntityListener* self, float a0) { self->Update(a0); }
 SF_EXPORT unsigned int SF_bhkGroupConstraint_CollisionGroup_Get(RE::bhkGroupConstraint* self) { return self->collisionGroup; }
 SF_EXPORT void SF_bhkGroupConstraint_CollisionGroup_Set(RE::bhkGroupConstraint* self, unsigned int value) { self->collisionGroup = value; }
+SF_EXPORT void SF_bhkMeshMaterial_Delete(RE::bhkMeshMaterial* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::MATERIAL_ID SF_bhkMeshMaterial_MaterialID_Get(RE::bhkMeshMaterial* self) { return self->materialID; }
 SF_EXPORT void SF_bhkMeshMaterial_MaterialID_Set(RE::bhkMeshMaterial* self, RE::MATERIAL_ID value) { self->materialID = value; }
 SF_EXPORT RE::bhkMeshMaterial* SF_bhkMeshMaterial_New() { return SF_NewOnGameHeap<RE::bhkMeshMaterial>(); }
@@ -22669,6 +22691,7 @@ SF_EXPORT void SF_hkReferencedObject_MemSizeAndFlags_Set(RE::hkReferencedObject*
 SF_EXPORT volatile short SF_hkReferencedObject_ReferenceCount_Get(RE::hkReferencedObject* self) { return self->referenceCount; }
 SF_EXPORT void SF_hkReferencedObject_ReferenceCount_Set(RE::hkReferencedObject* self, volatile short value) { self->referenceCount = value; }
 SF_EXPORT void SF_hkReferencedObject_RemoveReference(RE::hkReferencedObject* self) { self->RemoveReference(); }
+SF_EXPORT void SF_hkRotation_Delete(RE::hkRotation* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::hkRotation* SF_hkRotation_New() { return SF_NewOnGameHeap<RE::hkRotation>(); }
 SF_EXPORT std::int32_t SF_hkSimpleLocalFrame_Children(RE::hkSimpleLocalFrame* self, RE::hkLocalFrame** buffer, std::int32_t capacity) { return SF_CopyEntries(self->children, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.get(); }); }
 SF_EXPORT RE::hkLocalFrameGroup* SF_hkSimpleLocalFrame_Group_Get(RE::hkSimpleLocalFrame* self) { return self->group; }
@@ -23059,6 +23082,7 @@ SF_EXPORT RE::hkRefVariant* SF_hkbContext_NodeToIndexMap_Get(RE::hkbContext* sel
 SF_EXPORT RE::hkaDefaultAnimationControlMapperData* SF_hkbContext_SharedEventQueue_Get(RE::hkbContext* self) { return self->sharedEventQueue; }
 SF_EXPORT void SF_hkbContext_SharedEventQueue_Set(RE::hkbContext* self, RE::hkaDefaultAnimationControlMapperData* value) { self->sharedEventQueue = value; }
 SF_EXPORT RE::hkRefVariant* SF_hkbContext_World_Get(RE::hkbContext* self) { return &self->world; }
+SF_EXPORT void SF_hkbEvent_Delete(RE::hkbEvent* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::hkbEvent* SF_hkbEvent_New() { return SF_NewOnGameHeap<RE::hkbEvent>(); }
 SF_EXPORT RE::hkbNode* SF_hkbEvent_Sender_Get(RE::hkbEvent* self) { return self->sender; }
 SF_EXPORT void SF_hkbEvent_Sender_Set(RE::hkbEvent* self, RE::hkbNode* value) { self->sender = value; }
@@ -23073,6 +23097,7 @@ SF_EXPORT void SF_hkbEventInfo_Flags_Set(RE::hkbEventInfo* self, unsigned int va
 SF_EXPORT bool SF_hkbEventInfo_isSilent(RE::hkbEventInfo* self) { return self->isSilent(); }
 SF_EXPORT bool SF_hkbEventInfo_isSyncPoint(RE::hkbEventInfo* self) { return self->isSyncPoint(); }
 SF_EXPORT RE::hkbEventInfo* SF_hkbEventInfo_New() { return SF_NewOnGameHeap<RE::hkbEventInfo>(); }
+SF_EXPORT void SF_hkbEventProperty_Delete(RE::hkbEventProperty* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::hkbEventProperty* SF_hkbEventProperty_New() { return SF_NewOnGameHeap<RE::hkbEventProperty>(); }
 SF_EXPORT RE::hkQuaternion* SF_hkbFootIkDriver_AlignWithGroundRotation_Get(RE::hkbFootIkDriver* self) { return &self->alignWithGroundRotation; }
 SF_EXPORT float SF_hkbFootIkDriver_DeltaTime_Get(RE::hkbFootIkDriver* self) { return self->deltaTime; }
@@ -23323,6 +23348,7 @@ SF_EXPORT short SF_hkbWorldFromModelModeData_PoseMatchingBone1_Get(RE::hkbWorldF
 SF_EXPORT void SF_hkbWorldFromModelModeData_PoseMatchingBone1_Set(RE::hkbWorldFromModelModeData* self, short value) { self->poseMatchingBone1 = value; }
 SF_EXPORT short SF_hkbWorldFromModelModeData_PoseMatchingBone2_Get(RE::hkbWorldFromModelModeData* self) { return self->poseMatchingBone2; }
 SF_EXPORT void SF_hkbWorldFromModelModeData_PoseMatchingBone2_Set(RE::hkbWorldFromModelModeData* self, short value) { self->poseMatchingBone2 = value; }
+SF_EXPORT void SF_hkp2dAngConstraintAtom_Delete(RE::hkp2dAngConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned char SF_hkp2dAngConstraintAtom_FreeRotationAxis_Get(RE::hkp2dAngConstraintAtom* self) { return self->freeRotationAxis; }
 SF_EXPORT void SF_hkp2dAngConstraintAtom_FreeRotationAxis_Set(RE::hkp2dAngConstraintAtom* self, unsigned char value) { self->freeRotationAxis = value; }
 SF_EXPORT RE::hkp2dAngConstraintAtom* SF_hkp2dAngConstraintAtom_New() { return SF_NewOnGameHeap<RE::hkp2dAngConstraintAtom>(); }
@@ -23425,6 +23451,7 @@ SF_EXPORT std::int32_t SF_hkpAgentNnTrack_Sectors(RE::hkpAgentNnTrack* self, RE:
 SF_EXPORT std::int32_t SF_hkpAllCdPointCollector_Hits(RE::hkpAllCdPointCollector* self, const RE::hkpRootCdPoint** buffer, std::int32_t capacity) { return SF_CopyEntries(self->hits, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT std::int32_t SF_hkpAllRayHitCollector_Hits(RE::hkpAllRayHitCollector* self, const RE::hkpWorldRayCastOutput** buffer, std::int32_t capacity) { return SF_CopyEntries(self->hits, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT std::int32_t SF_hkpAllRayHitTempCollector_Hits(RE::hkpAllRayHitTempCollector* self, const RE::hkpWorldRayCastOutput** buffer, std::int32_t capacity) { return SF_CopyEntries(self->hits, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT void SF_hkpAngFrictionConstraintAtom_Delete(RE::hkpAngFrictionConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_hkpAngFrictionConstraintAtom_Enabled_Get(RE::hkpAngFrictionConstraintAtom* self) { return self->enabled; }
 SF_EXPORT void SF_hkpAngFrictionConstraintAtom_Enabled_Set(RE::hkpAngFrictionConstraintAtom* self, bool value) { self->enabled = value; }
 SF_EXPORT unsigned char SF_hkpAngFrictionConstraintAtom_FirstFrictionAxis_Get(RE::hkpAngFrictionConstraintAtom* self) { return self->firstFrictionAxis; }
@@ -23436,6 +23463,7 @@ SF_EXPORT unsigned char SF_hkpAngFrictionConstraintAtom_NumFrictionAxes_Get(RE::
 SF_EXPORT void SF_hkpAngFrictionConstraintAtom_NumFrictionAxes_Set(RE::hkpAngFrictionConstraintAtom* self, unsigned char value) { self->numFrictionAxes = value; }
 SF_EXPORT float SF_hkpAngLimitConstraintAtom_AngularLimitsTauFactor_Get(RE::hkpAngLimitConstraintAtom* self) { return self->angularLimitsTauFactor; }
 SF_EXPORT void SF_hkpAngLimitConstraintAtom_AngularLimitsTauFactor_Set(RE::hkpAngLimitConstraintAtom* self, float value) { self->angularLimitsTauFactor = value; }
+SF_EXPORT void SF_hkpAngLimitConstraintAtom_Delete(RE::hkpAngLimitConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_hkpAngLimitConstraintAtom_Enabled_Get(RE::hkpAngLimitConstraintAtom* self) { return self->enabled; }
 SF_EXPORT void SF_hkpAngLimitConstraintAtom_Enabled_Set(RE::hkpAngLimitConstraintAtom* self, bool value) { self->enabled = value; }
 SF_EXPORT unsigned char SF_hkpAngLimitConstraintAtom_LimitAxis_Get(RE::hkpAngLimitConstraintAtom* self) { return self->limitAxis; }
@@ -23447,6 +23475,7 @@ SF_EXPORT void SF_hkpAngLimitConstraintAtom_MinAngle_Set(RE::hkpAngLimitConstrai
 SF_EXPORT RE::hkpAngLimitConstraintAtom* SF_hkpAngLimitConstraintAtom_New() { return SF_NewOnGameHeap<RE::hkpAngLimitConstraintAtom>(); }
 SF_EXPORT short SF_hkpAngMotorConstraintAtom_CorrespondingAngLimitSolverResultOffset_Get(RE::hkpAngMotorConstraintAtom* self) { return self->correspondingAngLimitSolverResultOffset; }
 SF_EXPORT void SF_hkpAngMotorConstraintAtom_CorrespondingAngLimitSolverResultOffset_Set(RE::hkpAngMotorConstraintAtom* self, short value) { self->correspondingAngLimitSolverResultOffset = value; }
+SF_EXPORT void SF_hkpAngMotorConstraintAtom_Delete(RE::hkpAngMotorConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_hkpAngMotorConstraintAtom_Enabled_Get(RE::hkpAngMotorConstraintAtom* self) { return self->enabled; }
 SF_EXPORT void SF_hkpAngMotorConstraintAtom_Enabled_Set(RE::hkpAngMotorConstraintAtom* self, bool value) { self->enabled = value; }
 SF_EXPORT short SF_hkpAngMotorConstraintAtom_InitializedOffset_Get(RE::hkpAngMotorConstraintAtom* self) { return self->initializedOffset; }
@@ -23463,6 +23492,7 @@ SF_EXPORT void SF_hkpAngMotorConstraintAtom_TargetAngle_Set(RE::hkpAngMotorConst
 SF_EXPORT std::int32_t SF_hkpArrayAction_Entities(RE::hkpArrayAction* self, RE::hkpEntity ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->entities, buffer, capacity); }
 SF_EXPORT unsigned char SF_hkpBallSocketConstraintAtom_BodiesToNotify_Get(RE::hkpBallSocketConstraintAtom* self) { return self->bodiesToNotify; }
 SF_EXPORT void SF_hkpBallSocketConstraintAtom_BodiesToNotify_Set(RE::hkpBallSocketConstraintAtom* self, unsigned char value) { self->bodiesToNotify = value; }
+SF_EXPORT void SF_hkpBallSocketConstraintAtom_Delete(RE::hkpBallSocketConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT float SF_hkpBallSocketConstraintAtom_InertiaStabilizationFactor_Get(RE::hkpBallSocketConstraintAtom* self) { return self->inertiaStabilizationFactor; }
 SF_EXPORT void SF_hkpBallSocketConstraintAtom_InertiaStabilizationFactor_Set(RE::hkpBallSocketConstraintAtom* self, float value) { self->inertiaStabilizationFactor = value; }
 SF_EXPORT float SF_hkpBallSocketConstraintAtom_MaxImpulse_Get(RE::hkpBallSocketConstraintAtom* self) { return self->maxImpulse; }
@@ -23720,6 +23750,7 @@ SF_EXPORT float SF_hkpCollidable_AllowedPenetrationDepth_Get(RE::hkpCollidable* 
 SF_EXPORT void SF_hkpCollidable_AllowedPenetrationDepth_Set(RE::hkpCollidable* self, float value) { self->allowedPenetrationDepth = value; }
 SF_EXPORT RE::hkpCollidable::BoundingVolumeData* SF_hkpCollidable_BoundingVolumeData_Get(RE::hkpCollidable* self) { return &self->boundingVolumeData; }
 SF_EXPORT RE::hkpTypedBroadPhaseHandle* SF_hkpCollidable_BroadPhaseHandle_Get(RE::hkpCollidable* self) { return &self->broadPhaseHandle; }
+SF_EXPORT void SF_hkpCollidable_Delete(RE::hkpCollidable* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned char SF_hkpCollidable_ForceCollideOntoPpu_Get(RE::hkpCollidable* self) { return self->forceCollideOntoPpu; }
 SF_EXPORT void SF_hkpCollidable_ForceCollideOntoPpu_Set(RE::hkpCollidable* self, unsigned char value) { self->forceCollideOntoPpu = value; }
 SF_EXPORT RE::COL_LAYER SF_hkpCollidable_GetCollisionLayer(RE::hkpCollidable* self) { return self->GetCollisionLayer(); }
@@ -23885,6 +23916,7 @@ SF_EXPORT RE::hkpConeLimitConstraintAtom::MeasurementMode SF_hkpConeLimitConstra
 SF_EXPORT void SF_hkpConeLimitConstraintAtom_AngleMeasurementMode_Set(RE::hkpConeLimitConstraintAtom* self, RE::hkpConeLimitConstraintAtom::MeasurementMode value) { self->angleMeasurementMode = value; }
 SF_EXPORT float SF_hkpConeLimitConstraintAtom_AngularLimitsTauFactor_Get(RE::hkpConeLimitConstraintAtom* self) { return self->angularLimitsTauFactor; }
 SF_EXPORT void SF_hkpConeLimitConstraintAtom_AngularLimitsTauFactor_Set(RE::hkpConeLimitConstraintAtom* self, float value) { self->angularLimitsTauFactor = value; }
+SF_EXPORT void SF_hkpConeLimitConstraintAtom_Delete(RE::hkpConeLimitConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_hkpConeLimitConstraintAtom_Enabled_Get(RE::hkpConeLimitConstraintAtom* self) { return self->enabled; }
 SF_EXPORT void SF_hkpConeLimitConstraintAtom_Enabled_Set(RE::hkpConeLimitConstraintAtom* self, bool value) { self->enabled = value; }
 SF_EXPORT float SF_hkpConeLimitConstraintAtom_MaxAngle_Get(RE::hkpConeLimitConstraintAtom* self) { return self->maxAngle; }
@@ -23999,6 +24031,7 @@ SF_EXPORT bool SF_hkpContactPointEvent_LastCallbackForFullManifold_Get(RE::hkpCo
 SF_EXPORT void SF_hkpContactPointEvent_LastCallbackForFullManifold_Set(RE::hkpContactPointEvent* self, bool value) { self->lastCallbackForFullManifold = value; }
 SF_EXPORT RE::hkpContactPointEvent::Type SF_hkpContactPointEvent_Type_Get(RE::hkpContactPointEvent* self) { return self->type; }
 SF_EXPORT void SF_hkpContactPointEvent_Type_Set(RE::hkpContactPointEvent* self, RE::hkpContactPointEvent::Type value) { self->type = value; }
+SF_EXPORT void SF_hkpContactPointProperties_Delete(RE::hkpContactPointProperties* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT float SF_hkpContactPointProperties_InternalData_Get(RE::hkpContactPointProperties* self) { return self->internalData; }
 SF_EXPORT void SF_hkpContactPointProperties_InternalData_Set(RE::hkpContactPointProperties* self, float value) { self->internalData = value; }
 SF_EXPORT RE::hkpContactPointProperties* SF_hkpContactPointProperties_New() { return SF_NewOnGameHeap<RE::hkpContactPointProperties>(); }
@@ -24110,6 +24143,7 @@ SF_EXPORT float SF_hkpLinearCastCollisionInput_CachedPathLength_Get(RE::hkpLinea
 SF_EXPORT void SF_hkpLinearCastCollisionInput_CachedPathLength_Set(RE::hkpLinearCastCollisionInput* self, float value) { self->cachedPathLength = value; }
 SF_EXPORT RE::hkpCollisionAgentConfig* SF_hkpLinearCastCollisionInput_Config_Get(RE::hkpLinearCastCollisionInput* self) { return self->config; }
 SF_EXPORT void SF_hkpLinearCastCollisionInput_Config_Set(RE::hkpLinearCastCollisionInput* self, RE::hkpCollisionAgentConfig* value) { self->config = value; }
+SF_EXPORT void SF_hkpLinearCastCollisionInput_Delete(RE::hkpLinearCastCollisionInput* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT float SF_hkpLinearCastCollisionInput_MaxExtraPenetration_Get(RE::hkpLinearCastCollisionInput* self) { return self->maxExtraPenetration; }
 SF_EXPORT void SF_hkpLinearCastCollisionInput_MaxExtraPenetration_Set(RE::hkpLinearCastCollisionInput* self, float value) { self->maxExtraPenetration = value; }
 SF_EXPORT RE::hkpLinearCastCollisionInput* SF_hkpLinearCastCollisionInput_New() { return SF_NewOnGameHeap<RE::hkpLinearCastCollisionInput>(); }
@@ -24122,6 +24156,7 @@ SF_EXPORT float SF_hkpLinearCastInput_StartPointTolerance_Get(RE::hkpLinearCastI
 SF_EXPORT void SF_hkpLinearCastInput_StartPointTolerance_Set(RE::hkpLinearCastInput* self, float value) { self->startPointTolerance = value; }
 SF_EXPORT RE::hkVector4* SF_hkpLinearCastInput_To_Get(RE::hkpLinearCastInput* self) { return &self->to; }
 SF_EXPORT std::int32_t SF_hkpLinkedCollidable_CollisionEntries(RE::hkpLinkedCollidable* self, const RE::hkpLinkedCollidable::CollisionEntry** buffer, std::int32_t capacity) { return SF_CopyEntries(self->collisionEntries, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT void SF_hkpLinkedCollidable_Delete(RE::hkpLinkedCollidable* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::hkpLinkedCollidable* SF_hkpLinkedCollidable_New() { return SF_NewOnGameHeap<RE::hkpLinkedCollidable>(); }
 SF_EXPORT RE::hkpAgentNnEntry* SF_hkpLinkedCollidable__CollisionEntry_AgentEntry_Get(RE::hkpLinkedCollidable::CollisionEntry* self) { return self->agentEntry; }
 SF_EXPORT void SF_hkpLinkedCollidable__CollisionEntry_AgentEntry_Set(RE::hkpLinkedCollidable::CollisionEntry* self, RE::hkpAgentNnEntry* value) { self->agentEntry = value; }
@@ -24253,6 +24288,7 @@ SF_EXPORT RE::hkpCollisionQualityInfo* SF_hkpProcessCollisionInput_CollisionQual
 SF_EXPORT void SF_hkpProcessCollisionInput_CollisionQualityInfo_Set(RE::hkpProcessCollisionInput* self, RE::hkpCollisionQualityInfo* value) { self->collisionQualityInfo = value; }
 SF_EXPORT RE::hkpCollisionAgentConfig* SF_hkpProcessCollisionInput_Config_Get(RE::hkpProcessCollisionInput* self) { return self->config; }
 SF_EXPORT void SF_hkpProcessCollisionInput_Config_Set(RE::hkpProcessCollisionInput* self, RE::hkpCollisionAgentConfig* value) { self->config = value; }
+SF_EXPORT void SF_hkpProcessCollisionInput_Delete(RE::hkpProcessCollisionInput* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT void* SF_hkpProcessCollisionInput_DynamicsInfo_Get(RE::hkpProcessCollisionInput* self) { return self->dynamicsInfo; }
 SF_EXPORT bool SF_hkpProcessCollisionInput_EnableDeprecatedWelding_Get(RE::hkpProcessCollisionInput* self) { return self->enableDeprecatedWelding; }
 SF_EXPORT void SF_hkpProcessCollisionInput_EnableDeprecatedWelding_Set(RE::hkpProcessCollisionInput* self, bool value) { self->enableDeprecatedWelding = value; }
@@ -24283,6 +24319,7 @@ SF_EXPORT RE::hkpRagdollMotorConstraintAtom* SF_hkpRagdollConstraintData__Atoms_
 SF_EXPORT RE::hkpSetupStabilizationAtom* SF_hkpRagdollConstraintData__Atoms_SetupStabilization_Get(RE::hkpRagdollConstraintData::Atoms* self) { return &self->setupStabilization; }
 SF_EXPORT RE::hkpSetLocalTransformsConstraintAtom* SF_hkpRagdollConstraintData__Atoms_Transforms_Get(RE::hkpRagdollConstraintData::Atoms* self) { return &self->transforms; }
 SF_EXPORT RE::hkpTwistLimitConstraintAtom* SF_hkpRagdollConstraintData__Atoms_TwistLimit_Get(RE::hkpRagdollConstraintData::Atoms* self) { return &self->twistLimit; }
+SF_EXPORT void SF_hkpRagdollMotorConstraintAtom_Delete(RE::hkpRagdollMotorConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_hkpRagdollMotorConstraintAtom_Enabled_Get(RE::hkpRagdollMotorConstraintAtom* self) { return self->enabled; }
 SF_EXPORT void SF_hkpRagdollMotorConstraintAtom_Enabled_Set(RE::hkpRagdollMotorConstraintAtom* self, bool value) { self->enabled = value; }
 SF_EXPORT short SF_hkpRagdollMotorConstraintAtom_InitializedOffset_Get(RE::hkpRagdollMotorConstraintAtom* self) { return self->initializedOffset; }
@@ -24312,9 +24349,11 @@ SF_EXPORT unsigned int SF_hkpRootCdPoint_ShapeKeyA_Get(RE::hkpRootCdPoint* self)
 SF_EXPORT void SF_hkpRootCdPoint_ShapeKeyA_Set(RE::hkpRootCdPoint* self, unsigned int value) { self->shapeKeyA = value; }
 SF_EXPORT unsigned int SF_hkpRootCdPoint_ShapeKeyB_Get(RE::hkpRootCdPoint* self) { return self->shapeKeyB; }
 SF_EXPORT void SF_hkpRootCdPoint_ShapeKeyB_Set(RE::hkpRootCdPoint* self, unsigned int value) { self->shapeKeyB = value; }
+SF_EXPORT void SF_hkpSetLocalTransformsConstraintAtom_Delete(RE::hkpSetLocalTransformsConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::hkpSetLocalTransformsConstraintAtom* SF_hkpSetLocalTransformsConstraintAtom_New() { return SF_NewOnGameHeap<RE::hkpSetLocalTransformsConstraintAtom>(); }
 SF_EXPORT RE::hkTransform* SF_hkpSetLocalTransformsConstraintAtom_TransformA_Get(RE::hkpSetLocalTransformsConstraintAtom* self) { return &self->transformA; }
 SF_EXPORT RE::hkTransform* SF_hkpSetLocalTransformsConstraintAtom_TransformB_Get(RE::hkpSetLocalTransformsConstraintAtom* self) { return &self->transformB; }
+SF_EXPORT void SF_hkpSetupStabilizationAtom_Delete(RE::hkpSetupStabilizationAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_hkpSetupStabilizationAtom_Enabled_Get(RE::hkpSetupStabilizationAtom* self) { return self->enabled; }
 SF_EXPORT void SF_hkpSetupStabilizationAtom_Enabled_Set(RE::hkpSetupStabilizationAtom* self, bool value) { self->enabled = value; }
 SF_EXPORT float SF_hkpSetupStabilizationAtom_MaxAngle_Get(RE::hkpSetupStabilizationAtom* self) { return self->maxAngle; }
@@ -24381,6 +24420,7 @@ SF_EXPORT RE::hkpShapeRayCastInput* SF_hkpShapeRayCastInput_New() { return SF_Ne
 SF_EXPORT const RE::hkpRayShapeCollectionFilter* SF_hkpShapeRayCastInput_RayShapeCollectionFilter_Get(RE::hkpShapeRayCastInput* self) { return self->rayShapeCollectionFilter; }
 SF_EXPORT RE::hkVector4* SF_hkpShapeRayCastInput_To_Get(RE::hkpShapeRayCastInput* self) { return &self->to; }
 SF_EXPORT void SF_hkpShapeRayCastOutput_ChangeLevel(RE::hkpShapeRayCastOutput* self, int a0) { self->ChangeLevel(a0); }
+SF_EXPORT void SF_hkpShapeRayCastOutput_Delete(RE::hkpShapeRayCastOutput* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::hkpShapeRayCastOutput* SF_hkpShapeRayCastOutput_New() { return SF_NewOnGameHeap<RE::hkpShapeRayCastOutput>(); }
 SF_EXPORT void SF_hkpShapeRayCastOutput_SetKey(RE::hkpShapeRayCastOutput* self, unsigned int a0) { self->SetKey(a0); }
 SF_EXPORT int SF_hkpShapeRayCastOutput_ShapeKeyIndex_Get(RE::hkpShapeRayCastOutput* self) { return self->shapeKeyIndex; }
@@ -24545,6 +24585,7 @@ SF_EXPORT RE::hkVector4* SF_hkpSurfaceInfo_SurfaceNormal_Get(RE::hkpSurfaceInfo*
 SF_EXPORT RE::hkVector4* SF_hkpSurfaceInfo_SurfaceVelocity_Get(RE::hkpSurfaceInfo* self) { return &self->surfaceVelocity; }
 SF_EXPORT float SF_hkpTwistLimitConstraintAtom_AngularLimitsTauFactor_Get(RE::hkpTwistLimitConstraintAtom* self) { return self->angularLimitsTauFactor; }
 SF_EXPORT void SF_hkpTwistLimitConstraintAtom_AngularLimitsTauFactor_Set(RE::hkpTwistLimitConstraintAtom* self, float value) { self->angularLimitsTauFactor = value; }
+SF_EXPORT void SF_hkpTwistLimitConstraintAtom_Delete(RE::hkpTwistLimitConstraintAtom* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_hkpTwistLimitConstraintAtom_Enabled_Get(RE::hkpTwistLimitConstraintAtom* self) { return self->enabled; }
 SF_EXPORT void SF_hkpTwistLimitConstraintAtom_Enabled_Set(RE::hkpTwistLimitConstraintAtom* self, bool value) { self->enabled = value; }
 SF_EXPORT float SF_hkpTwistLimitConstraintAtom_MaxAngle_Get(RE::hkpTwistLimitConstraintAtom* self) { return self->maxAngle; }
@@ -24557,6 +24598,7 @@ SF_EXPORT void SF_hkpTwistLimitConstraintAtom_RefAxis_Set(RE::hkpTwistLimitConst
 SF_EXPORT unsigned char SF_hkpTwistLimitConstraintAtom_TwistAxis_Get(RE::hkpTwistLimitConstraintAtom* self) { return self->twistAxis; }
 SF_EXPORT void SF_hkpTwistLimitConstraintAtom_TwistAxis_Set(RE::hkpTwistLimitConstraintAtom* self, unsigned char value) { self->twistAxis = value; }
 SF_EXPORT RE::CFilter* SF_hkpTypedBroadPhaseHandle_CollisionFilterInfo_Get(RE::hkpTypedBroadPhaseHandle* self) { return &self->collisionFilterInfo; }
+SF_EXPORT void SF_hkpTypedBroadPhaseHandle_Delete(RE::hkpTypedBroadPhaseHandle* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::hkpTypedBroadPhaseHandle* SF_hkpTypedBroadPhaseHandle_New() { return SF_NewOnGameHeap<RE::hkpTypedBroadPhaseHandle>(); }
 SF_EXPORT signed char SF_hkpTypedBroadPhaseHandle_ObjectQualityType_Get(RE::hkpTypedBroadPhaseHandle* self) { return self->objectQualityType; }
 SF_EXPORT void SF_hkpTypedBroadPhaseHandle_ObjectQualityType_Set(RE::hkpTypedBroadPhaseHandle* self, signed char value) { self->objectQualityType = value; }
@@ -24870,6 +24912,7 @@ SF_EXPORT RE::CFilter* SF_hkpWorldRayCastInput_FilterInfo_Get(RE::hkpWorldRayCas
 SF_EXPORT RE::hkVector4* SF_hkpWorldRayCastInput_From_Get(RE::hkpWorldRayCastInput* self) { return &self->from; }
 SF_EXPORT RE::hkpWorldRayCastInput* SF_hkpWorldRayCastInput_New() { return SF_NewOnGameHeap<RE::hkpWorldRayCastInput>(); }
 SF_EXPORT RE::hkVector4* SF_hkpWorldRayCastInput_To_Get(RE::hkpWorldRayCastInput* self) { return &self->to; }
+SF_EXPORT void SF_hkpWorldRayCastOutput_Delete(RE::hkpWorldRayCastOutput* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::hkpWorldRayCastOutput* SF_hkpWorldRayCastOutput_New() { return SF_NewOnGameHeap<RE::hkpWorldRayCastOutput>(); }
 SF_EXPORT const RE::hkpCollidable* SF_hkpWorldRayCastOutput_RootCollidable_Get(RE::hkpWorldRayCastOutput* self) { return self->rootCollidable; }
 SF_EXPORT int SF_hkpWorldRayCaster_CollectorSize_Get(RE::hkpWorldRayCaster* self) { return self->collectorSize; }

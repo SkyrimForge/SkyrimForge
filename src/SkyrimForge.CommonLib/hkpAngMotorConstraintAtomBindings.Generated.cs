@@ -10,6 +10,8 @@ public static class hkpAngMotorConstraintAtomBindings
     extension(hkpAngMotorConstraintAtom self)
     {
         public short CorrespondingAngLimitSolverResultOffset { get => NativeBindings.SF_hkpAngMotorConstraintAtom_CorrespondingAngLimitSolverResultOffset_Get(self.Address); set => NativeBindings.SF_hkpAngMotorConstraintAtom_CorrespondingAngLimitSolverResultOffset_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpAngMotorConstraintAtom_Delete(self.Address);
         public bool Enabled { get => NativeBindings.SF_hkpAngMotorConstraintAtom_Enabled_Get(self.Address); set => NativeBindings.SF_hkpAngMotorConstraintAtom_Enabled_Set(self.Address, value); }
         public short InitializedOffset { get => NativeBindings.SF_hkpAngMotorConstraintAtom_InitializedOffset_Get(self.Address); set => NativeBindings.SF_hkpAngMotorConstraintAtom_InitializedOffset_Set(self.Address, value); }
         public hkpConstraintMotor? Motor { get => hkpConstraintMotor.OrNull(NativeBindings.SF_hkpAngMotorConstraintAtom_Motor_Get(self.Address)); set => NativeBindings.SF_hkpAngMotorConstraintAtom_Motor_Set(self.Address, value?.Address ?? 0); }

@@ -11,6 +11,8 @@ public static class BipedAnimBindings
     {
         public ObjectReference? ActorRef { get => ObjectReference.OrNull(NativeBindings.SF_BipedAnim_ActorRef_Get(self.Address)); set => NativeBindings.SF_BipedAnim_ActorRef_Set(self.Address, value?.Address ?? 0); }
         public ReadableGameList<BIPOBJECT> BufferedObjects => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BipedAnim_BufferedObjects(address, ref first, capacity), BIPOBJECT.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BipedAnim_BufferedObjects));
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BipedAnim_Delete(self.Address);
         public BIPOBJECT? GetShieldObject() => BIPOBJECT.OrNull(NativeBindings.SF_BipedAnim_GetShieldObject(self.Address));
         public ReadableGameList<BIPOBJECT> Objects => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BipedAnim_Objects(address, ref first, capacity), BIPOBJECT.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BipedAnim_Objects));
         public void RemoveAllParts() => NativeBindings.SF_BipedAnim_RemoveAllParts(self.Address);

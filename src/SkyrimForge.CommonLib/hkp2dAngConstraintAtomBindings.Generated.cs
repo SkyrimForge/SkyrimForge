@@ -9,6 +9,8 @@ public static class hkp2dAngConstraintAtomBindings
 {
     extension(hkp2dAngConstraintAtom self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkp2dAngConstraintAtom_Delete(self.Address);
         public byte FreeRotationAxis { get => NativeBindings.SF_hkp2dAngConstraintAtom_FreeRotationAxis_Get(self.Address); set => NativeBindings.SF_hkp2dAngConstraintAtom_FreeRotationAxis_Set(self.Address, value); }
     }
 

@@ -21,4 +21,10 @@ public static class hkpShapeRayCastOutputBindings
         /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static hkpShapeRayCastOutput New() => hkpShapeRayCastOutput.FromAddress(NativeBindings.SF_hkpShapeRayCastOutput_New());
     }
+
+    extension(hkpShapeRayCastOutput self)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpShapeRayCastOutput_Delete(self.Address);
+    }
 }

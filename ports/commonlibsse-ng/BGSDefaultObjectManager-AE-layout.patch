@@ -1,0 +1,39 @@
+diff --git a/src/RE/B/BGSDefaultObjectManager.cpp b/src/RE/B/BGSDefaultObjectManager.cpp
+--- a/src/RE/B/BGSDefaultObjectManager.cpp
++++ b/src/RE/B/BGSDefaultObjectManager.cpp
+@@ -20,6 +20,10 @@ namespace RE
+ 				result = (0xFFFF0000 & a_idx) >> 16;
+ 			} else {
+ 				result = 0x0000FFFF & a_idx;
++				// AE places its two Creation Club help manuals before the mods help form list, which SE has at 363.
++				if (Module::IsAE() && result == 363) {
++					result = 365;
++				}
+ 				if (Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99)) {
+ 					if (result >= 263) {
+ 						result += 6;
+@@ -38,7 +42,7 @@ namespace RE
+ 		if (idx == kInvalid) {
+ 			return nullptr;
+ 		}
+-		assert(idx < static_cast<std::size_t>(Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? 372 : Relocate(364, 364, 369)));
++		assert(idx < static_cast<std::size_t>(Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? 372 : Relocate(364, 366, 369)));
+ 		return IsObjectInitialized(idx) ?
+ 		           &(&RelocateMember<TESForm*>(this, 0x20, 0x20))[idx] :
+ 		           nullptr;
+@@ -52,12 +56,12 @@ namespace RE
+ 
+ 	bool BGSDefaultObjectManager::IsObjectInitialized(std::size_t a_idx) const noexcept
+ 	{
+-		const auto count = static_cast<std::size_t>(Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? 372 : Relocate(364, 364, 369));
++		const auto count = static_cast<std::size_t>(Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? 372 : Relocate(364, 366, 369));
+ 		if (a_idx >= count) {
+ 			return false;
+ 		}
+-		const std::uintptr_t objectInitOffset = Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? 0xBC0 : 0xB80;
+-		return (&RelocateMember<bool>(this, objectInitOffset, 0xBA8))[a_idx];
++		// The flags follow the objects.
++		return (&RelocateMember<bool>(this, 0x20 + count * sizeof(TESForm*)))[a_idx];
+ 	}
+ 
+ 	TESForm** BGSDefaultObjectManager::GetAe1799Object(Ae1799Object a_object) noexcept

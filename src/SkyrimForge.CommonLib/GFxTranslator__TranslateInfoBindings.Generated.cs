@@ -15,7 +15,7 @@ public static class GFxTranslator__TranslateInfoBindings
         public GFxTranslator.TranslateInfo.Flag Flags { get => (GFxTranslator.TranslateInfo.Flag)NativeBindings.SF_GFxTranslator__TranslateInfo_Flags_Get(self.Address); set => NativeBindings.SF_GFxTranslator__TranslateInfo_Flags_Set(self.Address, (byte)value); }
         public string? InstanceName => Marshal.PtrToStringUTF8(NativeBindings.SF_GFxTranslator__TranslateInfo_InstanceName_Get(self.Address));
         public bool IsKeyHTML() => NativeBindings.SF_GFxTranslator__TranslateInfo_IsKeyHTML(self.Address);
-        public nint Key => NativeBindings.SF_GFxTranslator__TranslateInfo_Key_Get(self.Address);
+        public string? Key => Marshal.PtrToStringUni(NativeBindings.SF_GFxTranslator__TranslateInfo_Key_Get(self.Address));
         public GFxWStringBuffer? Result => GFxWStringBuffer.OrNull(NativeBindings.SF_GFxTranslator__TranslateInfo_Result_Get(self.Address));
         public void SetResult(string resultText, ulong resultLen) => NativeBindings.SF_GFxTranslator__TranslateInfo_SetResult(self.Address, resultText ?? throw new System.ArgumentNullException(nameof(resultText)), resultLen);
         public void SetResultHTML(string resultHTML, ulong resultLen) => NativeBindings.SF_GFxTranslator__TranslateInfo_SetResultHTML(self.Address, resultHTML ?? throw new System.ArgumentNullException(nameof(resultHTML)), resultLen);

@@ -221,14 +221,8 @@ namespace
 	// Whether FxDelegateHandler begins the type's objects at this table, so its second entry is Accept. The mangled name is the same on every runtime.
 	bool BeginsWithDelegateHandler(std::uintptr_t handlerTable)
 	{
-		const auto* locator = *reinterpret_cast<const RE::RTTI::CompleteObjectLocator* const*>(handlerTable - sizeof(void*));
-		const RE::RTTI::ClassHierarchyDescriptor* hierarchy = locator->classDescriptor.get();
-		// CommonLib declares the base class array as one descriptor. It is an array of offsets from the image base, one for each base.
-		const auto* bases = reinterpret_cast<const std::uint32_t*>(hierarchy->baseClassArray.get());
-		const std::uintptr_t imageBase = REL::Module::get().base();
-		return locator->offset == 0 && std::any_of(bases, bases + hierarchy->numBaseClasses, [imageBase](std::uint32_t base) {
-			const auto* descriptor = reinterpret_cast<const RE::RTTI::BaseClassDescriptor*>(imageBase + base);
-			return descriptor->pmd.mDisp == 0 && std::strcmp(descriptor->typeDescriptor->mangled_name(), ".?AVFxDelegateHandler@@") == 0;
+		return SF_RTTI_Locator(handlerTable)->offset == 0 && std::ranges::any_of(SF_RTTI_BaseClasses(handlerTable), [](const RE::RTTI::BaseClassDescriptor* base) {
+			return base->pmd.mDisp == 0 && std::strcmp(base->typeDescriptor->mangled_name(), ".?AVFxDelegateHandler@@") == 0;
 		});
 	}
 

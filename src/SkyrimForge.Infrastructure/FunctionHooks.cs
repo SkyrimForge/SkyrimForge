@@ -38,6 +38,24 @@ internal sealed class FunctionHooks(string owner) : IFrameworkFunctionHooks
     }
 
     /// <inheritdoc/>
+    public nint ReplaceVirtualTableEntry(string typeName, string baseTypeName, int index, nint replacement)
+    {
+        ArgumentNullException.ThrowIfNull(typeName);
+        ArgumentNullException.ThrowIfNull(baseTypeName);
+        int status = NativeRuntime.SF_Hook_FindVTable(typeName, baseTypeName, out uint table);
+        return status switch
+        {
+            0 => ReplaceVirtualTableEntry(typeName, (int)table, index, replacement),
+            1 => throw new InvalidOperationException(VirtualTables.CreateNoAddressMessage(typeName, 0)),
+            2 => throw new InvalidOperationException(VirtualTables.CreateNoAddressMessage(baseTypeName, 0)),
+            3 => throw new InvalidOperationException($"{baseTypeName} is not a base class of {typeName} in the running game version."),
+            4 => throw new InvalidOperationException($"{baseTypeName} occurs more than once among the base classes of {typeName}, so the name selects no single table."),
+            5 => throw new InvalidOperationException($"{baseTypeName} is a virtual base class of {typeName}, whose table this lookup does not find."),
+            _ => throw new InvalidOperationException($"None of the tables CommonLib declares for {typeName} begins its {baseTypeName} subobject in the running game version.")
+        };
+    }
+
+    /// <inheritdoc/>
     public nint FindCallSite(GameFunction caller, GameFunction callee, int occurrence = 0, int searchLength = 0x200)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(occurrence);

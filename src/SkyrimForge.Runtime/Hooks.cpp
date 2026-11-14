@@ -13,6 +13,7 @@
 #include <cstring>
 #include <mutex>
 #include <span>
+#include <vector>
 
 namespace
 {
@@ -129,6 +130,80 @@ SF_EXPORT bool SF_AddressLibrary_Names(std::uint64_t se, std::uint64_t ae, std::
 SF_EXPORT std::uintptr_t SF_Hook_VTable(const char* name, std::uint32_t table)
 {
 	return SF_VTable_Lookup(name, table);
+}
+
+const RE::RTTI::CompleteObjectLocator* SF_RTTI_Locator(std::uintptr_t vtable)
+{
+	return *reinterpret_cast<const RE::RTTI::CompleteObjectLocator* const*>(vtable - sizeof(void*));
+}
+
+std::vector<const RE::RTTI::BaseClassDescriptor*> SF_RTTI_BaseClasses(std::uintptr_t vtable)
+{
+	const RE::RTTI::ClassHierarchyDescriptor* hierarchy = SF_RTTI_Locator(vtable)->classDescriptor.get();
+	// CommonLib declares the base class array as one descriptor. It is an array of offsets from the image base, one for each base.
+	const auto* offsets = reinterpret_cast<const std::uint32_t*>(hierarchy->baseClassArray.get());
+	const std::uintptr_t imageBase = REL::Module::get().base();
+	std::vector<const RE::RTTI::BaseClassDescriptor*> bases;
+	for (std::uint32_t i = 0; i < hierarchy->numBaseClasses; ++i)
+	{
+		bases.push_back(reinterpret_cast<const RE::RTTI::BaseClassDescriptor*>(imageBase + offsets[i]));
+	}
+	return bases;
+}
+
+// Writes the index, in CommonLib's array of the type's tables, of the table at the start of the base class's subobject.
+// Returns 0 when the table is found, 1 when no address is known for the type's first table, 2 when none is known for the base class's,
+// 3 when the type has no such base class, 4 when the base class occurs more than once among its bases, 5 when it is a virtual base,
+// and 6 when no table with a known address begins at its subobject.
+SF_EXPORT std::int32_t SF_Hook_FindVTable(const char* typeName, const char* baseTypeName, std::uint32_t* table)
+{
+	const std::uintptr_t typeTable = SF_VTable_Lookup(typeName, 0);
+	if (typeTable == 0)
+	{
+		return 1;
+	}
+	const std::uintptr_t baseTable = SF_VTable_Lookup(baseTypeName, 0);
+	if (baseTable == 0)
+	{
+		return 2;
+	}
+	const RE::RTTI::TypeDescriptor* baseType = SF_RTTI_Locator(baseTable)->typeDescriptor.get();
+	const RE::RTTI::BaseClassDescriptor* match = nullptr;
+	for (const RE::RTTI::BaseClassDescriptor* base : SF_RTTI_BaseClasses(typeTable))
+	{
+		if (base->typeDescriptor.get() == baseType)
+		{
+			if (match != nullptr)
+			{
+				return 4;
+			}
+			match = base;
+		}
+	}
+	if (match == nullptr)
+	{
+		return 3;
+	}
+	// A virtual base's displacement is an offset within the virtual base table, not within the object.
+	const RE::RTTI::PMD& position = match->pmd;
+	if (position.pDisp != -1)
+	{
+		return 5;
+	}
+	// CommonLib pairs each edition's tables by position, so a table the running edition lacks comes after every table it has.
+	for (std::uint32_t i = 0;; ++i)
+	{
+		const std::uintptr_t candidate = SF_VTable_Lookup(typeName, i);
+		if (candidate == 0)
+		{
+			return 6;
+		}
+		if (SF_RTTI_Locator(candidate)->offset == static_cast<std::uint32_t>(position.mDisp))
+		{
+			*table = i;
+			return 0;
+		}
+	}
 }
 
 // Valid until this thread's next hook.

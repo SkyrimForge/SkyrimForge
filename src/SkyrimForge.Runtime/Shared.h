@@ -67,6 +67,11 @@ void SF_AttachGeneratedEventSinks(bool dataLoaded);
 
 std::uintptr_t SF_VTable_Lookup(const char* name, std::uint32_t table);
 
+const RE::RTTI::CompleteObjectLocator* SF_RTTI_Locator(std::uintptr_t vtable);
+
+// The first descriptor is the type's own.
+std::vector<const RE::RTTI::BaseClassDescriptor*> SF_RTTI_BaseClasses(std::uintptr_t vtable);
+
 void SF_Lifecycle_Forward(SKSE::MessagingInterface::Message* message);
 
 extern "C" bool SF_Repair_BSScript__IVirtualMachine_GetPropertyValue(

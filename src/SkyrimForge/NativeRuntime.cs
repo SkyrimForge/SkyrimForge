@@ -14,4 +14,7 @@ internal static partial class NativeRuntime
 
     [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial nint SF_Hook_VTable(string name, uint table);
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial int SF_Hook_FindVTable(string typeName, string baseTypeName, out uint table);
 }

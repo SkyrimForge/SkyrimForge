@@ -22,7 +22,10 @@
 public interface IFunctionHooks
 {
     /// <summary>Replaces one entry of a game type's first virtual method table and returns the entry it displaced.</summary>
-    /// <param name="typeName">The game type's CommonLib name, which a view's summary states after <c>RE::</c>: "TESNPC" for <c>ActorBase</c>.</param>
+    /// <param name="typeName">
+    /// The game type's CommonLib name, which a view's summary states after <c>RE::</c>, as CommonLib's <c>VTABLE_</c> constants write it.
+    /// Examples are "TESNPC" for <c>ActorBase</c> and "BSScript__IVirtualMachine" for <c>RE::BSScript::IVirtualMachine</c>.
+    /// </param>
     /// <param name="index">The entry's index in the first table.</param>
     /// <param name="replacement">The replacement's address, subject to the remarks on <see cref="IFunctionHooks"/>.</param>
     /// <remarks>
@@ -37,7 +40,7 @@ public interface IFunctionHooks
     nint ReplaceVirtualTableEntry(string typeName, int index, nint replacement);
 
     /// <summary>Replaces one entry of one of a game type's virtual method tables and returns the entry it displaced.</summary>
-    /// <param name="typeName">The game type's CommonLib name, which a view's summary states after <c>RE::</c>: "TESNPC" for <c>ActorBase</c>.</param>
+    /// <param name="typeName"><inheritdoc cref="ReplaceVirtualTableEntry(string, int, nint)" path="/param[@name='typeName']/node()"/></param>
     /// <param name="table">The table's index in CommonLib's array of the type's tables: 5 for <c>RE::VTABLE_PlayerCharacter[5]</c>.</param>
     /// <param name="index">The entry's index in that table.</param>
     /// <param name="replacement">The replacement's address, subject to the remarks on <see cref="IFunctionHooks"/>.</param>
@@ -45,6 +48,7 @@ public interface IFunctionHooks
     /// A replacement in a table past the first receives the address of that table's base-class subobject as its first argument.
     /// Only calls through this table, on objects of exactly this type, run the replacement.
     /// CommonLib pairs each edition's tables by position, so where a type's base classes differ between editions, one index can select a different base class's table on each.
+    /// <see cref="ReplaceVirtualTableEntry(string, string, int, nint)"/> selects a table by its base class instead.
     /// An index past the table's end can address an entry of the next table, which is replaced without an error.
     /// </remarks>
     /// <exception cref="System.ArgumentNullException"><paramref name="typeName"/> is <c>null</c>.</exception>
@@ -55,6 +59,29 @@ public interface IFunctionHooks
     /// No table of the name and index has an address in the running game version, or the entry neither addresses code in a loaded module nor was replaced by an earlier hook.
     /// </exception>
     nint ReplaceVirtualTableEntry(string typeName, int table, int index, nint replacement);
+
+    /// <summary>Replaces one entry of a game type's virtual method table for one of its base classes and returns the entry it displaced.</summary>
+    /// <param name="typeName"><inheritdoc cref="ReplaceVirtualTableEntry(string, int, nint)" path="/param[@name='typeName']/node()"/></param>
+    /// <param name="baseTypeName">
+    /// The base class's CommonLib name, written as for <paramref name="typeName"/>: "ActorValueOwner",
+    /// and "BSTEventSink_MenuOpenCloseEvent_" for <c>RE::BSTEventSink&lt;RE::MenuOpenCloseEvent&gt;</c>.
+    /// </param>
+    /// <param name="index">The entry's index in the base class's table.</param>
+    /// <param name="replacement">The replacement's address, subject to the remarks on <see cref="IFunctionHooks"/>.</param>
+    /// <remarks>
+    /// The table is found from the running game's type information, so the name selects the base class's table on every edition.
+    /// A base class at the start of the type's objects, such as <c>TESForm</c> for <c>PlayerCharacter</c>, selects the first table.
+    /// The replacement receives the address of the base-class subobject as its first argument.
+    /// Only calls through this table, on objects of exactly this type, run the replacement.
+    /// An index past the table's end can address an entry of the next table, which is replaced without an error.
+    /// </remarks>
+    /// <exception cref="System.ArgumentNullException"><paramref name="typeName"/> or <paramref name="baseTypeName"/> is <c>null</c>.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="index"/> is negative or greater than 0x1000, or <paramref name="replacement"/> is 0.</exception>
+    /// <exception cref="System.InvalidOperationException">
+    /// The running game version has no address for the first table of either type, the type has no base class of that name, has it more than once, or has it as a virtual base,
+    /// no table of the type begins the base-class subobject, or the entry neither addresses code in a loaded module nor was replaced by an earlier hook.
+    /// </exception>
+    nint ReplaceVirtualTableEntry(string typeName, string baseTypeName, int index, nint replacement);
 
     /// <summary>
     /// Returns the address of a call from <paramref name="caller"/> to <paramref name="callee"/> in the first <paramref name="searchLength"/> bytes of the caller,

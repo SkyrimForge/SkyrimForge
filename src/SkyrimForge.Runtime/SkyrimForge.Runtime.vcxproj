@@ -66,6 +66,7 @@
     <ClCompile Include="ManagedMenu.cpp" />
     <ClCompile Include="MenuRoot.cpp" />
     <ClCompile Include="ScaleformFunction.cpp" />
+    <ClCompile Include="ScaleformValue.cpp" />
     <ClCompile Include="PapyrusEvents.cpp" />
     <ClCompile Include="MessageBox.cpp" />
     <ClCompile Include="Papyrus.cpp" />

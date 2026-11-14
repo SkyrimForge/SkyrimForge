@@ -3,7 +3,7 @@
 /// <summary>The offset of an instruction from a function's entry, in bytes, on each runtime.</summary>
 /// <remarks>
 /// Each offset is valid only for the build it was read from, and a game update can move the instruction.
-/// <see cref="IFunctionHooks.FindCallSite(GameFunction, GameFunction, int, int)"/> finds a call site by address library IDs, which are mapped per build.
+/// <see cref="IFunctionHooks.FindCallSite(GameFunction, GameFunction, int)"/> finds a call site by Address Library IDs instead, which the address library maps for each build.
 /// </remarks>
 public readonly record struct GameOffset(uint SpecialEdition, uint AnniversaryEdition, uint VR)
 {

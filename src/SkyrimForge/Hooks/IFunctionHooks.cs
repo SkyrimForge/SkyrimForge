@@ -84,20 +84,19 @@ public interface IFunctionHooks
     nint ReplaceVirtualTableEntry(string typeName, string baseTypeName, int index, nint replacement);
 
     /// <summary>
-    /// Returns the address of a call from <paramref name="caller"/> to <paramref name="callee"/> in the first <paramref name="searchLength"/> bytes of the caller,
-    /// where <paramref name="occurrence"/> is the zero-based index among those calls.
+    /// Returns the address of a call from <paramref name="caller"/> to <paramref name="callee"/>, where <paramref name="occurrence"/> is the zero-based index among those calls.
     /// </summary>
     /// <remarks>
+    /// The caller's code is searched from its entry to its end, as the executable's exception directory states it.
     /// A call that <see cref="ReplaceCallTarget"/> replaced is found as well, unless a call patch or another SKSE plugin replaced it first.
     /// <see cref="FindCallSite(GameFunction, GameOffset)"/> finds a call another SKSE plugin replaced through SKSE's trampoline.
     /// </remarks>
-    /// <exception cref="System.ArgumentOutOfRangeException">
-    /// <paramref name="occurrence"/> is negative, or <paramref name="searchLength"/> is less than 1 or greater than 0x2000.
-    /// </exception>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="occurrence"/> is negative.</exception>
     /// <exception cref="System.InvalidOperationException">
-    /// The address library has no identifier for the caller or for the callee, or the searched bytes contain no such call.
+    /// The address library has no identifier for the caller or for the callee, no entry of the exception directory begins at the caller's address,
+    /// or the caller contains no such call.
     /// </exception>
-    nint FindCallSite(GameFunction caller, GameFunction callee, int occurrence = 0, int searchLength = 0x200);
+    nint FindCallSite(GameFunction caller, GameFunction callee, int occurrence = 0);
 
     /// <summary>Returns the address of the call instruction <paramref name="offset"/> bytes from the entry of <paramref name="caller"/>.</summary>
     /// <remarks>An offset is valid for one game build only. A call already replaced, through this service or through SKSE's trampoline, is found as well.</remarks>

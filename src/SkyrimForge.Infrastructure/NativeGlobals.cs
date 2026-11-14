@@ -59,7 +59,7 @@ internal static partial class NativeGlobals
     internal static partial nint SF_Hook_ConflictOwner();
 
     [LibraryImport(library)]
-    internal static partial nint SF_Hook_FindCall(nint caller, nint callee, uint occurrence, uint searchLength);
+    internal static partial nint SF_Hook_FindCall(nint caller, nint callee, uint occurrence);
 
     [LibraryImport(library)]
     internal static partial nint SF_Hook_CallAt(nint function, uint seOffset, uint aeOffset, uint vrOffset);

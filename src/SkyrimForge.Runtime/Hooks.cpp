@@ -61,6 +61,30 @@ namespace
 		return IsTrampolineStub(target) ? target : 0;
 	}
 
+	// Returns the end of the function at an address, or 0 if no exception directory entry begins there.
+	// In the game's executables, a split function's later parts are contiguous and chained, and a function's first entry is not chained.
+	std::uintptr_t GetFunctionEnd(std::uintptr_t function)
+	{
+		constexpr std::uint8_t chainInfo = 0x4;
+		DWORD64 imageBase = 0;
+		const RUNTIME_FUNCTION* entry = RtlLookupFunctionEntry(function, &imageBase, nullptr);
+		if (entry == nullptr || imageBase + entry->BeginAddress != function)
+		{
+			return 0;
+		}
+		std::uintptr_t end = imageBase + entry->EndAddress;
+		while (const RUNTIME_FUNCTION* part = RtlLookupFunctionEntry(end, &imageBase, nullptr))
+		{
+			const auto* unwindInfo = reinterpret_cast<const std::uint8_t*>(imageBase + part->UnwindData);
+			if (imageBase + part->BeginAddress != end || ((unwindInfo[0] >> 3) & chainInfo) == 0)
+			{
+				return end;
+			}
+			end = imageBase + part->EndAddress;
+		}
+		return end;
+	}
+
 	// Returns the displaced target, which for a branch an earlier hook replaced is that hook's. The stub is written whole before the branch changes.
 	std::uintptr_t WriteBranch(std::uint8_t opcode, std::uintptr_t site, std::uintptr_t replacement, const char* owner)
 	{
@@ -238,18 +262,19 @@ SF_EXPORT std::uintptr_t SF_Hook_WriteVirtual(std::uintptr_t vtable, std::uint32
 	return existing;
 }
 
+// Returns 0 if no exception directory entry begins at the caller.
 // A data byte equal to E8 is decoded as a call too, and is rejected unless its computed target is the callee.
 // A call SF_Hook_WriteCall replaced is found if one of its replacements displaced the callee, as the first does unless another patch changed the call before it.
-SF_EXPORT std::uintptr_t SF_Hook_FindCall(std::uintptr_t caller, std::uintptr_t callee, std::uint32_t occurrence, std::uint32_t searchLength)
+SF_EXPORT std::uintptr_t SF_Hook_FindCall(std::uintptr_t caller, std::uintptr_t callee, std::uint32_t occurrence)
 {
 	if (caller == 0 || callee == 0)
 	{
 		return 0;
 	}
+	const std::uintptr_t end = GetFunctionEnd(caller);
 	std::uint32_t matchCount = 0;
-	for (std::size_t offset = 0; offset < searchLength; ++offset)
+	for (std::uintptr_t candidate = caller; candidate + branchLength <= end; ++candidate)
 	{
-		const std::uintptr_t candidate = caller + offset;
 		const std::uintptr_t target = GetBranchTarget(candidate, callOpcode, false);
 		if ((target == callee || (target != 0 && SF_Code_HasDisplacedTarget(candidate, callee))) && matchCount++ == occurrence)
 		{

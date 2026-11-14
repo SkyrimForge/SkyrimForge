@@ -68,7 +68,7 @@ SF_EXPORT bool SF_Frame_Register(void (*handler)(float), std::uintptr_t mainLoop
 		return false;
 	}
 
-	std::uintptr_t site = SF_Hook_FindCall(mainLoop, mainUpdate, 0, 0x200);
+	std::uintptr_t site = SF_Hook_FindCall(mainLoop, mainUpdate, 0);
 	if (site == 0)
 	{
 		site = FindReplacedCall(mainLoop, seOffset, aeOffset, vrOffset);

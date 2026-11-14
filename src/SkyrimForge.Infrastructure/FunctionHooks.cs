@@ -56,19 +56,15 @@ internal sealed class FunctionHooks(string owner) : IFrameworkFunctionHooks
     }
 
     /// <inheritdoc/>
-    public nint FindCallSite(GameFunction caller, GameFunction callee, int occurrence = 0, int searchLength = 0x200)
+    public nint FindCallSite(GameFunction caller, GameFunction callee, int occurrence = 0)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(occurrence);
-
-        // The native side reads every byte of the search length, and a byte past the caller's code can match a call in the next function.
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(searchLength);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(searchLength, 0x2000);
-        nint callSite = NativeGlobals.SF_Hook_FindCall(GetAddress(caller), GetAddress(callee), (uint)occurrence, (uint)searchLength);
+        nint callSite = NativeGlobals.SF_Hook_FindCall(GetAddress(caller), GetAddress(callee), (uint)occurrence);
         if (callSite == 0)
         {
             string calls = occurrence == 0 ? "no call" : $"fewer than {occurrence + 1} calls";
-            throw new InvalidOperationException($"The first 0x{searchLength:X} bytes of {caller} contain {calls} to {callee}. "
-                + "A call whose target is already replaced is not matched, and FindCallSite with the call's offset finds it.");
+            throw new InvalidOperationException($"{caller} contains {calls} to {callee}, or no entry of the executable's exception directory begins at the caller's address. "
+                + "A call whose target another SKSE plugin replaced is not matched, and FindCallSite with the call's offset finds it.");
         }
         return callSite;
     }

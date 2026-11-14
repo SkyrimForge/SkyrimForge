@@ -25,7 +25,7 @@ std::string SF_Faults_DescribeAddress(const void* address);
 // Returns the base address of the loaded module containing the address, or 0 if none does.
 std::uintptr_t SF_Code_ModuleBase(std::uintptr_t address);
 
-SF_EXPORT std::uintptr_t SF_Hook_FindCall(std::uintptr_t callerAddress, std::uintptr_t calleeAddress, std::uint32_t occurrence, std::uint32_t searchLength);
+SF_EXPORT std::uintptr_t SF_Hook_FindCall(std::uintptr_t callerAddress, std::uintptr_t calleeAddress, std::uint32_t occurrence);
 
 SF_EXPORT std::uintptr_t SF_Hook_CallAt(std::uintptr_t function, std::uint32_t seOffset, std::uint32_t aeOffset, std::uint32_t vrOffset);
 

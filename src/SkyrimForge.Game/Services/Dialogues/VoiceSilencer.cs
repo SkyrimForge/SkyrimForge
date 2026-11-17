@@ -37,8 +37,6 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     internal void Install()
     {
-        // From CommonLib's Actor.h. The game calls this function once for each response an actor begins to say.
-        const int updateInDialogueVTableIndex = 0x4C;
         events.OnNewGameOrSaveLoading.Subscribe(_ => ClearGreeters());
         unvoicedLipSync.Install();
         try
@@ -46,7 +44,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             SilentVoices.Write();
             instance = this;
             delegate* unmanaged[Thiscall]<Actor, DialogueResponse, byte, byte> replacement = &OnUpdateInDialogue;
-            originalUpdateInDialogue = functionHooks.ReplaceVirtualTableEntry("Character", updateInDialogueVTableIndex, (nint)replacement);
+            originalUpdateInDialogue = functionHooks.ReplaceVirtualFunction("Character", "UpdateInDialogue", (nint)replacement);
             delegate* unmanaged<nint, nint, nint, nint, nint, nint> constructorReplacement = &OnDialogueItemConstructed;
             originalDialogueItemConstructor = (delegate* unmanaged<nint, nint, nint, nint, nint, nint>)functionHooks.DetourFunction(GameFunction.DialogueItem__Ctor,
                 (nint)constructorReplacement);
@@ -135,7 +133,8 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         return [new WrittenResponse(response.Text, response.VoicePath ?? SilentVoices.GetPathForText(response.Text), response.VoicePath == null, response.Emotion, speakerIdle, listenerIdle)];
     }
 
-    // The game builds the reply to a chosen topic, and a greeting that opens a conversation, as the menu's last selected dialogue, a copy of the record's responses.
+    // The game calls UpdateInDialogue once for each response an actor begins to say.
+    // It builds the reply to a chosen topic, and a greeting that opens a conversation, as the menu's last selected dialogue, a copy of the record's responses.
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvThiscall)])]
     private static byte OnUpdateInDialogue(Actor speaker, DialogueResponse response, byte unused)
     {

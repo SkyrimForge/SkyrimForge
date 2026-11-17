@@ -50,6 +50,7 @@
     <ClCompile Include="CodePatches.cpp" />
     <ClCompile Include="CodeDecoding.cpp" />
     <ClCompile Include="VTables.Generated.cpp" />
+    <ClCompile Include="VirtualFunctions.Generated.cpp" />
     <ClCompile Include="Lifecycle.cpp" />
     <ClCompile Include="Console.cpp" />
     <ClCompile Include="ConsoleCommand.cpp" />

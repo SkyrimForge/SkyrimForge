@@ -56,6 +56,27 @@ internal sealed class FunctionHooks(string owner) : IFrameworkFunctionHooks
     }
 
     /// <inheritdoc/>
+    public nint ReplaceVirtualFunction(string typeName, string functionName, nint replacement)
+    {
+        ArgumentNullException.ThrowIfNull(typeName);
+        ArgumentNullException.ThrowIfNull(functionName);
+        ArgumentOutOfRangeException.ThrowIfZero(replacement);
+        int status = NativeRuntime.SF_Hook_FindVirtualFunction(typeName, functionName, out uint table, out uint index);
+        return status switch
+        {
+            0 => ReplaceVirtualTableEntry(typeName, (int)table, (int)index, replacement),
+            1 => throw new InvalidOperationException(VirtualTables.CreateNoAddressMessage(typeName, 0)),
+            2 => throw new InvalidOperationException(
+                $"Neither {typeName} nor any of its base classes with a virtual method table on the running game version introduces a public virtual function called {functionName}."),
+            3 => throw new InvalidOperationException($"A class that introduces {functionName} for {typeName} declares more than one function of that name, so the name selects no single function."),
+            4 => throw new InvalidOperationException($"Two of the classes among {typeName} and its base classes that declare {functionName} give it different tables or entries."),
+            5 => throw new InvalidOperationException($"A class that introduces {functionName} occurs more than once among the base classes of {typeName}, is a virtual base, or begins none of its tables."),
+            6 => throw new InvalidOperationException($"CommonLib's call of {functionName} reads no entry of the first table of the class that declares it on the running game version."),
+            _ => throw new InvalidOperationException($"The entry CommonLib's call of {functionName} reads lies past the end of the table of {typeName} on the running game version.")
+        };
+    }
+
+    /// <inheritdoc/>
     public nint FindCallSite(GameFunction caller, GameFunction callee, int occurrence = 0)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(occurrence);

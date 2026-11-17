@@ -67,6 +67,16 @@ void SF_AttachGeneratedEventSinks(bool dataLoaded);
 
 std::uintptr_t SF_VTable_Lookup(const char* name, std::uint32_t table);
 
+// A virtual function a class declares, by the class's VTABLE_ name. The probe calls it as CommonLib's code does, and is null if the class declares more than one of the name.
+struct SF_VirtualFunction
+{
+	const char* typeName;
+	const char* functionName;
+	void (*probe)(void* object);
+};
+
+std::span<const SF_VirtualFunction> SF_VirtualFunctions();
+
 const RE::RTTI::CompleteObjectLocator* SF_RTTI_Locator(std::uintptr_t vtable);
 
 // The first descriptor is the type's own.

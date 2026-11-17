@@ -84,6 +84,31 @@ public interface IFunctionHooks
     nint ReplaceVirtualTableEntry(string typeName, string baseTypeName, int index, nint replacement);
 
     /// <summary>
+    /// Replaces the entry of a game type's virtual method table that a virtual function occupies, found by the function's name, and returns the entry it displaced.
+    /// </summary>
+    /// <param name="typeName"><inheritdoc cref="ReplaceVirtualTableEntry(string, int, nint)" path="/param[@name='typeName']/node()"/></param>
+    /// <param name="functionName">The function's CommonLib name, such as "ForEachPerkEntry".</param>
+    /// <param name="replacement">The replacement's address, subject to the remarks on <see cref="IFunctionHooks"/>.</param>
+    /// <remarks>
+    /// The table and entry are those that CommonLib's own call of the function reads on the running game version,
+    /// so a function VR or a later AE version places at another entry is replaced at that entry.
+    /// A function a base class other than the first introduces is replaced in the type's table for that base class,
+    /// and the replacement receives the address of that base-class subobject as its first argument.
+    /// Only calls through this table, on objects of exactly this type, run the replacement.
+    /// <see cref="ReplaceVirtualTableEntry(string, string, int, nint)"/> replaces a function whose name a class declares more than once, or one a class template introduces.
+    /// </remarks>
+    /// <exception cref="System.ArgumentNullException"><paramref name="typeName"/> or <paramref name="functionName"/> is <c>null</c>.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="replacement"/> is 0.</exception>
+    /// <exception cref="System.InvalidOperationException">
+    /// The running game version has no address for the type's first table,
+    /// no class with a table on the running game version that introduces a public virtual function of the name is the type or one of its bases,
+    /// the name selects more than one function, table, or entry, a class that introduces the function is a virtual base of the type or begins none of its tables,
+    /// CommonLib's call of the function reads no table entry on the running game version, the entry lies past the end of the type's table on the running game version,
+    /// or the entry neither addresses code in a loaded module nor was replaced by an earlier hook.
+    /// </exception>
+    nint ReplaceVirtualFunction(string typeName, string functionName, nint replacement);
+
+    /// <summary>
     /// Returns the address of a call from <paramref name="caller"/> to <paramref name="callee"/>, where <paramref name="occurrence"/> is the zero-based index among those calls.
     /// </summary>
     /// <remarks>

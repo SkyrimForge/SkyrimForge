@@ -13,10 +13,6 @@ namespace SkyrimForge.ExamplePlugins;
 /// <remarks>The pointer parameters are declared as view types, which are one address each, so they match the game's own parameters.</remarks>
 public sealed class VirtualFunctionPlugin(IFunctionHooks functionHooks, ILog log) : IPlugin
 {
-    private const int processMessageVTableIndex = 0x04;
-
-    private const int activateVTableIndex = 0x37;
-
     private static ILog? replacementLog;
     private static nint originalProcessMessage;
     private static nint originalActivate;
@@ -27,9 +23,9 @@ public sealed class VirtualFunctionPlugin(IFunctionHooks functionHooks, ILog log
     {
         replacementLog = log;
         ProcessMessageFunction processMessage = &OnProcessMessage;
-        originalProcessMessage = functionHooks.ReplaceVirtualTableEntry("StatsMenu", processMessageVTableIndex, (nint)processMessage);
+        originalProcessMessage = functionHooks.ReplaceVirtualFunction("StatsMenu", "ProcessMessage", (nint)processMessage);
         ActivateFunction activate = &OnActivate;
-        originalActivate = functionHooks.ReplaceVirtualTableEntry("TESNPC", activateVTableIndex, (nint)activate);
+        originalActivate = functionHooks.ReplaceVirtualFunction("TESNPC", "Activate", (nint)activate);
         log.Write("Replaced StatsMenu::ProcessMessage and TESNPC::Activate. Open the skills screen or talk to a character.");
     }
 
@@ -57,9 +53,7 @@ public sealed class VirtualFunctionPlugin(IFunctionHooks functionHooks, ILog log
                 replacementLog?.Write($"StatsMenu::ProcessMessage ran for {message.Type}.");
             }
         }
-        catch (Exception)
-        {
-        }
+        catch (Exception) { }
         return ((ProcessMessageFunction)originalProcessMessage)(self, message);
     }
 

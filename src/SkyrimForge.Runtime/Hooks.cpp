@@ -10,9 +10,12 @@
 #include <spdlog/spdlog.h>
 
 #include <algorithm>
+#include <array>
 #include <cstring>
 #include <mutex>
+#include <optional>
 #include <span>
+#include <utility>
 #include <vector>
 
 namespace
@@ -131,6 +134,87 @@ namespace
 	{
 		return REL::IDDB::get().names(identifier);
 	}
+
+	// Raised by the first table entry a probe's call reads. The fault handler records only fault codes, which this is not.
+	constexpr DWORD probeExceptionCode = 0xE0534650;
+
+	// More entries than any table CommonLib declares.
+	constexpr std::uint32_t probedEntryCount = 0x400;
+
+	// A probe's result for a call that reads no entry of the object's first table.
+	constexpr std::uint32_t noEntry = probedEntryCount;
+
+	template <std::uint32_t Entry>
+	void ReportEntry()
+	{
+		const ULONG_PTR entry = Entry;
+		RaiseException(probeExceptionCode, EXCEPTION_NONCONTINUABLE, 1, &entry);
+	}
+
+	template <std::uint32_t... Entries>
+	constexpr std::array<void (*)(), sizeof...(Entries)> MakeFirstTable(std::integer_sequence<std::uint32_t, Entries...>)
+	{
+		return { &ReportEntry<Entries>... };
+	}
+
+	constexpr std::array<void (*)(), probedEntryCount> g_firstTable = MakeFirstTable(std::make_integer_sequence<std::uint32_t, probedEntryCount>());
+	constexpr std::array<void (*)(), probedEntryCount> g_otherTable = [] {
+		std::array<void (*)(), probedEntryCount> table{};
+		table.fill(&ReportEntry<noEntry>);
+		return table;
+	}();
+
+	int ReadEntry(const EXCEPTION_POINTERS* exception, std::uint32_t& entry)
+	{
+		if (exception->ExceptionRecord->ExceptionCode != probeExceptionCode)
+		{
+			return EXCEPTION_CONTINUE_SEARCH;
+		}
+		entry = static_cast<std::uint32_t>(exception->ExceptionRecord->ExceptionInformation[0]);
+		return EXCEPTION_EXECUTE_HANDLER;
+	}
+
+	// Whether the entry and every entry before it address executable memory. A table is followed by data, such as the next table's locator.
+	bool ReachesEntry(std::uintptr_t vtable, std::uint32_t index)
+	{
+		constexpr DWORD executable = PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+		std::uintptr_t regionBegin = 0;
+		std::uintptr_t regionEnd = 0;
+		for (std::uint32_t i = 0; i <= index; ++i)
+		{
+			const std::uintptr_t entry = reinterpret_cast<const std::uintptr_t*>(vtable)[i];
+			if (entry >= regionBegin && entry < regionEnd)
+			{
+				continue;
+			}
+			MEMORY_BASIC_INFORMATION information{};
+			if (VirtualQuery(reinterpret_cast<const void*>(entry), &information, sizeof(information)) == 0 || information.State != MEM_COMMIT
+				|| (information.Protect & executable) == 0)
+			{
+				return false;
+			}
+			regionBegin = reinterpret_cast<std::uintptr_t>(information.BaseAddress);
+			regionEnd = regionBegin + information.RegionSize;
+		}
+		return true;
+	}
+
+	// Returns the entry of the first table the call reads, or noEntry.
+	std::uint32_t RunProbe(void (*probe)(void*))
+	{
+		std::array<const void*, 0x80> object{};
+		object.fill(g_otherTable.data());
+		object[0] = g_firstTable.data();
+		std::uint32_t entry = noEntry;
+		__try
+		{
+			probe(object.data());
+		}
+		__except (ReadEntry(GetExceptionInformation(), entry))
+		{
+		}
+		return entry;
+	}
 }
 
 SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr)
@@ -228,6 +312,71 @@ SF_EXPORT std::int32_t SF_Hook_FindVTable(const char* typeName, const char* base
 			return 0;
 		}
 	}
+}
+
+// Writes the index, in CommonLib's array of the type's tables, of the table that CommonLib's own call of a virtual function reads on this runtime, and the entry it reads.
+// Each class SF_VirtualFunctions lists for the name that is the type or one of its bases is probed, and every one whose call reads an entry must give the same table and entry.
+// Returns 0 when the table and entry are found, 1 when no address is known for the type's first table, 2 when no such class is listed,
+// 3 when one declares more than one function of the name, 4 when two give different tables or entries, 5 when one occurs more than once among the type's bases, is a virtual base,
+// or begins no table of the type, 6 when no call of the function reads an entry of its class's first table on this runtime,
+// and 7 when the type's table on this runtime does not reach the entry.
+SF_EXPORT std::int32_t SF_Hook_FindVirtualFunction(const char* typeName, const char* functionName, std::uint32_t* table, std::uint32_t* index)
+{
+	if (SF_VTable_Lookup(typeName, 0) == 0)
+	{
+		return 1;
+	}
+	bool declared = false;
+	std::optional<std::pair<std::uint32_t, std::uint32_t>> found;
+	for (const SF_VirtualFunction& function : SF_VirtualFunctions())
+	{
+		if (std::strcmp(function.functionName, functionName) != 0)
+		{
+			continue;
+		}
+		std::uint32_t baseTable = 0;
+		const std::int32_t status = SF_Hook_FindVTable(typeName, function.typeName, &baseTable);
+		// The declaring class has no table on this runtime, or is neither the type nor one of its bases.
+		if (status == 2 || status == 3)
+		{
+			continue;
+		}
+		declared = true;
+		if (status != 0)
+		{
+			return 5;
+		}
+		if (function.probe == nullptr)
+		{
+			return 3;
+		}
+		const std::uint32_t entry = RunProbe(function.probe);
+		if (entry == noEntry)
+		{
+			continue;
+		}
+		const std::pair located{ baseTable, entry };
+		if (found.has_value() && *found != located)
+		{
+			return 4;
+		}
+		found = located;
+	}
+	if (!declared)
+	{
+		return 2;
+	}
+	if (!found.has_value())
+	{
+		return 6;
+	}
+	if (!ReachesEntry(SF_VTable_Lookup(typeName, found->first), found->second))
+	{
+		return 7;
+	}
+	*table = found->first;
+	*index = found->second;
+	return 0;
 }
 
 // Valid until this thread's next hook.

@@ -7882,6 +7882,31 @@ public readonly partial record struct BSAnimationGraphManager : IAddressable
         internal static RUNTIME_DATA? OrNull(nint address) => address != 0 ? new RUNTIME_DATA(address) : null;
     }
 
+    /// <summary>
+    /// A view over RE::BSAnimationGraphManager::SubManagerEntry. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial record struct SubManagerEntry : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private SubManagerEntry(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use BSAnimationGraphManager.SubManagerEntry.New(), which allocates one on the game's heap.", error: true)]
+        public SubManagerEntry() => address = 0;
+
+        internal static SubManagerEntry FromAddress(nint address) => new SubManagerEntry(address);
+
+        internal static SubManagerEntry? OrNull(nint address) => address != 0 ? new SubManagerEntry(address) : null;
+    }
+
 }
 
 /// <summary>A view over RE::BSAnimationGraphVariableCache. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -50983,6 +51008,31 @@ public readonly partial record struct PlayerCharacter : ICharacter
         internal static RaceData? OrNull(nint address) => address != 0 ? new RaceData(address) : null;
     }
 
+    /// <summary>
+    /// A view over RE::PlayerCharacter::StandingStonePerk. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial record struct StandingStonePerk : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private StandingStonePerk(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use PlayerCharacter.StandingStonePerk.New(), which allocates one on the game's heap.", error: true)]
+        public StandingStonePerk() => address = 0;
+
+        internal static StandingStonePerk FromAddress(nint address) => new StandingStonePerk(address);
+
+        internal static StandingStonePerk? OrNull(nint address) => address != 0 ? new StandingStonePerk(address) : null;
+    }
+
     /// <summary>A view over RE::PlayerCharacter::VRGrabData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
     public readonly partial record struct VRGrabData : IAddressable
     {
@@ -56384,6 +56434,32 @@ public readonly partial record struct TES : ICellAttachDetachEventSource_
         internal static ParticleObjectCache FromAddress(nint address) => new ParticleObjectCache(address);
 
         internal static ParticleObjectCache? OrNull(nint address) => address != 0 ? new ParticleObjectCache(address) : null;
+
+        /// <summary>
+        /// A view over RE::TES::ParticleObjectCache::CloneArray. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial record struct CloneArray : IAddressable
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private CloneArray(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. Use TES.ParticleObjectCache.CloneArray.New(), which allocates one on the game's heap.", error: true)]
+            public CloneArray() => address = 0;
+
+            internal static CloneArray FromAddress(nint address) => new CloneArray(address);
+
+            internal static CloneArray? OrNull(nint address) => address != 0 ? new CloneArray(address) : null;
+        }
+
     }
 
     /// <summary>A view over RE::TES::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>

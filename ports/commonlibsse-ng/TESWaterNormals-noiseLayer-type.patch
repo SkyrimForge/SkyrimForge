@@ -1,0 +1,27 @@
+diff --git a/include/RE/T/TESWaterNormals.h b/include/RE/T/TESWaterNormals.h
+--- a/include/RE/T/TESWaterNormals.h
++++ b/include/RE/T/TESWaterNormals.h
+@@ -1,7 +1,7 @@
+ #pragma once
+ 
+ #include "RE/N/NiRefObject.h"
+-#include "RE/N/NiSmartPointer.h"
++#include "RE/B/BSResourceHandle.h"
+ 
+ namespace RE
+ {
+@@ -22,10 +22,10 @@ namespace RE
+ 		TESWaterForm*              waterType;      // 18
+ 		std::uint32_t              unk20;          // 20 - noiseScale?
+ 		BSWaterShaderMaterial*     waterMaterial;  // 28
+-		NiPointer<NiSourceTexture> noiseLayer0;    // 30
+-		NiPointer<NiSourceTexture> noiseLayer1;    // 38
+-		NiPointer<NiSourceTexture> noiseLayer2;    // 40
+-		NiPointer<NiSourceTexture> noiseLayer3;    // 48
++		TextureDBHandle            noiseLayer0;    // 30
++		TextureDBHandle            noiseLayer1;    // 38
++		TextureDBHandle            noiseLayer2;    // 40
++		TextureDBHandle            noiseLayer3;    // 48
+ 	};
+ 	static_assert(sizeof(TESWaterNormals) == 0x50);
+ }

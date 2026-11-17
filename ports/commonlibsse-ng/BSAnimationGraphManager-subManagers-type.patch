@@ -1,0 +1,32 @@
+diff --git a/include/RE/B/BSAnimationGraphManager.h b/include/RE/B/BSAnimationGraphManager.h
+--- a/include/RE/B/BSAnimationGraphManager.h
++++ b/include/RE/B/BSAnimationGraphManager.h
+@@ -99,6 +99,19 @@ namespace RE
+ 		};
+ 		static_assert(sizeof(ClipData) == 0x20);
+ 
++		// The game stores a manager's address in value and sets or clears bit 0, so GetManager clears that bit.
++		struct SubManagerEntry
++		{
++			[[nodiscard]] BSAnimationGraphManager* GetManager() const noexcept
++			{
++				return reinterpret_cast<BSAnimationGraphManager*>(value & ~static_cast<std::uintptr_t>(1));
++			}
++
++			// members
++			std::uintptr_t value;  // 00
++		};
++		static_assert(sizeof(SubManagerEntry) == 0x8);
++
+ 		~BSAnimationGraphManager() override;  // 00
+ 
+ 		// override (BSTEventSink<BSAnimationGraphEvent>)
+@@ -135,7 +148,7 @@ namespace RE
+ 		BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>  boundChannels;   // 10
+ 		BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>  bumpedChannels;  // 28
+ 		BSTSmallArray<BSTSmartPointer<BShkbAnimationGraph>> graphs;          // 40
+-		BSTArray<BSAnimationGraphManagerPtr>                subManagers;     // 58
++		BSTArray<SubManagerEntry>                           subManagers;     // 58
+ 		BSAnimationGraphVariableCache                       variableCache;   // 70
+ 
+ #ifndef ENABLE_SKYRIM_AE

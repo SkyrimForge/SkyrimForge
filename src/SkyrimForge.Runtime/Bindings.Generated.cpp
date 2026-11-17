@@ -3072,9 +3072,10 @@ SF_EXPORT std::int32_t SF_BSAnimationGraphManager_Graphs(RE::BSAnimationGraphMan
 SF_EXPORT void SF_BSAnimationGraphManager_Graphs_Clear(RE::BSAnimationGraphManager* self) { self->graphs.clear(); }
 SF_EXPORT bool SF_BSAnimationGraphManager_Graphs_RemoveAt(RE::BSAnimationGraphManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->graphs.size()) { self->graphs.erase(self->graphs.begin() + index); return true; } return false; }
 SF_EXPORT RE::BSAnimationGraphManager::RUNTIME_DATA& SF_BSAnimationGraphManager_GetRuntimeData(RE::BSAnimationGraphManager* self) { return self->GetRuntimeData(); }
-SF_EXPORT std::int32_t SF_BSAnimationGraphManager_SubManagers(RE::BSAnimationGraphManager* self, RE::BSAnimationGraphManager** buffer, std::int32_t capacity) { return SF_CopyEntries(self->subManagers, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.get(); }); }
+SF_EXPORT std::int32_t SF_BSAnimationGraphManager_SubManagers(RE::BSAnimationGraphManager* self, const RE::BSAnimationGraphManager::SubManagerEntry** buffer, std::int32_t capacity) { return SF_CopyEntries(self->subManagers, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_BSAnimationGraphManager_SubManagers_Clear(RE::BSAnimationGraphManager* self) { self->subManagers.clear(); }
 SF_EXPORT bool SF_BSAnimationGraphManager_SubManagers_RemoveAt(RE::BSAnimationGraphManager* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->subManagers.size()) { self->subManagers.erase(self->subManagers.begin() + index); return true; } return false; }
+SF_EXPORT void SF_BSAnimationGraphManager_SubManagers_PushBack(RE::BSAnimationGraphManager* self, const RE::BSAnimationGraphManager::SubManagerEntry* value) { if (value) { self->subManagers.push_back(*value); } }
 SF_EXPORT RE::BSAnimationGraphVariableCache* SF_BSAnimationGraphManager_VariableCache_Get(RE::BSAnimationGraphManager* self) { return &self->variableCache; }
 SF_EXPORT unsigned int SF_BSAnimationGraphManager__RUNTIME_DATA_ActiveGraph_Get(RE::BSAnimationGraphManager::RUNTIME_DATA* self) { return self->activeGraph; }
 SF_EXPORT void SF_BSAnimationGraphManager__RUNTIME_DATA_ActiveGraph_Set(RE::BSAnimationGraphManager::RUNTIME_DATA* self, unsigned int value) { self->activeGraph = value; }
@@ -3082,6 +3083,11 @@ SF_EXPORT RE::BSSpinLock* SF_BSAnimationGraphManager__RUNTIME_DATA_DependentMana
 SF_EXPORT unsigned int SF_BSAnimationGraphManager__RUNTIME_DATA_GenerateDepth_Get(RE::BSAnimationGraphManager::RUNTIME_DATA* self) { return self->generateDepth; }
 SF_EXPORT void SF_BSAnimationGraphManager__RUNTIME_DATA_GenerateDepth_Set(RE::BSAnimationGraphManager::RUNTIME_DATA* self, unsigned int value) { self->generateDepth = value; }
 SF_EXPORT RE::BSSpinLock* SF_BSAnimationGraphManager__RUNTIME_DATA_UpdateLock_Get(RE::BSAnimationGraphManager::RUNTIME_DATA* self) { return &self->updateLock; }
+SF_EXPORT void SF_BSAnimationGraphManager__SubManagerEntry_Delete(RE::BSAnimationGraphManager::SubManagerEntry* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::BSAnimationGraphManager* SF_BSAnimationGraphManager__SubManagerEntry_GetManager(RE::BSAnimationGraphManager::SubManagerEntry* self) { return self->GetManager(); }
+SF_EXPORT RE::BSAnimationGraphManager::SubManagerEntry* SF_BSAnimationGraphManager__SubManagerEntry_New() { return SF_NewOnGameHeap<RE::BSAnimationGraphManager::SubManagerEntry>(); }
+SF_EXPORT unsigned long long SF_BSAnimationGraphManager__SubManagerEntry_Value_Get(RE::BSAnimationGraphManager::SubManagerEntry* self) { return self->value; }
+SF_EXPORT void SF_BSAnimationGraphManager__SubManagerEntry_Value_Set(RE::BSAnimationGraphManager::SubManagerEntry* self, unsigned long long value) { self->value = value; }
 SF_EXPORT void SF_BSAnimationGraphVariableCache_Delete(RE::BSAnimationGraphVariableCache* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BShkbAnimationGraph* SF_BSAnimationGraphVariableCache_GetAnimationGraph(RE::BSAnimationGraphVariableCache* self) { return self->GetAnimationGraph().get(); }
 SF_EXPORT RE::BSSpinLock* SF_BSAnimationGraphVariableCache_GetGraphLock(RE::BSAnimationGraphVariableCache* self) { return self->GetGraphLock(); }
@@ -16353,10 +16359,10 @@ SF_EXPORT unsigned int SF_PlayerCharacter__PLAYER_RUNTIME_DATA_SleepSeconds_Get(
 SF_EXPORT void SF_PlayerCharacter__PLAYER_RUNTIME_DATA_SleepSeconds_Set(RE::PlayerCharacter* self, unsigned int value) { (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->sleepSeconds : self->GetPlayerRuntimeData().sleepSeconds) = value; }
 SF_EXPORT float SF_PlayerCharacter__PLAYER_RUNTIME_DATA_SortActorDistanceTimer_Get(RE::PlayerCharacter* self) { return (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->sortActorDistanceTimer : self->GetPlayerRuntimeData().sortActorDistanceTimer); }
 SF_EXPORT void SF_PlayerCharacter__PLAYER_RUNTIME_DATA_SortActorDistanceTimer_Set(RE::PlayerCharacter* self, float value) { (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->sortActorDistanceTimer : self->GetPlayerRuntimeData().sortActorDistanceTimer) = value; }
-SF_EXPORT std::int32_t SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StandingStonePerks(RE::PlayerCharacter* self, RE::BGSPerk ** buffer, std::int32_t capacity) { return SF_CopyEntries((REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->standingStonePerks : self->GetPlayerRuntimeData().standingStonePerks), buffer, capacity); }
+SF_EXPORT std::int32_t SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StandingStonePerks(RE::PlayerCharacter* self, const RE::PlayerCharacter::StandingStonePerk** buffer, std::int32_t capacity) { return SF_CopyEntries((REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->standingStonePerks : self->GetPlayerRuntimeData().standingStonePerks), buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StandingStonePerks_Clear(RE::PlayerCharacter* self) { (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->standingStonePerks : self->GetPlayerRuntimeData().standingStonePerks).clear(); }
 SF_EXPORT bool SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StandingStonePerks_RemoveAt(RE::PlayerCharacter* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->standingStonePerks : self->GetPlayerRuntimeData().standingStonePerks).size()) { (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->standingStonePerks : self->GetPlayerRuntimeData().standingStonePerks).erase((REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->standingStonePerks : self->GetPlayerRuntimeData().standingStonePerks).begin() + index); return true; } return false; }
-SF_EXPORT void SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StandingStonePerks_PushBack(RE::PlayerCharacter* self, RE::BGSPerk * value) { (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->standingStonePerks : self->GetPlayerRuntimeData().standingStonePerks).push_back(value); }
+SF_EXPORT void SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StandingStonePerks_PushBack(RE::PlayerCharacter* self, const RE::PlayerCharacter::StandingStonePerk* value) { if (value) { (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->standingStonePerks : self->GetPlayerRuntimeData().standingStonePerks).push_back(*value); } }
 SF_EXPORT float SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StealWarningTimer_Get(RE::PlayerCharacter* self) { return (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->stealWarningTimer : self->GetPlayerRuntimeData().stealWarningTimer); }
 SF_EXPORT void SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StealWarningTimer_Set(RE::PlayerCharacter* self, float value) { (REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->stealWarningTimer : self->GetPlayerRuntimeData().stealWarningTimer) = value; }
 SF_EXPORT std::int32_t SF_PlayerCharacter__PLAYER_RUNTIME_DATA_StolenItemValueMap(RE::PlayerCharacter* self, SF_Entry_Faction_StolenItemValueStruct* buffer, std::int32_t capacity) { return SF_CopyEntries((REL::Module::IsVR() ? self->GetVRPlayerRuntimeData()->stolenItemValueMap : self->GetPlayerRuntimeData().stolenItemValueMap), buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, &entry.second }; }); }
@@ -16493,6 +16499,10 @@ SF_EXPORT RE::BGSTextureSet* SF_PlayerCharacter__RaceData_Complexion_Get(RE::Pla
 SF_EXPORT void SF_PlayerCharacter__RaceData_Complexion_Set(RE::PlayerCharacter::RaceData* self, RE::BGSTextureSet* value) { self->complexion = value; }
 SF_EXPORT RE::TESRace* SF_PlayerCharacter__RaceData_Race2_Get(RE::PlayerCharacter::RaceData* self) { return self->race2; }
 SF_EXPORT void SF_PlayerCharacter__RaceData_Race2_Set(RE::PlayerCharacter::RaceData* self, RE::TESRace* value) { self->race2 = value; }
+SF_EXPORT void SF_PlayerCharacter__StandingStonePerk_Delete(RE::PlayerCharacter::StandingStonePerk* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::PlayerCharacter::StandingStonePerk* SF_PlayerCharacter__StandingStonePerk_New() { return SF_NewOnGameHeap<RE::PlayerCharacter::StandingStonePerk>(); }
+SF_EXPORT RE::BGSPerk* SF_PlayerCharacter__StandingStonePerk_Perk_Get(RE::PlayerCharacter::StandingStonePerk* self) { return self->perk; }
+SF_EXPORT void SF_PlayerCharacter__StandingStonePerk_Perk_Set(RE::PlayerCharacter::StandingStonePerk* self, RE::BGSPerk* value) { self->perk = value; }
 SF_EXPORT float SF_PlayerCharacter__VRGrabData_GrabDistance_Get(RE::PlayerCharacter::VRGrabData* self) { return self->grabDistance; }
 SF_EXPORT void SF_PlayerCharacter__VRGrabData_GrabDistance_Set(RE::PlayerCharacter::VRGrabData* self, float value) { self->grabDistance = value; }
 SF_EXPORT float SF_PlayerCharacter__VRGrabData_GrabObjectWeight_Get(RE::PlayerCharacter::VRGrabData* self) { return self->grabObjectWeight; }
@@ -16910,10 +16920,10 @@ SF_EXPORT float SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_SortActorDistanceTime
 SF_EXPORT void SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_SortActorDistanceTimer_Set(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self, float value) { self->sortActorDistanceTimer = value; }
 SF_EXPORT RE::NiNode* SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_SpellDestination_Get(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self) { return self->SpellDestination.get(); }
 SF_EXPORT RE::NiNode* SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_SpellOrigin_Get(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self) { return self->SpellOrigin.get(); }
-SF_EXPORT std::int32_t SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StandingStonePerks(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self, RE::BGSPerk ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->standingStonePerks, buffer, capacity); }
+SF_EXPORT std::int32_t SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StandingStonePerks(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self, const RE::PlayerCharacter::StandingStonePerk** buffer, std::int32_t capacity) { return SF_CopyEntries(self->standingStonePerks, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StandingStonePerks_Clear(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self) { self->standingStonePerks.clear(); }
 SF_EXPORT bool SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StandingStonePerks_RemoveAt(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->standingStonePerks.size()) { self->standingStonePerks.erase(self->standingStonePerks.begin() + index); return true; } return false; }
-SF_EXPORT void SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StandingStonePerks_PushBack(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self, RE::BGSPerk * value) { self->standingStonePerks.push_back(value); }
+SF_EXPORT void SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StandingStonePerks_PushBack(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self, const RE::PlayerCharacter::StandingStonePerk* value) { if (value) { self->standingStonePerks.push_back(*value); } }
 SF_EXPORT float SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StealWarningTimer_Get(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self) { return self->stealWarningTimer; }
 SF_EXPORT void SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StealWarningTimer_Set(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self, float value) { self->stealWarningTimer = value; }
 SF_EXPORT std::int32_t SF_PlayerCharacter__VR_PLAYER_RUNTIME_DATA_StolenItemValueMap(RE::PlayerCharacter::VR_PLAYER_RUNTIME_DATA* self, SF_Entry_Faction_StolenItemValueStruct* buffer, std::int32_t capacity) { return SF_CopyEntries(self->stolenItemValueMap, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, &entry.second }; }); }
@@ -18577,12 +18587,16 @@ SF_EXPORT float SF_TES__AE_RUNTIME_DATA_GridBufferDistanceY_Get(RE::TES::AE_RUNT
 SF_EXPORT void SF_TES__AE_RUNTIME_DATA_GridBufferDistanceY_Set(RE::TES::AE_RUNTIME_DATA* self, float value) { self->gridBufferDistanceY = value; }
 SF_EXPORT unsigned int SF_TES__AE_RUNTIME_DATA_LandBorderMode_Get(RE::TES::AE_RUNTIME_DATA* self) { return self->landBorderMode; }
 SF_EXPORT void SF_TES__AE_RUNTIME_DATA_LandBorderMode_Set(RE::TES::AE_RUNTIME_DATA* self, unsigned int value) { self->landBorderMode = value; }
-SF_EXPORT RE::NiAVObject* SF_TES__ParticleObjectCache_Clones_Get(RE::TES::ParticleObjectCache* self) { return self->clones.get(); }
+SF_EXPORT RE::TES::ParticleObjectCache::CloneArray* SF_TES__ParticleObjectCache_Clones_Get(RE::TES::ParticleObjectCache* self) { return self->clones; }
+SF_EXPORT void SF_TES__ParticleObjectCache_Clones_Set(RE::TES::ParticleObjectCache* self, RE::TES::ParticleObjectCache::CloneArray* value) { self->clones = value; }
 SF_EXPORT void SF_TES__ParticleObjectCache_Delete(RE::TES::ParticleObjectCache* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::NiAVObject* SF_TES__ParticleObjectCache_Model_Get(RE::TES::ParticleObjectCache* self) { return self->model.get(); }
 SF_EXPORT RE::TES::ParticleObjectCache* SF_TES__ParticleObjectCache_New() { return SF_NewOnGameHeap<RE::TES::ParticleObjectCache>(); }
 SF_EXPORT RE::TES::ParticleObjectCache* SF_TES__ParticleObjectCache_Next_Get(RE::TES::ParticleObjectCache* self) { return self->next; }
 SF_EXPORT void SF_TES__ParticleObjectCache_Next_Set(RE::TES::ParticleObjectCache* self, RE::TES::ParticleObjectCache* value) { self->next = value; }
+SF_EXPORT void SF_TES__ParticleObjectCache__CloneArray_Delete(RE::TES::ParticleObjectCache::CloneArray* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::TES::ParticleObjectCache::CloneArray* SF_TES__ParticleObjectCache__CloneArray_New() { return SF_NewOnGameHeap<RE::TES::ParticleObjectCache::CloneArray>(); }
+SF_EXPORT std::int32_t SF_TES__ParticleObjectCache__CloneArray_Objects(RE::TES::ParticleObjectCache::CloneArray* self, RE::NiAVObject** buffer, std::int32_t capacity) { return SF_CopyEntries(self->objects, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.get(); }); }
 SF_EXPORT bool SF_TES__RUNTIME_DATA_AllowUnusedPurge_Get(RE::TES::RUNTIME_DATA* self) { return self->allowUnusedPurge; }
 SF_EXPORT void SF_TES__RUNTIME_DATA_AllowUnusedPurge_Set(RE::TES::RUNTIME_DATA* self, bool value) { self->allowUnusedPurge = value; }
 SF_EXPORT float SF_TES__RUNTIME_DATA_GridBufferDistanceX_Get(RE::TES::RUNTIME_DATA* self) { return self->gridBufferDistanceX; }
@@ -20736,10 +20750,6 @@ SF_EXPORT std::int32_t SF_TESWaterForm_WaterWeatherControl(RE::TESWaterForm* sel
 SF_EXPORT bool SF_TESWaterForm_WaterWeatherControl_Set(RE::TESWaterForm* self, std::int32_t index, RE::TESWaterForm * value) { if (index >= 0 && static_cast<std::size_t>(index) < std::size(self->waterWeatherControl)) { self->waterWeatherControl[index] = value; return true; } return false; }
 SF_EXPORT unsigned char SF_TESWaterNormals_Flags_Get(RE::TESWaterNormals* self) { return self->flags; }
 SF_EXPORT void SF_TESWaterNormals_Flags_Set(RE::TESWaterNormals* self, unsigned char value) { self->flags = value; }
-SF_EXPORT RE::NiSourceTexture* SF_TESWaterNormals_NoiseLayer0_Get(RE::TESWaterNormals* self) { return self->noiseLayer0.get(); }
-SF_EXPORT RE::NiSourceTexture* SF_TESWaterNormals_NoiseLayer1_Get(RE::TESWaterNormals* self) { return self->noiseLayer1.get(); }
-SF_EXPORT RE::NiSourceTexture* SF_TESWaterNormals_NoiseLayer2_Get(RE::TESWaterNormals* self) { return self->noiseLayer2.get(); }
-SF_EXPORT RE::NiSourceTexture* SF_TESWaterNormals_NoiseLayer3_Get(RE::TESWaterNormals* self) { return self->noiseLayer3.get(); }
 SF_EXPORT RE::BSWaterShaderMaterial* SF_TESWaterNormals_WaterMaterial_Get(RE::TESWaterNormals* self) { return self->waterMaterial; }
 SF_EXPORT void SF_TESWaterNormals_WaterMaterial_Set(RE::TESWaterNormals* self, RE::BSWaterShaderMaterial* value) { self->waterMaterial = value; }
 SF_EXPORT RE::TESWaterForm* SF_TESWaterNormals_WaterType_Get(RE::TESWaterNormals* self) { return self->waterType; }

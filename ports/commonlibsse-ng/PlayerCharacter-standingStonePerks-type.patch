@@ -1,0 +1,36 @@
+diff --git a/include/RE/P/PlayerCharacter.h b/include/RE/P/PlayerCharacter.h
+--- a/include/RE/P/PlayerCharacter.h
++++ b/include/RE/P/PlayerCharacter.h
+@@ -529,6 +529,14 @@ namespace RE
+ 		};
+ 		static_assert(sizeof(GameStateData) == 0xC);
+ 
++		struct StandingStonePerk
++		{
++			BGSPerk*      perk;   // 00
++			std::uint32_t unk08;  // 08
++			std::uint32_t pad0C;  // 0C
++		};
++		static_assert(sizeof(StandingStonePerk) == 0x10);
++
+ 		struct PlayerSkills
+ 		{
+ 		public:
+@@ -832,7 +840,7 @@ namespace RE
+ 	BGSNote*                                                unusedNote2;                              /* 4A8 */                                                                                                                               \
+ 	BSTArray<PerkRankData*>                                 addedPerks;                               /* 4B0 */                                                                                                                               \
+ 	BSTArray<BGSPerk*>                                      perks;                                    /* 4C8 */                                                                                                                               \
+-	BSTArray<BGSPerk*>                                      standingStonePerks;                       /* 4E0 */                                                                                                                               \
++	BSTArray<StandingStonePerk>                             standingStonePerks;                       /* 4E0 */                                                                                                                               \
+ 	BSTArray<ObjectRefHandle>                               currentMapMarkers;                        /* 4F8 */                                                                                                                               \
+ 	BSTArray<BSTTuple<NiPoint3, AITimeStamp>>               velocityArray;                            /* 510 */                                                                                                                               \
+ 	BSTArray<ProjectileHandle>                              runesCast;                                /* 528 */                                                                                                                               \
+@@ -985,7 +993,7 @@ namespace RE
+ 	BGSNote*                                                unusedNote2;                              /* A98 - Used for unimplemented formtype BGSNote */                                                                                                                                                                                                                                                 \
+ 	BSTArray<PerkRankData*>                                 addedPerks;                               /* AA0 these 3 here gotta be fixed - guessed based on ae8 */                                                                                                                                                                                                                                        \
+ 	BSTArray<BGSPerk*>                                      perks;                                    /* AB8 guess */                                                                                                                                                                                                                                                                                     \
+-	BSTArray<BGSPerk*>                                      standingStonePerks;                       /* AD0 guess */                                                                                                                                                                                                                                                                                     \
++	BSTArray<StandingStonePerk>                             standingStonePerks;                       /* AD0 guess */                                                                                                                                                                                                                                                                                     \
+ 	BSTArray<ObjectRefHandle>                               currentMapMarkers;                        /* AE8 confirmed */                                                                                                                                                                                                                                                                                 \
+ 	BSTArray<BSTTuple<NiPoint3, AITimeStamp>>               velocityArray;                            /* B00 */                                                                                                                                                                                                                                                                                           \
+ 	BSTArray<ProjectileHandle>                              runesCast;                                /* B18 */                                                                                                                                                                                                                                                                                           \

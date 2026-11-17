@@ -1,0 +1,21 @@
+diff --git a/include/RE/T/TES.h b/include/RE/T/TES.h
+--- a/include/RE/T/TES.h
++++ b/include/RE/T/TES.h
+@@ -54,9 +54,16 @@ namespace RE
+ 		class ParticleObjectCache
+ 		{
+ 		public:
++			// The clones field points to an object of this type. The game stores model in objects[0] and a clone of model in each of the other two entries.
++			struct CloneArray
++			{
++				NiPointer<NiAVObject> objects[3];  // 00
++			};
++			static_assert(sizeof(CloneArray) == 0x18);
++
+ 			// members
+ 			NiPointer<NiAVObject> model;   // 00
+-			NiPointer<NiAVObject> clones;  // 08
++			CloneArray*           clones;  // 08
+ 			ParticleObjectCache*  next;    // 10
+ 		};
+ 		static_assert(sizeof(ParticleObjectCache) == 0x18);

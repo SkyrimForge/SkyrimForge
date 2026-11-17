@@ -9,7 +9,7 @@ public static class TES__ParticleObjectCacheBindings
 {
     extension(TES.ParticleObjectCache self)
     {
-        public NiAVObject? Clones => NiAVObject.OrNull(NativeBindings.SF_TES__ParticleObjectCache_Clones_Get(self.Address));
+        public TES.ParticleObjectCache.CloneArray? Clones { get => TES.ParticleObjectCache.CloneArray.OrNull(NativeBindings.SF_TES__ParticleObjectCache_Clones_Get(self.Address)); set => NativeBindings.SF_TES__ParticleObjectCache_Clones_Set(self.Address, value?.Address ?? 0); }
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TES__ParticleObjectCache_Delete(self.Address);
         public NiAVObject? Model => NiAVObject.OrNull(NativeBindings.SF_TES__ParticleObjectCache_Model_Get(self.Address));

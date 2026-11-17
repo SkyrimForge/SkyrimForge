@@ -8601,6 +8601,9 @@ internal static partial class NativeBindings
     internal static partial bool SF_BSAnimationGraphManager_SubManagers_RemoveAt(nint self, int index);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSAnimationGraphManager_SubManagers_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSAnimationGraphManager_VariableCache_Get(nint self);
 
     [LibraryImport(library)]
@@ -8620,6 +8623,21 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSAnimationGraphManager__RUNTIME_DATA_UpdateLock_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSAnimationGraphManager__SubManagerEntry_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSAnimationGraphManager__SubManagerEntry_GetManager(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSAnimationGraphManager__SubManagerEntry_New();
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_BSAnimationGraphManager__SubManagerEntry_Value_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSAnimationGraphManager__SubManagerEntry_Value_Set(nint self, ulong value);
 
     [LibraryImport(library)]
     internal static partial void SF_BSAnimationGraphVariableCache_Delete(nint self);
@@ -49066,6 +49084,18 @@ internal static partial class NativeBindings
     internal static partial void SF_PlayerCharacter__RaceData_Race2_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_PlayerCharacter__StandingStonePerk_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerCharacter__StandingStonePerk_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_PlayerCharacter__StandingStonePerk_Perk_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_PlayerCharacter__StandingStonePerk_Perk_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial float SF_PlayerCharacter__VRGrabData_GrabDistance_Get(nint self);
 
     [LibraryImport(library)]
@@ -61086,18 +61116,6 @@ internal static partial class NativeBindings
     internal static partial void SF_TESWaterNormals_Flags_Set(nint self, byte value);
 
     [LibraryImport(library)]
-    internal static partial nint SF_TESWaterNormals_NoiseLayer0_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_TESWaterNormals_NoiseLayer1_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_TESWaterNormals_NoiseLayer2_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_TESWaterNormals_NoiseLayer3_Get(nint self);
-
-    [LibraryImport(library)]
     internal static partial nint SF_TESWaterNormals_WaterMaterial_Get(nint self);
 
     [LibraryImport(library)]
@@ -62040,6 +62058,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TES__ParticleObjectCache_Clones_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_TES__ParticleObjectCache_Clones_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial void SF_TES__ParticleObjectCache_Delete(nint self);
 
     [LibraryImport(library)]
@@ -62053,6 +62074,15 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TES__ParticleObjectCache_Next_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TES__ParticleObjectCache__CloneArray_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TES__ParticleObjectCache__CloneArray_New();
+
+    [LibraryImport(library)]
+    internal static partial int SF_TES__ParticleObjectCache__CloneArray_Objects(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_TES__RUNTIME_DATA2_BloodDecalTexture_Get(nint self);

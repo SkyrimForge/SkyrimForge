@@ -11,7 +11,7 @@ public static class ImageSpaceManager__VR_LIGHTING_COMPOSITE_HELPERBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ImageSpaceManager__VR_LIGHTING_COMPOSITE_HELPER_Delete(self.Address);
-        public IndexSettableGameList<ImageSpaceEffect?> Effects => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ImageSpaceManager__VR_LIGHTING_COMPOSITE_HELPER_Effects(address, ref first, capacity), ImageSpaceEffect.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ImageSpaceManager__VR_LIGHTING_COMPOSITE_HELPER_Effects), static (address, index, value) => NativeBindings.SF_ImageSpaceManager__VR_LIGHTING_COMPOSITE_HELPER_Effects_Set(address, index, value?.Address ?? 0));
+        public IndexSettableGameList<BSImagespaceShader?> Effects => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ImageSpaceManager__VR_LIGHTING_COMPOSITE_HELPER_Effects(address, ref first, capacity), BSImagespaceShader.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ImageSpaceManager__VR_LIGHTING_COMPOSITE_HELPER_Effects), static (address, index, value) => NativeBindings.SF_ImageSpaceManager__VR_LIGHTING_COMPOSITE_HELPER_Effects_Set(address, index, value?.Address ?? 0));
     }
 
     extension(ImageSpaceManager.VR_LIGHTING_COMPOSITE_HELPER)

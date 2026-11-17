@@ -11,9 +11,9 @@ public static class ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPERBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_Delete(self.Address);
-        public ImageSpaceEffect? DiffScaleDownsampleCS { get => ImageSpaceEffect.OrNull(NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_DiffScaleDownsampleCS_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_DiffScaleDownsampleCS_Set(self.Address, value?.Address ?? 0); }
+        public BSImagespaceShader? DiffScaleDownsampleCS { get => BSImagespaceShader.OrNull(NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_DiffScaleDownsampleCS_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_DiffScaleDownsampleCS_Set(self.Address, value?.Address ?? 0); }
         public bool Enabled { get => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_Enabled_Get(self.Address); set => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_Enabled_Set(self.Address, value); }
-        public ImageSpaceEffect? HierarchicalDepthCS { get => ImageSpaceEffect.OrNull(NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_HierarchicalDepthCS_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_HierarchicalDepthCS_Set(self.Address, value?.Address ?? 0); }
+        public BSImagespaceShader? HierarchicalDepthCS { get => BSImagespaceShader.OrNull(NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_HierarchicalDepthCS_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__VR_HIERARCHICAL_DEPTH_HELPER_HierarchicalDepthCS_Set(self.Address, value?.Address ?? 0); }
     }
 
     extension(ImageSpaceManager.VR_HIERARCHICAL_DEPTH_HELPER)

@@ -12,7 +12,7 @@ public static class ImageSpaceManager__VR_EXP_HELPERBindings
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ImageSpaceManager__VR_EXP_HELPER_Delete(self.Address);
         public bool Enabled { get => NativeBindings.SF_ImageSpaceManager__VR_EXP_HELPER_Enabled_Get(self.Address); set => NativeBindings.SF_ImageSpaceManager__VR_EXP_HELPER_Enabled_Set(self.Address, value); }
-        public ImageSpaceEffect? Exp { get => ImageSpaceEffect.OrNull(NativeBindings.SF_ImageSpaceManager__VR_EXP_HELPER_Exp_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__VR_EXP_HELPER_Exp_Set(self.Address, value?.Address ?? 0); }
+        public BSImagespaceShader? Exp { get => BSImagespaceShader.OrNull(NativeBindings.SF_ImageSpaceManager__VR_EXP_HELPER_Exp_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__VR_EXP_HELPER_Exp_Set(self.Address, value?.Address ?? 0); }
     }
 
     extension(ImageSpaceManager.VR_EXP_HELPER)

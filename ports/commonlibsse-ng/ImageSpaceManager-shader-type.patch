@@ -1,0 +1,95 @@
+diff --git a/include/RE/I/ImageSpaceManager.h b/include/RE/I/ImageSpaceManager.h
+--- a/include/RE/I/ImageSpaceManager.h
++++ b/include/RE/I/ImageSpaceManager.h
+@@ -317,8 +317,8 @@
+ 		// VR-only non-virtual helpers owned through pointers at VR 1B8, 1C8 and 1E0; the depth and pre-test passes they hold are built at boot but never dispatched
+ 		struct VR_HIERARCHICAL_DEPTH_HELPER
+ 		{
+-			ImageSpaceEffect* hierarchicalDepthCS;    // 00
+-			ImageSpaceEffect* diffScaleDownsampleCS;  // 08
++			BSImagespaceShader* hierarchicalDepthCS;    // 00
++			BSImagespaceShader* diffScaleDownsampleCS;  // 08
+ 			bool              enabled;                // 10
+ 			std::uint8_t      pad11[0x17];            // 11
+ 		};
+@@ -326,7 +326,7 @@
+ 
+ 		struct VR_FULL_SCREEN_HELPER
+ 		{
+-			ImageSpaceEffect* fullScreenVR;  // 00
++			BSImagespaceShader* fullScreenVR;  // 00
+ 			bool              enabled;       // 08
+ 			std::uint8_t      pad09[0xF];    // 09
+ 			float             unk18;         // 18 - 1.0 at construction
+@@ -336,7 +336,7 @@
+ 
+ 		struct VR_EXP_HELPER
+ 		{
+-			ImageSpaceEffect* exp;         // 00
++			BSImagespaceShader* exp;         // 00
+ 			bool              enabled;     // 08
+ 			std::uint8_t      pad09[0xF];  // 09
+ 		};
+@@ -344,7 +344,7 @@
+ 
+ 		struct VR_LIGHTING_COMPOSITE_HELPER
+ 		{
+-			ImageSpaceEffect* effects[3];  // 00
++			BSImagespaceShader* effects[3];  // 00
+ 			std::uint32_t     unk18;       // 18
+ 			std::uint32_t     pad1C;       // 1C
+ 		};
+@@ -352,7 +352,7 @@
+ 
+ 		struct VR_PERLIN_NOISE_HELPER
+ 		{
+-			ImageSpaceEffect* effects[2];  // 00
++			BSImagespaceShader* effects[2];  // 00
+ 			bool              enabled;     // 10
+ 			std::uint8_t      pad11[7];    // 11
+ 		};
+@@ -360,7 +360,7 @@
+ 
+ 		struct VR_REFLECTIONS_RAY_TRACING_HELPER
+ 		{
+-			ImageSpaceEffect* effects[2];   // 00
++			BSImagespaceShader* effects[2];   // 00
+ 			bool              enabled;      // 10
+ 			std::uint8_t      pad11[7];     // 11
+ 			std::uint8_t      unk18[0x20];  // 18 - includes a BSTArray
+@@ -369,7 +369,7 @@
+ 
+ 		struct VR_PRE_TEST_HELPER
+ 		{
+-			ImageSpaceEffect* effects[9];    // 00
++			BSImagespaceShader* effects[9];    // 00
+ 			bool              enabled;       // 48
+ 			std::uint8_t      pad49[0x14F];  // 49
+ 		};
+@@ -381,16 +381,16 @@
+ 		// Display-menu ini defaults, incl. bSAOEnable:Display into enableSAO.
+ 		struct SAOEffectParams
+ 		{
+-			ImageSpaceEffect* blurH;            // 00 - ISSAOBlurH (self)
+-			ImageSpaceEffect* blurV;            // 08 - ISSAOBlurV
+-			ImageSpaceEffect* cameraZ;          // 10 - ISSAOCameraZ
+-			ImageSpaceEffect* compositeSAO;     // 18 - ISSAOCompositeSAO
+-			ImageSpaceEffect* compositeFog;     // 20 - ISSAOCompositeFog
+-			ImageSpaceEffect* compositeSAOFog;  // 28 - ISSAOCompositeSAOFog
+-			ImageSpaceEffect* minify;           // 30 - ISMinify
+-			ImageSpaceEffect* minifyContrast;   // 38 - ISMinifyContrast
+-			ImageSpaceEffect* rawAO;            // 40 - ISSAORawAO
+-			ImageSpaceEffect* rawAONoTemporal;  // 48 - ISSAORawAONoTemporal
++			BSImagespaceShader* blurH;            // 00 - ISSAOBlurH (self)
++			BSImagespaceShader* blurV;            // 08 - ISSAOBlurV
++			BSImagespaceShader* cameraZ;          // 10 - ISSAOCameraZ
++			BSImagespaceShader* compositeSAO;     // 18 - ISSAOCompositeSAO
++			BSImagespaceShader* compositeFog;     // 20 - ISSAOCompositeFog
++			BSImagespaceShader* compositeSAOFog;  // 28 - ISSAOCompositeSAOFog
++			BSImagespaceShader* minify;           // 30 - ISMinify
++			BSImagespaceShader* minifyContrast;   // 38 - ISMinifyContrast
++			BSImagespaceShader* rawAO;            // 40 - ISSAORawAO
++			BSImagespaceShader* rawAONoTemporal;  // 48 - ISSAORawAONoTemporal
+ 			bool              enableSAO;        // 50 - from bSAOEnable:Display (low byte of an 8-byte slot)
+ 			std::uint8_t      pad51[3];         // 51
+ 			std::uint32_t     unk54;            // 54 - always 0 at construction

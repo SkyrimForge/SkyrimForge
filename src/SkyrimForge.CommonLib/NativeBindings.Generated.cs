@@ -37372,34 +37372,67 @@ internal static partial class NativeBindings
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderApplyReflections_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderApplyReflections_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISApplyVolumetricLighting_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISApplyVolumetricLighting_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISBasicCopy_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISBasicCopy_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISBlur_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISBlur_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISCompositeVolumetricLighting_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISCompositeVolumetricLighting_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISCopySubRegionCS_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISCopySubRegionCS_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISDebugSnow_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISDebugSnow_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISExp_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISExp_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISLightingComposite_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISLightingComposite_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISPerlinNoiseCS_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISPerlinNoiseCS_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSAOBlurHCS_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSAOBlurHCS_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSAOBlurH_Get(nint self);
@@ -37411,10 +37444,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSILComposite_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSILComposite_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSimpleColor_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSimpleColor_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSnowSSS_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSnowSSS_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISTemporalAA_Get(nint self);
@@ -37426,16 +37468,31 @@ internal static partial class NativeBindings
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISUnderwaterMask_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISUnderwaterMask_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISUpsampleDynamicResolution_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISUpsampleDynamicResolution_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISVolumetricLightingBlurHCS_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISVolumetricLightingBlurHCS_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISWaterBlend_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISWaterBlend_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderReflectionsRayTracing_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderReflectionsRayTracing_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__RUNTIME_DATA_ConsoleBaseData_Get(nint self);
@@ -37558,6 +37615,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ImageSpaceManager__SAOEffectParams_RawAO_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__ShaderHelper_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ImageSpaceManager__ShaderHelper_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_ImageSpaceManager__ShaderHelper_Shader_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__ShaderHelper_Shader_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__UNK_BSImagespaceShaderISTemporalAA_BSImagespaceShaderISTemporalAAUI_Get(nint self);
@@ -37730,25 +37799,49 @@ internal static partial class NativeBindings
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderApplyReflections_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderApplyReflections_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISApplyVolumetricLighting_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISApplyVolumetricLighting_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISBasicCopy_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISBasicCopy_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISBlur_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISBlur_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISCompositeVolumetricLighting_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISCompositeVolumetricLighting_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISCopySubRegionCS_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISCopySubRegionCS_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISDebugSnow_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISDebugSnow_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSAOBlurHCS_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSAOBlurHCS_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSAOBlurH_Get(nint self);
@@ -37760,10 +37853,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSILComposite_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSILComposite_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSimpleColor_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSimpleColor_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSnowSSS_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISSnowSSS_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISTemporalAA_Get(nint self);
@@ -37775,13 +37877,25 @@ internal static partial class NativeBindings
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISUnderwaterMask_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISUnderwaterMask_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISUpsampleDynamicResolution_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISUpsampleDynamicResolution_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISVolumetricLightingBlurHCS_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISVolumetricLightingBlurHCS_Set(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISWaterBlend_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ImageSpaceManager__VR_RUNTIME_DATA_BSImagespaceShaderISWaterBlend_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_ImageSpaceManager__VR_RUNTIME_DATA_ConsoleBaseData_Get(nint self);
@@ -61963,12 +62077,6 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TES__RUNTIME_DATA2_PlaceableWaterCount_Set(nint self, uint value);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_TES__RUNTIME_DATA2_PlayerCharacter_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial void SF_TES__RUNTIME_DATA2_PlayerCharacter_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial nint SF_TES__RUNTIME_DATA2_QueuedBloodSprayWaterSplashHandle_Get(nint self);

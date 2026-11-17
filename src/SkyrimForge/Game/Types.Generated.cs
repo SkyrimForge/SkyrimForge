@@ -39674,6 +39674,29 @@ public readonly partial record struct ImageSpaceManager : IAddressable
         internal static SAOEffectParams? OrNull(nint address) => address != 0 ? new SAOEffectParams(address) : null;
     }
 
+    /// <summary>A view over RE::ImageSpaceManager::ShaderHelper. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial record struct ShaderHelper : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ShaderHelper(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use ImageSpaceManager.ShaderHelper.New(), which allocates one on the game's heap.", error: true)]
+        public ShaderHelper() => address = 0;
+
+        internal static ShaderHelper FromAddress(nint address) => new ShaderHelper(address);
+
+        internal static ShaderHelper? OrNull(nint address) => address != 0 ? new ShaderHelper(address) : null;
+    }
+
     /// <summary>
     /// A view over RE::ImageSpaceManager::UNK_BSImagespaceShaderISTemporalAA. It stores only the address, so it is valid until the game frees the object.
     /// Its members are extensions.

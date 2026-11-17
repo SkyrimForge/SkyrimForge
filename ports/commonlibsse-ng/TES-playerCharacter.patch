@@ -1,0 +1,12 @@
+diff --git a/include/RE/T/TES.h b/include/RE/T/TES.h
+--- a/include/RE/T/TES.h
++++ b/include/RE/T/TES.h
+@@ -175,7 +175,7 @@ namespace RE
+ 	std::uint64_t                                   unk210;                            /* 210 */                                                                              \
+ 	std::uint64_t                                   unk218;                            /* 218 */                                                                              \
+ 	std::uint64_t                                   unk220;                            /* 220 */                                                                              \
+-	PlayerCharacter*                                playerCharacter;                   /* 228 */                                                                              \
++	std::uint64_t                                   unk228;                            /* 228 */                                                                              \
+ 	std::uint64_t                                   unk230;                            /* 230 */                                                                              \
+ 	std::uint64_t                                   unk238;                            /* 238 */                                                                              \
+ 	std::uint64_t                                   unk240;                            /* 240 */                                                                              \

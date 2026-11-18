@@ -10,6 +10,10 @@ public static class TESWaterNormalsBindings
     extension(TESWaterNormals self)
     {
         public byte Flags { get => NativeBindings.SF_TESWaterNormals_Flags_Get(self.Address); set => NativeBindings.SF_TESWaterNormals_Flags_Set(self.Address, value); }
+        public NiTexture? NoiseLayer0 => NiTexture.OrNull(NativeBindings.SF_TESWaterNormals_NoiseLayer0_Get(self.Address));
+        public NiTexture? NoiseLayer1 => NiTexture.OrNull(NativeBindings.SF_TESWaterNormals_NoiseLayer1_Get(self.Address));
+        public NiTexture? NoiseLayer2 => NiTexture.OrNull(NativeBindings.SF_TESWaterNormals_NoiseLayer2_Get(self.Address));
+        public NiTexture? NoiseLayer3 => NiTexture.OrNull(NativeBindings.SF_TESWaterNormals_NoiseLayer3_Get(self.Address));
         public BSWaterShaderMaterial? WaterMaterial { get => BSWaterShaderMaterial.OrNull(NativeBindings.SF_TESWaterNormals_WaterMaterial_Get(self.Address)); set => NativeBindings.SF_TESWaterNormals_WaterMaterial_Set(self.Address, value?.Address ?? 0); }
         public TESWaterForm? WaterType { get => TESWaterForm.OrNull(NativeBindings.SF_TESWaterNormals_WaterType_Get(self.Address)); set => NativeBindings.SF_TESWaterNormals_WaterType_Set(self.Address, value?.Address ?? 0); }
     }

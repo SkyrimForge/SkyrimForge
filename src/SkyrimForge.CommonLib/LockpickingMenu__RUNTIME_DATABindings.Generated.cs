@@ -22,6 +22,7 @@ public static class LockpickingMenu__RUNTIME_DATABindings
         public float LockKeyTime { get => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_LockKeyTime_Get(self.Address); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_LockKeyTime_Set(self.Address, value); }
         public NiPoint3 LockRotCenter { get => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_LockRotCenter_Get(self.Address); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_LockRotCenter_Set(self.Address, value); }
         public NiControllerSequence? LockRotate { get => NiControllerSequence.OrNull(NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_LockRotate_Get(self.Address)); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_LockRotate_Set(self.Address, value?.Address ?? 0); }
+        public NiNode? LockpickShiv => NiNode.OrNull(NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_LockpickShiv_Get(self.Address));
         public bool MenuCleared { get => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_MenuCleared_Get(self.Address); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_MenuCleared_Set(self.Address, value); }
         public uint NumBrokenPicks { get => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_NumBrokenPicks_Get(self.Address); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_NumBrokenPicks_Set(self.Address, value); }
         public float PartialPickAngle { get => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PartialPickAngle_Get(self.Address); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PartialPickAngle_Set(self.Address, value); }
@@ -32,6 +33,7 @@ public static class LockpickingMenu__RUNTIME_DATABindings
         public NiControllerSequence? PickDamage { get => NiControllerSequence.OrNull(NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickDamage_Get(self.Address)); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickDamage_Set(self.Address, value?.Address ?? 0); }
         public NiControllerSequence? PickIntro { get => NiControllerSequence.OrNull(NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickIntro_Get(self.Address)); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickIntro_Set(self.Address, value?.Address ?? 0); }
         public float PickKeyTime { get => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickKeyTime_Get(self.Address); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickKeyTime_Set(self.Address, value); }
+        public NiNode? PickModel => NiNode.OrNull(NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickModel_Get(self.Address));
         public NiMatrix3 PickRotation => NiMatrix3.FromAddress(NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickRotation_Get(self.Address));
         public BSSoundHandle PickTensionSound => BSSoundHandle.FromAddress(NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_PickTensionSound_Get(self.Address));
         public float SweetSpotAngle { get => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_SweetSpotAngle_Get(self.Address); set => NativeBindings.SF_LockpickingMenu__RUNTIME_DATA_SweetSpotAngle_Set(self.Address, value); }

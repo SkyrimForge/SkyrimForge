@@ -9,6 +9,7 @@ public static class BGSCameraShotBindings
 {
     extension(BGSCameraShot self)
     {
+        public NiNode? CameraHandle => NiNode.OrNull(NativeBindings.SF_BGSCameraShot_CameraHandle_Get(self.Address));
         public NiNode? CameraNode => NiNode.OrNull(NativeBindings.SF_BGSCameraShot_CameraNode_Get(self.Address));
         public BGSCameraShot.CAMERA_SHOT_DATA Data => BGSCameraShot.CAMERA_SHOT_DATA.FromAddress(NativeBindings.SF_BGSCameraShot_Data_Get(self.Address));
         public bool IsValid() => NativeBindings.SF_BGSCameraShot_IsValid(self.Address);

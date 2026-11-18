@@ -161,7 +161,7 @@ struct SF_Entry_Quest_uint { RE::TESQuest* key; unsigned int value; };
 struct SF_Entry_TESBoundObject_int { RE::TESBoundObject* key; int value; };
 struct SF_Entry_TESBoundObject_int_InventoryEntryData { RE::TESBoundObject* key; int value; RE::InventoryEntryData* second; };
 struct SF_Entry_TESBoundObject_int_ObjectReference { RE::TESBoundObject* key; int value; RE::TESObjectREFR* second; };
-struct SF_Entry_TESFile_BGSConstructFormsInFileMap { RE::TESFile* key; const RE::BGSConstructFormsInFileMap* value; };
+struct SF_Entry_TESFile_BGSConstructFormsInFileMap { RE::TESFile* key; RE::BGSConstructFormsInFileMap* value; };
 struct SF_Entry_bhkRigidBody_DamageImpactData { RE::bhkRigidBody* key; RE::DamageImpactData* value; };
 struct SF_Entry_int_BSNavmeshInfo { std::int32_t key; const RE::BSNavmeshInfo* value; };
 struct SF_Entry_int_ushort { std::int32_t key; unsigned short value; };
@@ -1417,6 +1417,7 @@ SF_EXPORT RE::BGSCameraPath* SF_BGSCameraPath_PrevPath_Get(RE::BGSCameraPath* se
 SF_EXPORT void SF_BGSCameraPath_PrevPath_Set(RE::BGSCameraPath* self, RE::BGSCameraPath* value) { self->prevPath = value; }
 SF_EXPORT std::int32_t SF_BGSCameraPath_Shots(RE::BGSCameraPath* self, RE::BGSCameraShot ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->shots, buffer, capacity); }
 SF_EXPORT void SF_BGSCameraPath_Shots_PushBack(RE::BGSCameraPath* self, RE::BGSCameraShot * value) { auto& list = self->shots; if (list.empty()) { list.push_front(value); return; } auto last = list.begin(); for (auto next = std::next(last); next != list.end(); ++next) { last = next; } list.insert_after(last, value); }
+SF_EXPORT RE::NiNode* SF_BGSCameraShot_CameraHandle_Get(RE::BGSCameraShot* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->cameraHandle); }
 SF_EXPORT RE::NiNode* SF_BGSCameraShot_CameraNode_Get(RE::BGSCameraShot* self) { return self->cameraNode.get(); }
 SF_EXPORT RE::BGSCameraShot::CAMERA_SHOT_DATA* SF_BGSCameraShot_Data_Get(RE::BGSCameraShot* self) { return &self->data; }
 SF_EXPORT bool SF_BGSCameraShot_IsValid(RE::BGSCameraShot* self) { return self->IsValid(); }
@@ -1480,7 +1481,7 @@ SF_EXPORT RE::BGSConstructCellsMap* SF_BGSConstructCellsMap_New() { return SF_Ne
 SF_EXPORT RE::BGSConstructedForms* SF_BGSConstructFormsInAllFilesMap_ConstructedForms_Get(RE::BGSConstructFormsInAllFilesMap* self) { return &self->constructedForms; }
 SF_EXPORT unsigned int SF_BGSConstructFormsInAllFilesMap_Count_Get(RE::BGSConstructFormsInAllFilesMap* self) { return self->count; }
 SF_EXPORT void SF_BGSConstructFormsInAllFilesMap_Count_Set(RE::BGSConstructFormsInAllFilesMap* self, unsigned int value) { self->count = value; }
-SF_EXPORT std::int32_t SF_BGSConstructFormsInAllFilesMap_Files(RE::BGSConstructFormsInAllFilesMap* self, SF_Entry_TESFile_BGSConstructFormsInFileMap* buffer, std::int32_t capacity) { return SF_CopyEntries(self->files, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, &entry.second }; }); }
+SF_EXPORT std::int32_t SF_BGSConstructFormsInAllFilesMap_Files(RE::BGSConstructFormsInAllFilesMap* self, SF_Entry_TESFile_BGSConstructFormsInFileMap* buffer, std::int32_t capacity) { return SF_CopyEntries(self->files, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
 SF_EXPORT RE::BGSConstructCellBlocksMap* SF_BGSConstructFormsInFileMap_CellBlocksMap_Get(RE::BGSConstructFormsInFileMap* self) { return self->cellBlocksMap; }
 SF_EXPORT void SF_BGSConstructFormsInFileMap_CellBlocksMap_Set(RE::BGSConstructFormsInFileMap* self, RE::BGSConstructCellBlocksMap* value) { self->cellBlocksMap = value; }
 SF_EXPORT RE::BGSConstructCellsMap* SF_BGSConstructFormsInFileMap_CellsMap_Get(RE::BGSConstructFormsInFileMap* self) { return &self->cellsMap; }
@@ -3043,6 +3044,7 @@ SF_EXPORT RE::BIPOBJECT* SF_BIPOBJECT_New() { return SF_NewOnGameHeap<RE::BIPOBJ
 SF_EXPORT RE::TESModel* SF_BIPOBJECT_Part_Get(RE::BIPOBJECT* self) { return self->part; }
 SF_EXPORT void SF_BIPOBJECT_Part_Set(RE::BIPOBJECT* self, RE::TESModel* value) { self->part = value; }
 SF_EXPORT RE::NiAVObject* SF_BIPOBJECT_PartClone_Get(RE::BIPOBJECT* self) { return self->partClone.get(); }
+SF_EXPORT RE::NiNode* SF_BIPOBJECT_PartHandle_Get(RE::BIPOBJECT* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->partHandle); }
 SF_EXPORT RE::BGSTextureSet* SF_BIPOBJECT_SkinTexture_Get(RE::BIPOBJECT* self) { return self->skinTexture; }
 SF_EXPORT void SF_BIPOBJECT_SkinTexture_Set(RE::BIPOBJECT* self, RE::BGSTextureSet* value) { self->skinTexture = value; }
 SF_EXPORT bool SF_BIPOBJECT_Skinned_Get(RE::BIPOBJECT* self) { return self->skinned; }
@@ -6030,7 +6032,13 @@ SF_EXPORT void* SF_BSScript__Object_Resolve(RE::BSScript::Object* self, unsigned
 SF_EXPORT RE::BSScript::ObjectTypeInfo* SF_BSScript__Object_Type_Get(RE::BSScript::Object* self) { return self->type.get(); }
 SF_EXPORT unsigned int SF_BSScript__Object_Valid_Get(RE::BSScript::Object* self) { return self->valid; }
 SF_EXPORT void SF_BSScript__Object_Valid_Set(RE::BSScript::Object* self, unsigned int value) { self->valid = value; }
-SF_EXPORT std::int32_t SF_BSScript__ObjectBindPolicy_AttachedScripts(RE::BSScript::ObjectBindPolicy* self, SF_Entry_ulong_ulong* buffer, std::int32_t capacity) { return SF_CopyEntries(self->attachedScripts, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
+SF_EXPORT std::int32_t SF_BSScript__ObjectBindPolicy_AttachedScripts(RE::BSScript::ObjectBindPolicy* self, SF_Entry_ulong_ulong* buffer, std::int32_t capacity) {
+    std::int32_t total = 0;
+    for (const auto& outer : self->attachedScripts) {
+        total = SF_CopyEntries(outer.second, buffer, capacity, [&](auto& slot, const auto& entry) { slot = { outer.first, entry }; }, total);
+    }
+    return total;
+}
 SF_EXPORT RE::BSSpinLock* SF_BSScript__ObjectBindPolicy_AttachedScriptsLock_Get(RE::BSScript::ObjectBindPolicy* self) { return &self->attachedScriptsLock; }
 SF_EXPORT RE::BSScript::IVMObjectBindInterface* SF_BSScript__ObjectBindPolicy_BindInterface_Get(RE::BSScript::ObjectBindPolicy* self) { return self->bindInterface; }
 SF_EXPORT void SF_BSScript__ObjectBindPolicy_BindInterface_Set(RE::BSScript::ObjectBindPolicy* self, RE::BSScript::IVMObjectBindInterface* value) { self->bindInterface = value; }
@@ -9522,6 +9530,7 @@ SF_EXPORT float SF_Explosion__EXPLOSION_RUNTIME_DATA_Age_Get(RE::Explosion::EXPL
 SF_EXPORT void SF_Explosion__EXPLOSION_RUNTIME_DATA_Age_Set(RE::Explosion::EXPLOSION_RUNTIME_DATA* self, float value) { self->age = value; }
 SF_EXPORT float SF_Explosion__EXPLOSION_RUNTIME_DATA_Damage_Get(RE::Explosion::EXPLOSION_RUNTIME_DATA* self) { return self->damage; }
 SF_EXPORT void SF_Explosion__EXPLOSION_RUNTIME_DATA_Damage_Set(RE::Explosion::EXPLOSION_RUNTIME_DATA* self, float value) { self->damage = value; }
+SF_EXPORT RE::NiNode* SF_Explosion__EXPLOSION_RUNTIME_DATA_ExplosionDBHandle_Get(RE::Explosion::EXPLOSION_RUNTIME_DATA* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->explosionDBHandle); }
 SF_EXPORT unsigned int SF_Explosion__EXPLOSION_RUNTIME_DATA_Flags_Get(RE::Explosion::EXPLOSION_RUNTIME_DATA* self) { return self->flags.underlying(); }
 SF_EXPORT void SF_Explosion__EXPLOSION_RUNTIME_DATA_Flags_Set(RE::Explosion::EXPLOSION_RUNTIME_DATA* self, unsigned int value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
 SF_EXPORT unsigned int SF_Explosion__EXPLOSION_RUNTIME_DATA_FrameCount_Get(RE::Explosion::EXPLOSION_RUNTIME_DATA* self) { return self->frameCount; }
@@ -11717,6 +11726,7 @@ SF_EXPORT RE::Actor* SF_GrabActorEffect_GrabbedActor_Get(RE::GrabActorEffect* se
 SF_EXPORT void SF_GrabActorEffect_GrabbedActor_Set(RE::GrabActorEffect* self, RE::Actor* value) { self->grabbedActor = value != nullptr ? std::remove_cvref_t<decltype(self->grabbedActor)>(value) : std::remove_cvref_t<decltype(self->grabbedActor)>(); }
 SF_EXPORT void SF_GrassType_Delete(RE::GrassType* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::GrassType* SF_GrassType_New() { return SF_NewOnGameHeap<RE::GrassType>(); }
+SF_EXPORT RE::NiNode* SF_GrassType_TypeModelHandle_Get(RE::GrassType* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->typeModelHandle); }
 SF_EXPORT RE::BSMultiStreamInstanceTriShape* SF_GrassType_TypeShape_Get(RE::GrassType* self) { return self->typeShape; }
 SF_EXPORT void SF_GrassType_TypeShape_Set(RE::GrassType* self, RE::BSMultiStreamInstanceTriShape* value) { self->typeShape = value; }
 SF_EXPORT short SF_GrassTypeID_CellX_Get(RE::GrassTypeID* self) { return self->cellX; }
@@ -12032,6 +12042,7 @@ SF_EXPORT float SF_HighProcessData_DyingTimer_Get(RE::HighProcessData* self) { r
 SF_EXPORT void SF_HighProcessData_DyingTimer_Set(RE::HighProcessData* self, float value) { self->dyingTimer = value; }
 SF_EXPORT float SF_HighProcessData_ExclusiveTimer_Get(RE::HighProcessData* self) { return self->exclusiveTimer; }
 SF_EXPORT void SF_HighProcessData_ExclusiveTimer_Set(RE::HighProcessData* self, float value) { self->exclusiveTimer = value; }
+SF_EXPORT RE::NiNode* SF_HighProcessData_FaceGenGeomHandle_Get(RE::HighProcessData* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->faceGenGeomHandle); }
 SF_EXPORT float SF_HighProcessData_FadeAlpha_Get(RE::HighProcessData* self) { return self->fadeAlpha; }
 SF_EXPORT void SF_HighProcessData_FadeAlpha_Set(RE::HighProcessData* self, float value) { self->fadeAlpha = value; }
 SF_EXPORT unsigned int SF_HighProcessData_FadeState_Get(RE::HighProcessData* self) { return self->fadeState.underlying(); }
@@ -13613,6 +13624,7 @@ SF_EXPORT RE::NiPoint3 SF_LockpickingMenu__RUNTIME_DATA_LockRotCenter_Get(RE::Lo
 SF_EXPORT void SF_LockpickingMenu__RUNTIME_DATA_LockRotCenter_Set(RE::LockpickingMenu::RUNTIME_DATA* self, RE::NiPoint3 value) { self->lockRotCenter = value; }
 SF_EXPORT RE::NiControllerSequence* SF_LockpickingMenu__RUNTIME_DATA_LockRotate_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return self->lockRotate; }
 SF_EXPORT void SF_LockpickingMenu__RUNTIME_DATA_LockRotate_Set(RE::LockpickingMenu::RUNTIME_DATA* self, RE::NiControllerSequence* value) { self->lockRotate = value; }
+SF_EXPORT RE::NiNode* SF_LockpickingMenu__RUNTIME_DATA_LockpickShiv_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->lockpickShiv); }
 SF_EXPORT bool SF_LockpickingMenu__RUNTIME_DATA_MenuCleared_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return self->menuCleared; }
 SF_EXPORT void SF_LockpickingMenu__RUNTIME_DATA_MenuCleared_Set(RE::LockpickingMenu::RUNTIME_DATA* self, bool value) { self->menuCleared = value; }
 SF_EXPORT unsigned int SF_LockpickingMenu__RUNTIME_DATA_NumBrokenPicks_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return self->numBrokenPicks; }
@@ -13633,6 +13645,7 @@ SF_EXPORT RE::NiControllerSequence* SF_LockpickingMenu__RUNTIME_DATA_PickIntro_G
 SF_EXPORT void SF_LockpickingMenu__RUNTIME_DATA_PickIntro_Set(RE::LockpickingMenu::RUNTIME_DATA* self, RE::NiControllerSequence* value) { self->pickIntro = value; }
 SF_EXPORT float SF_LockpickingMenu__RUNTIME_DATA_PickKeyTime_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return self->pickKeyTime; }
 SF_EXPORT void SF_LockpickingMenu__RUNTIME_DATA_PickKeyTime_Set(RE::LockpickingMenu::RUNTIME_DATA* self, float value) { self->pickKeyTime = value; }
+SF_EXPORT RE::NiNode* SF_LockpickingMenu__RUNTIME_DATA_PickModel_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->pickModel); }
 SF_EXPORT RE::NiMatrix3* SF_LockpickingMenu__RUNTIME_DATA_PickRotation_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return &self->pickRotation; }
 SF_EXPORT RE::BSSoundHandle* SF_LockpickingMenu__RUNTIME_DATA_PickTensionSound_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return &self->pickTensionSound; }
 SF_EXPORT float SF_LockpickingMenu__RUNTIME_DATA_SweetSpotAngle_Get(RE::LockpickingMenu::RUNTIME_DATA* self) { return self->sweetSpotAngle; }
@@ -14471,9 +14484,11 @@ SF_EXPORT RE::NiMatrix3* SF_MistMenu__RUNTIME_DATA_CameraRotate_Get(RE::MistMenu
 SF_EXPORT bool SF_MistMenu__RUNTIME_DATA_LeftButtonHeldDown_Get(RE::MistMenu::RUNTIME_DATA* self) { return self->leftButtonHeldDown; }
 SF_EXPORT void SF_MistMenu__RUNTIME_DATA_LeftButtonHeldDown_Set(RE::MistMenu::RUNTIME_DATA* self, bool value) { self->leftButtonHeldDown = value; }
 SF_EXPORT RE::BSFadeNode* SF_MistMenu__RUNTIME_DATA_LoadScreenModel_Get(RE::MistMenu::RUNTIME_DATA* self) { return self->loadScreenModel.get(); }
+SF_EXPORT RE::NiNode* SF_MistMenu__RUNTIME_DATA_LoadScreenModelHandle_Get(RE::MistMenu::RUNTIME_DATA* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->loadScreenModelHandle); }
 SF_EXPORT RE::BSLightingShaderProperty* SF_MistMenu__RUNTIME_DATA_LogoShaderProperty_Get(RE::MistMenu::RUNTIME_DATA* self) { return self->logoShaderProperty; }
 SF_EXPORT void SF_MistMenu__RUNTIME_DATA_LogoShaderProperty_Set(RE::MistMenu::RUNTIME_DATA* self, RE::BSLightingShaderProperty* value) { self->logoShaderProperty = value; }
 SF_EXPORT RE::NiNode* SF_MistMenu__RUNTIME_DATA_MistModel_Get(RE::MistMenu::RUNTIME_DATA* self) { return self->mistModel.get(); }
+SF_EXPORT RE::NiNode* SF_MistMenu__RUNTIME_DATA_MistModelDBHandle_Get(RE::MistMenu::RUNTIME_DATA* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->mistModelDBHandle); }
 SF_EXPORT RE::ImageSpaceBaseData* SF_MistMenu__RUNTIME_DATA_OriginalImageSpace_Get(RE::MistMenu::RUNTIME_DATA* self) { return self->originalImageSpace; }
 SF_EXPORT void SF_MistMenu__RUNTIME_DATA_OriginalImageSpace_Set(RE::MistMenu::RUNTIME_DATA* self, RE::ImageSpaceBaseData* value) { self->originalImageSpace = value; }
 SF_EXPORT bool SF_MistMenu__RUNTIME_DATA_RightButtonHeldDown_Get(RE::MistMenu::RUNTIME_DATA* self) { return self->rightButtonHeldDown; }
@@ -17360,6 +17375,7 @@ SF_EXPORT RE::NiPoint3 SF_Projectile__PROJECTILE_RUNTIME_DATA_LinearVelocity_Get
 SF_EXPORT void SF_Projectile__PROJECTILE_RUNTIME_DATA_LinearVelocity_Set(RE::Projectile::PROJECTILE_RUNTIME_DATA* self, RE::NiPoint3 value) { self->linearVelocity = value; }
 SF_EXPORT float SF_Projectile__PROJECTILE_RUNTIME_DATA_LivingTime_Get(RE::Projectile::PROJECTILE_RUNTIME_DATA* self) { return self->livingTime; }
 SF_EXPORT void SF_Projectile__PROJECTILE_RUNTIME_DATA_LivingTime_Set(RE::Projectile::PROJECTILE_RUNTIME_DATA* self, float value) { self->livingTime = value; }
+SF_EXPORT RE::NiNode* SF_Projectile__PROJECTILE_RUNTIME_DATA_MuzzleFlashDBHandle_Get(RE::Projectile::PROJECTILE_RUNTIME_DATA* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->muzzleFlashDBHandle); }
 SF_EXPORT float SF_Projectile__PROJECTILE_RUNTIME_DATA_Power_Get(RE::Projectile::PROJECTILE_RUNTIME_DATA* self) { return self->power; }
 SF_EXPORT void SF_Projectile__PROJECTILE_RUNTIME_DATA_Power_Set(RE::Projectile::PROJECTILE_RUNTIME_DATA* self, float value) { self->power = value; }
 SF_EXPORT RE::QueuedFile* SF_Projectile__PROJECTILE_RUNTIME_DATA_ProjectileDBFiles_Get(RE::Projectile::PROJECTILE_RUNTIME_DATA* self) { return self->projectileDBFiles.get(); }
@@ -18089,6 +18105,7 @@ SF_EXPORT float SF_Sky_AuroraIn_Get(RE::Sky* self) { return self->auroraIn; }
 SF_EXPORT void SF_Sky_AuroraIn_Set(RE::Sky* self, float value) { self->auroraIn = value; }
 SF_EXPORT float SF_Sky_AuroraInStart_Get(RE::Sky* self) { return self->auroraInStart; }
 SF_EXPORT void SF_Sky_AuroraInStart_Set(RE::Sky* self, float value) { self->auroraInStart = value; }
+SF_EXPORT RE::NiNode* SF_Sky_AuroraModel_Get(RE::Sky* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->auroraModel); }
 SF_EXPORT float SF_Sky_AuroraOut_Get(RE::Sky* self) { return self->auroraOut; }
 SF_EXPORT void SF_Sky_AuroraOut_Set(RE::Sky* self, float value) { self->auroraOut = value; }
 SF_EXPORT float SF_Sky_AuroraOutStart_Get(RE::Sky* self) { return self->auroraOutStart; }
@@ -20750,6 +20767,10 @@ SF_EXPORT std::int32_t SF_TESWaterForm_WaterWeatherControl(RE::TESWaterForm* sel
 SF_EXPORT bool SF_TESWaterForm_WaterWeatherControl_Set(RE::TESWaterForm* self, std::int32_t index, RE::TESWaterForm * value) { if (index >= 0 && static_cast<std::size_t>(index) < std::size(self->waterWeatherControl)) { self->waterWeatherControl[index] = value; return true; } return false; }
 SF_EXPORT unsigned char SF_TESWaterNormals_Flags_Get(RE::TESWaterNormals* self) { return self->flags; }
 SF_EXPORT void SF_TESWaterNormals_Flags_Set(RE::TESWaterNormals* self, unsigned char value) { self->flags = value; }
+SF_EXPORT RE::NiTexture* SF_TESWaterNormals_NoiseLayer0_Get(RE::TESWaterNormals* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->noiseLayer0); }
+SF_EXPORT RE::NiTexture* SF_TESWaterNormals_NoiseLayer1_Get(RE::TESWaterNormals* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->noiseLayer1); }
+SF_EXPORT RE::NiTexture* SF_TESWaterNormals_NoiseLayer2_Get(RE::TESWaterNormals* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->noiseLayer2); }
+SF_EXPORT RE::NiTexture* SF_TESWaterNormals_NoiseLayer3_Get(RE::TESWaterNormals* self) { return [](const auto& handle) { return handle ? handle->data.get() : nullptr; }(self->noiseLayer3); }
 SF_EXPORT RE::BSWaterShaderMaterial* SF_TESWaterNormals_WaterMaterial_Get(RE::TESWaterNormals* self) { return self->waterMaterial; }
 SF_EXPORT void SF_TESWaterNormals_WaterMaterial_Set(RE::TESWaterNormals* self, RE::BSWaterShaderMaterial* value) { self->waterMaterial = value; }
 SF_EXPORT RE::TESWaterForm* SF_TESWaterNormals_WaterType_Get(RE::TESWaterNormals* self) { return self->waterType; }

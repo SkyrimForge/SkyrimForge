@@ -11,6 +11,7 @@ public static class GrassTypeBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GrassType_Delete(self.Address);
+        public NiNode? TypeModelHandle => NiNode.OrNull(NativeBindings.SF_GrassType_TypeModelHandle_Get(self.Address));
         public BSMultiStreamInstanceTriShape? TypeShape { get => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_GrassType_TypeShape_Get(self.Address)); set => NativeBindings.SF_GrassType_TypeShape_Set(self.Address, value?.Address ?? 0); }
     }
 

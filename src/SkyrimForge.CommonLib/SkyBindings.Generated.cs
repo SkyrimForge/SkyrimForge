@@ -14,6 +14,7 @@ public static class SkyBindings
         public Atmosphere? Atmosphere { get => Atmosphere.OrNull(NativeBindings.SF_Sky_Atmosphere_Get(self.Address)); set => NativeBindings.SF_Sky_Atmosphere_Set(self.Address, value?.Address ?? 0); }
         public float AuroraIn { get => NativeBindings.SF_Sky_AuroraIn_Get(self.Address); set => NativeBindings.SF_Sky_AuroraIn_Set(self.Address, value); }
         public float AuroraInStart { get => NativeBindings.SF_Sky_AuroraInStart_Get(self.Address); set => NativeBindings.SF_Sky_AuroraInStart_Set(self.Address, value); }
+        public NiNode? AuroraModel => NiNode.OrNull(NativeBindings.SF_Sky_AuroraModel_Get(self.Address));
         public float AuroraOut { get => NativeBindings.SF_Sky_AuroraOut_Get(self.Address); set => NativeBindings.SF_Sky_AuroraOut_Set(self.Address, value); }
         public float AuroraOutStart { get => NativeBindings.SF_Sky_AuroraOutStart_Get(self.Address); set => NativeBindings.SF_Sky_AuroraOutStart_Set(self.Address, value); }
         public NiNode? AuroraRoot => NiNode.OrNull(NativeBindings.SF_Sky_AuroraRoot_Get(self.Address));

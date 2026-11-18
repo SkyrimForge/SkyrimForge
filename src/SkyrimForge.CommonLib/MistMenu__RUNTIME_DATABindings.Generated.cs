@@ -19,8 +19,10 @@ public static class MistMenu__RUNTIME_DATABindings
         public NiMatrix3 CameraRotate => NiMatrix3.FromAddress(NativeBindings.SF_MistMenu__RUNTIME_DATA_CameraRotate_Get(self.Address));
         public bool LeftButtonHeldDown { get => NativeBindings.SF_MistMenu__RUNTIME_DATA_LeftButtonHeldDown_Get(self.Address); set => NativeBindings.SF_MistMenu__RUNTIME_DATA_LeftButtonHeldDown_Set(self.Address, value); }
         public BSFadeNode? LoadScreenModel => BSFadeNode.OrNull(NativeBindings.SF_MistMenu__RUNTIME_DATA_LoadScreenModel_Get(self.Address));
+        public NiNode? LoadScreenModelHandle => NiNode.OrNull(NativeBindings.SF_MistMenu__RUNTIME_DATA_LoadScreenModelHandle_Get(self.Address));
         public BSLightingShaderProperty? LogoShaderProperty { get => BSLightingShaderProperty.OrNull(NativeBindings.SF_MistMenu__RUNTIME_DATA_LogoShaderProperty_Get(self.Address)); set => NativeBindings.SF_MistMenu__RUNTIME_DATA_LogoShaderProperty_Set(self.Address, value?.Address ?? 0); }
         public NiNode? MistModel => NiNode.OrNull(NativeBindings.SF_MistMenu__RUNTIME_DATA_MistModel_Get(self.Address));
+        public NiNode? MistModelDBHandle => NiNode.OrNull(NativeBindings.SF_MistMenu__RUNTIME_DATA_MistModelDBHandle_Get(self.Address));
         public ImageSpaceBaseData? OriginalImageSpace { get => ImageSpaceBaseData.OrNull(NativeBindings.SF_MistMenu__RUNTIME_DATA_OriginalImageSpace_Get(self.Address)); set => NativeBindings.SF_MistMenu__RUNTIME_DATA_OriginalImageSpace_Set(self.Address, value?.Address ?? 0); }
         public bool RightButtonHeldDown { get => NativeBindings.SF_MistMenu__RUNTIME_DATA_RightButtonHeldDown_Get(self.Address); set => NativeBindings.SF_MistMenu__RUNTIME_DATA_RightButtonHeldDown_Set(self.Address, value); }
         public bool ShowLoadScreen { get => NativeBindings.SF_MistMenu__RUNTIME_DATA_ShowLoadScreen_Get(self.Address); set => NativeBindings.SF_MistMenu__RUNTIME_DATA_ShowLoadScreen_Set(self.Address, value); }

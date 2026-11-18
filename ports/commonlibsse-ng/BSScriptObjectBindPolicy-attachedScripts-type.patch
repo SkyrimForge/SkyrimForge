@@ -1,0 +1,26 @@
+diff --git a/include/RE/B/BSScriptObjectBindPolicy.h b/include/RE/B/BSScriptObjectBindPolicy.h
+--- a/include/RE/B/BSScriptObjectBindPolicy.h
++++ b/include/RE/B/BSScriptObjectBindPolicy.h
+@@ -2,6 +2,7 @@
+ 
+ #include "RE/B/BSAtomic.h"
+ #include "RE/B/BSFixedString.h"
++#include "RE/B/BSTArray.h"
+ #include "RE/B/BSTHashMap.h"
+ #include "RE/B/BSTSmartPointer.h"
+ #include "RE/V/Variable.h"
+@@ -40,10 +41,10 @@ namespace RE
+ 			void GetInitialPropertyValues(VMHandle a_handle, const BSFixedString& a_className, BSTScrapHashMap<BSFixedString, Variable>& a_propertyValues, std::uint32_t& a_nonConvertedProperties) const;
+ 
+ 			// members
+-			IVirtualMachine*               vm;                   // 08
+-			IVMObjectBindInterface*        bindInterface;        // 10
+-			mutable BSSpinLock             attachedScriptsLock;  // 18
+-			BSTHashMap<VMHandle, UnkValue> attachedScripts;      // 20
++			IVirtualMachine*                                    vm;                   // 08
++			IVMObjectBindInterface*                             bindInterface;        // 10
++			mutable BSSpinLock                                  attachedScriptsLock;  // 18
++			BSTHashMap<VMHandle, BSTSmallSharedArray<UnkValue>> attachedScripts;      // 20
+ 		};
+ 		static_assert(sizeof(ObjectBindPolicy) == 0x50);
+ 	}

@@ -3661,6 +3661,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BGSCameraPath_Shots_PushBack(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BGSCameraShot_CameraHandle_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BGSCameraShot_CameraNode_Get(nint self);
 
     [LibraryImport(library)]
@@ -8492,6 +8495,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BIPOBJECT_PartClone_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BIPOBJECT_PartHandle_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_BIPOBJECT_Part_Get(nint self);
@@ -28028,6 +28034,9 @@ internal static partial class NativeBindings
     internal static partial void SF_Explosion__EXPLOSION_RUNTIME_DATA_Damage_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_Explosion__EXPLOSION_RUNTIME_DATA_ExplosionDBHandle_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_Explosion__EXPLOSION_RUNTIME_DATA_Flags_Get(nint self);
 
     [LibraryImport(library)]
@@ -34749,6 +34758,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_GrassType_New();
 
     [LibraryImport(library)]
+    internal static partial nint SF_GrassType_TypeModelHandle_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_GrassType_TypeShape_Get(nint self);
 
     [LibraryImport(library)]
@@ -35714,6 +35726,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_HighProcessData_ExclusiveTimer_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HighProcessData_FaceGenGeomHandle_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial float SF_HighProcessData_FadeAlpha_Get(nint self);
@@ -40446,6 +40461,9 @@ internal static partial class NativeBindings
     internal static partial void SF_LockpickingMenu__RUNTIME_DATA_LockRotate_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_LockpickingMenu__RUNTIME_DATA_LockpickShiv_Get(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_LockpickingMenu__RUNTIME_DATA_MenuCleared_Get(nint self);
 
@@ -40505,6 +40523,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_LockpickingMenu__RUNTIME_DATA_PickKeyTime_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_LockpickingMenu__RUNTIME_DATA_PickModel_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_LockpickingMenu__RUNTIME_DATA_PickRotation_Get(nint self);
@@ -43064,6 +43085,9 @@ internal static partial class NativeBindings
     internal static partial void SF_MistMenu__RUNTIME_DATA_LeftButtonHeldDown_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_MistMenu__RUNTIME_DATA_LoadScreenModelHandle_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_MistMenu__RUNTIME_DATA_LoadScreenModel_Get(nint self);
 
     [LibraryImport(library)]
@@ -43071,6 +43095,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_MistMenu__RUNTIME_DATA_LogoShaderProperty_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MistMenu__RUNTIME_DATA_MistModelDBHandle_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MistMenu__RUNTIME_DATA_MistModel_Get(nint self);
@@ -51631,6 +51658,9 @@ internal static partial class NativeBindings
     internal static partial void SF_Projectile__PROJECTILE_RUNTIME_DATA_LivingTime_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_Projectile__PROJECTILE_RUNTIME_DATA_MuzzleFlashDBHandle_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_Projectile__PROJECTILE_RUNTIME_DATA_Power_Get(nint self);
 
     [LibraryImport(library)]
@@ -53847,6 +53877,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_Sky_AuroraIn_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Sky_AuroraModel_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial float SF_Sky_AuroraOutStart_Get(nint self);
@@ -61114,6 +61147,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TESWaterNormals_Flags_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESWaterNormals_NoiseLayer0_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESWaterNormals_NoiseLayer1_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESWaterNormals_NoiseLayer2_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESWaterNormals_NoiseLayer3_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_TESWaterNormals_WaterMaterial_Get(nint self);

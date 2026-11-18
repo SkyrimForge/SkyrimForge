@@ -13,6 +13,7 @@ public static class Explosion__EXPLOSION_RUNTIME_DATABindings
         public Actor? ActorOwner { get => Actor.OrNull(NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_ActorOwner_Get(self.Address)); set => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_ActorOwner_Set(self.Address, value?.Address ?? 0); }
         public float Age { get => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_Age_Get(self.Address); set => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_Age_Set(self.Address, value); }
         public float Damage { get => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_Damage_Get(self.Address); set => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_Damage_Set(self.Address, value); }
+        public NiNode? ExplosionDBHandle => NiNode.OrNull(NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_ExplosionDBHandle_Get(self.Address));
         public Explosion.Flags Flags { get => (Explosion.Flags)NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_Flags_Get(self.Address); set => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_Flags_Set(self.Address, (uint)value); }
         public uint FrameCount { get => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_FrameCount_Get(self.Address); set => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_FrameCount_Set(self.Address, value); }
         public float HitTime { get => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_HitTime_Get(self.Address); set => NativeBindings.SF_Explosion__EXPLOSION_RUNTIME_DATA_HitTime_Set(self.Address, value); }

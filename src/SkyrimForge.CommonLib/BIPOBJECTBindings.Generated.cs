@@ -15,6 +15,7 @@ public static class BIPOBJECTBindings
         public Form? Item { get => Form.OrNull(NativeBindings.SF_BIPOBJECT_Item_Get(self.Address)); set => NativeBindings.SF_BIPOBJECT_Item_Set(self.Address, value?.Address ?? 0); }
         public TESModel? Part { get => TESModel.OrNull(NativeBindings.SF_BIPOBJECT_Part_Get(self.Address)); set => NativeBindings.SF_BIPOBJECT_Part_Set(self.Address, value?.Address ?? 0); }
         public NiAVObject? PartClone => NiAVObject.OrNull(NativeBindings.SF_BIPOBJECT_PartClone_Get(self.Address));
+        public NiNode? PartHandle => NiNode.OrNull(NativeBindings.SF_BIPOBJECT_PartHandle_Get(self.Address));
         public TextureSet? SkinTexture { get => TextureSet.OrNull(NativeBindings.SF_BIPOBJECT_SkinTexture_Get(self.Address)); set => NativeBindings.SF_BIPOBJECT_SkinTexture_Set(self.Address, value?.Address ?? 0); }
         public bool Skinned { get => NativeBindings.SF_BIPOBJECT_Skinned_Get(self.Address); set => NativeBindings.SF_BIPOBJECT_Skinned_Set(self.Address, value); }
         public WeaponAnimationGraphManagerHolder? WeaponManager => WeaponAnimationGraphManagerHolder.OrNull(NativeBindings.SF_BIPOBJECT_WeaponManager_Get(self.Address));

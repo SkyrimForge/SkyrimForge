@@ -1,0 +1,18 @@
+diff --git a/include/RE/B/BGSConstructFormsInAllFilesMap.h b/include/RE/B/BGSConstructFormsInAllFilesMap.h
+--- a/include/RE/B/BGSConstructFormsInAllFilesMap.h
++++ b/include/RE/B/BGSConstructFormsInAllFilesMap.h
+@@ -75,10 +75,10 @@ namespace RE
+ 	{
+ 	public:
+ 		// members
+-		BSTHashMap<TESFile*, BGSConstructFormsInFileMap> files;             // 00
+-		BGSConstructedForms                              constructedForms;  // 30
+-		std::uint32_t                                    count;             // 78 - sum size of all three BSTArrays
+-		std::uint32_t                                    pad7C;             // 7C
++		BSTHashMap<TESFile*, BGSConstructFormsInFileMap*> files;             // 00
++		BGSConstructedForms                               constructedForms;  // 30
++		std::uint32_t                                     count;             // 78 - sum size of all three BSTArrays
++		std::uint32_t                                     pad7C;             // 7C
+ 	};
+ 	static_assert(sizeof(BGSConstructFormsInAllFilesMap) == 0x80);
+ }

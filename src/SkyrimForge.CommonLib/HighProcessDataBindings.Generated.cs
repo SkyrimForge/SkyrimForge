@@ -45,6 +45,7 @@ public static class HighProcessDataBindings
         public bool DoorActivated { get => NativeBindings.SF_HighProcessData_DoorActivated_Get(self.Address); set => NativeBindings.SF_HighProcessData_DoorActivated_Set(self.Address, value); }
         public float DyingTimer { get => NativeBindings.SF_HighProcessData_DyingTimer_Get(self.Address); set => NativeBindings.SF_HighProcessData_DyingTimer_Set(self.Address, value); }
         public float ExclusiveTimer { get => NativeBindings.SF_HighProcessData_ExclusiveTimer_Get(self.Address); set => NativeBindings.SF_HighProcessData_ExclusiveTimer_Set(self.Address, value); }
+        public NiNode? FaceGenGeomHandle => NiNode.OrNull(NativeBindings.SF_HighProcessData_FaceGenGeomHandle_Get(self.Address));
         public float FadeAlpha { get => NativeBindings.SF_HighProcessData_FadeAlpha_Get(self.Address); set => NativeBindings.SF_HighProcessData_FadeAlpha_Set(self.Address, value); }
         public HighProcessData.FADE_STATE FadeState { get => (HighProcessData.FADE_STATE)NativeBindings.SF_HighProcessData_FadeState_Get(self.Address); set => NativeBindings.SF_HighProcessData_FadeState_Set(self.Address, (uint)value); }
         public ObjectReference? FadeTrigger { get => ObjectReference.OrNull(NativeBindings.SF_HighProcessData_FadeTrigger_Get(self.Address)); set => NativeBindings.SF_HighProcessData_FadeTrigger_Set(self.Address, value?.Address ?? 0); }

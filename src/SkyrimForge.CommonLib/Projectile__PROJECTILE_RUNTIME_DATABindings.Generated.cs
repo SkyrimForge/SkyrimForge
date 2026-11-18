@@ -23,6 +23,7 @@ public static class Projectile__PROJECTILE_RUNTIME_DATABindings
         public BSLight? Light => BSLight.OrNull(NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_Light_Get(self.Address));
         public NiPoint3 LinearVelocity { get => NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_LinearVelocity_Get(self.Address); set => NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_LinearVelocity_Set(self.Address, value); }
         public float LivingTime { get => NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_LivingTime_Get(self.Address); set => NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_LivingTime_Set(self.Address, value); }
+        public NiNode? MuzzleFlashDBHandle => NiNode.OrNull(NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_MuzzleFlashDBHandle_Get(self.Address));
         public float Power { get => NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_Power_Get(self.Address); set => NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_Power_Set(self.Address, value); }
         public QueuedFile? ProjectileDBFiles => QueuedFile.OrNull(NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_ProjectileDBFiles_Get(self.Address));
         public float Range { get => NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_Range_Get(self.Address); set => NativeBindings.SF_Projectile__PROJECTILE_RUNTIME_DATA_Range_Set(self.Address, value); }

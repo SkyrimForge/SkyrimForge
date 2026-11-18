@@ -16,7 +16,7 @@ vcpkg_from_github(
                 BSGrassShaderProperty-virtual.patch Actor-ForEachPerk-visitor.patch Projectile-ImpactData-colObj-type.patch
                 PerkRankVisitor-result-type.patch TESIcon-RTTI.patch ImageSpaceManager-shader-type.patch BGSDefaultObjectManager-AE-layout.patch TES-playerCharacter.patch
                 TESWaterNormals-noiseLayer-type.patch TES-ParticleObjectCache-clones-type.patch BSAnimationGraphManager-subManagers-type.patch
-                PlayerCharacter-standingStonePerks-type.patch
+                PlayerCharacter-standingStonePerks-type.patch BSScriptObjectBindPolicy-attachedScripts-type.patch BGSConstructFormsInAllFilesMap-files-type.patch
 )
 
 # The entries IDDB-VR-supplement.patch includes, in their own file so an entry is added without regenerating the patch.

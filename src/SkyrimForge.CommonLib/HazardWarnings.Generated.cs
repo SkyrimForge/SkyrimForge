@@ -48,6 +48,5 @@ internal static class HazardWarnings
     internal const string TES_ForEachCellInRange = "Returns only the first cell in range, due to a fault in CommonLib. Use TESExtensions.GetCellsInRange with a position instead.";
     internal const string TES_GetRuntimeData = "Returns the eight bytes at offset 0x128 read as an address, due to a fault in CommonLib: the struct is the data at that offset, not an address of it. Reading through the result crashes on Skyrim VR. Returns null on Skyrim AE 1.6.1130 and later.";
     internal const string VrBlockElsewhere = "Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR. Test CurrentGameEdition.Value before using it.";
-    internal const string VrDataAddressMissing = "Crashes on Skyrim VR, whose address library omits the Special Edition identifier of the data CommonLib reads. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.";
     internal const string VrOnlyEvent = "Does nothing on Skyrim SE and AE, where CommonLib adds the event on Skyrim VR alone. Works on Skyrim VR. Test CurrentGameEdition.Value before using it.";
 }

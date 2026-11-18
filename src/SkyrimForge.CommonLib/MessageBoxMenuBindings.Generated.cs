@@ -24,8 +24,6 @@ public static class MessageBoxMenuBindings
         public static uint GetQueueSize() => NativeBindings.SF_MessageBoxMenu_GetQueueSize();
         public static void QueueMessage(MessageBoxData data) => NativeBindings.SF_MessageBoxMenu_QueueMessage(data.Address);
         public static void RemoveMessageFromQueue(MessageBoxData data) => NativeBindings.SF_MessageBoxMenu_RemoveMessageFromQueue(data.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/VrDataAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrDataAddressMissing, DiagnosticId = "SF0002")]
         public static void SelectOption(int buttonIndex) => NativeBindings.SF_MessageBoxMenu_SelectOption(buttonIndex);
     }
 }

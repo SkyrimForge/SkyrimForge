@@ -61,12 +61,6 @@
     Test CurrentGameEdition.Value before using it.
     </summary>
   </VrBlockElsewhere>
-  <VrDataAddressMissing>
-    <summary>
-    Crashes on Skyrim VR, whose address library omits the Special Edition identifier of the data CommonLib reads. Works on Skyrim SE and AE.
-    Test CurrentGameEdition.Value before using it.
-    </summary>
-  </VrDataAddressMissing>
   <VrOnlyEvent>
     <summary>Does nothing on Skyrim SE and AE, where CommonLib adds the event on Skyrim VR alone. Works on Skyrim VR. Test CurrentGameEdition.Value before using it.</summary>
   </VrOnlyEvent>

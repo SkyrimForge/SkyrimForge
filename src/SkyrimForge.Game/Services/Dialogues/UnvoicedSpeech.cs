@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class UnvoicedSpeech(GameTarget gameTarget, IUtility utility, IGameSession session, MouthAnimator mouthAnimator, SubtitleSwitch subtitleSwitch, ILog log)
+internal sealed class UnvoicedSpeech(GameTarget gameTarget, ITimekeeper timekeeper, IGameSession session, MouthAnimator mouthAnimator, SubtitleSwitch subtitleSwitch, ILog log)
     : IUnvoicedSpeech
 {
     private static readonly TimeSpan
@@ -104,7 +104,7 @@ internal sealed class UnvoicedSpeech(GameTarget gameTarget, IUtility utility, IG
             {
                 if (i > 0)
                 {
-                    await utility.WaitAsync(timeBetweenLines, interruptionToken);
+                    await timekeeper.WaitAsync(timeBetweenLines, cancellationToken: interruptionToken);
                 }
                 await SayLineAsync(speakerId, line, interruptionToken, newGameOrSaveLoadingToken);
             }
@@ -146,11 +146,11 @@ internal sealed class UnvoicedSpeech(GameTarget gameTarget, IUtility utility, IG
         // RemoveSubtitle compares only the address, so it is safe after the reference is freed.
         using (interruptionToken.Register(() => subtitles.RemoveSubtitle(speaker, line, gameTarget.MenuTopicManager)))
         {
-            Task lineWait = utility.WaitAsync(GetLineDuration(line), interruptionToken);
+            Task lineWait = timekeeper.WaitAsync(GetLineDuration(line), cancellationToken: interruptionToken);
             Task mouthAnimation = mouthAnimator.AnimateAsync(speakerId, lineWait, newGameOrSaveLoadingToken);
             while (!mouthAnimation.IsCompleted)
             {
-                await Task.WhenAny(mouthAnimation, utility.WaitAsync(TimeSpan.Zero, interruptionToken));
+                await Task.WhenAny(mouthAnimation, timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: interruptionToken));
                 interruptionToken.ThrowIfCancellationRequested();
                 // The game removes all of a speaker's subtitles when one of the speaker's own lines ends, so a removed line is added again.
                 if (!mouthAnimation.IsCompleted && !subtitles.Subtitles.Get().Any(entry => entry.Speaker?.Address == speakerAddress && entry.Subtitle == line)

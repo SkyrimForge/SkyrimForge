@@ -6,24 +6,35 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Infrastructure;
 
-internal sealed class Utility : IUtility
+internal sealed class Timekeeper : ITimekeeper
 {
     private readonly IGameSession session;
     private readonly Lock stateLock = new();
 
     private readonly List<PendingWait> waits = [];
 
+    private readonly TimeProvider timeProvider;
+    private readonly long startTimestamp;
+
     private TimeSpan elapsed;
 
-    public Utility(IGameEvents events, IGameSession session)
+    public Timekeeper(IGameEvents events, IGameSession session, TimeProvider timeProvider)
     {
         this.session = session;
+        this.timeProvider = timeProvider;
+        startTimestamp = timeProvider.GetTimestamp();
         events.OnFrame.Subscribe(OnFrame);
     }
 
+    private TimeSpan RealElapsed => timeProvider.GetElapsedTime(startTimestamp);
+
     /// <inheritdoc/>
-    public Task WaitAsync(TimeSpan duration, CancellationToken cancellationToken = default)
+    public Task WaitAsync(TimeSpan duration, WaitClock clock = WaitClock.Unpaused, CancellationToken cancellationToken = default)
     {
+        if (!Enum.IsDefined(clock))
+        {
+            throw new ArgumentOutOfRangeException(nameof(clock), clock, "The clock is not a WaitClock value.");
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return Task.FromCanceled(cancellationToken);
@@ -32,7 +43,8 @@ internal sealed class Utility : IUtility
         var completionSource = new TaskCompletionSource();
         lock (stateLock)
         {
-            waits.Add(new(elapsed + duration, completionSource, cancellationToken, newGameOrSaveLoadingToken));
+            TimeSpan start = clock == WaitClock.Real ? RealElapsed : elapsed;
+            waits.Add(new(clock, start + duration, completionSource, cancellationToken, newGameOrSaveLoadingToken));
         }
         return completionSource.Task;
     }
@@ -49,12 +61,14 @@ internal sealed class Utility : IUtility
     private void OnFrame(FrameEventArgs args)
     {
         List<PendingWait> endingWaits = [];
+        TimeSpan realElapsed = RealElapsed;
         lock (stateLock)
         {
             elapsed = args.UnpausedTime;
             waits.RemoveAll(wait =>
             {
-                bool ends = wait.DueTime <= elapsed || wait.CancellationToken.IsCancellationRequested || wait.NewGameOrSaveLoading.IsCancellationRequested;
+                bool due = wait.DueTime <= (wait.Clock == WaitClock.Real ? realElapsed : elapsed);
+                bool ends = due || wait.CancellationToken.IsCancellationRequested || wait.NewGameOrSaveLoading.IsCancellationRequested;
                 if (ends)
                 {
                     endingWaits.Add(wait);
@@ -62,7 +76,7 @@ internal sealed class Utility : IUtility
                 return ends;
             });
         }
-        foreach ((_, TaskCompletionSource completionSource, CancellationToken cancellationToken, CancellationToken newGameOrSaveLoadingToken) in endingWaits)
+        foreach ((_, _, TaskCompletionSource completionSource, CancellationToken cancellationToken, CancellationToken newGameOrSaveLoadingToken) in endingWaits)
         {
             _ = cancellationToken.IsCancellationRequested ? completionSource.TrySetCanceled(cancellationToken)
                 : newGameOrSaveLoadingToken.IsCancellationRequested ? completionSource.TrySetCanceled(newGameOrSaveLoadingToken)
@@ -70,7 +84,7 @@ internal sealed class Utility : IUtility
         }
     }
 
-    private sealed class Cooldown(Utility utility, TimeSpan duration) : ICooldown
+    private sealed class Cooldown(Timekeeper timekeeper, TimeSpan duration) : ICooldown
     {
         private TimeSpan dueTime;
         private CancellationToken newGameOrSaveLoadingToken;
@@ -79,7 +93,7 @@ internal sealed class Utility : IUtility
         {
             get
             {
-                lock (utility.stateLock)
+                lock (timekeeper.stateLock)
                 {
                     return IsActiveLocked();
                 }
@@ -88,22 +102,22 @@ internal sealed class Utility : IUtility
 
         public bool TryStart()
         {
-            var newGameOrSaveLoadingToken = utility.session.NewGameOrSaveLoading;
-            lock (utility.stateLock)
+            var newGameOrSaveLoadingToken = timekeeper.session.NewGameOrSaveLoading;
+            lock (timekeeper.stateLock)
             {
                 if (IsActiveLocked())
                 {
                     return false;
                 }
-                dueTime = utility.elapsed + duration;
+                dueTime = timekeeper.elapsed + duration;
                 this.newGameOrSaveLoadingToken = newGameOrSaveLoadingToken;
                 return true;
             }
         }
 
         // Called with stateLock held.
-        private bool IsActiveLocked() => !newGameOrSaveLoadingToken.IsCancellationRequested && utility.elapsed < dueTime;
+        private bool IsActiveLocked() => !newGameOrSaveLoadingToken.IsCancellationRequested && timekeeper.elapsed < dueTime;
     }
 
-    private sealed record PendingWait(TimeSpan DueTime, TaskCompletionSource CompletionSource, CancellationToken CancellationToken, CancellationToken NewGameOrSaveLoading);
+    private sealed record PendingWait(WaitClock Clock, TimeSpan DueTime, TaskCompletionSource CompletionSource, CancellationToken CancellationToken, CancellationToken NewGameOrSaveLoading);
 }

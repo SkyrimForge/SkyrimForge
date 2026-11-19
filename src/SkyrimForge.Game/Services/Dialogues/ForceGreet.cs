@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class ForceGreet(GameTarget gameTarget, IUtility utility, IGameSession session) : IForceGreet
+internal sealed class ForceGreet(GameTarget gameTarget, ITimekeeper timekeeper, IGameSession session) : IForceGreet
 {
     // WIDeadBody01GuardForcegreetPlayer: targets the player, has no conditions, and opens the conversation at 300 units.
     internal static readonly FormId<Package> PackageId = new(0x0003877D);
@@ -27,7 +27,7 @@ internal sealed class ForceGreet(GameTarget gameTarget, IUtility utility, IGameS
                     currentActor.PutCreatedPackage(package, true, false, true);
                     given = true;
                 }
-                await utility.WaitSecondsAsync(secondsBetweenChecks, stopSource.Token);
+                await timekeeper.WaitSecondsAsync(secondsBetweenChecks, cancellationToken: stopSource.Token);
             }
         }
     }

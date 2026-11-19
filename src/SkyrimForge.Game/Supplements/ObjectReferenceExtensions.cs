@@ -330,12 +330,12 @@ public static class ObjectReferenceExtensions
         }
 
         /// <summary>Waits until the reference's 3D loads, testing <see cref="ObjectReferenceBindings.Is3DLoaded{T}(T)"/> once a frame.</summary>
-        /// <param name="utility">The service that waits one frame between tests of the 3D.</param>
+        /// <param name="timekeeper">The service through which the task waits one frame between tests of the 3D.</param>
         /// <param name="timeout">
         /// The span of <see cref="FrameEventArgs.UnpausedTime"/> after which the task faults if no 3D has loaded, or <see cref="Timeout.InfiniteTimeSpan"/> for no limit.
         /// </param>
         /// <param name="cancellationToken">Cancels the wait on the next frame. A new game or a save load also cancels the wait.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="utility"/> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="timekeeper"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="timeout"/> is negative and not <see cref="Timeout.InfiniteTimeSpan"/>.</exception>
         /// <exception cref="TimeoutException">The 3D did not load within <paramref name="timeout"/>. The exception is stored in the returned task.</exception>
         /// <remarks>
@@ -343,10 +343,10 @@ public static class ObjectReferenceExtensions
         /// A model can take over a second when many others are queued before it.
         /// Call on the game's thread.
         /// </remarks>
-        public Task WaitFor3DLoadAsync(IUtility utility, TimeSpan timeout, CancellationToken cancellationToken = default)
+        public Task WaitFor3DLoadAsync(ITimekeeper timekeeper, TimeSpan timeout, CancellationToken cancellationToken = default)
         {
-            ArgumentNullException.ThrowIfNull(utility);
-            Task<bool> loading = utility.WaitUntilAsync(() => reference.Is3DLoaded(), timeout, cancellationToken);
+            ArgumentNullException.ThrowIfNull(timekeeper);
+            Task<bool> loading = timekeeper.WaitUntilAsync(() => reference.Is3DLoaded(), timeout, cancellationToken: cancellationToken);
             return Core();
 
             async Task Core()

@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 namespace SkyrimForge.ExamplePlugins;
 
 /// <summary>Launches a spell and an arrow from the player on F11.</summary>
-public sealed class ProjectilePlugin(GameTarget gameTarget, IGameEvents events, IDebug debug, IConsole console, IUtility utility, ILog log) : IPlugin
+public sealed class ProjectilePlugin(GameTarget gameTarget, IGameEvents events, IDebug debug, IConsole console, ITimekeeper timekeeper, ILog log) : IPlugin
 {
     /// <inheritdoc/>
     public void Start()
@@ -16,7 +16,7 @@ public sealed class ProjectilePlugin(GameTarget gameTarget, IGameEvents events, 
 
     private async Task SendAsync()
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         Weapon bow = ExampleForms.HuntingBow.Form;
         Ammo arrow = ExampleForms.IronArrow.Form;
         Spell flames = ExampleForms.Flames.Form;

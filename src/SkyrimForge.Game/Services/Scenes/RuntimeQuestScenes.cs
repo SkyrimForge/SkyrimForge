@@ -45,7 +45,7 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
 
     private TimeSpan now;
 
-    internal RuntimeQuestScenes(GameTarget gameTarget, IGameEvents events, IUtility utility, IGameSession session, VoiceSilencer voiceSilencer, PluginVoices voices, ILog log, LinkedRefChanges linkedRefs, RuntimeQuest owner, IReadOnlyList<QuestScene> declaredScenes)
+    internal RuntimeQuestScenes(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, IGameSession session, VoiceSilencer voiceSilencer, PluginVoices voices, ILog log, LinkedRefChanges linkedRefs, RuntimeQuest owner, IReadOnlyList<QuestScene> declaredScenes)
     {
         this.gameTarget = gameTarget;
         this.session = session;
@@ -59,8 +59,8 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
         sceneReferences = new SceneReferences(owner);
         playerControl = new ScenePlayerControl(gameTarget, owner, sceneReferences, linkedRefs, log);
         conversations = new SceneConversations(owner, gameTarget);
-        starter = new SceneStarter(utility, owner, sceneReferences, playerControl, linkedRefs, log, questName, () => now);
-        lineTracker = new SceneLineTracker(gameTarget, events, utility, log, questName, sceneReferences.IsPlayer);
+        starter = new SceneStarter(timekeeper, owner, sceneReferences, playerControl, linkedRefs, log, questName, () => now);
+        lineTracker = new SceneLineTracker(gameTarget, events, timekeeper, log, questName, sceneReferences.IsPlayer);
         onBegin = new GameEvent<QuestSceneBeginEventArgs>(ex => log.Write($"A subscriber to the scenes of the quest \"{questName}\" threw: {ex}"));
         onPhaseBegin = new GameEvent<QuestScenePhaseEventArgs>(ex => log.Write($"A subscriber to the scene phases of the quest \"{questName}\" threw: {ex}"));
         onPhaseEnd = new GameEvent<QuestScenePhaseEventArgs>(ex => log.Write($"A subscriber to the scene phases of the quest \"{questName}\" threw: {ex}"));

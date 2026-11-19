@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class RuntimeQuestRecord(GameTarget gameTarget, IUtility utility, IGameSession session, ILog log, SavedQuestStore store, QuestDeclaration declaration, string name, QUEST_DATA.Type type)
+internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper timekeeper, IGameSession session, ILog log, SavedQuestStore store, QuestDeclaration declaration, string name, QUEST_DATA.Type type)
 {
     // The game's own quests use instance 1.
     private const uint instance = 1;
@@ -197,7 +197,7 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, IUtility utility
         int waitedFrameCount = 0;
         do
         {
-            await utility.WaitAsync(TimeSpan.Zero, newGameOrSaveLoadingToken);
+            await timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: newGameOrSaveLoadingToken);
             waitedFrameCount++;
         }
         while (waitedFrameCount < maxWaitFrames && IsChanging());

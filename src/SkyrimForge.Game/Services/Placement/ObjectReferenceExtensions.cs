@@ -17,7 +17,7 @@ public static class ObjectReferenceExtensions
         /// </summary>
         /// <param name="tes">The game's TES, through which the ground and the vegetation are read.</param>
         /// <param name="dataHandler">The game's data handler.</param>
-        /// <param name="utility">The service through which the task waits one second.</param>
+        /// <param name="timekeeper">The service through which the task waits one second.</param>
         /// <param name="packIn">The parts to place.</param>
         /// <param name="origin">The position the parts' offsets are measured from, in this reference's worldspace or, in an interior, its cell.</param>
         /// <param name="cancellationToken">
@@ -26,16 +26,16 @@ public static class ObjectReferenceExtensions
         /// <returns>
         /// The reference placed for each part, which excludes a part that <see cref="PackInPart.MaximumTilt"/> leaves out.
         /// </returns>
-        /// <exception cref="ArgumentNullException"><paramref name="utility"/> or <paramref name="packIn"/> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="timekeeper"/> or <paramref name="packIn"/> is <c>null</c>.</exception>
         /// <remarks>
         /// A part whose ground is not loaded is placed at the origin's height. The task waits a second for the parts' 3D to load, lays them on the ground again, and completes.
         /// <see cref="PackIn.FitsAt"/> tests whether every part is placed at an origin, and <see cref="PackIn.FindSite"/> searches for such an origin.
         /// Call on the game's thread.
         /// </remarks>
-        public Task<IReadOnlyDictionary<PackInPart, ObjectReference>> PlacePackInAsync(TES tes, TESDataHandler dataHandler, IUtility utility, PackIn packIn, NiPoint3 origin,
+        public Task<IReadOnlyDictionary<PackInPart, ObjectReference>> PlacePackInAsync(TES tes, TESDataHandler dataHandler, ITimekeeper timekeeper, PackIn packIn, NiPoint3 origin,
             CancellationToken cancellationToken = default)
         {
-            ArgumentNullException.ThrowIfNull(utility);
+            ArgumentNullException.ThrowIfNull(timekeeper);
             ArgumentNullException.ThrowIfNull(packIn);
             return Core();
 
@@ -57,7 +57,7 @@ public static class ObjectReferenceExtensions
                     placedParts.Add(part, partReference);
                     layActions.Add(() => partReference.LayOnGround(tes, groundPosition, yaw, part.Span));
                 }
-                await utility.WaitSecondsAsync(1f, cancellationToken);
+                await timekeeper.WaitSecondsAsync(1f, cancellationToken: cancellationToken);
                 foreach (Action lay in layActions)
                 {
                     lay();

@@ -10,7 +10,7 @@ namespace SkyrimForge.ExamplePlugins;
 /// When F6 is pressed, sets or dismisses the actor under the crosshair as the player's follower, or as the animal if the actor is not a person,
 /// and logs the actor in the Follower or Animal alias.
 /// </summary>
-public sealed class FollowerPlugin(GameTarget gameTarget, IGameEvents events, IFollowers followers, IGameSession session, IDebug debug, IUtility utility, ILog log) : IPlugin
+public sealed class FollowerPlugin(GameTarget gameTarget, IGameEvents events, IFollowers followers, IGameSession session, IDebug debug, ITimekeeper timekeeper, ILog log) : IPlugin
 {
     /// <inheritdoc/>
     public void Start()
@@ -21,7 +21,7 @@ public sealed class FollowerPlugin(GameTarget gameTarget, IGameEvents events, IF
 
     private async Task ToggleAsync()
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         if (gameTarget.CrosshairReference?.AsActor() is not { } actor)
         {
             return;

@@ -8,7 +8,7 @@ namespace SkyrimForge.ExamplePlugins;
 
 /// <summary>F3 reads the effects of Flames, clears the list, and adds each effect back with the same values.</summary>
 /// <remarks>A faulty rebuild leaves the spell unusable until the game restarts.</remarks>
-public sealed class EffectRebuildPlugin(IGameEvents events, IUtility utility, ILog log) : IPlugin
+public sealed class EffectRebuildPlugin(IGameEvents events, ITimekeeper timekeeper, ILog log) : IPlugin
 {
     /// <inheritdoc/>
     public void Start()
@@ -19,7 +19,7 @@ public sealed class EffectRebuildPlugin(IGameEvents events, IUtility utility, IL
 
     private async Task RebuildAsync()
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         Spell spell = ExampleForms.Flames.Form;
 
         List<EffectValues> originalValues = [.. spell.Effects.Get().Select(EffectValues.FromEffect)];

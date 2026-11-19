@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class MouthAnimator(IUtility utility)
+internal sealed class MouthAnimator(ITimekeeper timekeeper)
 {
     private const int bigAah = 1;
     private static readonly TimeSpan openTime = TimeSpan.FromSeconds(0.14), nearlyClosedTime = TimeSpan.FromSeconds(0.11);
@@ -29,7 +29,7 @@ internal sealed class MouthAnimator(IUtility utility)
                     phonemes.SetValue(bigAah, weight);
                     phonemes.IsUpdated = true;
                 }
-                await Task.WhenAny(stopTask, utility.WaitAsync(open ? openTime : nearlyClosedTime));
+                await Task.WhenAny(stopTask, timekeeper.WaitAsync(open ? openTime : nearlyClosedTime));
             }
         }
         finally

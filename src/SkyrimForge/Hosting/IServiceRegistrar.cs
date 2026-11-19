@@ -7,7 +7,7 @@ namespace SkyrimForge.Hosting;
 /// <remarks>
 /// Each plugin has its own registrations, so a registered service is constructed once for each plugin that declares it.
 /// The framework provides some services, such as <see cref="ILog"/> and <see cref="IGameEvents"/>, to each plugin, and registering one throws.
-/// Registering one the framework shares among plugins, such as <see cref="IUtility"/>, replaces it for that plugin and for the services constructed for that plugin.
+/// Registering one the framework shares among plugins, such as <see cref="ITimekeeper"/>, replaces it for that plugin and its services.
 /// The services the framework shares are constructed with the original.
 /// </remarks>
 public interface IServiceRegistrar

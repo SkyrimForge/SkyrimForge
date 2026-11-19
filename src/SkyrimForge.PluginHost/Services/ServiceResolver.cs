@@ -3,6 +3,7 @@ using SkyrimForge.Game;
 using SkyrimForge.Hooks;
 using SkyrimForge.Infrastructure;
 using SkyrimForge.World;
+using System;
 
 namespace SkyrimForge.PluginHost.Services;
 
@@ -22,7 +23,7 @@ internal sealed class ServiceResolver
         ServiceCollection.Add<IFrameworkFunctionHooks>(() => new FunctionHooks(Product.Name));
         ServiceCollection.Add<IGameSession>(() => new GameSession(events, log));
         ServiceCollection.Add<IDebug>(() => new Debug());
-        ServiceCollection.Add<IUtility>(() => new Utility(events, ServiceCollection.GetRequired<IGameSession>()));
+        ServiceCollection.Add<ITimekeeper>(() => new Timekeeper(events, ServiceCollection.GetRequired<IGameSession>(), TimeProvider.System));
         ServiceCollection.Add<IModEvents>(() => new ModEvents());
         ServiceCollection.Add<IGameFileSystem>(() => new GameFileSystem());
         ServiceCollection.Add<ISkseLogDirectory>(() => new SkseLogDirectory(skseLogDirectory));

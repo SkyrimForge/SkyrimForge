@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace SkyrimForge.ExamplePlugins;
 
 /// <summary>Plays two scenes in turn on Shift+F3, with the actor under the crosshair as their host, and stops them on a second press.</summary>
-public sealed class ScenePlugin(GameTarget gameTarget, IGameEvents events, IRuntimeQuestFactory questFactory, IDialogueBranchFactory dialogueBranchFactory, IUtility utility, IDebug debug, ILog log) : IPlugin
+public sealed class ScenePlugin(GameTarget gameTarget, IGameEvents events, IRuntimeQuestFactory questFactory, IDialogueBranchFactory dialogueBranchFactory, ITimekeeper timekeeper, IDebug debug, ILog log) : IPlugin
 {
     /// <inheritdoc/>
     public void Start()
@@ -55,7 +55,7 @@ public sealed class ScenePlugin(GameTarget gameTarget, IGameEvents events, IRunt
 
         async Task PlayOrStopAsync()
         {
-            await utility.WaitForGameThreadAsync();
+            await timekeeper.WaitForGameThreadAsync();
             if (scenes.IsAnyPlaying)
             {
                 scenes.StopAll();

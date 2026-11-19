@@ -8,7 +8,7 @@ namespace SkyrimForge.ExamplePlugins;
 
 /// <summary>Equips the most valuable weapon in the player's inventory when F4 is pressed, and logs each hand before and after.</summary>
 /// <remarks>Equipping an object not in the inventory changes the equipped slot and the animation but shows no model.</remarks>
-public sealed class EquipPlugin(GameTarget gameTarget, IGameEvents events, IConsole console, IUtility utility, ILog log) : IPlugin
+public sealed class EquipPlugin(GameTarget gameTarget, IGameEvents events, IConsole console, ITimekeeper timekeeper, ILog log) : IPlugin
 {
     /// <inheritdoc/>
     public void Start()
@@ -19,7 +19,7 @@ public sealed class EquipPlugin(GameTarget gameTarget, IGameEvents events, ICons
 
     private async Task EquipAsync()
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         PlayerCharacter player = gameTarget.Player;
 
         // Every inventory contains an unnamed weapon that the game equips to sheathe.

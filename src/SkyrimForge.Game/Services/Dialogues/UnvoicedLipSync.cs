@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class UnvoicedLipSync(MouthAnimator mouthAnimator, IUtility utility, IGameSession session, GameTarget gameTarget, IGameEvents events, ILog log)
+internal sealed class UnvoicedLipSync(MouthAnimator mouthAnimator, ITimekeeper timekeeper, IGameSession session, GameTarget gameTarget, IGameEvents events, ILog log)
 {
     // Read and written on the game's thread.
     private readonly Dictionary<FormId<Actor>, Line> linesBySpeaker = [];
@@ -19,7 +19,7 @@ internal sealed class UnvoicedLipSync(MouthAnimator mouthAnimator, IUtility util
             if (args.Type == TESTopicInfoEvent.TopicInfoEventType.kTopicEnd && args.TopicInfoFormID is { } topicInfoId)
             {
                 FormId<TopicInfo> endedId = (FormId<TopicInfo>)topicInfoId;
-                await utility.WaitForGameThreadAsync();
+                await timekeeper.WaitForGameThreadAsync();
                 StopWhere(line => line.InfoId == endedId);
             }
         });
@@ -37,7 +37,7 @@ internal sealed class UnvoicedLipSync(MouthAnimator mouthAnimator, IUtility util
 
     private async Task BeginAsync(FormId<Actor> speakerId, FormId<TopicInfo> infoId, bool inConversation)
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         Stop(speakerId);
         TaskCompletionSource endSource = new();
         linesBySpeaker.Add(speakerId, new Line(infoId, inConversation, endSource));

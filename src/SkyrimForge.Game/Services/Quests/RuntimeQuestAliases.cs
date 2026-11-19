@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFactory factory, GameTarget gameTarget, IGameEvents events, IUtility utility, IGameSession session, SavedQuestStore store, RuntimeQuestRecord record, AliasPackages packages, AliasActorState actorState, QuestDeclaration declaration) : IQuestAliases
+internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFactory factory, GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, IGameSession session, SavedQuestStore store, RuntimeQuestRecord record, AliasPackages packages, AliasActorState actorState, QuestDeclaration declaration) : IQuestAliases
 {
     private static readonly TimeSpan distanceCheckInterval = TimeSpan.FromSeconds(1);
 
@@ -86,7 +86,7 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
         TimeSpan equipTime = TimeSpan.FromSeconds(2);
         using (CancellationTokenSource stopSource = LinkToGame(cancellationToken))
         {
-            await actor.WaitFor3DLoadAsync(utility, loadTimeout, stopSource.Token);
+            await actor.WaitFor3DLoadAsync(timekeeper, loadTimeout, stopSource.Token);
             if (outfitId is { } outfit)
             {
                 actor.SetOutfit(outfit.Form);
@@ -95,7 +95,7 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
             {
                 return actor;
             }
-            await utility.WaitAsync(equipTime, stopSource.Token);
+            await timekeeper.WaitAsync(equipTime, cancellationToken: stopSource.Token);
             List<(TESBoundObject Weapon, int Count)> heldWeapons;
             using (DisposableGameList<KeyValuePair<TESBoundObject, (int First, InventoryEntryData Second)>> inventory = actor.GetInventory())
             {
@@ -135,7 +135,7 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
             }
             for (TimeSpan elapsed = TimeSpan.Zero; elapsed < timeout && referenceId.FormOrNull?.GetDistance(gameTarget.Player) < distance; elapsed += distanceCheckInterval)
             {
-                await utility.WaitAsync(distanceCheckInterval, stopSource.Token);
+                await timekeeper.WaitAsync(distanceCheckInterval, cancellationToken: stopSource.Token);
             }
             if (referenceId.FormOrNull is { } reference)
             {

@@ -51,13 +51,14 @@ public static class UtilityScript
     public static Task SetINIString(string ini, string value) => Dispatcher.CallAsync("SetINIString", new PapyrusArguments().Add(ini).Add(value));
 
     /// <summary>Waits for the specified amount of time (latent). Timer will not run during menu mode</summary>
-    [Obsolete("Uses the Papyrus virtual machine. Prefer IUtility.WaitAsync.", DiagnosticId = "SF0004")]
+    [Obsolete("Uses the Papyrus virtual machine. Prefer ITimekeeper.WaitAsync.", DiagnosticId = "SF0004")]
     public static Task Wait(float afSeconds) => Dispatcher.CallAsync("Wait", new PapyrusArguments().Add(afSeconds));
 
     /// <summary>Waits for the specified amount of game time (latent)</summary>
     public static Task WaitGameTime(float afHours) => Dispatcher.CallAsync("WaitGameTime", new PapyrusArguments().Add(afHours));
 
     /// <summary>Waits for the specified amount of time (latent) - Timer WILL run during menu mode</summary>
+    [Obsolete("Uses the Papyrus virtual machine. Prefer ITimekeeper.WaitAsync(duration, WaitClock.Real).", DiagnosticId = "SF0004")]
     public static Task WaitMenuMode(float afSeconds) => Dispatcher.CallAsync("WaitMenuMode", new PapyrusArguments().Add(afSeconds));
 
     /// <summary>

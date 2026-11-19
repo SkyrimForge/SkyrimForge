@@ -11,7 +11,7 @@ namespace SkyrimForge.ExamplePlugins;
 /// The Papyrus VM creates the same instance as for a script attached in the Creation Kit, and the game writes it into the save.
 /// The build generates <see cref="SkyrimForgeCounterScript"/> from Scripts\Source\SkyrimForgeCounter.psc.
 /// </remarks>
-public sealed class PapyrusAttachPlugin(GameTarget gameTarget, IGameEvents events, IUtility utility, ILog log) : IPlugin
+public sealed class PapyrusAttachPlugin(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, ILog log) : IPlugin
 {
     private static string ScriptName => SkyrimForgeCounterScript.Dispatcher.ScriptName;
 
@@ -24,7 +24,7 @@ public sealed class PapyrusAttachPlugin(GameTarget gameTarget, IGameEvents event
 
     private async Task BindAsync()
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         if (gameTarget.CrosshairReference is not { } crosshairReference)
         {
             log.Write("Nothing is under the crosshair.");

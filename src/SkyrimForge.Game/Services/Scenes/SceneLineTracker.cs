@@ -25,7 +25,7 @@ internal sealed class SceneLineTracker
 
     private (uint InfoId, int BeginCount, string? Subtitle)? playerLine;
 
-    internal SceneLineTracker(GameTarget gameTarget, IGameEvents events, IUtility utility, ILog log, string questName, Func<QuestReferenceAlias, bool> isPlayer)
+    internal SceneLineTracker(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, ILog log, string questName, Func<QuestReferenceAlias, bool> isPlayer)
     {
         this.gameTarget = gameTarget;
         this.isPlayer = isPlayer;
@@ -40,7 +40,7 @@ internal sealed class SceneLineTracker
             }
             uint infoId = topicInfoId.Value;
             bool begins = args.Type == TESTopicInfoEvent.TopicInfoEventType.kTopicBegin;
-            await utility.WaitForGameThreadAsync();
+            await timekeeper.WaitForGameThreadAsync();
             // The game finishes saying a line whose scene has ended, so a line's events are raised only while its scene plays.
             if (lineInfos.TryGetValue(infoId, out LineVariant? saidLine) && saidLine.Scene.IsPlaying)
             {

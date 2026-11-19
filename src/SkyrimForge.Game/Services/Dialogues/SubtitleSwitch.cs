@@ -9,7 +9,7 @@ namespace SkyrimForge.Game;
 internal sealed class SubtitleSwitch
 {
     private readonly GameTarget gameTarget;
-    private readonly IUtility utility;
+    private readonly ITimekeeper timekeeper;
     private readonly Lock stateLock = new();
 
     // Each line is a topic info's form ID or the array of lines UnvoicedSpeech says. Guarded by stateLock.
@@ -24,10 +24,10 @@ internal sealed class SubtitleSwitch
     private bool generalSwitchedOn;
     private bool journalOpen;
 
-    public SubtitleSwitch(GameTarget gameTarget, IGameEvents events, IUtility utility)
+    public SubtitleSwitch(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper)
     {
         this.gameTarget = gameTarget;
-        this.utility = utility;
+        this.timekeeper = timekeeper;
         events.OnFrame.Subscribe(_ =>
         {
             if (dialogueSwitchedOn && !gameTarget.MenuTopicManager.MenuOpen)
@@ -41,7 +41,7 @@ internal sealed class SubtitleSwitch
             if (args.Type == TESTopicInfoEvent.TopicInfoEventType.kTopicEnd && args.TopicInfoFormID is { } topicInfoId)
             {
                 FormId<TopicInfo> endedId = (FormId<TopicInfo>)topicInfoId;
-                await utility.WaitForGameThreadAsync();
+                await timekeeper.WaitForGameThreadAsync();
                 EndLine(endedId);
             }
         });
@@ -50,7 +50,7 @@ internal sealed class SubtitleSwitch
             if (args.MenuName == JournalMenu.MenuName)
             {
                 bool opening = args.Opening;
-                await utility.WaitForGameThreadAsync();
+                await timekeeper.WaitForGameThreadAsync();
                 lock (stateLock)
                 {
                     journalOpen = opening;

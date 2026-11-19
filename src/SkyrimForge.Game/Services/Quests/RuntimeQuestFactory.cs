@@ -13,7 +13,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     private readonly GameTarget gameTarget;
     private readonly IGameEvents events;
     private readonly IGameSession session;
-    private readonly IUtility utility;
+    private readonly ITimekeeper timekeeper;
     private readonly IPerPluginSavedState savedState;
     private readonly VoiceSilencer voiceSilencer;
     private readonly PluginVoices voices;
@@ -25,12 +25,12 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
 
     private ISubscription? packageRunSubscription;
 
-    public RuntimeQuestFactory(GameTarget gameTarget, IGameEvents events, IGameSession session, IUtility utility, IFrameworkFunctionHooks functionHooks, IPerPluginSavedState savedState, VoiceSilencer voiceSilencer, PluginVoices voices, ILog log)
+    public RuntimeQuestFactory(GameTarget gameTarget, IGameEvents events, IGameSession session, ITimekeeper timekeeper, IFrameworkFunctionHooks functionHooks, IPerPluginSavedState savedState, VoiceSilencer voiceSilencer, PluginVoices voices, ILog log)
     {
         this.gameTarget = gameTarget;
         this.events = events;
         this.session = session;
-        this.utility = utility;
+        this.timekeeper = timekeeper;
         this.savedState = savedState;
         this.voiceSilencer = voiceSilencer;
         this.voices = voices;
@@ -99,11 +99,11 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         // Checked before the quest is built, because its scenes subscribe to game events, and nothing ends those subscriptions for a quest whose creation throws.
         RuntimeQuestScenes.ResolveVoices(voices, declaration.Scenes);
         var store = new SavedQuestStore(savedState, savedState.GetRecordPair<SavedQuest>(keyPrefix + key));
-        var record = new RuntimeQuestRecord(gameTarget, utility, session, log, store, declaration, name, type);
+        var record = new RuntimeQuestRecord(gameTarget, timekeeper, session, log, store, declaration, name, type);
         var packages = new AliasPackages(name, store.GetReference, actor => IsSpeaking(actor) || IsInScene(actor), record.SetPackage, linkedRefs, session, log);
         var runtimeQuest = new RuntimeQuest(this, name, declaration, activeOnStart, store, record, session, log,
-            quest => new RuntimeQuestAliases(quest, this, gameTarget, events, utility, session, store, record, packages, new AliasActorState(savedState, store.Key), declaration),
-            quest => new RuntimeQuestScenes(gameTarget, events, utility, session, voiceSilencer, voices, log, linkedRefs, quest, declaration.Scenes));
+            quest => new RuntimeQuestAliases(quest, this, gameTarget, events, timekeeper, session, store, record, packages, new AliasActorState(savedState, store.Key), declaration),
+            quest => new RuntimeQuestScenes(gameTarget, events, timekeeper, session, voiceSilencer, voices, log, linkedRefs, quest, declaration.Scenes));
         quests.Add(key, runtimeQuest);
         foreach (QuestAlias alias in declaredAliases)
         {
@@ -169,7 +169,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
             RuntimeForms.SetTemporary(record, true);
         }
         // Run as the wait completes, inside the next frame.
-        utility.WaitAsync(TimeSpan.Zero).ContinueWith(_ =>
+        timekeeper.WaitAsync(TimeSpan.Zero).ContinueWith(_ =>
         {
             foreach (Quest record in records)
             {

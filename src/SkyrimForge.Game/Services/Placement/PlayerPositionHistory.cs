@@ -14,13 +14,13 @@ internal sealed class PlayerPositionHistory : IPlayerPositionHistory
     private static readonly TimeSpan groundCheck = TimeSpan.FromSeconds(0.25);
 
     private readonly GameTarget gameTarget;
-    private readonly IUtility utility;
+    private readonly ITimekeeper timekeeper;
     private readonly Queue<(FormId<WorldSpace> Worldspace, NiPoint3 Position)> recordedPositions = new();
 
-    public PlayerPositionHistory(GameTarget gameTarget, IGameEvents events, IUtility utility)
+    public PlayerPositionHistory(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper)
     {
         this.gameTarget = gameTarget;
-        this.utility = utility;
+        this.timekeeper = timekeeper;
         events.OnFrame.SubscribeEvery(recordInterval, _ => Record());
         events.OnNewGameOrSaveLoading.Subscribe(_ => recordedPositions.Clear());
     }
@@ -47,7 +47,7 @@ internal sealed class PlayerPositionHistory : IPlayerPositionHistory
             {
                 return position;
             }
-            await utility.WaitAsync(groundCheck, cancellationToken);
+            await timekeeper.WaitAsync(groundCheck, cancellationToken: cancellationToken);
         }
         return GroundedPosition;
     }

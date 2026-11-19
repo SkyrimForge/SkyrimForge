@@ -41,13 +41,13 @@ public static class SoundExtensions
 
         /// <summary>Plays the sound from <paramref name="source"/> and waits for it to finish, as Papyrus's PlayAndWait does.</summary>
         /// <returns>True once the sound has finished, and false if the game did not start it.</returns>
-        /// <exception cref="ArgumentNullException"><paramref name="utility"/> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="timekeeper"/> is <c>null</c>.</exception>
         /// <exception cref="InvalidOperationException"><paramref name="source"/> has no 3D. The exception is stored in the returned task.</exception>
         /// <remarks>Canceling leaves the sound playing. A new game or a save load cancels the wait. Call on the game's thread.</remarks>
-        public Task<bool> PlayAndWaitAsync<TSource>(BSAudioManager audioManager, IUtility utility, TSource source, CancellationToken cancellationToken = default)
+        public Task<bool> PlayAndWaitAsync<TSource>(BSAudioManager audioManager, ITimekeeper timekeeper, TSource source, CancellationToken cancellationToken = default)
             where TSource : IObjectReference
         {
-            ArgumentNullException.ThrowIfNull(utility);
+            ArgumentNullException.ThrowIfNull(timekeeper);
             return Core();
 
             async Task<bool> Core()
@@ -65,11 +65,11 @@ public static class SoundExtensions
                         var sinceStart = Stopwatch.StartNew();
                         while (!handle.IsPlaying() && sinceStart.Elapsed < startLimit)
                         {
-                            await utility.WaitAsync(TimeSpan.Zero, cancellationToken);
+                            await timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: cancellationToken);
                         }
                         while (handle.IsPlaying())
                         {
-                            await utility.WaitAsync(TimeSpan.Zero, cancellationToken);
+                            await timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: cancellationToken);
                         }
                         return true;
                     }

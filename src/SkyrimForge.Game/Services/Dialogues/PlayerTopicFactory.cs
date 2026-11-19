@@ -9,7 +9,7 @@ namespace SkyrimForge.Game;
 internal sealed class PlayerTopicFactory
 {
     private readonly GameTarget gameTarget;
-    private readonly IUtility utility;
+    private readonly ITimekeeper timekeeper;
     private readonly IUnvoicedSpeech unvoicedSpeech;
     private readonly VoiceSilencer voiceSilencer;
     private readonly TopicHider topicHider;
@@ -21,10 +21,10 @@ internal sealed class PlayerTopicFactory
     // Read and written on the game's thread.
     private TaskCompletionSource? replyEndSource;
 
-    public PlayerTopicFactory(GameTarget gameTarget, IGameEvents events, IUtility utility, IUnvoicedSpeech unvoicedSpeech, VoiceSilencer voiceSilencer, TopicHider topicHider, ILog log)
+    public PlayerTopicFactory(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, IUnvoicedSpeech unvoicedSpeech, VoiceSilencer voiceSilencer, TopicHider topicHider, ILog log)
     {
         this.gameTarget = gameTarget;
-        this.utility = utility;
+        this.timekeeper = timekeeper;
         this.unvoicedSpeech = unvoicedSpeech;
         this.voiceSilencer = voiceSilencer;
         this.topicHider = topicHider;
@@ -79,7 +79,7 @@ internal sealed class PlayerTopicFactory
         }
         FormId<TopicInfo> id = (FormId<TopicInfo>)topicInfoId;
         ObjectReference? speaker = args.SpeakerReference;
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         // Copied, since a handler of the selection can create topics.
         foreach (PlayerTopic topic in allTopics.ToArray())
         {

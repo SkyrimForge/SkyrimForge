@@ -68,7 +68,7 @@ public static class FormScript
         /// endEvent
         /// Then you should use RegisterForSingleUpdate instead
         /// </summary>
-        /// <remarks>SkyrimForge Note: This registers the form's Papyrus scripts, not C# code. In C#, see IUtility.WaitAsync.</remarks>
+        /// <remarks>SkyrimForge Note: This registers the form's Papyrus scripts, not C# code. In C#, see ITimekeeper.WaitAsync.</remarks>
         public Task RegisterForSingleUpdate(float afInterval) => Dispatcher.CallAsync(self.Receiver, "RegisterForSingleUpdate", new PapyrusArguments().Add(afInterval));
 
         /// <summary>Registers this form to receive events when the player sleeps and wakes up</summary>
@@ -80,7 +80,7 @@ public static class FormScript
         public Task RegisterForTrackedStatsEvent() => Dispatcher.CallAsync(self.Receiver, "RegisterForTrackedStatsEvent");
 
         /// <summary>Register for OnUpdate events, every X seconds, where X is the interval. All scripts attached to this form will get the update events</summary>
-        /// <remarks>SkyrimForge Note: This registers the form's Papyrus scripts, not C# code. In C#, see IUtility.WaitAsync.</remarks>
+        /// <remarks>SkyrimForge Note: This registers the form's Papyrus scripts, not C# code. In C#, see ITimekeeper.WaitAsync.</remarks>
         public Task RegisterForUpdate(float afInterval) => Dispatcher.CallAsync(self.Receiver, "RegisterForUpdate", new PapyrusArguments().Add(afInterval));
 
         /// <summary>

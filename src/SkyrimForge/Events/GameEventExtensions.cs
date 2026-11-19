@@ -20,7 +20,7 @@ public static class GameEventExtensions
 
         /// <summary>Waits for the next raise of the event and returns its arguments. The code after the await runs on the thread that raises the event, during the raise.</summary>
         /// <remarks>
-        /// A new game or a save load does not end the wait, unlike an <see cref="IUtility"/> wait.
+        /// A new game or a save load does not end the wait, unlike an <see cref="ITimekeeper"/> wait.
         /// To end it then, pass <see cref="IGameSession.NewGameOrSaveLoading"/> as <paramref name="cancellationToken"/>.
         /// </remarks>
         public Task<TArgs> WaitForNextAsync(CancellationToken cancellationToken = default) => gameEvent.WaitForNextAsync(static _ => true, cancellationToken);

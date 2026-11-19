@@ -24,17 +24,17 @@ internal sealed class ReadableNotes : IReadableNotes
     private readonly IBookMenuPresenter bookMenu;
     private readonly IPerPluginSavedState savedState;
     private readonly IGameSession session;
-    private readonly IUtility utility;
+    private readonly ITimekeeper timekeeper;
     private readonly ICourier courier;
     private readonly ILog log;
     private readonly GameEvent<NoteReadEventArgs> onRead;
 
-    public ReadableNotes(IGameEvents events, IBookMenuPresenter bookMenu, IPerPluginSavedState savedState, IGameSession session, IUtility utility, IFrameworkFunctionHooks functionHooks, ICourier courier, ILog log)
+    public ReadableNotes(IGameEvents events, IBookMenuPresenter bookMenu, IPerPluginSavedState savedState, IGameSession session, ITimekeeper timekeeper, IFrameworkFunctionHooks functionHooks, ICourier courier, ILog log)
     {
         this.bookMenu = bookMenu;
         this.savedState = savedState;
         this.session = session;
-        this.utility = utility;
+        this.timekeeper = timekeeper;
         this.courier = courier;
         this.log = log;
         onRead = new GameEvent<NoteReadEventArgs>(ex => log.Write($"A subscriber to {nameof(IReadableNotes)}.{nameof(OnRead)} threw and was removed: {ex}"));
@@ -85,7 +85,7 @@ internal sealed class ReadableNotes : IReadableNotes
     // The game opens no menu on a note that cannot be taken, because its activation is blocked.
     private async Task OnActivateAsync(ActivateEventArgs args)
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         if (args.ObjectActivated is { } note && ReadPages(note.FormId, false) is { } pages)
         {
             ShowAsync(pages).LogFault(log);
@@ -95,7 +95,7 @@ internal sealed class ReadableNotes : IReadableNotes
 
     private async Task RaiseReadAsync(ObjectReference note)
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         onRead.Raise(new NoteReadEventArgs(note));
     }
 

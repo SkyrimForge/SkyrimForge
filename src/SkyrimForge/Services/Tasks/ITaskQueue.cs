@@ -13,7 +13,7 @@ namespace SkyrimForge;
 /// Queued work never runs at the same time as code on the game's thread, and queued pieces, from either queue, run one at a time,
 /// so a member documented as called on the game's thread may be called from queued work.
 /// <para>
-/// A handler on a worker thread can queue that call here, or run it after an await of <see cref="UtilityExtensions.WaitForGameThreadAsync"/>.
+/// A handler on a worker thread can queue that call here, or run it after an await of <see cref="TimekeeperExtensions.WaitForGameThreadAsync"/>.
 /// A task a framework member returns completes on the game's thread or in queued work, so the code after awaiting it may call a member documented as called on the game's thread.
 /// The exception is <see cref="QuestStage.SetAsync"/>. For a stage with a <see cref="QuestStage.SetCallback"/>, the task completes when the task SetCallback returns completes.
 /// </para>

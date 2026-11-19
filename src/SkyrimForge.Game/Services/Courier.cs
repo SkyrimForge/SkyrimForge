@@ -14,16 +14,16 @@ internal sealed class Courier : ICourier
     private static readonly PapyrusScriptDispatcher script = new("WICourierScript");
 
     private readonly GameTarget gameTarget;
-    private readonly IUtility utility;
+    private readonly ITimekeeper timekeeper;
     private readonly IDebug debug;
 
     // Replaced whole. The game raises a container change on any thread.
     private string[] names = [];
 
-    public Courier(GameTarget gameTarget, IGameEvents events, IUtility utility, IDebug debug, ILog log)
+    public Courier(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, IDebug debug, ILog log)
     {
         this.gameTarget = gameTarget;
-        this.utility = utility;
+        this.timekeeper = timekeeper;
         this.debug = debug;
         events.OnTopicInfo.Subscribe(args =>
         {
@@ -67,7 +67,7 @@ internal sealed class Courier : ICourier
         {
             return;
         }
-        await utility.WaitAsync(TimeSpan.FromSeconds(0.5));
+        await timekeeper.WaitAsync(TimeSpan.FromSeconds(0.5));
         string addItemText = gameTarget.GameSettingCollection.GetSetting("sAddItemtoInventory")?.GetString()?.ToLowerInvariant()
             ?? throw new InvalidOperationException("The game declares no sAddItemtoInventory setting.");
         foreach (string name in deliveredNames)

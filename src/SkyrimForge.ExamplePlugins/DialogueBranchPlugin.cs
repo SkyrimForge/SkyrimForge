@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace SkyrimForge.ExamplePlugins;
 
 /// <summary>When F2 is pressed, shows a dialogue branch in conversations with each actor of the same race as the actor under the crosshair.</summary>
-public sealed class DialogueBranchPlugin(GameTarget gameTarget, IGameEvents events, IDialogueBranchFactory dialogueBranchFactory, IDebug debug, IUtility utility, ILog log) : IPlugin
+public sealed class DialogueBranchPlugin(GameTarget gameTarget, IGameEvents events, IDialogueBranchFactory dialogueBranchFactory, IDebug debug, ITimekeeper timekeeper, ILog log) : IPlugin
 {
     private IDialogueBranch? branch;
 
@@ -51,7 +51,7 @@ public sealed class DialogueBranchPlugin(GameTarget gameTarget, IGameEvents even
 
     private async Task ShowAsync()
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         if (gameTarget.CrosshairReference?.AsActor() is not { } actor)
         {
             return;

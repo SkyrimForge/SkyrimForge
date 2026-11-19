@@ -13,7 +13,7 @@ namespace SkyrimForge.ExamplePlugins;
 /// A plugin extends a menu it did not author by registering the function in an <see cref="IScaleformFunctionRegistrar.OnMovieCreated"/> handler,
 /// which also runs each time a menu reopens.
 /// </remarks>
-public sealed class ScaleformPlugin(GameTarget gameTarget, IGameEvents events, IScaleformFunctionRegistrar scaleform, IUtility utility, ILog log) : IPlugin
+public sealed class ScaleformPlugin(GameTarget gameTarget, IGameEvents events, IScaleformFunctionRegistrar scaleform, ITimekeeper timekeeper, ILog log) : IPlugin
 {
     // Prefixed, because it becomes a member of the game movie's _root.
     private const string functionName = "skyrimForgeGold";
@@ -34,7 +34,7 @@ public sealed class ScaleformPlugin(GameTarget gameTarget, IGameEvents events, I
 
     private async Task InvokeAsync()
     {
-        await utility.WaitForGameThreadAsync();
+        await timekeeper.WaitForGameThreadAsync();
         if (gameTarget.UI.GetMenu(HUDMenu.MenuName) is not { } hud || hud.UiMovie is not { } movie)
         {
             log.Write("The HUD is not loaded.");

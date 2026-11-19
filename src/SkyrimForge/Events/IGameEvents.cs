@@ -10,7 +10,7 @@ namespace SkyrimForge.Events;
 /// mouse events mostly, and most events of menus, the crosshair, sleeping, waiting, crafting, and loading cells.
 /// Most other events arrive on worker threads, or on a cell-loading thread. Handlers on different worker threads run at the same time.
 /// In a handler on any of those threads,
-/// await <see cref="UtilityExtensions.WaitForGameThreadAsync"/> before changing the game or calling a member documented as called on the game's thread,
+/// await <see cref="TimekeeperExtensions.WaitForGameThreadAsync"/> before changing the game or calling a member documented as called on the game's thread,
 /// or queue that work through <see cref="ITaskQueue"/>.
 /// </remarks>
 public partial interface IGameEvents
@@ -81,7 +81,7 @@ public partial interface IGameEvents
     /// <remarks>
     /// That comparison includes the combinations other plugins subscribed.
     /// Raised mostly on a worker thread. In a handler,
-    /// await <see cref="UtilityExtensions.WaitForGameThreadAsync"/> before changing the game or calling a member documented as called on the game's thread.
+    /// await <see cref="TimekeeperExtensions.WaitForGameThreadAsync"/> before changing the game or calling a member documented as called on the game's thread.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="modifiers"/> includes a value <see cref="ModifierKeys"/> does not define.</exception>
     IGameEvent<InputEventArgs> OnKeyDown(BSKeyboardDevice.Keys.Key key, ModifierKeys modifiers);

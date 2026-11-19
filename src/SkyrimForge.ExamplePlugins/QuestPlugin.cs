@@ -9,7 +9,7 @@ namespace SkyrimForge.ExamplePlugins;
 
 /// <summary>Starts a quest on Shift+F1 to bring the actor under the crosshair a sweetroll, with a journal objective, a trigger zone, and a calendar timer.</summary>
 public sealed class QuestPlugin(GameTarget gameTarget, IGameEvents events, IRuntimeQuestFactory questFactory, ITriggerZoneFactory zoneFactory, ICalendarTimerFactory timerFactory,
-    IUtility utility, IDebug debug, ILog log) : IPlugin
+    ITimekeeper timekeeper, IDebug debug, ILog log) : IPlugin
 {
     /// <inheritdoc/>
     public void Start()
@@ -45,7 +45,7 @@ public sealed class QuestPlugin(GameTarget gameTarget, IGameEvents events, IRunt
         });
         friend.Events.OnPlayerActivate.Subscribe(async _ =>
         {
-            await utility.WaitForGameThreadAsync();
+            await timekeeper.WaitForGameThreadAsync();
             if (!wantedStage.IsCurrent)
             {
                 return;
@@ -63,7 +63,7 @@ public sealed class QuestPlugin(GameTarget gameTarget, IGameEvents events, IRunt
         });
         events.OnKeyDown(BSKeyboardDevice.Keys.Key.kF1, ModifierKeys.Shift).Subscribe(async _ =>
         {
-            await utility.WaitForGameThreadAsync();
+            await timekeeper.WaitForGameThreadAsync();
             if (gameTarget.CrosshairReference?.AsActor() is { } actor)
             {
                 quest.RemoveFromJournalAndReset();

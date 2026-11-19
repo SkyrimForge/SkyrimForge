@@ -21,7 +21,7 @@ public static class SoundScript
         public Task<int> Play(IObjectReference akSource) => Dispatcher.CallAsync<int>(self.Receiver, "Play", new PapyrusArguments().Add(akSource));
 
         /// <summary>Play this sound from the specified source, and wait for it to finish</summary>
-        [Obsolete("Uses the Papyrus virtual machine. Prefer Sound.PlayAndWaitAsync(BSAudioManager, IUtility, IObjectReference, CancellationToken).", DiagnosticId = "SF0004")]
+        [Obsolete("Uses the Papyrus virtual machine. Prefer Sound.PlayAndWaitAsync(BSAudioManager, ITimekeeper, IObjectReference, CancellationToken).", DiagnosticId = "SF0004")]
         public Task<bool> PlayAndWait(IObjectReference akSource) => Dispatcher.CallAsync<bool>(self.Receiver, "PlayAndWait", new PapyrusArguments().Add(akSource));
 
         /// <summary>SKSE64 additions built 2024-01-17 20:01:40.731000 UTC</summary>

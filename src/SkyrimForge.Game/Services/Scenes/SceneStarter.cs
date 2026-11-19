@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class SceneStarter(IUtility utility, RuntimeQuest owner, SceneReferences references, ScenePlayerControl playerControl, LinkedRefChanges linkedRefs, ILog log, string questName, Func<TimeSpan> getNow)
+internal sealed class SceneStarter(ITimekeeper timekeeper, RuntimeQuest owner, SceneReferences references, ScenePlayerControl playerControl, LinkedRefChanges linkedRefs, ILog log, string questName, Func<TimeSpan> getNow)
 {
     private static readonly TimeSpan playWait = TimeSpan.FromSeconds(5);
 
@@ -36,9 +36,9 @@ internal sealed class SceneStarter(IUtility utility, RuntimeQuest owner, SceneRe
     // and its scene updates twice each frame.
     internal async Task StartAsync(QuestScene scene, ScenePlay play, SceneHostQuest hostQuest, IReadOnlyCollection<QuestReferenceAlias> actors, IReadOnlyList<Scene> stoppedScenes, CancellationToken newGameOrSaveLoadingToken)
     {
-        await utility.WaitAsync(TimeSpan.Zero, newGameOrSaveLoadingToken);
+        await timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: newGameOrSaveLoadingToken);
         await WaitForActorsAsync(actors, stoppedScenes, newGameOrSaveLoadingToken);
-        await utility.WaitUntilAsync(() => play.EndReason != null || references.GetUnavailabilityReason(scene, play.FirstPhase) == null, loadWait, newGameOrSaveLoadingToken);
+        await timekeeper.WaitUntilAsync(() => play.EndReason != null || references.GetUnavailabilityReason(scene, play.FirstPhase) == null, loadWait, cancellationToken: newGameOrSaveLoadingToken);
 
         if (play.EndReason != null)
         {
@@ -80,7 +80,7 @@ internal sealed class SceneStarter(IUtility utility, RuntimeQuest owner, SceneRe
         play.ScenesAtStart = [.. scene.GetActors(play.FirstPhase).Select(alias => owner.GetReference(alias)?.FormOrNull?.GetCurrentScene())
             .WhereNotNull().Where(current => current.IsPlaying).Select(current => current.Address)];
         await (play.IsForced ? play.Scene.Papyrus.ForceStart() : play.Scene.Papyrus.Start());
-        await utility.WaitUntilAsync(() => play.Scene.IsPlaying || play.EndReason != null, playWait, newGameOrSaveLoadingToken);
+        await timekeeper.WaitUntilAsync(() => play.Scene.IsPlaying || play.EndReason != null, playWait, cancellationToken: newGameOrSaveLoadingToken);
 
     }
 
@@ -90,7 +90,7 @@ internal sealed class SceneStarter(IUtility utility, RuntimeQuest owner, SceneRe
         const int maxStopChecks = 20;
         for (int i = 0; i < maxStopChecks && stoppedScenes.Any(other => other.IsPlaying); i++)
         {
-            await utility.WaitAsync(stopInterval, newGameOrSaveLoadingToken);
+            await timekeeper.WaitAsync(stopInterval, cancellationToken: newGameOrSaveLoadingToken);
         }
         if (stoppedScenes.Any(other => other.IsPlaying))
         {
@@ -102,7 +102,7 @@ internal sealed class SceneStarter(IUtility utility, RuntimeQuest owner, SceneRe
             .Append(TimeSpan.Zero).Max();
         if (releaseWait > TimeSpan.Zero)
         {
-            await utility.WaitAsync(releaseWait, newGameOrSaveLoadingToken);
+            await timekeeper.WaitAsync(releaseWait, cancellationToken: newGameOrSaveLoadingToken);
         }
     }
 
@@ -150,7 +150,7 @@ internal sealed class SceneStarter(IUtility utility, RuntimeQuest owner, SceneRe
         for (int i = 0; i < maxQuestFrames && (quest.IsEnabled() || quest.IsStopping()); i++)
         {
             quest.StopIfEnabledAndNotStopping();
-            await utility.WaitAsync(TimeSpan.Zero, newGameOrSaveLoadingToken);
+            await timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: newGameOrSaveLoadingToken);
         }
         hostQuest.Aliases.ForceAll(owner.GetReference);
         if (!quest.Start())
@@ -159,7 +159,7 @@ internal sealed class SceneStarter(IUtility utility, RuntimeQuest owner, SceneRe
         }
         for (int i = 0; i < maxQuestFrames && quest.IsStarting(); i++)
         {
-            await utility.WaitAsync(TimeSpan.Zero, newGameOrSaveLoadingToken);
+            await timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: newGameOrSaveLoadingToken);
         }
     }
 }

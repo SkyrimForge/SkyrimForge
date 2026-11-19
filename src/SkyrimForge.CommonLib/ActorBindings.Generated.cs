@@ -211,8 +211,6 @@ public static class ActorBindings
         public bool IsMovementAnimationDriven() => NativeBindings.SF_Actor_IsMovementAnimationDriven(self.Address);
         public bool IsMoving() => NativeBindings.SF_Actor_IsMoving(self.Address);
         public bool IsOnMount() => NativeBindings.SF_Actor_IsOnMount(self.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool IsOnWaterTriangle() => NativeBindings.SF_Actor_IsOnWaterTriangle(self.Address);
         public bool IsOverEncumbered() => NativeBindings.SF_Actor_IsOverEncumbered(self.Address);
         /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>

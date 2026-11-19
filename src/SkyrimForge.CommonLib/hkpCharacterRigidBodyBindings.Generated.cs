@@ -20,8 +20,6 @@ public static class hkpCharacterRigidBodyBindings
         public float MaxSlopeCosine { get => NativeBindings.SF_hkpCharacterRigidBody_MaxSlopeCosine_Get(self.Address); set => NativeBindings.SF_hkpCharacterRigidBody_MaxSlopeCosine_Set(self.Address, value); }
         public float MaxSpeedForSimplexSolver { get => NativeBindings.SF_hkpCharacterRigidBody_MaxSpeedForSimplexSolver_Get(self.Address); set => NativeBindings.SF_hkpCharacterRigidBody_MaxSpeedForSimplexSolver_Set(self.Address, value); }
         public void PostSimulationCallback<ThkpWorld>(ThkpWorld world) where ThkpWorld : IhkpWorld => NativeBindings.SF_hkpCharacterRigidBody_PostSimulationCallback(self.Address, world.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public void SetLinearVelocity(hkVector4 newVel, float timestep) => NativeBindings.SF_hkpCharacterRigidBody_SetLinearVelocity(self.Address, newVel.Address, timestep);
         public float SupportDistance { get => NativeBindings.SF_hkpCharacterRigidBody_SupportDistance_Get(self.Address); set => NativeBindings.SF_hkpCharacterRigidBody_SupportDistance_Set(self.Address, value); }
         public float UnweldingHeightOffsetFactor { get => NativeBindings.SF_hkpCharacterRigidBody_UnweldingHeightOffsetFactor_Get(self.Address); set => NativeBindings.SF_hkpCharacterRigidBody_UnweldingHeightOffsetFactor_Set(self.Address, value); }

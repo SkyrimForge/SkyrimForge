@@ -26,8 +26,6 @@ public static class CombatStateBindings
         public bool IsDetected { get => NativeBindings.SF_CombatState_IsDetected_Get(self.Address); set => NativeBindings.SF_CombatState_IsDetected_Set(self.Address, value); }
         public bool IsFleeing { get => NativeBindings.SF_CombatState_IsFleeing_Get(self.Address); set => NativeBindings.SF_CombatState_IsFleeing_Set(self.Address, value); }
         public AITimeStamp LastAttackTimeStamp => AITimeStamp.FromAddress(NativeBindings.SF_CombatState_LastAttackTimeStamp_Get(self.Address));
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool QTargetLost() => NativeBindings.SF_CombatState_QTargetLost(self.Address);
         public AITimer StrengthUpdateTimer => AITimer.FromAddress(NativeBindings.SF_CombatState_StrengthUpdateTimer_Get(self.Address));
         public bool TargetLost { get => NativeBindings.SF_CombatState_TargetLost_Get(self.Address); set => NativeBindings.SF_CombatState_TargetLost_Set(self.Address, value); }

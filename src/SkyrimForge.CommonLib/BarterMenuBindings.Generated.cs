@@ -16,8 +16,6 @@ public static class BarterMenuBindings
     extension(BarterMenu)
     {
         public static uint GetTargetRefHandle() => NativeBindings.SF_BarterMenu_GetTargetRefHandle();
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndVrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.SeAndVrAddressMissing, DiagnosticId = "SF0002")]
         public static void OpenMenu<TActor>(TActor targetActor) where TActor : IActor => NativeBindings.SF_BarterMenu_OpenMenu(targetActor.Address);
     }
 }

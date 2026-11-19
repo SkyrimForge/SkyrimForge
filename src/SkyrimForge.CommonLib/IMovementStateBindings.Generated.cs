@@ -9,8 +9,6 @@ public static class IMovementStateBindings
 {
     extension<T>(T self) where T : IMovementState_
     {
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CanStrafe() => NativeBindings.SF_IMovementState_CanStrafe(self.Address);
         public void DoGetMovementRotation(ref NiPoint3 rotation) => NativeBindings.SF_IMovementState_DoGetMovementRotation(self.Address, ref rotation);
         public float DoGetMovementSpeed() => NativeBindings.SF_IMovementState_DoGetMovementSpeed(self.Address);

@@ -1,0 +1,107 @@
+diff --git a/src/RE/A/Actor.cpp b/src/RE/A/Actor.cpp
+index 05a0bd9..c49aba5 100644
+--- a/src/RE/A/Actor.cpp
++++ b/src/RE/A/Actor.cpp
+@@ -1110,7 +1110,7 @@ namespace RE
+ 	bool Actor::IsOnWaterTriangle() const
+ 	{
+ 		using func_t = decltype(&Actor::IsOnWaterTriangle);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(36817, 0) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(36817, 37833) };
+ 		return func(this);
+ 	}
+ 
+diff --git a/src/RE/B/BarterMenu.cpp b/src/RE/B/BarterMenu.cpp
+index fa0dcba..484db87 100644
+--- a/src/RE/B/BarterMenu.cpp
++++ b/src/RE/B/BarterMenu.cpp
+@@ -11,7 +11,7 @@ namespace RE
+ 	void BarterMenu::OpenMenu(Actor* a_targetActor)
+ 	{
+ 		using func_t = decltype(&BarterMenu::OpenMenu);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(0, 50955) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(50011, 50955) };
+ 		return func(a_targetActor);
+ 	}
+ 
+diff --git a/src/RE/C/CombatBehaviorResource.cpp b/src/RE/C/CombatBehaviorResource.cpp
+index 6d7315e..d29477c 100644
+--- a/src/RE/C/CombatBehaviorResource.cpp
++++ b/src/RE/C/CombatBehaviorResource.cpp
+@@ -12,21 +12,21 @@ namespace RE
+ 	bool CombatBehaviorResource::AcquireResource(CombatBehaviorThread* thread, uint32_t priority, bool can_suspend)
+ 	{
+ 		using func_t = decltype(&CombatBehaviorResource::AcquireResource);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(46200, 0) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(46200, 47455) };
+ 		return func(this, thread, priority, can_suspend);
+ 	}
+ 
+ 	void CombatBehaviorResource::ClearOwner(CombatBehaviorThread* thread)
+ 	{
+ 		using func_t = decltype(&CombatBehaviorResource::ClearOwner);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(46203, 0) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(46203, 47458) };
+ 		return func(this, thread);
+ 	}
+ 
+ 	void CombatBehaviorResource::ForceAcquireResource(CombatBehaviorThread* new_owner)
+ 	{
+ 		using func_t = decltype(&CombatBehaviorResource::ForceAcquireResource);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(46202, 0) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(46202, 47457) };
+ 		return func(this, new_owner);
+ 	}
+ 
+diff --git a/src/RE/C/CombatInventory.cpp b/src/RE/C/CombatInventory.cpp
+index c7c163c..dc01b9d 100644
+--- a/src/RE/C/CombatInventory.cpp
++++ b/src/RE/C/CombatInventory.cpp
+@@ -5,7 +5,7 @@ namespace RE
+ 	float CombatInventory::QRawMaxRange() const
+ 	{
+ 		using func_t = decltype(&CombatInventory::QRawMaxRange);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(48463, 0) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(48463, 49454) };
+ 		return func(this);
+ 	}
+ }
+diff --git a/src/RE/C/CombatState.cpp b/src/RE/C/CombatState.cpp
+index 2a5f6f2..ec08dfe 100644
+--- a/src/RE/C/CombatState.cpp
++++ b/src/RE/C/CombatState.cpp
+@@ -5,7 +5,7 @@ namespace RE
+ 	bool CombatState::QTargetLost() const
+ 	{
+ 		using func_t = decltype(&CombatState::QTargetLost);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(48026, 0) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(48026, 49073) };
+ 		return func(this);
+ 	}
+ 
+diff --git a/src/RE/H/hkpCharacterRigidBody.cpp b/src/RE/H/hkpCharacterRigidBody.cpp
+index efbd321..3d3f642 100644
+--- a/src/RE/H/hkpCharacterRigidBody.cpp
++++ b/src/RE/H/hkpCharacterRigidBody.cpp
+@@ -5,7 +5,7 @@ namespace RE
+ 	void hkpCharacterRigidBody::SetLinearVelocity(const hkVector4& a_newVel, float a_timestep)
+ 	{
+ 		using func_t = decltype(&hkpCharacterRigidBody::SetLinearVelocity);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(61559, 0) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(61559, 62456) };
+ 		return func(this, a_newVel, a_timestep);
+ 	}
+ }
+diff --git a/src/RE/I/IMovementState.cpp b/src/RE/I/IMovementState.cpp
+index b012ad9..ca30aaf 100644
+--- a/src/RE/I/IMovementState.cpp
++++ b/src/RE/I/IMovementState.cpp
+@@ -5,7 +5,7 @@ namespace RE
+ 	bool IMovementState::CanStrafe() const
+ 	{
+ 		using func_t = decltype(&IMovementState::CanStrafe);
+-		static REL::Relocation<func_t> func{ RELOCATION_ID(88498, 0) };
++		static REL::Relocation<func_t> func{ RELOCATION_ID(88498, 90924) };
+ 		return func(this);
+ 	}
+ }

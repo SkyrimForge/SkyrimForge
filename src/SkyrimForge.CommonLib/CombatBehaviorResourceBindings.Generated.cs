@@ -9,15 +9,9 @@ public static class CombatBehaviorResourceBindings
 {
     extension(CombatBehaviorResource self)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool AcquireResource(CombatBehaviorThread thread, uint priority, bool canSuspend) => NativeBindings.SF_CombatBehaviorResource_AcquireResource(self.Address, thread.Address, priority, canSuspend);
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public void ClearOwner(CombatBehaviorThread thread) => NativeBindings.SF_CombatBehaviorResource_ClearOwner(self.Address, thread.Address);
         public CombatBehaviorController? Controller { get => CombatBehaviorController.OrNull(NativeBindings.SF_CombatBehaviorResource_Controller_Get(self.Address)); set => NativeBindings.SF_CombatBehaviorResource_Controller_Set(self.Address, value?.Address ?? 0); }
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public void ForceAcquireResource(CombatBehaviorThread newOwner) => NativeBindings.SF_CombatBehaviorResource_ForceAcquireResource(self.Address, newOwner.Address);
         public string Name { get => BindingUtility.CopyNonNullString(NativeBindings.SF_CombatBehaviorResource_Name_Get(self.Address)); set => NativeBindings.SF_CombatBehaviorResource_Name_Set(self.Address, value); }
         public CombatBehaviorThread? Owner { get => CombatBehaviorThread.OrNull(NativeBindings.SF_CombatBehaviorResource_Owner_Get(self.Address)); set => NativeBindings.SF_CombatBehaviorResource_Owner_Set(self.Address, value?.Address ?? 0); }

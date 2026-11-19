@@ -24,8 +24,6 @@ public static class CombatInventoryBindings
         public float MinimumRange { get => NativeBindings.SF_CombatInventory_MinimumRange_Get(self.Address); set => NativeBindings.SF_CombatInventory_MinimumRange_Set(self.Address, value); }
         public float OptimalRange { get => NativeBindings.SF_CombatInventory_OptimalRange_Get(self.Address); set => NativeBindings.SF_CombatInventory_OptimalRange_Set(self.Address, value); }
         public CombatController? ParentController { get => CombatController.OrNull(NativeBindings.SF_CombatInventory_ParentController_Get(self.Address)); set => NativeBindings.SF_CombatInventory_ParentController_Set(self.Address, value?.Address ?? 0); }
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public float QRawMaxRange() => NativeBindings.SF_CombatInventory_QRawMaxRange(self.Address);
         public ReadableGameList<EquipSlot> RaceEquipSlots => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_CombatInventory_RaceEquipSlots(address, ref first, capacity), EquipSlot.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_CombatInventory_RaceEquipSlots)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_CombatInventory_RaceEquipSlots(address, ref first, capacity), EquipSlot.OrNull) };
     }

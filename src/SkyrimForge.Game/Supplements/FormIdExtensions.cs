@@ -30,6 +30,12 @@ public static class FormIdExtensions
     {
         /// <summary>The form's ID, declared as the form's view type.</summary>
         public FormId<TForm> FormId => new(form.FormID);
+
+        /// <summary>
+        /// The form's ID within the .esm, .esp, or .esl file that declares it, which does not change with the load order.
+        /// Null for a form created at runtime.
+        /// </summary>
+        public FileFormId<TForm>? FileFormId => form.GetFile(0) is { } file ? new(file.FileName, form.GetLocalFormID()) : null;
     }
 
     // The receiver is not generic, because explicit type arguments on a member of a generic extension block must include the block's type arguments.

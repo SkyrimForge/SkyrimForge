@@ -41,19 +41,23 @@ public static class TESDataHandlerExtensions
         /// <param name="fileName">The name of the .esm, .esp, or .esl file that declares the form, such as Skyrim.esm.</param>
         /// <param name="localFormId">The form's ID without the file's load-order index.</param>
         /// <exception cref="ArgumentNullException"><paramref name="fileName"/> is <c>null</c>.</exception>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="localFormId"/> exceeds 0xFFFFFF, or 0xFFF in a light file.</exception>
-        /// <exception cref="InvalidOperationException">No loaded file is named <paramref name="fileName"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="localFormId"/> exceeds 0xFFFFFF.</exception>
+        /// <exception cref="InvalidOperationException">
+        /// No loaded file is named <paramref name="fileName"/>, or the loaded file is light and <paramref name="localFormId"/> exceeds 0xFFF.
+        /// </exception>
         /// <remarks>Call on the game's thread.</remarks>
         public FormId<TForm> GetFormId<TForm>(string fileName, uint localFormId) where TForm : struct, IForm =>
-            dataHandler.GetFormIdOrNull<TForm>(fileName, localFormId) ?? throw new InvalidOperationException($"No loaded file is named \"{fileName}\".");
+            dataHandler.GetFormIdOrNull<TForm>(fileName, localFormId) ?? throw new InvalidOperationException(dataHandler.IsFileLoaded(fileName)
+                ? $"\"{fileName}\" is a light file, and 0x{localFormId:X} exceeds 0xFFF, the largest local ID a light file can have."
+                : $"No loaded file is named \"{fileName}\".");
 
         /// <summary>
         /// Gets the ID that the form <paramref name="localFormId"/> of the file <paramref name="fileName"/> has in the running load order,
-        /// or <c>null</c> if no loaded file has that name.
+        /// or <c>null</c> if no loaded file has that name, or the loaded file is light and <paramref name="localFormId"/> exceeds 0xFFF.
         /// </summary>
         /// <inheritdoc cref="extension(TESDataHandler).GetFormId{TForm}(string, uint)" path="/param"/>
         /// <exception cref="ArgumentNullException"><paramref name="fileName"/> is <c>null</c>.</exception>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="localFormId"/> exceeds 0xFFFFFF, or 0xFFF in a light file.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="localFormId"/> exceeds 0xFFFFFF.</exception>
         /// <remarks>Call on the game's thread.</remarks>
         public FormId<TForm>? GetFormIdOrNull<TForm>(string fileName, uint localFormId) where TForm : struct, IForm
         {
@@ -63,16 +67,28 @@ public static class TESDataHandlerExtensions
             ArgumentNullException.ThrowIfNull(fileName);
             // CommonLib adds the local ID to the file's index bits without masking it, so an ID past the file's range would identify a form of another file.
             ArgumentOutOfRangeException.ThrowIfGreaterThan(localFormId, maximumLocalFormId);
-            if (dataHandler.LookupModByName(fileName) is { CompileIndex: not unloadedCompileIndex } file)
-            {
-                if (file.CompileIndex == lightCompileIndex)
-                {
-                    ArgumentOutOfRangeException.ThrowIfGreaterThan(localFormId, maximumLightLocalFormId);
-                }
-                return new FormId<TForm>(dataHandler.LookupFormID(localFormId, fileName));
-            }
-            return null;
+            return dataHandler.LookupModByName(fileName) is { CompileIndex: not unloadedCompileIndex } file && (file.CompileIndex != lightCompileIndex || localFormId <= maximumLightLocalFormId)
+                ? new FormId<TForm>(dataHandler.LookupFormID(localFormId, fileName))
+                : null;
         }
+
+        /// <summary>Converts <paramref name="id"/> to the form's ID in the running load order.</summary>
+        /// <exception cref="ArgumentNullException"><paramref name="id"/>'s file name is <c>null</c>, as in the default value.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="id"/>'s local ID exceeds 0xFFFFFF.</exception>
+        /// <exception cref="InvalidOperationException">
+        /// No loaded file has <paramref name="id"/>'s file name, or the loaded file is light and the local ID exceeds 0xFFF.
+        /// </exception>
+        /// <remarks>Call on the game's thread.</remarks>
+        public FormId<TForm> GetFormId<TForm>(FileFormId<TForm> id) where TForm : struct, IForm => dataHandler.GetFormId<TForm>(id.FileName, id.LocalFormId);
+
+        /// <summary>
+        /// Converts <paramref name="id"/> to the form's ID in the running load order,
+        /// or <c>null</c> if no loaded file has its file name, or the loaded file is light and the local ID exceeds 0xFFF.
+        /// </summary>
+        /// <exception cref="ArgumentNullException"><paramref name="id"/>'s file name is <c>null</c>, as in the default value.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="id"/>'s local ID exceeds 0xFFFFFF.</exception>
+        /// <remarks>Call on the game's thread.</remarks>
+        public FormId<TForm>? GetFormIdOrNull<TForm>(FileFormId<TForm> id) where TForm : struct, IForm => dataHandler.GetFormIdOrNull<TForm>(id.FileName, id.LocalFormId);
 
         /// <summary>Gets every form of <typeparamref name="TForm"/>'s form type, as CommonLib's <c>GetFormArray&lt;T&gt;</c> does.</summary>
         /// <remarks>A form that is not a <typeparamref name="TForm"/> is left out. Call on the game's thread.</remarks>

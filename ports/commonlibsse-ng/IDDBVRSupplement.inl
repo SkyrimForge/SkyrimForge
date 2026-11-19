@@ -1,15 +1,13 @@
 // Offsets in SkyrimVR.exe 1.4.15 of identifiers CommonLib resolves and version-1-4-15-0.csv lacks, sorted by identifier.
 // Two functions are equal if their instructions are, apart from RIP-relative displacements and the targets of branches that leave the function.
 // A function with no unwind entry is recognized by its start on a 16-byte boundary after int3 padding.
-// A unique pair is two equal functions, one in each executable, whose instructions occur once in each. A matched pair is a unique pair or two equal functions
-// the CSV or this file places. Unique pairs and the functions the CSV and this file place are anchors,
-// and the nearest anchors before and after a function in SkyrimSE.exe 1.5.97 bound its range in SkyrimVR.exe. No entry's offset is one the CSV gives.
+// A unique pair is two equal functions, one in each executable, whose instructions occur once in each.
+// A matched pair is a unique pair or two equal functions the CSV or this file places.
+// Anchors are unique pairs and the functions the CSV and this file place. The nearest anchors around a function in SkyrimSE.exe 1.5.97 bound its range in SkyrimVR.exe.
+// A CSV offset at which a unique pair places a different function is no anchor, and an entry here may take it. No other entry's offset is one the CSV gives.
 // An unmarked entry is the only function in range equal to the identifier's, whose instructions occur once in each executable.
-// An entry marked (position) is the only function in range equal to the identifier's, whose instructions other functions also have. At least two matched pairs
-// map each target of the identifier's function to the entry's corresponding target, or, with no targets, each executable has as many equal functions and their order gives it.
-// An entry marked (call) starts a function in range, and every matched pair whose SkyrimSE.exe function calls or jumps to the identifier's function targets it there.
-// An entry marked (data) is the offset every matched pair addresses where its SkyrimSE.exe function addresses the identifier's data. Two or more pairs address it,
-// or one does and the nearest data already placed within 0x100 bytes lies at the same distance from it in both executables.
+// An entry marked (data) is the offset every matched pair addresses where its SkyrimSE.exe function addresses the identifier's data.
+// Two or more pairs address it, or one does and the nearest data already placed within 0x100 bytes lies at the same distance from it in both executables.
 { 11437, 0x117C80 },    // ExtraDataList::ExtraDataList
 { 11438, 0x117CC0 },    // ExtraDataList::~ExtraDataList
 { 11452, 0x11D220 },    // ExtraDataList::IsInventoryStackable (call)
@@ -18,6 +16,7 @@
 { 11851, 0x133800 },    // ExtraDataList::SetStartingPosition
 { 11865, 0x1341D0 },    // ExtraDataList::GetObjectHealth
 { 14055, 0x193030 },    // TESBoundObject::GetDestructibleForm (call)
+{ 14082, 0x1956C0 },    // TESObjectREFR::ClearDestruction
 { 14261, 0x19C3B0 },    // TESActorBaseData::SetFlagBit
 { 14390, 0x19FDA0 },    // TESContainer::CollectUniqueInventoryObjects
 { 15029, 0x1BD040 },    // BGSDecalManager::ApplyDecal

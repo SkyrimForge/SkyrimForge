@@ -111,6 +111,7 @@ public static class ObjectReferenceScript
         public Task<bool> CanFastTravelToMarker() => Dispatcher.CallAsync<bool>(self.Receiver, "CanFastTravelToMarker");
 
         /// <summary>Clears all effects of destruction from this object</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer ObjectReference.ClearDestruction().", DiagnosticId = "SF0004")]
         public Task ClearDestruction() => Dispatcher.CallAsync(self.Receiver, "ClearDestruction");
 
         [Obsolete("Uses the Papyrus virtual machine. Prefer ObjectReference.CreateDetectionEvent(IActor, int).", DiagnosticId = "SF0004")]

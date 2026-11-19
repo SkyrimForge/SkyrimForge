@@ -29,10 +29,12 @@ public static class BSCullingProcess__CullingContextBindings
 
     extension(BSCullingProcess.CullingContext)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
-        /// <summary>Allocates RE::BSCullingProcess::CullingContext on the game's heap.</summary>
+        /// <summary>
+        /// Crashes on Skyrim VR, whose address library omits the Special Edition identifier. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
+        /// Allocates RE::BSCullingProcess::CullingContext on the game's heap.
+        /// </summary>
         /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static BSCullingProcess.CullingContext New() => BSCullingProcess.CullingContext.FromAddress(NativeBindings.SF_BSCullingProcess__CullingContext_New());
     }
 }

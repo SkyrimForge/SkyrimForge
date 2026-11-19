@@ -14090,7 +14090,9 @@ public readonly partial record struct BSProceduralLightningController : INiInter
     }
 
     /// <summary>
-    /// A view over RE::BSProceduralLightningController::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// A view over RE::BSProceduralLightningController::RUNTIME_DATA that stores the address of the <see cref="BSProceduralLightningController"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="BSProceduralLightningController.VR_RUNTIME_DATA"/>.
+    /// Its members are extensions.
     /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
@@ -14170,7 +14172,9 @@ public readonly partial record struct BSProceduralLightningTasklet : IBSWin32Tas
     public static implicit operator BSTaskletData(BSProceduralLightningTasklet view) => BSTaskletData.FromAddress(view.address);
 
     /// <summary>
-    /// A view over RE::BSProceduralLightningTasklet::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// A view over RE::BSProceduralLightningTasklet::RUNTIME_DATA that stores the address of the <see cref="BSProceduralLightningTasklet"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="BSProceduralLightningTasklet.VR_RUNTIME_DATA"/>.
+    /// Its members are extensions.
     /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
@@ -14877,7 +14881,9 @@ public readonly partial record struct BSShaderAccumulator : INiAlphaAccumulator
     }
 
     /// <summary>
-    /// A view over RE::BSShaderAccumulator::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// A view over RE::BSShaderAccumulator::RUNTIME_DATA that stores the address of the <see cref="BSShaderAccumulator"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="BSShaderAccumulator.VR_RUNTIME_DATA"/>.
+    /// Its members are extensions.
     /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
@@ -15438,7 +15444,11 @@ public readonly partial record struct BSShadowLight : IBSShadowLight
     /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
     public static implicit operator NiRefObject(BSShadowLight view) => NiRefObject.FromAddress(view.address);
 
-    /// <summary>A view over RE::BSShadowLight::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::BSShadowLight::RUNTIME_DATA that stores the address of the <see cref="BSShadowLight"/> that contains it, so it is valid until the game frees the object.
+    /// On Skyrim VR, its members correspond to the fields of <see cref="BSShadowLight.RUNTIME_DATA_VR"/>, except members for fields that view does not declare.
+    /// Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
@@ -39651,7 +39661,11 @@ public readonly partial record struct ImageSpaceManager : IAddressable
         VRTotal = 173
     }
 
-    /// <summary>A view over RE::ImageSpaceManager::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::ImageSpaceManager::RUNTIME_DATA that stores the address of the <see cref="ImageSpaceManager"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="ImageSpaceManager.VR_RUNTIME_DATA"/>,
+    /// except members for fields that view does not declare. Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
@@ -40629,7 +40643,11 @@ public readonly partial record struct InterfaceStrings : IAddressable
         internal static AE_RUNTIME_DATA? OrNull(nint address) => address != 0 ? new AE_RUNTIME_DATA(address) : null;
     }
 
-    /// <summary>A view over RE::InterfaceStrings::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::InterfaceStrings::RUNTIME_DATA that stores the address of the <see cref="InterfaceStrings"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="InterfaceStrings.VR_RUNTIME_DATA"/>,
+    /// except members for fields that view does not declare. Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
@@ -40704,7 +40722,11 @@ public readonly partial record struct Inventory3DManager : IMenuEventHandler
     /// <summary>Converts <paramref name="view"/> to the <see cref="MenuEventHandler"/> it derives from, at the same address.</summary>
     public static implicit operator MenuEventHandler(Inventory3DManager view) => MenuEventHandler.FromAddress(view.address);
 
-    /// <summary>A view over RE::Inventory3DManager::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::Inventory3DManager::RUNTIME_DATA that stores the address of the <see cref="Inventory3DManager"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="Inventory3DManager.VR_RUNTIME_DATA"/>,
+    /// except members for fields that view does not declare. Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
@@ -42188,8 +42210,10 @@ public readonly partial record struct LocalMapMenu : IAddressable
         internal static LocalMapCullingProcess? OrNull(nint address) => address != 0 ? new LocalMapCullingProcess(address) : null;
 
         /// <summary>
-        /// A view over RE::LocalMapMenu::LocalMapCullingProcess::RENDERER_DATA. It stores only the address, so it is valid until the game frees the object.
-        /// Its members are extensions.
+        /// A view over RE::LocalMapMenu::LocalMapCullingProcess::RENDERER_DATA that stores the address of the <see cref="LocalMapMenu.LocalMapCullingProcess"/> that contains it,
+        /// so it is valid until the game frees the object.
+        /// On Skyrim VR, its members correspond to the fields of <see cref="LocalMapMenu.LocalMapCullingProcess.VR_RENDERER_DATA"/>,
+        /// except members for fields that view does not declare. Its members are extensions.
         /// </summary>
         public readonly partial record struct RENDERER_DATA : IAddressable
         {
@@ -43728,7 +43752,10 @@ public readonly partial record struct MapMenu : IMenu_
     /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
     public static implicit operator FxDelegateHandler(MapMenu view) => FxDelegateHandler.FromAddress(view.address);
 
-    /// <summary>A view over RE::MapMenu::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::MapMenu::RUNTIME_DATA that stores the address of the <see cref="MapMenu"/> that contains it, so it is valid until the game frees the object.
+    /// On Skyrim VR, its members correspond to the fields of <see cref="MapMenu.VR_RUNTIME_DATA"/>. Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
@@ -43751,7 +43778,11 @@ public readonly partial record struct MapMenu : IMenu_
         internal static RUNTIME_DATA? OrNull(nint address) => address != 0 ? new RUNTIME_DATA(address) : null;
     }
 
-    /// <summary>A view over RE::MapMenu::RUNTIME_DATA2. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::MapMenu::RUNTIME_DATA2 that stores the address of the <see cref="MapMenu"/> that contains it, so it is valid until the game frees the object.
+    /// On Skyrim VR, its members correspond to the fields of <see cref="MapMenu.VR_RUNTIME_DATA2"/>, except members for fields that view does not declare.
+    /// Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA2 : IAddressable
     {
         private readonly nint address;
@@ -45909,7 +45940,10 @@ public readonly partial record struct NiCamera : INiCamera
     /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
     public static implicit operator NiRefObject(NiCamera view) => NiRefObject.FromAddress(view.address);
 
-    /// <summary>A view over RE::NiCamera::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::NiCamera::RUNTIME_DATA that stores the address of the <see cref="NiCamera"/> that contains it, so it is valid until the game frees the object.
+    /// On Skyrim VR, its members correspond to the fields of <see cref="NiCamera.RUNTIME_DATA_VR"/>. Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
@@ -50567,7 +50601,11 @@ public readonly partial record struct PlayerCamera : ITESCamera
     /// <summary>Converts <paramref name="view"/> to the <see cref="TESCamera"/> it derives from, at the same address.</summary>
     public static implicit operator TESCamera(PlayerCamera view) => TESCamera.FromAddress(view.address);
 
-    /// <summary>A view over RE::PlayerCamera::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::PlayerCamera::RUNTIME_DATA that stores the address of the <see cref="PlayerCamera"/> that contains it, so it is valid until the game frees the object.
+    /// On Skyrim VR, its members correspond to the fields of <see cref="PlayerCamera.VR_RUNTIME_DATA"/>, except members for fields that view does not declare.
+    /// Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
@@ -50789,7 +50827,9 @@ public readonly partial record struct PlayerCharacter : ICharacter
     }
 
     /// <summary>
-    /// A view over RE::PlayerCharacter::INFO_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// A view over RE::PlayerCharacter::INFO_RUNTIME_DATA that stores the address of the <see cref="PlayerCharacter"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="PlayerCharacter.VR_INFO_RUNTIME_DATA"/>,
+    /// except members for fields that view does not declare. Its members are extensions.
     /// </summary>
     public readonly partial record struct INFO_RUNTIME_DATA : IAddressable
     {
@@ -50814,7 +50854,9 @@ public readonly partial record struct PlayerCharacter : ICharacter
     }
 
     /// <summary>
-    /// A view over RE::PlayerCharacter::PLAYER_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// A view over RE::PlayerCharacter::PLAYER_RUNTIME_DATA that stores the address of the <see cref="PlayerCharacter"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="PlayerCharacter.VR_PLAYER_RUNTIME_DATA"/>,
+    /// except members for fields that view does not declare. Its members are extensions.
     /// </summary>
     public readonly partial record struct PLAYER_RUNTIME_DATA : IAddressable
     {
@@ -52626,7 +52668,11 @@ public readonly partial record struct RaceSexMenu : IMenu_
     /// <summary>Converts <paramref name="view"/> to the <see cref="FxDelegateHandler"/> it derives from, at the same address.</summary>
     public static implicit operator FxDelegateHandler(RaceSexMenu view) => FxDelegateHandler.FromAddress(view.address);
 
-    /// <summary>A view over RE::RaceSexMenu::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::RaceSexMenu::RUNTIME_DATA that stores the address of the <see cref="RaceSexMenu"/> that contains it, so it is valid until the game frees the object.
+    /// On Skyrim VR, its members correspond to the fields of <see cref="RaceSexMenu.VR_RUNTIME_DATA"/>, except members for fields that view does not declare.
+    /// Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;
@@ -54426,7 +54472,9 @@ public readonly partial record struct ShaderParticleGeometry : IForm
     }
 
     /// <summary>
-    /// A view over RE::BGSShaderParticleGeometryData::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// A view over RE::BGSShaderParticleGeometryData::RUNTIME_DATA that stores the address of the <see cref="ShaderParticleGeometry"/> that contains it,
+    /// so it is valid until the game frees the object. On Skyrim VR, its members correspond to the fields of <see cref="ShaderParticleGeometry.RUNTIME_DATA_VR"/>.
+    /// Its members are extensions.
     /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
@@ -55203,7 +55251,10 @@ public readonly partial record struct SkyrimVM : BSScript.IFreezeQuery_
         public static implicit operator BSIntrusiveRefCounted(MenuOpenClose view) => BSIntrusiveRefCounted.FromAddress(view.address);
     }
 
-    /// <summary>A view over RE::SkyrimVM::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    /// <summary>
+    /// A view over RE::SkyrimVM::RUNTIME_DATA that stores the address of the <see cref="SkyrimVM"/> that contains it, so it is valid until the game frees the object.
+    /// On Skyrim VR, its members correspond to the fields of <see cref="SkyrimVM.VR_RUNTIME_DATA"/>. Its members are extensions.
+    /// </summary>
     public readonly partial record struct RUNTIME_DATA : IAddressable
     {
         private readonly nint address;

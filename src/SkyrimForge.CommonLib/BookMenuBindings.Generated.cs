@@ -15,11 +15,23 @@ public static class BookMenuBindings
 
     extension(BookMenu)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static string GetDescription() => BindingUtility.CopyNonNullString(NativeBindings.SF_BookMenu_GetDescription());
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static ExtraTextDisplayData? GetDisplayData() => ExtraTextDisplayData.OrNull(NativeBindings.SF_BookMenu_GetDisplayData());
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static NiPoint3 GetDisplayPosition() => NativeBindings.SF_BookMenu_GetDisplayPosition();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static NiMatrix3? GetDisplayRotation() => NiMatrix3.OrNull(NativeBindings.SF_BookMenu_GetDisplayRotation());
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static float GetDisplayScale() => NativeBindings.SF_BookMenu_GetDisplayScale();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static ExtraDataList? GetExtraList() => ExtraDataList.OrNull(NativeBindings.SF_BookMenu_GetExtraList());
         public static Book? GetTargetForm() => Book.OrNull(NativeBindings.SF_BookMenu_GetTargetForm());
         public static ObjectReference? GetTargetReference() => ObjectReference.OrNull(NativeBindings.SF_BookMenu_GetTargetReference());

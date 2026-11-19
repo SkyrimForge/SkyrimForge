@@ -21,7 +21,11 @@ public static class BSImagespaceShaderBindings
         public string? OriginalShaderName => Marshal.PtrToStringUTF8(NativeBindings.SF_BSImagespaceShader_OriginalShaderName_Get(self.Address));
         public void PostRender() => NativeBindings.SF_BSImagespaceShader_PostRender(self.Address);
         public void PreRender() => NativeBindings.SF_BSImagespaceShader_PreRender(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public RENDER_TARGETS.RENDER_TARGET RenderSSAO(RENDER_TARGETS.RENDER_TARGET inputRenderTarget, RENDER_TARGETS.RENDER_TARGET outputRenderTarget) => NativeBindings.SF_BSImagespaceShader_RenderSSAO(self.Address, inputRenderTarget, outputRenderTarget);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public RENDER_TARGETS.RENDER_TARGET RenderSnowSSS(RENDER_TARGETS.RENDER_TARGET inputRenderTarget, RENDER_TARGETS.RENDER_TARGET outputRenderTarget) => NativeBindings.SF_BSImagespaceShader_RenderSnowSSS(self.Address, inputRenderTarget, outputRenderTarget);
         public bool RestoreRenderStates<TImageSpaceEffectParam>(TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_BSImagespaceShader_RestoreRenderStates(self.Address, param.Address);
         public void Setup<TImageSpaceEffectParam>(ImageSpaceManager manager, TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_BSImagespaceShader_Setup(self.Address, manager.Address, param.Address);

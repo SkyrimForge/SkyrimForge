@@ -19,6 +19,8 @@ public static class BSGraphics__RendererBindings
         public void Lock() => NativeBindings.SF_BSGraphics__Renderer_Lock(self.Address);
         public void RequestWindowResize(uint width, uint height) => NativeBindings.SF_BSGraphics__Renderer_RequestWindowResize(self.Address, width, height);
         public void ResetWindow(uint windowID) => NativeBindings.SF_BSGraphics__Renderer_ResetWindow(self.Address, windowID);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void ResizeWindow(uint windowID, uint width, uint height, bool fullscreen, bool borderless) => NativeBindings.SF_BSGraphics__Renderer_ResizeWindow(self.Address, windowID, width, height, fullscreen, borderless);
         public void SaveRenderTargetToFile(RENDER_TARGETS.RENDER_TARGET renderTarget, string filePath, BSGraphics.TextureFileFormat textureFileFormat) => NativeBindings.SF_BSGraphics__Renderer_SaveRenderTargetToFile(self.Address, renderTarget, filePath ?? throw new System.ArgumentNullException(nameof(filePath)), textureFileFormat);
         public void SetRenderTarget(uint renderTargetSlot, RENDER_TARGETS.RENDER_TARGET renderTarget, BSGraphics.SetRenderTargetMode mode, bool updateViewport) => NativeBindings.SF_BSGraphics__Renderer_SetRenderTarget(self.Address, renderTargetSlot, renderTarget, mode, updateViewport);

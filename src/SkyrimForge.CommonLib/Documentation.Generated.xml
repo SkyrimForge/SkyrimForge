@@ -23,10 +23,7 @@
     </remarks>
   </cast>
   <AeAddressMissing>
-    <summary>
-    Crashes on Skyrim AE, where CommonLib supplies no address, and on Skyrim VR if its address library omits the Special Edition identifier. Works on Skyrim SE.
-    Test CurrentGameEdition.Value before using it.
-    </summary>
+    <summary>Crashes on Skyrim AE, where CommonLib supplies no address. Works on Skyrim SE and VR. Test CurrentGameEdition.Value before using it.</summary>
   </AeAddressMissing>
   <AeBlockElsewhere>
     <summary>
@@ -55,6 +52,9 @@
   <SeAndVrAddressMissing>
     <summary>Crashes on Skyrim SE and VR, where CommonLib supplies no address. Works on Skyrim AE. Test CurrentGameEdition.Value before using it.</summary>
   </SeAndVrAddressMissing>
+  <VrAddressMissing>
+    <summary>Crashes on Skyrim VR, whose address library omits the Special Edition identifier. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.</summary>
+  </VrAddressMissing>
   <VrBlockElsewhere>
     <summary>
     Reads the Skyrim VR layout, which Skyrim SE and AE do not store at this address, so anything read or written through it there addresses other data. Works on Skyrim VR.

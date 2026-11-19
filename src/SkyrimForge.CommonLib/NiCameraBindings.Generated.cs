@@ -9,6 +9,8 @@ public static class NiCameraBindings
 {
     extension<T>(T self) where T : INiCamera
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void CopyMembers<TNiCamera>(TNiCamera target, NiCloningProcess cloning) where TNiCamera : INiCamera => NativeBindings.SF_NiCamera_CopyMembers(self.Address, target.Address, cloning.Address);
         public float GetNearPlane() => NativeBindings.SF_NiCamera_GetNearPlane(self.Address);
         public bool NodeInFrustum<TNiAVObject>(TNiAVObject node) where TNiAVObject : INiAVObject => NativeBindings.SF_NiCamera_NodeInFrustum(self.Address, node.Address);

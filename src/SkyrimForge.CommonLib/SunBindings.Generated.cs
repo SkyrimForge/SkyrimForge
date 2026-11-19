@@ -13,6 +13,8 @@ public static class SunBindings
         public bool DoOcclusionTests { get => NativeBindings.SF_Sun_DoOcclusionTests_Get(self.Address); set => NativeBindings.SF_Sun_DoOcclusionTests_Set(self.Address, value); }
         public float GlareScale { get => NativeBindings.SF_Sun_GlareScale_Get(self.Address); set => NativeBindings.SF_Sun_GlareScale_Set(self.Address, value); }
         public NiDirectionalLight? Light => NiDirectionalLight.OrNull(NativeBindings.SF_Sun_Light_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void SubmitOcclusionQuery<TNiCamera>(uint renderFlags, BSShaderAccumulator accumulator, TNiCamera camera) where TNiCamera : INiCamera => NativeBindings.SF_Sun_SubmitOcclusionQuery(self.Address, renderFlags, accumulator.Address, camera.Address);
         public BSShaderAccumulator? SunAccumulator => BSShaderAccumulator.OrNull(NativeBindings.SF_Sun_SunAccumulator_Get(self.Address));
         public BSTriShape? SunBase => BSTriShape.OrNull(NativeBindings.SF_Sun_SunBase_Get(self.Address));

@@ -9,7 +9,11 @@ public static class InventoryMenuBindings
 {
     extension(InventoryMenu self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void RefreshBottomBar() => NativeBindings.SF_InventoryMenu_RefreshBottomBar(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void RefreshItemList() => NativeBindings.SF_InventoryMenu_RefreshItemList(self.Address);
         public InventoryMenu.RUNTIME_DATA RuntimeData => InventoryMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_InventoryMenu_GetRuntimeData(self.Address));
     }

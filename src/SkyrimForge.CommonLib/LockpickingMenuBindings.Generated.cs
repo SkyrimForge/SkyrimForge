@@ -16,6 +16,8 @@ public static class LockpickingMenuBindings
 
     extension(LockpickingMenu)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static int GetCurrentLockDifficulty() => NativeBindings.SF_LockpickingMenu_GetCurrentLockDifficulty();
         public static ObjectReference? GetTargetReference() => ObjectReference.OrNull(NativeBindings.SF_LockpickingMenu_GetTargetReference());
         public static void OpenMenu<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_LockpickingMenu_OpenMenu(target.Address);

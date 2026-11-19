@@ -11,7 +11,11 @@ public static class ControlMapBindings
     {
         public void AllowTextInput(bool allow) => NativeBindings.SF_ControlMap_AllowTextInput(self.Address, allow);
         public bool AreControlsEnabled(UserEvents.USER_EVENT_FLAG flags) => NativeBindings.SF_ControlMap_AreControlsEnabled(self.Address, flags);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public string? GetButtonNameFromUserEvent(string eventID, INPUT_DEVICES.INPUT_DEVICE device) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_ControlMap_GetButtonNameFromUserEvent(self.Address, eventID ?? throw new System.ArgumentNullException(nameof(eventID)), device, ref first, capacity));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void GetControlsState(out uint enabledControls, out uint storedControls) => NativeBindings.SF_ControlMap_GetControlsState(self.Address, out enabledControls, out storedControls);
         public PC_GAMEPAD_TYPE GetGamePadType() => NativeBindings.SF_ControlMap_GetGamePadType(self.Address);
         public uint GetMappedKey(string eventID, INPUT_DEVICES.INPUT_DEVICE device, UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID context = UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID.kGameplay) => NativeBindings.SF_ControlMap_GetMappedKey(self.Address, eventID ?? throw new System.ArgumentNullException(nameof(eventID)), device, context);
@@ -32,8 +36,12 @@ public static class ControlMapBindings
         public void LoadStoredControls() => NativeBindings.SF_ControlMap_LoadStoredControls(self.Address);
         public void PopInputContext(UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID context) => NativeBindings.SF_ControlMap_PopInputContext(self.Address, context);
         public void PushInputContext(UserEvents.INPUT_CONTEXT_IDS.INPUT_CONTEXT_ID context) => NativeBindings.SF_ControlMap_PushInputContext(self.Address, context);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void ResetControls() => NativeBindings.SF_ControlMap_ResetControls(self.Address);
         public ControlMap.RUNTIME_DATA RuntimeData => ControlMap.RUNTIME_DATA.FromAddress(NativeBindings.SF_ControlMap_GetRuntimeData(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void SetControlsState(uint enabledControls, uint storedControls) => NativeBindings.SF_ControlMap_SetControlsState(self.Address, enabledControls, storedControls);
         public void SetGamePadType(PC_GAMEPAD_TYPE gamePadType) => NativeBindings.SF_ControlMap_SetGamePadType(self.Address, gamePadType);
         public void StoreControls() => NativeBindings.SF_ControlMap_StoreControls(self.Address);

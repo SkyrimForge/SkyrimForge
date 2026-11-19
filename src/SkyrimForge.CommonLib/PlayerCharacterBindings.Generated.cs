@@ -60,6 +60,8 @@ public static class PlayerCharacterBindings
         [System.Obsolete(HazardWarnings.PlayerCharacter_SetGodMode, DiagnosticId = "SF0001")]
         public void SetGodMode(bool enable) => NativeBindings.SF_PlayerCharacter_SetGodMode(self.Address, enable);
         public void StartGrabObject(VRControls.VR_DEVICE device = VRControls.VR_DEVICE.kLeftController) => NativeBindings.SF_PlayerCharacter_StartGrabObject(self.Address, device);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void StartWaiting(int hours) => NativeBindings.SF_PlayerCharacter_StartWaiting(self.Address, hours);
         public void UpdateCrosshairs() => NativeBindings.SF_PlayerCharacter_UpdateCrosshairs(self.Address);
         public void UpdateVRComfortCheck() => NativeBindings.SF_PlayerCharacter_UpdateVRComfortCheck(self.Address);

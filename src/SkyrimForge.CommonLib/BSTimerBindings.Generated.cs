@@ -23,6 +23,8 @@ public static class BSTimerBindings
         public uint SmoothedRunTimeMS { get => NativeBindings.SF_BSTimer_SmoothedRunTimeMS_Get(self.Address); set => NativeBindings.SF_BSTimer_SmoothedRunTimeMS_Set(self.Address, value); }
         public byte SmoothingBufferIndex { get => NativeBindings.SF_BSTimer_SmoothingBufferIndex_Get(self.Address); set => NativeBindings.SF_BSTimer_SmoothingBufferIndex_Set(self.Address, value); }
         public byte SmoothingSampleCount { get => NativeBindings.SF_BSTimer_SmoothingSampleCount_Get(self.Address); set => NativeBindings.SF_BSTimer_SmoothingSampleCount_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void Update(int currentTicks) => NativeBindings.SF_BSTimer_Update(self.Address, currentTicks);
         public bool UseGlobalTimeMultiplierTarget { get => NativeBindings.SF_BSTimer_UseGlobalTimeMultiplierTarget_Get(self.Address); set => NativeBindings.SF_BSTimer_UseGlobalTimeMultiplierTarget_Set(self.Address, value); }
     }

@@ -30,6 +30,8 @@ public static class BSCullingProcessBindings
 
     extension(BSCullingProcess)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static void Process(BSCullingProcess.CullingContext context) => NativeBindings.SF_BSCullingProcess_Process(context.Address);
     }
 }

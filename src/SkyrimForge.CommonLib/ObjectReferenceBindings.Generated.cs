@@ -27,6 +27,8 @@ public static class ObjectReferenceBindings
         public bool CheckAndFixSkinAndBoneOrder<TNiNode>(TNiNode nodeToTest) where TNiNode : INiNode => NativeBindings.SF_TESObjectREFR_CheckAndFixSkinAndBoneOrder(self.Address, nodeToTest.Address);
         public Package? CheckForCurrentAliasPackage() => Package.OrNull(NativeBindings.SF_TESObjectREFR_CheckForCurrentAliasPackage(self.Address));
         public bool ClampToGround() => NativeBindings.SF_TESObjectREFR_ClampToGround(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void ClearDestruction() => NativeBindings.SF_TESObjectREFR_ClearDestruction(self.Address);
         public bool ConstructAnimationGraph(out BShkbAnimationGraph? @out) => BindingUtility.WriteBack(NativeBindings.SF_TESObjectREFR_ConstructAnimationGraph(self.Address, out nint @outAddress), BShkbAnimationGraph.OrNull(@outAddress), out @out);
         public BSAnimNoteReceiver? CreateAnimNoteReceiver() => BSAnimNoteReceiver.OrNull(NativeBindings.SF_TESObjectREFR_CreateAnimNoteReceiver(self.Address));

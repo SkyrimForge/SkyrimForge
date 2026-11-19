@@ -10,6 +10,8 @@ public static class BGSWaterCollisionManager__bhkWaterfallBindings
     extension(BGSWaterCollisionManager.bhkWaterfall self)
     {
         public void AddOverlappingCollidable<ThkpCollidable>(ThkpCollidable collidable) where ThkpCollidable : IhkpCollidable => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_AddOverlappingCollidable(self.Address, collidable.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void GetTransform(hkTransform outTransform) => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_GetTransform(self.Address, outTransform.Address);
         public bool IsActive() => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_IsActive(self.Address);
         public void RemoveOverlappingCollidable<ThkpCollidable>(ThkpCollidable collidable) where ThkpCollidable : IhkpCollidable => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_RemoveOverlappingCollidable(self.Address, collidable.Address);

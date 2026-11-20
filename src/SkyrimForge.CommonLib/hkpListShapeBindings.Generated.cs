@@ -15,6 +15,8 @@ public static class hkpListShapeBindings
         public IndexSettableGameList<uint> EnabledChildren => new(self.Address, static address => Sequences.Read((ref uint first, int capacity) => NativeBindings.SF_hkpListShape_EnabledChildren(address, ref first, capacity), entry => (uint?)entry), static address => GameListUtility.Count<uint>(address, NativeBindings.SF_hkpListShape_EnabledChildren), static (address, index, value) => NativeBindings.SF_hkpListShape_EnabledChildren_Set(address, index, value));
         public ushort Flags { get => NativeBindings.SF_hkpListShape_Flags_Get(self.Address); set => NativeBindings.SF_hkpListShape_Flags_Set(self.Address, value); }
         public hkpShape? GetChildShape(uint key, hkpShapeBuffer buffer) => hkpShape.OrNull(NativeBindings.SF_hkpListShape_GetChildShape(self.Address, key, buffer.Address));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public CFilter GetCollisionFilterInfo(uint key) => CFilter.FromAddress(NativeBindings.SF_hkpListShape_GetCollisionFilterInfo(self.Address, key));
         public uint GetFirstKey() => NativeBindings.SF_hkpListShape_GetFirstKey(self.Address);
         public uint GetNextKey(uint oldKey) => NativeBindings.SF_hkpListShape_GetNextKey(self.Address, oldKey);
         public int GetNumChildShapes() => NativeBindings.SF_hkpListShape_GetNumChildShapes(self.Address);

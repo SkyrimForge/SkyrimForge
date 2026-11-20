@@ -20,6 +20,8 @@ public static class BSScript__IFunctionBindings
         public string GetObjectTypeName() => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__IFunction_GetObjectTypeName(self.Address));
         public string? GetParam(uint idx, BSScript.TypeInfo typeOut) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_BSScript__IFunction_GetParam(self.Address, idx, typeOut.Address, ref first, capacity));
         public uint GetParamCount() => NativeBindings.SF_BSScript__IFunction_GetParamCount(self.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public BSScript.TypeInfo GetReturnType() => BSScript.TypeInfo.FromAddress(NativeBindings.SF_BSScript__IFunction_GetReturnType(self.Address));
         public string GetSourceFilename() => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__IFunction_GetSourceFilename(self.Address));
         public uint GetStackFrameSize() => NativeBindings.SF_BSScript__IFunction_GetStackFrameSize(self.Address);
         public string GetStateName() => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__IFunction_GetStateName(self.Address));

@@ -13187,6 +13187,31 @@ public readonly partial record struct BSPCOrbisGamepadDevice : IBSPCGamepadDevic
     public static implicit operator BSIInputDevice(BSPCOrbisGamepadDevice view) => BSIInputDevice.FromAddress(view.address);
 
     /// <summary>
+    /// A view over RE::BSPCOrbisGamepadDevice::ButtonState. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial record struct ButtonState : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ButtonState(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use BSPCOrbisGamepadDevice.ButtonState.New(), which allocates one on the game's heap.", error: true)]
+        public ButtonState() => address = 0;
+
+        internal static ButtonState FromAddress(nint address) => new ButtonState(address);
+
+        internal static ButtonState? OrNull(nint address) => address != 0 ? new ButtonState(address) : null;
+    }
+
+    /// <summary>
     /// A view over RE::BSPCOrbisGamepadDevice::GamepadData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
     public readonly partial record struct GamepadData : IAddressable
@@ -17509,6 +17534,31 @@ public readonly partial record struct BSWin32GamepadDevice : IBSPCGamepadDeviceD
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="BSIInputDevice"/> it derives from, at the same address.</summary>
     public static implicit operator BSIInputDevice(BSWin32GamepadDevice view) => BSIInputDevice.FromAddress(view.address);
+
+    /// <summary>
+    /// A view over RE::BSWin32GamepadDevice::ButtonState. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial record struct ButtonState : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ButtonState(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use BSWin32GamepadDevice.ButtonState.New(), which allocates one on the game's heap.", error: true)]
+        public ButtonState() => address = 0;
+
+        internal static ButtonState FromAddress(nint address) => new ButtonState(address);
+
+        internal static ButtonState? OrNull(nint address) => address != 0 ? new ButtonState(address) : null;
+    }
 
     public static class Keys
     {
@@ -33011,6 +33061,63 @@ public readonly partial record struct GFxResource : IGFxResource
 
 }
 
+/// <summary>A view over RE::GFxResourceKey. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct GFxResourceKey : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private GFxResourceKey(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. Use GFxResourceKey.New(), which allocates one on the game's heap.", error: true)]
+    public GFxResourceKey() => address = 0;
+
+    internal static GFxResourceKey FromAddress(nint address) => new GFxResourceKey(address);
+
+    internal static GFxResourceKey? OrNull(nint address) => address != 0 ? new GFxResourceKey(address) : null;
+
+    /// <summary>A view over RE::GFxResourceKey::KeyInterface. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial record struct KeyInterface : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private KeyInterface(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public KeyInterface() => address = 0;
+
+        internal static KeyInterface FromAddress(nint address) => new KeyInterface(address);
+
+        internal static KeyInterface? OrNull(nint address) => address != 0 ? new KeyInterface(address) : null;
+    }
+
+    /// <summary>Mirrors RE::GFxResourceKey::KeyType.</summary>
+    public enum KeyType : int
+    {
+        kNone = 0,
+        kUnique = 1,
+        kFile = 2,
+        kGradient = 3,
+        kSubImage = 4
+    }
+
+}
+
 /// <summary>A view over RE::GFxResourceLib. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct GFxResourceLib : IAddressable
 {
@@ -34325,6 +34432,29 @@ public readonly partial record struct GStatBag : IAddressable
     internal static GStatBag FromAddress(nint address) => new GStatBag(address);
 
     internal static GStatBag? OrNull(nint address) => address != 0 ? new GStatBag(address) : null;
+}
+
+/// <summary>A view over RE::GString. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct GString : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private GString(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. Use GString.New(), which allocates one on the game's heap.", error: true)]
+    public GString() => address = 0;
+
+    internal static GString FromAddress(nint address) => new GString(address);
+
+    internal static GString? OrNull(nint address) => address != 0 ? new GString(address) : null;
 }
 
 /// <summary>A view over RE::GSysAllocBase. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -65825,6 +65955,29 @@ public readonly partial record struct hkVector4 : IAddressable
     internal static hkVector4? OrNull(nint address) => address != 0 ? new hkVector4(address) : null;
 }
 
+/// <summary>A view over RE::hkVector4Comparison. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct hkVector4Comparison : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private hkVector4Comparison(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. Use hkVector4Comparison.New(), which allocates one on the game's heap.", error: true)]
+    public hkVector4Comparison() => address = 0;
+
+    internal static hkVector4Comparison FromAddress(nint address) => new hkVector4Comparison(address);
+
+    internal static hkVector4Comparison? OrNull(nint address) => address != 0 ? new hkVector4Comparison(address) : null;
+}
+
 /// <summary>A view over RE::hkaAnimatedReferenceFrame. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct hkaAnimatedReferenceFrame : IhkReferencedObject
 {
@@ -72306,6 +72459,52 @@ public readonly partial record struct hkpShapePhantom : IhkpShapePhantom
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="hkBaseObject"/> it derives from, at the same address.</summary>
     public static implicit operator hkBaseObject(hkpShapePhantom view) => hkBaseObject.FromAddress(view.address);
+}
+
+/// <summary>A view over RE::hkpShapeRayBundleCastInput. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct hkpShapeRayBundleCastInput : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private hkpShapeRayBundleCastInput(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public hkpShapeRayBundleCastInput() => address = 0;
+
+    internal static hkpShapeRayBundleCastInput FromAddress(nint address) => new hkpShapeRayBundleCastInput(address);
+
+    internal static hkpShapeRayBundleCastInput? OrNull(nint address) => address != 0 ? new hkpShapeRayBundleCastInput(address) : null;
+}
+
+/// <summary>A view over RE::hkpShapeRayBundleCastOutput. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct hkpShapeRayBundleCastOutput : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private hkpShapeRayBundleCastOutput(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public hkpShapeRayBundleCastOutput() => address = 0;
+
+    internal static hkpShapeRayBundleCastOutput FromAddress(nint address) => new hkpShapeRayBundleCastOutput(address);
+
+    internal static hkpShapeRayBundleCastOutput? OrNull(nint address) => address != 0 ? new hkpShapeRayBundleCastOutput(address) : null;
 }
 
 /// <summary>A view over RE::hkpShapeRayCastCollectorOutput. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>

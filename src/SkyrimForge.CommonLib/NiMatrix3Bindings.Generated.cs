@@ -26,6 +26,8 @@ public static class NiMatrix3Bindings
         public void SetEulerAnglesXYZ(float x, float y, float z) => NativeBindings.SF_NiMatrix3_SetEulerAnglesXYZ_2(self.Address, x, y, z);
         public bool ToEulerAnglesXYZ(ref NiPoint3 angle) => NativeBindings.SF_NiMatrix3_ToEulerAnglesXYZ(self.Address, ref angle);
         public bool ToEulerAnglesXYZ(ref float xAngle, ref float yAngle, ref float zAngle) => NativeBindings.SF_NiMatrix3_ToEulerAnglesXYZ_2(self.Address, ref xAngle, ref yAngle, ref zAngle);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public NiMatrix3 Transpose() => NiMatrix3.FromAddress(NativeBindings.SF_NiMatrix3_Transpose(self.Address));
     }
 
     extension(NiMatrix3)

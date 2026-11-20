@@ -8,6 +8,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class TutorialMenuBindings
 {
+    extension(TutorialMenu self)
+    {
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public GFxValue GetRoot() => GFxValue.FromAddress(NativeBindings.SF_TutorialMenu_GetRoot(self.Address));
+    }
+
     extension(TutorialMenu)
     {
         public static void OpenMenu(Message message) => NativeBindings.SF_TutorialMenu_OpenMenu(message.Address);

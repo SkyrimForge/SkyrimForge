@@ -9,6 +9,8 @@ public static class hkVector4Bindings
 {
     extension(hkVector4 self)
     {
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkVector4 Cross(hkVector4 pt) => hkVector4.FromAddress(NativeBindings.SF_hkVector4_Cross(self.Address, pt.Address));
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkVector4_Delete(self.Address);
         public float Dot3(hkVector4 pt) => NativeBindings.SF_hkVector4_Dot3(self.Address, pt.Address);

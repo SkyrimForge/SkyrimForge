@@ -11,6 +11,8 @@ public static class GFxResourceBindings
     {
         public void AddRef() => NativeBindings.SF_GFxResource_AddRef(self.Address);
         public bool AddRefNotZero() => NativeBindings.SF_GFxResource_AddRef_NotZero(self.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public GFxResourceKey GetKey() => GFxResourceKey.FromAddress(NativeBindings.SF_GFxResource_GetKey(self.Address));
         public int GetRefCount() => NativeBindings.SF_GFxResource_GetRefCount(self.Address);
         public GFxResourceReport? GetResourceReport() => GFxResourceReport.OrNull(NativeBindings.SF_GFxResource_GetResourceReport(self.Address));
         public GFxResource.ResourceType GetResourceType() => NativeBindings.SF_GFxResource_GetResourceType(self.Address);

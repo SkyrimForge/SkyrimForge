@@ -10,6 +10,8 @@ public static class MagicItemDataCollectorBindings
     extension(MagicItemDataCollector self)
     {
         public Effect? CostliestEffect { get => Effect.OrNull(NativeBindings.SF_MagicItemDataCollector_CostliestEffect_Get(self.Address)); set => NativeBindings.SF_MagicItemDataCollector_CostliestEffect_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_MagicItemDataCollector_Delete(self.Address);
         public MagicItemDataCollector.Flags GetFlags() => (MagicItemDataCollector.Flags)NativeBindings.SF_MagicItemDataCollector_Flags_Get(self.Address);
         public void SetFlags(MagicItemDataCollector.Flags value) => NativeBindings.SF_MagicItemDataCollector_Flags_Set(self.Address, (uint)value);
         public float HighestArea { get => NativeBindings.SF_MagicItemDataCollector_HighestArea_Get(self.Address); set => NativeBindings.SF_MagicItemDataCollector_HighestArea_Set(self.Address, value); }

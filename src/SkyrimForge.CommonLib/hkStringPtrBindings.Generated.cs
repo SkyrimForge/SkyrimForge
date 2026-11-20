@@ -12,6 +12,8 @@ public static class hkStringPtrBindings
     {
         public string? CStr() => Marshal.PtrToStringUTF8(NativeBindings.SF_hkStringPtr_c_str(self.Address));
         public string? Data() => Marshal.PtrToStringUTF8(NativeBindings.SF_hkStringPtr_data(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkStringPtr_Delete(self.Address);
         public bool Empty() => NativeBindings.SF_hkStringPtr_empty(self.Address);
         public int Length() => NativeBindings.SF_hkStringPtr_length(self.Address);
         public int Size() => NativeBindings.SF_hkStringPtr_size(self.Address);

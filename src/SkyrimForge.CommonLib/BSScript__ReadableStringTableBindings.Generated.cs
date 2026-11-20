@@ -9,7 +9,16 @@ public static class BSScript__ReadableStringTableBindings
 {
     extension(BSScript.ReadableStringTable self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSScript__ReadableStringTable_Delete(self.Address);
         public ReadableGameList<BSScript.ReadableStringTable.StringEntry> Entries => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSScript__ReadableStringTable_Entries(address, ref first, capacity), BSScript.ReadableStringTable.StringEntry.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSScript__ReadableStringTable_Entries)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSScript__ReadableStringTable_Entries(address, ref first, capacity), BSScript.ReadableStringTable.StringEntry.OrNull) };
         public BSScript.StringIndexSize IndexSize { get => (BSScript.StringIndexSize)NativeBindings.SF_BSScript__ReadableStringTable_IndexSize_Get(self.Address); set => NativeBindings.SF_BSScript__ReadableStringTable_IndexSize_Set(self.Address, (int)value); }
+    }
+
+    extension(BSScript.ReadableStringTable)
+    {
+        /// <summary>Allocates RE::BSScript::ReadableStringTable on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static BSScript.ReadableStringTable New() => BSScript.ReadableStringTable.FromAddress(NativeBindings.SF_BSScript__ReadableStringTable_New());
     }
 }

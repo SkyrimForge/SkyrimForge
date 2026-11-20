@@ -129,6 +129,8 @@ public static class ObjectReferenceBindings
         public void GetTransform(NiTransform transform) => NativeBindings.SF_TESObjectREFR_GetTransform(self.Address, transform.Address);
         public float GetWaterHeight() => NativeBindings.SF_TESObjectREFR_GetWaterHeight(self.Address);
         public float GetWeightInContainer() => NativeBindings.SF_TESObjectREFR_GetWeightInContainer(self.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public BGSWorldLocation GetWorldLocation() => BGSWorldLocation.FromAddress(NativeBindings.SF_TESObjectREFR_GetWorldLocation(self.Address));
         public WorldSpace? GetWorldspace() => WorldSpace.OrNull(NativeBindings.SF_TESObjectREFR_GetWorldspace(self.Address));
         public bool HasCollision() => NativeBindings.SF_TESObjectREFR_HasCollision(self.Address);
         public bool HasContainer() => NativeBindings.SF_TESObjectREFR_HasContainer(self.Address);

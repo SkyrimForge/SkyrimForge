@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSOpenVRControllerDeviceBindings
 {
+    extension(BSOpenVRControllerDevice self)
+    {
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public NiPoint2 GetThumbstick() => NiPoint2.FromAddress(NativeBindings.SF_BSOpenVRControllerDevice_GetThumbstick(self.Address));
+    }
+
     extension(BSOpenVRControllerDevice)
     {
         public static bool IsAButton(uint keyCode) => NativeBindings.SF_BSOpenVRControllerDevice_IsAButton(keyCode);

@@ -9032,6 +9032,12 @@ internal static partial class NativeBindings
     internal static partial void SF_BSAudioManager_StopAllSounds(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSAudioMonitor__Receiver_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_BSAudioMonitor__Receiver_QAmplitude(nint self);
+
+    [LibraryImport(library)]
     internal static partial ushort SF_BSAudioMonitor__Request_Monitor_Get(nint self);
 
     [LibraryImport(library)]
@@ -9063,6 +9069,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSAudio_GetGameSound(nint self, nint resourceID);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSAudio_GetReceiver(nint self, uint monitor);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSAudio_GetSystemName(nint self);
@@ -11456,6 +11465,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSGraphics__Renderer_GetRuntimeData(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSGraphics__Renderer_GetScreenSize();
+
+    [LibraryImport(library)]
     internal static partial void SF_BSGraphics__Renderer_KillWindow(nint self, uint windowID);
 
     [LibraryImport(library)]
@@ -11502,6 +11514,24 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSGraphics__Renderer_WindowSizeChanged(nint self, uint windowID);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSGraphics__ScreenSize_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSGraphics__ScreenSize_Height_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSGraphics__ScreenSize_Height_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSGraphics__ScreenSize_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BSGraphics__ScreenSize_Width_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSGraphics__ScreenSize_Width_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial void SF_BSGraphics__State_BuildCameraStateData(nint self, nint entry, nint camera, [MarshalAs(UnmanagedType.U1)] bool useJitter);
@@ -14182,6 +14212,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSOcclusionShape_VisibilityState_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSOpenVRControllerDevice_GetThumbstick(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_BSOpenVRControllerDevice_IsAButton(uint keyCode);
 
@@ -14271,6 +14304,242 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSPCGamepadDeviceHandler__RUNTIME_DATA_CurrentPCGamePadDelegate_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice_GetCurrentButtonState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice_GetPreviousButtonState(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_CircleB_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_CircleB_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_CrossA_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_CrossA_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Delete(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Down_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Down_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Intercepted_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Intercepted_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_L2btn_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_L2btn_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_L3_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_L3_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_LB_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_LB_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Left_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Left_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSPCOrbisGamepadDevice__ButtonState_New();
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_PSbtn_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_PSbtn_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_R2btn_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_R2btn_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_R3_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_R3_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_RB_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_RB_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Right_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Right_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Share_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Share_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_SquareX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_SquareX_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Start_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Start_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Touchpad_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Touchpad_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_TriangleY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_TriangleY_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused10000000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused10000000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused1000000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused1000000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused20000000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused20000000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused2000000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused2000000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused200000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused200000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused20000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused20000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused40000000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused40000000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused4000000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused4000000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused400000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused400000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused40000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused40000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused8000000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused8000000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused800000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused800000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused80000_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Unused80000_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSPCOrbisGamepadDevice__ButtonState_Up_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSPCOrbisGamepadDevice__ButtonState_Up_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSPCOrbisGamepadDevice__GamepadData_Acceleration_Get(nint self);
@@ -16389,6 +16658,9 @@ internal static partial class NativeBindings
     internal static partial uint SF_BSScript__IFunction_GetParamCount(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSScript__IFunction_GetReturnType(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSScript__IFunction_GetSourceFilename(nint self);
 
     [LibraryImport(library)]
@@ -16577,6 +16849,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSScript__IVMSaveLoadInterface_DropAllRunningData(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSScript__IVMSaveLoadInterface_GetReadableStringTable(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_BSScript__IVMSaveLoadInterface_GetReadableTypeTable(nint self, ref Entry_string_BSScript_ObjectTypeInfo buffer, int capacity);
 
     [LibraryImport(library)]
@@ -16585,6 +16860,9 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_BSScript__IVMSaveLoadInterface_GetStackByID(nint self, uint stackID, out nint @out);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__IVMSaveLoadInterface_GetWritableStringTable(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_BSScript__IVMSaveLoadInterface_GetWritableTypeTable(nint self, ref Entry_string_BSScript_ObjectTypeInfo buffer, int capacity);
@@ -16597,6 +16875,15 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__IVMSaveLoadInterface_SaveGame(nint self, nint wrapper, nint handle, [MarshalAs(UnmanagedType.U1)] bool bForceResetState);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_BSScript__IVirtualMachine_ADispatchMethodCall(nint self, nint obj, string fnName, nint args);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_BSScript__IVirtualMachine_ADispatchMethodCall_2(nint self, ulong handle, string className, string fnName, nint args);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint SF_BSScript__IVirtualMachine_ADispatchStaticCall(nint self, string className, string fnName, nint args);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -16767,6 +17054,25 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__IVirtualMachine_UpdateTasklets(nint self, float budget);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__IVirtualMachine__Awaitable_Callback_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__IVirtualMachine__Awaitable_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__IVirtualMachine__Awaitable_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__IVirtualMachine__Awaitable_SetPending(nint self, [MarshalAs(UnmanagedType.U1)] bool pending);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScript__IVirtualMachine__Awaitable_await_ready(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__IVirtualMachine__Awaitable_await_resume(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__Internal__AttachedScript_Delete(nint self);
@@ -17067,6 +17373,9 @@ internal static partial class NativeBindings
     internal static partial ulong SF_BSScript__Internal__VirtualMachine_GetBoundHandle(nint self, nint objPtr);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__VirtualMachine_GetReadableStringTable(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_BSScript__Internal__VirtualMachine_GetReadableTypeTable(nint self, ref Entry_string_BSScript_ObjectTypeInfo buffer, int capacity);
 
     [LibraryImport(library)]
@@ -17075,6 +17384,9 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_BSScript__Internal__VirtualMachine_GetStackByID(nint self, uint stackID, out nint @out);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__VirtualMachine_GetWritableStringTable(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_BSScript__Internal__VirtualMachine_GetWritableTypeTable(nint self, ref Entry_string_BSScript_ObjectTypeInfo buffer, int capacity);
@@ -17770,6 +18082,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSScript__PropertyTypeInfo_UserFlags_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSScript__ReadableStringTable_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_BSScript__ReadableStringTable_Entries(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -17777,6 +18092,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__ReadableStringTable_IndexSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__ReadableStringTable_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__ReadableStringTable__StringEntry_ConvertedString_Get(nint self);
@@ -18322,6 +18640,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSScript__Variable_GetString(nint self, out int length);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Variable_GetType(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_BSScript__Variable_GetUInt(nint self);
 
     [LibraryImport(library)]
@@ -18434,10 +18755,16 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSScript__WritableStringArray_Sentinel_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSScript__WritableStringTable_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_BSScript__WritableStringTable_IndexSize_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__WritableStringTable_IndexSize_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__WritableStringTable_New();
 
     [LibraryImport(library)]
     internal static partial int SF_BSScript__WritableStringTable_ReferenceMap(nint self, ref Entry_string_uint buffer, int capacity);
@@ -21292,6 +21619,116 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSWaterShaderProperty_WaterFlags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSWin32GamepadDevice_GetCurrentButtonState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSWin32GamepadDevice_GetPreviousButtonState(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_A_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_A_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_B_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_B_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_Back_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_Back_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_Delete(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_Down_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_Down_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_LeftShoulder_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_LeftShoulder_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_LeftThumb_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_LeftThumb_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_Left_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_Left_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSWin32GamepadDevice__ButtonState_New();
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_RightShoulder_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_RightShoulder_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_RightThumb_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_RightThumb_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_Right_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_Right_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_Start_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_Start_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_Up_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_Up_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_X_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_X_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSWin32GamepadDevice__ButtonState_Y_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSWin32GamepadDevice__ButtonState_Y_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     internal static partial float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLT_Get(nint self);
@@ -26581,6 +27018,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_DeviceConnectEvent_Init(nint self, INPUT_DEVICES.INPUT_DEVICE device, [MarshalAs(UnmanagedType.U1)] bool connected);
+
+    [LibraryImport(library)]
+    internal static partial void SF_DialogueItem_Delete(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_DialogueItem_ExtraData_Get(nint self);
@@ -32954,6 +33394,43 @@ internal static partial class NativeBindings
     internal static partial float SF_GFxRenderConfig_StrokerAAWidth_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_GFxResourceKey_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxResourceKey_GetFileURL(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxResourceKey_GetKeyData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxResourceKey_GetKeyInterface(nint self);
+
+    [LibraryImport(library)]
+    internal static partial GFxResourceKey.KeyType SF_GFxResourceKey_GetKeyType(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxResourceKey_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_GFxResourceKey__KeyInterface_AddRef(nint self, nint data);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxResourceKey__KeyInterface_GetFileURL(nint self, nint data);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_GFxResourceKey__KeyInterface_GetHashCode(nint self, nint data);
+
+    [LibraryImport(library)]
+    internal static partial GFxResourceKey.KeyType SF_GFxResourceKey__KeyInterface_GetKeyType(nint self, nint data);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_GFxResourceKey__KeyInterface_KeyEquals(nint self, nint data, nint other);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GFxResourceKey__KeyInterface_Release(nint self, nint data);
+
+    [LibraryImport(library)]
     internal static partial void SF_GFxResourceLibBase_PinResource(nint self, nint res);
 
     [LibraryImport(library)]
@@ -32979,6 +33456,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_GFxResourceReport_GetResourceHeap(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_GFxResourceReport_GetResourceName(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_GFxResourceReport_GetStats(nint self, nint bag, [MarshalAs(UnmanagedType.U1)] bool reset);
 
     [LibraryImport(library)]
@@ -32999,6 +33479,9 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_GFxResource_AddRef_NotZero(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxResource_GetKey(nint self);
 
     [LibraryImport(library)]
     internal static partial int SF_GFxResource_GetRefCount(nint self);
@@ -33363,6 +33846,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_GFxValue_SetUndefined(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GFxValue_ToString(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_GFxValue__DisplayInfo_Clear(nint self);
@@ -34359,6 +34845,43 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_GRenderer__UserData_String_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_GString_BernsteinHashFunction(nint dataIn, ulong size, ulong seed);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_GString_BernsteinHashFunctionCIS(nint dataIn, ulong size, ulong seed);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GString_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GString_New();
+
+    [LibraryImport(library)]
+    internal static partial sbyte SF_GString_back(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GString_c_str(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GString_clear(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GString_data(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_GString_empty(nint self);
+
+    [LibraryImport(library)]
+    internal static partial sbyte SF_GString_front(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_GString_length(nint self);
+
+    [LibraryImport(library)]
+    internal static partial ulong SF_GString_size(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -39803,6 +40326,9 @@ internal static partial class NativeBindings
     internal static partial void SF_KinectEvent_Init(nint self, string userEvent, string heard);
 
     [LibraryImport(library)]
+    internal static partial nint SF_KinectMenu_GetRoot(nint self);
+
+    [LibraryImport(library)]
     internal static partial ushort SF_LEVELED_OBJECT_Count_Get(nint self);
 
     [LibraryImport(library)]
@@ -40773,6 +41299,9 @@ internal static partial class NativeBindings
     internal static partial void SF_MagicItemDataCollector_CostliestEffect_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_MagicItemDataCollector_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial uint SF_MagicItemDataCollector_Flags_Get(nint self);
 
     [LibraryImport(library)]
@@ -40927,6 +41456,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial float SF_MagicItem_CalculateTotalGoldValue(nint self, nint caster);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MagicItem_CollectData(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_MagicItem_CopyMagicItemData(nint self, nint src);
@@ -45107,6 +45639,9 @@ internal static partial class NativeBindings
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_NiMatrix3_ToEulerAnglesXYZ_2(nint self, ref float xAngle, ref float yAngle, ref float zAngle);
 
+    [LibraryImport(library)]
+    internal static partial nint SF_NiMatrix3_Transpose(nint self);
+
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial nint SF_NiMemManager_Allocate(nint self, ulong sizeInBytes, ulong alignment, NiMemEventType eventType, [MarshalAs(UnmanagedType.U1)] bool provideAccurateSizeOnDeallocate, string? sourceFile, int sourceLine, string? function);
 
@@ -45753,7 +46288,10 @@ internal static partial class NativeBindings
     internal static partial void SF_NiQuaternion_SetRotation(nint self, nint mat);
 
     [LibraryImport(library)]
-    internal static partial void SF_NiQuaternion_ToRotation(nint self, nint mat);
+    internal static partial nint SF_NiQuaternion_ToRotation(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_NiQuaternion_ToRotation_2(nint self, nint mat);
 
     [LibraryImport(library)]
     internal static partial float SF_NiQuaternion_W_Get(nint self);
@@ -46443,6 +46981,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial float SF_NiTransform_GetHeadingAngle(nint self, NiPoint3 targPos, [MarshalAs(UnmanagedType.U1)] bool bAbs);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiTransform_Invert(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiTransform_New();
@@ -58857,6 +59398,9 @@ internal static partial class NativeBindings
     internal static partial float SF_TESObjectREFR_GetWeightInContainer(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_TESObjectREFR_GetWorldLocation(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_TESObjectREFR_GetWorldspace(nint self);
 
     [LibraryImport(library)]
@@ -60815,6 +61359,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TESTopicInfo_GetAe1799RuntimeData(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_TESTopicInfo_GetDialogueData(nint self, nint speaker);
+
+    [LibraryImport(library)]
     internal static partial nint SF_TESTopicInfo_GetResponseList(nint self, nint list);
 
     [LibraryImport(library)]
@@ -62706,6 +63253,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TrainingMenu__RUNTIME_DATA_TrainingMenuObj_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TutorialMenu_GetRoot(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_TutorialMenu_OpenMenu(nint message);
@@ -67090,6 +67640,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkLocalFrame_GetGroup(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkLocalFrame_GetName(nint self);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkLocalFrame_GetOrigin(nint self, nint origin);
 
     [LibraryImport(library)]
@@ -67378,6 +67931,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkStepInfo_StartTime_Set(nint self, float value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkStringPtr_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkStringPtr_c_str(nint self);
 
     [LibraryImport(library)]
@@ -67425,6 +67981,39 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkUFloat8_Value_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkVector4Comparison_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkVector4Comparison_MaskW_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkVector4Comparison_MaskW_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkVector4Comparison_MaskX_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkVector4Comparison_MaskX_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkVector4Comparison_MaskY_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkVector4Comparison_MaskY_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial float SF_hkVector4Comparison_MaskZ_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkVector4Comparison_MaskZ_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkVector4Comparison_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkVector4_Cross(nint self, nint pt);
 
     [LibraryImport(library)]
     internal static partial void SF_hkVector4_Delete(nint self);
@@ -71555,6 +72144,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpFixedRigidMotion_GetPositionAndVelocities(nint self, nint motionOut);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpKeyframedRigidMotion_GetPointVelocity(nint self, nint point);
+
+    [LibraryImport(library)]
     internal static partial void SF_hkpKeyframedRigidMotion_SetStepPosition(nint self, float position, float timestep);
 
     [LibraryImport(library)]
@@ -71695,6 +72287,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpListShape_GetChildShape(nint self, uint key, nint buffer);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpListShape_GetCollisionFilterInfo(nint self, uint key);
 
     [LibraryImport(library)]
     internal static partial uint SF_hkpListShape_GetFirstKey(nint self);
@@ -72311,6 +72906,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkpShapeContainer_GetChildShape(nint self, uint key, nint buffer);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpShapeContainer_GetCollisionFilterInfo(nint self, uint key);
+
+    [LibraryImport(library)]
     internal static partial uint SF_hkpShapeContainer_GetFirstKey(nint self);
 
     [LibraryImport(library)]
@@ -72423,6 +73021,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial int SF_hkpShape_CalcSizeForSpu(nint self, nint input, int spuBufferSizeLeft);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpShape_CastRayBundleImpl(nint self, nint input, nint output, nint mask);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]

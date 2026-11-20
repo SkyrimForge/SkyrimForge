@@ -9,6 +9,8 @@ public static class DialogueItemBindings
 {
     extension(DialogueItem self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_DialogueItem_Delete(self.Address);
         public ExtraSayToTopicInfo? ExtraData { get => ExtraSayToTopicInfo.OrNull(NativeBindings.SF_DialogueItem_ExtraData_Get(self.Address)); set => NativeBindings.SF_DialogueItem_ExtraData_Set(self.Address, value?.Address ?? 0); }
         public TopicInfo? Info { get => TopicInfo.OrNull(NativeBindings.SF_DialogueItem_Info_Get(self.Address)); set => NativeBindings.SF_DialogueItem_Info_Set(self.Address, value?.Address ?? 0); }
         public Quest? Quest { get => Quest.OrNull(NativeBindings.SF_DialogueItem_Quest_Get(self.Address)); set => NativeBindings.SF_DialogueItem_Quest_Set(self.Address, value?.Address ?? 0); }

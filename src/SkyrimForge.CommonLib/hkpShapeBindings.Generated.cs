@@ -10,6 +10,8 @@ public static class hkpShapeBindings
     extension<T>(T self) where T : IhkpShape
     {
         public int CalcSizeForSpu(hkpShape.CalcSizeForSpuInput input, int spuBufferSizeLeft) => NativeBindings.SF_hkpShape_CalcSizeForSpu(self.Address, input.Address, spuBufferSizeLeft);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkVector4Comparison CastRayBundleImpl(hkpShapeRayBundleCastInput input, hkpShapeRayBundleCastOutput output, hkVector4Comparison mask) => hkVector4Comparison.FromAddress(NativeBindings.SF_hkpShape_CastRayBundleImpl(self.Address, input.Address, output.Address, mask.Address));
         public bool CastRayImpl<ThkpShapeRayCastOutput>(hkpShapeRayCastInput input, ThkpShapeRayCastOutput output) where ThkpShapeRayCastOutput : IhkpShapeRayCastOutput => NativeBindings.SF_hkpShape_CastRayImpl(self.Address, input.Address, output.Address);
         public void CastRayWithCollectorImpl<ThkpCdBody, ThkpRayHitCollector>(hkpShapeRayCastInput input, ThkpCdBody cdBody, ThkpRayHitCollector collector) where ThkpCdBody : IhkpCdBody where ThkpRayHitCollector : IhkpRayHitCollector => NativeBindings.SF_hkpShape_CastRayWithCollectorImpl(self.Address, input.Address, cdBody.Address, collector.Address);
         public void GetAabbImpl(hkTransform localToWorld, float tolerance, hkAabb @out) => NativeBindings.SF_hkpShape_GetAabbImpl(self.Address, localToWorld.Address, tolerance, @out.Address);

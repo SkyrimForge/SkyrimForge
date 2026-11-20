@@ -27,6 +27,17 @@ template <class T, class Site>
 [[nodiscard]] static T& SF_AbsentField(Site) { alignas(T) static std::byte absent[sizeof(T)]{}; return *reinterpret_cast<T*>(absent); }
 
 template <class T>
+[[nodiscard]] static void* SF_AllocateOnGameHeap()
+{
+	constexpr bool overAligned = alignof(T) > alignof(std::max_align_t);
+	void* memory = overAligned ? RE::aligned_alloc(alignof(T), sizeof(T)) : RE::malloc(sizeof(T));
+	if (!memory) {
+		SKSE::stl::report_and_fail("out of memory");
+	}
+	return memory;
+}
+
+template <class T>
 [[nodiscard]] static T* SF_NewOnGameHeap()
 {
 	// A polymorphic type's constructor needs CommonLib's own virtual table, which does not link where CommonLib declares a virtual without defining it.
@@ -34,13 +45,16 @@ template <class T>
 	if constexpr (std::is_base_of_v<RE::BSExtraData, T>) {
 		return RE::BSExtraData::Create<T>();
 	} else {
-		constexpr bool overAligned = alignof(T) > alignof(std::max_align_t);
-		void* memory = overAligned ? RE::aligned_alloc(alignof(T), sizeof(T)) : RE::malloc(sizeof(T));
-		if (!memory) {
-			SKSE::stl::report_and_fail("out of memory");
-		}
-		return ::new (memory) T();
+		return ::new (SF_AllocateOnGameHeap<T>()) T();
 	}
+}
+
+// The call's result initializes the object in place, so the type needs no copy or move constructor.
+template <class F>
+[[nodiscard]] static auto* SF_CopyToGameHeap(F&& a_call)
+{
+	using T = std::remove_cv_t<std::invoke_result_t<F>>;
+	return ::new (SF_AllocateOnGameHeap<T>()) T(a_call());
 }
 
 template <class T> [[nodiscard]] static auto SF_SlotsInUse(T& a_array) { return std::span(a_array.begin(), a_array.free_idx()); }
@@ -3142,6 +3156,7 @@ SF_EXPORT RE::BSAudioListener* SF_BSAudio_AudioListener_Get(RE::BSAudio* self) {
 SF_EXPORT void SF_BSAudio_AudioListener_Set(RE::BSAudio* self, RE::BSAudioListener* value) { self->audioListener = value; }
 SF_EXPORT unsigned int SF_BSAudio_CreateMonitor(RE::BSAudio* self) { return self->CreateMonitor(); }
 SF_EXPORT RE::BSGameSound* SF_BSAudio_GetGameSound(RE::BSAudio* self, const RE::BSResource::ID& a0) { return self->GetGameSound(a0); }
+SF_EXPORT RE::BSAudioMonitor::Receiver* SF_BSAudio_GetReceiver(RE::BSAudio* self, unsigned int a0) { return SF_CopyToGameHeap([&] { return self->GetReceiver(a0); }); }
 SF_EXPORT const char* SF_BSAudio_GetSystemName(RE::BSAudio* self) { return self->GetSystemName().c_str(); }
 SF_EXPORT void SF_BSAudio_PostGameSoundUpdates(RE::BSAudio* self) { self->PostGameSoundUpdates(); }
 SF_EXPORT void SF_BSAudio_ReleaseGameSound(RE::BSAudio* self, RE::BSGameSound* a0) { self->ReleaseGameSound(a0); }
@@ -3226,6 +3241,8 @@ SF_EXPORT void SF_BSAudioManager_ReleaseAllSounds(RE::BSAudioManager* self) { se
 SF_EXPORT void SF_BSAudioManager_SetCacheEnabled(RE::BSAudioManager* self, bool a0) { self->SetCacheEnabled(a0); }
 SF_EXPORT std::int32_t SF_BSAudioManager_StateMap(RE::BSAudioManager* self, SF_Entry_uint_BSSoundInfo* buffer, std::int32_t capacity) { return SF_CopyEntries(self->stateMap, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
 SF_EXPORT void SF_BSAudioManager_StopAllSounds(RE::BSAudioManager* self) { self->StopAllSounds(); }
+SF_EXPORT void SF_BSAudioMonitor__Receiver_Delete(RE::BSAudioMonitor::Receiver* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT float SF_BSAudioMonitor__Receiver_QAmplitude(RE::BSAudioMonitor::Receiver* self) { return self->QAmplitude(); }
 SF_EXPORT unsigned short SF_BSAudioMonitor__Request_Monitor_Get(RE::BSAudioMonitor::Request* self) { return self->monitor; }
 SF_EXPORT void SF_BSAudioMonitor__Request_Monitor_Set(RE::BSAudioMonitor::Request* self, unsigned short value) { self->monitor = value; }
 SF_EXPORT unsigned int SF_BSAudioMonitor__Request_QID(RE::BSAudioMonitor::Request* self) { return self->QID(); }
@@ -3946,6 +3963,7 @@ SF_EXPORT REX::W32::CRITICAL_SECTION& SF_BSGraphics__Renderer_GetLock(RE::BSGrap
 SF_EXPORT RE::BSGraphics::RendererData2& SF_BSGraphics__Renderer_GetRendererData(RE::BSGraphics::Renderer* self) { return self->GetRendererData(); }
 SF_EXPORT RE::BSGraphics::RendererData* SF_BSGraphics__Renderer_GetRendererDataSingleton() { return RE::BSGraphics::Renderer::GetRendererDataSingleton(); }
 SF_EXPORT RE::BSGraphics::RendererData& SF_BSGraphics__Renderer_GetRuntimeData(RE::BSGraphics::Renderer* self) { return self->GetRuntimeData(); }
+SF_EXPORT RE::BSGraphics::ScreenSize* SF_BSGraphics__Renderer_GetScreenSize() { return SF_CopyToGameHeap([&] { return RE::BSGraphics::Renderer::GetScreenSize(); }); }
 SF_EXPORT void SF_BSGraphics__Renderer_KillWindow(RE::BSGraphics::Renderer* self, unsigned int a0) { self->KillWindow(a0); }
 SF_EXPORT void SF_BSGraphics__Renderer_Lock(RE::BSGraphics::Renderer* self) { self->Lock(); }
 SF_EXPORT void SF_BSGraphics__Renderer_PreparePSConstantGroup(RE::BSGraphics::ConstantGroupLevel a0) { RE::BSGraphics::Renderer::PreparePSConstantGroup(a0); }
@@ -4025,6 +4043,12 @@ SF_EXPORT int SF_BSGraphics__RendererWindow_WindowX_Get(RE::BSGraphics::Renderer
 SF_EXPORT void SF_BSGraphics__RendererWindow_WindowX_Set(RE::BSGraphics::RendererWindow* self, int value) { self->windowX = value; }
 SF_EXPORT int SF_BSGraphics__RendererWindow_WindowY_Get(RE::BSGraphics::RendererWindow* self) { return self->windowY; }
 SF_EXPORT void SF_BSGraphics__RendererWindow_WindowY_Set(RE::BSGraphics::RendererWindow* self, int value) { self->windowY = value; }
+SF_EXPORT void SF_BSGraphics__ScreenSize_Delete(RE::BSGraphics::ScreenSize* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT unsigned int SF_BSGraphics__ScreenSize_Height_Get(RE::BSGraphics::ScreenSize* self) { return self->height; }
+SF_EXPORT void SF_BSGraphics__ScreenSize_Height_Set(RE::BSGraphics::ScreenSize* self, unsigned int value) { self->height = value; }
+SF_EXPORT RE::BSGraphics::ScreenSize* SF_BSGraphics__ScreenSize_New() { return SF_NewOnGameHeap<RE::BSGraphics::ScreenSize>(); }
+SF_EXPORT unsigned int SF_BSGraphics__ScreenSize_Width_Get(RE::BSGraphics::ScreenSize* self) { return self->width; }
+SF_EXPORT void SF_BSGraphics__ScreenSize_Width_Set(RE::BSGraphics::ScreenSize* self, unsigned int value) { self->width = value; }
 SF_EXPORT void SF_BSGraphics__State_BuildCameraStateData(RE::BSGraphics::State* self, RE::BSGraphics::CameraStateData* a0, const RE::NiCamera* a1, bool a2) { self->BuildCameraStateData(a0, a1, a2); }
 SF_EXPORT RE::NiSourceTexture* SF_BSGraphics__State_DefaultTextureProjDiffuseMap_Get(RE::BSGraphics::State* self) { return self->defaultTextureProjDiffuseMap.get(); }
 SF_EXPORT RE::NiSourceTexture* SF_BSGraphics__State_DefaultTextureProjNoiseMap_Get(RE::BSGraphics::State* self) { return self->defaultTextureProjNoiseMap.get(); }
@@ -4920,6 +4944,7 @@ SF_EXPORT bool SF_BSOcclusionShape_UpdateFacesOrVertices_Get(RE::BSOcclusionShap
 SF_EXPORT void SF_BSOcclusionShape_UpdateFacesOrVertices_Set(RE::BSOcclusionShape* self, bool value) { self->updateFacesOrVertices = value; }
 SF_EXPORT unsigned int SF_BSOcclusionShape_VisibilityState_Get(RE::BSOcclusionShape* self) { return self->visibilityState; }
 SF_EXPORT void SF_BSOcclusionShape_VisibilityState_Set(RE::BSOcclusionShape* self, unsigned int value) { self->visibilityState = value; }
+SF_EXPORT RE::NiPoint2* SF_BSOpenVRControllerDevice_GetThumbstick(RE::BSOpenVRControllerDevice* self) { return SF_CopyToGameHeap([&] { return self->GetThumbstick(); }); }
 SF_EXPORT bool SF_BSOpenVRControllerDevice_IsAButton(unsigned int a0) { return RE::BSOpenVRControllerDevice::IsAButton(a0); }
 SF_EXPORT bool SF_BSOpenVRControllerDevice_IsBButton(unsigned int a0) { return RE::BSOpenVRControllerDevice::IsBButton(a0); }
 SF_EXPORT bool SF_BSOpenVRControllerDevice_IsGripButton(unsigned int a0) { return RE::BSOpenVRControllerDevice::IsGripButton(a0); }
@@ -4946,6 +4971,74 @@ SF_EXPORT void SF_BSPCGamepadDeviceDelegate__RUNTIME_DATA_GamepadDeviceHandler_S
 SF_EXPORT RE::BSPCGamepadDeviceHandler::RUNTIME_DATA& SF_BSPCGamepadDeviceHandler_GetRuntimeData(RE::BSPCGamepadDeviceHandler* self) { return self->GetRuntimeData(); }
 SF_EXPORT RE::BSPCGamepadDeviceDelegate* SF_BSPCGamepadDeviceHandler__RUNTIME_DATA_CurrentPCGamePadDelegate_Get(RE::BSPCGamepadDeviceHandler::RUNTIME_DATA* self) { return self->currentPCGamePadDelegate; }
 SF_EXPORT void SF_BSPCGamepadDeviceHandler__RUNTIME_DATA_CurrentPCGamePadDelegate_Set(RE::BSPCGamepadDeviceHandler::RUNTIME_DATA* self, RE::BSPCGamepadDeviceDelegate* value) { self->currentPCGamePadDelegate = value; }
+SF_EXPORT RE::BSPCOrbisGamepadDevice::ButtonState* SF_BSPCOrbisGamepadDevice_GetCurrentButtonState(RE::BSPCOrbisGamepadDevice* self) { return SF_CopyToGameHeap([&] { return self->GetCurrentButtonState(); }); }
+SF_EXPORT RE::BSPCOrbisGamepadDevice::ButtonState* SF_BSPCOrbisGamepadDevice_GetPreviousButtonState(RE::BSPCOrbisGamepadDevice* self) { return SF_CopyToGameHeap([&] { return self->GetPreviousButtonState(); }); }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_CircleB_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Circle_B; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_CircleB_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Circle_B = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_CrossA_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Cross_A; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_CrossA_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Cross_A = value; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Delete(RE::BSPCOrbisGamepadDevice::ButtonState* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Down_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Down; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Down_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Down = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Intercepted_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_Intercepted; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Intercepted_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_Intercepted = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_L2btn_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->L2btn; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_L2btn_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->L2btn = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_L3_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->L3; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_L3_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->L3 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_LB_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->LB; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_LB_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->LB = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Left_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Left; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Left_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Left = value; }
+SF_EXPORT RE::BSPCOrbisGamepadDevice::ButtonState* SF_BSPCOrbisGamepadDevice__ButtonState_New() { return SF_NewOnGameHeap<RE::BSPCOrbisGamepadDevice::ButtonState>(); }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_PSbtn_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->PSbtn; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_PSbtn_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->PSbtn = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_R2btn_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->R2btn; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_R2btn_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->R2btn = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_R3_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->R3; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_R3_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->R3 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_RB_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->RB; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_RB_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->RB = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Right_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Right; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Right_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Right = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Share_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Share; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Share_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Share = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_SquareX_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Square_X; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_SquareX_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Square_X = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Start_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Start; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Start_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Start = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Touchpad_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Touchpad; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Touchpad_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Touchpad = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_TriangleY_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Triangle_Y; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_TriangleY_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Triangle_Y = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused1000000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused1000000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused1000000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused1000000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused10000000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused10000000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused10000000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused10000000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused20000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused20000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused20000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused20000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused200000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused200000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused200000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused200000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused2000000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused2000000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused2000000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused2000000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused20000000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused20000000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused20000000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused20000000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused40000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused40000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused40000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused40000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused400000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused400000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused400000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused400000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused4000000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused4000000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused4000000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused4000000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused40000000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused40000000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused40000000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused40000000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused80000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused80000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused80000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused80000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused800000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused800000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused800000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused800000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Unused8000000_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->_unused8000000; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Unused8000000_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->_unused8000000 = value; }
+SF_EXPORT bool SF_BSPCOrbisGamepadDevice__ButtonState_Up_Get(RE::BSPCOrbisGamepadDevice::ButtonState* self) { return self->Up; }
+SF_EXPORT void SF_BSPCOrbisGamepadDevice__ButtonState_Up_Set(RE::BSPCOrbisGamepadDevice::ButtonState* self, bool value) { self->Up = value; }
 SF_EXPORT RE::BSPCOrbisGamepadDevice::Vector3* SF_BSPCOrbisGamepadDevice__GamepadData_Acceleration_Get(RE::BSPCOrbisGamepadDevice::GamepadData* self) { return &self->acceleration; }
 SF_EXPORT RE::BSPCOrbisGamepadDevice::Vector3* SF_BSPCOrbisGamepadDevice__GamepadData_AngularVelocity_Get(RE::BSPCOrbisGamepadDevice::GamepadData* self) { return &self->angularVelocity; }
 SF_EXPORT unsigned int SF_BSPCOrbisGamepadDevice__GamepadData_ButtonState_Get(RE::BSPCOrbisGamepadDevice::GamepadData* self) { return self->buttonState; }
@@ -5650,6 +5743,7 @@ SF_EXPORT std::int32_t SF_BSScript__IFunction_GetParam(RE::BSScript::IFunction* 
     return total;
 }
 SF_EXPORT unsigned int SF_BSScript__IFunction_GetParamCount(RE::BSScript::IFunction* self) { return self->GetParamCount(); }
+SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__IFunction_GetReturnType(RE::BSScript::IFunction* self) { return SF_CopyToGameHeap([&] { return self->GetReturnType(); }); }
 SF_EXPORT const char* SF_BSScript__IFunction_GetSourceFilename(RE::BSScript::IFunction* self) { return self->GetSourceFilename().c_str(); }
 SF_EXPORT unsigned int SF_BSScript__IFunction_GetStackFrameSize(RE::BSScript::IFunction* self) { return self->GetStackFrameSize(); }
 SF_EXPORT const char* SF_BSScript__IFunction_GetStateName(RE::BSScript::IFunction* self) { return self->GetStateName().c_str(); }
@@ -5719,13 +5813,18 @@ SF_EXPORT void SF_BSScript__IVMObjectBindInterface_UnbindObject(RE::BSScript::IV
 SF_EXPORT void SF_BSScript__IVMSaveLoadInterface_CleanupSave(RE::BSScript::IVMSaveLoadInterface* self) { self->CleanupSave(); }
 SF_EXPORT bool SF_BSScript__IVMSaveLoadInterface_CreateEmptyTasklet(RE::BSScript::IVMSaveLoadInterface* self, RE::BSScript::Stack* a0, RE::BSScript::Internal::CodeTasklet** a1) { return self->CreateEmptyTasklet(a0, a1); }
 SF_EXPORT void SF_BSScript__IVMSaveLoadInterface_DropAllRunningData(RE::BSScript::IVMSaveLoadInterface* self) { self->DropAllRunningData(); }
+SF_EXPORT RE::BSScript::ReadableStringTable* SF_BSScript__IVMSaveLoadInterface_GetReadableStringTable(RE::BSScript::IVMSaveLoadInterface* self) { return SF_CopyToGameHeap([&] { return self->GetReadableStringTable(); }); }
 SF_EXPORT std::int32_t SF_BSScript__IVMSaveLoadInterface_GetReadableTypeTable(RE::BSScript::IVMSaveLoadInterface* self, SF_Entry_string_BSScript_ObjectTypeInfo* buffer, std::int32_t capacity) { return SF_CopyEntries(self->GetReadableTypeTable(), buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.c_str(), entry.second.get() }; }); }
 SF_EXPORT std::byte SF_BSScript__IVMSaveLoadInterface_GetSaveGameVersion(RE::BSScript::IVMSaveLoadInterface* self) { return self->GetSaveGameVersion(); }
 SF_EXPORT bool SF_BSScript__IVMSaveLoadInterface_GetStackByID(RE::BSScript::IVMSaveLoadInterface* self, unsigned int a0, RE::BSScript::Stack** a1) { return self->GetStackByID(a0, a1); }
+SF_EXPORT RE::BSScript::WritableStringTable* SF_BSScript__IVMSaveLoadInterface_GetWritableStringTable(RE::BSScript::IVMSaveLoadInterface* self) { return SF_CopyToGameHeap([&] { return self->GetWritableStringTable(); }); }
 SF_EXPORT std::int32_t SF_BSScript__IVMSaveLoadInterface_GetWritableTypeTable(RE::BSScript::IVMSaveLoadInterface* self, SF_Entry_string_BSScript_ObjectTypeInfo* buffer, std::int32_t capacity) { return SF_CopyEntries(self->GetWritableTypeTable(), buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.c_str(), entry.second.get() }; }); }
 SF_EXPORT void SF_BSScript__IVMSaveLoadInterface_LoadGame(RE::BSScript::IVMSaveLoadInterface* self, RE::LoadStorageWrapper* a0, RE::SkyrimScript::SaveFileHandleReaderWriter* a1) { self->LoadGame(a0, a1); }
 SF_EXPORT void SF_BSScript__IVMSaveLoadInterface_MarkSaveInvalid(RE::BSScript::IVMSaveLoadInterface* self, RE::BSStorage* a0) { self->MarkSaveInvalid(a0); }
 SF_EXPORT void SF_BSScript__IVMSaveLoadInterface_SaveGame(RE::BSScript::IVMSaveLoadInterface* self, RE::SaveStorageWrapper* a0, RE::SkyrimScript::SaveFileHandleReaderWriter* a1, bool a2) { self->SaveGame(a0, a1, a2); }
+SF_EXPORT RE::BSScript::IVirtualMachine::Awaitable* SF_BSScript__IVirtualMachine_ADispatchMethodCall(RE::BSScript::IVirtualMachine* self, RE::BSScript::Object* a0, const char* a1, RE::BSScript::IFunctionArguments* a2) { RE::BSTSmartPointer<RE::BSScript::Object> local0; if (a0) { local0 = RE::BSTSmartPointer<RE::BSScript::Object>(a0); } return SF_CopyToGameHeap([&] { return self->ADispatchMethodCall(local0, RE::BSFixedString(a1), a2); }); }
+SF_EXPORT RE::BSScript::IVirtualMachine::Awaitable* SF_BSScript__IVirtualMachine_ADispatchMethodCall_2(RE::BSScript::IVirtualMachine* self, unsigned long long a0, const char* a1, const char* a2, RE::BSScript::IFunctionArguments* a3) { return SF_CopyToGameHeap([&] { return self->ADispatchMethodCall(a0, RE::BSFixedString(a1), RE::BSFixedString(a2), a3); }); }
+SF_EXPORT RE::BSScript::IVirtualMachine::Awaitable* SF_BSScript__IVirtualMachine_ADispatchStaticCall(RE::BSScript::IVirtualMachine* self, const char* a0, const char* a1, RE::BSScript::IFunctionArguments* a2) { return SF_CopyToGameHeap([&] { return self->ADispatchStaticCall(RE::BSFixedString(a0), RE::BSFixedString(a1), a2); }); }
 SF_EXPORT bool SF_BSScript__IVirtualMachine_BindNativeMethod(RE::BSScript::IVirtualMachine* self, RE::BSScript::IFunction* a0) { return self->BindNativeMethod(a0); }
 SF_EXPORT void SF_BSScript__IVirtualMachine_CalculateFullReloadList(RE::BSScript::IVirtualMachine* self) { self->CalculateFullReloadList(); }
 SF_EXPORT bool SF_BSScript__IVirtualMachine_CastObject(RE::BSScript::IVirtualMachine* self, RE::BSScript::Object* a0, RE::BSScript::ObjectTypeInfo* a1, RE::BSScript::Object** a2) { RE::BSTSmartPointer<RE::BSScript::Object> local0; if (a0) { local0 = RE::BSTSmartPointer<RE::BSScript::Object>(a0); } RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> local1; if (a1) { local1 = RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo>(a1); } RE::BSTSmartPointer<RE::BSScript::Object> local2; auto returnValue = self->CastObject(local0, local1, local2); *a2 = local2.get(); return returnValue; }
@@ -5778,6 +5877,12 @@ SF_EXPORT void SF_BSScript__IVirtualMachine_TraceStack(RE::BSScript::IVirtualMac
 SF_EXPORT bool SF_BSScript__IVirtualMachine_TypeIsValid(RE::BSScript::IVirtualMachine* self, const char* a0) { return self->TypeIsValid(RE::BSFixedString(a0)); }
 SF_EXPORT void SF_BSScript__IVirtualMachine_Update(RE::BSScript::IVirtualMachine* self, float a0) { self->Update(a0); }
 SF_EXPORT void SF_BSScript__IVirtualMachine_UpdateTasklets(RE::BSScript::IVirtualMachine* self, float a0) { self->UpdateTasklets(a0); }
+SF_EXPORT bool SF_BSScript__IVirtualMachine__Awaitable_await_ready(RE::BSScript::IVirtualMachine::Awaitable* self) { return self->await_ready(); }
+SF_EXPORT RE::BSScript::Variable* SF_BSScript__IVirtualMachine__Awaitable_await_resume(RE::BSScript::IVirtualMachine::Awaitable* self) { return SF_CopyToGameHeap([&] { return self->await_resume(); }); }
+SF_EXPORT RE::BSScript::IStackCallbackFunctor* SF_BSScript__IVirtualMachine__Awaitable_Callback_Get(RE::BSScript::IVirtualMachine::Awaitable* self) { return self->callback.get(); }
+SF_EXPORT void SF_BSScript__IVirtualMachine__Awaitable_Delete(RE::BSScript::IVirtualMachine::Awaitable* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::BSScript::IVirtualMachine::Awaitable* SF_BSScript__IVirtualMachine__Awaitable_New() { return SF_NewOnGameHeap<RE::BSScript::IVirtualMachine::Awaitable>(); }
+SF_EXPORT void SF_BSScript__IVirtualMachine__Awaitable_SetPending(RE::BSScript::IVirtualMachine::Awaitable* self, bool a0) { self->SetPending(a0); }
 SF_EXPORT void SF_BSScript__Internal__AttachedScript_Delete(RE::BSScript::Internal::AttachedScript* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BSScript::Internal::AttachedScript* SF_BSScript__Internal__AttachedScript_New() { return SF_NewOnGameHeap<RE::BSScript::Internal::AttachedScript>(); }
 SF_EXPORT RE::BSScript::ErrorLogger* SF_BSScript__Internal__CodeTasklet_ErrorLogger_Get(RE::BSScript::Internal::CodeTasklet* self) { return self->errorLogger; }
@@ -5902,9 +6007,11 @@ SF_EXPORT unsigned int SF_BSScript__Internal__VirtualMachine_FrozenStacksCount_G
 SF_EXPORT RE::BSSpinLock* SF_BSScript__Internal__VirtualMachine_FrozenStacksLock_Get(RE::BSScript::Internal::VirtualMachine* self) { return &self->frozenStacksLock; }
 SF_EXPORT RE::BSSpinLock* SF_BSScript__Internal__VirtualMachine_FuncQueueLock_Get(RE::BSScript::Internal::VirtualMachine* self) { return &self->funcQueueLock; }
 SF_EXPORT unsigned long long SF_BSScript__Internal__VirtualMachine_GetBoundHandle(RE::BSScript::Internal::VirtualMachine* self, RE::BSScript::Object* a0) { RE::BSTSmartPointer<RE::BSScript::Object> local0; if (a0) { local0 = RE::BSTSmartPointer<RE::BSScript::Object>(a0); } return self->GetBoundHandle(local0); }
+SF_EXPORT RE::BSScript::ReadableStringTable* SF_BSScript__Internal__VirtualMachine_GetReadableStringTable(RE::BSScript::Internal::VirtualMachine* self) { return SF_CopyToGameHeap([&] { return self->GetReadableStringTable(); }); }
 SF_EXPORT std::int32_t SF_BSScript__Internal__VirtualMachine_GetReadableTypeTable(RE::BSScript::Internal::VirtualMachine* self, SF_Entry_string_BSScript_ObjectTypeInfo* buffer, std::int32_t capacity) { return SF_CopyEntries(self->GetReadableTypeTable(), buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.c_str(), entry.second.get() }; }); }
 SF_EXPORT std::byte SF_BSScript__Internal__VirtualMachine_GetSaveGameVersion(RE::BSScript::Internal::VirtualMachine* self) { return self->GetSaveGameVersion(); }
 SF_EXPORT bool SF_BSScript__Internal__VirtualMachine_GetStackByID(RE::BSScript::Internal::VirtualMachine* self, unsigned int a0, RE::BSScript::Stack** a1) { return self->GetStackByID(a0, a1); }
+SF_EXPORT RE::BSScript::WritableStringTable* SF_BSScript__Internal__VirtualMachine_GetWritableStringTable(RE::BSScript::Internal::VirtualMachine* self) { return SF_CopyToGameHeap([&] { return self->GetWritableStringTable(); }); }
 SF_EXPORT std::int32_t SF_BSScript__Internal__VirtualMachine_GetWritableTypeTable(RE::BSScript::Internal::VirtualMachine* self, SF_Entry_string_BSScript_ObjectTypeInfo* buffer, std::int32_t capacity) { return SF_CopyEntries(self->GetWritableTypeTable(), buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.c_str(), entry.second.get() }; }); }
 SF_EXPORT void SF_BSScript__Internal__VirtualMachine_HandleCObjectDeletion(RE::BSScript::Internal::VirtualMachine* self, unsigned long long a0) { self->HandleCObjectDeletion(a0); }
 SF_EXPORT void SF_BSScript__Internal__VirtualMachine_HandleLoadedBinding(RE::BSScript::Internal::VirtualMachine* self, RE::BSScript::Object* a0, unsigned long long a1, bool a2) { RE::BSTSmartPointer<RE::BSScript::Object> local0; if (a0) { local0 = RE::BSTSmartPointer<RE::BSScript::Object>(a0); } self->HandleLoadedBinding(local0, a1, a2); }
@@ -6140,9 +6247,11 @@ SF_EXPORT RE::BSScript::IFunction* SF_BSScript__PropertyTypeInfo_SetFunction_Get
 SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__PropertyTypeInfo_Type_Get(RE::BSScript::PropertyTypeInfo* self) { return &self->type; }
 SF_EXPORT unsigned int SF_BSScript__PropertyTypeInfo_UserFlags_Get(RE::BSScript::PropertyTypeInfo* self) { return self->userFlags; }
 SF_EXPORT void SF_BSScript__PropertyTypeInfo_UserFlags_Set(RE::BSScript::PropertyTypeInfo* self, unsigned int value) { self->userFlags = value; }
+SF_EXPORT void SF_BSScript__ReadableStringTable_Delete(RE::BSScript::ReadableStringTable* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT std::int32_t SF_BSScript__ReadableStringTable_Entries(RE::BSScript::ReadableStringTable* self, const RE::BSScript::ReadableStringTable::StringEntry** buffer, std::int32_t capacity) { return SF_CopyEntries(self->entries, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT int SF_BSScript__ReadableStringTable_IndexSize_Get(RE::BSScript::ReadableStringTable* self) { return self->indexSize.underlying(); }
 SF_EXPORT void SF_BSScript__ReadableStringTable_IndexSize_Set(RE::BSScript::ReadableStringTable* self, int value) { self->indexSize = static_cast<decltype(self->indexSize)::enum_type>(value); }
+SF_EXPORT RE::BSScript::ReadableStringTable* SF_BSScript__ReadableStringTable_New() { return SF_NewOnGameHeap<RE::BSScript::ReadableStringTable>(); }
 SF_EXPORT const char* SF_BSScript__ReadableStringTable__StringEntry_ConvertedString_Get(RE::BSScript::ReadableStringTable::StringEntry* self) { return self->convertedString.c_str(); }
 SF_EXPORT void SF_BSScript__ReadableStringTable__StringEntry_ConvertedString_Set(RE::BSScript::ReadableStringTable::StringEntry* self, const char* value) { self->convertedString = value != nullptr ? value : ""; }
 SF_EXPORT void SF_BSScript__ReadableStringTable__StringEntry_Delete(RE::BSScript::ReadableStringTable::StringEntry* self) { SF_DeleteOnGameHeap(self); }
@@ -6328,6 +6437,7 @@ SF_EXPORT const char* SF_BSScript__Variable_GetString(RE::BSScript::Variable* se
     return view.data();
 }
 SF_EXPORT unsigned int SF_BSScript__Variable_GetUInt(RE::BSScript::Variable* self) { return self->GetUInt(); }
+SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__Variable_GetType(RE::BSScript::Variable* self) { return SF_CopyToGameHeap([&] { return self->GetType(); }); }
 SF_EXPORT bool SF_BSScript__Variable_IsArray(RE::BSScript::Variable* self) { return self->IsArray(); }
 SF_EXPORT bool SF_BSScript__Variable_IsBool(RE::BSScript::Variable* self) { return self->IsBool(); }
 SF_EXPORT bool SF_BSScript__Variable_IsFloat(RE::BSScript::Variable* self) { return self->IsFloat(); }
@@ -6361,8 +6471,10 @@ SF_EXPORT RE::ScrapHeap* SF_BSScript__WritableStringArray_Heap_Get(RE::BSScript:
 SF_EXPORT void SF_BSScript__WritableStringArray_Heap_Set(RE::BSScript::WritableStringArray* self, RE::ScrapHeap* value) { self->heap = value; }
 SF_EXPORT RE::BSScript::WritableStringArray* SF_BSScript__WritableStringArray_New() { return SF_NewOnGameHeap<RE::BSScript::WritableStringArray>(); }
 SF_EXPORT const char* SF_BSScript__WritableStringArray_Sentinel_Get(RE::BSScript::WritableStringArray* self) { return [](auto* text) { return text != nullptr ? text->c_str() : nullptr; }(self->_sentinel); }
+SF_EXPORT void SF_BSScript__WritableStringTable_Delete(RE::BSScript::WritableStringTable* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT int SF_BSScript__WritableStringTable_IndexSize_Get(RE::BSScript::WritableStringTable* self) { return self->indexSize.underlying(); }
 SF_EXPORT void SF_BSScript__WritableStringTable_IndexSize_Set(RE::BSScript::WritableStringTable* self, int value) { self->indexSize = static_cast<decltype(self->indexSize)::enum_type>(value); }
+SF_EXPORT RE::BSScript::WritableStringTable* SF_BSScript__WritableStringTable_New() { return SF_NewOnGameHeap<RE::BSScript::WritableStringTable>(); }
 SF_EXPORT std::int32_t SF_BSScript__WritableStringTable_ReferenceMap(RE::BSScript::WritableStringTable* self, SF_Entry_string_uint* buffer, std::int32_t capacity) { return SF_CopyEntries(self->referenceMap, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.c_str(), entry.second }; }); }
 SF_EXPORT RE::BSScript::WritableStringArray* SF_BSScript__WritableStringTable_StringArray_Get(RE::BSScript::WritableStringTable* self) { return self->stringArray; }
 SF_EXPORT void SF_BSScript__WritableStringTable_StringArray_Set(RE::BSScript::WritableStringTable* self, RE::BSScript::WritableStringArray* value) { self->stringArray = value; }
@@ -7295,6 +7407,38 @@ SF_EXPORT RE::NiPlane* SF_BSWaterShaderProperty_Plane_Get(RE::BSWaterShaderPrope
 SF_EXPORT RE::BSShaderProperty::RenderPassArray* SF_BSWaterShaderProperty_SimpleRenderPassList_Get(RE::BSWaterShaderProperty* self) { return &self->simpleRenderPassList; }
 SF_EXPORT unsigned int SF_BSWaterShaderProperty_WaterFlags_Get(RE::BSWaterShaderProperty* self) { return self->waterFlags.underlying(); }
 SF_EXPORT void SF_BSWaterShaderProperty_WaterFlags_Set(RE::BSWaterShaderProperty* self, unsigned int value) { self->waterFlags = static_cast<decltype(self->waterFlags)::enum_type>(value); }
+SF_EXPORT RE::BSWin32GamepadDevice::ButtonState* SF_BSWin32GamepadDevice_GetCurrentButtonState(RE::BSWin32GamepadDevice* self) { return SF_CopyToGameHeap([&] { return self->GetCurrentButtonState(); }); }
+SF_EXPORT RE::BSWin32GamepadDevice::ButtonState* SF_BSWin32GamepadDevice_GetPreviousButtonState(RE::BSWin32GamepadDevice* self) { return SF_CopyToGameHeap([&] { return self->GetPreviousButtonState(); }); }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_A_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->a; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_A_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->a = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_B_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->b; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_B_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->b = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_Back_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->back; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_Back_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->back = value; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_Delete(RE::BSWin32GamepadDevice::ButtonState* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_Down_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->down; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_Down_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->down = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_Left_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->left; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_Left_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->left = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_LeftShoulder_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->leftShoulder; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_LeftShoulder_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->leftShoulder = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_LeftThumb_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->leftThumb; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_LeftThumb_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->leftThumb = value; }
+SF_EXPORT RE::BSWin32GamepadDevice::ButtonState* SF_BSWin32GamepadDevice__ButtonState_New() { return SF_NewOnGameHeap<RE::BSWin32GamepadDevice::ButtonState>(); }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_Right_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->right; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_Right_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->right = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_RightShoulder_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->rightShoulder; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_RightShoulder_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->rightShoulder = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_RightThumb_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->rightThumb; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_RightThumb_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->rightThumb = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_Start_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->start; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_Start_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->start = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_Up_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->up; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_Up_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->up = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_X_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->x; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_X_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->x = value; }
+SF_EXPORT bool SF_BSWin32GamepadDevice__ButtonState_Y_Get(RE::BSWin32GamepadDevice::ButtonState* self) { return self->y; }
+SF_EXPORT void SF_BSWin32GamepadDevice__ButtonState_Y_Set(RE::BSWin32GamepadDevice::ButtonState* self, bool value) { self->y = value; }
 SF_EXPORT float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLT_Get(RE::BSWin32GamepadDevice::RUNTIME_DATA* self) { return self->currentLT; }
 SF_EXPORT void SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLT_Set(RE::BSWin32GamepadDevice::RUNTIME_DATA* self, float value) { self->currentLT = value; }
 SF_EXPORT float SF_BSWin32GamepadDevice__RUNTIME_DATA_CurrentLX_Get(RE::BSWin32GamepadDevice::RUNTIME_DATA* self) { return self->currentLX; }
@@ -9046,6 +9190,7 @@ SF_EXPORT void SF_DetectionState_Level_Set(RE::DetectionState* self, int value) 
 SF_EXPORT bool SF_DeviceConnectEvent_Connected_Get(RE::DeviceConnectEvent* self) { return self->connected; }
 SF_EXPORT void SF_DeviceConnectEvent_Connected_Set(RE::DeviceConnectEvent* self, bool value) { self->connected = value; }
 SF_EXPORT void SF_DeviceConnectEvent_Init(RE::DeviceConnectEvent* self, RE::INPUT_DEVICES::INPUT_DEVICE a0, bool a1) { self->Init(a0, a1); }
+SF_EXPORT void SF_DialogueItem_Delete(RE::DialogueItem* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::ExtraSayToTopicInfo* SF_DialogueItem_ExtraData_Get(RE::DialogueItem* self) { return self->extraData; }
 SF_EXPORT void SF_DialogueItem_ExtraData_Set(RE::DialogueItem* self, RE::ExtraSayToTopicInfo* value) { self->extraData = value; }
 SF_EXPORT RE::TESTopicInfo* SF_DialogueItem_Info_Get(RE::DialogueItem* self) { return self->info; }
@@ -11151,6 +11296,7 @@ SF_EXPORT void SF_GFxRenderConfig_SetStrokerAAWidth(RE::GFxRenderConfig* self, f
 SF_EXPORT float SF_GFxRenderConfig_StrokerAAWidth_Get(RE::GFxRenderConfig* self) { return self->strokerAAWidth; }
 SF_EXPORT void SF_GFxResource_AddRef(RE::GFxResource* self) { self->AddRef(); }
 SF_EXPORT bool SF_GFxResource_AddRef_NotZero(RE::GFxResource* self) { return self->AddRef_NotZero(); }
+SF_EXPORT RE::GFxResourceKey* SF_GFxResource_GetKey(RE::GFxResource* self) { return SF_CopyToGameHeap([&] { return self->GetKey(); }); }
 SF_EXPORT int SF_GFxResource_GetRefCount(RE::GFxResource* self) { return self->GetRefCount(); }
 SF_EXPORT RE::GFxResourceReport* SF_GFxResource_GetResourceReport(RE::GFxResource* self) { return self->GetResourceReport(); }
 SF_EXPORT RE::GFxResource::ResourceType SF_GFxResource_GetResourceType(RE::GFxResource* self) { return self->GetResourceType(); }
@@ -11159,6 +11305,18 @@ SF_EXPORT RE::GFxResource::ResourceUse SF_GFxResource_GetResourceUse(RE::GFxReso
 SF_EXPORT unsigned int SF_GFxResource_MakeTypeCode(RE::GFxResource::ResourceType a0, RE::GFxResource::ResourceUse a1) { return RE::GFxResource::MakeTypeCode(a0, a1); }
 SF_EXPORT void SF_GFxResource_Release(RE::GFxResource* self) { self->Release(); }
 SF_EXPORT void SF_GFxResource_SetOwnerResourceLib(RE::GFxResource* self, RE::GFxResourceLibBase* a0) { self->SetOwnerResourceLib(a0); }
+SF_EXPORT void SF_GFxResourceKey_Delete(RE::GFxResourceKey* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT const char* SF_GFxResourceKey_GetFileURL(RE::GFxResourceKey* self) { return self->GetFileURL(); }
+SF_EXPORT void* SF_GFxResourceKey_GetKeyData(RE::GFxResourceKey* self) { return self->GetKeyData(); }
+SF_EXPORT RE::GFxResourceKey::KeyInterface* SF_GFxResourceKey_GetKeyInterface(RE::GFxResourceKey* self) { return self->GetKeyInterface(); }
+SF_EXPORT RE::GFxResourceKey::KeyType SF_GFxResourceKey_GetKeyType(RE::GFxResourceKey* self) { return self->GetKeyType(); }
+SF_EXPORT RE::GFxResourceKey* SF_GFxResourceKey_New() { return SF_NewOnGameHeap<RE::GFxResourceKey>(); }
+SF_EXPORT void SF_GFxResourceKey__KeyInterface_AddRef(RE::GFxResourceKey::KeyInterface* self, void* a0) { self->AddRef(a0); }
+SF_EXPORT const char* SF_GFxResourceKey__KeyInterface_GetFileURL(RE::GFxResourceKey::KeyInterface* self, void* a0) { return self->GetFileURL(a0); }
+SF_EXPORT unsigned long long SF_GFxResourceKey__KeyInterface_GetHashCode(RE::GFxResourceKey::KeyInterface* self, void* a0) { return self->GetHashCode(a0); }
+SF_EXPORT RE::GFxResourceKey::KeyType SF_GFxResourceKey__KeyInterface_GetKeyType(RE::GFxResourceKey::KeyInterface* self, void* a0) { return self->GetKeyType(a0); }
+SF_EXPORT bool SF_GFxResourceKey__KeyInterface_KeyEquals(RE::GFxResourceKey::KeyInterface* self, void* a0, const RE::GFxResourceKey& a1) { return self->KeyEquals(a0, a1); }
+SF_EXPORT void SF_GFxResourceKey__KeyInterface_Release(RE::GFxResourceKey::KeyInterface* self, void* a0) { self->Release(a0); }
 SF_EXPORT bool SF_GFxResourceLib_DebugFlag_Get(RE::GFxResourceLib* self) { return self->debugFlag; }
 SF_EXPORT void SF_GFxResourceLib_DebugFlag_Set(RE::GFxResourceLib* self, bool value) { self->debugFlag = value; }
 SF_EXPORT RE::GFxResourceWeakLib* SF_GFxResourceLib_WeakLib_Get(RE::GFxResourceLib* self) { return self->weakLib; }
@@ -11167,6 +11325,7 @@ SF_EXPORT void SF_GFxResourceLibBase_PinResource(RE::GFxResourceLibBase* self, R
 SF_EXPORT void SF_GFxResourceLibBase_RemoveResourceOnRelease(RE::GFxResourceLibBase* self, RE::GFxResource* a0) { self->RemoveResourceOnRelease(a0); }
 SF_EXPORT void SF_GFxResourceLibBase_UnpinResource(RE::GFxResourceLibBase* self, RE::GFxResource* a0) { self->UnpinResource(a0); }
 SF_EXPORT RE::GMemoryHeap* SF_GFxResourceReport_GetResourceHeap(RE::GFxResourceReport* self) { return self->GetResourceHeap(); }
+SF_EXPORT RE::GString* SF_GFxResourceReport_GetResourceName(RE::GFxResourceReport* self) { return SF_CopyToGameHeap([&] { return self->GetResourceName(); }); }
 SF_EXPORT void SF_GFxResourceReport_GetStats(RE::GFxResourceReport* self, RE::GStatBag* a0, bool a1) { self->GetStats(a0, a1); }
 SF_EXPORT RE::GMemoryHeap* SF_GFxResourceWeakLib_ImageHeap_Get(RE::GFxResourceWeakLib* self) { return self->imageHeap.get(); }
 SF_EXPORT RE::GLock* SF_GFxResourceWeakLib_ResourceLock_Get(RE::GFxResourceWeakLib* self) { return &self->resourceLock; }
@@ -11222,6 +11381,7 @@ SF_EXPORT bool SF_GFxValue_ClearElements(RE::GFxValue* self) { return self->Clea
 SF_EXPORT bool SF_GFxValue_CreateEmptyMovieClip(RE::GFxValue* self, RE::GFxValue* a0, const char* a1, int a2) { return self->CreateEmptyMovieClip(a0, a1, a2); }
 SF_EXPORT void SF_GFxValue_Delete(RE::GFxValue* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_GFxValue_DeleteMember(RE::GFxValue* self, const char* a0) { return self->DeleteMember(a0); }
+SF_EXPORT RE::GString* SF_GFxValue_ToString(RE::GFxValue* self) { return SF_CopyToGameHeap([&] { return self->ToString(); }); }
 SF_EXPORT unsigned int SF_GFxValue_GetArraySize(RE::GFxValue* self) { return self->GetArraySize(); }
 SF_EXPORT bool SF_GFxValue_GetBool(RE::GFxValue* self) { return self->GetBool(); }
 SF_EXPORT bool SF_GFxValue_GetCxform(RE::GFxValue* self, RE::GRenderer::Cxform* a0) { return self->GetCxform(a0); }
@@ -11616,6 +11776,18 @@ SF_EXPORT const char* SF_GRenderer__UserData_String_Get(RE::GRenderer::UserData*
 SF_EXPORT void SF_GRendererEventHandler_OnEvent(RE::GRendererEventHandler* self, RE::GRenderer* a0, RE::GRendererEventHandler::EventType a1) { self->OnEvent(a0, a1); }
 SF_EXPORT RE::GRenderer* SF_GRendererEventHandler_Renderer_Get(RE::GRendererEventHandler* self) { return self->renderer; }
 SF_EXPORT void SF_GRendererEventHandler_Renderer_Set(RE::GRendererEventHandler* self, RE::GRenderer* value) { self->renderer = value; }
+SF_EXPORT char SF_GString_back(RE::GString* self) { return self->back(); }
+SF_EXPORT unsigned long long SF_GString_BernsteinHashFunction(const void* a0, unsigned long long a1, unsigned long long a2) { return RE::GString::BernsteinHashFunction(a0, a1, a2); }
+SF_EXPORT unsigned long long SF_GString_BernsteinHashFunctionCIS(const void* a0, unsigned long long a1, unsigned long long a2) { return RE::GString::BernsteinHashFunctionCIS(a0, a1, a2); }
+SF_EXPORT const char* SF_GString_c_str(RE::GString* self) { return self->c_str(); }
+SF_EXPORT void SF_GString_clear(RE::GString* self) { self->clear(); }
+SF_EXPORT const char* SF_GString_data(RE::GString* self) { return self->data(); }
+SF_EXPORT void SF_GString_Delete(RE::GString* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT bool SF_GString_empty(RE::GString* self) { return self->empty(); }
+SF_EXPORT char SF_GString_front(RE::GString* self) { return self->front(); }
+SF_EXPORT unsigned long long SF_GString_length(RE::GString* self) { return self->length(); }
+SF_EXPORT RE::GString* SF_GString_New() { return SF_NewOnGameHeap<RE::GString>(); }
+SF_EXPORT unsigned long long SF_GString_size(RE::GString* self) { return self->size(); }
 SF_EXPORT bool SF_GSysAllocBase_InitHeapEngine(RE::GSysAllocBase* self, const void* a0) { return self->InitHeapEngine(a0); }
 SF_EXPORT void SF_GSysAllocBase_ShutdownHeapEngine(RE::GSysAllocBase* self) { self->ShutdownHeapEngine(); }
 SF_EXPORT void* SF_GSysAllocPaged_Alloc(RE::GSysAllocPaged* self, unsigned long long a0, unsigned long long a1) { return self->Alloc(a0, a1); }
@@ -13410,6 +13582,7 @@ SF_EXPORT RE::JumpHandler::VR_RUNTIME_DATA* SF_JumpHandler_GetVRRuntimeData(RE::
 SF_EXPORT const char* SF_KinectEvent_Heard_Get(RE::KinectEvent* self) { return self->heard.c_str(); }
 SF_EXPORT void SF_KinectEvent_Heard_Set(RE::KinectEvent* self, const char* value) { self->heard = value != nullptr ? value : ""; }
 SF_EXPORT void SF_KinectEvent_Init(RE::KinectEvent* self, const char* a0, const char* a1) { self->Init(RE::BSFixedString(a0), RE::BSFixedString(a1)); }
+SF_EXPORT RE::GFxValue* SF_KinectMenu_GetRoot(RE::KinectMenu* self) { return SF_CopyToGameHeap([&] { return self->GetRoot(); }); }
 SF_EXPORT unsigned short SF_LEVELED_OBJECT_Count_Get(RE::LEVELED_OBJECT* self) { return self->count; }
 SF_EXPORT void SF_LEVELED_OBJECT_Count_Set(RE::LEVELED_OBJECT* self, unsigned short value) { self->count = value; }
 SF_EXPORT void SF_LEVELED_OBJECT_Delete(RE::LEVELED_OBJECT* self) { SF_DeleteOnGameHeap(self); }
@@ -13726,6 +13899,7 @@ SF_EXPORT RE::EffectSetting* SF_MagicItem_AvEffectSetting_Get(RE::MagicItem* sel
 SF_EXPORT void SF_MagicItem_AvEffectSetting_Set(RE::MagicItem* self, RE::EffectSetting* value) { self->avEffectSetting = value; }
 SF_EXPORT float SF_MagicItem_CalculateMagickaCost(RE::MagicItem* self, RE::Actor* a0) { return self->CalculateMagickaCost(a0); }
 SF_EXPORT float SF_MagicItem_CalculateTotalGoldValue(RE::MagicItem* self, RE::Actor* a0) { return self->CalculateTotalGoldValue(a0); }
+SF_EXPORT RE::MagicItemDataCollector* SF_MagicItem_CollectData(RE::MagicItem* self) { return SF_CopyToGameHeap([&] { return self->CollectData(); }); }
 SF_EXPORT void SF_MagicItem_CopyMagicItemData(RE::MagicItem* self, RE::MagicItem* a0) { self->CopyMagicItemData(a0); }
 SF_EXPORT std::int32_t SF_MagicItem_Effects(RE::MagicItem* self, RE::Effect ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->effects, buffer, capacity); }
 SF_EXPORT void SF_MagicItem_Effects_Clear(RE::MagicItem* self) { self->effects.clear(); }
@@ -13805,6 +13979,7 @@ SF_EXPORT unsigned int SF_MagicItemData_GetFilterFlag(RE::MagicItemData* self) {
 SF_EXPORT const char* SF_MagicItemData_GetName(RE::MagicItemData* self) { return self->GetName(); }
 SF_EXPORT RE::Effect* SF_MagicItemDataCollector_CostliestEffect_Get(RE::MagicItemDataCollector* self) { return self->costliestEffect; }
 SF_EXPORT void SF_MagicItemDataCollector_CostliestEffect_Set(RE::MagicItemDataCollector* self, RE::Effect* value) { self->costliestEffect = value; }
+SF_EXPORT void SF_MagicItemDataCollector_Delete(RE::MagicItemDataCollector* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned int SF_MagicItemDataCollector_Flags_Get(RE::MagicItemDataCollector* self) { return self->flags.underlying(); }
 SF_EXPORT void SF_MagicItemDataCollector_Flags_Set(RE::MagicItemDataCollector* self, unsigned int value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
 SF_EXPORT float SF_MagicItemDataCollector_HighestArea_Get(RE::MagicItemDataCollector* self) { return self->highestArea; }
@@ -15188,6 +15363,7 @@ SF_EXPORT void SF_NiMatrix3_SetEulerAnglesXYZ(RE::NiMatrix3* self, RE::NiPoint3 
 SF_EXPORT void SF_NiMatrix3_SetEulerAnglesXYZ_2(RE::NiMatrix3* self, float a0, float a1, float a2) { self->SetEulerAnglesXYZ(a0, a1, a2); }
 SF_EXPORT bool SF_NiMatrix3_ToEulerAnglesXYZ(RE::NiMatrix3* self, RE::NiPoint3* a0) { return self->ToEulerAnglesXYZ(*a0); }
 SF_EXPORT bool SF_NiMatrix3_ToEulerAnglesXYZ_2(RE::NiMatrix3* self, float* a0, float* a1, float* a2) { return self->ToEulerAnglesXYZ(*a0, *a1, *a2); }
+SF_EXPORT RE::NiMatrix3* SF_NiMatrix3_Transpose(RE::NiMatrix3* self) { return SF_CopyToGameHeap([&] { return self->Transpose(); }); }
 SF_EXPORT void* SF_NiMemManager_Allocate(RE::NiMemManager* self, unsigned long long a0, unsigned long long a1, RE::NiMemEventType a2, bool a3, const char* a4, int a5, const char* a6) { return self->Allocate(a0, a1, a2, a3, a4, a5, a6); }
 SF_EXPORT RE::NiAllocator* SF_NiMemManager_Allocator_Get(RE::NiMemManager* self) { return self->allocator; }
 SF_EXPORT void SF_NiMemManager_Allocator_Set(RE::NiMemManager* self, RE::NiAllocator* value) { self->allocator = value; }
@@ -15407,7 +15583,8 @@ SF_EXPORT void SF_NiQuaternion_Neg(RE::NiQuaternion* self) { self->Neg(); }
 SF_EXPORT RE::NiQuaternion* SF_NiQuaternion_New() { return SF_NewOnGameHeap<RE::NiQuaternion>(); }
 SF_EXPORT void SF_NiQuaternion_SetEulerAnglesXYZ(RE::NiQuaternion* self, float a0, float a1, float a2) { self->SetEulerAnglesXYZ(a0, a1, a2); }
 SF_EXPORT void SF_NiQuaternion_SetRotation(RE::NiQuaternion* self, const RE::NiMatrix3& a0) { self->SetRotation(a0); }
-SF_EXPORT void SF_NiQuaternion_ToRotation(RE::NiQuaternion* self, RE::NiMatrix3& a0) { self->ToRotation(a0); }
+SF_EXPORT RE::NiMatrix3* SF_NiQuaternion_ToRotation(RE::NiQuaternion* self) { return SF_CopyToGameHeap([&] { return self->ToRotation(); }); }
+SF_EXPORT void SF_NiQuaternion_ToRotation_2(RE::NiQuaternion* self, RE::NiMatrix3& a0) { self->ToRotation(a0); }
 SF_EXPORT float SF_NiQuaternion_W_Get(RE::NiQuaternion* self) { return self->w; }
 SF_EXPORT void SF_NiQuaternion_W_Set(RE::NiQuaternion* self, float value) { self->w = value; }
 SF_EXPORT float SF_NiQuaternion_X_Get(RE::NiQuaternion* self) { return self->x; }
@@ -15643,6 +15820,7 @@ SF_EXPORT float SF_NiTimeController_WeightedLastTime_Get(RE::NiTimeController* s
 SF_EXPORT void SF_NiTimeController_WeightedLastTime_Set(RE::NiTimeController* self, float value) { self->weightedLastTime = value; }
 SF_EXPORT void SF_NiTransform_Delete(RE::NiTransform* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT float SF_NiTransform_GetHeadingAngle(RE::NiTransform* self, RE::NiPoint3 a0, bool a1) { return self->GetHeadingAngle(a0, a1); }
+SF_EXPORT RE::NiTransform* SF_NiTransform_Invert(RE::NiTransform* self) { return SF_CopyToGameHeap([&] { return self->Invert(); }); }
 SF_EXPORT RE::NiTransform* SF_NiTransform_New() { return SF_NewOnGameHeap<RE::NiTransform>(); }
 SF_EXPORT RE::NiMatrix3* SF_NiTransform_Rotate_Get(RE::NiTransform* self) { return &self->rotate; }
 SF_EXPORT float SF_NiTransform_Scale_Get(RE::NiTransform* self) { return self->scale; }
@@ -19993,6 +20171,7 @@ SF_EXPORT RE::TESActorBase* SF_TESObjectREFR_GetTemplateActorBase(RE::TESObjectR
 SF_EXPORT void SF_TESObjectREFR_GetTransform(RE::TESObjectREFR* self, RE::NiTransform& a0) { self->GetTransform(a0); }
 SF_EXPORT float SF_TESObjectREFR_GetWaterHeight(RE::TESObjectREFR* self) { return self->GetWaterHeight(); }
 SF_EXPORT float SF_TESObjectREFR_GetWeightInContainer(RE::TESObjectREFR* self) { return self->GetWeightInContainer(); }
+SF_EXPORT RE::BGSWorldLocation* SF_TESObjectREFR_GetWorldLocation(RE::TESObjectREFR* self) { return SF_CopyToGameHeap([&] { return self->GetWorldLocation(); }); }
 SF_EXPORT RE::TESWorldSpace* SF_TESObjectREFR_GetWorldspace(RE::TESObjectREFR* self) { return self->GetWorldspace(); }
 SF_EXPORT bool SF_TESObjectREFR_HasCollision(RE::TESObjectREFR* self) { return self->HasCollision(); }
 SF_EXPORT bool SF_TESObjectREFR_HasContainer(RE::TESObjectREFR* self) { return self->HasContainer(); }
@@ -20674,6 +20853,7 @@ SF_EXPORT void SF_TESTopicInfo_FavorLevel_Set(RE::TESTopicInfo* self, unsigned c
 SF_EXPORT unsigned int SF_TESTopicInfo_FileOffset_Get(RE::TESTopicInfo* self) { return self->fileOffset; }
 SF_EXPORT void SF_TESTopicInfo_FileOffset_Set(RE::TESTopicInfo* self, unsigned int value) { self->fileOffset = value; }
 SF_EXPORT RE::TESTopicInfo::AE1799_RUNTIME_DATA* SF_TESTopicInfo_GetAe1799RuntimeData(RE::TESTopicInfo* self) { return self->GetAe1799RuntimeData(); }
+SF_EXPORT RE::DialogueItem* SF_TESTopicInfo_GetDialogueData(RE::TESTopicInfo* self, RE::TESObjectREFR* a0) { return SF_CopyToGameHeap([&] { return self->GetDialogueData(a0); }); }
 SF_EXPORT RE::TESTopicInfo::TESResponseList* SF_TESTopicInfo_GetResponseList(RE::TESTopicInfo* self, RE::TESTopicInfo::TESResponseList* a0) { return self->GetResponseList(a0); }
 SF_EXPORT unsigned short SF_TESTopicInfo_InfoIndex_Get(RE::TESTopicInfo* self) { return self->infoIndex; }
 SF_EXPORT void SF_TESTopicInfo_InfoIndex_Set(RE::TESTopicInfo* self, unsigned short value) { self->infoIndex = value; }
@@ -21214,6 +21394,7 @@ SF_EXPORT RE::Actor* SF_TrainingMenu__RUNTIME_DATA_Trainer_Get(RE::TrainingMenu:
 SF_EXPORT void SF_TrainingMenu__RUNTIME_DATA_Trainer_Set(RE::TrainingMenu::RUNTIME_DATA* self, RE::Actor* value) { self->trainer = value; }
 SF_EXPORT RE::GFxValue* SF_TrainingMenu__RUNTIME_DATA_TrainerSkill_Get(RE::TrainingMenu::RUNTIME_DATA* self) { return &self->trainerSkill; }
 SF_EXPORT RE::GFxValue* SF_TrainingMenu__RUNTIME_DATA_TrainingMenuObj_Get(RE::TrainingMenu::RUNTIME_DATA* self) { return &self->trainingMenuObj; }
+SF_EXPORT RE::GFxValue* SF_TutorialMenu_GetRoot(RE::TutorialMenu* self) { return SF_CopyToGameHeap([&] { return self->GetRoot(); }); }
 SF_EXPORT void SF_TutorialMenu_OpenMenu(RE::BGSMessage* a0) { RE::TutorialMenu::OpenMenu(a0); }
 SF_EXPORT void SF_TutorialMenu_OpenMenu_2(RE::DEFAULT_OBJECTS::DEFAULT_OBJECT a0) { RE::TutorialMenu::OpenMenu(a0); }
 SF_EXPORT void SF_TutorialMenu_OpenMenu_3(RE::DEFAULT_OBJECTS::DEFAULT_OBJECT a0, RE::BGSMessage* a1) { RE::TutorialMenu::OpenMenu(a0, a1); }
@@ -22676,6 +22857,7 @@ SF_EXPORT RE::hkMemoryAllocator* SF_hkLifoAllocator_SlabAllocator_Get(RE::hkLifo
 SF_EXPORT void SF_hkLifoAllocator_SlabAllocator_Set(RE::hkLifoAllocator* self, RE::hkMemoryAllocator* value) { self->SlabAllocator = value; }
 SF_EXPORT const int SF_hkLifoAllocator_SlabSize_Get(RE::hkLifoAllocator* self) { return self->SlabSize; }
 SF_EXPORT RE::hkLocalFrameGroup* SF_hkLocalFrame_GetGroup(RE::hkLocalFrame* self) { return self->GetGroup(); }
+SF_EXPORT RE::hkStringPtr* SF_hkLocalFrame_GetName(RE::hkLocalFrame* self) { return SF_CopyToGameHeap([&] { return self->GetName(); }); }
 SF_EXPORT void SF_hkLocalFrame_GetOrigin(RE::hkLocalFrame* self, RE::hkVector4& a0) { self->GetOrigin(a0); }
 SF_EXPORT RE::hkLocalFrame* SF_hkLocalFrame_GetParentFrame(RE::hkLocalFrame* self) { return self->GetParentFrame(); }
 SF_EXPORT void SF_hkLocalFrame_GetTransform(RE::hkLocalFrame* self, RE::hkTransform& a0) { self->GetTransform(a0); }
@@ -22779,6 +22961,7 @@ SF_EXPORT float SF_hkStepInfo_StartTime_Get(RE::hkStepInfo* self) { return self-
 SF_EXPORT void SF_hkStepInfo_StartTime_Set(RE::hkStepInfo* self, float value) { self->startTime = value; }
 SF_EXPORT const char* SF_hkStringPtr_c_str(RE::hkStringPtr* self) { return self->c_str(); }
 SF_EXPORT const char* SF_hkStringPtr_data(RE::hkStringPtr* self) { return self->data(); }
+SF_EXPORT void SF_hkStringPtr_Delete(RE::hkStringPtr* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_hkStringPtr_empty(RE::hkStringPtr* self) { return self->empty(); }
 SF_EXPORT int SF_hkStringPtr_length(RE::hkStringPtr* self) { return self->length(); }
 SF_EXPORT int SF_hkStringPtr_size(RE::hkStringPtr* self) { return self->size(); }
@@ -22793,6 +22976,7 @@ SF_EXPORT RE::hkRotation* SF_hkTransform_Rotation_Get(RE::hkTransform* self) { r
 SF_EXPORT RE::hkVector4* SF_hkTransform_Translation_Get(RE::hkTransform* self) { return &self->translation; }
 SF_EXPORT unsigned char SF_hkUFloat8_Value_Get(RE::hkUFloat8* self) { return self->value; }
 SF_EXPORT void SF_hkUFloat8_Value_Set(RE::hkUFloat8* self, unsigned char value) { self->value = value; }
+SF_EXPORT RE::hkVector4* SF_hkVector4_Cross(RE::hkVector4* self, const RE::hkVector4& a0) { return SF_CopyToGameHeap([&] { return self->Cross(a0); }); }
 SF_EXPORT void SF_hkVector4_Delete(RE::hkVector4* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT float SF_hkVector4_Dot3(RE::hkVector4* self, const RE::hkVector4& a0) { return self->Dot3(a0); }
 SF_EXPORT float SF_hkVector4_Dot4(RE::hkVector4* self, const RE::hkVector4& a0) { return self->Dot4(a0); }
@@ -22812,6 +22996,16 @@ SF_EXPORT float SF_hkVector4_QuadZ_Get(RE::hkVector4* self) { return self->quad.
 SF_EXPORT void SF_hkVector4_QuadZ_Set(RE::hkVector4* self, float value) { self->quad.m128_f32[2] = value; }
 SF_EXPORT float SF_hkVector4_SqrLength3(RE::hkVector4* self) { return self->SqrLength3(); }
 SF_EXPORT float SF_hkVector4_SqrLength4(RE::hkVector4* self) { return self->SqrLength4(); }
+SF_EXPORT void SF_hkVector4Comparison_Delete(RE::hkVector4Comparison* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT float SF_hkVector4Comparison_MaskW_Get(RE::hkVector4Comparison* self) { return self->mask.m128_f32[3]; }
+SF_EXPORT void SF_hkVector4Comparison_MaskW_Set(RE::hkVector4Comparison* self, float value) { self->mask.m128_f32[3] = value; }
+SF_EXPORT float SF_hkVector4Comparison_MaskX_Get(RE::hkVector4Comparison* self) { return self->mask.m128_f32[0]; }
+SF_EXPORT void SF_hkVector4Comparison_MaskX_Set(RE::hkVector4Comparison* self, float value) { self->mask.m128_f32[0] = value; }
+SF_EXPORT float SF_hkVector4Comparison_MaskY_Get(RE::hkVector4Comparison* self) { return self->mask.m128_f32[1]; }
+SF_EXPORT void SF_hkVector4Comparison_MaskY_Set(RE::hkVector4Comparison* self, float value) { self->mask.m128_f32[1] = value; }
+SF_EXPORT float SF_hkVector4Comparison_MaskZ_Get(RE::hkVector4Comparison* self) { return self->mask.m128_f32[2]; }
+SF_EXPORT void SF_hkVector4Comparison_MaskZ_Set(RE::hkVector4Comparison* self, float value) { self->mask.m128_f32[2] = value; }
+SF_EXPORT RE::hkVector4Comparison* SF_hkVector4Comparison_New() { return SF_NewOnGameHeap<RE::hkVector4Comparison>(); }
 SF_EXPORT void SF_hkaAnimatedReferenceFrame_GetDeltaReferenceFrame(RE::hkaAnimatedReferenceFrame* self, float a0, float a1, int a2, RE::hkQsTransform& a3, float a4, float a5) { self->GetDeltaReferenceFrame(a0, a1, a2, a3, a4, a5); }
 SF_EXPORT float SF_hkaAnimatedReferenceFrame_GetDuration(RE::hkaAnimatedReferenceFrame* self) { return self->GetDuration(); }
 SF_EXPORT void SF_hkaAnimatedReferenceFrame_GetReferenceFrame(RE::hkaAnimatedReferenceFrame* self, float a0, RE::hkQsTransform& a1) { self->GetReferenceFrame(a0, a1); }
@@ -24193,6 +24387,7 @@ SF_EXPORT void SF_hkpEntityListener_EntityRemovedCallback(RE::hkpEntityListener*
 SF_EXPORT void SF_hkpEntityListener_EntitySetMotionTypeCallback(RE::hkpEntityListener* self, RE::hkpEntity* a0) { self->EntitySetMotionTypeCallback(a0); }
 SF_EXPORT void SF_hkpEntityListener_EntityShapeSetCallback(RE::hkpEntityListener* self, RE::hkpEntity* a0) { self->EntityShapeSetCallback(a0); }
 SF_EXPORT void SF_hkpFixedRigidMotion_GetPositionAndVelocities(RE::hkpFixedRigidMotion* self, RE::hkpMotion* a0) { self->GetPositionAndVelocities(a0); }
+SF_EXPORT RE::hkVector4* SF_hkpKeyframedRigidMotion_GetPointVelocity(RE::hkpKeyframedRigidMotion* self, const RE::hkVector4& a0) { return SF_CopyToGameHeap([&] { return self->GetPointVelocity(a0); }); }
 SF_EXPORT void SF_hkpKeyframedRigidMotion_SetStepPosition(RE::hkpKeyframedRigidMotion* self, float a0, float a1) { self->SetStepPosition(a0, a1); }
 SF_EXPORT void SF_hkpKeyframedRigidMotion_SetStoredMotion(RE::hkpKeyframedRigidMotion* self, RE::hkpMaxSizeMotion* a0) { self->SetStoredMotion(a0); }
 SF_EXPORT float SF_hkpLimitedForceConstraintMotor_MaxForce_Get(RE::hkpLimitedForceConstraintMotor* self) { return self->maxForce; }
@@ -24240,6 +24435,7 @@ SF_EXPORT bool SF_hkpListShape_EnabledChildren_Set(RE::hkpListShape* self, std::
 SF_EXPORT unsigned short SF_hkpListShape_Flags_Get(RE::hkpListShape* self) { return self->flags; }
 SF_EXPORT void SF_hkpListShape_Flags_Set(RE::hkpListShape* self, unsigned short value) { self->flags = value; }
 SF_EXPORT const RE::hkpShape* SF_hkpListShape_GetChildShape(RE::hkpListShape* self, unsigned int a0, RE::hkpShapeBuffer& a1) { return self->GetChildShape(a0, a1); }
+SF_EXPORT RE::CFilter* SF_hkpListShape_GetCollisionFilterInfo(RE::hkpListShape* self, unsigned int a0) { return SF_CopyToGameHeap([&] { return self->GetCollisionFilterInfo(a0); }); }
 SF_EXPORT unsigned int SF_hkpListShape_GetFirstKey(RE::hkpListShape* self) { return self->GetFirstKey(); }
 SF_EXPORT unsigned int SF_hkpListShape_GetNextKey(RE::hkpListShape* self, unsigned int a0) { return self->GetNextKey(a0); }
 SF_EXPORT int SF_hkpListShape_GetNumChildShapes(RE::hkpListShape* self) { return self->GetNumChildShapes(); }
@@ -24428,6 +24624,7 @@ SF_EXPORT float SF_hkpSetupStabilizationAtom_MaxAngle_Get(RE::hkpSetupStabilizat
 SF_EXPORT void SF_hkpSetupStabilizationAtom_MaxAngle_Set(RE::hkpSetupStabilizationAtom* self, float value) { self->maxAngle = value; }
 SF_EXPORT RE::hkpSetupStabilizationAtom* SF_hkpSetupStabilizationAtom_New() { return SF_NewOnGameHeap<RE::hkpSetupStabilizationAtom>(); }
 SF_EXPORT int SF_hkpShape_CalcSizeForSpu(RE::hkpShape* self, const RE::hkpShape::CalcSizeForSpuInput& a0, int a1) { return self->CalcSizeForSpu(a0, a1); }
+SF_EXPORT RE::hkVector4Comparison* SF_hkpShape_CastRayBundleImpl(RE::hkpShape* self, const RE::hkpShapeRayBundleCastInput& a0, RE::hkpShapeRayBundleCastOutput& a1, const RE::hkVector4Comparison& a2) { return SF_CopyToGameHeap([&] { return self->CastRayBundleImpl(a0, a1, a2); }); }
 SF_EXPORT bool SF_hkpShape_CastRayImpl(RE::hkpShape* self, const RE::hkpShapeRayCastInput& a0, RE::hkpShapeRayCastOutput& a1) { return self->CastRayImpl(a0, a1); }
 SF_EXPORT void SF_hkpShape_CastRayWithCollectorImpl(RE::hkpShape* self, const RE::hkpShapeRayCastInput& a0, const RE::hkpCdBody& a1, RE::hkpRayHitCollector& a2) { self->CastRayWithCollectorImpl(a0, a1, a2); }
 SF_EXPORT void SF_hkpShape_GetAabbImpl(RE::hkpShape* self, const RE::hkTransform& a0, float a1, RE::hkAabb& a2) { self->GetAabbImpl(a0, a1, a2); }
@@ -24459,6 +24656,7 @@ SF_EXPORT void SF_hkpShapeCollection_SetWeldingInfo(RE::hkpShapeCollection* self
 SF_EXPORT bool SF_hkpShapeCollectionFilter_IsCollisionEnabled1(RE::hkpShapeCollectionFilter* self, const RE::hkpCollisionInput& a0, const RE::hkpCdBody& a1, const RE::hkpCdBody& a2, const RE::hkpShapeContainer& a3, unsigned int a4) { return self->IsCollisionEnabled1(a0, a1, a2, a3, a4); }
 SF_EXPORT bool SF_hkpShapeCollectionFilter_IsCollisionEnabled2(RE::hkpShapeCollectionFilter* self, const RE::hkpCollisionInput& a0, const RE::hkpCdBody& a1, const RE::hkpCdBody& a2, const RE::hkpShapeContainer& a3, const RE::hkpShapeContainer& a4, unsigned int a5, unsigned int a6) { return self->IsCollisionEnabled2(a0, a1, a2, a3, a4, a5, a6); }
 SF_EXPORT const RE::hkpShape* SF_hkpShapeContainer_GetChildShape(RE::hkpShapeContainer* self, unsigned int a0, RE::hkpShapeBuffer& a1) { return self->GetChildShape(a0, a1); }
+SF_EXPORT RE::CFilter* SF_hkpShapeContainer_GetCollisionFilterInfo(RE::hkpShapeContainer* self, unsigned int a0) { return SF_CopyToGameHeap([&] { return self->GetCollisionFilterInfo(a0); }); }
 SF_EXPORT unsigned int SF_hkpShapeContainer_GetFirstKey(RE::hkpShapeContainer* self) { return self->GetFirstKey(); }
 SF_EXPORT unsigned int SF_hkpShapeContainer_GetNextKey(RE::hkpShapeContainer* self, unsigned int a0) { return self->GetNextKey(a0); }
 SF_EXPORT int SF_hkpShapeContainer_GetNumChildShapes(RE::hkpShapeContainer* self) { return self->GetNumChildShapes(); }

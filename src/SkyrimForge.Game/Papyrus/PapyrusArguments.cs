@@ -45,7 +45,7 @@ public sealed class PapyrusArguments
         }
     }
 
-    // The caller frees the returned list, or passes it to a callback that frees it.
+    // The caller must free the returned list or pass it to a callback that frees it.
     internal VirtualMachineArgumentList Build()
     {
         VirtualMachineArgumentList virtualMachineArgumentList = VirtualMachineArgumentList.Allocate();

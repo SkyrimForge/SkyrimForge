@@ -242,6 +242,29 @@ namespace SkyrimForge.Game.BSAttachTechniques
 
 namespace SkyrimForge.Game.BSAudioMonitor
 {
+    /// <summary>A view over RE::BSAudioMonitor::Receiver. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial record struct Receiver : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private Receiver(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public Receiver() => address = 0;
+
+        internal static Receiver FromAddress(nint address) => new Receiver(address);
+
+        internal static Receiver? OrNull(nint address) => address != 0 ? new Receiver(address) : null;
+    }
+
     /// <summary>A view over RE::BSAudioMonitor::Request. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
     public readonly partial record struct Request : IAddressable
     {
@@ -899,6 +922,29 @@ namespace SkyrimForge.Game.BSGraphics
         internal static RendererWindow FromAddress(nint address) => new RendererWindow(address);
 
         internal static RendererWindow? OrNull(nint address) => address != 0 ? new RendererWindow(address) : null;
+    }
+
+    /// <summary>A view over RE::BSGraphics::ScreenSize. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial record struct ScreenSize : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private ScreenSize(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use BSGraphics.ScreenSize.New(), which allocates one on the game's heap.", error: true)]
+        public ScreenSize() => address = 0;
+
+        internal static ScreenSize FromAddress(nint address) => new ScreenSize(address);
+
+        internal static ScreenSize? OrNull(nint address) => address != 0 ? new ScreenSize(address) : null;
     }
 
     /// <summary>Mirrors RE::BSGraphics::SetRenderTargetMode.</summary>
@@ -2546,6 +2592,32 @@ namespace SkyrimForge.Game.BSScript
         internal static IVirtualMachine FromAddress(nint address) => new IVirtualMachine(address);
 
         internal static IVirtualMachine? OrNull(nint address) => address != 0 ? new IVirtualMachine(address) : null;
+
+        /// <summary>
+        /// A view over RE::BSScript::IVirtualMachine::Awaitable. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial record struct Awaitable : IAddressable
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private Awaitable(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. Use BSScript.IVirtualMachine.Awaitable.New(), which allocates one on the game's heap.", error: true)]
+            public Awaitable() => address = 0;
+
+            internal static Awaitable FromAddress(nint address) => new Awaitable(address);
+
+            internal static Awaitable? OrNull(nint address) => address != 0 ? new Awaitable(address) : null;
+        }
+
     }
 
     /// <summary>
@@ -2930,7 +3002,7 @@ namespace SkyrimForge.Game.BSScript
         private ReadableStringTable(nint address) => this.address = address;
 
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        [Obsolete("Creates a view with no address. Use BSScript.ReadableStringTable.New(), which allocates one on the game's heap.", error: true)]
         public ReadableStringTable() => address = 0;
 
         internal static ReadableStringTable FromAddress(nint address) => new ReadableStringTable(address);
@@ -3230,7 +3302,7 @@ namespace SkyrimForge.Game.BSScript
         private WritableStringTable(nint address) => this.address = address;
 
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        [Obsolete("Creates a view with no address. Use BSScript.WritableStringTable.New(), which allocates one on the game's heap.", error: true)]
         public WritableStringTable() => address = 0;
 
         internal static WritableStringTable FromAddress(nint address) => new WritableStringTable(address);

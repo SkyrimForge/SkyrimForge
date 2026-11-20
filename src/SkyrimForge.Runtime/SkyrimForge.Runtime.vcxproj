@@ -61,7 +61,6 @@
     <ClCompile Include="CommonLibRepairs.cpp" />
     <ClCompile Include="LoadOrder.cpp" />
     <ClCompile Include="GameFileSystem.cpp" />
-    <ClCompile Include="MagicItemData.cpp" />
     <ClCompile Include="PackageData.cpp" />
     <ClCompile Include="ManagedMenu.cpp" />
     <ClCompile Include="MenuRoot.cpp" />

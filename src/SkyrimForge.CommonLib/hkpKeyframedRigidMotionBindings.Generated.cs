@@ -9,6 +9,8 @@ public static class hkpKeyframedRigidMotionBindings
 {
     extension<T>(T self) where T : IhkpKeyframedRigidMotion
     {
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkVector4 GetPointVelocity(hkVector4 point) => hkVector4.FromAddress(NativeBindings.SF_hkpKeyframedRigidMotion_GetPointVelocity(self.Address, point.Address));
         public void SetStepPosition(float position, float timestep) => NativeBindings.SF_hkpKeyframedRigidMotion_SetStepPosition(self.Address, position, timestep);
         public void SetStoredMotion(hkpMaxSizeMotion savedMotion) => NativeBindings.SF_hkpKeyframedRigidMotion_SetStoredMotion(self.Address, savedMotion.Address);
     }

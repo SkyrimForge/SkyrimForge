@@ -16,7 +16,9 @@ public static class NiQuaternionBindings
         public void Neg() => NativeBindings.SF_NiQuaternion_Neg(self.Address);
         public void SetEulerAnglesXYZ(float x, float y, float z) => NativeBindings.SF_NiQuaternion_SetEulerAnglesXYZ(self.Address, x, y, z);
         public void SetRotation(NiMatrix3 mat) => NativeBindings.SF_NiQuaternion_SetRotation(self.Address, mat.Address);
-        public void ToRotation(NiMatrix3 mat) => NativeBindings.SF_NiQuaternion_ToRotation(self.Address, mat.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public NiMatrix3 ToRotation() => NiMatrix3.FromAddress(NativeBindings.SF_NiQuaternion_ToRotation(self.Address));
+        public void ToRotation(NiMatrix3 mat) => NativeBindings.SF_NiQuaternion_ToRotation_2(self.Address, mat.Address);
         public float W { get => NativeBindings.SF_NiQuaternion_W_Get(self.Address); set => NativeBindings.SF_NiQuaternion_W_Set(self.Address, value); }
         public float X { get => NativeBindings.SF_NiQuaternion_X_Get(self.Address); set => NativeBindings.SF_NiQuaternion_X_Set(self.Address, value); }
         public float Y { get => NativeBindings.SF_NiQuaternion_Y_Get(self.Address); set => NativeBindings.SF_NiQuaternion_Y_Set(self.Address, value); }

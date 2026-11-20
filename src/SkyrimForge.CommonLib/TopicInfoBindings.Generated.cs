@@ -15,6 +15,8 @@ public static class TopicInfoBindings
         public void SetFavorLevel(TopicInfo.FavorLevel value) => NativeBindings.SF_TESTopicInfo_FavorLevel_Set(self.Address, (byte)value);
         public uint FileOffset { get => NativeBindings.SF_TESTopicInfo_FileOffset_Get(self.Address); set => NativeBindings.SF_TESTopicInfo_FileOffset_Set(self.Address, value); }
         public TopicInfo.AE1799_RUNTIME_DATA? GetAe1799RuntimeData() => TopicInfo.AE1799_RUNTIME_DATA.OrNull(NativeBindings.SF_TESTopicInfo_GetAe1799RuntimeData(self.Address));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public DialogueItem GetDialogueData<TObjectReference>(TObjectReference speaker) where TObjectReference : IObjectReference => DialogueItem.FromAddress(NativeBindings.SF_TESTopicInfo_GetDialogueData(self.Address, speaker.Address));
         public TopicInfo.TESResponseList? GetResponseList(TopicInfo.TESResponseList? list = null) => TopicInfo.TESResponseList.OrNull(NativeBindings.SF_TESTopicInfo_GetResponseList(self.Address, list?.Address ?? 0));
         public ushort InfoIndex { get => NativeBindings.SF_TESTopicInfo_InfoIndex_Get(self.Address); set => NativeBindings.SF_TESTopicInfo_InfoIndex_Set(self.Address, value); }
         public TESCondition ObjConditions => TESCondition.FromAddress(NativeBindings.SF_TESTopicInfo_ObjConditions_Get(self.Address));

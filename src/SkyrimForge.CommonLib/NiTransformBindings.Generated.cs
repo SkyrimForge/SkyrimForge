@@ -12,6 +12,8 @@ public static class NiTransformBindings
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiTransform_Delete(self.Address);
         public float GetHeadingAngle(NiPoint3 targPos, bool bAbs = false) => NativeBindings.SF_NiTransform_GetHeadingAngle(self.Address, targPos, bAbs);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public NiTransform Invert() => NiTransform.FromAddress(NativeBindings.SF_NiTransform_Invert(self.Address));
         public NiMatrix3 Rotate => NiMatrix3.FromAddress(NativeBindings.SF_NiTransform_Rotate_Get(self.Address));
         public float Scale { get => NativeBindings.SF_NiTransform_Scale_Get(self.Address); set => NativeBindings.SF_NiTransform_Scale_Set(self.Address, value); }
         public NiPoint3 Translate { get => NativeBindings.SF_NiTransform_Translate_Get(self.Address); set => NativeBindings.SF_NiTransform_Translate_Set(self.Address, value); }

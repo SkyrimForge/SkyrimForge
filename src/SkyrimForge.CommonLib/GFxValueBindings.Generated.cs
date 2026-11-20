@@ -17,6 +17,8 @@ public static class GFxValueBindings
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GFxValue_Delete(self.Address);
         public bool DeleteMember(string name) => NativeBindings.SF_GFxValue_DeleteMember(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public GString GFxValueToString() => GString.FromAddress(NativeBindings.SF_GFxValue_ToString(self.Address));
         public uint GetArraySize() => NativeBindings.SF_GFxValue_GetArraySize(self.Address);
         public bool GetBool() => NativeBindings.SF_GFxValue_GetBool(self.Address);
         public bool GetCxform(GRenderer.Cxform cx) => NativeBindings.SF_GFxValue_GetCxform(self.Address, cx.Address);

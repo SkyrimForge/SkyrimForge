@@ -13,6 +13,8 @@ public static class BSAudioBindings
         public BSAudioListener? AudioListener { get => BSAudioListener.OrNull(NativeBindings.SF_BSAudio_AudioListener_Get(self.Address)); set => NativeBindings.SF_BSAudio_AudioListener_Set(self.Address, value?.Address ?? 0); }
         public uint CreateMonitor() => NativeBindings.SF_BSAudio_CreateMonitor(self.Address);
         public BSGameSound? GetGameSound(BSResource.ID resourceID) => BSGameSound.OrNull(NativeBindings.SF_BSAudio_GetGameSound(self.Address, resourceID.Address));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public BSAudioMonitor.Receiver GetReceiver(uint monitor) => BSAudioMonitor.Receiver.FromAddress(NativeBindings.SF_BSAudio_GetReceiver(self.Address, monitor));
         public string GetSystemName() => BindingUtility.CopyNonNullString(NativeBindings.SF_BSAudio_GetSystemName(self.Address));
         public void PostGameSoundUpdates() => NativeBindings.SF_BSAudio_PostGameSoundUpdates(self.Address);
         public void ReleaseGameSound<TBSGameSound>(TBSGameSound gameSound) where TBSGameSound : IBSGameSound => NativeBindings.SF_BSAudio_ReleaseGameSound(self.Address, gameSound.Address);

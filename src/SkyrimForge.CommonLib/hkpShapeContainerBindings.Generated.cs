@@ -10,6 +10,8 @@ public static class hkpShapeContainerBindings
     extension<T>(T self) where T : IhkpShapeContainer
     {
         public hkpShape? GetChildShape(uint key, hkpShapeBuffer buffer) => hkpShape.OrNull(NativeBindings.SF_hkpShapeContainer_GetChildShape(self.Address, key, buffer.Address));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public CFilter GetCollisionFilterInfo(uint key) => CFilter.FromAddress(NativeBindings.SF_hkpShapeContainer_GetCollisionFilterInfo(self.Address, key));
         public uint GetFirstKey() => NativeBindings.SF_hkpShapeContainer_GetFirstKey(self.Address);
         public uint GetNextKey(uint oldKey) => NativeBindings.SF_hkpShapeContainer_GetNextKey(self.Address, oldKey);
         public int GetNumChildShapes() => NativeBindings.SF_hkpShapeContainer_GetNumChildShapes(self.Address);

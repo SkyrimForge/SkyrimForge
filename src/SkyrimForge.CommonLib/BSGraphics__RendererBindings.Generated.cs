@@ -42,6 +42,8 @@ public static class BSGraphics__RendererBindings
         public static W32.ID3D11Device? GetDevice() => W32.ID3D11Device.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetDevice());
         public static bool GetDrawStereo() => NativeBindings.SF_BSGraphics__Renderer_GetDrawStereo();
         public static BSGraphics.RendererData? GetRendererDataSingleton() => BSGraphics.RendererData.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetRendererDataSingleton());
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public static BSGraphics.ScreenSize GetScreenSize() => BSGraphics.ScreenSize.FromAddress(NativeBindings.SF_BSGraphics__Renderer_GetScreenSize());
         public static void PreparePSConstantGroup(BSGraphics.ConstantGroupLevel level) => NativeBindings.SF_BSGraphics__Renderer_PreparePSConstantGroup(level);
         public static void PrepareVSConstantGroup(BSGraphics.ConstantGroupLevel level) => NativeBindings.SF_BSGraphics__Renderer_PrepareVSConstantGroup(level);
         public static void StartAccumulating<TNiCamera>(TNiCamera camera, BSShaderAccumulator accumulator, uint renderFlags) where TNiCamera : INiCamera => NativeBindings.SF_BSGraphics__Renderer_StartAccumulating(camera.Address, accumulator.Address, renderFlags);

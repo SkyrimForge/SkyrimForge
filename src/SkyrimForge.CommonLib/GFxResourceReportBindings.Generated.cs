@@ -10,6 +10,8 @@ public static class GFxResourceReportBindings
     extension(GFxResourceReport self)
     {
         public GMemoryHeap? GetResourceHeap() => GMemoryHeap.OrNull(NativeBindings.SF_GFxResourceReport_GetResourceHeap(self.Address));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public GString GetResourceName() => GString.FromAddress(NativeBindings.SF_GFxResourceReport_GetResourceName(self.Address));
         public void GetStats(GStatBag bag, bool reset = true) => NativeBindings.SF_GFxResourceReport_GetStats(self.Address, bag.Address, reset);
     }
 }

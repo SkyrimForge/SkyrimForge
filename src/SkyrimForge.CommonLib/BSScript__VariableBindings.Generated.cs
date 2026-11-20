@@ -18,6 +18,8 @@ public static class BSScript__VariableBindings
         public int GetSInt() => NativeBindings.SF_BSScript__Variable_GetSInt(self.Address);
         public string GetString() => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__Variable_GetString(self.Address, out int length), length);
         public uint GetUInt() => NativeBindings.SF_BSScript__Variable_GetUInt(self.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public BSScript.TypeInfo GetVariableType() => BSScript.TypeInfo.FromAddress(NativeBindings.SF_BSScript__Variable_GetType(self.Address));
         public bool IsArray() => NativeBindings.SF_BSScript__Variable_IsArray(self.Address);
         public bool IsBool() => NativeBindings.SF_BSScript__Variable_IsBool(self.Address);
         public bool IsFloat() => NativeBindings.SF_BSScript__Variable_IsFloat(self.Address);

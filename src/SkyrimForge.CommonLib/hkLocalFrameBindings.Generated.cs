@@ -10,6 +10,8 @@ public static class hkLocalFrameBindings
     extension<T>(T self) where T : IhkLocalFrame
     {
         public hkLocalFrameGroup? GetGroup() => hkLocalFrameGroup.OrNull(NativeBindings.SF_hkLocalFrame_GetGroup(self.Address));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkStringPtr GetName() => hkStringPtr.FromAddress(NativeBindings.SF_hkLocalFrame_GetName(self.Address));
         public void GetOrigin(hkVector4 origin) => NativeBindings.SF_hkLocalFrame_GetOrigin(self.Address, origin.Address);
         public hkLocalFrame? GetParentFrame() => hkLocalFrame.OrNull(NativeBindings.SF_hkLocalFrame_GetParentFrame(self.Address));
         public void GetTransform(hkTransform transform) => NativeBindings.SF_hkLocalFrame_GetTransform(self.Address, transform.Address);

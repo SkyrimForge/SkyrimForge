@@ -12,6 +12,7 @@ public static class TutorialMenuBindings
     {
         /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
         public GFxValue GetRoot() => GFxValue.FromAddress(NativeBindings.SF_TutorialMenu_GetRoot(self.Address));
+        public void SetRoot(GFxValue root) => NativeBindings.SF_TutorialMenu_SetRoot(self.Address, root.Address);
     }
 
     extension(TutorialMenu)

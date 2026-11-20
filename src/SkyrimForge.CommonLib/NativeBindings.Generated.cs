@@ -18686,6 +18686,10 @@ internal static partial class NativeBindings
     internal static partial bool SF_BSScript__Variable_IsString(nint self);
 
     [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScript__Variable_IsType(nint self, nint typeInfo);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSScript__Variable_New();
 
     [LibraryImport(library)]
@@ -33180,6 +33184,9 @@ internal static partial class NativeBindings
     internal static partial void SF_GFxMovieView_SetBackgroundAlpha(nint self, float alpha);
 
     [LibraryImport(library)]
+    internal static partial void SF_GFxMovieView_SetBackgroundColor(nint self, nint bgColor);
+
+    [LibraryImport(library)]
     internal static partial void SF_GFxMovieView_SetControllerCount(nint self, uint count);
 
     [LibraryImport(library)]
@@ -34418,6 +34425,9 @@ internal static partial class NativeBindings
     internal static partial bool SF_GRenderer_AddEventHandler(nint self, nint handler);
 
     [LibraryImport(library)]
+    internal static partial void SF_GRenderer_BeginDisplay(nint self, nint backgroundColor, nint viewport, float x0, float x1, float y0, float y1);
+
+    [LibraryImport(library)]
     internal static partial void SF_GRenderer_BeginFrame(nint self);
 
     [LibraryImport(library)]
@@ -34466,6 +34476,9 @@ internal static partial class NativeBindings
     internal static partial void SF_GRenderer_FillStyleBitmap_2(nint self, nint fill);
 
     [LibraryImport(library)]
+    internal static partial void SF_GRenderer_FillStyleColor(nint self, nint color);
+
+    [LibraryImport(library)]
     internal static partial void SF_GRenderer_FillStyleDisable(nint self);
 
     [LibraryImport(library)]
@@ -34480,6 +34493,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_GRenderer_GetStats(nint self, nint bag, [MarshalAs(UnmanagedType.U1)] bool reset);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GRenderer_LineStyleColor(nint self, nint color);
 
     [LibraryImport(library)]
     internal static partial void SF_GRenderer_LineStyleDisable(nint self);
@@ -34538,6 +34554,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_GRenderer_SetStereoDisplay(nint self, GRenderer.StereoDisplay display, [MarshalAs(UnmanagedType.U1)] bool setstate);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GRenderer_SetStereoParams(nint self, nint @params);
 
     [LibraryImport(library)]
     internal static partial void SF_GRenderer_SetUserMatrix(nint self, nint matrix);
@@ -34796,6 +34815,9 @@ internal static partial class NativeBindings
     internal static partial void SF_GRenderer__Stats_Triangles_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_GRenderer__StereoParams_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_GRenderer__StereoParams_DisplayAspectRatio_Get(nint self);
 
     [LibraryImport(library)]
@@ -34824,6 +34846,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_GRenderer__StereoParams_EyeSeparationCm_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GRenderer__StereoParams_New();
 
     [LibraryImport(library)]
     internal static partial void SF_GRenderer__UserData_Delete(nint self);
@@ -40327,6 +40352,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_KinectMenu_GetRoot(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_KinectMenu_SetRoot(nint self, nint root);
 
     [LibraryImport(library)]
     internal static partial ushort SF_LEVELED_OBJECT_Count_Get(nint self);
@@ -63270,6 +63298,9 @@ internal static partial class NativeBindings
     internal static partial int SF_TutorialMenu_QTutorialsShown(ref DEFAULT_OBJECTS.DEFAULT_OBJECT buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial void SF_TutorialMenu_SetRoot(nint self, nint root);
+
+    [LibraryImport(library)]
     internal static partial float SF_TweenMenuCameraState_CurrentAddedFOV_Get(nint self);
 
     [LibraryImport(library)]
@@ -68468,6 +68499,18 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkbAssetBundleStringData_BundleName_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_hkbBehaviorGraphData_AddBoolVariable(nint self, nint name, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbBehaviorGraphData_AddEvent(nint self, nint name);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbBehaviorGraphData_AddFloatVariable(nint self, nint name, float value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_hkbBehaviorGraphData_AddIntVariable(nint self, nint name, int value);
+
+    [LibraryImport(library)]
     internal static partial int SF_hkbBehaviorGraphData_AttributeDefaults(nint self, ref float buffer, int capacity);
 
     [LibraryImport(library)]
@@ -68475,6 +68518,14 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial int SF_hkbBehaviorGraphData_EventInfos(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbBehaviorGraphData_HasEventString(nint self, nint name);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_hkbBehaviorGraphData_HasVariableString(nint self, nint name);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkbBehaviorGraphData_StringData_Get(nint self);
@@ -69380,6 +69431,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkbNode_UserData_Set(nint self, ulong value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkbNode_handleEvent(nint self, nint context, nint e);
 
     [LibraryImport(library)]
     internal static partial byte SF_hkbProjectData_DefaultEventNode_Get(nint self);
@@ -72675,6 +72729,9 @@ internal static partial class NativeBindings
     internal static partial void SF_hkpPropertyValue_Data_Set(nint self, ulong value);
 
     [LibraryImport(library)]
+    internal static partial void SF_hkpPropertyValue_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial float SF_hkpPropertyValue_GetFloat(nint self);
 
     [LibraryImport(library)]
@@ -72688,6 +72745,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial ulong SF_hkpPropertyValue_GetUInt64(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpPropertyValue_New();
 
     [LibraryImport(library)]
     internal static partial uint SF_hkpProperty_AlignmentPadding_Get(nint self);
@@ -74069,6 +74129,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_hkpWorldObject_RemoveProperty(nint self, uint key);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkpWorldObject_SetProperty(nint self, uint key, nint value);
 
     [LibraryImport(library)]
     internal static partial hkWorldOperation.Result SF_hkpWorldObject_SetShape(nint self, nint shape);

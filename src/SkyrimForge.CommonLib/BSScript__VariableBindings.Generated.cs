@@ -30,6 +30,7 @@ public static class BSScript__VariableBindings
         public bool IsObject() => NativeBindings.SF_BSScript__Variable_IsObject(self.Address);
         public bool IsObjectArray() => NativeBindings.SF_BSScript__Variable_IsObjectArray(self.Address);
         public bool IsString() => NativeBindings.SF_BSScript__Variable_IsString(self.Address);
+        public bool IsType(BSScript.TypeInfo typeInfo) => NativeBindings.SF_BSScript__Variable_IsType(self.Address, typeInfo.Address);
         public void SetArray(BSScript.Array_? val) => NativeBindings.SF_BSScript__Variable_SetArray(self.Address, val?.Address ?? 0);
         public void SetBool(bool val) => NativeBindings.SF_BSScript__Variable_SetBool(self.Address, val);
         public void SetFloat(float val) => NativeBindings.SF_BSScript__Variable_SetFloat(self.Address, val);

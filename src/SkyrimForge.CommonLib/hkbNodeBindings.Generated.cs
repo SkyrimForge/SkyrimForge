@@ -13,6 +13,7 @@ public static class hkbNodeBindings
         public hkbNode.CloneState GetCloneState() => (hkbNode.CloneState)NativeBindings.SF_hkbNode_CloneState_Get(self.Address);
         public void SetCloneState(hkbNode.CloneState value) => NativeBindings.SF_hkbNode_CloneState_Set(self.Address, (byte)value);
         public void Deactivate(hkbContext context) => NativeBindings.SF_hkbNode_Deactivate(self.Address, context.Address);
+        public void HandleEvent(hkbContext context, hkbEvent e) => NativeBindings.SF_hkbNode_handleEvent(self.Address, context.Address, e.Address);
         public ushort Id { get => NativeBindings.SF_hkbNode_Id_Get(self.Address); set => NativeBindings.SF_hkbNode_Id_Set(self.Address, value); }
         public hkStringPtr Name => hkStringPtr.FromAddress(NativeBindings.SF_hkbNode_Name_Get(self.Address));
         public void Update(hkbContext context, float timestep) => NativeBindings.SF_hkbNode_Update(self.Address, context.Address, timestep);

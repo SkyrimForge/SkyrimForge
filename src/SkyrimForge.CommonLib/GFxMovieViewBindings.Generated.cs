@@ -37,6 +37,7 @@ public static class GFxMovieViewBindings
         public void Release() => NativeBindings.SF_GFxMovieView_Release(self.Address);
         public void Restart() => NativeBindings.SF_GFxMovieView_Restart(self.Address);
         public void SetBackgroundAlpha(float alpha) => NativeBindings.SF_GFxMovieView_SetBackgroundAlpha(self.Address, alpha);
+        public void SetBackgroundColor(GColor bgColor) => NativeBindings.SF_GFxMovieView_SetBackgroundColor(self.Address, bgColor.Address);
         public void SetControllerCount(uint count) => NativeBindings.SF_GFxMovieView_SetControllerCount(self.Address, count);
         public bool SetControllerFocusGroup(uint controllerIdx, uint focusGroupIndex) => NativeBindings.SF_GFxMovieView_SetControllerFocusGroup(self.Address, controllerIdx, focusGroupIndex);
         public void SetExternalInterfaceRetVal(GFxValue val) => NativeBindings.SF_GFxMovieView_SetExternalInterfaceRetVal(self.Address, val.Address);

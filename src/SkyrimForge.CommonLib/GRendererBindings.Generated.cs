@@ -10,6 +10,7 @@ public static class GRendererBindings
     extension(GRenderer self)
     {
         public bool AddEventHandler(GRendererEventHandler handler) => NativeBindings.SF_GRenderer_AddEventHandler(self.Address, handler.Address);
+        public void BeginDisplay(GColor backgroundColor, GViewport viewport, float x0, float x1, float y0, float y1) => NativeBindings.SF_GRenderer_BeginDisplay(self.Address, backgroundColor.Address, viewport.Address, x0, x1, y0, y1);
         public void BeginFrame() => NativeBindings.SF_GRenderer_BeginFrame(self.Address);
         public void BeginSubmitMask(GRenderer.SubmitMaskMode maskMode = GRenderer.SubmitMaskMode.kClear) => NativeBindings.SF_GRenderer_BeginSubmitMask(self.Address, maskMode);
         public uint CheckFilterSupport(GRenderer.BlurFilterParams @params) => NativeBindings.SF_GRenderer_CheckFilterSupport(self.Address, @params.Address);
@@ -26,11 +27,13 @@ public static class GRendererBindings
         public void EndSubmitMask() => NativeBindings.SF_GRenderer_EndSubmitMask(self.Address);
         public void FillStyleBitmap(GTexture texture, GMatrix2D matrix, GRenderer.BitmapWrapMode wrapMode, GRenderer.BitmapSampleMode sampleMode) => NativeBindings.SF_GRenderer_FillStyleBitmap(self.Address, texture.Address, matrix.Address, wrapMode, sampleMode);
         public void FillStyleBitmap(GRenderer.FillTexture fill) => NativeBindings.SF_GRenderer_FillStyleBitmap_2(self.Address, fill.Address);
+        public void FillStyleColor(GColor color) => NativeBindings.SF_GRenderer_FillStyleColor(self.Address, color.Address);
         public void FillStyleDisable() => NativeBindings.SF_GRenderer_FillStyleDisable(self.Address);
         public void FillStyleGouraud(GRenderer.GouraudFillType fillType, GRenderer.FillTexture? texture0 = null, GRenderer.FillTexture? texture1 = null, GRenderer.FillTexture? texture2 = null) => NativeBindings.SF_GRenderer_FillStyleGouraud(self.Address, fillType, texture0?.Address ?? 0, texture1?.Address ?? 0, texture2?.Address ?? 0);
         public bool GetRenderCaps(GRenderer.RenderCaps caps) => NativeBindings.SF_GRenderer_GetRenderCaps(self.Address, caps.Address);
         public void GetRenderStats(GRenderer.Stats stats, bool resetStats = false) => NativeBindings.SF_GRenderer_GetRenderStats(self.Address, stats.Address, resetStats);
         public void GetStats(GStatBag bag, bool reset = true) => NativeBindings.SF_GRenderer_GetStats(self.Address, bag.Address, reset);
+        public void LineStyleColor(GColor color) => NativeBindings.SF_GRenderer_LineStyleColor(self.Address, color.Address);
         public void LineStyleDisable() => NativeBindings.SF_GRenderer_LineStyleDisable(self.Address);
         public void PopBlendMode() => NativeBindings.SF_GRenderer_PopBlendMode(self.Address);
         public void PopRenderTarget() => NativeBindings.SF_GRenderer_PopRenderTarget(self.Address);
@@ -49,6 +52,7 @@ public static class GRendererBindings
         public void SetMatrix(GMatrix2D matrix) => NativeBindings.SF_GRenderer_SetMatrix(self.Address, matrix.Address);
         public void SetPerspective3D(GMatrix3D projMatIn) => NativeBindings.SF_GRenderer_SetPerspective3D(self.Address, projMatIn.Address);
         public void SetStereoDisplay(GRenderer.StereoDisplay display, bool setstate = false) => NativeBindings.SF_GRenderer_SetStereoDisplay(self.Address, display, setstate);
+        public void SetStereoParams(GRenderer.StereoParams @params) => NativeBindings.SF_GRenderer_SetStereoParams(self.Address, @params.Address);
         public void SetUserMatrix(GMatrix2D matrix) => NativeBindings.SF_GRenderer_SetUserMatrix(self.Address, matrix.Address);
         public void SetVertexData(nint vertices, int numVertices, GRenderer.VertexFormat vtxFmt, GRenderer.CacheProvider? cache = null) => NativeBindings.SF_GRenderer_SetVertexData(self.Address, vertices, numVertices, vtxFmt, cache?.Address ?? 0);
         public void SetView3D(GMatrix3D viewMatIn) => NativeBindings.SF_GRenderer_SetView3D(self.Address, viewMatIn.Address);

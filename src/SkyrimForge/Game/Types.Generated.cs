@@ -34319,7 +34319,7 @@ public readonly partial record struct GRenderer : IAddressable
         private StereoParams(nint address) => this.address = address;
 
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        [Obsolete("Creates a view with no address. Use GRenderer.StereoParams.New(), which allocates one on the game's heap.", error: true)]
         public StereoParams() => address = 0;
 
         internal static StereoParams FromAddress(nint address) => new StereoParams(address);
@@ -71966,7 +71966,7 @@ public readonly partial record struct hkpPropertyValue : IAddressable
     private hkpPropertyValue(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use hkpPropertyValue.New(), which allocates one on the game's heap.", error: true)]
     public hkpPropertyValue() => address = 0;
 
     internal static hkpPropertyValue FromAddress(nint address) => new hkpPropertyValue(address);

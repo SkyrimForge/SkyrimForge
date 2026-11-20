@@ -9,10 +9,19 @@ public static class GRenderer__StereoParamsBindings
 {
     extension(GRenderer.StereoParams self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_GRenderer__StereoParams_Delete(self.Address);
         public float DisplayAspectRatio { get => NativeBindings.SF_GRenderer__StereoParams_DisplayAspectRatio_Get(self.Address); set => NativeBindings.SF_GRenderer__StereoParams_DisplayAspectRatio_Set(self.Address, value); }
         public float DisplayDiagInches { get => NativeBindings.SF_GRenderer__StereoParams_DisplayDiagInches_Get(self.Address); set => NativeBindings.SF_GRenderer__StereoParams_DisplayDiagInches_Set(self.Address, value); }
         public float DisplayWidthCm { get => NativeBindings.SF_GRenderer__StereoParams_DisplayWidthCm_Get(self.Address); set => NativeBindings.SF_GRenderer__StereoParams_DisplayWidthCm_Set(self.Address, value); }
         public float Distortion { get => NativeBindings.SF_GRenderer__StereoParams_Distortion_Get(self.Address); set => NativeBindings.SF_GRenderer__StereoParams_Distortion_Set(self.Address, value); }
         public float EyeSeparationCm { get => NativeBindings.SF_GRenderer__StereoParams_EyeSeparationCm_Get(self.Address); set => NativeBindings.SF_GRenderer__StereoParams_EyeSeparationCm_Set(self.Address, value); }
+    }
+
+    extension(GRenderer.StereoParams)
+    {
+        /// <summary>Allocates RE::GRenderer::StereoParams on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static GRenderer.StereoParams New() => GRenderer.StereoParams.FromAddress(NativeBindings.SF_GRenderer__StereoParams_New());
     }
 }

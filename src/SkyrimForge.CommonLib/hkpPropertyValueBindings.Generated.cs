@@ -10,10 +10,19 @@ public static class hkpPropertyValueBindings
     extension(hkpPropertyValue self)
     {
         public ulong Data { get => NativeBindings.SF_hkpPropertyValue_Data_Get(self.Address); set => NativeBindings.SF_hkpPropertyValue_Data_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkpPropertyValue_Delete(self.Address);
         public float GetFloat() => NativeBindings.SF_hkpPropertyValue_GetFloat(self.Address);
         public nint GetPointer() => NativeBindings.SF_hkpPropertyValue_GetPointer(self.Address);
         public int GetSInt() => NativeBindings.SF_hkpPropertyValue_GetSInt(self.Address);
         public uint GetUInt() => NativeBindings.SF_hkpPropertyValue_GetUInt(self.Address);
         public ulong GetUInt64() => NativeBindings.SF_hkpPropertyValue_GetUInt64(self.Address);
+    }
+
+    extension(hkpPropertyValue)
+    {
+        /// <summary>Allocates RE::hkpPropertyValue on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static hkpPropertyValue New() => hkpPropertyValue.FromAddress(NativeBindings.SF_hkpPropertyValue_New());
     }
 }

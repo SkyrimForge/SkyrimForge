@@ -11,5 +11,6 @@ public static class KinectMenuBindings
     {
         /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
         public GFxValue GetRoot() => GFxValue.FromAddress(NativeBindings.SF_KinectMenu_GetRoot(self.Address));
+        public void SetRoot(GFxValue root) => NativeBindings.SF_KinectMenu_SetRoot(self.Address, root.Address);
     }
 }

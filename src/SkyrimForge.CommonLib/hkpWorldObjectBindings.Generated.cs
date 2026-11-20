@@ -20,6 +20,7 @@ public static class hkpWorldObjectBindings
         public hkStringPtr Name => hkStringPtr.FromAddress(NativeBindings.SF_hkpWorldObject_Name_Get(self.Address));
         public ReadableGameList<hkpProperty> Properties => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkpWorldObject_Properties(address, ref first, capacity), hkpProperty.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkpWorldObject_Properties)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkpWorldObject_Properties(address, ref first, capacity), hkpProperty.OrNull) };
         public void RemoveProperty(uint key) => NativeBindings.SF_hkpWorldObject_RemoveProperty(self.Address, key);
+        public void SetProperty(uint key, hkpPropertyValue value) => NativeBindings.SF_hkpWorldObject_SetProperty(self.Address, key, value.Address);
         public hkWorldOperation.Result SetShape<ThkpShape>(ThkpShape shape) where ThkpShape : IhkpShape => NativeBindings.SF_hkpWorldObject_SetShape(self.Address, shape.Address);
         public nint TreeData => NativeBindings.SF_hkpWorldObject_TreeData_Get(self.Address);
         public hkWorldOperation.Result UpdateShape(hkpShapeModifier shapeModifier) => NativeBindings.SF_hkpWorldObject_UpdateShape(self.Address, shapeModifier.Address);

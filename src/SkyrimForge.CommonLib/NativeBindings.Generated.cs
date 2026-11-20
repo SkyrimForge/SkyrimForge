@@ -56382,11 +56382,17 @@ internal static partial class NativeBindings
     internal static partial bool SF_TESDataHandler_GetLoadedLightModIndex(nint self, string modName, out ushort returnValue);
 
     [LibraryImport(library)]
+    internal static partial int SF_TESDataHandler_GetLoadedLightMods(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial byte SF_TESDataHandler_GetLoadedModCount(nint self);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_TESDataHandler_GetLoadedModIndex(nint self, string modName, out byte returnValue);
+
+    [LibraryImport(library)]
+    internal static partial int SF_TESDataHandler_GetLoadedMods(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_TESDataHandler_GetMerchantInventory(nint self);
@@ -58223,6 +58229,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TESNPC_FileOffset_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_TESNPC_GetBaseOverlays(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial float SF_TESNPC_GetBaseScale(nint self);

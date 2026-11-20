@@ -24,6 +24,7 @@ public static class ActorBaseBindings
         public ActorBase? FaceNPC { get => ActorBase.OrNull(NativeBindings.SF_TESNPC_FaceNPC_Get(self.Address)); set => NativeBindings.SF_TESNPC_FaceNPC_Set(self.Address, value?.Address ?? 0); }
         public Armor? FarSkin { get => Armor.OrNull(NativeBindings.SF_TESNPC_FarSkin_Get(self.Address)); set => NativeBindings.SF_TESNPC_FarSkin_Set(self.Address, value?.Address ?? 0); }
         public uint FileOffset { get => NativeBindings.SF_TESNPC_FileOffset_Get(self.Address); set => NativeBindings.SF_TESNPC_FileOffset_Set(self.Address, value); }
+        public IReadOnlyList<HeadPart> GetBaseOverlays() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESNPC_GetBaseOverlays(self.Address, ref first, capacity), HeadPart.OrNull);
         public float GetBaseScale() => NativeBindings.SF_TESNPC_GetBaseScale(self.Address);
         public HeadPart? GetCurrentHeadPartByType(HeadPart.HeadPartType type) => HeadPart.OrNull(NativeBindings.SF_TESNPC_GetCurrentHeadPartByType(self.Address, type));
         public HeadPart? GetHeadPartByType(HeadPart.HeadPartType type) => HeadPart.OrNull(NativeBindings.SF_TESNPC_GetHeadPartByType(self.Address, type));

@@ -22,8 +22,11 @@ public static class TESDataHandlerBindings
         public byte GetGameSettingsLoadState() => NativeBindings.SF_TESDataHandler_GetGameSettingsLoadState(self.Address);
         public ushort GetLoadedLightModCount() => NativeBindings.SF_TESDataHandler_GetLoadedLightModCount(self.Address);
         public ushort? GetLoadedLightModIndex(string modName) => NativeBindings.SF_TESDataHandler_GetLoadedLightModIndex(self.Address, modName ?? throw new System.ArgumentNullException(nameof(modName)), out ushort returnValue) ? returnValue : null;
+        /// <remarks>On Skyrim VR the result is empty unless SkyrimVRESL is installed.</remarks>
+        public IReadOnlyList<TESFile> GetLoadedLightMods() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESDataHandler_GetLoadedLightMods(self.Address, ref first, capacity), TESFile.OrNull);
         public byte GetLoadedModCount() => NativeBindings.SF_TESDataHandler_GetLoadedModCount(self.Address);
         public byte? GetLoadedModIndex(string modName) => NativeBindings.SF_TESDataHandler_GetLoadedModIndex(self.Address, modName ?? throw new System.ArgumentNullException(nameof(modName)), out byte returnValue) ? returnValue : null;
+        public IReadOnlyList<TESFile> GetLoadedMods() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESDataHandler_GetLoadedMods(self.Address, ref first, capacity), TESFile.OrNull);
         public InventoryChanges? GetMerchantInventory() => InventoryChanges.OrNull(NativeBindings.SF_TESDataHandler_GetMerchantInventory(self.Address));
         public byte? GetModIndex(string modName) => NativeBindings.SF_TESDataHandler_GetModIndex(self.Address, modName ?? throw new System.ArgumentNullException(nameof(modName)), out byte returnValue) ? returnValue : null;
         public uint GetNextID() => NativeBindings.SF_TESDataHandler_GetNextID(self.Address);

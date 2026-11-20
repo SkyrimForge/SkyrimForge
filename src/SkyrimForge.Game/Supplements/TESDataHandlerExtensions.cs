@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 
 namespace SkyrimForge.Game;
 
@@ -14,20 +13,6 @@ public static class TESDataHandlerExtensions
 
     extension(TESDataHandler dataHandler)
     {
-        /// <summary>
-        /// Gets the .esm and .esp files that are not light, in load order.
-        /// </summary>
-        /// <remarks>Call on the game's thread.</remarks>
-        public IReadOnlyList<TESFile> GetLoadedMods() =>
-            Sequences.Read((ref nint first, int capacity) => NativeSupplements.SF_TESDataHandler_GetLoadedMods(dataHandler.Address, ref first, capacity), TESFile.OrNull);
-
-        /// <summary>
-        /// Gets the light .esm, .esp, and .esl files, which <see cref="GetLoadedMods"/> leaves out. On Skyrim VR the result is empty unless SkyrimVRESL is installed.
-        /// </summary>
-        /// <remarks>Call on the game's thread.</remarks>
-        public IReadOnlyList<TESFile> GetLoadedLightMods() =>
-            Sequences.Read((ref nint first, int capacity) => NativeSupplements.SF_TESDataHandler_GetLoadedLightMods(dataHandler.Address, ref first, capacity), TESFile.OrNull);
-
         /// <summary>Whether the game loaded the .esm, .esp, or .esl file, light or not, named <paramref name="fileName"/>, such as Dawnguard.esm.</summary>
         /// <exception cref="ArgumentNullException"><paramref name="fileName"/> is <c>null</c>.</exception>
         /// <remarks>Call on the game's thread.</remarks>
@@ -102,13 +87,4 @@ public static class TESDataHandlerExtensions
             throw new NotSupportedException($"{typeof(TForm).Name} has no form type of its own, so no form array lists it.");
         }
     }
-}
-
-internal static partial class NativeSupplements
-{
-    [LibraryImport(library)]
-    internal static partial int SF_TESDataHandler_GetLoadedMods(nint self, ref nint buffer, int capacity);
-
-    [LibraryImport(library)]
-    internal static partial int SF_TESDataHandler_GetLoadedLightMods(nint self, ref nint buffer, int capacity);
 }

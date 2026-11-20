@@ -19062,12 +19062,14 @@ SF_EXPORT bool SF_TESDataHandler_GetLoadedLightModIndex(RE::TESDataHandler* self
     if (returnValue) { *value = *returnValue; }
     return returnValue.has_value();
 }
+SF_EXPORT std::int32_t SF_TESDataHandler_GetLoadedLightMods(RE::TESDataHandler* self, RE::TESFile ** buffer, std::int32_t capacity) { return SF_CopyEntries(SF_Run(self->GetLoadedLightMods(), self->GetLoadedLightModCount()), buffer, capacity); }
 SF_EXPORT unsigned char SF_TESDataHandler_GetLoadedModCount(RE::TESDataHandler* self) { return self->GetLoadedModCount(); }
 SF_EXPORT bool SF_TESDataHandler_GetLoadedModIndex(RE::TESDataHandler* self, const char* a0, unsigned char* value) {
     auto returnValue = self->GetLoadedModIndex(std::string_view(a0));
     if (returnValue) { *value = *returnValue; }
     return returnValue.has_value();
 }
+SF_EXPORT std::int32_t SF_TESDataHandler_GetLoadedMods(RE::TESDataHandler* self, RE::TESFile ** buffer, std::int32_t capacity) { return SF_CopyEntries(SF_Run(self->GetLoadedMods(), self->GetLoadedModCount()), buffer, capacity); }
 SF_EXPORT RE::InventoryChanges* SF_TESDataHandler_GetMerchantInventory(RE::TESDataHandler* self) { return self->GetMerchantInventory(); }
 SF_EXPORT bool SF_TESDataHandler_GetModIndex(RE::TESDataHandler* self, const char* a0, unsigned char* value) {
     auto returnValue = self->GetModIndex(std::string_view(a0));
@@ -19693,6 +19695,7 @@ SF_EXPORT RE::TESObjectARMO* SF_TESNPC_FarSkin_Get(RE::TESNPC* self) { return se
 SF_EXPORT void SF_TESNPC_FarSkin_Set(RE::TESNPC* self, RE::TESObjectARMO* value) { self->farSkin = value; }
 SF_EXPORT unsigned int SF_TESNPC_FileOffset_Get(RE::TESNPC* self) { return self->fileOffset; }
 SF_EXPORT void SF_TESNPC_FileOffset_Set(RE::TESNPC* self, unsigned int value) { self->fileOffset = value; }
+SF_EXPORT std::int32_t SF_TESNPC_GetBaseOverlays(RE::TESNPC* self, RE::BGSHeadPart ** buffer, std::int32_t capacity) { return SF_CopyEntries(SF_Run(self->GetBaseOverlays(), self->GetNumBaseOverlays()), buffer, capacity); }
 SF_EXPORT float SF_TESNPC_GetBaseScale(RE::TESNPC* self) { return self->GetBaseScale(); }
 SF_EXPORT RE::BGSHeadPart* SF_TESNPC_GetCurrentHeadPartByType(RE::TESNPC* self, RE::BGSHeadPart::HeadPartType a0) { return self->GetCurrentHeadPartByType(a0); }
 SF_EXPORT RE::BGSHeadPart* SF_TESNPC_GetHeadPartByType(RE::TESNPC* self, RE::BGSHeadPart::HeadPartType a0) { return self->GetHeadPartByType(a0); }

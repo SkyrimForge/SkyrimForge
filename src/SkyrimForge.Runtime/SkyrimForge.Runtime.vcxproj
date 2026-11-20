@@ -59,7 +59,6 @@
     <ClCompile Include="Task.cpp" />
     <ClCompile Include="Bindings.Generated.cpp" />
     <ClCompile Include="CommonLibRepairs.cpp" />
-    <ClCompile Include="LoadOrder.cpp" />
     <ClCompile Include="GameFileSystem.cpp" />
     <ClCompile Include="PackageData.cpp" />
     <ClCompile Include="ManagedMenu.cpp" />

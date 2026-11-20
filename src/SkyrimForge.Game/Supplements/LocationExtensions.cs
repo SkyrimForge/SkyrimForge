@@ -9,20 +9,20 @@ public static class LocationExtensions
     extension(Location location)
     {
         /// <summary>The location and each location containing it, innermost first.</summary>
-        /// <remarks>Call on the game's thread.</remarks>
-        public IReadOnlyList<Location> GetSelfAndAncestors() => [location, .. location.GetAncestors()];
+        /// <remarks>A parent already in the list is not added, and the list ends there. Call on the game's thread.</remarks>
+        public IReadOnlyList<Location> GetSelfAndAncestors()
+        {
+            List<Location> chain = [location];
+            while (chain[^1].ParentLoc is { } parent && !chain.Contains(parent))
+            {
+                chain.Add(parent);
+            }
+            return chain;
+        }
 
         /// <summary>The locations containing the location, innermost first.</summary>
-        /// <remarks>Call on the game's thread.</remarks>
-        public IReadOnlyList<Location> GetAncestors()
-        {
-            List<Location> ancestors = [];
-            for (Location? current = location.ParentLoc; current != null; current = current.Value.ParentLoc)
-            {
-                ancestors.Add(current.Value);
-            }
-            return ancestors;
-        }
+        /// <remarks>A parent that is the location or is already in the list is not added, and the list ends there. Call on the game's thread.</remarks>
+        public IReadOnlyList<Location> GetAncestors() => [.. location.GetSelfAndAncestors().Skip(1)];
 
         /// <summary>Determines whether the location has <paramref name="keyword"/>.</summary>
         /// <remarks>Call on the game's thread.</remarks>

@@ -7,10 +7,10 @@ internal static partial class NativeRuntime
 {
     internal const string Library = "SkyrimForge.Runtime.dll";
 
-    internal static nint GetAddress(GameFunction function) => SF_Hook_FunctionAddress(function.SpecialEdition, function.AnniversaryEdition, function.VR);
+    internal static nint GetAddress(GameFunction function) => SF_Hook_FunctionAddress(function.SpecialEdition, function.AnniversaryEdition, function.VR, function.VROffset);
 
     [LibraryImport(Library)]
-    internal static partial nint SF_Hook_FunctionAddress(ulong se, ulong ae, ulong vr);
+    internal static partial nint SF_Hook_FunctionAddress(ulong se, ulong ae, ulong vr, ulong vrOffset);
 
     [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial nint SF_Hook_VTable(string name, uint table);

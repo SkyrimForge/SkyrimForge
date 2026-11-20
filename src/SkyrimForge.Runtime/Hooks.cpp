@@ -217,8 +217,12 @@ namespace
 	}
 }
 
-SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr)
+SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr, std::uint64_t vrOffset)
 {
+	if (vrOffset != 0 && REL::Module::IsVR())
+	{
+		return REL::Offset(vrOffset).address();
+	}
 	const std::uint64_t identifier = REL::Relocate(se, ae, vr);
 	if (!IsAddressLibraryIdentifier(identifier))
 	{
@@ -229,8 +233,12 @@ SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t
 }
 
 // CommonLib writes 0 if it states no identifier for this runtime.
-SF_EXPORT bool SF_AddressLibrary_Names(std::uint64_t se, std::uint64_t ae, std::uint64_t vr)
+SF_EXPORT bool SF_AddressLibrary_Names(std::uint64_t se, std::uint64_t ae, std::uint64_t vr, std::uint64_t vrOffset)
 {
+	if (vrOffset != 0 && REL::Module::IsVR())
+	{
+		return true;
+	}
 	const std::uint64_t identifier = REL::Relocate(se, ae, vr);
 	return identifier != 0 && IsAddressLibraryIdentifier(identifier);
 }

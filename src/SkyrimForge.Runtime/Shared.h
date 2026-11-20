@@ -100,4 +100,4 @@ void SF_Repair_BSTScatterTable_WrapNextFree(RE::BSTHashMap<RE::BGSDialogueBranch
 void SF_Repair_BSTScatterTable_WrapNextFree(RE::PlayerCharacter::QuestTargetsMap& table);
 
 // Returns 0 if the address library lacks the ID. CommonLib would end the process.
-SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr);
+SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr, std::uint64_t vrOffset = 0);

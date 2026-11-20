@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -22,22 +21,8 @@ public static class SoundExtensions
         /// <returns>The playback, or <c>null</c> if the game did not start the sound.</returns>
         /// <exception cref="InvalidOperationException"><paramref name="source"/> has no 3D.</exception>
         /// <remarks>Call on the game's thread.</remarks>
-        public SoundInstance? Play<TSource>(BSAudioManager audioManager, TSource source) where TSource : IObjectReference
-        {
-            if (Prepare(sound, audioManager, source, playFlags) is { } handle)
-            {
-                try
-                {
-                    return handle.Play() ? new SoundInstance(handle.SoundID) : null;
-                }
-                finally
-                {
-                    // The sound continues to play once the handle is deleted.
-                    handle.Delete();
-                }
-            }
-            return null;
-        }
+        public SoundInstance? Play<TSource>(BSAudioManager audioManager, TSource source) where TSource : IObjectReference =>
+            GetDescriptor(sound) is { } descriptor ? descriptor.Play(audioManager, source, playFlags) : null;
 
         /// <summary>Plays the sound from <paramref name="source"/> and waits for it to finish, as Papyrus's PlayAndWait does.</summary>
         /// <returns>True once the sound has finished, and false if the game did not start it.</returns>
@@ -53,57 +38,24 @@ public static class SoundExtensions
             async Task<bool> Core()
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                if (Prepare(sound, audioManager, source, playAndWaitFlags) is { } handle)
+                if (GetDescriptor(sound) is { } descriptor && descriptor.Play(audioManager, source, playAndWaitFlags) is { } instance)
                 {
-                    try
-                    {
-                        if (!handle.Play())
-                        {
-                            return false;
-                        }
-                        // The audio manager's thread registers a sound after Play returns, and IsPlaying returns false until then.
-                        var sinceStart = Stopwatch.StartNew();
-                        while (!handle.IsPlaying() && sinceStart.Elapsed < startLimit)
-                        {
-                            await timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: cancellationToken);
-                        }
-                        while (handle.IsPlaying())
-                        {
-                            await timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: cancellationToken);
-                        }
-                        return true;
-                    }
-                    finally
-                    {
-                        handle.Delete();
-                    }
+                    // The audio manager's thread registers a sound after Play returns, and IsPlaying returns false until then.
+                    await timekeeper.WaitUntilAsync(() => instance.IsPlaying, startLimit, WaitClock.Real, cancellationToken);
+                    await timekeeper.WaitUntilAsync(() => !instance.IsPlaying, Timeout.InfiniteTimeSpan, cancellationToken: cancellationToken);
+                    return true;
                 }
                 return false;
             }
         }
     }
 
-    private static BSSoundHandle? Prepare<TSource>(Sound sound, BSAudioManager audioManager, TSource source, uint flags) where TSource : IObjectReference
+    private static SoundDescriptor? GetDescriptor(Sound sound)
     {
-        if (source.GetCurrent3D() is not { } node)
-        {
-            throw new InvalidOperationException("The source reference has no loaded 3D.");
-        }
         if (!sound.IsInitialized())
         {
             sound.InitItem();
         }
-        if (sound.Descriptor is { } descriptor)
-        {
-            BSSoundHandle handle = BSSoundHandle.New();
-            audioManager.GetSoundHandle(handle, descriptor.AsBSISoundDescriptor(), flags);
-            if (handle.SetPosition(source.GetPosition()))
-            {
-                handle.SetObjectToFollow(node);
-                return handle;
-            }
-            handle.Delete();
-        }
-        return null;
+        return sound.Descriptor;
     }
 }

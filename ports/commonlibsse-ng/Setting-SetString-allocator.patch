@@ -1,0 +1,27 @@
+diff --git a/src/RE/S/Setting.cpp b/src/RE/S/Setting.cpp
+index e234ed0..c83e97c 100644
+--- a/src/RE/S/Setting.cpp
++++ b/src/RE/S/Setting.cpp
+@@ -177,14 +177,15 @@ namespace RE
+ 
+ 	void Setting::SetString(const std::string& value)
+ 	{
+-		if (data.s) {
+-			free(data.s);
+-			data.s = nullptr;
+-		}
+-
++		// A managed setting's destructor frees the text with RE::free, so the text is allocated on the game's heap.
++		// The previous text is not freed, since the text of a setting that is not managed need not be on the game's heap.
+ 		auto charlen = strlen(value.c_str()) + 1;
+-		this->data.s = new char[charlen];
+-		strcpy_s(this->data.s, charlen, value.c_str());
++		auto* text = malloc<char>(charlen);
++		if (!text) {
++			stl::report_and_fail("out of memory");
++		}
++		std::memcpy(text, value.c_str(), charlen);
++		data.s = text;
+ 	}
+ 
+ 	void Setting::SetUnsignedCharacter(std::uint8_t value)

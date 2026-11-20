@@ -17936,6 +17936,7 @@ SF_EXPORT void SF_Setting_SetColor(RE::Setting* self, unsigned int a0) { self->S
 SF_EXPORT void SF_Setting_SetColorA(RE::Setting* self, unsigned int a0) { self->SetColorA(a0); }
 SF_EXPORT void SF_Setting_SetFloat(RE::Setting* self, float a0) { self->SetFloat(a0); }
 SF_EXPORT void SF_Setting_SetInteger(RE::Setting* self, int a0) { self->SetInteger(a0); }
+SF_EXPORT void SF_Setting_SetString(RE::Setting* self, const char* a0) { self->SetString(std::basic_string<char>(a0)); }
 SF_EXPORT void SF_Setting_SetUnsignedCharacter(RE::Setting* self, unsigned char a0) { self->SetUnsignedCharacter(a0); }
 SF_EXPORT void SF_Setting_SetUnsignedInteger(RE::Setting* self, unsigned int a0) { self->SetUnsignedInteger(a0); }
 SF_EXPORT unsigned int SF_Setting__Data_A_Get(RE::Setting::Data* self) { return self->a; }

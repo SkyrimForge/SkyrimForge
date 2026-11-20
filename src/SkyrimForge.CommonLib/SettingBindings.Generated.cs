@@ -30,6 +30,7 @@ public static class SettingBindings
         public void SetColorA(uint value) => NativeBindings.SF_Setting_SetColorA(self.Address, value);
         public void SetFloat(float value) => NativeBindings.SF_Setting_SetFloat(self.Address, value);
         public void SetInteger(int value) => NativeBindings.SF_Setting_SetInteger(self.Address, value);
+        public void SetString(string value) => NativeBindings.SF_Setting_SetString(self.Address, value ?? throw new System.ArgumentNullException(nameof(value)));
         public void SetUnsignedCharacter(byte value) => NativeBindings.SF_Setting_SetUnsignedCharacter(self.Address, value);
         public void SetUnsignedInteger(uint value) => NativeBindings.SF_Setting_SetUnsignedInteger(self.Address, value);
     }

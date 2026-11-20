@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 
 namespace SkyrimForge.Game;
 
@@ -65,11 +64,7 @@ public static class GameSettingCollectionExtensions
         /// <exception cref="ArgumentNullException"><paramref name="name"/> or <paramref name="value"/> is <c>null</c>.</exception>
         /// <exception cref="KeyNotFoundException">The game has no setting named <paramref name="name"/>.</exception>
         /// <exception cref="ArgumentException">The setting named <paramref name="name"/> is not of this type.</exception>
-        public void SetString(string name, string value)
-        {
-            ArgumentNullException.ThrowIfNull(value);
-            NativeSupplements.SF_Setting_SetString(GetTypedSetting(settings, name, Setting.Type.kString).Address, value);
-        }
+        public void SetString(string name, string value) => GetTypedSetting(settings, name, Setting.Type.kString).SetString(value);
     }
 
     private static Setting GetTypedSetting(GameSettingCollection settings, string name, Setting.Type type)
@@ -82,10 +77,4 @@ public static class GameSettingCollectionExtensions
         }
         return setting;
     }
-}
-
-internal static partial class NativeSupplements
-{
-    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial void SF_Setting_SetString(nint setting, string value);
 }

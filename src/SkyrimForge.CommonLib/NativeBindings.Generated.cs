@@ -53334,6 +53334,9 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     internal static partial void SF_Setting_SetInteger(nint self, int value);
 
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_Setting_SetString(nint self, string value);
+
     [LibraryImport(library)]
     internal static partial void SF_Setting_SetUnsignedCharacter(nint self, byte value);
 

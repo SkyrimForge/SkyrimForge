@@ -10,6 +10,7 @@ public static class CombatBehaviorTreeNodeBindings
     extension<T>(T self) where T : ICombatBehaviorTreeNode
     {
         public void Abort(CombatBehaviorThread thread) => NativeBindings.SF_CombatBehaviorTreeNode_Abort(self.Address, thread.Address);
+        public ReadableGameList<CombatBehaviorTreeNode> Children => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_CombatBehaviorTreeNode_Children(address, ref first, capacity), CombatBehaviorTreeNode.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_CombatBehaviorTreeNode_Children)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_CombatBehaviorTreeNode_Children(address, ref first, capacity), CombatBehaviorTreeNode.OrNull) };
         public void Enter(CombatBehaviorThread thread) => NativeBindings.SF_CombatBehaviorTreeNode_Enter(self.Address, thread.Address);
         public void Exit(CombatBehaviorThread thread) => NativeBindings.SF_CombatBehaviorTreeNode_Exit(self.Address, thread.Address);
         public string GetCombatBehaviorTreeNodeType() => BindingUtility.CopyNonNullString(NativeBindings.SF_CombatBehaviorTreeNode_GetType(self.Address));

@@ -11,6 +11,8 @@ public static class hkRefVariantBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkRefVariant_Delete(self.Address);
+        public hkReferencedObject? Get() => hkReferencedObject.OrNull(NativeBindings.SF_hkRefVariant_get(self.Address));
+        public void Reset() => NativeBindings.SF_hkRefVariant_reset(self.Address);
     }
 
     extension(hkRefVariant)

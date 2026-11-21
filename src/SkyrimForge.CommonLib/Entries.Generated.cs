@@ -510,6 +510,42 @@ internal struct Entry_uint_BGSCellNumericIDArrayMap
 
 // One entry of the container unsigned int keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
+internal struct Entry_uint_BGSConstructCellBlocksMap
+{
+    public uint Key;
+
+    public nint Value;
+}
+
+// One entry of the container unsigned int keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_uint_BGSConstructCellSubBlocksMap
+{
+    public uint Key;
+
+    public nint Value;
+}
+
+// One entry of the container unsigned int keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_uint_BGSConstructCellsMap
+{
+    public uint Key;
+
+    public nint Value;
+}
+
+// One entry of the container unsigned int keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_uint_BGSConstructFormsMap
+{
+    public uint Key;
+
+    public nint Value;
+}
+
+// One entry of the container unsigned int keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_BGSCreatedObjectManager_CreatedMagicItemData
 {
     public uint Key;
@@ -609,6 +645,15 @@ internal struct Entry_uint_CombatThreat
 
 // One entry of the container unsigned int keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
+internal struct Entry_uint_ConstructFormData
+{
+    public uint Key;
+
+    public nint Value;
+}
+
+// One entry of the container unsigned int keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_CraftingSubMenus_ConstructibleObjectMenu_FilterFlags
 {
     public uint Key;
@@ -655,6 +700,15 @@ internal struct Entry_uint_NiAVObject
 // One entry of the container unsigned int keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_uint_ObjectReference
+{
+    public uint Key;
+
+    public nint Value;
+}
+
+// One entry of the container unsigned int keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_uint_SetEventData
 {
     public uint Key;
 

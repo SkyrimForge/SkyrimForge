@@ -9,6 +9,15 @@ public static class TESRegionPointBindings
 {
     extension(TESRegionPoint self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_TESRegionPoint_Delete(self.Address);
         public NiPoint2 Point => NiPoint2.FromAddress(NativeBindings.SF_TESRegionPoint_Point_Get(self.Address));
+    }
+
+    extension(TESRegionPoint)
+    {
+        /// <summary>Allocates RE::TESRegionPoint on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static TESRegionPoint New() => TESRegionPoint.FromAddress(NativeBindings.SF_TESRegionPoint_New());
     }
 }

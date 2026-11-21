@@ -3246,6 +3246,29 @@ public readonly partial record struct BGSConstructCellBlocksMap : IAddressable
     internal static BGSConstructCellBlocksMap? OrNull(nint address) => address != 0 ? new BGSConstructCellBlocksMap(address) : null;
 }
 
+/// <summary>A view over RE::BGSConstructCellSubBlocksMap. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct BGSConstructCellSubBlocksMap : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private BGSConstructCellSubBlocksMap(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. Use BGSConstructCellSubBlocksMap.New(), which allocates one on the game's heap.", error: true)]
+    public BGSConstructCellSubBlocksMap() => address = 0;
+
+    internal static BGSConstructCellSubBlocksMap FromAddress(nint address) => new BGSConstructCellSubBlocksMap(address);
+
+    internal static BGSConstructCellSubBlocksMap? OrNull(nint address) => address != 0 ? new BGSConstructCellSubBlocksMap(address) : null;
+}
+
 /// <summary>A view over RE::BGSConstructCellsMap. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct BGSConstructCellsMap : IAddressable
 {
@@ -54584,6 +54607,29 @@ public readonly partial record struct SegmentData : IAddressable
     internal static SegmentData? OrNull(nint address) => address != 0 ? new SegmentData(address) : null;
 }
 
+/// <summary>A view over RE::SetEventData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct SetEventData : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private SetEventData(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public SetEventData() => address = 0;
+
+    internal static SetEventData FromAddress(nint address) => new SetEventData(address);
+
+    internal static SetEventData? OrNull(nint address) => address != 0 ? new SetEventData(address) : null;
+}
+
 /// <summary>A view over RE::Setting. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct Setting : IAddressable
 {
@@ -58966,7 +59012,7 @@ public readonly partial record struct TESRegionPoint : IAddressable
     private TESRegionPoint(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use TESRegionPoint.New(), which allocates one on the game's heap.", error: true)]
     public TESRegionPoint() => address = 0;
 
     internal static TESRegionPoint FromAddress(nint address) => new TESRegionPoint(address);
@@ -62186,6 +62232,15 @@ public readonly partial record struct Weather : IForm
         internal static FogData? OrNull(nint address) => address != 0 ? new FogData(address) : null;
     }
 
+    /// <summary>Mirrors RE::TESWeather::SoundType.</summary>
+    public enum SoundType : int
+    {
+        kDefault = 0,
+        kPrecip = 1,
+        kWind = 2,
+        kThunder = 3
+    }
+
     /// <summary>Mirrors RE::TESWeather::WeatherDataFlag.</summary>
     [Flags]
     public enum WeatherDataFlag : int
@@ -62197,6 +62252,29 @@ public readonly partial record struct Weather : IForm
         kSnow = 8,
         kPermAurora = 16,
         kAuroraFollowsSun = 32
+    }
+
+    /// <summary>A view over RE::TESWeather::WeatherSound. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+    public readonly partial record struct WeatherSound : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private WeatherSound(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use Weather.WeatherSound.New(), which allocates one on the game's heap.", error: true)]
+        public WeatherSound() => address = 0;
+
+        internal static WeatherSound FromAddress(nint address) => new WeatherSound(address);
+
+        internal static WeatherSound? OrNull(nint address) => address != 0 ? new WeatherSound(address) : null;
     }
 
     /// <summary>A view over RE::TESWeather::WeatherSoundList. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>

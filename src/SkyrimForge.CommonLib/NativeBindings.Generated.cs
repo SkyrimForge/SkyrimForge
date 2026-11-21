@@ -3178,6 +3178,9 @@ internal static partial class NativeBindings
     internal static partial void SF_Atmosphere_UpdateFogDistance_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
+    internal static partial int SF_AttackAnimationArrayMap_Entries(nint self, ref Entry_uint_SetEventData buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_AttackBlockHandler_GetRuntimeData(nint self);
 
     [LibraryImport(library)]
@@ -3767,6 +3770,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BGSCellNumericIDArrayMap_Delete(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_BGSCellNumericIDArrayMap_Entries(nint self, ref Entry_uint_uint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BGSCellNumericIDArrayMap_New();
 
     [LibraryImport(library)]
@@ -3826,6 +3832,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BGSConstructCellBlocksMap_Delete(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_BGSConstructCellBlocksMap_Entries(nint self, ref Entry_uint_BGSConstructCellSubBlocksMap buffer, int capacity);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_BGSConstructCellBlocksMap_IsExteriors_Get(nint self);
 
@@ -3842,7 +3851,19 @@ internal static partial class NativeBindings
     internal static partial void SF_BGSConstructCellBlocksMap_PersistentCell_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BGSConstructCellSubBlocksMap_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BGSConstructCellSubBlocksMap_Entries(nint self, ref Entry_uint_BGSConstructCellsMap buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSConstructCellSubBlocksMap_New();
+
+    [LibraryImport(library)]
     internal static partial void SF_BGSConstructCellsMap_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BGSConstructCellsMap_Entries(nint self, ref Entry_uint_BGSConstructFormsMap buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_BGSConstructCellsMap_New();
@@ -3890,6 +3911,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BGSConstructFormsMap_Delete(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_BGSConstructFormsMap_Entries(nint self, ref Entry_uint_ConstructFormData buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial uint SF_BGSConstructFormsMap_Flags_Get(nint self);
 
     [LibraryImport(library)]
@@ -3900,6 +3924,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BGSConstructWorldSpacesMap_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BGSConstructWorldSpacesMap_Entries(nint self, ref Entry_uint_BGSConstructCellBlocksMap buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_BGSConstructWorldSpacesMap_New();
@@ -17081,6 +17108,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSScript__Internal__AttachedScript_New();
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSScript__Internal__AttachedScript_get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSScript__Internal__AttachedScript_reset(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSScript__Internal__CodeTasklet_ErrorLogger_Get(nint self);
 
     [LibraryImport(library)]
@@ -23767,6 +23800,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_CombatBehaviorTreeNode_Abort(nint self, nint thread);
+
+    [LibraryImport(library)]
+    internal static partial int SF_CombatBehaviorTreeNode_Children(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial void SF_CombatBehaviorTreeNode_Enter(nint self, nint thread);
@@ -45335,6 +45371,9 @@ internal static partial class NativeBindings
     internal static partial void SF_NiFormArray_Delete(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_NiFormArray_Entries(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiFormArray_New();
 
     [LibraryImport(library)]
@@ -53925,6 +53964,12 @@ internal static partial class NativeBindings
     internal static partial void SF_SendHUDMessage_ShowHUDMessage(string notification, string? soundToPlay, [MarshalAs(UnmanagedType.U1)] bool cancelIfAlreadyQueued);
 
     [LibraryImport(library)]
+    internal static partial nint SF_SetEventData_EventName_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_SetEventData_EventName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_Setting_Data_Get(nint self);
 
     [LibraryImport(library)]
@@ -56845,6 +56890,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TESFileArray_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_TESFileArray_Entries(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_TESFileArray_New();
@@ -61181,6 +61229,9 @@ internal static partial class NativeBindings
     internal static partial void SF_TESRegionData__DataHeader_Priority_Set(nint self, byte value);
 
     [LibraryImport(library)]
+    internal static partial int SF_TESRegionList_Entries(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_TESRegionList_OwnsRegionMemory_Get(nint self);
 
@@ -61201,6 +61252,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TESRegionPointList_DistanceInsideAtMax_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_TESRegionPointList_Entries(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_TESRegionPointList_LastScaleResult_Get(nint self);
@@ -61244,6 +61298,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TESRegionPointList__ScaleResult_Scale_Set(nint self, float value);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TESRegionPoint_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESRegionPoint_New();
 
     [LibraryImport(library)]
     internal static partial nint SF_TESRegionPoint_Point_Get(nint self);
@@ -62385,7 +62445,28 @@ internal static partial class NativeBindings
     internal static partial void SF_TESWeather__WeatherSoundList_Delete(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_TESWeather__WeatherSoundList_Entries(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_TESWeather__WeatherSoundList_New();
+
+    [LibraryImport(library)]
+    internal static partial void SF_TESWeather__WeatherSound_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESWeather__WeatherSound_New();
+
+    [LibraryImport(library)]
+    internal static partial uint SF_TESWeather__WeatherSound_SoundFormID_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TESWeather__WeatherSound_SoundFormID_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_TESWeather__WeatherSound_Type_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_TESWeather__WeatherSound_Type_Set(nint self, uint value);
 
     [LibraryImport(library)]
     internal static partial float SF_TESWeightForm_Weight_Get(nint self);
@@ -67975,6 +68056,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkRefVariant_New();
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkRefVariant_get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_hkRefVariant_reset(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_hkReferencedObject_AddReference(nint self);

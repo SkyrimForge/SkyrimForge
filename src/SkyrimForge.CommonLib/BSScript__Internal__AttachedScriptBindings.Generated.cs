@@ -11,6 +11,8 @@ public static class BSScript__Internal__AttachedScriptBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__Internal__AttachedScript_Delete(self.Address);
+        public BSScript.Object_? Get() => BSScript.Object_.OrNull(NativeBindings.SF_BSScript__Internal__AttachedScript_get(self.Address));
+        public void Reset() => NativeBindings.SF_BSScript__Internal__AttachedScript_reset(self.Address);
     }
 
     extension(BSScript.Internal.AttachedScript)

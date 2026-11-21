@@ -198,6 +198,10 @@ struct SF_Entry_string_int { const char* key; int value; };
 struct SF_Entry_string_uint { const char* key; unsigned int value; };
 struct SF_Entry_uint_Actor { unsigned int key; RE::Actor* value; };
 struct SF_Entry_uint_BGSCellNumericIDArrayMap { unsigned int key; RE::BGSCellNumericIDArrayMap* value; };
+struct SF_Entry_uint_BGSConstructCellBlocksMap { unsigned int key; RE::BGSConstructCellBlocksMap* value; };
+struct SF_Entry_uint_BGSConstructCellSubBlocksMap { unsigned int key; RE::BGSConstructCellSubBlocksMap* value; };
+struct SF_Entry_uint_BGSConstructCellsMap { unsigned int key; RE::BGSConstructCellsMap* value; };
+struct SF_Entry_uint_BGSConstructFormsMap { unsigned int key; RE::BGSConstructFormsMap* value; };
 struct SF_Entry_uint_BGSCreatedObjectManager_CreatedMagicItemData { unsigned int key; const RE::BGSCreatedObjectManager::CreatedMagicItemData* value; };
 struct SF_Entry_uint_BSGameSound { unsigned int key; RE::BSGameSound* value; };
 struct SF_Entry_uint_BSGraphics_ComputeShader { unsigned int key; RE::BSGraphics::ComputeShader* value; };
@@ -209,12 +213,14 @@ struct SF_Entry_uint_BSSoundInfo { unsigned int key; RE::BSSoundInfo* value; };
 struct SF_Entry_uint_CellID { unsigned int key; const RE::CellID* value; };
 struct SF_Entry_uint_CellLoaderTask { unsigned int key; RE::CellLoaderTask* value; };
 struct SF_Entry_uint_CombatThreat { unsigned int key; RE::CombatThreat* value; };
+struct SF_Entry_uint_ConstructFormData { unsigned int key; const RE::ConstructFormData* value; };
 struct SF_Entry_uint_CraftingSubMenus_ConstructibleObjectMenu_FilterFlags { unsigned int key; RE::CraftingSubMenus::ConstructibleObjectMenu::FilterFlags value; };
 struct SF_Entry_uint_Form { unsigned int key; RE::TESForm* value; };
 struct SF_Entry_uint_Location { unsigned int key; RE::BGSLocation* value; };
 struct SF_Entry_uint_NavMeshInfo { unsigned int key; RE::NavMeshInfo* value; };
 struct SF_Entry_uint_NiAVObject { unsigned int key; RE::NiAVObject* value; };
 struct SF_Entry_uint_ObjectReference { unsigned int key; RE::TESObjectREFR* value; };
+struct SF_Entry_uint_SetEventData { unsigned int key; const RE::SetEventData* value; };
 struct SF_Entry_uint_byte { unsigned int key; unsigned char value; };
 struct SF_Entry_uint_string { unsigned int key; const char* value; };
 struct SF_Entry_uint_uint { unsigned int key; unsigned int value; };
@@ -1271,6 +1277,13 @@ SF_EXPORT RE::BSTriShape* SF_Atmosphere_SkyQuad_Get(RE::Atmosphere* self) { retu
 SF_EXPORT RE::NiNode* SF_Atmosphere_SkyQuadNode_Get(RE::Atmosphere* self) { return self->skyQuadNode.get(); }
 SF_EXPORT bool SF_Atmosphere_UpdateFogDistance_Get(RE::Atmosphere* self) { return self->updateFogDistance; }
 SF_EXPORT void SF_Atmosphere_UpdateFogDistance_Set(RE::Atmosphere* self, bool value) { self->updateFogDistance = value; }
+SF_EXPORT std::int32_t SF_AttackAnimationArrayMap_Entries(RE::AttackAnimationArrayMap* self, SF_Entry_uint_SetEventData* buffer, std::int32_t capacity) {
+    std::int32_t total = 0;
+    for (const auto& outer : *self) {
+        total = SF_CopyEntries(outer.second, buffer, capacity, [&](auto& slot, const auto& entry) { slot = { outer.first, &entry }; }, total);
+    }
+    return total;
+}
 SF_EXPORT RE::AttackBlockHandler::RUNTIME_DATA& SF_AttackBlockHandler_GetRuntimeData(RE::AttackBlockHandler* self) { return self->GetRuntimeData(); }
 SF_EXPORT unsigned char SF_AttackBlockHandler__RUNTIME_DATA_AttackCount_Get(RE::AttackBlockHandler::RUNTIME_DATA* self) { return self->attackCount; }
 SF_EXPORT void SF_AttackBlockHandler__RUNTIME_DATA_AttackCount_Set(RE::AttackBlockHandler::RUNTIME_DATA* self, unsigned char value) { self->attackCount = value; }
@@ -1466,6 +1479,13 @@ SF_EXPORT void SF_BGSCameraShot__CAMERA_SHOT_DATA_TargetPercentBetweenActors_Set
 SF_EXPORT float SF_BGSCameraShot__CAMERA_SHOT_DATA_TargetTimeMult_Get(RE::BGSCameraShot::CAMERA_SHOT_DATA* self) { return self->targetTimeMult; }
 SF_EXPORT void SF_BGSCameraShot__CAMERA_SHOT_DATA_TargetTimeMult_Set(RE::BGSCameraShot::CAMERA_SHOT_DATA* self, float value) { self->targetTimeMult = value; }
 SF_EXPORT void SF_BGSCellNumericIDArrayMap_Delete(RE::BGSCellNumericIDArrayMap* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT std::int32_t SF_BGSCellNumericIDArrayMap_Entries(RE::BGSCellNumericIDArrayMap* self, SF_Entry_uint_uint* buffer, std::int32_t capacity) {
+    std::int32_t total = 0;
+    for (const auto& outer : *self) {
+        total = SF_CopyEntries(outer.second, buffer, capacity, [&](auto& slot, const auto& entry) { slot = { outer.first, entry }; }, total);
+    }
+    return total;
+}
 SF_EXPORT RE::BGSCellNumericIDArrayMap* SF_BGSCellNumericIDArrayMap_New() { return SF_NewOnGameHeap<RE::BGSCellNumericIDArrayMap>(); }
 SF_EXPORT std::int32_t SF_BGSCollisionLayer_CollidesWith(RE::BGSCollisionLayer* self, RE::BGSCollisionLayer ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->collidesWith, buffer, capacity); }
 SF_EXPORT void SF_BGSCollisionLayer_CollidesWith_Clear(RE::BGSCollisionLayer* self) { self->collidesWith.clear(); }
@@ -1485,12 +1505,17 @@ SF_EXPORT unsigned int SF_BGSColorForm_Flags_Get(RE::BGSColorForm* self) { retur
 SF_EXPORT void SF_BGSColorForm_Flags_Set(RE::BGSColorForm* self, unsigned int value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
 SF_EXPORT bool SF_BGSColorForm_IsPlayable(RE::BGSColorForm* self) { return self->IsPlayable(); }
 SF_EXPORT void SF_BGSConstructCellBlocksMap_Delete(RE::BGSConstructCellBlocksMap* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT std::int32_t SF_BGSConstructCellBlocksMap_Entries(RE::BGSConstructCellBlocksMap* self, SF_Entry_uint_BGSConstructCellSubBlocksMap* buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
 SF_EXPORT bool SF_BGSConstructCellBlocksMap_IsExteriors_Get(RE::BGSConstructCellBlocksMap* self) { return self->isExteriors; }
 SF_EXPORT void SF_BGSConstructCellBlocksMap_IsExteriors_Set(RE::BGSConstructCellBlocksMap* self, bool value) { self->isExteriors = value; }
 SF_EXPORT RE::BGSConstructCellBlocksMap* SF_BGSConstructCellBlocksMap_New() { return SF_NewOnGameHeap<RE::BGSConstructCellBlocksMap>(); }
 SF_EXPORT RE::BGSConstructFormsMap* SF_BGSConstructCellBlocksMap_PersistentCell_Get(RE::BGSConstructCellBlocksMap* self) { return self->persistentCell; }
 SF_EXPORT void SF_BGSConstructCellBlocksMap_PersistentCell_Set(RE::BGSConstructCellBlocksMap* self, RE::BGSConstructFormsMap* value) { self->persistentCell = value; }
+SF_EXPORT void SF_BGSConstructCellSubBlocksMap_Delete(RE::BGSConstructCellSubBlocksMap* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT std::int32_t SF_BGSConstructCellSubBlocksMap_Entries(RE::BGSConstructCellSubBlocksMap* self, SF_Entry_uint_BGSConstructCellsMap* buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
+SF_EXPORT RE::BGSConstructCellSubBlocksMap* SF_BGSConstructCellSubBlocksMap_New() { return SF_NewOnGameHeap<RE::BGSConstructCellSubBlocksMap>(); }
 SF_EXPORT void SF_BGSConstructCellsMap_Delete(RE::BGSConstructCellsMap* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT std::int32_t SF_BGSConstructCellsMap_Entries(RE::BGSConstructCellsMap* self, SF_Entry_uint_BGSConstructFormsMap* buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
 SF_EXPORT RE::BGSConstructCellsMap* SF_BGSConstructCellsMap_New() { return SF_NewOnGameHeap<RE::BGSConstructCellsMap>(); }
 SF_EXPORT RE::BGSConstructedForms* SF_BGSConstructFormsInAllFilesMap_ConstructedForms_Get(RE::BGSConstructFormsInAllFilesMap* self) { return &self->constructedForms; }
 SF_EXPORT unsigned int SF_BGSConstructFormsInAllFilesMap_Count_Get(RE::BGSConstructFormsInAllFilesMap* self) { return self->count; }
@@ -1508,8 +1533,10 @@ SF_EXPORT void SF_BGSConstructFormsInFileMap_WorldSpacesMap_Set(RE::BGSConstruct
 SF_EXPORT void SF_BGSConstructFormsMap_Delete(RE::BGSConstructFormsMap* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned int SF_BGSConstructFormsMap_Flags_Get(RE::BGSConstructFormsMap* self) { return self->flags; }
 SF_EXPORT void SF_BGSConstructFormsMap_Flags_Set(RE::BGSConstructFormsMap* self, unsigned int value) { self->flags = value; }
+SF_EXPORT std::int32_t SF_BGSConstructFormsMap_Entries(RE::BGSConstructFormsMap* self, SF_Entry_uint_ConstructFormData* buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, &entry.second }; }); }
 SF_EXPORT RE::BGSConstructFormsMap* SF_BGSConstructFormsMap_New() { return SF_NewOnGameHeap<RE::BGSConstructFormsMap>(); }
 SF_EXPORT void SF_BGSConstructWorldSpacesMap_Delete(RE::BGSConstructWorldSpacesMap* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT std::int32_t SF_BGSConstructWorldSpacesMap_Entries(RE::BGSConstructWorldSpacesMap* self, SF_Entry_uint_BGSConstructCellBlocksMap* buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
 SF_EXPORT RE::BGSConstructWorldSpacesMap* SF_BGSConstructWorldSpacesMap_New() { return SF_NewOnGameHeap<RE::BGSConstructWorldSpacesMap>(); }
 SF_EXPORT std::int32_t SF_BGSConstructedForms_Data(RE::BGSConstructedForms* self, std::int32_t a0, const RE::ConstructFormData** buffer, std::int32_t capacity) { return (a0 < 0 || a0 >= 3) ? 0 : SF_CopyEntries(self->data[a0], buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT RE::BGSKeyword* SF_BGSConstructibleObject_BenchKeyword_Get(RE::BGSConstructibleObject* self) { return self->benchKeyword; }
@@ -5865,7 +5892,9 @@ SF_EXPORT void SF_BSScript__IVirtualMachine__Awaitable_Delete(RE::BSScript::IVir
 SF_EXPORT RE::BSScript::IVirtualMachine::Awaitable* SF_BSScript__IVirtualMachine__Awaitable_New() { return SF_NewOnGameHeap<RE::BSScript::IVirtualMachine::Awaitable>(); }
 SF_EXPORT void SF_BSScript__IVirtualMachine__Awaitable_SetPending(RE::BSScript::IVirtualMachine::Awaitable* self, bool a0) { self->SetPending(a0); }
 SF_EXPORT void SF_BSScript__Internal__AttachedScript_Delete(RE::BSScript::Internal::AttachedScript* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::BSScript::Object* SF_BSScript__Internal__AttachedScript_get(RE::BSScript::Internal::AttachedScript* self) { return self->get(); }
 SF_EXPORT RE::BSScript::Internal::AttachedScript* SF_BSScript__Internal__AttachedScript_New() { return SF_NewOnGameHeap<RE::BSScript::Internal::AttachedScript>(); }
+SF_EXPORT void SF_BSScript__Internal__AttachedScript_reset(RE::BSScript::Internal::AttachedScript* self) { self->reset(); }
 SF_EXPORT RE::BSScript::ErrorLogger* SF_BSScript__Internal__CodeTasklet_ErrorLogger_Get(RE::BSScript::Internal::CodeTasklet* self) { return self->errorLogger; }
 SF_EXPORT void SF_BSScript__Internal__CodeTasklet_ErrorLogger_Set(RE::BSScript::Internal::CodeTasklet* self, RE::BSScript::ErrorLogger* value) { self->errorLogger = value; }
 SF_EXPORT unsigned int SF_BSScript__Internal__CodeTasklet_FrameMemoryPage_Get(RE::BSScript::Internal::CodeTasklet* self) { return self->frameMemoryPage; }
@@ -8070,6 +8099,7 @@ SF_EXPORT void SF_CombatBehaviorThread_Update(RE::CombatBehaviorThread* self) { 
 SF_EXPORT const char* SF_CombatBehaviorTreeLinkNode_LinkName_Get(RE::CombatBehaviorTreeLinkNode* self) { return self->linkName.c_str(); }
 SF_EXPORT void SF_CombatBehaviorTreeLinkNode_LinkName_Set(RE::CombatBehaviorTreeLinkNode* self, const char* value) { self->linkName = value != nullptr ? value : ""; }
 SF_EXPORT void SF_CombatBehaviorTreeNode_Abort(RE::CombatBehaviorTreeNode* self, RE::CombatBehaviorThread* a0) { self->Abort(a0); }
+SF_EXPORT std::int32_t SF_CombatBehaviorTreeNode_Children(RE::CombatBehaviorTreeNode* self, RE::CombatBehaviorTreeNode ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->children, buffer, capacity); }
 SF_EXPORT void SF_CombatBehaviorTreeNode_Enter(RE::CombatBehaviorTreeNode* self, RE::CombatBehaviorThread* a0) { self->Enter(a0); }
 SF_EXPORT void SF_CombatBehaviorTreeNode_Exit(RE::CombatBehaviorTreeNode* self, RE::CombatBehaviorThread* a0) { self->Exit(a0); }
 SF_EXPORT const char* SF_CombatBehaviorTreeNode_GetType(RE::CombatBehaviorTreeNode* self) { return self->GetType().c_str(); }
@@ -15193,6 +15223,7 @@ SF_EXPORT void SF_NiFogProperty_FarColor_Set(RE::NiFogProperty* self, RE::NiColo
 SF_EXPORT RE::NiColor SF_NiFogProperty_NearColor_Get(RE::NiFogProperty* self) { return self->nearColor; }
 SF_EXPORT void SF_NiFogProperty_NearColor_Set(RE::NiFogProperty* self, RE::NiColor value) { self->nearColor = value; }
 SF_EXPORT void SF_NiFormArray_Delete(RE::NiFormArray* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT std::int32_t SF_NiFormArray_Entries(RE::NiFormArray* self, RE::TESForm ** buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity); }
 SF_EXPORT RE::NiFormArray* SF_NiFormArray_New() { return SF_NewOnGameHeap<RE::NiFormArray>(); }
 SF_EXPORT bool SF_NiFrustum_BOrtho_Get(RE::NiFrustum* self) { return self->bOrtho; }
 SF_EXPORT void SF_NiFrustum_BOrtho_Set(RE::NiFrustum* self, bool value) { self->bOrtho = value; }
@@ -18054,6 +18085,8 @@ SF_EXPORT void SF_SegmentData_Index_Set(RE::SegmentData* self, unsigned int valu
 SF_EXPORT RE::SegmentData* SF_SegmentData_New() { return SF_NewOnGameHeap<RE::SegmentData>(); }
 SF_EXPORT unsigned int SF_SegmentData_NumTris_Get(RE::SegmentData* self) { return self->numTris; }
 SF_EXPORT void SF_SegmentData_NumTris_Set(RE::SegmentData* self, unsigned int value) { self->numTris = value; }
+SF_EXPORT const char* SF_SetEventData_EventName_Get(RE::SetEventData* self) { return self->eventName.c_str(); }
+SF_EXPORT void SF_SetEventData_EventName_Set(RE::SetEventData* self, const char* value) { self->eventName = value != nullptr ? value : ""; }
 SF_EXPORT RE::Setting::Data* SF_Setting_Data_Get(RE::Setting* self) { return &self->data; }
 SF_EXPORT bool SF_Setting_GetBool(RE::Setting* self) { return self->GetBool(); }
 SF_EXPORT signed char SF_Setting_GetCharacter(RE::Setting* self) { return self->GetCharacter(); }
@@ -19244,6 +19277,7 @@ SF_EXPORT void SF_TESFile_ThreadSafeParent_Set(RE::TESFile* self, RE::TESFile* v
 SF_EXPORT float SF_TESFile_Version_Get(RE::TESFile* self) { return self->version; }
 SF_EXPORT void SF_TESFile_Version_Set(RE::TESFile* self, float value) { self->version = value; }
 SF_EXPORT void SF_TESFileArray_Delete(RE::TESFileArray* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT std::int32_t SF_TESFileArray_Entries(RE::TESFileArray* self, RE::TESFile ** buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity); }
 SF_EXPORT RE::TESFileArray* SF_TESFileArray_New() { return SF_NewOnGameHeap<RE::TESFileArray>(); }
 SF_EXPORT void SF_TESFileCollection_Delete(RE::TESFileCollection* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT std::int32_t SF_TESFileCollection_Files(RE::TESFileCollection* self, RE::TESFile ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->files, buffer, capacity); }
@@ -20664,14 +20698,18 @@ SF_EXPORT RE::BGSSoundDescriptorForm* SF_TESRegionDataSound__Sound_Sound_Get(RE:
 SF_EXPORT void SF_TESRegionDataSound__Sound_Sound_Set(RE::TESRegionDataSound::Sound* self, RE::BGSSoundDescriptorForm* value) { self->sound = value; }
 SF_EXPORT std::int32_t SF_TESRegionDataWeather_WeatherTypes(RE::TESRegionDataWeather* self, RE::WeatherType ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->weatherTypes, buffer, capacity); }
 SF_EXPORT void SF_TESRegionDataWeather_WeatherTypes_PushBack(RE::TESRegionDataWeather* self, RE::WeatherType * value) { auto& list = self->weatherTypes; if (list.empty()) { list.push_front(value); return; } auto last = list.begin(); for (auto next = std::next(last); next != list.end(); ++next) { last = next; } list.insert_after(last, value); }
+SF_EXPORT std::int32_t SF_TESRegionList_Entries(RE::TESRegionList* self, RE::TESRegion ** buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity); }
 SF_EXPORT bool SF_TESRegionList_OwnsRegionMemory_Get(RE::TESRegionList* self) { return self->ownsRegionMemory; }
 SF_EXPORT void SF_TESRegionList_OwnsRegionMemory_Set(RE::TESRegionList* self, bool value) { self->ownsRegionMemory = value; }
+SF_EXPORT void SF_TESRegionPoint_Delete(RE::TESRegionPoint* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::TESRegionPoint* SF_TESRegionPoint_New() { return SF_NewOnGameHeap<RE::TESRegionPoint>(); }
 SF_EXPORT RE::NiPoint2* SF_TESRegionPoint_Point_Get(RE::TESRegionPoint* self) { return &self->point; }
 SF_EXPORT unsigned int SF_TESRegionPointList_Count_Get(RE::TESRegionPointList* self) { return self->count; }
 SF_EXPORT void SF_TESRegionPointList_Count_Set(RE::TESRegionPointList* self, unsigned int value) { self->count = value; }
 SF_EXPORT void SF_TESRegionPointList_Delete(RE::TESRegionPointList* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned int SF_TESRegionPointList_DistanceInsideAtMax_Get(RE::TESRegionPointList* self) { return self->distanceInsideAtMax; }
 SF_EXPORT void SF_TESRegionPointList_DistanceInsideAtMax_Set(RE::TESRegionPointList* self, unsigned int value) { self->distanceInsideAtMax = value; }
+SF_EXPORT std::int32_t SF_TESRegionPointList_Entries(RE::TESRegionPointList* self, RE::TESRegionPoint ** buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity); }
 SF_EXPORT RE::TESRegionPointList::ScaleResult* SF_TESRegionPointList_LastScaleResult_Get(RE::TESRegionPointList* self) { return self->lastScaleResult; }
 SF_EXPORT void SF_TESRegionPointList_LastScaleResult_Set(RE::TESRegionPointList* self, RE::TESRegionPointList::ScaleResult* value) { self->lastScaleResult = value; }
 SF_EXPORT RE::NiPoint2* SF_TESRegionPointList_Maximums_Get(RE::TESRegionPointList* self) { return &self->maximums; }
@@ -21100,7 +21138,14 @@ SF_EXPORT float SF_TESWeather__FogData_NightNear_Get(RE::TESWeather::FogData* se
 SF_EXPORT void SF_TESWeather__FogData_NightNear_Set(RE::TESWeather::FogData* self, float value) { self->nightNear = value; }
 SF_EXPORT float SF_TESWeather__FogData_NightPower_Get(RE::TESWeather::FogData* self) { return self->nightPower; }
 SF_EXPORT void SF_TESWeather__FogData_NightPower_Set(RE::TESWeather::FogData* self, float value) { self->nightPower = value; }
+SF_EXPORT void SF_TESWeather__WeatherSound_Delete(RE::TESWeather::WeatherSound* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::TESWeather::WeatherSound* SF_TESWeather__WeatherSound_New() { return SF_NewOnGameHeap<RE::TESWeather::WeatherSound>(); }
+SF_EXPORT unsigned int SF_TESWeather__WeatherSound_SoundFormID_Get(RE::TESWeather::WeatherSound* self) { return self->soundFormID; }
+SF_EXPORT void SF_TESWeather__WeatherSound_SoundFormID_Set(RE::TESWeather::WeatherSound* self, unsigned int value) { self->soundFormID = value; }
+SF_EXPORT unsigned int SF_TESWeather__WeatherSound_Type_Get(RE::TESWeather::WeatherSound* self) { return self->type.underlying(); }
+SF_EXPORT void SF_TESWeather__WeatherSound_Type_Set(RE::TESWeather::WeatherSound* self, unsigned int value) { self->type = static_cast<decltype(self->type)::enum_type>(value); }
 SF_EXPORT void SF_TESWeather__WeatherSoundList_Delete(RE::TESWeather::WeatherSoundList* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT std::int32_t SF_TESWeather__WeatherSoundList_Entries(RE::TESWeather::WeatherSoundList* self, RE::TESWeather::WeatherSound ** buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity); }
 SF_EXPORT RE::TESWeather::WeatherSoundList* SF_TESWeather__WeatherSoundList_New() { return SF_NewOnGameHeap<RE::TESWeather::WeatherSoundList>(); }
 SF_EXPORT float SF_TESWeightForm_Weight_Get(RE::TESWeightForm* self) { return self->weight; }
 SF_EXPORT void SF_TESWeightForm_Weight_Set(RE::TESWeightForm* self, float value) { self->weight = value; }
@@ -22884,7 +22929,9 @@ SF_EXPORT void SF_hkQuaternion_Delete(RE::hkQuaternion* self) { SF_DeleteOnGameH
 SF_EXPORT RE::hkQuaternion* SF_hkQuaternion_New() { return SF_NewOnGameHeap<RE::hkQuaternion>(); }
 SF_EXPORT RE::hkVector4* SF_hkQuaternion_Vec_Get(RE::hkQuaternion* self) { return &self->vec; }
 SF_EXPORT void SF_hkRefVariant_Delete(RE::hkRefVariant* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::hkReferencedObject* SF_hkRefVariant_get(RE::hkRefVariant* self) { return self->get(); }
 SF_EXPORT RE::hkRefVariant* SF_hkRefVariant_New() { return SF_NewOnGameHeap<RE::hkRefVariant>(); }
+SF_EXPORT void SF_hkRefVariant_reset(RE::hkRefVariant* self) { self->reset(); }
 SF_EXPORT void SF_hkReferencedObject_AddReference(RE::hkReferencedObject* self) { self->AddReference(); }
 SF_EXPORT void SF_hkReferencedObject_CalcContentStatistics(RE::hkReferencedObject* self, RE::hkStatisticsCollector* a0, const RE::hkClass* a1) { self->CalcContentStatistics(a0, a1); }
 SF_EXPORT int SF_hkReferencedObject_GetAllocatedSize(RE::hkReferencedObject* self) { return self->GetAllocatedSize(); }

@@ -110,6 +110,12 @@ RE::BSScript::IFunction* SF_Papyrus_FindFunction(RE::BSScript::ObjectTypeInfo& t
 	const auto member = std::ranges::find_if(members, named);
 	return member != members.end() ? member->func.get() : nullptr;
 }
+// After a script fails to load, a lookup of its name returns a type that is not validly linked.
+bool SF_Papyrus_FindScriptType(RE::BSScript::Internal::VirtualMachine* machine, const char* className,
+	RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo>& type)
+{
+	return machine->GetScriptObjectType(className, type) && type && type->IsLinkedValid();
+}
 bool SF_Papyrus_DeclaredClassSafely(RE::BSScript::Internal::VirtualMachine* machine,
 	const RE::BSScript::TypeInfo& declaredType, std::int32_t* classId, bool* resolved)
 {
@@ -163,7 +169,7 @@ SF_EXPORT std::int32_t SF_Papyrus_BindArgumentsFor(
 		return 1;
 	}
 	RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> type;
-	if (!machine->GetScriptObjectType(className, type) || !type)
+	if (!SF_Papyrus_FindScriptType(machine, className, type))
 	{
 		return 2;
 	}

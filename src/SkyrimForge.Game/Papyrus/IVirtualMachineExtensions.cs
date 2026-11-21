@@ -1,7 +1,6 @@
 ﻿using SkyrimForge.Game;
 using SkyrimForge.Game.BSScript;
 using System;
-using System.Runtime.InteropServices;
 
 namespace SkyrimForge.Papyrus;
 
@@ -16,18 +15,12 @@ internal static class IVirtualMachineExtensions
     }
 
     // A dispatch with no bound object ends the process. Binding here would make a function call create an instance of the script.
-    private static void ThrowIfNotBound(ulong receiverHandle, string className, string functionName)
+    private static void ThrowIfNotBound(IForm receiver, string className, string functionName)
     {
-        int status = NativePapyrus.SF_Papyrus_HasBoundObject(receiverHandle, className);
-        if (status != 0)
+        if (!PapyrusScriptDispatcher.IsBound(receiver, className))
         {
-            throw new InvalidOperationException(status switch
-            {
-                1 => $"There is no Papyrus virtual machine, so {className}.{functionName} was not dispatched.",
-                3 => $"That form has no instance of {className} bound to it, and dispatching "
-                    + $"{className}.{functionName} on it would end the process. Bind one first with {nameof(PapyrusScriptDispatcher)}.{nameof(PapyrusScriptDispatcher.Bind)}.",
-                _ => $"Testing whether {className} is bound to that form returned the unrecognized status {status}."
-            });
+            throw new InvalidOperationException($"That form has no instance of {className} bound to it, and dispatching "
+                + $"{className}.{functionName} on it would end the process. Bind one first with {nameof(PapyrusScriptDispatcher)}.{nameof(PapyrusScriptDispatcher.Bind)}.");
         }
     }
 
@@ -68,7 +61,7 @@ internal static class IVirtualMachineExtensions
             {
                 receiverHandle = GetHandle(self, receiver);
                 callback.BindArguments(className, functionName);
-                ThrowIfNotBound(receiverHandle, className, functionName);
+                ThrowIfNotBound(receiver, className, functionName);
             }
             catch (Exception)
             {
@@ -80,10 +73,4 @@ internal static class IVirtualMachineExtensions
             ThrowIfNotDispatched(dispatched, className, functionName);
         }
     }
-}
-
-internal static partial class NativePapyrus
-{
-    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_HasBoundObject(ulong receiverHandle, string className);
 }

@@ -4,10 +4,10 @@ using System;
 
 namespace SkyrimForge.Papyrus;
 
-/// <summary>A type in a native function's signature, as the script declares it.</summary>
-public readonly struct PapyrusType
+/// <summary>A Papyrus type, as a script declares it for a parameter, a return value, or a property.</summary>
+public readonly record struct PapyrusType
 {
-    private PapyrusType(TypeInfo.RawType rawType, FormType objectType)
+    internal PapyrusType(TypeInfo.RawType rawType, FormType objectType)
     {
         Raw = rawType;
         ObjectType = objectType;
@@ -16,16 +16,16 @@ public readonly struct PapyrusType
     /// <summary>The return type of a function declaring none. Papyrus has no None parameter.</summary>
     public static PapyrusType None => new(TypeInfo.RawType.kNone, FormType.None);
 
-    /// <summary>The type of an int parameter or return value.</summary>
+    /// <summary>The Papyrus int type.</summary>
     public static PapyrusType Int => new(TypeInfo.RawType.kInt, FormType.None);
 
-    /// <summary>The type of a float parameter or return value.</summary>
+    /// <summary>The Papyrus float type.</summary>
     public static PapyrusType Float => new(TypeInfo.RawType.kFloat, FormType.None);
 
-    /// <summary>The type of a bool parameter or return value.</summary>
+    /// <summary>The Papyrus bool type.</summary>
     public static PapyrusType Bool => new(TypeInfo.RawType.kBool, FormType.None);
 
-    /// <summary>The type of a string parameter or return value.</summary>
+    /// <summary>The Papyrus string type.</summary>
     public static PapyrusType String => new(TypeInfo.RawType.kString, FormType.None);
 
     /// <summary>

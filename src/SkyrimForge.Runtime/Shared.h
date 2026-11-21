@@ -73,6 +73,8 @@ RE::BSScript::IFunction* SF_Papyrus_FindFunction(RE::BSScript::ObjectTypeInfo& t
 
 bool SF_Papyrus_DeclaredClassSafely(RE::BSScript::Internal::VirtualMachine* machine, const RE::BSScript::TypeInfo& declaredType, std::int32_t* classId, bool* resolved);
 
+bool SF_Papyrus_FindScriptType(RE::BSScript::Internal::VirtualMachine* machine, const char* className, RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo>& type);
+
 void SF_AttachGeneratedEventSinks(bool dataLoaded);
 
 std::uintptr_t SF_VTable_Lookup(const char* name, std::uint32_t table);

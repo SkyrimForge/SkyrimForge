@@ -22,6 +22,33 @@ namespace
 		}
 		return nullptr;
 	}
+	// Status 5 is a class with no type ID, such as a script's, which leaves zero, the ID of Form.
+	// The property is set for statuses 0, 5, and 6, and must be read before the type pointer is released.
+	std::int32_t FindDeclaredProperty(const char* className, const char* propertyName, RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo>& type,
+		const RE::BSScript::PropertyTypeInfo*& property, std::int32_t& typeId)
+	{
+		typeId = 0;
+		RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		if (machine == nullptr || className == nullptr || propertyName == nullptr)
+		{
+			return 1;
+		}
+		if (!SF_Papyrus_FindScriptType(machine, className, type))
+		{
+			return 2;
+		}
+		property = FindProperty(type.get(), propertyName);
+		if (property == nullptr)
+		{
+			return 3;
+		}
+		bool resolved = false;
+		if (!SF_Papyrus_DeclaredClassSafely(machine, property->type, &typeId, &resolved))
+		{
+			return 6;
+		}
+		return (property->type.IsObject() || property->type.IsObjectArray()) && !resolved ? 5 : 0;
+	}
 	bool FindBoundObject(RE::BSScript::Internal::VirtualMachine* machine, RE::TESForm* receiver,
 		const char* className, RE::BSTSmartPointer<RE::BSScript::Object>& out)
 	{
@@ -78,7 +105,7 @@ SF_EXPORT std::int32_t SF_Papyrus_BindScript(RE::TESForm* receiver,
 	}
 	// Resolved first, so FindBoundObject, TypeCanBeBound, and CreateObject never receive an unknown class.
 	RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> type;
-	if (!machine->GetScriptObjectType(className, type) || !type)
+	if (!SF_Papyrus_FindScriptType(machine, className, type))
 	{
 		return 3;
 	}
@@ -100,8 +127,7 @@ SF_EXPORT std::int32_t SF_Papyrus_BindScript(RE::TESForm* receiver,
 	RE::BSTSmartPointer<RE::BSScript::Object> scriptObject;
 	return machine->FindBoundObject(handle, className, scriptObject) && scriptObject ? 0 : 5;
 }
-// Dispatching a member function of a class with no object bound ends the process.
-SF_EXPORT std::int32_t SF_Papyrus_HasBoundObject(std::uint64_t receiverHandle,
+SF_EXPORT std::int32_t SF_Papyrus_HasBoundObject(RE::TESForm* receiver,
 	const char* className)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
@@ -109,9 +135,8 @@ SF_EXPORT std::int32_t SF_Papyrus_HasBoundObject(std::uint64_t receiverHandle,
 	{
 		return 1;
 	}
-	// The class is already resolved by SF_Papyrus_BindArgumentsFor.
 	RE::BSTSmartPointer<RE::BSScript::Object> object;
-	return machine->FindBoundObject(static_cast<RE::VMHandle>(receiverHandle), className, object) && object ? 0 : 3;
+	return FindBoundObject(machine, receiver, className, object) && object ? 0 : 2;
 }
 // The returned pointer is valid while the object is bound.
 SF_EXPORT std::int32_t SF_Papyrus_PropertySlot(RE::TESForm* receiver,
@@ -153,87 +178,40 @@ SF_EXPORT std::int32_t SF_Papyrus_ClearPropertyArray(RE::TESForm* receiver,
 	object->variables[property->autoVarIndex] = RE::BSScript::Variable(property->type);
 	return 0;
 }
-// The type ID of the class a property declares. The VM does not report a form packed against the wrong class.
-SF_EXPORT std::int32_t SF_Papyrus_PropertyClass(const char* className,
-	const char* propertyName, std::int32_t* typeId)
+SF_EXPORT std::int32_t SF_Papyrus_PropertyType(const char* className,
+	const char* propertyName, RE::BSScript::TypeInfo::RawType* rawType, std::int32_t* typeId)
 {
-	*typeId = 0;
-	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
-	if (machine == nullptr || className == nullptr || propertyName == nullptr)
-	{
-		return 1;
-	}
 	RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> type;
-	if (!machine->GetScriptObjectType(className, type) || !type)
-	{
-		return 2;
-	}
-	const RE::BSScript::PropertyTypeInfo* property = FindProperty(type.get(), propertyName);
-	if (property == nullptr)
-	{
-		return 3;
-	}
-	if (!property->type.IsObject())
-	{
-		return 4;
-	}
-	std::int32_t id = 0;
-	bool resolved = false;
-	if (!SF_Papyrus_DeclaredClassSafely(machine, property->type, &id, &resolved))
-	{
-		return 6;
-	}
-	if (!resolved)
-	{
-		return 5;
-	}
-	*typeId = id;
-	return 0;
+	const RE::BSScript::PropertyTypeInfo* property = nullptr;
+	const std::int32_t status = FindDeclaredProperty(className, propertyName, type, property, *typeId);
+	*rawType = property != nullptr ? property->type.GetUnmangledRawType() : RE::BSScript::TypeInfo::RawType::kNone;
+	return status;
 }
 SF_EXPORT std::int32_t SF_Papyrus_PropertyArray(const char* className,
 	const char* propertyName, RE::BSScript::Variable* variable, std::uint32_t size,
 	RE::BSScript::Array** array, std::int32_t* elementType)
 {
 	*array = nullptr;
-	*elementType = 0;
-	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
-	if (machine == nullptr || className == nullptr || propertyName == nullptr)
-	{
-		return 1;
-	}
 	RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> type;
-	if (!machine->GetScriptObjectType(className, type) || !type)
-	{
-		return 2;
-	}
-	const RE::BSScript::PropertyTypeInfo* property = FindProperty(type.get(), propertyName);
-	if (property == nullptr)
-	{
-		return 3;
-	}
-	if (!property->type.IsArray())
+	const RE::BSScript::PropertyTypeInfo* property = nullptr;
+	const std::int32_t status = FindDeclaredProperty(className, propertyName, type, property, *elementType);
+	if (property != nullptr && !property->type.IsArray())
 	{
 		return 4;
 	}
-	std::int32_t id = 0;
-	bool resolved = false;
-	if (!SF_Papyrus_DeclaredClassSafely(machine, property->type, &id, &resolved))
+	if (status != 0)
 	{
-		return 6;
-	}
-	if (property->type.IsObjectArray() && !resolved)
-	{
-		return 5;
+		return status;
 	}
 	// A Papyrus array stores at most 128 entries.
 	RE::BSTSmartPointer<RE::BSScript::Array> allocatedArray;
-	if (!machine->CreateArray(property->type, size, allocatedArray) || !allocatedArray || allocatedArray->size() != size)
+	if (!RE::BSScript::Internal::VirtualMachine::GetSingleton()->CreateArray(property->type, size, allocatedArray) || !allocatedArray
+		|| allocatedArray->size() != size)
 	{
 		return 7;
 	}
 	// SetArray gives the Variable its own reference, so the returned array outlives this call.
 	variable->SetArray(allocatedArray);
-	*elementType = id;
 	*array = allocatedArray.get();
 	return 0;
 }

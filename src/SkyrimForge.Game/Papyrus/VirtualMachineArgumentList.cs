@@ -70,7 +70,7 @@ internal sealed class VirtualMachineArgumentList
         throw new InvalidOperationException(status switch
         {
             1 => "The Papyrus virtual machine is not available.",
-            2 => $"The Papyrus virtual machine has no script class {className}.",
+            2 => $"The Papyrus virtual machine has no script class {className}, or the class did not link.",
             3 => $"Neither {className} nor any class it inherits from has a function {functionName}.",
             4 => $"{className}.{functionName} declares {declaredCount} parameter(s), but {count} argument(s) were passed.",
             5 => $"{className}.{functionName} declares an object parameter of a class the Papyrus virtual machine cannot name, because it is a script and not a form.",

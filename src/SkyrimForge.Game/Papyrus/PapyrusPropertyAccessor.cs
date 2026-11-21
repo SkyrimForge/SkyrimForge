@@ -95,12 +95,24 @@ internal static class PapyrusPropertyAccessor
 
     internal static FormType GetDeclaredFormClass(string className, string propertyName, string operation)
     {
-        int status = NativePapyrus.SF_Papyrus_PropertyClass(className, propertyName, out FormType declaredClass);
-        if (status == 0)
+        int status = NativePapyrus.SF_Papyrus_PropertyType(className, propertyName, out TypeInfo.RawType rawType, out FormType declaredClass);
+        // The type is kNone only for a property not found.
+        if (rawType is not (TypeInfo.RawType.kObject or TypeInfo.RawType.kNone))
         {
-            return declaredClass;
+            throw new InvalidOperationException($"{className}.{propertyName} is not declared as a form, so no form can be written to it. An array of forms is written as an array.");
         }
-        throw CreateClassException(status, className, propertyName, operation);
+        return status == 0 ? declaredClass : throw CreateClassException(status, className, propertyName, operation);
+    }
+
+    public static PapyrusType? GetPropertyType(string className, string propertyName)
+    {
+        int status = NativePapyrus.SF_Papyrus_PropertyType(className, propertyName, out TypeInfo.RawType rawType, out FormType declaredClass);
+        return status switch
+        {
+            0 or 5 => new PapyrusType(rawType, declaredClass),
+            3 => null,
+            _ => throw CreateClassException(status, className, propertyName, "lookup")
+        };
     }
 
     private static Variable GetPropertyVariable(IForm receiver, string className, string propertyName, string operation)
@@ -132,9 +144,8 @@ internal static class PapyrusPropertyAccessor
         return new InvalidOperationException(status switch
         {
             1 => $"There is no Papyrus virtual machine, so the {operation} of {className}.{propertyName} did not happen.",
-            2 => $"The Papyrus virtual machine has no script class {className}.",
+            2 => $"The Papyrus virtual machine has no script class {className}, or the class did not link.",
             3 => $"{className} declares no property called {propertyName}.",
-            4 => $"{className}.{propertyName} is not declared as a form, so no form can be written to it. An array of forms is written as an array.",
             5 => $"{className}.{propertyName} declares a class the Papyrus virtual machine cannot name, because it is a script and no form can be one.",
             6 => $"Reading the class {className}.{propertyName} declares faulted.",
             _ => $"Reading the class {className}.{propertyName} declares returned the unrecognized status {status}."
@@ -144,7 +155,7 @@ internal static class PapyrusPropertyAccessor
     private static InvalidOperationException CreateArrayException(int status, string className, string propertyName) => new(status switch
         {
             1 => $"There is no Papyrus virtual machine, so {className}.{propertyName} was not written.",
-            2 => $"The Papyrus virtual machine has no script class {className}.",
+            2 => $"The Papyrus virtual machine has no script class {className}, or the class did not link.",
             3 => $"{className} declares no property called {propertyName}.",
             4 => $"{className}.{propertyName} is not declared as an array, so no array can be written to it.",
             5 => $"{className}.{propertyName} declares entries of a class the Papyrus virtual machine cannot name, because it is a script and no form can be one.",
@@ -161,7 +172,7 @@ internal static partial class NativePapyrus
     internal static partial int SF_Papyrus_PropertySlot(nint receiver, string className, string propertyName, out nint variableAddress);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_PropertyClass(string className, string propertyName, out FormType typeId);
+    internal static partial int SF_Papyrus_PropertyType(string className, string propertyName, out TypeInfo.RawType rawType, out FormType typeId);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_PropertyArray(string className, string propertyName, nint variable, uint size, out nint array, out FormType elementType);

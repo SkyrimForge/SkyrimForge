@@ -92,6 +92,23 @@ public sealed class PapyrusScriptDispatcher
         return PapyrusPropertyAccessor.Get<TValue>(receiver, ScriptName, propertyName);
     }
 
+    /// <summary>Returns the type of the property <paramref name="propertyName"/> that this script declares or inherits, or <c>null</c> if it has none.</summary>
+    /// <remarks>
+    /// A property that declares a script's class, rather than one of the game's,
+    /// reports <see cref="PapyrusType.Form(FormType)"/> with <see cref="FormType.None"/>, the type of Form, and an array of that class reports an array of Form.
+    /// Call on the game's thread.
+    /// </remarks>
+    /// <exception cref="ArgumentNullException"><paramref name="propertyName"/> is <c>null</c>.</exception>
+    /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// No Papyrus virtual machine exists, the script is not installed or did not link, or the class the property declares could not be read.
+    /// </exception>
+    public PapyrusType? GetPropertyType(string propertyName)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(propertyName);
+        return PapyrusPropertyAccessor.GetPropertyType(ScriptName, propertyName);
+    }
+
     /// <summary>Writes an int into an Auto property of this script on a form.</summary>
     /// <remarks>Write a full property through <see cref="CallSetter(IForm, string, int)"/>. Call on the game's thread.</remarks>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
@@ -313,7 +330,7 @@ public sealed class PapyrusScriptDispatcher
             {
                 1 => $"There is no Papyrus virtual machine, so {ScriptName} was not bound.",
                 2 => $"The Papyrus virtual machine has no handle for that form, so {ScriptName} cannot be bound to it.",
-                3 => $"The Papyrus virtual machine has no script called {ScriptName}. Install the compiled {ScriptName}.pex in the game's Data\\Scripts folder.",
+                3 => $"The Papyrus virtual machine has no script called {ScriptName}, or the script did not link. Install the compiled {ScriptName}.pex in the game's Data\\Scripts folder.",
                 4 => $"The Papyrus virtual machine did not create an instance of {ScriptName}.",
                 5 => $"The bind of {ScriptName} to that form ran, but reading it back found nothing bound.",
                 6 => $"The Papyrus virtual machine did not bind {ScriptName} to that form. A script binds only to a form of the class its Scriptname extends.",
@@ -321,10 +338,35 @@ public sealed class PapyrusScriptDispatcher
             });
         }
     }
+
+    /// <summary>Returns whether an instance of this script, or of a script that extends it, is bound to <paramref name="receiver"/>.</summary>
+    /// <remarks>A script that is not installed is bound to no form. Call on the game's thread.</remarks>
+    /// <exception cref="ArgumentNullException"><paramref name="receiver"/> is <c>null</c>.</exception>
+    /// <exception cref="InvalidOperationException">No Papyrus virtual machine exists.</exception>
+    public bool IsBoundTo(IForm receiver)
+    {
+        ArgumentNullException.ThrowIfNull(receiver);
+        return IsBound(receiver, ScriptName);
+    }
+
+    internal static bool IsBound(IForm receiver, string className)
+    {
+        int status = NativePapyrus.SF_Papyrus_HasBoundObject(receiver.Address, className);
+        return status switch
+        {
+            0 => true,
+            2 => false,
+            1 => throw new InvalidOperationException($"There is no Papyrus virtual machine, so whether {className} is bound to that form is unknown."),
+            _ => throw new InvalidOperationException($"Testing whether {className} is bound to that form returned the unrecognized status {status}.")
+        };
+    }
 }
 
 internal static partial class NativePapyrus
 {
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_BindScript(nint receiver, string className);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial int SF_Papyrus_HasBoundObject(nint receiver, string className);
 }

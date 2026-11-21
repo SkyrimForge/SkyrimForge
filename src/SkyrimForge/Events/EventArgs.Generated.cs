@@ -167,8 +167,8 @@ public readonly record struct PapyrusLogEventArgs(string? ErrorMessage, SkyrimFo
 /// <summary>Arguments for <see cref="IGameEvents.OnPapyrusStats"/>, the game's StatsEvent.</summary>
 public readonly record struct PapyrusStatsEventArgs(uint RunningStacksCount, uint SuspendedStacksCount, uint FunctionMessageCount, uint DetachedObjectCount);
 
-/// <summary>Arguments for <see cref="IGameEvents.OnPerkEntryRun"/>, the game's TESPerkEntryRunEvent, for which CommonLib declares no public fields.</summary>
-public readonly record struct PerkEntryRunEventArgs;
+/// <summary>Arguments for <see cref="IGameEvents.OnPerkEntryRun"/>, the game's TESPerkEntryRunEvent.</summary>
+public readonly record struct PerkEntryRunEventArgs(ObjectReference? TargetReference, ObjectReference? PerkOwnerReference, FormId<Form>? PerkFormID, ushort PerkEntryID);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnPlayerBowShot"/>, the game's TESPlayerBowShotEvent.</summary>
 public readonly record struct PlayerBowShotEventArgs(FormId<Form>? Weapon, FormId<Form>? Ammo, float ShotPower, bool IsSunGazing);

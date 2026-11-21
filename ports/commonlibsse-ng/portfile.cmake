@@ -3,13 +3,13 @@
 vcpkg_from_github(
         OUT_SOURCE_PATH SOURCE_PATH
         REPO alandtse/CommonLibSSE-NG
-        # Release v14.0.1.
-        REF 723cfda480ae966ee39ab6fb17c4fe7dd0fa4973
-        SHA512 8fd9fc5bab3239503ad7280da9dfd32e2ca80b6f75ff765bca04b8f5268734cd91fbbbf6c5f3848fc1d84e7b3529023d46bd713650777f4eb985adb6fcf197a1
+        # Release v16.5.0.
+        REF 786b514953853a9a75bd8fe990d1e6b977d7809d
+        SHA512 d6ed4a1c7d170d13050b7db2551297175a0a1634df1b53a661e8fa4cf9636f2556cccbae49c2afd26402c43434139eefb22137b235aea2438becade3d9fb72e3
         HEAD_REF ng
         PATCHES BGSSaveLoadManager-lastFileName-type.patch TESTriggerEvent-layouts.patch BSPointerHandle-VR-smart-pointer.patch BGSSaveLoadManager-Save-result.patch
                 TESObjectCELL-waterObjects-type.patch AE-only-accessor-address.patch Main-runtime-data-2.patch bhkCharacterController-GetRigidBody-type.patch
-                BSPortalGraph-portalSharedNode-type.patch hkbCharacterSetup-layout.patch IMenu-VR-runtime-data-offset.patch
+                BSPortalGraph-portalSharedNode-type.patch hkbCharacterSetup-layout.patch
                 TESBoundObject-virtual-order.patch IDDB-names.patch VariantID-id.patch Menu-base-offsets.patch BGSAcousticSpaceListener-layout.patch
                 BSISoundOutputModel-DoGetSpeakerBias-parameters.patch RelocateVirtual-class-return.patch BGSSceneAction-activeFlags.patch
                 IDDB-VR-supplement.patch TESWorldSpace-fixedPersistentRefMap-type.patch GFxValue-type-checks.patch AlchemyMenu-namespace.patch
@@ -17,7 +17,8 @@ vcpkg_from_github(
                 PerkRankVisitor-result-type.patch TESIcon-RTTI.patch ImageSpaceManager-shader-type.patch BGSDefaultObjectManager-AE-layout.patch TES-playerCharacter.patch
                 TESWaterNormals-noiseLayer-type.patch TES-ParticleObjectCache-clones-type.patch BSAnimationGraphManager-subManagers-type.patch
                 PlayerCharacter-standingStonePerks-type.patch BSScriptObjectBindPolicy-attachedScripts-type.patch BGSConstructFormsInAllFilesMap-files-type.patch
-                Relocation-zero-ids.patch Setting-SetString-allocator.patch
+                Relocation-zero-ids.patch Setting-SetString-allocator.patch BSTempEffectSimpleDecal-VR-layout.patch TypeInfo-GetTypeInfo-type-code.patch
+                ImageSpaceManager-unk218-type.patch
 )
 
 # The entries IDDB-VR-supplement.patch includes, in their own file so an entry is added without regenerating the patch.

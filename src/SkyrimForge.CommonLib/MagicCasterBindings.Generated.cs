@@ -38,6 +38,7 @@ public static class MagicCasterBindings
         public float NextTargetUpdate { get => NativeBindings.SF_MagicCaster_NextTargetUpdate_Get(self.Address); set => NativeBindings.SF_MagicCaster_NextTargetUpdate_Set(self.Address, value); }
         public void PlayReleaseSound<TMagicItem>(TMagicItem item) where TMagicItem : IMagicItem => NativeBindings.SF_MagicCaster_PlayReleaseSound(self.Address, item.Address);
         public void PrepareSound<TMagicItem>(MagicSystem.SoundID sound, TMagicItem spell) where TMagicItem : IMagicItem => NativeBindings.SF_MagicCaster_PrepareSound(self.Address, sound, spell.Address);
+        public bool ProcessQuickRelease<TMagicItem, TObjectReference, TTESBoundObject>(TMagicItem spell, TObjectReference target, TTESBoundObject source, bool loadCast) where TMagicItem : IMagicItem where TObjectReference : IObjectReference where TTESBoundObject : ITESBoundObject => NativeBindings.SF_MagicCaster_ProcessQuickRelease(self.Address, spell.Address, target.Address, source.Address, loadCast);
         public float ProjectileTimer { get => NativeBindings.SF_MagicCaster_ProjectileTimer_Get(self.Address); set => NativeBindings.SF_MagicCaster_ProjectileTimer_Set(self.Address, value); }
         public void RequestCastImpl() => NativeBindings.SF_MagicCaster_RequestCastImpl(self.Address);
         public void SaveGame<TBGSSaveGameBuffer>(TBGSSaveGameBuffer buf) where TBGSSaveGameBuffer : IBGSSaveGameBuffer => NativeBindings.SF_MagicCaster_SaveGame(self.Address, buf.Address);

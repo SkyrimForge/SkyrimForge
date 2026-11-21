@@ -170,7 +170,7 @@ internal static partial class NativeGlobals
     internal static unsafe partial void SF_Events_RegisterPapyrusStats(delegate* unmanaged<uint, uint, uint, uint, void> handler);
 
     [LibraryImport(library)]
-    internal static unsafe partial void SF_Events_RegisterPerkEntryRun(delegate* unmanaged<void> handler);
+    internal static unsafe partial void SF_Events_RegisterPerkEntryRun(delegate* unmanaged<nint, nint, uint, ushort, void> handler);
 
     [LibraryImport(library)]
     internal static unsafe partial void SF_Events_RegisterPlayerBowShot(delegate* unmanaged<uint, uint, float, int, void> handler);

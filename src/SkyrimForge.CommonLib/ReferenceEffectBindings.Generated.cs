@@ -16,7 +16,7 @@ public static class ReferenceEffectBindings
         public bool Finished { get => NativeBindings.SF_ReferenceEffect_Finished_Get(self.Address); set => NativeBindings.SF_ReferenceEffect_Finished_Set(self.Address, value); }
         public NiAVObject? GetAttachRoot() => NiAVObject.OrNull(NativeBindings.SF_ReferenceEffect_GetAttachRoot(self.Address));
         public bool GetAttached() => NativeBindings.SF_ReferenceEffect_GetAttached(self.Address);
-        public void Init() => NativeBindings.SF_ReferenceEffect_Init(self.Address);
+        public bool Init() => NativeBindings.SF_ReferenceEffect_Init(self.Address);
         public bool OwnController { get => NativeBindings.SF_ReferenceEffect_OwnController_Get(self.Address); set => NativeBindings.SF_ReferenceEffect_OwnController_Set(self.Address, value); }
         public void Resume() => NativeBindings.SF_ReferenceEffect_Resume(self.Address);
         public void Suspend() => NativeBindings.SF_ReferenceEffect_Suspend(self.Address);

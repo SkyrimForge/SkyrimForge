@@ -41,6 +41,8 @@ public static class IMenuBindings
         public bool RendersOffscreenTargets() => NativeBindings.SF_IMenu_RendersOffscreenTargets(self.Address);
         public bool RendersUnderPauseMenu() => NativeBindings.SF_IMenu_RendersUnderPauseMenu(self.Address);
         public bool RequiresUpdate() => NativeBindings.SF_IMenu_RequiresUpdate(self.Address);
+        public void ResetOnShow() => NativeBindings.SF_IMenu_ResetOnShow(self.Address);
+        public void SetRenderTarget(VRMenuRenderTarget target) => NativeBindings.SF_IMenu_SetRenderTarget(self.Address, target);
         public bool SkipRenderDuringFreezeFrameScreenshot() => NativeBindings.SF_IMenu_SkipRenderDuringFreezeFrameScreenshot(self.Address);
         public bool TopmostRenderedMenu() => NativeBindings.SF_IMenu_TopmostRenderedMenu(self.Address);
         public GFxMovieView? UiMovie => GFxMovieView.OrNull(NativeBindings.SF_IMenu_UiMovie_Get(self.Address));

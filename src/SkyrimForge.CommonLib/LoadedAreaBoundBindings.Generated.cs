@@ -21,8 +21,6 @@ public static class LoadedAreaBoundBindings
         public float MarginY { get => NativeBindings.SF_LoadedAreaBound_MarginY_Get(self.Address); set => NativeBindings.SF_LoadedAreaBound_MarginY_Set(self.Address, value); }
         public float MarginZ { get => NativeBindings.SF_LoadedAreaBound_MarginZ_Get(self.Address); set => NativeBindings.SF_LoadedAreaBound_MarginZ_Set(self.Address, value); }
         public ReadableGameList<NiRefObject?> NeighborCells => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_LoadedAreaBound_NeighborCells(address, ref first, capacity), NiRefObject.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_LoadedAreaBound_NeighborCells));
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void SetCurrentCell(Cell cell) => NativeBindings.SF_LoadedAreaBound_SetCurrentCell(self.Address, cell.Address);
     }
 }

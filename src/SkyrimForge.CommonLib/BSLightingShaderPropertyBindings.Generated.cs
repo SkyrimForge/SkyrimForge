@@ -19,6 +19,7 @@ public static class BSLightingShaderPropertyBindings
         public float EnvmapLODFade { get => NativeBindings.SF_BSLightingShaderProperty_EnvmapLODFade_Get(self.Address); set => NativeBindings.SF_BSLightingShaderProperty_EnvmapLODFade_Set(self.Address, value); }
         public float ForcedDarkness { get => NativeBindings.SF_BSLightingShaderProperty_ForcedDarkness_Get(self.Address); set => NativeBindings.SF_BSLightingShaderProperty_ForcedDarkness_Set(self.Address, value); }
         public void InvalidateTextures(uint unk1) => NativeBindings.SF_BSLightingShaderProperty_InvalidateTextures(self.Address, unk1);
+        public bool IsValidLight<TBSLight>(TBSLight light) where TBSLight : IBSLight => NativeBindings.SF_BSLightingShaderProperty_IsValidLight(self.Address, light.Address);
         public BSShaderPropertyLightData LightingLightData => BSShaderPropertyLightData.FromAddress(NativeBindings.SF_BSLightingShaderProperty_LightingLightData_Get(self.Address));
         public BSShaderProperty.RenderPassArray OcclusionPasses => BSShaderProperty.RenderPassArray.FromAddress(NativeBindings.SF_BSLightingShaderProperty_OcclusionPasses_Get(self.Address));
         public NiColorA ProjectedUVColor { get => NativeBindings.SF_BSLightingShaderProperty_ProjectedUVColor_Get(self.Address); set => NativeBindings.SF_BSLightingShaderProperty_ProjectedUVColor_Set(self.Address, value); }

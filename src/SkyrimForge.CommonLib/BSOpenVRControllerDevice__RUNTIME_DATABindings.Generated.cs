@@ -11,6 +11,7 @@ public static class BSOpenVRControllerDevice__RUNTIME_DATABindings
     {
         public ulong PrevButtonPressed { get => NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonPressed_Get(self.Address); set => NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonPressed_Set(self.Address, value); }
         public ulong PrevButtonTouched { get => NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonTouched_Get(self.Address); set => NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonTouched_Set(self.Address, value); }
+        public uint PrevPacketNum { get => NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevPacketNum_Get(self.Address); set => NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevPacketNum_Set(self.Address, value); }
         public IndexSettableGameList<uint> Swipe => new(self.Address, static address => Sequences.Read((ref uint first, int capacity) => NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_Swipe(address, ref first, capacity), entry => (uint?)entry), static address => GameListUtility.Count<uint>(address, NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_Swipe), static (address, index, value) => NativeBindings.SF_BSOpenVRControllerDevice__RUNTIME_DATA_Swipe_Set(address, index, value));
     }
 }

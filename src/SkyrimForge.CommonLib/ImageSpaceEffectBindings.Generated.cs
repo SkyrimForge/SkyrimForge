@@ -19,6 +19,8 @@ public static class ImageSpaceEffectBindings
         public void Render<TBSTriShape, TImageSpaceEffectParam>(TBSTriShape shape, TImageSpaceEffectParam param) where TBSTriShape : IBSTriShape where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_ImageSpaceEffect_Render(self.Address, shape.Address, param.Address);
         public bool RestoreRenderStates<TImageSpaceEffectParam>(TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_ImageSpaceEffect_RestoreRenderStates(self.Address, param.Address);
         public void ReturnTextures() => NativeBindings.SF_ImageSpaceEffect_ReturnTextures(self.Address);
+        public void SetEffectInput(uint slot, uint arg2, uint arg3) => NativeBindings.SF_ImageSpaceEffect_SetEffectInput(self.Address, slot, arg2, arg3);
+        public void SetEffectSlot<TImageSpaceEffect, TImageSpaceEffectParam>(uint slot, TImageSpaceEffect effect, TImageSpaceEffectParam param, int arg) where TImageSpaceEffect : IImageSpaceEffect where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_ImageSpaceEffect_SetEffectSlot(self.Address, slot, effect.Address, param.Address, arg);
         public bool SetRenderStates<TImageSpaceEffectParam>(TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_ImageSpaceEffect_SetRenderStates(self.Address, param.Address);
         public void Setup<TImageSpaceEffectParam>(ImageSpaceManager manager, TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_ImageSpaceEffect_Setup(self.Address, manager.Address, param.Address);
         public void ShutDown() => NativeBindings.SF_ImageSpaceEffect_ShutDown(self.Address);

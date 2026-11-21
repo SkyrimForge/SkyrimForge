@@ -1968,12 +1968,14 @@ SF_EXPORT std::int32_t SF_BGSListForm_ScriptAddedTempForms(RE::BGSListForm* self
 SF_EXPORT unsigned int SF_BGSLoadFormData_ChangeFlags_Get(RE::BGSLoadFormData* self) { return self->changeFlags; }
 SF_EXPORT void SF_BGSLoadFormData_ChangeFlags_Set(RE::BGSLoadFormData* self, unsigned int value) { self->changeFlags = value; }
 SF_EXPORT void SF_BGSLoadFormData_Delete(RE::BGSLoadFormData* self) { SF_DeleteOnGameHeap(self); }
-SF_EXPORT unsigned int SF_BGSLoadFormData_Flags_Get(RE::BGSLoadFormData* self) { return self->flags.underlying(); }
-SF_EXPORT void SF_BGSLoadFormData_Flags_Set(RE::BGSLoadFormData* self, unsigned int value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
+SF_EXPORT unsigned short SF_BGSLoadFormData_Flags_Get(RE::BGSLoadFormData* self) { return self->flags.underlying(); }
+SF_EXPORT void SF_BGSLoadFormData_Flags_Set(RE::BGSLoadFormData* self, unsigned short value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
 SF_EXPORT RE::TESForm* SF_BGSLoadFormData_Form_Get(RE::BGSLoadFormData* self) { return self->form; }
 SF_EXPORT void SF_BGSLoadFormData_Form_Set(RE::BGSLoadFormData* self, RE::TESForm* value) { self->form = value; }
 SF_EXPORT unsigned int SF_BGSLoadFormData_FormID_Get(RE::BGSLoadFormData* self) { return self->formID; }
 SF_EXPORT void SF_BGSLoadFormData_FormID_Set(RE::BGSLoadFormData* self, unsigned int value) { self->formID = value; }
+SF_EXPORT RE::TESForm* SF_BGSLoadFormData_GetForm(RE::BGSLoadFormData* self) { return self->GetForm(); }
+SF_EXPORT RE::TESObjectREFR* SF_BGSLoadFormData_GetReference(RE::BGSLoadFormData* self) { return self->GetReference(); }
 SF_EXPORT RE::BGSLoadFormData* SF_BGSLoadFormData_New() { return SF_NewOnGameHeap<RE::BGSLoadFormData>(); }
 SF_EXPORT unsigned int SF_BGSLoadFormData_OldChangeFlags_Get(RE::BGSLoadFormData* self) { return self->oldChangeFlags; }
 SF_EXPORT void SF_BGSLoadFormData_OldChangeFlags_Set(RE::BGSLoadFormData* self, unsigned int value) { self->oldChangeFlags = value; }
@@ -2187,6 +2189,8 @@ SF_EXPORT void SF_BGSPackageDataList_Delete(RE::BGSPackageDataList* self) { SF_D
 SF_EXPORT RE::BGSPackageDataList* SF_BGSPackageDataList_New() { return SF_NewOnGameHeap<RE::BGSPackageDataList>(); }
 SF_EXPORT signed char SF_BGSPackageDataList_NextUID_Get(RE::BGSPackageDataList* self) { return self->nextUID; }
 SF_EXPORT void SF_BGSPackageDataList_NextUID_Set(RE::BGSPackageDataList* self, signed char value) { self->nextUID = value; }
+SF_EXPORT RE::IAIWorldLocation* SF_BGSPackageDataLocationWrapper_Location_Get(RE::BGSPackageDataLocationWrapper* self) { return self->location; }
+SF_EXPORT void SF_BGSPackageDataLocationWrapper_Location_Set(RE::BGSPackageDataLocationWrapper* self, RE::IAIWorldLocation* value) { self->location = value; }
 SF_EXPORT void SF_BGSPackageDataNameMap_Delete(RE::BGSPackageDataNameMap* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT std::int32_t SF_BGSPackageDataNameMap_NameMap(RE::BGSPackageDataNameMap* self, const RE::BGSPackageDataNameMap::NameMapData** buffer, std::int32_t capacity) { return SF_CopyEntries(self->nameMap, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_BGSPackageDataNameMap_NameMap_Clear(RE::BGSPackageDataNameMap* self) { self->nameMap.clear(); }
@@ -2638,8 +2642,8 @@ SF_EXPORT unsigned int SF_BGSScene_Flags_Get(RE::BGSScene* self) { return self->
 SF_EXPORT void SF_BGSScene_Flags_Set(RE::BGSScene* self, unsigned int value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
 SF_EXPORT bool SF_BGSScene_IsPlaying_Get(RE::BGSScene* self) { return self->isPlaying; }
 SF_EXPORT void SF_BGSScene_IsPlaying_Set(RE::BGSScene* self, bool value) { self->isPlaying = value; }
-SF_EXPORT unsigned int SF_BGSScene_IsShuttingDown_Get(RE::BGSScene* self) { return self->isShuttingDown; }
-SF_EXPORT void SF_BGSScene_IsShuttingDown_Set(RE::BGSScene* self, unsigned int value) { self->isShuttingDown = value; }
+SF_EXPORT bool SF_BGSScene_IsShuttingDown_Get(RE::BGSScene* self) { return self->isShuttingDown; }
+SF_EXPORT void SF_BGSScene_IsShuttingDown_Set(RE::BGSScene* self, bool value) { self->isShuttingDown = value; }
 SF_EXPORT RE::TESQuest* SF_BGSScene_ParentQuest_Get(RE::BGSScene* self) { return self->parentQuest; }
 SF_EXPORT void SF_BGSScene_ParentQuest_Set(RE::BGSScene* self, RE::TESQuest* value) { self->parentQuest = value; }
 SF_EXPORT std::int32_t SF_BGSScene_Phases(RE::BGSScene* self, RE::BGSScenePhase ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->phases, buffer, capacity); }
@@ -3502,6 +3506,7 @@ SF_EXPORT bool SF_BSDismemberSkinInstance__RUNTIME_DATA_Partitions_Set(RE::BSDis
 SF_EXPORT unsigned int SF_BSDistantTreeShaderProperty_InstanceCount_Get(RE::BSDistantTreeShaderProperty* self) { return self->instanceCount; }
 SF_EXPORT void SF_BSDistantTreeShaderProperty_InstanceCount_Set(RE::BSDistantTreeShaderProperty* self, unsigned int value) { self->instanceCount = value; }
 SF_EXPORT RE::BSDynamicTriShape* SF_BSDynamicTriShape_ctor(RE::BSDynamicTriShape* self) { return self->ctor(); }
+SF_EXPORT RE::BSDynamicTriShape* SF_BSDynamicTriShape_ctor_2(RE::BSDynamicTriShape* self, unsigned long long a0, unsigned short a1, unsigned short a2, unsigned int a3) { return self->ctor(a0, a1, a2, a3); }
 SF_EXPORT RE::BSDynamicTriShape::DYNAMIC_TRISHAPE_RUNTIME_DATA& SF_BSDynamicTriShape_GetDynamicTrishapeRuntimeData(RE::BSDynamicTriShape* self) { return self->GetDynamicTrishapeRuntimeData(); }
 SF_EXPORT unsigned int SF_BSDynamicTriShape__DYNAMIC_TRISHAPE_RUNTIME_DATA_DataSize_Get(RE::BSDynamicTriShape::DYNAMIC_TRISHAPE_RUNTIME_DATA* self) { return self->dataSize; }
 SF_EXPORT void SF_BSDynamicTriShape__DYNAMIC_TRISHAPE_RUNTIME_DATA_DataSize_Set(RE::BSDynamicTriShape::DYNAMIC_TRISHAPE_RUNTIME_DATA* self, unsigned int value) { self->dataSize = value; }
@@ -3575,6 +3580,7 @@ SF_EXPORT float SF_BSEffectShaderMaterial_FalloffStopAngle_Get(RE::BSEffectShade
 SF_EXPORT void SF_BSEffectShaderMaterial_FalloffStopAngle_Set(RE::BSEffectShaderMaterial* self, float value) { self->falloffStopAngle = value; }
 SF_EXPORT float SF_BSEffectShaderMaterial_FalloffStopOpacity_Get(RE::BSEffectShaderMaterial* self) { return self->falloffStopOpacity; }
 SF_EXPORT void SF_BSEffectShaderMaterial_FalloffStopOpacity_Set(RE::BSEffectShaderMaterial* self, float value) { self->falloffStopOpacity = value; }
+SF_EXPORT RE::BSEffectShaderMaterial::VR_RUNTIME_DATA* SF_BSEffectShaderMaterial_GetVRRuntimeData(RE::BSEffectShaderMaterial* self) { return self->GetVRRuntimeData(); }
 SF_EXPORT RE::NiSourceTexture* SF_BSEffectShaderMaterial_GreyscaleTexture_Get(RE::BSEffectShaderMaterial* self) { return self->greyscaleTexture.get(); }
 SF_EXPORT const char* SF_BSEffectShaderMaterial_GreyscaleTexturePath_Get(RE::BSEffectShaderMaterial* self) { return self->greyscaleTexturePath.c_str(); }
 SF_EXPORT void SF_BSEffectShaderMaterial_GreyscaleTexturePath_Set(RE::BSEffectShaderMaterial* self, const char* value) { self->greyscaleTexturePath = value != nullptr ? value : ""; }
@@ -3583,6 +3589,8 @@ SF_EXPORT void SF_BSEffectShaderMaterial_SoftFalloffDepth_Set(RE::BSEffectShader
 SF_EXPORT RE::NiSourceTexture* SF_BSEffectShaderMaterial_SourceTexture_Get(RE::BSEffectShaderMaterial* self) { return self->sourceTexture.get(); }
 SF_EXPORT const char* SF_BSEffectShaderMaterial_SourceTexturePath_Get(RE::BSEffectShaderMaterial* self) { return self->sourceTexturePath.c_str(); }
 SF_EXPORT void SF_BSEffectShaderMaterial_SourceTexturePath_Set(RE::BSEffectShaderMaterial* self, const char* value) { self->sourceTexturePath = value != nullptr ? value : ""; }
+SF_EXPORT int SF_BSEffectShaderMaterial__VR_RUNTIME_DATA_RenderTarget_Get(RE::BSEffectShaderMaterial::VR_RUNTIME_DATA* self) { return self->renderTarget.underlying(); }
+SF_EXPORT void SF_BSEffectShaderMaterial__VR_RUNTIME_DATA_RenderTarget_Set(RE::BSEffectShaderMaterial::VR_RUNTIME_DATA* self, int value) { self->renderTarget = static_cast<decltype(self->renderTarget)::enum_type>(value); }
 SF_EXPORT RE::BSEffectShaderMaterial* SF_BSEffectShaderProperty_GetMaterial(RE::BSEffectShaderProperty* self) { return self->GetMaterial(); }
 SF_EXPORT RE::BSShaderProperty::RenderPassArray* SF_BSEffectShaderProperty_ShadowMapOrMaskRenderPassList_Get(RE::BSEffectShaderProperty* self) { return &self->shadowMapOrMaskRenderPassList; }
 SF_EXPORT void SF_BSEventFlag_Delete(RE::BSEventFlag* self) { SF_DeleteOnGameHeap(self); }
@@ -3880,6 +3888,7 @@ SF_EXPORT RE::NiPoint3 SF_BSGeometry__VR_MODEL_BOUND_BOX_HalfExtents_Get(RE::BSG
 SF_EXPORT void SF_BSGeometry__VR_MODEL_BOUND_BOX_HalfExtents_Set(RE::BSGeometry::VR_MODEL_BOUND_BOX* self, RE::NiPoint3 value) { self->halfExtents = value; }
 SF_EXPORT bool SF_BSGeometryListCullingProcess_ForceDrawAll_Get(RE::BSGeometryListCullingProcess* self) { return self->forceDrawAll; }
 SF_EXPORT void SF_BSGeometryListCullingProcess_ForceDrawAll_Set(RE::BSGeometryListCullingProcess* self, bool value) { self->forceDrawAll = value; }
+SF_EXPORT std::int32_t SF_BSGeometryListCullingProcess_GetGlobalCullingProcesses(RE::BSGeometryListCullingProcess ** buffer, std::int32_t capacity) { return SF_CopyEntries(RE::BSGeometryListCullingProcess::GetGlobalCullingProcesses(), buffer, capacity); }
 SF_EXPORT bool SF_BSGeometryListCullingProcess_OcclusionCullingActive_Get(RE::BSGeometryListCullingProcess* self) { return self->occlusionCullingActive; }
 SF_EXPORT void SF_BSGeometryListCullingProcess_OcclusionCullingActive_Set(RE::BSGeometryListCullingProcess* self, bool value) { self->occlusionCullingActive = value; }
 SF_EXPORT void SF_BSGraphics__CAMERASTATE_RUNTIME_DATA_Delete(RE::BSGraphics::CAMERASTATE_RUNTIME_DATA* self) { SF_DeleteOnGameHeap(self); }
@@ -3974,6 +3983,7 @@ SF_EXPORT void SF_BSGraphics__Renderer_ApplyPSConstantGroup(RE::BSGraphics::Cons
 SF_EXPORT void SF_BSGraphics__Renderer_ApplyState(RE::BSGraphics::Renderer* self, bool a0) { self->ApplyState(a0); }
 SF_EXPORT void SF_BSGraphics__Renderer_ApplyVSConstantGroup(RE::BSGraphics::ConstantGroupLevel a0) { RE::BSGraphics::Renderer::ApplyVSConstantGroup(a0); }
 SF_EXPORT RE::NiTexture::RendererData* SF_BSGraphics__Renderer_CreateRenderTexture(RE::BSGraphics::Renderer* self, unsigned int a0, unsigned int a1) { return self->CreateRenderTexture(a0, a1); }
+SF_EXPORT void SF_BSGraphics__Renderer_DrawIndexedInstancedTriangles(RE::BSGraphics::Renderer* self, RE::BSGraphics::TriShape* a0, unsigned int a1, int a2, int a3, const RE::BSGraphics::VertexDesc& a4, RE::BSGraphics::VertexBuffer* a5) { self->DrawIndexedInstancedTriangles(a0, a1, a2, a3, a4, a5); }
 SF_EXPORT void SF_BSGraphics__Renderer_FinishAccumulatingPostResolveDepth(RE::NiCamera* a0, RE::BSShaderAccumulator* a1, unsigned int a2) { RE::BSGraphics::Renderer::FinishAccumulatingPostResolveDepth(a0, a1, a2); }
 SF_EXPORT void SF_BSGraphics__Renderer_FlushPSConstantGroup(RE::BSGraphics::ConstantGroupLevel a0) { RE::BSGraphics::Renderer::FlushPSConstantGroup(a0); }
 SF_EXPORT void SF_BSGraphics__Renderer_FlushVSConstantGroup(RE::BSGraphics::ConstantGroupLevel a0) { RE::BSGraphics::Renderer::FlushVSConstantGroup(a0); }
@@ -3982,10 +3992,15 @@ SF_EXPORT RE::BSGraphics::DepthStencilRuntimeData& SF_BSGraphics__Renderer_GetDe
 SF_EXPORT REX::W32::ID3D11Device* SF_BSGraphics__Renderer_GetDevice() { return RE::BSGraphics::Renderer::GetDevice(); }
 SF_EXPORT bool SF_BSGraphics__Renderer_GetDrawStereo() { return RE::BSGraphics::Renderer::GetDrawStereo(); }
 SF_EXPORT REX::W32::CRITICAL_SECTION& SF_BSGraphics__Renderer_GetLock(RE::BSGraphics::Renderer* self) { return self->GetLock(); }
+SF_EXPORT REX::W32::ID3D11Buffer* SF_BSGraphics__Renderer_GetPerFrameBuffer() { return RE::BSGraphics::Renderer::GetPerFrameBuffer(); }
 SF_EXPORT RE::BSGraphics::RendererData2& SF_BSGraphics__Renderer_GetRendererData(RE::BSGraphics::Renderer* self) { return self->GetRendererData(); }
 SF_EXPORT RE::BSGraphics::RendererData* SF_BSGraphics__Renderer_GetRendererDataSingleton() { return RE::BSGraphics::Renderer::GetRendererDataSingleton(); }
 SF_EXPORT RE::BSGraphics::RendererData& SF_BSGraphics__Renderer_GetRuntimeData(RE::BSGraphics::Renderer* self) { return self->GetRuntimeData(); }
 SF_EXPORT RE::BSGraphics::ScreenSize* SF_BSGraphics__Renderer_GetScreenSize() { return SF_CopyToGameHeap([&] { return RE::BSGraphics::Renderer::GetScreenSize(); }); }
+SF_EXPORT bool SF_BSGraphics__Renderer_GetVRDepthBufferCullingEnabled() { return RE::BSGraphics::Renderer::GetVRDepthBufferCullingEnabled(); }
+SF_EXPORT float SF_BSGraphics__Renderer_GetVRMinOccludeeBoxExtent() { return RE::BSGraphics::Renderer::GetVRMinOccludeeBoxExtent(); }
+SF_EXPORT REX::W32::ID3D11Buffer* SF_BSGraphics__Renderer_GetVRRenderDataBuffer() { return RE::BSGraphics::Renderer::GetVRRenderDataBuffer(); }
+SF_EXPORT bool SF_BSGraphics__Renderer_GetVolumetricLightingEnabled() { return RE::BSGraphics::Renderer::GetVolumetricLightingEnabled(); }
 SF_EXPORT void SF_BSGraphics__Renderer_KillWindow(RE::BSGraphics::Renderer* self, unsigned int a0) { self->KillWindow(a0); }
 SF_EXPORT void SF_BSGraphics__Renderer_Lock(RE::BSGraphics::Renderer* self) { self->Lock(); }
 SF_EXPORT void SF_BSGraphics__Renderer_PreparePSConstantGroup(RE::BSGraphics::ConstantGroupLevel a0) { RE::BSGraphics::Renderer::PreparePSConstantGroup(a0); }
@@ -4000,6 +4015,7 @@ SF_EXPORT void SF_BSGraphics__Renderer_SetWindowPosition(RE::BSGraphics::Rendere
 SF_EXPORT void SF_BSGraphics__Renderer_StartAccumulating(RE::NiCamera* a0, RE::BSShaderAccumulator* a1, unsigned int a2) { RE::BSGraphics::Renderer::StartAccumulating(a0, a1, a2); }
 SF_EXPORT void SF_BSGraphics__Renderer_SubmitAccumulator(RE::NiCamera* a0, RE::BSShaderAccumulator* a1, unsigned int a2) { RE::BSGraphics::Renderer::SubmitAccumulator(a0, a1, a2); }
 SF_EXPORT void SF_BSGraphics__Renderer_Unlock(RE::BSGraphics::Renderer* self) { self->Unlock(); }
+SF_EXPORT void SF_BSGraphics__Renderer_UpdateCameraData(RE::BSGraphics::Renderer* self, unsigned int a0) { self->UpdateCameraData(a0); }
 SF_EXPORT void SF_BSGraphics__Renderer_UpdateViewPort(RE::BSGraphics::Renderer* self, unsigned int a0, unsigned int a1, bool a2) { self->UpdateViewPort(a0, a1, a2); }
 SF_EXPORT void SF_BSGraphics__Renderer_WindowSizeChanged(RE::BSGraphics::Renderer* self, unsigned int a0) { self->WindowSizeChanged(a0); }
 SF_EXPORT REX::W32::DXGI_RATIONAL* SF_BSGraphics__RendererData_ActualRefreshRate_Get(RE::BSGraphics::RendererData* self) { return &self->actualRefreshRate; }
@@ -4151,10 +4167,12 @@ SF_EXPORT void SF_BSGraphics__VertexBuffer_Delete(RE::BSGraphics::VertexBuffer* 
 SF_EXPORT RE::BSGraphics::VertexBuffer* SF_BSGraphics__VertexBuffer_New() { return SF_NewOnGameHeap<RE::BSGraphics::VertexBuffer>(); }
 SF_EXPORT void SF_BSGraphics__VertexDesc_ClearAttributeOffsets(RE::BSGraphics::VertexDesc* self) { self->ClearAttributeOffsets(); }
 SF_EXPORT void SF_BSGraphics__VertexDesc_ClearFlag(RE::BSGraphics::VertexDesc* self, RE::BSGraphics::Vertex::Flags a0) { self->ClearFlag(a0); }
+SF_EXPORT void SF_BSGraphics__VertexDesc_Delete(RE::BSGraphics::VertexDesc* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT unsigned int SF_BSGraphics__VertexDesc_GetAttributeOffset(RE::BSGraphics::VertexDesc* self, RE::BSGraphics::Vertex::Attribute a0) { return self->GetAttributeOffset(a0); }
 SF_EXPORT RE::BSGraphics::Vertex::Flags SF_BSGraphics__VertexDesc_GetFlags(RE::BSGraphics::VertexDesc* self) { return self->GetFlags(); }
 SF_EXPORT unsigned int SF_BSGraphics__VertexDesc_GetSize(RE::BSGraphics::VertexDesc* self) { return self->GetSize(); }
 SF_EXPORT bool SF_BSGraphics__VertexDesc_HasFlag(RE::BSGraphics::VertexDesc* self, RE::BSGraphics::Vertex::Flags a0) { return self->HasFlag(a0); }
+SF_EXPORT RE::BSGraphics::VertexDesc* SF_BSGraphics__VertexDesc_New() { return SF_NewOnGameHeap<RE::BSGraphics::VertexDesc>(); }
 SF_EXPORT void SF_BSGraphics__VertexDesc_SetAttributeOffset(RE::BSGraphics::VertexDesc* self, RE::BSGraphics::Vertex::Attribute a0, unsigned int a1) { self->SetAttributeOffset(a0, a1); }
 SF_EXPORT void SF_BSGraphics__VertexDesc_SetFlag(RE::BSGraphics::VertexDesc* self, RE::BSGraphics::Vertex::Flags a0) { self->SetFlag(a0); }
 SF_EXPORT void SF_BSGraphics__VertexDesc_SetFlags(RE::BSGraphics::VertexDesc* self, RE::BSGraphics::Vertex::Flags a0) { self->SetFlags(a0); }
@@ -4462,12 +4480,15 @@ SF_EXPORT bool SF_BSLight_AffectWater_Get(RE::BSLight* self) { return self->affe
 SF_EXPORT void SF_BSLight_AffectWater_Set(RE::BSLight* self, bool value) { self->affectWater = value; }
 SF_EXPORT bool SF_BSLight_AmbientLight_Get(RE::BSLight* self) { return self->ambientLight; }
 SF_EXPORT void SF_BSLight_AmbientLight_Set(RE::BSLight* self, bool value) { self->ambientLight = value; }
+SF_EXPORT void SF_BSLight_AttachGeometry(RE::BSLight* self, RE::BSGeometry* a0) { self->AttachGeometry(a0); }
+SF_EXPORT void SF_BSLight_ClearGeometryList(RE::BSLight* self) { self->ClearGeometryList(); }
 SF_EXPORT RE::BSCullingProcess* SF_BSLight_CullingProcess_Get(RE::BSLight* self) { return self->cullingProcess; }
 SF_EXPORT void SF_BSLight_CullingProcess_Set(RE::BSLight* self, RE::BSCullingProcess* value) { self->cullingProcess = value; }
 SF_EXPORT bool SF_BSLight_Dynamic_Get(RE::BSLight* self) { return self->dynamic; }
 SF_EXPORT void SF_BSLight_Dynamic_Set(RE::BSLight* self, bool value) { self->dynamic = value; }
 SF_EXPORT unsigned int SF_BSLight_FrustrumCull_Get(RE::BSLight* self) { return self->frustrumCull; }
 SF_EXPORT void SF_BSLight_FrustrumCull_Set(RE::BSLight* self, unsigned int value) { self->frustrumCull = value; }
+SF_EXPORT bool SF_BSLight_IsInRange(RE::BSLight* self, const RE::NiBound* a0, RE::NiLight* a1, float a2) { return self->IsInRange(a0, a1, a2); }
 SF_EXPORT bool SF_BSLight_IsShadowLight(RE::BSLight* self) { return self->IsShadowLight(); }
 SF_EXPORT RE::BSLensFlareRenderData* SF_BSLight_LensFlareData_Get(RE::BSLight* self) { return self->lensFlareData; }
 SF_EXPORT void SF_BSLight_LensFlareData_Set(RE::BSLight* self, RE::BSLensFlareRenderData* value) { self->lensFlareData = value; }
@@ -4493,6 +4514,7 @@ SF_EXPORT std::int32_t SF_BSLight_Portals(RE::BSLight* self, RE::BSPortal ** buf
 SF_EXPORT void SF_BSLight_Portals_Clear(RE::BSLight* self) { self->portals.clear(); }
 SF_EXPORT bool SF_BSLight_Portals_RemoveAt(RE::BSLight* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->portals.size()) { self->portals.erase(self->portals.begin() + index); return true; } return false; }
 SF_EXPORT void SF_BSLight_Portals_PushBack(RE::BSLight* self, RE::BSPortal * value) { self->portals.push_back(value); }
+SF_EXPORT void SF_BSLight_QueueLensFlare(RE::BSLight* self) { self->QueueLensFlare(); }
 SF_EXPORT std::int32_t SF_BSLight_Rooms(RE::BSLight* self, RE::BSMultiBoundRoom ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->rooms, buffer, capacity); }
 SF_EXPORT void SF_BSLight_Rooms_Clear(RE::BSLight* self) { self->rooms.clear(); }
 SF_EXPORT bool SF_BSLight_Rooms_RemoveAt(RE::BSLight* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->rooms.size()) { self->rooms.erase(self->rooms.begin() + index); return true; } return false; }
@@ -4629,6 +4651,7 @@ SF_EXPORT void SF_BSLightingShaderProperty_EnvmapLODFade_Set(RE::BSLightingShade
 SF_EXPORT float SF_BSLightingShaderProperty_ForcedDarkness_Get(RE::BSLightingShaderProperty* self) { return self->forcedDarkness; }
 SF_EXPORT void SF_BSLightingShaderProperty_ForcedDarkness_Set(RE::BSLightingShaderProperty* self, float value) { self->forcedDarkness = value; }
 SF_EXPORT void SF_BSLightingShaderProperty_InvalidateTextures(RE::BSLightingShaderProperty* self, unsigned int a0) { self->InvalidateTextures(a0); }
+SF_EXPORT bool SF_BSLightingShaderProperty_IsValidLight(RE::BSLightingShaderProperty* self, RE::BSLight* a0) { return self->IsValidLight(a0); }
 SF_EXPORT RE::BSShaderPropertyLightData* SF_BSLightingShaderProperty_LightingLightData_Get(RE::BSLightingShaderProperty* self) { return &self->lightingLightData; }
 SF_EXPORT RE::BSShaderProperty::RenderPassArray* SF_BSLightingShaderProperty_OcclusionPasses_Get(RE::BSLightingShaderProperty* self) { return &self->occlusionPasses; }
 SF_EXPORT RE::NiColorA SF_BSLightingShaderProperty_ProjectedUVColor_Get(RE::BSLightingShaderProperty* self) { return self->projectedUVColor; }
@@ -4976,6 +4999,8 @@ SF_EXPORT unsigned long long SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButto
 SF_EXPORT void SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonPressed_Set(RE::BSOpenVRControllerDevice::RUNTIME_DATA* self, unsigned long long value) { self->prevButtonPressed = value; }
 SF_EXPORT unsigned long long SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonTouched_Get(RE::BSOpenVRControllerDevice::RUNTIME_DATA* self) { return self->prevButtonTouched; }
 SF_EXPORT void SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevButtonTouched_Set(RE::BSOpenVRControllerDevice::RUNTIME_DATA* self, unsigned long long value) { self->prevButtonTouched = value; }
+SF_EXPORT unsigned int SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevPacketNum_Get(RE::BSOpenVRControllerDevice::RUNTIME_DATA* self) { return self->prevPacketNum; }
+SF_EXPORT void SF_BSOpenVRControllerDevice__RUNTIME_DATA_PrevPacketNum_Set(RE::BSOpenVRControllerDevice::RUNTIME_DATA* self, unsigned int value) { self->prevPacketNum = value; }
 SF_EXPORT std::int32_t SF_BSOpenVRControllerDevice__RUNTIME_DATA_Swipe(RE::BSOpenVRControllerDevice::RUNTIME_DATA* self, unsigned int* buffer, std::int32_t capacity) { return SF_CopyEntries(self->swipe, buffer, capacity); }
 SF_EXPORT bool SF_BSOpenVRControllerDevice__RUNTIME_DATA_Swipe_Set(RE::BSOpenVRControllerDevice::RUNTIME_DATA* self, std::int32_t index, unsigned int value) { if (index >= 0 && static_cast<std::size_t>(index) < std::size(self->swipe)) { self->swipe[index] = value; return true; } return false; }
 SF_EXPORT RE::BSOrderedNode::RUNTIME_DATA& SF_BSOrderedNode_GetRuntimeData(RE::BSOrderedNode* self) { return self->GetRuntimeData(); }
@@ -5380,6 +5405,7 @@ SF_EXPORT void SF_BSPortalGraphEntry_ClearVisibility(RE::BSPortalGraphEntry* sel
 SF_EXPORT RE::BSCompoundFrustum* SF_BSPortalGraphEntry_CompoundFrustum_Get(RE::BSPortalGraphEntry* self) { return &self->compoundFrustum; }
 SF_EXPORT bool SF_BSPortalGraphEntry_EnableAccumulation_Get(RE::BSPortalGraphEntry* self) { return self->enableAccumulation; }
 SF_EXPORT void SF_BSPortalGraphEntry_EnableAccumulation_Set(RE::BSPortalGraphEntry* self, bool value) { self->enableAccumulation = value; }
+SF_EXPORT bool SF_BSPortalGraphEntry_HasSharedRoomVisibility(RE::BSPortalGraphEntry* self, RE::BSPortalGraphEntry* a0) { return self->HasSharedRoomVisibility(a0); }
 SF_EXPORT std::int32_t SF_BSPortalGraphEntry_MultiBoundRoomAccumList(RE::BSPortalGraphEntry* self, RE::BSMultiBoundRoom** buffer, std::int32_t capacity) { return SF_CopyEntries(self->multiBoundRoomAccumList, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.get(); }); }
 SF_EXPORT void SF_BSPortalGraphEntry_MultiBoundRoomAccumList_Clear(RE::BSPortalGraphEntry* self) { self->multiBoundRoomAccumList.clear(); }
 SF_EXPORT bool SF_BSPortalGraphEntry_MultiBoundRoomAccumList_RemoveAt(RE::BSPortalGraphEntry* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->multiBoundRoomAccumList.size()) { self->multiBoundRoomAccumList.erase(self->multiBoundRoomAccumList.begin() + index); return true; } return false; }
@@ -5669,6 +5695,7 @@ SF_EXPORT RE::BSScaleformRenderer* SF_BSScaleformRenderer_New() { return SF_NewO
 SF_EXPORT RE::BSTranslator* SF_BSScaleformTranslator_Translator_Get(RE::BSScaleformTranslator* self) { return &self->translator; }
 SF_EXPORT float SF_BSSceneGraph_GetFarDistance(RE::BSSceneGraph* self) { return self->GetFarDistance(); }
 SF_EXPORT float SF_BSSceneGraph_GetNearDistance(RE::BSSceneGraph* self) { return self->GetNearDistance(); }
+SF_EXPORT RE::BSSceneGraph* SF_BSSceneGraph_GetWorldSceneGraph() { return RE::BSSceneGraph::GetWorldSceneGraph(); }
 SF_EXPORT RE::BSSceneGraph::BS_SCENE_GRAPH_RUNTIME_DATA& SF_BSSceneGraph_GetRuntimeData(RE::BSSceneGraph* self) { return self->GetRuntimeData(); }
 SF_EXPORT void SF_BSSceneGraph_SetViewDistanceBasedOnFrameRate(RE::BSSceneGraph* self, float a0) { self->SetViewDistanceBasedOnFrameRate(a0); }
 SF_EXPORT RE::NiCamera* SF_BSSceneGraph__BS_SCENE_GRAPH_RUNTIME_DATA_Camera_Get(RE::BSSceneGraph::BS_SCENE_GRAPH_RUNTIME_DATA* self) { return self->camera.get(); }
@@ -5683,29 +5710,43 @@ SF_EXPORT RE::BSScript::Variable* SF_BSScript__Array_begin(RE::BSScript::Array* 
 SF_EXPORT const RE::BSScript::Variable* SF_BSScript__Array_cbegin(RE::BSScript::Array* self) { return self->cbegin(); }
 SF_EXPORT const RE::BSScript::Variable* SF_BSScript__Array_cend(RE::BSScript::Array* self) { return self->cend(); }
 SF_EXPORT RE::BSScript::Variable* SF_BSScript__Array_data(RE::BSScript::Array* self) { return self->data(); }
-SF_EXPORT void SF_BSScript__Array_Delete(RE::BSScript::Array* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_BSScript__Array_empty(RE::BSScript::Array* self) { return self->empty(); }
 SF_EXPORT RE::BSScript::Variable* SF_BSScript__Array_end(RE::BSScript::Array* self) { return self->end(); }
 SF_EXPORT RE::BSScript::Variable& SF_BSScript__Array_front(RE::BSScript::Array* self) { return self->front(); }
 SF_EXPORT std::int32_t SF_BSScript__Array_Entries(RE::BSScript::Array* self, const RE::BSScript::Variable** buffer, std::int32_t capacity) { return SF_CopyEntries(*self, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT RE::BSSpinLock& SF_BSScript__Array_getLock(RE::BSScript::Array* self) { return self->getLock(); }
 SF_EXPORT unsigned int SF_BSScript__Array_max_size(RE::BSScript::Array* self) { return self->max_size(); }
-SF_EXPORT RE::BSScript::Array* SF_BSScript__Array_New() { return SF_NewOnGameHeap<RE::BSScript::Array>(); }
 SF_EXPORT unsigned int SF_BSScript__Array_size(RE::BSScript::Array* self) { return self->size(); }
 SF_EXPORT RE::BSScript::TypeInfo::RawType SF_BSScript__Array_type(RE::BSScript::Array* self) { return self->type(); }
 SF_EXPORT RE::BSScript::TypeInfo& SF_BSScript__Array_type_info(RE::BSScript::Array* self) { return self->type_info(); }
-SF_EXPORT RE::BSScript::ByteCode::Argument::Type SF_BSScript__ByteCode__Argument_Type_Get(RE::BSScript::ByteCode::Argument* self) { return self->type; }
-SF_EXPORT void SF_BSScript__ByteCode__Argument_Type_Set(RE::BSScript::ByteCode::Argument* self, RE::BSScript::ByteCode::Argument::Type value) { self->type = value; }
-SF_EXPORT RE::BSScript::ByteCode::Argument::Value* SF_BSScript__ByteCode__Argument_Value_Get(RE::BSScript::ByteCode::Argument* self) { return &self->value; }
-SF_EXPORT bool SF_BSScript__ByteCode__Argument__Value_B_Get(RE::BSScript::ByteCode::Argument::Value* self) { return self->b; }
-SF_EXPORT void SF_BSScript__ByteCode__Argument__Value_B_Set(RE::BSScript::ByteCode::Argument::Value* self, bool value) { self->b = value; }
-SF_EXPORT float SF_BSScript__ByteCode__Argument__Value_F_Get(RE::BSScript::ByteCode::Argument::Value* self) { return self->f; }
-SF_EXPORT void SF_BSScript__ByteCode__Argument__Value_F_Set(RE::BSScript::ByteCode::Argument::Value* self, float value) { self->f = value; }
-SF_EXPORT int SF_BSScript__ByteCode__Argument__Value_I_Get(RE::BSScript::ByteCode::Argument::Value* self) { return self->i; }
-SF_EXPORT void SF_BSScript__ByteCode__Argument__Value_I_Set(RE::BSScript::ByteCode::Argument::Value* self, int value) { self->i = value; }
-SF_EXPORT unsigned int SF_BSScript__ByteCode__Argument__Value_Idx_Get(RE::BSScript::ByteCode::Argument::Value* self) { return self->idx; }
-SF_EXPORT void SF_BSScript__ByteCode__Argument__Value_Idx_Set(RE::BSScript::ByteCode::Argument::Value* self, unsigned int value) { self->idx = value; }
-SF_EXPORT const char* SF_BSScript__ByteCode__Argument__Value_String_Get(RE::BSScript::ByteCode::Argument::Value* self) { return self->string.c_str(); }
-SF_EXPORT void SF_BSScript__ByteCode__Argument__Value_String_Set(RE::BSScript::ByteCode::Argument::Value* self, const char* value) { self->string = value != nullptr ? value : ""; }
+SF_EXPORT unsigned int SF_BSScript__BSBitReader_getBitPosition(RE::BSScript::BSBitReader* self, const void* a0) { return self->getBitPosition(a0); }
+SF_EXPORT unsigned long long SF_BSScript__BSBitReader_readRawBits(RE::BSScript::BSBitReader* self, unsigned long long a0) { return self->readRawBits(a0); }
+SF_EXPORT void SF_BSScript__BSBitReader_seek(RE::BSScript::BSBitReader* self, const void* a0, unsigned int a1) { self->seek(a0, a1); }
+SF_EXPORT RE::BSScript::ByteCode::Argument::Type SF_BSScript__ByteCode__Argument_GetType(RE::BSScript::ByteCode::Argument* self) { return self->GetType(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_GetBool(RE::BSScript::ByteCode::Argument* self) { return self->GetBool(); }
+SF_EXPORT float SF_BSScript__ByteCode__Argument_GetFloat(RE::BSScript::ByteCode::Argument* self) { return self->GetFloat(); }
+SF_EXPORT std::int32_t SF_BSScript__ByteCode__Argument_GetIdentifier(RE::BSScript::ByteCode::Argument* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetIdentifier(), buffer, capacity); }
+SF_EXPORT int SF_BSScript__ByteCode__Argument_GetInt(RE::BSScript::ByteCode::Argument* self) { return self->GetInt(); }
+SF_EXPORT unsigned int SF_BSScript__ByteCode__Argument_GetLocalVarIdx(RE::BSScript::ByteCode::Argument* self) { return self->GetLocalVarIdx(); }
+SF_EXPORT unsigned int SF_BSScript__ByteCode__Argument_GetMemberVarIdx(RE::BSScript::ByteCode::Argument* self) { return self->GetMemberVarIdx(); }
+SF_EXPORT std::int32_t SF_BSScript__ByteCode__Argument_GetString(RE::BSScript::ByteCode::Argument* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetString(), buffer, capacity); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_IsBool(RE::BSScript::ByteCode::Argument* self) { return self->IsBool(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_IsFloat(RE::BSScript::ByteCode::Argument* self) { return self->IsFloat(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_IsIdentifier(RE::BSScript::ByteCode::Argument* self) { return self->IsIdentifier(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_IsInt(RE::BSScript::ByteCode::Argument* self) { return self->IsInt(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_IsLocalVar(RE::BSScript::ByteCode::Argument* self) { return self->IsLocalVar(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_IsMemberVar(RE::BSScript::ByteCode::Argument* self) { return self->IsMemberVar(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_IsNone(RE::BSScript::ByteCode::Argument* self) { return self->IsNone(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_IsString(RE::BSScript::ByteCode::Argument* self) { return self->IsString(); }
+SF_EXPORT bool SF_BSScript__ByteCode__Argument_ReadFromBitStream(RE::BSScript::ByteCode::Argument* self, RE::BSScript::BSBitReader& a0, unsigned int a1, unsigned int a2) { return self->ReadFromBitStream(a0, a1, a2); }
+SF_EXPORT void SF_BSScript__ByteCode__Argument_SetBool(RE::BSScript::ByteCode::Argument* self, bool a0) { self->SetBool(a0); }
+SF_EXPORT void SF_BSScript__ByteCode__Argument_SetFloat(RE::BSScript::ByteCode::Argument* self, float a0) { self->SetFloat(a0); }
+SF_EXPORT void SF_BSScript__ByteCode__Argument_SetIdentifier(RE::BSScript::ByteCode::Argument* self, const char* a0) { self->SetIdentifier(RE::BSFixedString(a0)); }
+SF_EXPORT void SF_BSScript__ByteCode__Argument_SetInt(RE::BSScript::ByteCode::Argument* self, int a0) { self->SetInt(a0); }
+SF_EXPORT void SF_BSScript__ByteCode__Argument_SetLocalVarIdx(RE::BSScript::ByteCode::Argument* self, unsigned int a0) { self->SetLocalVarIdx(a0); }
+SF_EXPORT void SF_BSScript__ByteCode__Argument_SetMemberVarIdx(RE::BSScript::ByteCode::Argument* self, unsigned int a0) { self->SetMemberVarIdx(a0); }
+SF_EXPORT void SF_BSScript__ByteCode__Argument_SetString(RE::BSScript::ByteCode::Argument* self, const char* a0) { self->SetString(RE::BSFixedString(a0)); }
+SF_EXPORT void SF_BSScript__ByteCode__Argument_SkipFromBitStream(RE::BSScript::BSBitReader& a0, unsigned int a1, unsigned int a2) { RE::BSScript::ByteCode::Argument::SkipFromBitStream(a0, a1, a2); }
 SF_EXPORT void* SF_BSScript__ByteCode__PackedInstructionStream_Instructions_Get(RE::BSScript::ByteCode::PackedInstructionStream* self) { return self->instructions; }
 SF_EXPORT unsigned short SF_BSScript__ByteCode__PackedInstructionStream_JumpTargetBitCount_Get(RE::BSScript::ByteCode::PackedInstructionStream* self) { return self->jumpTargetBitCount; }
 SF_EXPORT void SF_BSScript__ByteCode__PackedInstructionStream_JumpTargetBitCount_Set(RE::BSScript::ByteCode::PackedInstructionStream* self, unsigned short value) { self->jumpTargetBitCount = value; }
@@ -5802,6 +5843,7 @@ SF_EXPORT void SF_BSScript__IProfilePolicy_StackFramePushed(RE::BSScript::IProfi
 SF_EXPORT void SF_BSScript__ISavePatcherInterface_PatchStackFrame(RE::BSScript::ISavePatcherInterface* self, RE::BSScript::StackFrame* a0, RE::BSScript::IVirtualMachine* a1) { self->PatchStackFrame(a0, a1); }
 SF_EXPORT bool SF_BSScript__IStackCallbackFunctor_CanSave(RE::BSScript::IStackCallbackFunctor* self) { return self->CanSave(); }
 SF_EXPORT void SF_BSScript__IStackCallbackFunctor_SetObject(RE::BSScript::IStackCallbackFunctor* self, RE::BSScript::Object* a0) { RE::BSTSmartPointer<RE::BSScript::Object> local0; if (a0) { local0 = RE::BSTSmartPointer<RE::BSScript::Object>(a0); } self->SetObject(local0); }
+SF_EXPORT bool SF_BSScript__IStackCallbackSaveInterface_SaveCallback(RE::BSScript::IStackCallbackSaveInterface* self, RE::BSStorage* a0, RE::BSScript::IStackCallbackFunctor* a1) { RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> local1; if (a1) { local1 = RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor>(a1); } return self->SaveCallback(a0, local1); }
 SF_EXPORT void SF_BSScript__IStore_Close(RE::BSScript::IStore* self) { self->Close(); }
 SF_EXPORT bool SF_BSScript__IStore_FileIsGood(RE::BSScript::IStore* self) { return self->FileIsGood(); }
 SF_EXPORT const char* SF_BSScript__IStore_GetRelPath(RE::BSScript::IStore* self) { return self->GetRelPath().c_str(); }
@@ -5895,6 +5937,20 @@ SF_EXPORT void SF_BSScript__Internal__AttachedScript_Delete(RE::BSScript::Intern
 SF_EXPORT RE::BSScript::Object* SF_BSScript__Internal__AttachedScript_get(RE::BSScript::Internal::AttachedScript* self) { return self->get(); }
 SF_EXPORT RE::BSScript::Internal::AttachedScript* SF_BSScript__Internal__AttachedScript_New() { return SF_NewOnGameHeap<RE::BSScript::Internal::AttachedScript>(); }
 SF_EXPORT void SF_BSScript__Internal__AttachedScript_reset(RE::BSScript::Internal::AttachedScript* self) { self->reset(); }
+SF_EXPORT unsigned int SF_BSScript__Internal__AutoPropGetFunction_AutoVarIndex_Get(RE::BSScript::Internal::AutoPropGetFunction* self) { return self->autoVarIndex; }
+SF_EXPORT void SF_BSScript__Internal__AutoPropGetFunction_AutoVarIndex_Set(RE::BSScript::Internal::AutoPropGetFunction* self, unsigned int value) { self->autoVarIndex = value; }
+SF_EXPORT const char* SF_BSScript__Internal__AutoPropGetFunction_ParentObjName_Get(RE::BSScript::Internal::AutoPropGetFunction* self) { return self->parentObjName.c_str(); }
+SF_EXPORT void SF_BSScript__Internal__AutoPropGetFunction_ParentObjName_Set(RE::BSScript::Internal::AutoPropGetFunction* self, const char* value) { self->parentObjName = value != nullptr ? value : ""; }
+SF_EXPORT const char* SF_BSScript__Internal__AutoPropGetFunction_PropertyName_Get(RE::BSScript::Internal::AutoPropGetFunction* self) { return self->propertyName.c_str(); }
+SF_EXPORT void SF_BSScript__Internal__AutoPropGetFunction_PropertyName_Set(RE::BSScript::Internal::AutoPropGetFunction* self, const char* value) { self->propertyName = value != nullptr ? value : ""; }
+SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__Internal__AutoPropGetFunction_Type_Get(RE::BSScript::Internal::AutoPropGetFunction* self) { return &self->type; }
+SF_EXPORT unsigned int SF_BSScript__Internal__AutoPropSetFunction_AutoVarIndex_Get(RE::BSScript::Internal::AutoPropSetFunction* self) { return self->autoVarIndex; }
+SF_EXPORT void SF_BSScript__Internal__AutoPropSetFunction_AutoVarIndex_Set(RE::BSScript::Internal::AutoPropSetFunction* self, unsigned int value) { self->autoVarIndex = value; }
+SF_EXPORT const char* SF_BSScript__Internal__AutoPropSetFunction_ParentObjName_Get(RE::BSScript::Internal::AutoPropSetFunction* self) { return self->parentObjName.c_str(); }
+SF_EXPORT void SF_BSScript__Internal__AutoPropSetFunction_ParentObjName_Set(RE::BSScript::Internal::AutoPropSetFunction* self, const char* value) { self->parentObjName = value != nullptr ? value : ""; }
+SF_EXPORT const char* SF_BSScript__Internal__AutoPropSetFunction_PropertyName_Get(RE::BSScript::Internal::AutoPropSetFunction* self) { return self->propertyName.c_str(); }
+SF_EXPORT void SF_BSScript__Internal__AutoPropSetFunction_PropertyName_Set(RE::BSScript::Internal::AutoPropSetFunction* self, const char* value) { self->propertyName = value != nullptr ? value : ""; }
+SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__Internal__AutoPropSetFunction_Type_Get(RE::BSScript::Internal::AutoPropSetFunction* self) { return &self->type; }
 SF_EXPORT RE::BSScript::ErrorLogger* SF_BSScript__Internal__CodeTasklet_ErrorLogger_Get(RE::BSScript::Internal::CodeTasklet* self) { return self->errorLogger; }
 SF_EXPORT void SF_BSScript__Internal__CodeTasklet_ErrorLogger_Set(RE::BSScript::Internal::CodeTasklet* self, RE::BSScript::ErrorLogger* value) { self->errorLogger = value; }
 SF_EXPORT unsigned int SF_BSScript__Internal__CodeTasklet_FrameMemoryPage_Get(RE::BSScript::Internal::CodeTasklet* self) { return self->frameMemoryPage; }
@@ -5978,8 +6034,6 @@ SF_EXPORT unsigned int SF_BSScript__Internal__VirtualMachine_ArrayCount_Get(RE::
 SF_EXPORT void SF_BSScript__Internal__VirtualMachine_ArrayCount_Set(RE::BSScript::Internal::VirtualMachine* self, unsigned int value) { self->arrayCount = value; }
 SF_EXPORT std::int32_t SF_BSScript__Internal__VirtualMachine_ArrayTable(RE::BSScript::Internal::VirtualMachine* self, SF_Entry_ulong_BSScript_Array_* buffer, std::int32_t capacity) { return SF_CopyEntries(self->arrayTable, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second.get() }; }); }
 SF_EXPORT std::int32_t SF_BSScript__Internal__VirtualMachine_Arrays(RE::BSScript::Internal::VirtualMachine* self, RE::BSScript::Array** buffer, std::int32_t capacity) { return SF_CopyEntries(self->arrays, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.get(); }); }
-SF_EXPORT void SF_BSScript__Internal__VirtualMachine_Arrays_Clear(RE::BSScript::Internal::VirtualMachine* self) { self->arrays.clear(); }
-SF_EXPORT bool SF_BSScript__Internal__VirtualMachine_Arrays_RemoveAt(RE::BSScript::Internal::VirtualMachine* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->arrays.size()) { self->arrays.erase(self->arrays.begin() + index); return true; } return false; }
 SF_EXPORT RE::BSSpinLock* SF_BSScript__Internal__VirtualMachine_ArraysLock_Get(RE::BSScript::Internal::VirtualMachine* self) { return &self->arraysLock; }
 SF_EXPORT std::int32_t SF_BSScript__Internal__VirtualMachine_AttachedScripts(RE::BSScript::Internal::VirtualMachine* self, SF_Entry_ulong_BSScript_Internal_AttachedScript* buffer, std::int32_t capacity) {
     std::int32_t total = 0;
@@ -6448,6 +6502,7 @@ SF_EXPORT bool SF_BSScript__Variable_IsNoneObject(RE::BSScript::Variable* self) 
 SF_EXPORT bool SF_BSScript__Variable_IsObject(RE::BSScript::Variable* self) { return self->IsObject(); }
 SF_EXPORT bool SF_BSScript__Variable_IsObjectArray(RE::BSScript::Variable* self) { return self->IsObjectArray(); }
 SF_EXPORT bool SF_BSScript__Variable_IsString(RE::BSScript::Variable* self) { return self->IsString(); }
+SF_EXPORT bool SF_BSScript__Variable_IsTruthyValue(RE::BSScript::Variable* self) { return self->IsTruthyValue(); }
 SF_EXPORT bool SF_BSScript__Variable_IsType(RE::BSScript::Variable* self, const RE::BSScript::TypeInfo& a0) { return self->IsType(a0); }
 SF_EXPORT RE::BSScript::Variable* SF_BSScript__Variable_New() { return SF_NewOnGameHeap<RE::BSScript::Variable>(); }
 SF_EXPORT void SF_BSScript__Variable_SetArray(RE::BSScript::Variable* self, RE::BSScript::Array* a0) { RE::BSTSmartPointer<RE::BSScript::Array> local0; if (a0) { local0 = RE::BSTSmartPointer<RE::BSScript::Array>(a0); } self->SetArray(local0); }
@@ -6509,11 +6564,17 @@ SF_EXPORT void SF_BSShaderAccumulator_FinishAccumulatingPostResolveDepth(RE::BSS
 SF_EXPORT void SF_BSShaderAccumulator_FinishAccumulatingSunGlint(RE::BSShaderAccumulator* self) { self->FinishAccumulatingSunGlint(); }
 SF_EXPORT RE::BSShaderAccumulator* SF_BSShaderAccumulator_GetCurrentAccumulator() { return RE::BSShaderAccumulator::GetCurrentAccumulator(); }
 SF_EXPORT RE::BSShaderAccumulator::FLAT_RUNTIME_DATA* SF_BSShaderAccumulator_GetFlatRuntimeData(RE::BSShaderAccumulator* self) { return self->GetFlatRuntimeData(); }
+SF_EXPORT RE::BSShaderAccumulator* SF_BSShaderAccumulator_GetMainAccumulator() { return RE::BSShaderAccumulator::GetMainAccumulator(); }
 SF_EXPORT RE::BSShaderAccumulator::VR_RUNTIME_DATA* SF_BSShaderAccumulator_GetVRRuntimeData(RE::BSShaderAccumulator* self) { return self->GetVRRuntimeData(); }
 SF_EXPORT void SF_BSShaderAccumulator_RenderFirstPersonView_End(RE::BSShaderAccumulator* self, bool a0) { self->RenderFirstPersonView_End(a0); }
 SF_EXPORT RE::BSShaderAccumulator* SF_BSShaderAccumulator_GetRuntimeData(RE::BSShaderAccumulator* self) { return self; }
 SF_EXPORT RE::BSShaderAccumulator::RUNTIME_FLAGS& SF_BSShaderAccumulator_GetRuntimeFlags(RE::BSShaderAccumulator* self) { return self->GetRuntimeFlags(); }
 SF_EXPORT void SF_BSShaderAccumulator_SetCurrentAccumulator(RE::BSShaderAccumulator* a0) { RE::BSShaderAccumulator::SetCurrentAccumulator(a0); }
+SF_EXPORT void SF_BSShaderAccumulator__DeferredAccumulation_Delete(RE::BSShaderAccumulator::DeferredAccumulation* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::BSGeometry* SF_BSShaderAccumulator__DeferredAccumulation_Geometry_Get(RE::BSShaderAccumulator::DeferredAccumulation* self) { return self->geometry.get(); }
+SF_EXPORT RE::BSBatchRenderer::GeometryGroup* SF_BSShaderAccumulator__DeferredAccumulation_Group_Get(RE::BSShaderAccumulator::DeferredAccumulation* self) { return self->group; }
+SF_EXPORT void SF_BSShaderAccumulator__DeferredAccumulation_Group_Set(RE::BSShaderAccumulator::DeferredAccumulation* self, RE::BSBatchRenderer::GeometryGroup* value) { self->group = value; }
+SF_EXPORT RE::BSShaderAccumulator::DeferredAccumulation* SF_BSShaderAccumulator__DeferredAccumulation_New() { return SF_NewOnGameHeap<RE::BSShaderAccumulator::DeferredAccumulation>(); }
 SF_EXPORT RE::BSBatchRenderer* SF_BSShaderAccumulator__FLAT_RUNTIME_DATA_BatchRenderer_Get(RE::BSShaderAccumulator::FLAT_RUNTIME_DATA* self) { return self->batchRenderer; }
 SF_EXPORT void SF_BSShaderAccumulator__FLAT_RUNTIME_DATA_BatchRenderer_Set(RE::BSShaderAccumulator::FLAT_RUNTIME_DATA* self, RE::BSBatchRenderer* value) { self->batchRenderer = value; }
 SF_EXPORT bool SF_BSShaderAccumulator__FLAT_RUNTIME_DATA_CurrentActive_Get(RE::BSShaderAccumulator::FLAT_RUNTIME_DATA* self) { return self->currentActive; }
@@ -6598,6 +6659,12 @@ SF_EXPORT unsigned int SF_BSShaderAccumulator__VR_RUNTIME_DATA_CurrentBucket_Get
 SF_EXPORT void SF_BSShaderAccumulator__VR_RUNTIME_DATA_CurrentBucket_Set(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self, unsigned int value) { self->currentBucket = value; }
 SF_EXPORT unsigned int SF_BSShaderAccumulator__VR_RUNTIME_DATA_CurrentPass_Get(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self) { return self->currentPass; }
 SF_EXPORT void SF_BSShaderAccumulator__VR_RUNTIME_DATA_CurrentPass_Set(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self, unsigned int value) { self->currentPass = value; }
+SF_EXPORT std::int32_t SF_BSShaderAccumulator__VR_RUNTIME_DATA_DeferredAccumulations(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self, const RE::BSShaderAccumulator::DeferredAccumulation** buffer, std::int32_t capacity) { return SF_CopyEntries(self->deferredAccumulations, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT void SF_BSShaderAccumulator__VR_RUNTIME_DATA_DeferredAccumulations_Clear(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self) { self->deferredAccumulations.clear(); }
+SF_EXPORT bool SF_BSShaderAccumulator__VR_RUNTIME_DATA_DeferredAccumulations_RemoveAt(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->deferredAccumulations.size()) { self->deferredAccumulations.erase(self->deferredAccumulations.begin() + index); return true; } return false; }
+SF_EXPORT void SF_BSShaderAccumulator__VR_RUNTIME_DATA_DeferredAccumulations_PushBack(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self, const RE::BSShaderAccumulator::DeferredAccumulation* value) { if (value) { self->deferredAccumulations.push_back(*value); } }
+SF_EXPORT unsigned int SF_BSShaderAccumulator__VR_RUNTIME_DATA_DeferredCursor_Get(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self) { return self->deferredCursor; }
+SF_EXPORT void SF_BSShaderAccumulator__VR_RUNTIME_DATA_DeferredCursor_Set(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self, unsigned int value) { self->deferredCursor = value; }
 SF_EXPORT bool SF_BSShaderAccumulator__VR_RUNTIME_DATA_DrawDecals_Get(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self) { return self->drawDecals; }
 SF_EXPORT void SF_BSShaderAccumulator__VR_RUNTIME_DATA_DrawDecals_Set(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self, bool value) { self->drawDecals = value; }
 SF_EXPORT RE::NiPoint3 SF_BSShaderAccumulator__VR_RUNTIME_DATA_EyePosition_Get(RE::BSShaderAccumulator::VR_RUNTIME_DATA* self) { return self->eyePosition; }
@@ -6699,7 +6766,11 @@ SF_EXPORT bool SF_BSShaderPropertyLightData_Lights_RemoveAt(RE::BSShaderProperty
 SF_EXPORT void SF_BSShaderPropertyLightData_Lights_PushBack(RE::BSShaderPropertyLightData* self, RE::BSLight * value) { self->lights.push_back(value); }
 SF_EXPORT RE::BSShaderPropertyLightData* SF_BSShaderPropertyLightData_New() { return SF_NewOnGameHeap<RE::BSShaderPropertyLightData>(); }
 SF_EXPORT RE::BSShaderTextureSet* SF_BSShaderTextureSet_Create() { return RE::BSShaderTextureSet::Create(); }
+SF_EXPORT void SF_BSShadowDirectionalLight_ClearShadowAccumulators(RE::BSShadowDirectionalLight* self) { self->ClearShadowAccumulators(); }
+SF_EXPORT void SF_BSShadowDirectionalLight_SetupFocusShadowAccumulators(RE::BSShadowDirectionalLight* self) { self->SetupFocusShadowAccumulators(); }
+SF_EXPORT void SF_BSShadowDirectionalLight_SetupFocusShadowMaps(RE::BSShadowDirectionalLight* self, RE::NiCamera* a0) { self->SetupFocusShadowMaps(a0); }
 SF_EXPORT RE::BSShadowDirectionalLight::RUNTIME_DATA& SF_BSShadowDirectionalLight_GetShadowDirectionalLightRuntimeData(RE::BSShadowDirectionalLight* self) { return self->GetShadowDirectionalLightRuntimeData(); }
+SF_EXPORT void SF_BSShadowDirectionalLight_StepShadowAccumulators(RE::BSShadowDirectionalLight* self) { self->StepShadowAccumulators(); }
 SF_EXPORT std::int32_t SF_BSShadowDirectionalLight__RUNTIME_DATA_EndSplitDistances(RE::BSShadowDirectionalLight::RUNTIME_DATA* self, float* buffer, std::int32_t capacity) { return SF_CopyEntries(self->endSplitDistances, buffer, capacity); }
 SF_EXPORT bool SF_BSShadowDirectionalLight__RUNTIME_DATA_EndSplitDistances_Set(RE::BSShadowDirectionalLight::RUNTIME_DATA* self, std::int32_t index, float value) { if (index >= 0 && static_cast<std::size_t>(index) < std::size(self->endSplitDistances)) { self->endSplitDistances[index] = value; return true; } return false; }
 SF_EXPORT RE::NiCamera* SF_BSShadowDirectionalLight__RUNTIME_DATA_FullFrustumCamera_Get(RE::BSShadowDirectionalLight::RUNTIME_DATA* self) { return self->fullFrustumCamera.get(); }
@@ -6732,6 +6803,7 @@ SF_EXPORT bool SF_BSShadowLight_GetIsOmniLight(RE::BSShadowLight* self) { return
 SF_EXPORT bool SF_BSShadowLight_GetIsParabolicLight(RE::BSShadowLight* self) { return self->GetIsParabolicLight(); }
 SF_EXPORT bool SF_BSShadowLight_GetNeedsClipPlanes(RE::BSShadowLight* self) { return self->GetNeedsClipPlanes(); }
 SF_EXPORT unsigned int SF_BSShadowLight_GetPassExtraParam(RE::BSShadowLight* self, unsigned int a0) { return self->GetPassExtraParam(a0); }
+SF_EXPORT bool SF_BSShadowLight_IsLightAffectingActor(RE::BSShadowLight* a0, RE::Actor* a1, RE::NiPoint3 a2, bool a2Given) { return RE::BSShadowLight::IsLightAffectingActor(a0, a1, a2Given ? &a2 : nullptr); }
 SF_EXPORT void SF_BSShadowLight_Render(RE::BSShadowLight* self, unsigned int* a0) { self->Render(*a0); }
 SF_EXPORT void SF_BSShadowLight_ReturnShadowmaps(RE::BSShadowLight* self) { self->ReturnShadowmaps(); }
 SF_EXPORT RE::BSShadowLight* SF_BSShadowLight_GetRuntimeData(RE::BSShadowLight* self) { return self; }
@@ -6989,6 +7061,7 @@ SF_EXPORT const char* SF_BSStreamHeader_ExportScript_Get(RE::BSStreamHeader* sel
 SF_EXPORT const char* SF_BSStreamHeader_ProcessScript_Get(RE::BSStreamHeader* self) { return self->processScript; }
 SF_EXPORT unsigned int SF_BSStreamHeader_Version_Get(RE::BSStreamHeader* self) { return self->version; }
 SF_EXPORT void SF_BSStreamHeader_Version_Set(RE::BSStreamHeader* self, unsigned int value) { self->version = value; }
+SF_EXPORT unsigned int SF_BSSubIndexTriShape_GetNumSegments(RE::BSSubIndexTriShape* self) { return self->GetNumSegments(); }
 SF_EXPORT RE::BSSubIndexTriShape::SUB_INDEX_TRISHAPE_RUNTIME_DATA& SF_BSSubIndexTriShape_GetSubIndexedTrishapeRuntimeData(RE::BSSubIndexTriShape* self) { return self->GetSubIndexedTrishapeRuntimeData(); }
 SF_EXPORT bool SF_BSSubIndexTriShape__SUB_INDEX_TRISHAPE_RUNTIME_DATA_NonSegmented_Get(RE::BSSubIndexTriShape::SUB_INDEX_TRISHAPE_RUNTIME_DATA* self) { return self->nonSegmented; }
 SF_EXPORT void SF_BSSubIndexTriShape__SUB_INDEX_TRISHAPE_RUNTIME_DATA_NonSegmented_Set(RE::BSSubIndexTriShape::SUB_INDEX_TRISHAPE_RUNTIME_DATA* self, bool value) { self->nonSegmented = value; }
@@ -7121,51 +7194,52 @@ SF_EXPORT RE::NiTransform* SF_BSTempEffectParticle_SpawnNodeTransform_Get(RE::BS
 SF_EXPORT RE::BGSShaderParticleGeometryData* SF_BSTempEffectSPG_Data_Get(RE::BSTempEffectSPG* self) { return self->data; }
 SF_EXPORT void SF_BSTempEffectSPG_Data_Set(RE::BSTempEffectSPG* self, RE::BGSShaderParticleGeometryData* value) { self->data = value; }
 SF_EXPORT RE::NiAVObject* SF_BSTempEffectSPG_Spg3D_Get(RE::BSTempEffectSPG* self) { return self->spg3D.get(); }
-SF_EXPORT bool SF_BSTempEffectSimpleDecal_AlphaBlending_Get(RE::BSTempEffectSimpleDecal* self) { return self->alphaBlending; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_AlphaBlending_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->alphaBlending = value; }
-SF_EXPORT RE::BSTriShape* SF_BSTempEffectSimpleDecal_AvShape_Get(RE::BSTempEffectSimpleDecal* self) { return self->avShape.get(); }
-SF_EXPORT RE::NiColor SF_BSTempEffectSimpleDecal_Color_Get(RE::BSTempEffectSimpleDecal* self) { return self->color; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Color_Set(RE::BSTempEffectSimpleDecal* self, RE::NiColor value) { self->color = value; }
-SF_EXPORT RE::BGSDecalNode* SF_BSTempEffectSimpleDecal_DecalNode_Get(RE::BSTempEffectSimpleDecal* self) { return self->decalNode.get(); }
-SF_EXPORT float SF_BSTempEffectSimpleDecal_Depth_Get(RE::BSTempEffectSimpleDecal* self) { return self->depth; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Depth_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->depth = value; }
-SF_EXPORT RE::NiPoint3 SF_BSTempEffectSimpleDecal_Direction1_Get(RE::BSTempEffectSimpleDecal* self) { return self->direction1; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Direction1_Set(RE::BSTempEffectSimpleDecal* self, RE::NiPoint3 value) { self->direction1 = value; }
-SF_EXPORT RE::NiPoint3 SF_BSTempEffectSimpleDecal_Direction2_Get(RE::BSTempEffectSimpleDecal* self) { return self->direction2; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Direction2_Set(RE::BSTempEffectSimpleDecal* self, RE::NiPoint3 value) { self->direction2 = value; }
 SF_EXPORT RE::BSGeometry* SF_BSTempEffectSimpleDecal_Effect3D_Get(RE::BSTempEffectSimpleDecal* self) { return self->effect3D.get(); }
-SF_EXPORT RE::NiMatrix3* SF_BSTempEffectSimpleDecal_EmitterRotation_Get(RE::BSTempEffectSimpleDecal* self) { return &self->emitterRotation; }
-SF_EXPORT bool SF_BSTempEffectSimpleDecal_EnableBlending_Get(RE::BSTempEffectSimpleDecal* self) { return self->enableBlending; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_EnableBlending_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->enableBlending = value; }
-SF_EXPORT float SF_BSTempEffectSimpleDecal_Height_Get(RE::BSTempEffectSimpleDecal* self) { return self->height; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Height_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->height = value; }
 SF_EXPORT RE::BSGraphics::OcclusionQuery* SF_BSTempEffectSimpleDecal_OcclusionQuery_Get(RE::BSTempEffectSimpleDecal* self) { return self->occlusionQuery; }
 SF_EXPORT void SF_BSTempEffectSimpleDecal_OcclusionQuery_Set(RE::BSTempEffectSimpleDecal* self, RE::BSGraphics::OcclusionQuery* value) { self->occlusionQuery = value; }
-SF_EXPORT RE::NiPoint3 SF_BSTempEffectSimpleDecal_Origin1_Get(RE::BSTempEffectSimpleDecal* self) { return self->origin1; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Origin1_Set(RE::BSTempEffectSimpleDecal* self, RE::NiPoint3 value) { self->origin1 = value; }
-SF_EXPORT RE::NiPoint3 SF_BSTempEffectSimpleDecal_Origin2_Get(RE::BSTempEffectSimpleDecal* self) { return self->origin2; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Origin2_Set(RE::BSTempEffectSimpleDecal* self, RE::NiPoint3 value) { self->origin2 = value; }
-SF_EXPORT bool SF_BSTempEffectSimpleDecal_ParallaxOcc_Get(RE::BSTempEffectSimpleDecal* self) { return self->parallaxOcc; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_ParallaxOcc_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->parallaxOcc = value; }
-SF_EXPORT unsigned char SF_BSTempEffectSimpleDecal_ParallaxPasses_Get(RE::BSTempEffectSimpleDecal* self) { return self->parallaxPasses; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_ParallaxPasses_Set(RE::BSTempEffectSimpleDecal* self, unsigned char value) { self->parallaxPasses = value; }
-SF_EXPORT float SF_BSTempEffectSimpleDecal_ParallaxScale_Get(RE::BSTempEffectSimpleDecal* self) { return self->parallaxScale; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_ParallaxScale_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->parallaxScale = value; }
 SF_EXPORT bool SF_BSTempEffectSimpleDecal_Permanent_Get(RE::BSTempEffectSimpleDecal* self) { return self->permanent; }
 SF_EXPORT void SF_BSTempEffectSimpleDecal_Permanent_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->permanent = value; }
-SF_EXPORT RE::NiFrustumPlanes* SF_BSTempEffectSimpleDecal_Planes_Get(RE::BSTempEffectSimpleDecal* self) { return &self->planes; }
-SF_EXPORT float SF_BSTempEffectSimpleDecal_Shininess_Get(RE::BSTempEffectSimpleDecal* self) { return self->shininess; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Shininess_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->shininess = value; }
+SF_EXPORT RE::BSTempEffectSimpleDecal::RUNTIME_DATA& SF_BSTempEffectSimpleDecal_GetRuntimeData(RE::BSTempEffectSimpleDecal* self) { return self->GetRuntimeData(); }
 SF_EXPORT unsigned int SF_BSTempEffectSimpleDecal_State_Get(RE::BSTempEffectSimpleDecal* self) { return self->state; }
 SF_EXPORT void SF_BSTempEffectSimpleDecal_State_Set(RE::BSTempEffectSimpleDecal* self, unsigned int value) { self->state = value; }
-SF_EXPORT unsigned char SF_BSTempEffectSimpleDecal_SubTextureIndex_Get(RE::BSTempEffectSimpleDecal* self) { return self->subTextureIndex; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_SubTextureIndex_Set(RE::BSTempEffectSimpleDecal* self, unsigned char value) { self->subTextureIndex = value; }
 SF_EXPORT RE::BGSTextureSet* SF_BSTempEffectSimpleDecal_TextureSet_Get(RE::BSTempEffectSimpleDecal* self) { return self->textureSet; }
 SF_EXPORT void SF_BSTempEffectSimpleDecal_TextureSet_Set(RE::BSTempEffectSimpleDecal* self, RE::BGSTextureSet* value) { self->textureSet = value; }
-SF_EXPORT bool SF_BSTempEffectSimpleDecal_TwoSided_Get(RE::BSTempEffectSimpleDecal* self) { return self->twoSided; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_TwoSided_Set(RE::BSTempEffectSimpleDecal* self, bool value) { self->twoSided = value; }
-SF_EXPORT float SF_BSTempEffectSimpleDecal_Width_Get(RE::BSTempEffectSimpleDecal* self) { return self->width; }
-SF_EXPORT void SF_BSTempEffectSimpleDecal_Width_Set(RE::BSTempEffectSimpleDecal* self, float value) { self->width = value; }
+SF_EXPORT bool SF_BSTempEffectSimpleDecal__RUNTIME_DATA_AlphaBlending_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->alphaBlending; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_AlphaBlending_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, bool value) { self->alphaBlending = value; }
+SF_EXPORT RE::BSTriShape* SF_BSTempEffectSimpleDecal__RUNTIME_DATA_AvShape_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->avShape.get(); }
+SF_EXPORT RE::NiColor SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Color_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->color; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Color_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, RE::NiColor value) { self->color = value; }
+SF_EXPORT RE::BGSDecalNode* SF_BSTempEffectSimpleDecal__RUNTIME_DATA_DecalNode_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->decalNode.get(); }
+SF_EXPORT float SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Depth_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->depth; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Depth_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, float value) { self->depth = value; }
+SF_EXPORT RE::NiPoint3 SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Direction1_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->direction1; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Direction1_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, RE::NiPoint3 value) { self->direction1 = value; }
+SF_EXPORT RE::NiPoint3 SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Direction2_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->direction2; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Direction2_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, RE::NiPoint3 value) { self->direction2 = value; }
+SF_EXPORT RE::NiMatrix3* SF_BSTempEffectSimpleDecal__RUNTIME_DATA_EmitterRotation_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return &self->emitterRotation; }
+SF_EXPORT bool SF_BSTempEffectSimpleDecal__RUNTIME_DATA_EnableBlending_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->enableBlending; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_EnableBlending_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, bool value) { self->enableBlending = value; }
+SF_EXPORT float SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Height_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->height; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Height_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, float value) { self->height = value; }
+SF_EXPORT RE::NiPoint3 SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Origin1_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->origin1; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Origin1_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, RE::NiPoint3 value) { self->origin1 = value; }
+SF_EXPORT RE::NiPoint3 SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Origin2_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->origin2; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Origin2_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, RE::NiPoint3 value) { self->origin2 = value; }
+SF_EXPORT bool SF_BSTempEffectSimpleDecal__RUNTIME_DATA_ParallaxOcc_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->parallaxOcc; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_ParallaxOcc_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, bool value) { self->parallaxOcc = value; }
+SF_EXPORT unsigned char SF_BSTempEffectSimpleDecal__RUNTIME_DATA_ParallaxPasses_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->parallaxPasses; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_ParallaxPasses_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, unsigned char value) { self->parallaxPasses = value; }
+SF_EXPORT float SF_BSTempEffectSimpleDecal__RUNTIME_DATA_ParallaxScale_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->parallaxScale; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_ParallaxScale_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, float value) { self->parallaxScale = value; }
+SF_EXPORT RE::NiFrustumPlanes* SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Planes_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return &self->planes; }
+SF_EXPORT float SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Shininess_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->shininess; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Shininess_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, float value) { self->shininess = value; }
+SF_EXPORT unsigned char SF_BSTempEffectSimpleDecal__RUNTIME_DATA_SubTextureIndex_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->subTextureIndex; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_SubTextureIndex_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, unsigned char value) { self->subTextureIndex = value; }
+SF_EXPORT bool SF_BSTempEffectSimpleDecal__RUNTIME_DATA_TwoSided_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->twoSided; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_TwoSided_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, bool value) { self->twoSided = value; }
+SF_EXPORT float SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Width_Get(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self) { return self->width; }
+SF_EXPORT void SF_BSTempEffectSimpleDecal__RUNTIME_DATA_Width_Set(RE::BSTempEffectSimpleDecal::RUNTIME_DATA* self, float value) { self->width = value; }
 SF_EXPORT float SF_BSTempEffectWeaponBlood_AlphaThreshold_Get(RE::BSTempEffectWeaponBlood* self) { return self->alphaThreshold; }
 SF_EXPORT void SF_BSTempEffectWeaponBlood_AlphaThreshold_Set(RE::BSTempEffectWeaponBlood* self, float value) { self->alphaThreshold = value; }
 SF_EXPORT void SF_BSTempEffectWeaponBlood_ClearEffectForWeapon(RE::NiAVObject* a0) { RE::BSTempEffectWeaponBlood::ClearEffectForWeapon(a0); }
@@ -7964,6 +8038,7 @@ SF_EXPORT std::int32_t SF_CellMopp_RigidBodies(RE::CellMopp* self, RE::bhkRigidB
 SF_EXPORT void SF_CharEvent_Init(RE::CharEvent* self, unsigned int a0) { self->Init(a0); }
 SF_EXPORT unsigned int SF_CharEvent_KeyCode_Get(RE::CharEvent* self) { return self->keyCode; }
 SF_EXPORT void SF_CharEvent_KeyCode_Set(RE::CharEvent* self, unsigned int value) { self->keyCode = value; }
+SF_EXPORT void SF_Character_SetAnimationDrivenMotion(RE::Character* self, bool a0) { self->SetAnimationDrivenMotion(a0); }
 SF_EXPORT unsigned long long SF_CloakEffect_NextTargetCheck_Get(RE::CloakEffect* self) { return self->nextTargetCheck; }
 SF_EXPORT void SF_CloakEffect_NextTargetCheck_Set(RE::CloakEffect* self, unsigned long long value) { self->nextTargetCheck = value; }
 SF_EXPORT std::int32_t SF_Clouds_Alphas(RE::Clouds* self, float* buffer, std::int32_t capacity) { return SF_CopyEntries(self->alphas, buffer, capacity); }
@@ -8100,6 +8175,7 @@ SF_EXPORT const char* SF_CombatBehaviorTreeLinkNode_LinkName_Get(RE::CombatBehav
 SF_EXPORT void SF_CombatBehaviorTreeLinkNode_LinkName_Set(RE::CombatBehaviorTreeLinkNode* self, const char* value) { self->linkName = value != nullptr ? value : ""; }
 SF_EXPORT void SF_CombatBehaviorTreeNode_Abort(RE::CombatBehaviorTreeNode* self, RE::CombatBehaviorThread* a0) { self->Abort(a0); }
 SF_EXPORT std::int32_t SF_CombatBehaviorTreeNode_Children(RE::CombatBehaviorTreeNode* self, RE::CombatBehaviorTreeNode ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->children, buffer, capacity); }
+SF_EXPORT RE::CombatBehaviorTreeNode* SF_CombatBehaviorTreeNode_Ctor(RE::CombatBehaviorTreeNode* self) { return self->Ctor(); }
 SF_EXPORT void SF_CombatBehaviorTreeNode_Enter(RE::CombatBehaviorTreeNode* self, RE::CombatBehaviorThread* a0) { self->Enter(a0); }
 SF_EXPORT void SF_CombatBehaviorTreeNode_Exit(RE::CombatBehaviorTreeNode* self, RE::CombatBehaviorThread* a0) { self->Exit(a0); }
 SF_EXPORT const char* SF_CombatBehaviorTreeNode_GetType(RE::CombatBehaviorTreeNode* self) { return self->GetType().c_str(); }
@@ -8536,6 +8612,7 @@ SF_EXPORT std::int32_t SF_CombatTargetLocationSearch_Array2(RE::CombatTargetLoca
 SF_EXPORT void SF_CombatTargetLocationSearch_Array2_Clear(RE::CombatTargetLocationSearch* self) { self->array2.clear(); }
 SF_EXPORT bool SF_CombatTargetLocationSearch_Array2_RemoveAt(RE::CombatTargetLocationSearch* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->array2.size()) { self->array2.erase(self->array2.begin() + index); return true; } return false; }
 SF_EXPORT void SF_CombatTargetLocationSearch_Array2_PushBack(RE::CombatTargetLocationSearch* self, void * value) { self->array2.push_back(value); }
+SF_EXPORT RE::CombatTargetLocationSearch* SF_CombatTargetLocationSearch_Ctor(RE::CombatTargetLocationSearch* self, RE::Actor* a0, RE::Actor* a1, float a2) { return self->Ctor(a0, a1, a2); }
 SF_EXPORT void* SF_CombatTargetLocationSearch_Lock_Get(RE::CombatTargetLocationSearch* self) { return self->lock; }
 SF_EXPORT float SF_CombatTargetLocationSearch_MeR_Get(RE::CombatTargetLocationSearch* self) { return self->me_r; }
 SF_EXPORT void SF_CombatTargetLocationSearch_MeR_Set(RE::CombatTargetLocationSearch* self, float value) { self->me_r = value; }
@@ -11118,6 +11195,11 @@ SF_EXPORT void SF_FxDelegateArgs_Respond(RE::FxDelegateArgs* self, RE::FxRespons
 SF_EXPORT void SF_FxDelegateHandler_Accept(RE::FxDelegateHandler* self, RE::FxDelegateHandler::CallbackProcessor* a0) { self->Accept(a0); }
 SF_EXPORT RE::GColor::ColorData* SF_GColor_ColorData_Get(RE::GColor* self) { return &self->colorData; }
 SF_EXPORT void SF_GColor_Delete(RE::GColor* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT unsigned char SF_GColor_GetAlpha(RE::GColor* self) { return self->GetAlpha(); }
+SF_EXPORT unsigned char SF_GColor_GetBlue(RE::GColor* self) { return self->GetBlue(); }
+SF_EXPORT unsigned char SF_GColor_GetGreen(RE::GColor* self) { return self->GetGreen(); }
+SF_EXPORT void SF_GColor_GetRGBAFloat(RE::GColor* self, float* a0, float* a1, float* a2, float* a3) { self->GetRGBAFloat(*a0, *a1, *a2, *a3); }
+SF_EXPORT unsigned char SF_GColor_GetRed(RE::GColor* self) { return self->GetRed(); }
 SF_EXPORT RE::GColor* SF_GColor_New() { return SF_NewOnGameHeap<RE::GColor>(); }
 SF_EXPORT RE::GColor::RGB32* SF_GColor__ColorData_Channels_Get(RE::GColor::ColorData* self) { return &self->channels; }
 SF_EXPORT unsigned int SF_GColor__ColorData_Raw_Get(RE::GColor::ColorData* self) { return self->raw; }
@@ -11488,6 +11570,7 @@ SF_EXPORT unsigned int SF_GImageInfoBase_GetWidth(RE::GImageInfoBase* self) { re
 SF_EXPORT REX::W32::CRITICAL_SECTION* SF_GLock_Cs_Get(RE::GLock* self) { return &self->cs; }
 SF_EXPORT void SF_GLock_Lock(RE::GLock* self) { self->Lock(); }
 SF_EXPORT void SF_GLock_Unlock(RE::GLock* self) { self->Unlock(); }
+SF_EXPORT RE::GMatrix2D& SF_GMatrix2D_Append(RE::GMatrix2D* self, const RE::GMatrix2D& a0) { return self->Append(a0); }
 SF_EXPORT std::int32_t SF_GMatrix2D_Data(RE::GMatrix2D* self, float* buffer, std::int32_t capacity) {
     std::int32_t total = 0;
     for (const auto& row0 : self->data) {
@@ -11496,10 +11579,21 @@ SF_EXPORT std::int32_t SF_GMatrix2D_Data(RE::GMatrix2D* self, float* buffer, std
     return total;
 }
 SF_EXPORT void SF_GMatrix2D_Delete(RE::GMatrix2D* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT float SF_GMatrix2D_GetDeterminant(RE::GMatrix2D* self) { return self->GetDeterminant(); }
+SF_EXPORT RE::GMatrix2D* SF_GMatrix2D_GetInverse(RE::GMatrix2D* self) { return SF_CopyToGameHeap([&] { return self->GetInverse(); }); }
+SF_EXPORT float SF_GMatrix2D_GetMaxScale(RE::GMatrix2D* self) { return self->GetMaxScale(); }
+SF_EXPORT double SF_GMatrix2D_GetRotation(RE::GMatrix2D* self) { return self->GetRotation(); }
+SF_EXPORT double SF_GMatrix2D_GetXScale(RE::GMatrix2D* self) { return self->GetXScale(); }
+SF_EXPORT double SF_GMatrix2D_GetYScale(RE::GMatrix2D* self) { return self->GetYScale(); }
 SF_EXPORT RE::GMatrix2D* SF_GMatrix2D_New() { return SF_NewOnGameHeap<RE::GMatrix2D>(); }
+SF_EXPORT RE::GMatrix2D& SF_GMatrix2D_Prepend(RE::GMatrix2D* self, const RE::GMatrix2D& a0) { return self->Prepend(a0); }
+SF_EXPORT RE::GMatrix2D* SF_GMatrix2D_Rotation(float a0) { return SF_CopyToGameHeap([&] { return RE::GMatrix2D::Rotation(a0); }); }
+SF_EXPORT RE::GMatrix2D* SF_GMatrix2D_Scaling(float a0) { return SF_CopyToGameHeap([&] { return RE::GMatrix2D::Scaling(a0); }); }
 SF_EXPORT void SF_GMatrix2D_SetIdentity(RE::GMatrix2D* self) { self->SetIdentity(); }
+SF_EXPORT void SF_GMatrix2D_SetInverse(RE::GMatrix2D* self, const RE::GMatrix2D& a0) { self->SetInverse(a0); }
 SF_EXPORT void SF_GMatrix2D_SetMatrix(RE::GMatrix2D* self, const RE::GMatrix2D& a0) { self->SetMatrix(a0); }
 SF_EXPORT void SF_GMatrix2D_SetMatrix_2(RE::GMatrix2D* self, float a0, float a1, float a2, float a3, float a4, float a5) { self->SetMatrix(a0, a1, a2, a3, a4, a5); }
+SF_EXPORT RE::GMatrix2D* SF_GMatrix2D_Translation(float a0, float a1) { return SF_CopyToGameHeap([&] { return RE::GMatrix2D::Translation(a0, a1); }); }
 SF_EXPORT std::int32_t SF_GMatrix3D_Data(RE::GMatrix3D* self, float* buffer, std::int32_t capacity) {
     std::int32_t total = 0;
     for (const auto& row0 : self->data) {
@@ -11695,6 +11789,7 @@ SF_EXPORT void SF_GRenderer__CachedData_ReleaseDataByRenderer(RE::GRenderer::Cac
 SF_EXPORT RE::GRenderer* SF_GRenderer__CachedData_Renderer_Get(RE::GRenderer::CachedData* self) { return self->renderer; }
 SF_EXPORT void SF_GRenderer__CachedData_Renderer_Set(RE::GRenderer::CachedData* self, RE::GRenderer* value) { self->renderer = value; }
 SF_EXPORT void SF_GRenderer__CachedData_SetRendererData(RE::GRenderer::CachedData* self, void* a0) { self->SetRendererData(a0); }
+SF_EXPORT void SF_GRenderer__Cxform_Concatenate(RE::GRenderer::Cxform* self, const RE::GRenderer::Cxform& a0) { self->Concatenate(a0); }
 SF_EXPORT void SF_GRenderer__Cxform_Delete(RE::GRenderer::Cxform* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT bool SF_GRenderer__Cxform_IsIdentity(RE::GRenderer::Cxform* self) { return self->IsIdentity(); }
 SF_EXPORT std::int32_t SF_GRenderer__Cxform_Matrix(RE::GRenderer::Cxform* self, float* buffer, std::int32_t capacity) {
@@ -11706,6 +11801,8 @@ SF_EXPORT std::int32_t SF_GRenderer__Cxform_Matrix(RE::GRenderer::Cxform* self, 
 }
 SF_EXPORT RE::GRenderer::Cxform* SF_GRenderer__Cxform_New() { return SF_NewOnGameHeap<RE::GRenderer::Cxform>(); }
 SF_EXPORT void SF_GRenderer__Cxform_SetIdentity(RE::GRenderer::Cxform* self) { self->SetIdentity(); }
+SF_EXPORT RE::GColor* SF_GRenderer__Cxform_Transform(RE::GRenderer::Cxform* self, const RE::GColor& a0) { return SF_CopyToGameHeap([&] { return self->Transform(a0); }); }
+SF_EXPORT float SF_GRenderer__Cxform_TransformChannel(RE::GRenderer::Cxform* self, float a0, unsigned long long a1, float a2) { return self->TransformChannel(a0, a1, a2); }
 SF_EXPORT void SF_GRenderer__DistanceFieldParams_Delete(RE::GRenderer::DistanceFieldParams* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::GColor* SF_GRenderer__DistanceFieldParams_GlowColor_Get(RE::GRenderer::DistanceFieldParams* self) { return &self->glowColor; }
 SF_EXPORT std::int32_t SF_GRenderer__DistanceFieldParams_GlowSize(RE::GRenderer::DistanceFieldParams* self, float* buffer, std::int32_t capacity) { return SF_CopyEntries(self->glowSize, buffer, capacity); }
@@ -12164,6 +12261,8 @@ SF_EXPORT RE::NiPoint3 SF_HighProcessData_AnimationAngleMod_Get(RE::HighProcessD
 SF_EXPORT void SF_HighProcessData_AnimationAngleMod_Set(RE::HighProcessData* self, RE::NiPoint3 value) { self->animationAngleMod = value; }
 SF_EXPORT RE::NiPoint3 SF_HighProcessData_AnimationDelta_Get(RE::HighProcessData* self) { return self->animationDelta; }
 SF_EXPORT void SF_HighProcessData_AnimationDelta_Set(RE::HighProcessData* self, RE::NiPoint3 value) { self->animationDelta = value; }
+SF_EXPORT bool SF_HighProcessData_AnimationDrivenMotion_Get(RE::HighProcessData* self) { return self->animationDrivenMotion; }
+SF_EXPORT void SF_HighProcessData_AnimationDrivenMotion_Set(RE::HighProcessData* self, bool value) { self->animationDrivenMotion = value; }
 SF_EXPORT bool SF_HighProcessData_ApproachingAutoTeleportDoor_Get(RE::HighProcessData* self) { return self->approachingAutoTeleportDoor; }
 SF_EXPORT void SF_HighProcessData_ApproachingAutoTeleportDoor_Set(RE::HighProcessData* self, bool value) { self->approachingAutoTeleportDoor = value; }
 SF_EXPORT bool SF_HighProcessData_Arrested_Get(RE::HighProcessData* self) { return self->arrested; }
@@ -12408,6 +12507,20 @@ SF_EXPORT float SF_HorseCameraState_HorseCurrentDirection_Get(RE::HorseCameraSta
 SF_EXPORT void SF_HorseCameraState_HorseCurrentDirection_Set(RE::HorseCameraState* self, float value) { self->horseCurrentDirection = value; }
 SF_EXPORT RE::TESObjectREFR* SF_HorseCameraState_HorseRefHandle_Get(RE::HorseCameraState* self) { return [](const auto& handle) { return handle.get().get(); }(self->horseRefHandle); }
 SF_EXPORT void SF_HorseCameraState_HorseRefHandle_Set(RE::HorseCameraState* self, RE::TESObjectREFR* value) { self->horseRefHandle = value != nullptr ? std::remove_cvref_t<decltype(self->horseRefHandle)>(value) : std::remove_cvref_t<decltype(self->horseRefHandle)>(); }
+SF_EXPORT float SF_IAIWorldLocation_GetAngleTolerance(RE::IAIWorldLocation* self) { return self->GetAngleTolerance(); }
+SF_EXPORT RE::TESObjectCELL* SF_IAIWorldLocation_GetCell(RE::IAIWorldLocation* self) { return self->GetCell(); }
+SF_EXPORT float SF_IAIWorldLocation_GetDistanceSquared(RE::IAIWorldLocation* self, RE::TESObjectREFR* a0) { return self->GetDistanceSquared(a0); }
+SF_EXPORT float SF_IAIWorldLocation_GetFacing(RE::IAIWorldLocation* self) { return self->GetFacing(); }
+SF_EXPORT float SF_IAIWorldLocation_GetRadius(RE::IAIWorldLocation* self) { return self->GetRadius(); }
+SF_EXPORT const char* SF_IAIWorldLocation_GetTypeName(RE::IAIWorldLocation* self) { return [](auto* text) { return text != nullptr ? text->c_str() : nullptr; }(self->GetTypeName()); }
+SF_EXPORT RE::TESWorldSpace* SF_IAIWorldLocation_GetWorldSpace(RE::IAIWorldLocation* self) { return self->GetWorldSpace(); }
+SF_EXPORT bool SF_IAIWorldLocation_HasFacing(RE::IAIWorldLocation* self) { return self->HasFacing(); }
+SF_EXPORT bool SF_IAIWorldLocation_IsActorAtLocation(RE::IAIWorldLocation* self, RE::TESObjectREFR* a0) { return self->IsActorAtLocation(a0); }
+SF_EXPORT bool SF_IAIWorldLocation_IsInSameSpace(RE::IAIWorldLocation* self, RE::TESObjectREFR* a0) { return self->IsInSameSpace(a0); }
+SF_EXPORT bool SF_IAIWorldLocation_IsMinimumRadius(RE::IAIWorldLocation* self) { return self->IsMinimumRadius(); }
+SF_EXPORT bool SF_IAIWorldLocation_IsValid(RE::IAIWorldLocation* self) { return self->IsValid(); }
+SF_EXPORT void SF_IAIWorldLocation_LoadGame(RE::IAIWorldLocation* self, RE::BGSLoadGameBuffer* a0) { self->LoadGame(a0); }
+SF_EXPORT void SF_IAIWorldLocation_SaveGame(RE::IAIWorldLocation* self, RE::BGSSaveGameBuffer* a0) { self->SaveGame(a0); }
 SF_EXPORT const RE::IAIWorldLocation* SF_IAIWorldLocationHandle_AllocateLocation(RE::IAIWorldLocationHandle* self, RE::AIWorldLocationContext* a0) { return self->AllocateLocation(a0); }
 SF_EXPORT RE::PackageLocation* SF_IAIWorldLocationHandle_GetAsPackageLocation(RE::IAIWorldLocationHandle* self) { return self->GetAsPackageLocation(); }
 SF_EXPORT bool SF_IAIWorldLocationHandle_IsRefAtLocation(RE::IAIWorldLocationHandle* self, RE::AIWorldLocationContext* a0, RE::TESObjectREFR* a1) { return self->IsRefAtLocation(a0, a1); }
@@ -12515,6 +12628,8 @@ SF_EXPORT void SF_IMenu_RefreshPlatform(RE::IMenu* self) { self->RefreshPlatform
 SF_EXPORT bool SF_IMenu_RendersOffscreenTargets(RE::IMenu* self) { return self->RendersOffscreenTargets(); }
 SF_EXPORT bool SF_IMenu_RendersUnderPauseMenu(RE::IMenu* self) { return self->RendersUnderPauseMenu(); }
 SF_EXPORT bool SF_IMenu_RequiresUpdate(RE::IMenu* self) { return self->RequiresUpdate(); }
+SF_EXPORT void SF_IMenu_ResetOnShow(RE::IMenu* self) { self->ResetOnShow(); }
+SF_EXPORT void SF_IMenu_SetRenderTarget(RE::IMenu* self, RE::VRMenuRenderTarget a0) { self->SetRenderTarget(a0); }
 SF_EXPORT bool SF_IMenu_SkipRenderDuringFreezeFrameScreenshot(RE::IMenu* self) { return self->SkipRenderDuringFreezeFrameScreenshot(); }
 SF_EXPORT bool SF_IMenu_TopmostRenderedMenu(RE::IMenu* self) { return self->TopmostRenderedMenu(); }
 SF_EXPORT RE::GFxMovieView* SF_IMenu_UiMovie_Get(RE::IMenu* self) { return self->uiMovie.get(); }
@@ -12525,6 +12640,8 @@ SF_EXPORT bool SF_IMenu_UsesMenuContext(RE::IMenu* self) { return self->UsesMenu
 SF_EXPORT bool SF_IMenu_UsesMovementToDirection(RE::IMenu* self) { return self->UsesMovementToDirection(); }
 SF_EXPORT const char* SF_IMenu__VR_RUNTIME_DATA_MenuName_Get(RE::IMenu::VR_RUNTIME_DATA* self) { return self->menuName.c_str(); }
 SF_EXPORT void SF_IMenu__VR_RUNTIME_DATA_MenuName_Set(RE::IMenu::VR_RUNTIME_DATA* self, const char* value) { self->menuName = value != nullptr ? value : ""; }
+SF_EXPORT int SF_IMenu__VR_RUNTIME_DATA_RenderTarget_Get(RE::IMenu::VR_RUNTIME_DATA* self) { return self->renderTarget.underlying(); }
+SF_EXPORT void SF_IMenu__VR_RUNTIME_DATA_RenderTarget_Set(RE::IMenu::VR_RUNTIME_DATA* self, int value) { self->renderTarget = static_cast<decltype(self->renderTarget)::enum_type>(value); }
 SF_EXPORT void SF_IMessageBoxCallback_Run(RE::IMessageBoxCallback* self, unsigned char a0) { self->Run(a0); }
 SF_EXPORT RE::IMovementInterface* SF_IMovementControllerRegisterInterface_GetInterface1(RE::IMovementControllerRegisterInterface* self, const char* a0) { return self->GetInterface1(RE::BSFixedString(a0)); }
 SF_EXPORT RE::IMovementInterface* SF_IMovementControllerRegisterInterface_GetInterface2(RE::IMovementControllerRegisterInterface* self, const char* a0) { return self->GetInterface2(RE::BSFixedString(a0)); }
@@ -12584,7 +12701,7 @@ SF_EXPORT bool SF_IOTask_Process(RE::IOTask* self) { return self->Process(); }
 SF_EXPORT void SF_IOTask_Requeue(RE::IOTask* self, unsigned int a0) { self->Requeue(a0); }
 SF_EXPORT void SF_IPackageData_Assign(RE::IPackageData* self, RE::IPackageData* a0) { self->Assign(a0); }
 SF_EXPORT const char* SF_IPackageData_GetTypeName(RE::IPackageData* self) { return self->GetTypeName().c_str(); }
-SF_EXPORT void SF_IPackageData_InitPackage(RE::IPackageData* self) { self->InitPackage(); }
+SF_EXPORT void SF_IPackageData_InitPackage(RE::IPackageData* self, RE::TESForm* a0) { self->InitPackage(a0); }
 SF_EXPORT bool SF_IPackageData_IsNotEqual(RE::IPackageData* self, RE::IPackageData* a0) { return self->IsNotEqual(a0); }
 SF_EXPORT void SF_IPackageData_LoadBuffer(RE::IPackageData* self, RE::BGSLoadFormBuffer* a0) { self->LoadBuffer(a0); }
 SF_EXPORT void SF_IPackageData_LoadPackage(RE::IPackageData* self, RE::TESFile* a0) { self->LoadPackage(a0); }
@@ -12733,6 +12850,8 @@ SF_EXPORT bool SF_ImageSpaceEffect_IsActive(RE::ImageSpaceEffect* self) { return
 SF_EXPORT void SF_ImageSpaceEffect_Render(RE::ImageSpaceEffect* self, RE::BSTriShape* a0, RE::ImageSpaceEffectParam* a1) { self->Render(a0, a1); }
 SF_EXPORT bool SF_ImageSpaceEffect_RestoreRenderStates(RE::ImageSpaceEffect* self, RE::ImageSpaceEffectParam* a0) { return self->RestoreRenderStates(a0); }
 SF_EXPORT void SF_ImageSpaceEffect_ReturnTextures(RE::ImageSpaceEffect* self) { self->ReturnTextures(); }
+SF_EXPORT void SF_ImageSpaceEffect_SetEffectInput(RE::ImageSpaceEffect* self, unsigned int a0, unsigned int a1, unsigned int a2) { self->SetEffectInput(a0, a1, a2); }
+SF_EXPORT void SF_ImageSpaceEffect_SetEffectSlot(RE::ImageSpaceEffect* self, unsigned int a0, RE::ImageSpaceEffect* a1, RE::ImageSpaceEffectParam* a2, int a3) { self->SetEffectSlot(a0, a1, a2, a3); }
 SF_EXPORT bool SF_ImageSpaceEffect_SetRenderStates(RE::ImageSpaceEffect* self, RE::ImageSpaceEffectParam* a0) { return self->SetRenderStates(a0); }
 SF_EXPORT void SF_ImageSpaceEffect_Setup(RE::ImageSpaceEffect* self, RE::ImageSpaceManager* a0, RE::ImageSpaceEffectParam* a1) { self->Setup(a0, a1); }
 SF_EXPORT void SF_ImageSpaceEffect_ShutDown(RE::ImageSpaceEffect* self) { self->ShutDown(); }
@@ -12813,7 +12932,6 @@ SF_EXPORT RE::RENDER_TARGETS::RENDER_TARGET SF_ImageSpaceManager__RUNTIME_DATA_R
 SF_EXPORT void SF_ImageSpaceManager__RUNTIME_DATA_RenderTarget_Set(RE::ImageSpaceManager* self, RE::RENDER_TARGETS::RENDER_TARGET value) { (REL::Module::IsVR() ? self->GetVRRuntimeData()->renderTarget : self->GetRuntimeData().renderTarget) = value; }
 SF_EXPORT RE::ImageSpaceBaseData* SF_ImageSpaceManager__RUNTIME_DATA_UnderwaterBaseData_Get(RE::ImageSpaceManager* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData()->underwaterBaseData : self->GetRuntimeData().underwaterBaseData); }
 SF_EXPORT void SF_ImageSpaceManager__RUNTIME_DATA_UnderwaterBaseData_Set(RE::ImageSpaceManager* self, RE::ImageSpaceBaseData* value) { (REL::Module::IsVR() ? self->GetVRRuntimeData()->underwaterBaseData : self->GetRuntimeData().underwaterBaseData) = value; }
-SF_EXPORT RE::NiAVObject* SF_ImageSpaceManager__RUNTIME_DATA_UnderwaterSplitterGeom_Get(RE::ImageSpaceManager* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData()->underwaterSplitterGeom : self->GetRuntimeData().underwaterSplitterGeom).get(); }
 SF_EXPORT bool SF_ImageSpaceManager__RUNTIME_DATA_UsesLDR_Get(RE::ImageSpaceManager* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData()->usesLDR : self->GetRuntimeData().usesLDR); }
 SF_EXPORT void SF_ImageSpaceManager__RUNTIME_DATA_UsesLDR_Set(RE::ImageSpaceManager* self, bool value) { (REL::Module::IsVR() ? self->GetVRRuntimeData()->usesLDR : self->GetRuntimeData().usesLDR) = value; }
 SF_EXPORT RE::BSImagespaceShader* SF_ImageSpaceManager__SAOEffectParams_BlurH_Get(RE::ImageSpaceManager::SAOEffectParams* self) { return self->blurH; }
@@ -12957,7 +13075,6 @@ SF_EXPORT RE::RENDER_TARGETS::RENDER_TARGET SF_ImageSpaceManager__VR_RUNTIME_DAT
 SF_EXPORT void SF_ImageSpaceManager__VR_RUNTIME_DATA_RenderTarget_Set(RE::ImageSpaceManager::VR_RUNTIME_DATA* self, RE::RENDER_TARGETS::RENDER_TARGET value) { self->renderTarget = value; }
 SF_EXPORT RE::ImageSpaceBaseData* SF_ImageSpaceManager__VR_RUNTIME_DATA_UnderwaterBaseData_Get(RE::ImageSpaceManager::VR_RUNTIME_DATA* self) { return self->underwaterBaseData; }
 SF_EXPORT void SF_ImageSpaceManager__VR_RUNTIME_DATA_UnderwaterBaseData_Set(RE::ImageSpaceManager::VR_RUNTIME_DATA* self, RE::ImageSpaceBaseData* value) { self->underwaterBaseData = value; }
-SF_EXPORT RE::NiAVObject* SF_ImageSpaceManager__VR_RUNTIME_DATA_UnderwaterSplitterGeom_Get(RE::ImageSpaceManager::VR_RUNTIME_DATA* self) { return self->underwaterSplitterGeom.get(); }
 SF_EXPORT bool SF_ImageSpaceManager__VR_RUNTIME_DATA_UsesLDR_Get(RE::ImageSpaceManager::VR_RUNTIME_DATA* self) { return self->usesLDR; }
 SF_EXPORT void SF_ImageSpaceManager__VR_RUNTIME_DATA_UsesLDR_Set(RE::ImageSpaceManager::VR_RUNTIME_DATA* self, bool value) { self->usesLDR = value; }
 SF_EXPORT RE::BSTriShape* SF_ImageSpaceManager__VR_RUNTIME_DATA_VRunk58_Get(RE::ImageSpaceManager::VR_RUNTIME_DATA* self) { return self->VRunk58.get(); }
@@ -13070,6 +13187,7 @@ SF_EXPORT void SF_ImageSpaceTexture_ClampMode_Set(RE::ImageSpaceTexture* self, R
 SF_EXPORT void SF_ImageSpaceTexture_Delete(RE::ImageSpaceTexture* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::BSGraphics::TextureFilterMode SF_ImageSpaceTexture_FilterMode_Get(RE::ImageSpaceTexture* self) { return self->filterMode; }
 SF_EXPORT void SF_ImageSpaceTexture_FilterMode_Set(RE::ImageSpaceTexture* self, RE::BSGraphics::TextureFilterMode value) { self->filterMode = value; }
+SF_EXPORT RE::ImageSpaceTexture& SF_ImageSpaceTexture_GetCharacterLightTexture() { return RE::ImageSpaceTexture::GetCharacterLightTexture(); }
 SF_EXPORT bool SF_ImageSpaceTexture_IsAcquired_Get(RE::ImageSpaceTexture* self) { return self->isAcquired; }
 SF_EXPORT void SF_ImageSpaceTexture_IsAcquired_Set(RE::ImageSpaceTexture* self, bool value) { self->isAcquired = value; }
 SF_EXPORT RE::ImageSpaceTexture* SF_ImageSpaceTexture_New() { return SF_NewOnGameHeap<RE::ImageSpaceTexture>(); }
@@ -13627,6 +13745,8 @@ SF_EXPORT void SF_LOADED_CELL_DATA_SkyActors_Clear(RE::LOADED_CELL_DATA* self) {
 SF_EXPORT bool SF_LOADED_CELL_DATA_SkyActors_RemoveAt(RE::LOADED_CELL_DATA* self, std::int32_t index) { auto& container = self->skyActors; std::int32_t position = 0; for (auto entry = container.begin(); entry != container.end(); ++entry) { if ([](const auto& handle) { return handle.get().get(); }(*entry)) { if (position == index) { container.erase(entry); return true; } ++position; } } return false; }
 SF_EXPORT void SF_LOADED_CELL_DATA_SkyActors_PushBack(RE::LOADED_CELL_DATA* self, RE::TESObjectREFR* value) { if (value) { self->skyActors.emplace_back(value); } }
 SF_EXPORT RE::NiNode* SF_LOADED_CELL_DATA_SoundMarkerNode_Get(RE::LOADED_CELL_DATA* self) { return self->soundMarkerNode.get(); }
+SF_EXPORT RE::NiAVObject* SF_LOADED_CELL_DATA_WaterNode_Get(RE::LOADED_CELL_DATA* self) { return self->waterNode; }
+SF_EXPORT void SF_LOADED_CELL_DATA_WaterNode_Set(RE::LOADED_CELL_DATA* self, RE::NiAVObject* value) { self->waterNode = value; }
 SF_EXPORT float SF_LOADED_REF_DATA_CachedRadius_Get(RE::LOADED_REF_DATA* self) { return self->cachedRadius; }
 SF_EXPORT void SF_LOADED_REF_DATA_CachedRadius_Set(RE::LOADED_REF_DATA* self, float value) { self->cachedRadius = value; }
 SF_EXPORT RE::TESWaterForm* SF_LOADED_REF_DATA_CurrentWaterType_Get(RE::LOADED_REF_DATA* self) { return self->currentWaterType; }
@@ -13862,6 +13982,7 @@ SF_EXPORT float SF_MagicCaster_NextTargetUpdate_Get(RE::MagicCaster* self) { ret
 SF_EXPORT void SF_MagicCaster_NextTargetUpdate_Set(RE::MagicCaster* self, float value) { self->nextTargetUpdate = value; }
 SF_EXPORT void SF_MagicCaster_PlayReleaseSound(RE::MagicCaster* self, RE::MagicItem* a0) { self->PlayReleaseSound(a0); }
 SF_EXPORT void SF_MagicCaster_PrepareSound(RE::MagicCaster* self, RE::MagicSystem::SoundID a0, RE::MagicItem* a1) { self->PrepareSound(a0, a1); }
+SF_EXPORT bool SF_MagicCaster_ProcessQuickRelease(RE::MagicCaster* self, RE::MagicItem* a0, RE::TESObjectREFR* a1, RE::TESBoundObject* a2, bool a3) { return self->ProcessQuickRelease(a0, a1, a2, a3); }
 SF_EXPORT float SF_MagicCaster_ProjectileTimer_Get(RE::MagicCaster* self) { return self->projectileTimer; }
 SF_EXPORT void SF_MagicCaster_ProjectileTimer_Set(RE::MagicCaster* self, float value) { self->projectileTimer = value; }
 SF_EXPORT void SF_MagicCaster_RequestCastImpl(RE::MagicCaster* self) { self->RequestCastImpl(); }
@@ -14189,21 +14310,41 @@ SF_EXPORT RE::NiPoint3 SF_MapMenu__RUNTIME_DATA2_CameraPickOrigin_Get(RE::MapMen
 SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_CameraPickOrigin_Set(RE::MapMenu* self, RE::NiPoint3 value) { (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->cameraPickOrigin)>([] {}) : self->GetRuntimeData2()->cameraPickOrigin) = value; }
 SF_EXPORT unsigned int SF_MapMenu__RUNTIME_DATA2_CameraRootRef_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->cameraRootRef : self->GetRuntimeData2()->cameraRootRef); }
 SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_CameraRootRef_Set(RE::MapMenu* self, unsigned int value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->cameraRootRef : self->GetRuntimeData2()->cameraRootRef) = value; }
-SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_ControlsReady_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->controlsReady)>([] {}) : self->GetRuntimeData2()->controlsReady); }
-SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_ControlsReady_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->controlsReady)>([] {}) : self->GetRuntimeData2()->controlsReady) = value; }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_CameraSetupPending_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->cameraSetupPending)>([] {}) : self->GetRuntimeData2()->cameraSetupPending); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_CameraSetupPending_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->cameraSetupPending)>([] {}) : self->GetRuntimeData2()->cameraSetupPending) = value; }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_ControlsReady_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->controlsReady : self->GetRuntimeData2()->controlsReady); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_ControlsReady_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->controlsReady : self->GetRuntimeData2()->controlsReady) = value; }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_CurrentLocationEnabled_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->currentLocationEnabled : self->GetRuntimeData2()->currentLocationEnabled); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_CurrentLocationEnabled_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->currentLocationEnabled : self->GetRuntimeData2()->currentLocationEnabled) = value; }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_FastTravelConfirmed_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->fastTravelConfirmed : self->GetRuntimeData2()->fastTravelConfirmed); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_FastTravelConfirmed_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->fastTravelConfirmed : self->GetRuntimeData2()->fastTravelConfirmed) = value; }
 SF_EXPORT std::int32_t SF_MapMenu__RUNTIME_DATA2_MapMarkers(RE::MapMenu* self, const RE::MapMenuMarker** buffer, std::int32_t capacity) { return SF_CopyEntries((REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMarkers : self->GetRuntimeData2()->mapMarkers), buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_MapMarkers_Clear(RE::MapMenu* self) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMarkers : self->GetRuntimeData2()->mapMarkers).clear(); }
 SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_MapMarkers_RemoveAt(RE::MapMenu* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < (REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMarkers : self->GetRuntimeData2()->mapMarkers).size()) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMarkers : self->GetRuntimeData2()->mapMarkers).erase((REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMarkers : self->GetRuntimeData2()->mapMarkers).begin() + index); return true; } return false; }
 SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_MapMarkers_PushBack(RE::MapMenu* self, const RE::MapMenuMarker* value) { if (value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMarkers : self->GetRuntimeData2()->mapMarkers).push_back(*value); } }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_MapMarkersAllowed_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMarkersAllowed : self->GetRuntimeData2()->mapMarkersAllowed); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_MapMarkersAllowed_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMarkersAllowed : self->GetRuntimeData2()->mapMarkersAllowed) = value; }
 SF_EXPORT RE::GFxValue* SF_MapMenu__RUNTIME_DATA2_MapMovie_Get(RE::MapMenu* self) { return &(REL::Module::IsVR() ? self->GetVRRuntimeData2()->mapMovie : self->GetRuntimeData2()->mapMovie); }
 SF_EXPORT std::int32_t SF_MapMenu__RUNTIME_DATA2_MarkerData(RE::MapMenu* self, const RE::GFxValue** buffer, std::int32_t capacity) { return SF_CopyEntries((REL::Module::IsVR() ? self->GetVRRuntimeData2()->markerData : self->GetRuntimeData2()->markerData), buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_MarkerData_Clear(RE::MapMenu* self) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->markerData : self->GetRuntimeData2()->markerData).clear(); }
 SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_MarkerData_RemoveAt(RE::MapMenu* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < (REL::Module::IsVR() ? self->GetVRRuntimeData2()->markerData : self->GetRuntimeData2()->markerData).size()) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->markerData : self->GetRuntimeData2()->markerData).erase((REL::Module::IsVR() ? self->GetVRRuntimeData2()->markerData : self->GetRuntimeData2()->markerData).begin() + index); return true; } return false; }
 SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_MarkerData_PushBack(RE::MapMenu* self, const RE::GFxValue* value) { if (value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->markerData : self->GetRuntimeData2()->markerData).push_back(*value); } }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_MarkersEnabled_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->markersEnabled)>([] {}) : self->GetRuntimeData2()->markersEnabled); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_MarkersEnabled_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->markersEnabled)>([] {}) : self->GetRuntimeData2()->markersEnabled) = value; }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_NonDoorMarkersEnabled_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->nonDoorMarkersEnabled)>([] {}) : self->GetRuntimeData2()->nonDoorMarkersEnabled); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_NonDoorMarkersEnabled_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->nonDoorMarkersEnabled)>([] {}) : self->GetRuntimeData2()->nonDoorMarkersEnabled) = value; }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_OverrodeTESWorldSpace_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->overrodeTESWorldSpace : self->GetRuntimeData2()->overrodeTESWorldSpace); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_OverrodeTESWorldSpace_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->overrodeTESWorldSpace : self->GetRuntimeData2()->overrodeTESWorldSpace) = value; }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_OwnsTempMarkerRef_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->ownsTempMarkerRef : self->GetRuntimeData2()->ownsTempMarkerRef); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_OwnsTempMarkerRef_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->ownsTempMarkerRef : self->GetRuntimeData2()->ownsTempMarkerRef) = value; }
+SF_EXPORT int SF_MapMenu__RUNTIME_DATA2_PickCountdown_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->pickCountdown)>([] {}) : self->GetRuntimeData2()->pickCountdown); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_PickCountdown_Set(RE::MapMenu* self, int value) { (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->pickCountdown)>([] {}) : self->GetRuntimeData2()->pickCountdown) = value; }
 SF_EXPORT RE::NiPoint3 SF_MapMenu__RUNTIME_DATA2_PlayerMarkerPosition_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->playerMarkerPosition : self->GetRuntimeData2()->playerMarkerPosition); }
 SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_PlayerMarkerPosition_Set(RE::MapMenu* self, RE::NiPoint3 value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->playerMarkerPosition : self->GetRuntimeData2()->playerMarkerPosition) = value; }
-SF_EXPORT int SF_MapMenu__RUNTIME_DATA2_SelectedMarker_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->selectedMarker : self->GetRuntimeData2()->selectedMarker); }
-SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_SelectedMarker_Set(RE::MapMenu* self, int value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->selectedMarker : self->GetRuntimeData2()->selectedMarker) = value; }
+SF_EXPORT bool SF_MapMenu__RUNTIME_DATA2_SavedPlayerUnderwater_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->savedPlayerUnderwater)>([] {}) : self->GetRuntimeData2()->savedPlayerUnderwater); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_SavedPlayerUnderwater_Set(RE::MapMenu* self, bool value) { (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->savedPlayerUnderwater)>([] {}) : self->GetRuntimeData2()->savedPlayerUnderwater) = value; }
+SF_EXPORT int SF_MapMenu__RUNTIME_DATA2_SelectedMarker_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->selectedMarker)>([] {}) : self->GetRuntimeData2()->selectedMarker); }
+SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_SelectedMarker_Set(RE::MapMenu* self, int value) { (REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData2()->selectedMarker)>([] {}) : self->GetRuntimeData2()->selectedMarker) = value; }
 SF_EXPORT RE::TESWorldSpace* SF_MapMenu__RUNTIME_DATA2_WorldSpace_Get(RE::MapMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData2()->worldSpace : self->GetRuntimeData2()->worldSpace); }
 SF_EXPORT void SF_MapMenu__RUNTIME_DATA2_WorldSpace_Set(RE::MapMenu* self, RE::TESWorldSpace* value) { (REL::Module::IsVR() ? self->GetVRRuntimeData2()->worldSpace : self->GetRuntimeData2()->worldSpace) = value; }
 SF_EXPORT RE::LocalMapMenu* SF_MapMenu__VR_RUNTIME_DATA_LocalMapMenu_Get(RE::MapMenu::VR_RUNTIME_DATA* self) { return &self->localMapMenu; }
@@ -14214,19 +14355,49 @@ SF_EXPORT RE::MapMoveHandler* SF_MapMenu__VR_RUNTIME_DATA_MoveHandler_Get(RE::Ma
 SF_EXPORT RE::MapZoomHandler* SF_MapMenu__VR_RUNTIME_DATA_ZoomHandler_Get(RE::MapMenu::VR_RUNTIME_DATA* self) { return self->zoomHandler.get(); }
 SF_EXPORT unsigned int SF_MapMenu__VR_RUNTIME_DATA2_CameraRootRef_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->cameraRootRef; }
 SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_CameraRootRef_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, unsigned int value) { self->cameraRootRef = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_Closing_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->closing; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_Closing_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->closing = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_ControlsReady_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->controlsReady; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_ControlsReady_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->controlsReady = value; }
+SF_EXPORT RE::NiAVObject* SF_MapMenu__VR_RUNTIME_DATA2_CrosshairParent_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->crosshairParent; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_CrosshairParent_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, RE::NiAVObject* value) { self->crosshairParent = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_CurrentLocationEnabled_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->currentLocationEnabled; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_CurrentLocationEnabled_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->currentLocationEnabled = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_FastTravelConfirmed_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->fastTravelConfirmed; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_FastTravelConfirmed_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->fastTravelConfirmed = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_Initialized_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->initialized; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_Initialized_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->initialized = value; }
+SF_EXPORT RE::NiAVObject* SF_MapMenu__VR_RUNTIME_DATA2_LocationBeaconParent_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->locationBeaconParent; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_LocationBeaconParent_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, RE::NiAVObject* value) { self->locationBeaconParent = value; }
 SF_EXPORT std::int32_t SF_MapMenu__VR_RUNTIME_DATA2_MapMarkers(RE::MapMenu::VR_RUNTIME_DATA2* self, const RE::MapMenuMarker** buffer, std::int32_t capacity) { return SF_CopyEntries(self->mapMarkers, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_MapMarkers_Clear(RE::MapMenu::VR_RUNTIME_DATA2* self) { self->mapMarkers.clear(); }
 SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_MapMarkers_RemoveAt(RE::MapMenu::VR_RUNTIME_DATA2* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->mapMarkers.size()) { self->mapMarkers.erase(self->mapMarkers.begin() + index); return true; } return false; }
 SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_MapMarkers_PushBack(RE::MapMenu::VR_RUNTIME_DATA2* self, const RE::MapMenuMarker* value) { if (value) { self->mapMarkers.push_back(*value); } }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_MapMarkersAllowed_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->mapMarkersAllowed; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_MapMarkersAllowed_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->mapMarkersAllowed = value; }
 SF_EXPORT RE::GFxValue* SF_MapMenu__VR_RUNTIME_DATA2_MapMovie_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return &self->mapMovie; }
 SF_EXPORT std::int32_t SF_MapMenu__VR_RUNTIME_DATA2_MarkerData(RE::MapMenu::VR_RUNTIME_DATA2* self, const RE::GFxValue** buffer, std::int32_t capacity) { return SF_CopyEntries(self->markerData, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_MarkerData_Clear(RE::MapMenu::VR_RUNTIME_DATA2* self) { self->markerData.clear(); }
 SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_MarkerData_RemoveAt(RE::MapMenu::VR_RUNTIME_DATA2* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->markerData.size()) { self->markerData.erase(self->markerData.begin() + index); return true; } return false; }
 SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_MarkerData_PushBack(RE::MapMenu::VR_RUNTIME_DATA2* self, const RE::GFxValue* value) { if (value) { self->markerData.push_back(*value); } }
+SF_EXPORT RE::IMenu* SF_MapMenu__VR_RUNTIME_DATA2_MarkerText3DMenu_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->markerText3DMenu; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_MarkerText3DMenu_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, RE::IMenu* value) { self->markerText3DMenu = value; }
+SF_EXPORT RE::NiAVObject* SF_MapMenu__VR_RUNTIME_DATA2_MarkerText3DNode_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->markerText3DNode; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_MarkerText3DNode_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, RE::NiAVObject* value) { self->markerText3DNode = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_OverrodeTESWorldSpace_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->overrodeTESWorldSpace; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_OverrodeTESWorldSpace_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->overrodeTESWorldSpace = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_OwnsTempMarkerRef_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->ownsTempMarkerRef; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_OwnsTempMarkerRef_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->ownsTempMarkerRef = value; }
 SF_EXPORT RE::NiPoint3 SF_MapMenu__VR_RUNTIME_DATA2_PlayerMarkerPosition_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->playerMarkerPosition; }
 SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_PlayerMarkerPosition_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, RE::NiPoint3 value) { self->playerMarkerPosition = value; }
-SF_EXPORT int SF_MapMenu__VR_RUNTIME_DATA2_SelectedMarker_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->selectedMarker; }
-SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_SelectedMarker_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, int value) { self->selectedMarker = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_RefreshMapAngle_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->refreshMapAngle; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_RefreshMapAngle_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->refreshMapAngle = value; }
+SF_EXPORT bool SF_MapMenu__VR_RUNTIME_DATA2_RefreshPlayerMarker_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->refreshPlayerMarker; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_RefreshPlayerMarker_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, bool value) { self->refreshPlayerMarker = value; }
+SF_EXPORT float SF_MapMenu__VR_RUNTIME_DATA2_SavedFarDistance_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->savedFarDistance; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_SavedFarDistance_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, float value) { self->savedFarDistance = value; }
+SF_EXPORT float SF_MapMenu__VR_RUNTIME_DATA2_SavedNearDistance_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->savedNearDistance; }
+SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_SavedNearDistance_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, float value) { self->savedNearDistance = value; }
 SF_EXPORT RE::TESWorldSpace* SF_MapMenu__VR_RUNTIME_DATA2_WorldSpace_Get(RE::MapMenu::VR_RUNTIME_DATA2* self) { return self->worldSpace; }
 SF_EXPORT void SF_MapMenu__VR_RUNTIME_DATA2_WorldSpace_Set(RE::MapMenu::VR_RUNTIME_DATA2* self, RE::TESWorldSpace* value) { self->worldSpace = value; }
 SF_EXPORT const char* SF_MapMenuMarker_CustomMarker_Get(RE::MapMenuMarker* self) { return self->customMarker; }
@@ -14992,10 +15163,20 @@ SF_EXPORT void SF_NiCamera__RUNTIME_DATA2_MaxFarNearRatio_Set(RE::NiCamera::RUNT
 SF_EXPORT float SF_NiCamera__RUNTIME_DATA2_MinNearPlaneDist_Get(RE::NiCamera::RUNTIME_DATA2* self) { return self->minNearPlaneDist; }
 SF_EXPORT void SF_NiCamera__RUNTIME_DATA2_MinNearPlaneDist_Set(RE::NiCamera::RUNTIME_DATA2* self, float value) { self->minNearPlaneDist = value; }
 SF_EXPORT RE::NiFrustum* SF_NiCamera__RUNTIME_DATA2_ViewFrustum_Get(RE::NiCamera::RUNTIME_DATA2* self) { return &self->viewFrustum; }
-SF_EXPORT std::int32_t SF_NiCamera__RUNTIME_DATA_VR_EyeCullingProcs(RE::NiCamera::RUNTIME_DATA_VR* self, void ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->eyeCullingProcs, buffer, capacity); }
-SF_EXPORT bool SF_NiCamera__RUNTIME_DATA_VR_EyeCullingProcs_Set(RE::NiCamera::RUNTIME_DATA_VR* self, std::int32_t index, void * value) { if (index >= 0 && static_cast<std::size_t>(index) < std::size(self->eyeCullingProcs)) { self->eyeCullingProcs[index] = value; return true; } return false; }
-SF_EXPORT RE::NiFrustum* SF_NiCamera__RUNTIME_DATA_VR_ViewFrustumArray_Get(RE::NiCamera::RUNTIME_DATA_VR* self) { return self->viewFrustumArray; }
-SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_ViewFrustumArray_Set(RE::NiCamera::RUNTIME_DATA_VR* self, RE::NiFrustum* value) { self->viewFrustumArray = value; }
+SF_EXPORT unsigned int SF_NiCamera__RUNTIME_DATA_VR_EyeCount_Get(RE::NiCamera::RUNTIME_DATA_VR* self) { return self->eyeCount; }
+SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_EyeCount_Set(RE::NiCamera::RUNTIME_DATA_VR* self, unsigned int value) { self->eyeCount = value; }
+SF_EXPORT std::int32_t SF_NiCamera__RUNTIME_DATA_VR_EyeFrustums(RE::NiCamera::RUNTIME_DATA_VR* self, const RE::NiFrustum** buffer, std::int32_t capacity) { return SF_CopyEntries(self->eyeFrustums, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_EyeFrustums_Clear(RE::NiCamera::RUNTIME_DATA_VR* self) { self->eyeFrustums.clear(); }
+SF_EXPORT bool SF_NiCamera__RUNTIME_DATA_VR_EyeFrustums_RemoveAt(RE::NiCamera::RUNTIME_DATA_VR* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->eyeFrustums.size()) { self->eyeFrustums.erase(self->eyeFrustums.begin() + index); return true; } return false; }
+SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_EyeFrustums_PushBack(RE::NiCamera::RUNTIME_DATA_VR* self, const RE::NiFrustum* value) { if (value) { self->eyeFrustums.push_back(*value); } }
+SF_EXPORT std::int32_t SF_NiCamera__RUNTIME_DATA_VR_EyePositions(RE::NiCamera::RUNTIME_DATA_VR* self, RE::NiPoint3* buffer, std::int32_t capacity) { return SF_CopyEntries(self->eyePositions, buffer, capacity); }
+SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_EyePositions_Clear(RE::NiCamera::RUNTIME_DATA_VR* self) { self->eyePositions.clear(); }
+SF_EXPORT bool SF_NiCamera__RUNTIME_DATA_VR_EyePositions_RemoveAt(RE::NiCamera::RUNTIME_DATA_VR* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->eyePositions.size()) { self->eyePositions.erase(self->eyePositions.begin() + index); return true; } return false; }
+SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_EyePositions_PushBack(RE::NiCamera::RUNTIME_DATA_VR* self, RE::NiPoint3 value) { self->eyePositions.push_back(value); }
+SF_EXPORT std::int32_t SF_NiCamera__RUNTIME_DATA_VR_EyeRotations(RE::NiCamera::RUNTIME_DATA_VR* self, const RE::NiMatrix3** buffer, std::int32_t capacity) { return SF_CopyEntries(self->eyeRotations, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_EyeRotations_Clear(RE::NiCamera::RUNTIME_DATA_VR* self) { self->eyeRotations.clear(); }
+SF_EXPORT bool SF_NiCamera__RUNTIME_DATA_VR_EyeRotations_RemoveAt(RE::NiCamera::RUNTIME_DATA_VR* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->eyeRotations.size()) { self->eyeRotations.erase(self->eyeRotations.begin() + index); return true; } return false; }
+SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_EyeRotations_PushBack(RE::NiCamera::RUNTIME_DATA_VR* self, const RE::NiMatrix3* value) { if (value) { self->eyeRotations.push_back(*value); } }
 SF_EXPORT RE::NiFrustum* SF_NiCamera__RUNTIME_DATA_VR_ViewFrustumBuffer_Get(RE::NiCamera::RUNTIME_DATA_VR* self) { return self->viewFrustumBuffer; }
 SF_EXPORT void SF_NiCamera__RUNTIME_DATA_VR_ViewFrustumBuffer_Set(RE::NiCamera::RUNTIME_DATA_VR* self, RE::NiFrustum* value) { self->viewFrustumBuffer = value; }
 SF_EXPORT std::int32_t SF_NiCamera__RUNTIME_DATA_VR_WorldToCam(RE::NiCamera::RUNTIME_DATA_VR* self, float* buffer, std::int32_t capacity) {
@@ -15191,15 +15372,19 @@ SF_EXPORT void SF_NiFile_seek_2(RE::NiFile* self, int a0, int a1) { self->seek(a
 SF_EXPORT unsigned int SF_NiFile_size(RE::NiFile* self) { return self->size(); }
 SF_EXPORT unsigned int SF_NiFile_Total_Get(RE::NiFile* self) { return self->total; }
 SF_EXPORT void SF_NiFile_Total_Set(RE::NiFile* self, unsigned int value) { self->total = value; }
+SF_EXPORT RE::NiFloatData* SF_NiFloatData_Create() { return RE::NiFloatData::Create(); }
 SF_EXPORT unsigned char SF_NiFloatData_KeySize_Get(RE::NiFloatData* self) { return self->keySize; }
 SF_EXPORT void SF_NiFloatData_KeySize_Set(RE::NiFloatData* self, unsigned char value) { self->keySize = value; }
 SF_EXPORT std::int32_t SF_NiFloatData_Keys(RE::NiFloatData* self, const RE::NiFloatKey** buffer, std::int32_t capacity) { return SF_CopyEntries(SF_Run(self->keys, self->numKeys), buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT unsigned int SF_NiFloatData_NumKeys_Get(RE::NiFloatData* self) { return self->numKeys; }
+SF_EXPORT void SF_NiFloatData_ReplaceAnim(RE::NiFloatData* self, RE::NiFloatKey* a0, unsigned int a1, RE::NiAnimationKey::KeyType a2) { self->ReplaceAnim(a0, a1, a2); }
 SF_EXPORT RE::NiAnimationKey::KeyType SF_NiFloatData_Type_Get(RE::NiFloatData* self) { return self->type; }
 SF_EXPORT void SF_NiFloatData_Type_Set(RE::NiFloatData* self, RE::NiAnimationKey::KeyType value) { self->type = value; }
 SF_EXPORT RE::NiFloatExtraData* SF_NiFloatExtraData_Create(const char* a0, float a1) { return RE::NiFloatExtraData::Create(RE::BSFixedString(a0), a1); }
 SF_EXPORT float SF_NiFloatExtraData_Value_Get(RE::NiFloatExtraData* self) { return self->value; }
 SF_EXPORT void SF_NiFloatExtraData_Value_Set(RE::NiFloatExtraData* self, float value) { self->value = value; }
+SF_EXPORT void SF_NiFloatInterpController_GetTargetFloatValue(RE::NiFloatInterpController* self, float* a0) { self->GetTargetFloatValue(*a0); }
+SF_EXPORT RE::NiFloatInterpolator* SF_NiFloatInterpolator_Create() { return RE::NiFloatInterpolator::Create(); }
 SF_EXPORT RE::NiFloatData* SF_NiFloatInterpolator_FloatData_Get(RE::NiFloatInterpolator* self) { return self->floatData.get(); }
 SF_EXPORT float SF_NiFloatInterpolator_FloatValue_Get(RE::NiFloatInterpolator* self) { return self->floatValue; }
 SF_EXPORT void SF_NiFloatInterpolator_FloatValue_Set(RE::NiFloatInterpolator* self, float value) { self->floatValue = value; }
@@ -15341,6 +15526,7 @@ SF_EXPORT float SF_NiLight__LIGHT_RUNTIME_DATA_Fade_Get(RE::NiLight::LIGHT_RUNTI
 SF_EXPORT void SF_NiLight__LIGHT_RUNTIME_DATA_Fade_Set(RE::NiLight::LIGHT_RUNTIME_DATA* self, float value) { self->fade = value; }
 SF_EXPORT RE::NiPoint3 SF_NiLight__LIGHT_RUNTIME_DATA_Radius_Get(RE::NiLight::LIGHT_RUNTIME_DATA* self) { return self->radius; }
 SF_EXPORT void SF_NiLight__LIGHT_RUNTIME_DATA_Radius_Set(RE::NiLight::LIGHT_RUNTIME_DATA* self, RE::NiPoint3 value) { self->radius = value; }
+SF_EXPORT RE::NiLightDimmerController* SF_NiLightDimmerController_Create() { return RE::NiLightDimmerController::Create(); }
 SF_EXPORT void SF_NiMatrix3_Delete(RE::NiMatrix3* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT std::int32_t SF_NiMatrix3_Entry(RE::NiMatrix3* self, float* buffer, std::int32_t capacity) {
     std::int32_t total = 0;
@@ -15608,6 +15794,8 @@ SF_EXPORT void SF_NiRefObject_RefCount_Set(RE::NiRefObject* self, volatile unsig
 SF_EXPORT bool SF_NiShadeProperty_FinishSetupGeometry(RE::NiShadeProperty* self, RE::BSGeometry* a0) { return self->FinishSetupGeometry(a0); }
 SF_EXPORT void SF_NiShadeProperty_SetLightState(RE::NiShadeProperty* self, int a0) { self->SetLightState(a0); }
 SF_EXPORT bool SF_NiShadeProperty_SetupGeometry(RE::NiShadeProperty* self, RE::BSGeometry* a0) { return self->SetupGeometry(a0); }
+SF_EXPORT bool SF_NiSingleInterpController_InterpTargetIsCorrectType(RE::NiSingleInterpController* self, RE::NiObjectNET* a0) { return self->InterpTargetIsCorrectType(a0); }
+SF_EXPORT RE::NiInterpolator* SF_NiSingleInterpController_Interpolator_Get(RE::NiSingleInterpController* self) { return self->interpolator.get(); }
 SF_EXPORT unsigned int SF_NiSkinData_GetBoneCount(RE::NiSkinData* self) { return self->GetBoneCount(); }
 SF_EXPORT RE::NiSkinData::BoneVertData* SF_NiSkinData_GetBoneDataBoneVertData(RE::NiSkinData* self, unsigned int a0) { return self->GetBoneDataBoneVertData(a0); }
 SF_EXPORT RE::NiBound& SF_NiSkinData_GetBoneDataBound(RE::NiSkinData* self, unsigned int a0) { return self->GetBoneDataBound(a0); }
@@ -16251,9 +16439,11 @@ SF_EXPORT void SF_PlayerCharacter_PlayMagicFailureSound(RE::PlayerCharacter* sel
 SF_EXPORT RE::PlayerCharacter::PlayerFlags& SF_PlayerCharacter_GetPlayerFlags(RE::PlayerCharacter* self) { return self->GetPlayerFlags(); }
 SF_EXPORT RE::PlayerCharacter* SF_PlayerCharacter_GetPlayerRuntimeData(RE::PlayerCharacter* self) { return self; }
 SF_EXPORT RE::PlayerCharacter::RaceData& SF_PlayerCharacter_GetRaceData(RE::PlayerCharacter* self) { return self->GetRaceData(); }
+SF_EXPORT void SF_PlayerCharacter_RemoveWaypoint(RE::PlayerCharacter* self) { self->RemoveWaypoint(); }
 SF_EXPORT void SF_PlayerCharacter_SetAIDriven(RE::PlayerCharacter* self, bool a0) { self->SetAIDriven(a0); }
 SF_EXPORT void SF_PlayerCharacter_SetEscaping(RE::PlayerCharacter* self, bool a0, bool a1) { self->SetEscaping(a0, a1); }
 SF_EXPORT void SF_PlayerCharacter_SetGodMode(RE::PlayerCharacter* self, bool a0) { self->SetGodMode(a0); }
+SF_EXPORT void SF_PlayerCharacter_SetWaypoint(RE::PlayerCharacter* self, RE::NiPoint3 a0, RE::TESForm* a1) { self->SetWaypoint(a0, a1); }
 SF_EXPORT void SF_PlayerCharacter_StartGrabObject(RE::PlayerCharacter* self, RE::VRControls::VR_DEVICE a0) { self->StartGrabObject(a0); }
 SF_EXPORT void SF_PlayerCharacter_StartWaiting(RE::PlayerCharacter* self, int a0) { self->StartWaiting(a0); }
 SF_EXPORT void SF_PlayerCharacter_UpdateCrosshairs(RE::PlayerCharacter* self) { self->UpdateCrosshairs(); }
@@ -17403,7 +17593,7 @@ SF_EXPORT bool SF_ProcessLists_TempShouldMoves_RemoveAt(RE::ProcessLists* self, 
 SF_EXPORT void SF_ProcessLists_TempShouldMoves_PushBack(RE::ProcessLists* self, RE::TESObjectREFR* value) { if (value) { self->tempShouldMoves.emplace_back(value); } }
 SF_EXPORT bool SF_ProcessLists_UpdateActorsInPlayerCell_Get(RE::ProcessLists* self) { return self->updateActorsInPlayerCell; }
 SF_EXPORT void SF_ProcessLists_UpdateActorsInPlayerCell_Set(RE::ProcessLists* self, bool value) { self->updateActorsInPlayerCell = value; }
-SF_EXPORT void SF_Projectile_AddImpact(RE::Projectile* self, RE::TESObjectREFR* a0, RE::NiPoint3 a1, RE::NiPoint3 a2, RE::hkpCollidable* a3, int a4, unsigned int a5) { self->AddImpact(a0, a1, a2, a3, a4, a5); }
+SF_EXPORT RE::Projectile::ImpactData* SF_Projectile_AddImpact(RE::Projectile* self, RE::TESObjectREFR* a0, RE::NiPoint3 a1, RE::NiPoint3 a2, RE::hkpCollidable* a3, int a4, unsigned int a5) { return self->AddImpact(a0, a1, a2, a3, a4, a5); }
 SF_EXPORT void SF_Projectile_CleanUpPointersOnDisable(RE::Projectile* self) { self->CleanUpPointersOnDisable(); }
 SF_EXPORT unsigned int SF_Projectile_GetCollisionGroup(RE::Projectile* self) { return self->GetCollisionGroup(); }
 SF_EXPORT RE::bhkShape* SF_Projectile_GetCollisionShape(RE::Projectile* self) { return self->GetCollisionShape(); }
@@ -17711,6 +17901,8 @@ SF_EXPORT void SF_REF_ACTIVATE_DATA_ActivateRef_Set(RE::REF_ACTIVATE_DATA* self,
 SF_EXPORT void SF_REF_ACTIVATE_DATA_Delete(RE::REF_ACTIVATE_DATA* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::REF_ACTIVATE_DATA* SF_REF_ACTIVATE_DATA_New() { return SF_NewOnGameHeap<RE::REF_ACTIVATE_DATA>(); }
 SF_EXPORT void SF_RaceComponent_Delete(RE::RaceComponent* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT unsigned char SF_RaceComponent_Modified_Get(RE::RaceComponent* self) { return self->modified; }
+SF_EXPORT void SF_RaceComponent_Modified_Set(RE::RaceComponent* self, unsigned char value) { self->modified = value; }
 SF_EXPORT RE::RaceComponent* SF_RaceComponent_New() { return SF_NewOnGameHeap<RE::RaceComponent>(); }
 SF_EXPORT RE::TESRace* SF_RaceComponent_Race_Get(RE::RaceComponent* self) { return self->race; }
 SF_EXPORT void SF_RaceComponent_Race_Set(RE::RaceComponent* self, RE::TESRace* value) { self->race = value; }
@@ -17745,10 +17937,14 @@ SF_EXPORT RE::RaceSexMenu* SF_RaceSexMenu_GetRuntimeData(RE::RaceSexMenu* self) 
 SF_EXPORT RE::RaceSexCamera* SF_RaceSexMenu__RUNTIME_DATA_Camera_Get(RE::RaceSexMenu* self) { return &(REL::Module::IsVR() ? SF_AbsentField<decltype(self->GetRuntimeData().camera)>([] {}) : self->GetRuntimeData().camera); }
 SF_EXPORT std::int32_t SF_RaceSexMenu__RUNTIME_DATA_HeadParts(RE::RaceSexMenu* self, std::int32_t a0, RE::BGSHeadPart ** buffer, std::int32_t capacity) { return (a0 < 0 || a0 >= 7) ? 0 : SF_CopyEntries((REL::Module::IsVR() ? self->GetVRRuntimeData().headParts[a0] : self->GetRuntimeData().headParts[a0]), buffer, capacity); }
 SF_EXPORT std::int32_t SF_RaceSexMenu__RUNTIME_DATA_SliderData(RE::RaceSexMenu* self, std::int32_t a0, const RE::RaceComponent** buffer, std::int32_t capacity) { return (a0 < 0 || a0 >= 2) ? 0 : SF_CopyEntries((REL::Module::IsVR() ? self->GetVRRuntimeData().sliderData[a0] : self->GetRuntimeData().sliderData[a0]), buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT unsigned int SF_RaceSexMenu__RUNTIME_DATA_RaceIndex_Get(RE::RaceSexMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData().raceIndex : self->GetRuntimeData().raceIndex); }
+SF_EXPORT void SF_RaceSexMenu__RUNTIME_DATA_RaceIndex_Set(RE::RaceSexMenu* self, unsigned int value) { (REL::Module::IsVR() ? self->GetVRRuntimeData().raceIndex : self->GetRuntimeData().raceIndex) = value; }
 SF_EXPORT unsigned int SF_RaceSexMenu__RUNTIME_DATA_Sex_Get(RE::RaceSexMenu* self) { return (REL::Module::IsVR() ? self->GetVRRuntimeData().sex : self->GetRuntimeData().sex).underlying(); }
 SF_EXPORT void SF_RaceSexMenu__RUNTIME_DATA_Sex_Set(RE::RaceSexMenu* self, unsigned int value) { (REL::Module::IsVR() ? self->GetVRRuntimeData().sex : self->GetRuntimeData().sex) = static_cast<decltype(self->GetRuntimeData().sex)::enum_type>(value); }
 SF_EXPORT std::int32_t SF_RaceSexMenu__VR_RUNTIME_DATA_HeadParts(RE::RaceSexMenu::VR_RUNTIME_DATA* self, std::int32_t a0, RE::BGSHeadPart ** buffer, std::int32_t capacity) { return (a0 < 0 || a0 >= 7) ? 0 : SF_CopyEntries(self->headParts[a0], buffer, capacity); }
 SF_EXPORT std::int32_t SF_RaceSexMenu__VR_RUNTIME_DATA_SliderData(RE::RaceSexMenu::VR_RUNTIME_DATA* self, std::int32_t a0, const RE::RaceComponent** buffer, std::int32_t capacity) { return (a0 < 0 || a0 >= 2) ? 0 : SF_CopyEntries(self->sliderData[a0], buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT unsigned int SF_RaceSexMenu__VR_RUNTIME_DATA_RaceIndex_Get(RE::RaceSexMenu::VR_RUNTIME_DATA* self) { return self->raceIndex; }
+SF_EXPORT void SF_RaceSexMenu__VR_RUNTIME_DATA_RaceIndex_Set(RE::RaceSexMenu::VR_RUNTIME_DATA* self, unsigned int value) { self->raceIndex = value; }
 SF_EXPORT unsigned int SF_RaceSexMenu__VR_RUNTIME_DATA_Sex_Get(RE::RaceSexMenu::VR_RUNTIME_DATA* self) { return self->sex.underlying(); }
 SF_EXPORT void SF_RaceSexMenu__VR_RUNTIME_DATA_Sex_Set(RE::RaceSexMenu::VR_RUNTIME_DATA* self, unsigned int value) { self->sex = static_cast<decltype(self->sex)::enum_type>(value); }
 SF_EXPORT signed char SF_RagDollBone_BoneID_Get(RE::RagDollBone* self) { return self->boneID; }
@@ -17800,7 +17996,7 @@ SF_EXPORT bool SF_ReferenceEffect_Finished_Get(RE::ReferenceEffect* self) { retu
 SF_EXPORT void SF_ReferenceEffect_Finished_Set(RE::ReferenceEffect* self, bool value) { self->finished = value; }
 SF_EXPORT RE::NiAVObject* SF_ReferenceEffect_GetAttachRoot(RE::ReferenceEffect* self) { return self->GetAttachRoot(); }
 SF_EXPORT bool SF_ReferenceEffect_GetAttached(RE::ReferenceEffect* self) { return self->GetAttached(); }
-SF_EXPORT void SF_ReferenceEffect_Init(RE::ReferenceEffect* self) { self->Init(); }
+SF_EXPORT bool SF_ReferenceEffect_Init(RE::ReferenceEffect* self) { return self->Init(); }
 SF_EXPORT bool SF_ReferenceEffect_OwnController_Get(RE::ReferenceEffect* self) { return self->ownController; }
 SF_EXPORT void SF_ReferenceEffect_OwnController_Set(RE::ReferenceEffect* self, bool value) { self->ownController = value; }
 SF_EXPORT void SF_ReferenceEffect_Resume(RE::ReferenceEffect* self) { self->Resume(); }
@@ -18061,6 +18257,7 @@ SF_EXPORT RE::Script* SF_ScriptEffect_Script_Get(RE::ScriptEffect* self) { retur
 SF_EXPORT void SF_ScriptEffect_Script_Set(RE::ScriptEffect* self, RE::Script* value) { self->script = value; }
 SF_EXPORT void SF_ScriptEventSourceHolder_SendActivateEvent(RE::ScriptEventSourceHolder* self, RE::TESObjectREFR* a0, RE::TESObjectREFR* a1) { RE::NiPointer<RE::TESObjectREFR> local0; if (a0) { local0 = RE::NiPointer<RE::TESObjectREFR>(a0); } RE::NiPointer<RE::TESObjectREFR> local1; if (a1) { local1 = RE::NiPointer<RE::TESObjectREFR>(a1); } self->SendActivateEvent(local0, local1); }
 SF_EXPORT void SF_ScriptEventSourceHolder_SendOpenCloseEvent(RE::ScriptEventSourceHolder* self, RE::TESObjectREFR* a0, RE::TESObjectREFR* a1, bool a2) { RE::NiPointer<RE::TESObjectREFR> local0; if (a0) { local0 = RE::NiPointer<RE::TESObjectREFR>(a0); } RE::NiPointer<RE::TESObjectREFR> local1; if (a1) { local1 = RE::NiPointer<RE::TESObjectREFR>(a1); } self->SendOpenCloseEvent(local0, local1, a2); }
+SF_EXPORT void SF_ScriptEventSourceHolder_SendPerkEntryRunEvent(RE::ScriptEventSourceHolder* self, unsigned int a0, unsigned short a1, RE::TESObjectREFR* a2, RE::TESObjectREFR* a3) { RE::NiPointer<RE::TESObjectREFR> local2; if (a2) { local2 = RE::NiPointer<RE::TESObjectREFR>(a2); } RE::NiPointer<RE::TESObjectREFR> local3; if (a3) { local3 = RE::NiPointer<RE::TESObjectREFR>(a3); } self->SendPerkEntryRunEvent(a0, a1, local2, local3); }
 SF_EXPORT void SF_ScriptEventSourceHolder_SendSpellCastEvent(RE::ScriptEventSourceHolder* self, RE::TESObjectREFR* a0, unsigned int a1) { RE::NiPointer<RE::TESObjectREFR> local0; if (a0) { local0 = RE::NiPointer<RE::TESObjectREFR>(a0); } self->SendSpellCastEvent(local0, a1); }
 SF_EXPORT std::int32_t SF_ScriptLocals_ActionList(RE::ScriptLocals* self, RE::ACTION_OBJECT ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->actionList, buffer, capacity); }
 SF_EXPORT void SF_ScriptLocals_Delete(RE::ScriptLocals* self) { SF_DeleteOnGameHeap(self); }
@@ -18174,6 +18371,7 @@ SF_EXPORT void SF_ShadowSceneNode_AddLight(RE::ShadowSceneNode* self, RE::BSLigh
 SF_EXPORT RE::BSLight* SF_ShadowSceneNode_AddLight_3(RE::ShadowSceneNode* self, RE::NiLight* a0, const RE::ShadowSceneNode::LIGHT_CREATE_PARAMS& a1) { return self->AddLight(a0, a1); }
 SF_EXPORT void SF_ShadowSceneNode_AttachObject(RE::ShadowSceneNode* self, RE::NiAVObject* a0) { self->AttachObject(a0); }
 SF_EXPORT RE::BSCompoundFrustum* SF_ShadowSceneNode_BuildSharedCompoundFrustum(RE::ShadowSceneNode* self, RE::BSCullingProcess* a0, RE::BSPortal* a1) { return self->BuildSharedCompoundFrustum(a0, a1); }
+SF_EXPORT void SF_ShadowSceneNode_EnableLight(RE::ShadowSceneNode* self, RE::BSLight* a0) { self->EnableLight(a0); }
 SF_EXPORT bool SF_ShadowSceneNode_GetAllowLightRemoveQueues(RE::ShadowSceneNode* self) { return self->GetAllowLightRemoveQueues(); }
 SF_EXPORT RE::BSLight* SF_ShadowSceneNode_GetLight(RE::ShadowSceneNode* self, RE::NiLight* a0) { return self->GetLight(a0); }
 SF_EXPORT RE::BSLight* SF_ShadowSceneNode_GetPointLight(RE::ShadowSceneNode* self, RE::NiLight* a0) { return self->GetPointLight(a0); }
@@ -18184,6 +18382,7 @@ SF_EXPORT void SF_ShadowSceneNode_RemoveLight(RE::ShadowSceneNode* self, RE::NiL
 SF_EXPORT void SF_ShadowSceneNode_RemoveLight_2(RE::ShadowSceneNode* self, RE::BSLight* a0) { RE::NiPointer<RE::BSLight> local0; if (a0) { local0 = RE::NiPointer<RE::BSLight>(a0); } self->RemoveLight(local0); }
 SF_EXPORT RE::ShadowSceneNode::RUNTIME_DATA& SF_ShadowSceneNode_GetRuntimeData(RE::ShadowSceneNode* self) { return self->GetRuntimeData(); }
 SF_EXPORT void SF_ShadowSceneNode_SetPortalGraph(RE::ShadowSceneNode* self, RE::BSPortalGraph* a0) { self->SetPortalGraph(a0); }
+SF_EXPORT void SF_ShadowSceneNode_SetShadowCasterLightArrayEntry(RE::ShadowSceneNode* self, RE::BSLight* a0, unsigned int a1, unsigned int a2) { self->SetShadowCasterLightArrayEntry(a0, a1, a2); }
 SF_EXPORT bool SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectLand_Get(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self) { return self->affectLand; }
 SF_EXPORT void SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectLand_Set(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self, bool value) { self->affectLand = value; }
 SF_EXPORT bool SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectWater_Get(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self) { return self->affectWater; }
@@ -18327,6 +18526,8 @@ SF_EXPORT void SF_Sky_FogNear_Set(RE::Sky* self, float value) { self->fogNear = 
 SF_EXPORT float SF_Sky_FogPower_Get(RE::Sky* self) { return self->fogPower; }
 SF_EXPORT void SF_Sky_FogPower_Set(RE::Sky* self, float value) { self->fogPower = value; }
 SF_EXPORT void SF_Sky_ForceWeather(RE::Sky* self, RE::TESWeather* a0, bool a1) { self->ForceWeather(a0, a1); }
+SF_EXPORT float SF_Sky_GetLightLODEndFadeSquared() { return RE::Sky::GetLightLODEndFadeSquared(); }
+SF_EXPORT float SF_Sky_GetLightLODStartFadeSquared() { return RE::Sky::GetLightLODStartFadeSquared(); }
 SF_EXPORT float SF_Sky_GetSunriseBegin(RE::Sky* self) { return self->GetSunriseBegin(); }
 SF_EXPORT float SF_Sky_GetSunriseEnd(RE::Sky* self) { return self->GetSunriseEnd(); }
 SF_EXPORT float SF_Sky_GetSunsetBegin(RE::Sky* self) { return self->GetSunsetBegin(); }
@@ -18697,6 +18898,7 @@ SF_EXPORT bool SF_SummonPlacementEffect_SetupAnimEventSinks(RE::SummonPlacementE
 SF_EXPORT RE::NiDirectionalLight* SF_Sun_CloudLight_Get(RE::Sun* self) { return self->cloudLight.get(); }
 SF_EXPORT bool SF_Sun_DoOcclusionTests_Get(RE::Sun* self) { return self->doOcclusionTests; }
 SF_EXPORT void SF_Sun_DoOcclusionTests_Set(RE::Sun* self, bool value) { self->doOcclusionTests = value; }
+SF_EXPORT RE::NiPoint3 SF_Sun_GetSunPosition() { return RE::Sun::GetSunPosition(); }
 SF_EXPORT float SF_Sun_GlareScale_Get(RE::Sun* self) { return self->glareScale; }
 SF_EXPORT void SF_Sun_GlareScale_Set(RE::Sun* self, float value) { self->glareScale = value; }
 SF_EXPORT RE::NiDirectionalLight* SF_Sun_Light_Get(RE::Sun* self) { return self->light.get(); }
@@ -18734,6 +18936,7 @@ SF_EXPORT std::int32_t SF_TES_ForEachCellInRange(RE::TES* self, RE::TESObjectREF
     });
     return total;
 }
+SF_EXPORT int SF_TES_GetGridsToLoadCopy() { return RE::TES::GetGridsToLoadCopy(); }
 SF_EXPORT bool SF_TES_GetLandHeight(RE::TES* self, RE::NiPoint3 a0, float* a1) { return self->GetLandHeight(a0, *a1); }
 SF_EXPORT RE::MATERIAL_ID SF_TES_GetLandMaterialType(RE::TES* self, RE::NiPoint3 a0) { return self->GetLandMaterialType(a0); }
 SF_EXPORT RE::TESLandTexture* SF_TES_GetLandTexture(RE::TES* self, RE::NiPoint3 a0) { return self->GetLandTexture(a0); }
@@ -19553,6 +19756,7 @@ SF_EXPORT RE::NiFloatInterpolator* SF_TESImageSpaceModifier__RadialBlur_RampDown
 SF_EXPORT RE::NiFloatInterpolator* SF_TESImageSpaceModifier__RadialBlur_RampUp_Get(RE::TESImageSpaceModifier::RadialBlur* self) { return self->rampUp.get(); }
 SF_EXPORT RE::NiFloatInterpolator* SF_TESImageSpaceModifier__RadialBlur_Start_Get(RE::TESImageSpaceModifier::RadialBlur* self) { return self->start.get(); }
 SF_EXPORT RE::NiFloatInterpolator* SF_TESImageSpaceModifier__RadialBlur_Strength_Get(RE::TESImageSpaceModifier::RadialBlur* self) { return self->strength.get(); }
+SF_EXPORT RE::TESLandTexture* SF_TESLandTexture_GetDefaultLandTexture() { return RE::TESLandTexture::GetDefaultLandTexture(); }
 SF_EXPORT RE::TEXTURE_HAVOK_DATA* SF_TESLandTexture_HavokData_Get(RE::TESLandTexture* self) { return &self->havokData; }
 SF_EXPORT RE::BGSMaterialType* SF_TESLandTexture_MaterialType_Get(RE::TESLandTexture* self) { return self->materialType; }
 SF_EXPORT void SF_TESLandTexture_MaterialType_Set(RE::TESLandTexture* self, RE::BGSMaterialType* value) { self->materialType = value; }
@@ -21090,30 +21294,30 @@ SF_EXPORT bool SF_TESWeather_VolumetricLighting_Set(RE::TESWeather* self, std::i
 SF_EXPORT unsigned char SF_TESWeather__Data_Flags_Get(RE::TESWeather::Data* self) { return self->flags.underlying(); }
 SF_EXPORT void SF_TESWeather__Data_Flags_Set(RE::TESWeather::Data* self, unsigned char value) { self->flags = static_cast<decltype(self->flags)::enum_type>(value); }
 SF_EXPORT RE::TESWeather::Data::Color3* SF_TESWeather__Data_LightningColor_Get(RE::TESWeather::Data* self) { return &self->lightningColor; }
-SF_EXPORT signed char SF_TESWeather__Data_PrecipitationBeginFadeIn_Get(RE::TESWeather::Data* self) { return self->precipitationBeginFadeIn; }
-SF_EXPORT void SF_TESWeather__Data_PrecipitationBeginFadeIn_Set(RE::TESWeather::Data* self, signed char value) { self->precipitationBeginFadeIn = value; }
-SF_EXPORT signed char SF_TESWeather__Data_PrecipitationEndFadeOut_Get(RE::TESWeather::Data* self) { return self->precipitationEndFadeOut; }
-SF_EXPORT void SF_TESWeather__Data_PrecipitationEndFadeOut_Set(RE::TESWeather::Data* self, signed char value) { self->precipitationEndFadeOut = value; }
-SF_EXPORT signed char SF_TESWeather__Data_SunDamage_Get(RE::TESWeather::Data* self) { return self->sunDamage; }
-SF_EXPORT void SF_TESWeather__Data_SunDamage_Set(RE::TESWeather::Data* self, signed char value) { self->sunDamage = value; }
-SF_EXPORT signed char SF_TESWeather__Data_SunGlare_Get(RE::TESWeather::Data* self) { return self->sunGlare; }
-SF_EXPORT void SF_TESWeather__Data_SunGlare_Set(RE::TESWeather::Data* self, signed char value) { self->sunGlare = value; }
-SF_EXPORT signed char SF_TESWeather__Data_ThunderLightningBeginFadeIn_Get(RE::TESWeather::Data* self) { return self->thunderLightningBeginFadeIn; }
-SF_EXPORT void SF_TESWeather__Data_ThunderLightningBeginFadeIn_Set(RE::TESWeather::Data* self, signed char value) { self->thunderLightningBeginFadeIn = value; }
-SF_EXPORT signed char SF_TESWeather__Data_ThunderLightningEndFadeOut_Get(RE::TESWeather::Data* self) { return self->thunderLightningEndFadeOut; }
-SF_EXPORT void SF_TESWeather__Data_ThunderLightningEndFadeOut_Set(RE::TESWeather::Data* self, signed char value) { self->thunderLightningEndFadeOut = value; }
-SF_EXPORT signed char SF_TESWeather__Data_ThunderLightningFrequency_Get(RE::TESWeather::Data* self) { return self->thunderLightningFrequency; }
-SF_EXPORT void SF_TESWeather__Data_ThunderLightningFrequency_Set(RE::TESWeather::Data* self, signed char value) { self->thunderLightningFrequency = value; }
-SF_EXPORT signed char SF_TESWeather__Data_TransDelta_Get(RE::TESWeather::Data* self) { return self->transDelta; }
-SF_EXPORT void SF_TESWeather__Data_TransDelta_Set(RE::TESWeather::Data* self, signed char value) { self->transDelta = value; }
-SF_EXPORT signed char SF_TESWeather__Data_VisualEffectBegin_Get(RE::TESWeather::Data* self) { return self->visualEffectBegin; }
-SF_EXPORT void SF_TESWeather__Data_VisualEffectBegin_Set(RE::TESWeather::Data* self, signed char value) { self->visualEffectBegin = value; }
-SF_EXPORT signed char SF_TESWeather__Data_VisualEffectEnd_Get(RE::TESWeather::Data* self) { return self->visualEffectEnd; }
-SF_EXPORT void SF_TESWeather__Data_VisualEffectEnd_Set(RE::TESWeather::Data* self, signed char value) { self->visualEffectEnd = value; }
-SF_EXPORT signed char SF_TESWeather__Data_WindDirection_Get(RE::TESWeather::Data* self) { return self->windDirection; }
-SF_EXPORT void SF_TESWeather__Data_WindDirection_Set(RE::TESWeather::Data* self, signed char value) { self->windDirection = value; }
-SF_EXPORT signed char SF_TESWeather__Data_WindDirectionRange_Get(RE::TESWeather::Data* self) { return self->windDirectionRange; }
-SF_EXPORT void SF_TESWeather__Data_WindDirectionRange_Set(RE::TESWeather::Data* self, signed char value) { self->windDirectionRange = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_PrecipitationBeginFadeIn_Get(RE::TESWeather::Data* self) { return self->precipitationBeginFadeIn; }
+SF_EXPORT void SF_TESWeather__Data_PrecipitationBeginFadeIn_Set(RE::TESWeather::Data* self, unsigned char value) { self->precipitationBeginFadeIn = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_PrecipitationEndFadeOut_Get(RE::TESWeather::Data* self) { return self->precipitationEndFadeOut; }
+SF_EXPORT void SF_TESWeather__Data_PrecipitationEndFadeOut_Set(RE::TESWeather::Data* self, unsigned char value) { self->precipitationEndFadeOut = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_SunDamage_Get(RE::TESWeather::Data* self) { return self->sunDamage; }
+SF_EXPORT void SF_TESWeather__Data_SunDamage_Set(RE::TESWeather::Data* self, unsigned char value) { self->sunDamage = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_SunGlare_Get(RE::TESWeather::Data* self) { return self->sunGlare; }
+SF_EXPORT void SF_TESWeather__Data_SunGlare_Set(RE::TESWeather::Data* self, unsigned char value) { self->sunGlare = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_ThunderLightningBeginFadeIn_Get(RE::TESWeather::Data* self) { return self->thunderLightningBeginFadeIn; }
+SF_EXPORT void SF_TESWeather__Data_ThunderLightningBeginFadeIn_Set(RE::TESWeather::Data* self, unsigned char value) { self->thunderLightningBeginFadeIn = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_ThunderLightningEndFadeOut_Get(RE::TESWeather::Data* self) { return self->thunderLightningEndFadeOut; }
+SF_EXPORT void SF_TESWeather__Data_ThunderLightningEndFadeOut_Set(RE::TESWeather::Data* self, unsigned char value) { self->thunderLightningEndFadeOut = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_ThunderLightningFrequency_Get(RE::TESWeather::Data* self) { return self->thunderLightningFrequency; }
+SF_EXPORT void SF_TESWeather__Data_ThunderLightningFrequency_Set(RE::TESWeather::Data* self, unsigned char value) { self->thunderLightningFrequency = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_TransDelta_Get(RE::TESWeather::Data* self) { return self->transDelta; }
+SF_EXPORT void SF_TESWeather__Data_TransDelta_Set(RE::TESWeather::Data* self, unsigned char value) { self->transDelta = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_VisualEffectBegin_Get(RE::TESWeather::Data* self) { return self->visualEffectBegin; }
+SF_EXPORT void SF_TESWeather__Data_VisualEffectBegin_Set(RE::TESWeather::Data* self, unsigned char value) { self->visualEffectBegin = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_VisualEffectEnd_Get(RE::TESWeather::Data* self) { return self->visualEffectEnd; }
+SF_EXPORT void SF_TESWeather__Data_VisualEffectEnd_Set(RE::TESWeather::Data* self, unsigned char value) { self->visualEffectEnd = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_WindDirection_Get(RE::TESWeather::Data* self) { return self->windDirection; }
+SF_EXPORT void SF_TESWeather__Data_WindDirection_Set(RE::TESWeather::Data* self, unsigned char value) { self->windDirection = value; }
+SF_EXPORT unsigned char SF_TESWeather__Data_WindDirectionRange_Get(RE::TESWeather::Data* self) { return self->windDirectionRange; }
+SF_EXPORT void SF_TESWeather__Data_WindDirectionRange_Set(RE::TESWeather::Data* self, unsigned char value) { self->windDirectionRange = value; }
 SF_EXPORT unsigned char SF_TESWeather__Data_WindSpeed_Get(RE::TESWeather::Data* self) { return self->windSpeed; }
 SF_EXPORT void SF_TESWeather__Data_WindSpeed_Set(RE::TESWeather::Data* self, unsigned char value) { self->windSpeed = value; }
 SF_EXPORT unsigned char SF_TESWeather__Data__Color3_Blue_Get(RE::TESWeather::Data::Color3* self) { return self->blue; }
@@ -21921,6 +22125,7 @@ SF_EXPORT bool SF_ValueModifierEffect_ShouldModifyOnStart(RE::ValueModifierEffec
 SF_EXPORT bool SF_ValueModifierEffect_ShouldModifyOnUpdate(RE::ValueModifierEffect* self) { return self->ShouldModifyOnUpdate(); }
 SF_EXPORT float SF_ValueModifierEffect_Value_Get(RE::ValueModifierEffect* self) { return self->value; }
 SF_EXPORT void SF_ValueModifierEffect_Value_Set(RE::ValueModifierEffect* self, float value) { self->value = value; }
+SF_EXPORT void SF_VolumetricLightingDescriptor_RenderVolumetricLighting(RE::VolumetricLightingDescriptor* self, RE::NiCamera* a0, bool a1) { RE::RenderVolumetricLighting(self, a0, a1); }
 SF_EXPORT RE::VrSwimHandler::VR_RUNTIME_DATA* SF_VrSwimHandler_GetVRRuntimeData(RE::VrSwimHandler* self) { return self->GetVRRuntimeData(); }
 SF_EXPORT std::int32_t SF_VrSwimHandler__VR_RUNTIME_DATA_HandLastStrokeTime(RE::VrSwimHandler::VR_RUNTIME_DATA* self, float* buffer, std::int32_t capacity) { return SF_CopyEntries(self->handLastStrokeTime, buffer, capacity); }
 SF_EXPORT bool SF_VrSwimHandler__VR_RUNTIME_DATA_HandLastStrokeTime_Set(RE::VrSwimHandler::VR_RUNTIME_DATA* self, std::int32_t index, float value) { if (index >= 0 && static_cast<std::size_t>(index) < std::size(self->handLastStrokeTime)) { self->handLastStrokeTime[index] = value; return true; } return false; }
@@ -22143,7 +22348,7 @@ SF_EXPORT RE::NiNode* SF_WorldSpaceMenu_GetMenuParentNode(RE::WorldSpaceMenu* se
 SF_EXPORT bool SF_WorldSpaceMenu_MessageMatchesMenu(RE::WorldSpaceMenu* self, RE::UIMessage* a0) { return self->MessageMatchesMenu(a0); }
 SF_EXPORT void SF_WorldSpaceMenu_SetTransform(RE::WorldSpaceMenu* self) { self->SetTransform(); }
 SF_EXPORT void SF_WorldSpaceMenu_SetupMenuNode(RE::WorldSpaceMenu* self) { self->SetupMenuNode(); }
-SF_EXPORT void SF_WorldSpaceMenu_SetupMenuNodeWithNif(RE::WorldSpaceMenu* self, const char* a0, bool a1) { self->SetupMenuNodeWithNif(a0, a1); }
+SF_EXPORT void SF_WorldSpaceMenu_SetupMenuNodeWithNif(RE::WorldSpaceMenu* self, const char* a0, REX::EnumSet<RE::QueuedMenuNodeUpdate::Flag, unsigned int> a1) { self->SetupMenuNodeWithNif(a0, a1); }
 SF_EXPORT void SF_X3DAUDIO_CONE_Delete(RE::X3DAUDIO_CONE* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT float SF_X3DAUDIO_CONE_InnerAngle_Get(RE::X3DAUDIO_CONE* self) { return self->InnerAngle; }
 SF_EXPORT void SF_X3DAUDIO_CONE_InnerAngle_Set(RE::X3DAUDIO_CONE* self, float value) { self->InnerAngle = value; }
@@ -25243,12 +25448,15 @@ SF_EXPORT const char* SF_GetOpenVRButtonName(unsigned int a0) { return RE::GetOp
 SF_EXPORT const char* SF_GetQuadrantName(float a0, float a1) { return RE::GetQuadrantName(a0, a1); }
 SF_EXPORT float SF_GetSecondsSinceLastFrame() { return RE::GetSecondsSinceLastFrame(); }
 SF_EXPORT RE::TLSData* SF_GetStaticTLSData() { return RE::GetStaticTLSData(); }
+SF_EXPORT RE::VolumetricLightingDescriptor& SF_GetVolumetricLightingDescriptor() { return RE::GetVolumetricLightingDescriptor(); }
 SF_EXPORT const char* SF_MaterialIDToString(RE::MATERIAL_ID a0, std::int32_t* length) {
     auto view = RE::MaterialIDToString(a0);
     *length = static_cast<std::int32_t>(view.size());
     return view.data();
 }
 SF_EXPORT void SF_PlaySound(const char* a0) { RE::PlaySound(a0); }
+SF_EXPORT void SF_QueueNiRefObjectForDeferredRelease(RE::NiRefObject* a0) { RE::NiPointer<RE::NiRefObject> local0; if (a0) { local0 = RE::NiPointer<RE::NiRefObject>(a0); } RE::QueueNiRefObjectForDeferredRelease(local0); }
+SF_EXPORT void SF_SetVolumetricLightingQuality(RE::VolumetricLightingDescriptor& a0, unsigned int a1) { RE::SetVolumetricLightingQuality(a0, a1); }
 SF_EXPORT void SF_ShakeCamera(float a0, RE::NiPoint3 a1, float a2) { RE::ShakeCamera(a0, a1, a2); }
 SF_EXPORT RE::FormType SF_StringToFormType(const char* a0) { return RE::StringToFormType(std::string_view(a0)); }
 SF_EXPORT const char* SF_MagicSystem_GetCannotCastString(RE::MagicSystem::CannotCastReason a0) { return RE::MagicSystem::GetCannotCastString(a0); }
@@ -25268,6 +25476,7 @@ SF_EXPORT RE::NiColor SF_ColorUtil_Mix(RE::NiColor a0, RE::NiColor a1, float a2)
 SF_EXPORT float SF_MagicFormulas_CalcDualCastCost(float a0) { return RE::MagicFormulas::CalcDualCastCost(a0); }
 SF_EXPORT float SF_MagicFormulas_GetWortcraftEffectStrength(float a0) { return RE::MagicFormulas::GetWortcraftEffectStrength(a0); }
 SF_EXPORT RE::BSScript::TypeInfo::RawType SF_BSScript_GetRawTypeFromVMType(unsigned int a0) { return RE::BSScript::GetRawTypeFromVMType(a0); }
+SF_EXPORT void SF_BSGraphics_SetDirtyStates(bool a0) { RE::BSGraphics::SetDirtyStates(a0); }
 SF_EXPORT void SF_SendHUDMessage_PopHUDMode(const char* a0) { RE::SendHUDMessage::PopHUDMode(a0); }
 SF_EXPORT void SF_SendHUDMessage_PushHUDMode(const char* a0) { RE::SendHUDMessage::PushHUDMode(a0); }
 SF_EXPORT void SF_SendHUDMessage_SetHUDMode(const char* a0, bool a1) { RE::SendHUDMessage::SetHUDMode(a0, a1); }
@@ -25961,6 +26170,8 @@ SF_EXPORT RE::SkyrimScript::Logger* SF_BSScript__ErrorLoggerCast_SkyrimScript__L
 SF_EXPORT RE::SkyrimVM* SF_BSScript__IFreezeQueryCast_SkyrimVM(RE::BSScript::IFreezeQuery* self) { return skyrim_cast<RE::SkyrimVM*>(self); }
 
 // Casts from RE::BSScript::IFunction. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BSScript::Internal::AutoPropGetFunction* SF_BSScript__IFunctionCast_BSScript__Internal__AutoPropGetFunction(RE::BSScript::IFunction* self) { return skyrim_cast<RE::BSScript::Internal::AutoPropGetFunction*>(self); }
+SF_EXPORT RE::BSScript::Internal::AutoPropSetFunction* SF_BSScript__IFunctionCast_BSScript__Internal__AutoPropSetFunction(RE::BSScript::IFunction* self) { return skyrim_cast<RE::BSScript::Internal::AutoPropSetFunction*>(self); }
 SF_EXPORT RE::BSScript::Internal::ScriptFunction* SF_BSScript__IFunctionCast_BSScript__Internal__ScriptFunction(RE::BSScript::IFunction* self) { return skyrim_cast<RE::BSScript::Internal::ScriptFunction*>(self); }
 SF_EXPORT RE::BSScript::NF_util::NativeFunctionBase* SF_BSScript__IFunctionCast_BSScript__NF_util__NativeFunctionBase(RE::BSScript::IFunction* self) { return skyrim_cast<RE::BSScript::NF_util::NativeFunctionBase*>(self); }
 
@@ -26099,7 +26310,12 @@ SF_EXPORT RE::HUDNotifications* SF_HUDObjectCast_HUDNotifications(RE::HUDObject*
 SF_EXPORT RE::ShoutMeter* SF_HUDObjectCast_ShoutMeter(RE::HUDObject* self) { return skyrim_cast<RE::ShoutMeter*>(self); }
 SF_EXPORT RE::StealthMeter* SF_HUDObjectCast_StealthMeter(RE::HUDObject* self) { return skyrim_cast<RE::StealthMeter*>(self); }
 
+// Casts from RE::IAIWorldLocation. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSAIWorldLocation* SF_IAIWorldLocationCast_BGSAIWorldLocation(RE::IAIWorldLocation* self) { return skyrim_cast<RE::BGSAIWorldLocation*>(self); }
+
 // Casts from RE::IAIWorldLocationHandle. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSPackageDataLocationWrapper* SF_IAIWorldLocationHandleCast_BGSPackageDataLocationWrapper(RE::IAIWorldLocationHandle* self) { return skyrim_cast<RE::BGSPackageDataLocationWrapper*>(self); }
+SF_EXPORT RE::IAITarget* SF_IAIWorldLocationHandleCast_IAITarget(RE::IAIWorldLocationHandle* self) { return skyrim_cast<RE::IAITarget*>(self); }
 SF_EXPORT RE::IPackageDataAIWorldLocationHandle* SF_IAIWorldLocationHandleCast_IPackageDataAIWorldLocationHandle(RE::IAIWorldLocationHandle* self) { return skyrim_cast<RE::IPackageDataAIWorldLocationHandle*>(self); }
 SF_EXPORT RE::PackageLocation* SF_IAIWorldLocationHandleCast_PackageLocation(RE::IAIWorldLocationHandle* self) { return skyrim_cast<RE::PackageLocation*>(self); }
 
@@ -26190,6 +26406,8 @@ SF_EXPORT RE::PlayerCharacter* SF_IMovementInterfaceCast_PlayerCharacter(RE::IMo
 SF_EXPORT RE::INIPrefSettingCollection* SF_INISettingCollectionCast_INIPrefSettingCollection(RE::INISettingCollection* self) { return skyrim_cast<RE::INIPrefSettingCollection*>(self); }
 
 // Casts from RE::IPackageData. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSPackageDataLocationWrapper* SF_IPackageDataCast_BGSPackageDataLocationWrapper(RE::IPackageData* self) { return skyrim_cast<RE::BGSPackageDataLocationWrapper*>(self); }
+SF_EXPORT RE::IAITarget* SF_IPackageDataCast_IAITarget(RE::IPackageData* self) { return skyrim_cast<RE::IAITarget*>(self); }
 SF_EXPORT RE::IPackageDataAIWorldLocationHandle* SF_IPackageDataCast_IPackageDataAIWorldLocationHandle(RE::IPackageData* self) { return skyrim_cast<RE::IPackageDataAIWorldLocationHandle*>(self); }
 
 // Casts from RE::IPostAnimationChannelUpdateFunctor. Each returns null unless the object is the target type or derives from it.
@@ -26470,6 +26688,7 @@ SF_EXPORT RE::NiDirectionalLight* SF_NiRefObjectCast_NiDirectionalLight(RE::NiRe
 SF_EXPORT RE::NiExtraData* SF_NiRefObjectCast_NiExtraData(RE::NiRefObject* self) { return skyrim_cast<RE::NiExtraData*>(self); }
 SF_EXPORT RE::NiFloatData* SF_NiRefObjectCast_NiFloatData(RE::NiRefObject* self) { return skyrim_cast<RE::NiFloatData*>(self); }
 SF_EXPORT RE::NiFloatExtraData* SF_NiRefObjectCast_NiFloatExtraData(RE::NiRefObject* self) { return skyrim_cast<RE::NiFloatExtraData*>(self); }
+SF_EXPORT RE::NiFloatInterpController* SF_NiRefObjectCast_NiFloatInterpController(RE::NiRefObject* self) { return skyrim_cast<RE::NiFloatInterpController*>(self); }
 SF_EXPORT RE::NiFloatInterpolator* SF_NiRefObjectCast_NiFloatInterpolator(RE::NiRefObject* self) { return skyrim_cast<RE::NiFloatInterpolator*>(self); }
 SF_EXPORT RE::NiFloatsExtraData* SF_NiRefObjectCast_NiFloatsExtraData(RE::NiRefObject* self) { return skyrim_cast<RE::NiFloatsExtraData*>(self); }
 SF_EXPORT RE::NiFogProperty* SF_NiRefObjectCast_NiFogProperty(RE::NiRefObject* self) { return skyrim_cast<RE::NiFogProperty*>(self); }
@@ -26480,6 +26699,7 @@ SF_EXPORT RE::NiInterpController* SF_NiRefObjectCast_NiInterpController(RE::NiRe
 SF_EXPORT RE::NiInterpolator* SF_NiRefObjectCast_NiInterpolator(RE::NiRefObject* self) { return skyrim_cast<RE::NiInterpolator*>(self); }
 SF_EXPORT RE::NiKeyBasedInterpolator* SF_NiRefObjectCast_NiKeyBasedInterpolator(RE::NiRefObject* self) { return skyrim_cast<RE::NiKeyBasedInterpolator*>(self); }
 SF_EXPORT RE::NiLight* SF_NiRefObjectCast_NiLight(RE::NiRefObject* self) { return skyrim_cast<RE::NiLight*>(self); }
+SF_EXPORT RE::NiLightDimmerController* SF_NiRefObjectCast_NiLightDimmerController(RE::NiRefObject* self) { return skyrim_cast<RE::NiLightDimmerController*>(self); }
 SF_EXPORT RE::NiMeshParticleSystem* SF_NiRefObjectCast_NiMeshParticleSystem(RE::NiRefObject* self) { return skyrim_cast<RE::NiMeshParticleSystem*>(self); }
 SF_EXPORT RE::NiMultiTargetTransformController* SF_NiRefObjectCast_NiMultiTargetTransformController(RE::NiRefObject* self) { return skyrim_cast<RE::NiMultiTargetTransformController*>(self); }
 SF_EXPORT RE::NiNode* SF_NiRefObjectCast_NiNode(RE::NiRefObject* self) { return skyrim_cast<RE::NiNode*>(self); }
@@ -26494,6 +26714,7 @@ SF_EXPORT RE::NiParticlesData* SF_NiRefObjectCast_NiParticlesData(RE::NiRefObjec
 SF_EXPORT RE::NiPointLight* SF_NiRefObjectCast_NiPointLight(RE::NiRefObject* self) { return skyrim_cast<RE::NiPointLight*>(self); }
 SF_EXPORT RE::NiProperty* SF_NiRefObjectCast_NiProperty(RE::NiRefObject* self) { return skyrim_cast<RE::NiProperty*>(self); }
 SF_EXPORT RE::NiShadeProperty* SF_NiRefObjectCast_NiShadeProperty(RE::NiRefObject* self) { return skyrim_cast<RE::NiShadeProperty*>(self); }
+SF_EXPORT RE::NiSingleInterpController* SF_NiRefObjectCast_NiSingleInterpController(RE::NiRefObject* self) { return skyrim_cast<RE::NiSingleInterpController*>(self); }
 SF_EXPORT RE::NiSkinData* SF_NiRefObjectCast_NiSkinData(RE::NiRefObject* self) { return skyrim_cast<RE::NiSkinData*>(self); }
 SF_EXPORT RE::NiSkinInstance* SF_NiRefObjectCast_NiSkinInstance(RE::NiRefObject* self) { return skyrim_cast<RE::NiSkinInstance*>(self); }
 SF_EXPORT RE::NiSkinPartition* SF_NiRefObjectCast_NiSkinPartition(RE::NiRefObject* self) { return skyrim_cast<RE::NiSkinPartition*>(self); }

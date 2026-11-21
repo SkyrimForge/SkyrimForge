@@ -12,6 +12,12 @@ public static class NiFloatDataBindings
         public byte KeySize { get => NativeBindings.SF_NiFloatData_KeySize_Get(self.Address); set => NativeBindings.SF_NiFloatData_KeySize_Set(self.Address, value); }
         public ReadableGameList<NiFloatKey> Keys => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_NiFloatData_Keys(address, ref first, capacity), NiFloatKey.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_NiFloatData_Keys)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_NiFloatData_Keys(address, ref first, capacity), NiFloatKey.OrNull) };
         public uint NumKeys => NativeBindings.SF_NiFloatData_NumKeys_Get(self.Address);
+        public void ReplaceAnim(NiFloatKey keys, uint numKeys, NiAnimationKey.KeyType type) => NativeBindings.SF_NiFloatData_ReplaceAnim(self.Address, keys.Address, numKeys, type);
         public NiAnimationKey.KeyType Type { get => NativeBindings.SF_NiFloatData_Type_Get(self.Address); set => NativeBindings.SF_NiFloatData_Type_Set(self.Address, value); }
+    }
+
+    extension(NiFloatData)
+    {
+        public static NiFloatData? Create() => NiFloatData.OrNull(NativeBindings.SF_NiFloatData_Create());
     }
 }

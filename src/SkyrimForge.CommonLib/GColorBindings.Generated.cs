@@ -12,6 +12,11 @@ public static class GColorBindings
         public GColor.ColorData GetColorData() => GColor.ColorData.FromAddress(NativeBindings.SF_GColor_ColorData_Get(self.Address));
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GColor_Delete(self.Address);
+        public byte GetAlpha() => NativeBindings.SF_GColor_GetAlpha(self.Address);
+        public byte GetBlue() => NativeBindings.SF_GColor_GetBlue(self.Address);
+        public byte GetGreen() => NativeBindings.SF_GColor_GetGreen(self.Address);
+        public void GetRGBAFloat(out float red, out float green, out float blue, out float alpha) => NativeBindings.SF_GColor_GetRGBAFloat(self.Address, out red, out green, out blue, out alpha);
+        public byte GetRed() => NativeBindings.SF_GColor_GetRed(self.Address);
     }
 
     extension(GColor)

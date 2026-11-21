@@ -20,6 +20,7 @@ public static class ImageSpaceTextureBindings
 
     extension(ImageSpaceTexture)
     {
+        public static ImageSpaceTexture? GetCharacterLightTexture() => ImageSpaceTexture.OrNull(NativeBindings.SF_ImageSpaceTexture_GetCharacterLightTexture());
         /// <summary>Allocates RE::ImageSpaceTexture on the game's heap.</summary>
         /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static ImageSpaceTexture New() => ImageSpaceTexture.FromAddress(NativeBindings.SF_ImageSpaceTexture_New());

@@ -16,6 +16,7 @@ public static class BSEffectShaderMaterialBindings
         public float FalloffStartOpacity { get => NativeBindings.SF_BSEffectShaderMaterial_FalloffStartOpacity_Get(self.Address); set => NativeBindings.SF_BSEffectShaderMaterial_FalloffStartOpacity_Set(self.Address, value); }
         public float FalloffStopAngle { get => NativeBindings.SF_BSEffectShaderMaterial_FalloffStopAngle_Get(self.Address); set => NativeBindings.SF_BSEffectShaderMaterial_FalloffStopAngle_Set(self.Address, value); }
         public float FalloffStopOpacity { get => NativeBindings.SF_BSEffectShaderMaterial_FalloffStopOpacity_Get(self.Address); set => NativeBindings.SF_BSEffectShaderMaterial_FalloffStopOpacity_Set(self.Address, value); }
+        public BSEffectShaderMaterial.VR_RUNTIME_DATA? GetVRRuntimeData() => BSEffectShaderMaterial.VR_RUNTIME_DATA.OrNull(NativeBindings.SF_BSEffectShaderMaterial_GetVRRuntimeData(self.Address));
         public NiSourceTexture? GreyscaleTexture => NiSourceTexture.OrNull(NativeBindings.SF_BSEffectShaderMaterial_GreyscaleTexture_Get(self.Address));
         public string GreyscaleTexturePath { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSEffectShaderMaterial_GreyscaleTexturePath_Get(self.Address)); set => NativeBindings.SF_BSEffectShaderMaterial_GreyscaleTexturePath_Set(self.Address, value); }
         public float SoftFalloffDepth { get => NativeBindings.SF_BSEffectShaderMaterial_SoftFalloffDepth_Get(self.Address); set => NativeBindings.SF_BSEffectShaderMaterial_SoftFalloffDepth_Set(self.Address, value); }

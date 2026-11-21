@@ -65,7 +65,7 @@ internal static class GameEventSubscriptions
         events.OnPackage.Subscribe(a => report("Package", ""));
         events.OnPapyrusLog.Subscribe(a => report("PapyrusLog", $"errorMessage={Describe(a.ErrorMessage)}, severity={Describe(a.Severity)}"));
         events.OnPapyrusStats.Subscribe(a => report("PapyrusStats", $"runningStacksCount={Describe(a.RunningStacksCount)}, suspendedStacksCount={Describe(a.SuspendedStacksCount)}, functionMessageCount={Describe(a.FunctionMessageCount)}, detachedObjectCount={Describe(a.DetachedObjectCount)}"));
-        events.OnPerkEntryRun.Subscribe(a => report("PerkEntryRun", ""));
+        events.OnPerkEntryRun.Subscribe(a => report("PerkEntryRun", $"targetReference={Describe(a.TargetReference)}, perkOwnerReference={Describe(a.PerkOwnerReference)}, perkFormID={Describe(a.PerkFormID)}, perkEntryID={Describe(a.PerkEntryID)}"));
         events.OnPlayerBowShot.Subscribe(a => report("PlayerBowShot", $"weapon={Describe(a.Weapon)}, ammo={Describe(a.Ammo)}, shotPower={Describe(a.ShotPower)}, isSunGazing={Describe(a.IsSunGazing)}"));
         events.OnPositionPlayer.Subscribe(a => report("PositionPlayer", $"type={Describe(a.Type)}"));
         events.OnQuestInit.Subscribe(a => report("QuestInit", $"formID={Describe(a.FormID)}"));

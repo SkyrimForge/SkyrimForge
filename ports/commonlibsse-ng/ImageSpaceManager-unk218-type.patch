@@ -1,0 +1,22 @@
+diff --git a/include/RE/I/ImageSpaceManager.h b/include/RE/I/ImageSpaceManager.h
+index b13a1338..2cfc79d0 100644
+--- a/include/RE/I/ImageSpaceManager.h
++++ b/include/RE/I/ImageSpaceManager.h
+@@ -449,7 +449,7 @@ namespace RE
+ 	ShaderHelper*                       BSImagespaceShaderISUnderwaterMask;              /* 208, VR 230 */                                                                                       \
+ 	bool                                usesLDR;                                         /* 210, VR 238 */                                                                                       \
+ 	bool                                unk211;                                          /* 211, VR 239 */                                                                                       \
+-	NiPointer<NiAVObject>               underwaterSplitterGeom;                          /* 218, VR 240 */
++	std::uint64_t                       unk218;                                          /* 218, VR 240 */
+             RUNTIME_DATA_CONTENT
+ 		};
+ 		static_assert(sizeof(RUNTIME_DATA) == 0x1C8);
+@@ -501,7 +501,7 @@ namespace RE
+ 	ShaderHelper*                       BSImagespaceShaderISUnderwaterMask;              /* 208, VR 230 */                                                                                       \
+ 	bool                                usesLDR;                                         /* 210, VR 238 */                                                                                       \
+ 	bool                                unk211;                                          /* 211, VR 239 */                                                                                       \
+-	NiPointer<NiAVObject>               underwaterSplitterGeom;                          /* 218, VR 240 */
++	std::uint64_t                       unk218;                                          /* 218, VR 240 */
+             VR_RUNTIME_DATA_CONTENT
+ 		};
+ 		static_assert(sizeof(VR_RUNTIME_DATA) == 0x1F0);

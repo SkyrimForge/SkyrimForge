@@ -9,7 +9,7 @@ public static class ProjectileBindings
 {
     extension<T>(T self) where T : IProjectile
     {
-        public void AddImpact<TObjectReference, ThkpCollidable>(TObjectReference @ref, NiPoint3 targetLoc, NiPoint3 velocity, ThkpCollidable collidable, int arg6, uint arg7) where TObjectReference : IObjectReference where ThkpCollidable : IhkpCollidable => NativeBindings.SF_Projectile_AddImpact(self.Address, @ref.Address, targetLoc, velocity, collidable.Address, arg6, arg7);
+        public Projectile.ImpactData? AddImpact<TObjectReference, ThkpCollidable>(TObjectReference @ref, NiPoint3 targetLoc, NiPoint3 velocity, ThkpCollidable collidable, int arg6, uint arg7) where TObjectReference : IObjectReference where ThkpCollidable : IhkpCollidable => Projectile.ImpactData.OrNull(NativeBindings.SF_Projectile_AddImpact(self.Address, @ref.Address, targetLoc, velocity, collidable.Address, arg6, arg7));
         public void CleanUpPointersOnDisable() => NativeBindings.SF_Projectile_CleanUpPointersOnDisable(self.Address);
         public uint GetCollisionGroup() => NativeBindings.SF_Projectile_GetCollisionGroup(self.Address);
         public bhkShape? GetCollisionShape() => bhkShape.OrNull(NativeBindings.SF_Projectile_GetCollisionShape(self.Address));

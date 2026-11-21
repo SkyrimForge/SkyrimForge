@@ -9,10 +9,20 @@ public static class GMatrix2DBindings
 {
     extension(GMatrix2D self)
     {
+        public GMatrix2D? Append(GMatrix2D matrix) => GMatrix2D.OrNull(NativeBindings.SF_GMatrix2D_Append(self.Address, matrix.Address));
         public ReadableGameList<float> Data => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_GMatrix2D_Data(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_GMatrix2D_Data)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref float first, int capacity) => NativeBindings.SF_GMatrix2D_Data(address, ref first, capacity), entry => (float?)entry) };
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GMatrix2D_Delete(self.Address);
+        public float GetDeterminant() => NativeBindings.SF_GMatrix2D_GetDeterminant(self.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public GMatrix2D GetInverse() => GMatrix2D.FromAddress(NativeBindings.SF_GMatrix2D_GetInverse(self.Address));
+        public float GetMaxScale() => NativeBindings.SF_GMatrix2D_GetMaxScale(self.Address);
+        public double GetRotation() => NativeBindings.SF_GMatrix2D_GetRotation(self.Address);
+        public double GetXScale() => NativeBindings.SF_GMatrix2D_GetXScale(self.Address);
+        public double GetYScale() => NativeBindings.SF_GMatrix2D_GetYScale(self.Address);
+        public GMatrix2D? Prepend(GMatrix2D matrix) => GMatrix2D.OrNull(NativeBindings.SF_GMatrix2D_Prepend(self.Address, matrix.Address));
         public void SetIdentity() => NativeBindings.SF_GMatrix2D_SetIdentity(self.Address);
+        public void SetInverse(GMatrix2D matrix) => NativeBindings.SF_GMatrix2D_SetInverse(self.Address, matrix.Address);
         public void SetMatrix(GMatrix2D matrix) => NativeBindings.SF_GMatrix2D_SetMatrix(self.Address, matrix.Address);
         public void SetMatrix(float v0, float v1, float v2, float v3, float v4, float v5) => NativeBindings.SF_GMatrix2D_SetMatrix_2(self.Address, v0, v1, v2, v3, v4, v5);
     }
@@ -22,5 +32,11 @@ public static class GMatrix2DBindings
         /// <summary>Allocates RE::GMatrix2D on the game's heap.</summary>
         /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static GMatrix2D New() => GMatrix2D.FromAddress(NativeBindings.SF_GMatrix2D_New());
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public static GMatrix2D Rotation(float radians) => GMatrix2D.FromAddress(NativeBindings.SF_GMatrix2D_Rotation(radians));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public static GMatrix2D Scaling(float scale) => GMatrix2D.FromAddress(NativeBindings.SF_GMatrix2D_Scaling(scale));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public static GMatrix2D Translation(float dx, float dy) => GMatrix2D.FromAddress(NativeBindings.SF_GMatrix2D_Translation(dx, dy));
     }
 }

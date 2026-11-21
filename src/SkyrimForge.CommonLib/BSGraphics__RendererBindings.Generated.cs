@@ -11,6 +11,7 @@ public static class BSGraphics__RendererBindings
     {
         public void ApplyState(bool arg2) => NativeBindings.SF_BSGraphics__Renderer_ApplyState(self.Address, arg2);
         public NiTexture.RendererData? CreateRenderTexture(uint width, uint height) => NiTexture.RendererData.OrNull(NativeBindings.SF_BSGraphics__Renderer_CreateRenderTexture(self.Address, width, height));
+        public void DrawIndexedInstancedTriangles(BSGraphics.TriShape buffers, uint startIndex, int triangleCount, int instanceCount, BSGraphics.VertexDesc vertexDesc, BSGraphics.VertexBuffer secondaryStream) => NativeBindings.SF_BSGraphics__Renderer_DrawIndexedInstancedTriangles(self.Address, buffers.Address, startIndex, triangleCount, instanceCount, vertexDesc.Address, secondaryStream.Address);
         public BSGraphics.DepthStencilRuntimeData? GetDepthStencilData() => BSGraphics.DepthStencilRuntimeData.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetDepthStencilData(self.Address));
         public W32.CRITICAL_SECTION? GetLock() => W32.CRITICAL_SECTION.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetLock(self.Address));
         public BSGraphics.RendererData2? GetRendererData() => BSGraphics.RendererData2.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetRendererData(self.Address));
@@ -19,14 +20,13 @@ public static class BSGraphics__RendererBindings
         public void Lock() => NativeBindings.SF_BSGraphics__Renderer_Lock(self.Address);
         public void RequestWindowResize(uint width, uint height) => NativeBindings.SF_BSGraphics__Renderer_RequestWindowResize(self.Address, width, height);
         public void ResetWindow(uint windowID) => NativeBindings.SF_BSGraphics__Renderer_ResetWindow(self.Address, windowID);
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void ResizeWindow(uint windowID, uint width, uint height, bool fullscreen, bool borderless) => NativeBindings.SF_BSGraphics__Renderer_ResizeWindow(self.Address, windowID, width, height, fullscreen, borderless);
         public void SaveRenderTargetToFile(RENDER_TARGETS.RENDER_TARGET renderTarget, string filePath, BSGraphics.TextureFileFormat textureFileFormat) => NativeBindings.SF_BSGraphics__Renderer_SaveRenderTargetToFile(self.Address, renderTarget, filePath ?? throw new System.ArgumentNullException(nameof(filePath)), textureFileFormat);
         public void SetRenderTarget(uint renderTargetSlot, RENDER_TARGETS.RENDER_TARGET renderTarget, BSGraphics.SetRenderTargetMode mode, bool updateViewport) => NativeBindings.SF_BSGraphics__Renderer_SetRenderTarget(self.Address, renderTargetSlot, renderTarget, mode, updateViewport);
         public void SetWindowActiveState(bool show) => NativeBindings.SF_BSGraphics__Renderer_SetWindowActiveState(self.Address, show);
         public void SetWindowPosition(uint windowID, int x, int y) => NativeBindings.SF_BSGraphics__Renderer_SetWindowPosition(self.Address, windowID, x, y);
         public void Unlock() => NativeBindings.SF_BSGraphics__Renderer_Unlock(self.Address);
+        public void UpdateCameraData(uint flags) => NativeBindings.SF_BSGraphics__Renderer_UpdateCameraData(self.Address, flags);
         public void UpdateViewPort(uint unk1, uint unk2, bool unk3) => NativeBindings.SF_BSGraphics__Renderer_UpdateViewPort(self.Address, unk1, unk2, unk3);
         public void WindowSizeChanged(uint windowID) => NativeBindings.SF_BSGraphics__Renderer_WindowSizeChanged(self.Address, windowID);
     }
@@ -41,9 +41,14 @@ public static class BSGraphics__RendererBindings
         public static BSGraphics.RendererWindow? GetCurrentRenderWindow() => BSGraphics.RendererWindow.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetCurrentRenderWindow());
         public static W32.ID3D11Device? GetDevice() => W32.ID3D11Device.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetDevice());
         public static bool GetDrawStereo() => NativeBindings.SF_BSGraphics__Renderer_GetDrawStereo();
+        public static W32.ID3D11Buffer? GetPerFrameBuffer() => W32.ID3D11Buffer.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetPerFrameBuffer());
         public static BSGraphics.RendererData? GetRendererDataSingleton() => BSGraphics.RendererData.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetRendererDataSingleton());
         /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
         public static BSGraphics.ScreenSize GetScreenSize() => BSGraphics.ScreenSize.FromAddress(NativeBindings.SF_BSGraphics__Renderer_GetScreenSize());
+        public static bool GetVRDepthBufferCullingEnabled() => NativeBindings.SF_BSGraphics__Renderer_GetVRDepthBufferCullingEnabled();
+        public static float GetVRMinOccludeeBoxExtent() => NativeBindings.SF_BSGraphics__Renderer_GetVRMinOccludeeBoxExtent();
+        public static W32.ID3D11Buffer? GetVRRenderDataBuffer() => W32.ID3D11Buffer.OrNull(NativeBindings.SF_BSGraphics__Renderer_GetVRRenderDataBuffer());
+        public static bool GetVolumetricLightingEnabled() => NativeBindings.SF_BSGraphics__Renderer_GetVolumetricLightingEnabled();
         public static void PreparePSConstantGroup(BSGraphics.ConstantGroupLevel level) => NativeBindings.SF_BSGraphics__Renderer_PreparePSConstantGroup(level);
         public static void PrepareVSConstantGroup(BSGraphics.ConstantGroupLevel level) => NativeBindings.SF_BSGraphics__Renderer_PrepareVSConstantGroup(level);
         public static void StartAccumulating<TNiCamera>(TNiCamera camera, BSShaderAccumulator accumulator, uint renderFlags) where TNiCamera : INiCamera => NativeBindings.SF_BSGraphics__Renderer_StartAccumulating(camera.Address, accumulator.Address, renderFlags);

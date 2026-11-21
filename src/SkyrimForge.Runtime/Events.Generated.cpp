@@ -988,7 +988,7 @@ namespace
         static StatsEventSink* GetSingleton() { static StatsEventSink singleton; return &singleton; }
     };
 
-    using PerkEntryRunHandler = void (*)();
+    using PerkEntryRunHandler = void (*)(void* targetRef, void* perkOwnerRef, unsigned int perkFormID, unsigned short perkEntryID);
     PerkEntryRunHandler g_PerkEntryRunHandler = nullptr;
 
     class TESPerkEntryRunEventSink : public RE::BSTEventSink<RE::TESPerkEntryRunEvent>
@@ -998,7 +998,7 @@ namespace
         {
             if (g_PerkEntryRunHandler != nullptr && a_event != nullptr)
             {
-                g_PerkEntryRunHandler();
+                g_PerkEntryRunHandler(a_event->targetRef.get(), a_event->perkOwnerRef.get(), a_event->perkFormID, a_event->perkEntryID);
             }
             return RE::BSEventNotifyControl::kContinue;
         }

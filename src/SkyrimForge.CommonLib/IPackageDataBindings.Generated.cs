@@ -11,7 +11,7 @@ public static class IPackageDataBindings
     {
         public void Assign(IPackageData other) => NativeBindings.SF_IPackageData_Assign(self.Address, other.Address);
         public string GetTypeName() => BindingUtility.CopyNonNullString(NativeBindings.SF_IPackageData_GetTypeName(self.Address));
-        public void InitPackage() => NativeBindings.SF_IPackageData_InitPackage(self.Address);
+        public void InitPackage<TForm>(TForm form) where TForm : IForm => NativeBindings.SF_IPackageData_InitPackage(self.Address, form.Address);
         public bool IsNotEqual(IPackageData other) => NativeBindings.SF_IPackageData_IsNotEqual(self.Address, other.Address);
         public void LoadBuffer(BGSLoadFormBuffer buf) => NativeBindings.SF_IPackageData_LoadBuffer(self.Address, buf.Address);
         public void LoadPackage(TESFile mod) => NativeBindings.SF_IPackageData_LoadPackage(self.Address, mod.Address);

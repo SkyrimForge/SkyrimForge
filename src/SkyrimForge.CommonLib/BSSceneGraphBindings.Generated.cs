@@ -14,4 +14,9 @@ public static class BSSceneGraphBindings
         public BSSceneGraph.BS_SCENE_GRAPH_RUNTIME_DATA RuntimeData => BSSceneGraph.BS_SCENE_GRAPH_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSSceneGraph_GetRuntimeData(self.Address));
         public void SetViewDistanceBasedOnFrameRate(float frameRate) => NativeBindings.SF_BSSceneGraph_SetViewDistanceBasedOnFrameRate(self.Address, frameRate);
     }
+
+    extension(BSSceneGraph)
+    {
+        public static BSSceneGraph? GetWorldSceneGraph() => BSSceneGraph.OrNull(NativeBindings.SF_BSSceneGraph_GetWorldSceneGraph());
+    }
 }

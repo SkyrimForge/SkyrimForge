@@ -9,7 +9,7 @@ public static class BSScript__IFunctionBindings
 {
     extension<T>(T self) where T : BSScript.IFunction_
     {
-        public BSScript.IFunction.CallResult Call<TErrorLogger>(BSScript.Stack? stack, TErrorLogger logger, BSScript.Internal.VirtualMachine vm, bool arg4) where TErrorLogger : BSScript.IErrorLogger => NativeBindings.SF_BSScript__IFunction_Call(self.Address, stack?.Address ?? 0, logger.Address, vm.Address, arg4);
+        public BSScript.IFunction.CallResult Call<TErrorLogger>(BSScript.Stack? stack, TErrorLogger logger, BSScript.Internal.VirtualMachine vm, bool callingFromTasklets) where TErrorLogger : BSScript.IErrorLogger => NativeBindings.SF_BSScript__IFunction_Call(self.Address, stack?.Address ?? 0, logger.Address, vm.Address, callingFromTasklets);
         public bool CanBeCalledFromTasklets() => NativeBindings.SF_BSScript__IFunction_CanBeCalledFromTasklets(self.Address);
         public string GetDocString() => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__IFunction_GetDocString(self.Address));
         public BSScript.IFunction.FunctionType GetFunctionType() => NativeBindings.SF_BSScript__IFunction_GetFunctionType(self.Address);

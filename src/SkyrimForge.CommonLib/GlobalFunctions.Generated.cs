@@ -22,8 +22,11 @@ public static class GlobalFunctions
     public static string GetQuadrantName(float x, float y) => BindingUtility.CopyNonNullString(NativeBindings.SF_GetQuadrantName(x, y));
     public static float GetSecondsSinceLastFrame() => NativeBindings.SF_GetSecondsSinceLastFrame();
     public static TLSData? GetStaticTLSData() => TLSData.OrNull(NativeBindings.SF_GetStaticTLSData());
+    public static VolumetricLightingDescriptor? GetVolumetricLightingDescriptor() => VolumetricLightingDescriptor.OrNull(NativeBindings.SF_GetVolumetricLightingDescriptor());
     public static string? MaterialIDToString(MATERIAL_ID materialID) => BindingUtility.CopyString(NativeBindings.SF_MaterialIDToString(materialID, out int length), length);
     public static void PlaySound(string editorID) => NativeBindings.SF_PlaySound(editorID ?? throw new System.ArgumentNullException(nameof(editorID)));
+    public static void QueueNiRefObjectForDeferredRelease(NiRefObject? @object) => NativeBindings.SF_QueueNiRefObjectForDeferredRelease(@object?.Address ?? 0);
+    public static void SetVolumetricLightingQuality(VolumetricLightingDescriptor descriptor, uint quality) => NativeBindings.SF_SetVolumetricLightingQuality(descriptor.Address, quality);
     public static void ShakeCamera(float strength, NiPoint3 position, float duration) => NativeBindings.SF_ShakeCamera(strength, position, duration);
     public static FormType StringToFormType(string formType) => NativeBindings.SF_StringToFormType(formType ?? throw new System.ArgumentNullException(nameof(formType)));
 
@@ -38,6 +41,12 @@ public static class GlobalFunctions
     public static class ActiveEffectFactory
     {
         public static void ReportAddTargetFailure(SkyrimForge.Game.ActiveEffectFactory.CheckTargetArgs args) => NativeBindings.SF_ActiveEffectFactory_ReportAddTargetFailure(args.Address);
+    }
+
+    /// <summary>The free functions CommonLib declares in RE::BSGraphics.</summary>
+    public static class BSGraphics
+    {
+        public static void SetDirtyStates(bool isCompute) => NativeBindings.SF_BSGraphics_SetDirtyStates(isCompute);
     }
 
     /// <summary>The free functions CommonLib declares in RE::BSModelDB.</summary>

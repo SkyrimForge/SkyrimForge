@@ -9,6 +9,7 @@ public static class BSSubIndexTriShapeBindings
 {
     extension(BSSubIndexTriShape self)
     {
+        public uint GetNumSegments() => NativeBindings.SF_BSSubIndexTriShape_GetNumSegments(self.Address);
         public BSSubIndexTriShape.SUB_INDEX_TRISHAPE_RUNTIME_DATA SubIndexedTrishapeRuntimeData => BSSubIndexTriShape.SUB_INDEX_TRISHAPE_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSSubIndexTriShape_GetSubIndexedTrishapeRuntimeData(self.Address));
     }
 }

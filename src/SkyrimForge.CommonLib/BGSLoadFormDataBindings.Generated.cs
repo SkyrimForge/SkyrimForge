@@ -13,9 +13,11 @@ public static class BGSLoadFormDataBindings
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSLoadFormData_Delete(self.Address);
         public BGSLoadFormData.Flags GetFlags() => (BGSLoadFormData.Flags)NativeBindings.SF_BGSLoadFormData_Flags_Get(self.Address);
-        public void SetFlags(BGSLoadFormData.Flags value) => NativeBindings.SF_BGSLoadFormData_Flags_Set(self.Address, (uint)value);
+        public void SetFlags(BGSLoadFormData.Flags value) => NativeBindings.SF_BGSLoadFormData_Flags_Set(self.Address, (ushort)value);
         public Form? Form { get => Form.OrNull(NativeBindings.SF_BGSLoadFormData_Form_Get(self.Address)); set => NativeBindings.SF_BGSLoadFormData_Form_Set(self.Address, value?.Address ?? 0); }
         public uint FormID { get => NativeBindings.SF_BGSLoadFormData_FormID_Get(self.Address); set => NativeBindings.SF_BGSLoadFormData_FormID_Set(self.Address, value); }
+        public Form? GetForm() => Form.OrNull(NativeBindings.SF_BGSLoadFormData_GetForm(self.Address));
+        public ObjectReference? GetReference() => ObjectReference.OrNull(NativeBindings.SF_BGSLoadFormData_GetReference(self.Address));
         public uint OldChangeFlags { get => NativeBindings.SF_BGSLoadFormData_OldChangeFlags_Get(self.Address); set => NativeBindings.SF_BGSLoadFormData_OldChangeFlags_Set(self.Address, value); }
         public uint Size { get => NativeBindings.SF_BGSLoadFormData_Size_Get(self.Address); set => NativeBindings.SF_BGSLoadFormData_Size_Set(self.Address, value); }
         public uint UncompressedSize { get => NativeBindings.SF_BGSLoadFormData_UncompressedSize_Get(self.Address); set => NativeBindings.SF_BGSLoadFormData_UncompressedSize_Set(self.Address, value); }

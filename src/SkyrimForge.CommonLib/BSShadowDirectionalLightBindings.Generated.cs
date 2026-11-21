@@ -9,6 +9,10 @@ public static class BSShadowDirectionalLightBindings
 {
     extension(BSShadowDirectionalLight self)
     {
+        public void ClearShadowAccumulators() => NativeBindings.SF_BSShadowDirectionalLight_ClearShadowAccumulators(self.Address);
+        public void SetupFocusShadowAccumulators() => NativeBindings.SF_BSShadowDirectionalLight_SetupFocusShadowAccumulators(self.Address);
+        public void SetupFocusShadowMaps<TNiCamera>(TNiCamera camera) where TNiCamera : INiCamera => NativeBindings.SF_BSShadowDirectionalLight_SetupFocusShadowMaps(self.Address, camera.Address);
         public BSShadowDirectionalLight.RUNTIME_DATA ShadowDirectionalLightRuntimeData => BSShadowDirectionalLight.RUNTIME_DATA.FromAddress(NativeBindings.SF_BSShadowDirectionalLight_GetShadowDirectionalLightRuntimeData(self.Address));
+        public void StepShadowAccumulators() => NativeBindings.SF_BSShadowDirectionalLight_StepShadowAccumulators(self.Address);
     }
 }

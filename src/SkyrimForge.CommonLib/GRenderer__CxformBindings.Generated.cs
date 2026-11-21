@@ -9,11 +9,15 @@ public static class GRenderer__CxformBindings
 {
     extension(GRenderer.Cxform self)
     {
+        public void Concatenate(GRenderer.Cxform rhs) => NativeBindings.SF_GRenderer__Cxform_Concatenate(self.Address, rhs.Address);
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_GRenderer__Cxform_Delete(self.Address);
         public bool IsIdentity() => NativeBindings.SF_GRenderer__Cxform_IsIdentity(self.Address);
         public ReadableGameList<float> Matrix => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_GRenderer__Cxform_Matrix(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_GRenderer__Cxform_Matrix)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref float first, int capacity) => NativeBindings.SF_GRenderer__Cxform_Matrix(address, ref first, capacity), entry => (float?)entry) };
         public void SetIdentity() => NativeBindings.SF_GRenderer__Cxform_SetIdentity(self.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public GColor Transform(GColor color) => GColor.FromAddress(NativeBindings.SF_GRenderer__Cxform_Transform(self.Address, color.Address));
+        public float TransformChannel(float value, ulong channel, float max = 255f) => NativeBindings.SF_GRenderer__Cxform_TransformChannel(self.Address, value, channel, max);
     }
 
     extension(GRenderer.Cxform)

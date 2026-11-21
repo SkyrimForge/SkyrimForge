@@ -18,6 +18,7 @@ public static class RaceSexMenu__RUNTIME_DATABindings
         public RaceSexCamera Camera => RaceSexCamera.FromAddress(NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_Camera_Get(self.Address));
         public IReadOnlyList<HeadPart> GetHeadParts(int index) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_HeadParts(self.Address, index, ref first, capacity), HeadPart.OrNull);
         public IReadOnlyList<RaceComponent> GetSliderData(int index) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_SliderData(self.Address, index, ref first, capacity), RaceComponent.OrNull);
+        public uint RaceIndex { get => NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_RaceIndex_Get(self.Address); set => NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_RaceIndex_Set(self.Address, value); }
         public SEXES.SEX Sex { get => (SEXES.SEX)NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_Sex_Get(self.Address); set => NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_Sex_Set(self.Address, (uint)value); }
     }
 }

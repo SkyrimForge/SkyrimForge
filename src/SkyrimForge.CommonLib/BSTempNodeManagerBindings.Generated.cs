@@ -9,8 +9,6 @@ public static class BSTempNodeManagerBindings
 {
     extension(BSTempNodeManager self)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void UpdateTempNodeTimers(float elapsedTime) => NativeBindings.SF_BSTempNodeManager_UpdateTempNodeTimers(self.Address, elapsedTime);
     }
 }

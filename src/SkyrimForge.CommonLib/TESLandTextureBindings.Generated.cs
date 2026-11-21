@@ -16,4 +16,9 @@ public static class TESLandTextureBindings
         public AddOnlyGameList<TESGrass> TextureGrassList => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESLandTexture_TextureGrassList(address, ref first, capacity), TESGrass.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESLandTexture_TextureGrassList), static (address, value) => NativeBindings.SF_TESLandTexture_TextureGrassList_PushBack(address, value.Address)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESLandTexture_TextureGrassList(address, ref first, capacity), TESGrass.OrNull) };
         public TextureSet? TextureSet { get => TextureSet.OrNull(NativeBindings.SF_TESLandTexture_TextureSet_Get(self.Address)); set => NativeBindings.SF_TESLandTexture_TextureSet_Set(self.Address, value?.Address ?? 0); }
     }
+
+    extension(TESLandTexture)
+    {
+        public static TESLandTexture? GetDefaultLandTexture() => TESLandTexture.OrNull(NativeBindings.SF_TESLandTexture_GetDefaultLandTexture());
+    }
 }

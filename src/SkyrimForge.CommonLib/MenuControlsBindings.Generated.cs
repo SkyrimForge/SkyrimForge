@@ -22,8 +22,6 @@ public static class MenuControlsBindings
         public bool QueueScreenshot() => NativeBindings.SF_MenuControls_QueueScreenshot(self.Address);
         public QuickSaveLoadHandler? QuickSaveLoadHandler { get => QuickSaveLoadHandler.OrNull(NativeBindings.SF_MenuControls_QuickSaveLoadHandler_Get(self.Address)); set => NativeBindings.SF_MenuControls_QuickSaveLoadHandler_Set(self.Address, value?.Address ?? 0); }
         public ReadableGameList<MenuControls.QueuedReg> RegBuffer => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_MenuControls_RegBuffer(address, ref first, capacity), MenuControls.QueuedReg.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_MenuControls_RegBuffer)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_MenuControls_RegBuffer(address, ref first, capacity), MenuControls.QueuedReg.OrNull) };
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void RegisterHandler<TMenuEventHandler>(TMenuEventHandler handler) where TMenuEventHandler : IMenuEventHandler => NativeBindings.SF_MenuControls_RegisterHandler(self.Address, handler.Address);
         public void RemoveHandler<TMenuEventHandler>(TMenuEventHandler handler) where TMenuEventHandler : IMenuEventHandler => NativeBindings.SF_MenuControls_RemoveHandler(self.Address, handler.Address);
         public MenuControls.RUNTIME_DATA RuntimeData => MenuControls.RUNTIME_DATA.FromAddress(NativeBindings.SF_MenuControls_GetRuntimeData(self.Address));

@@ -11,6 +11,7 @@ public static class RaceComponentBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_RaceComponent_Delete(self.Address);
+        public byte Modified { get => NativeBindings.SF_RaceComponent_Modified_Get(self.Address); set => NativeBindings.SF_RaceComponent_Modified_Set(self.Address, value); }
         public Race? Race { get => Race.OrNull(NativeBindings.SF_RaceComponent_Race_Get(self.Address)); set => NativeBindings.SF_RaceComponent_Race_Set(self.Address, value?.Address ?? 0); }
         public GameList<RaceMenuSlider> Sliders => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_RaceComponent_Sliders(address, ref first, capacity), RaceMenuSlider.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_RaceComponent_Sliders), static (address, value) => NativeBindings.SF_RaceComponent_Sliders_PushBack(address, value.Address), static address => NativeBindings.SF_RaceComponent_Sliders_Clear(address), static (address, index) => NativeBindings.SF_RaceComponent_Sliders_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_RaceComponent_Sliders(address, ref first, capacity), RaceMenuSlider.OrNull) };
     }

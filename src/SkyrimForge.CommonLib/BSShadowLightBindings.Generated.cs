@@ -28,4 +28,9 @@ public static class BSShadowLightBindings
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]
         public BSShadowLight.RUNTIME_DATA_VR VRRuntimeData => BSShadowLight.RUNTIME_DATA_VR.FromAddress(NativeBindings.SF_BSShadowLight_GetVRRuntimeData(self.Address));
     }
+
+    extension(BSShadowLight)
+    {
+        public static bool IsLightAffectingActor<TBSShadowLight, TActor>(TBSShadowLight light, TActor actor, NiPoint3? position) where TBSShadowLight : IBSShadowLight where TActor : IActor => NativeBindings.SF_BSShadowLight_IsLightAffectingActor(light.Address, actor.Address, position.GetValueOrDefault(), position.HasValue);
+    }
 }

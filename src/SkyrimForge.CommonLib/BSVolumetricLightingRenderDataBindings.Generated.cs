@@ -21,8 +21,6 @@ public static class BSVolumetricLightingRenderDataBindings
 
     extension(BSVolumetricLightingRenderData)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static BSVolumetricLightingRenderData? GetCurrentRenderData() => BSVolumetricLightingRenderData.OrNull(NativeBindings.SF_BSVolumetricLightingRenderData_GetCurrentRenderData());
         /// <summary>Allocates RE::BSVolumetricLightingRenderData on the game's heap.</summary>
         /// <include file="Documentation.Generated.xml" path="docs/new/*"/>

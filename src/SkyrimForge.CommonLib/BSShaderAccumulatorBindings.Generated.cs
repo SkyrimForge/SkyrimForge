@@ -23,8 +23,7 @@ public static class BSShaderAccumulatorBindings
     {
         public static BSShaderAccumulator? Create(uint unk) => BSShaderAccumulator.OrNull(NativeBindings.SF_BSShaderAccumulator_Create(unk));
         public static BSShaderAccumulator? GetCurrentAccumulator() => BSShaderAccumulator.OrNull(NativeBindings.SF_BSShaderAccumulator_GetCurrentAccumulator());
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static BSShaderAccumulator? GetMainAccumulator() => BSShaderAccumulator.OrNull(NativeBindings.SF_BSShaderAccumulator_GetMainAccumulator());
         public static void SetCurrentAccumulator(BSShaderAccumulator accumulator) => NativeBindings.SF_BSShaderAccumulator_SetCurrentAccumulator(accumulator.Address);
     }
 }

@@ -13,6 +13,7 @@ public static class ShadowSceneNodeBindings
         public BSLight? AddLight<TNiLight>(TNiLight light, ShadowSceneNode.LIGHT_CREATE_PARAMS @params) where TNiLight : INiLight => BSLight.OrNull(NativeBindings.SF_ShadowSceneNode_AddLight_3(self.Address, light.Address, @params.Address));
         public void AttachObject<TNiAVObject>(TNiAVObject @object) where TNiAVObject : INiAVObject => NativeBindings.SF_ShadowSceneNode_AttachObject(self.Address, @object.Address);
         public BSCompoundFrustum? BuildSharedCompoundFrustum<TBSCullingProcess>(TBSCullingProcess cullingProcess, BSPortal portal) where TBSCullingProcess : IBSCullingProcess => BSCompoundFrustum.OrNull(NativeBindings.SF_ShadowSceneNode_BuildSharedCompoundFrustum(self.Address, cullingProcess.Address, portal.Address));
+        public void EnableLight<TBSLight>(TBSLight light) where TBSLight : IBSLight => NativeBindings.SF_ShadowSceneNode_EnableLight(self.Address, light.Address);
         public bool GetAllowLightRemoveQueues() => NativeBindings.SF_ShadowSceneNode_GetAllowLightRemoveQueues(self.Address);
         public BSLight? GetLight<TNiLight>(TNiLight light) where TNiLight : INiLight => BSLight.OrNull(NativeBindings.SF_ShadowSceneNode_GetLight(self.Address, light.Address));
         public BSLight? GetPointLight<TNiLight>(TNiLight light) where TNiLight : INiLight => BSLight.OrNull(NativeBindings.SF_ShadowSceneNode_GetPointLight(self.Address, light.Address));
@@ -23,5 +24,6 @@ public static class ShadowSceneNodeBindings
         public void RemoveLight(BSLight? light) => NativeBindings.SF_ShadowSceneNode_RemoveLight_2(self.Address, light?.Address ?? 0);
         public ShadowSceneNode.RUNTIME_DATA RuntimeData => ShadowSceneNode.RUNTIME_DATA.FromAddress(NativeBindings.SF_ShadowSceneNode_GetRuntimeData(self.Address));
         public void SetPortalGraph(BSPortalGraph graph) => NativeBindings.SF_ShadowSceneNode_SetPortalGraph(self.Address, graph.Address);
+        public void SetShadowCasterLightArrayEntry<TBSLight>(TBSLight light, uint startIndex, uint count) where TBSLight : IBSLight => NativeBindings.SF_ShadowSceneNode_SetShadowCasterLightArrayEntry(self.Address, light.Address, startIndex, count);
     }
 }

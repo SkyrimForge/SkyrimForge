@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_IAIWorldLocationHandleCast_BGSPackageDataLocationWrapper(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IAIWorldLocationHandleCast_IAITarget(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IAIWorldLocationHandleCast_IPackageDataAIWorldLocationHandle(nint self);
 
     [LibraryImport(library)]
@@ -22,6 +28,8 @@ public static class IAIWorldLocationHandleCasts
 {
     extension(IAIWorldLocationHandle self)
     {
+        public BGSPackageDataLocationWrapper? AsBGSPackageDataLocationWrapper() => BGSPackageDataLocationWrapper.OrNull(NativeBindings.SF_IAIWorldLocationHandleCast_BGSPackageDataLocationWrapper(self.Address));
+        public IAITarget? AsIAITarget() => IAITarget.OrNull(NativeBindings.SF_IAIWorldLocationHandleCast_IAITarget(self.Address));
         public IPackageDataAIWorldLocationHandle? AsIPackageDataAIWorldLocationHandle() => IPackageDataAIWorldLocationHandle.OrNull(NativeBindings.SF_IAIWorldLocationHandleCast_IPackageDataAIWorldLocationHandle(self.Address));
         public PackageLocation? AsPackageLocation() => PackageLocation.OrNull(NativeBindings.SF_IAIWorldLocationHandleCast_PackageLocation(self.Address));
     }
@@ -29,5 +37,22 @@ public static class IAIWorldLocationHandleCasts
     extension<T>(T self) where T : IAIWorldLocationHandle_
     {
         public IAIWorldLocationHandle AsIAIWorldLocationHandle() => IAIWorldLocationHandle.FromAddress(self.Address);
+    }
+
+    extension(IPackageDataAIWorldLocationHandle self)
+    {
+        public BGSPackageDataLocationWrapper? AsBGSPackageDataLocationWrapper() => BGSPackageDataLocationWrapper.OrNull(NativeBindings.SF_IAIWorldLocationHandleCast_BGSPackageDataLocationWrapper(self.Address));
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IPackageDataAIWorldLocationHandle_, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class IPackageDataAIWorldLocationHandleCasts
+{
+    extension<T>(T self) where T : IPackageDataAIWorldLocationHandle_
+    {
+        public IPackageDataAIWorldLocationHandle AsIPackageDataAIWorldLocationHandle() => IPackageDataAIWorldLocationHandle.FromAddress(self.Address);
     }
 }

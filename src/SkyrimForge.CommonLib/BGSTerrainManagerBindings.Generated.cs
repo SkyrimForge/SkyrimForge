@@ -25,8 +25,6 @@ public static class BGSTerrainManagerBindings
         public uint RootLevel { get => NativeBindings.SF_BGSTerrainManager_RootLevel_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_RootLevel_Set(self.Address, value); }
         public BGSTerrainNode? RootNode { get => BGSTerrainNode.OrNull(NativeBindings.SF_BGSTerrainManager_RootNode_Get(self.Address)); set => NativeBindings.SF_BGSTerrainManager_RootNode_Set(self.Address, value?.Address ?? 0); }
         public uint SegmentedBlockLevel { get => NativeBindings.SF_BGSTerrainManager_SegmentedBlockLevel_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_SegmentedBlockLevel_Set(self.Address, value); }
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void SetCullState(BGSTerrainManager.CullState state) => NativeBindings.SF_BGSTerrainManager_SetCullState(self.Address, state.Address);
         public bool StaticDataLoaded { get => NativeBindings.SF_BGSTerrainManager_StaticDataLoaded_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_StaticDataLoaded_Set(self.Address, value); }
         public uint TreeLevel { get => NativeBindings.SF_BGSTerrainManager_TreeLevel_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_TreeLevel_Set(self.Address, value); }

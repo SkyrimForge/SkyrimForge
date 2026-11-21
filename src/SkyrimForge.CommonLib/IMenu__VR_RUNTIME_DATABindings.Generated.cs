@@ -10,5 +10,6 @@ public static class IMenu__VR_RUNTIME_DATABindings
     extension(IMenu.VR_RUNTIME_DATA self)
     {
         public string MenuName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_IMenu__VR_RUNTIME_DATA_MenuName_Get(self.Address)); set => NativeBindings.SF_IMenu__VR_RUNTIME_DATA_MenuName_Set(self.Address, value); }
+        public VRMenuRenderTarget RenderTarget { get => (VRMenuRenderTarget)NativeBindings.SF_IMenu__VR_RUNTIME_DATA_RenderTarget_Get(self.Address); set => NativeBindings.SF_IMenu__VR_RUNTIME_DATA_RenderTarget_Set(self.Address, (int)value); }
     }
 }

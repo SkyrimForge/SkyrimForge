@@ -15,8 +15,6 @@ public static class BSDismemberSkinInstanceBindings
 
     extension(BSDismemberSkinInstance)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public static BSDismemberSkinInstance? Create() => BSDismemberSkinInstance.OrNull(NativeBindings.SF_BSDismemberSkinInstance_Create());
     }
 }

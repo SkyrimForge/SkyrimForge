@@ -508,6 +508,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_NiFloatExtraData(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiFloatInterpController(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiFloatInterpolator(nint self);
 
     [LibraryImport(library)]
@@ -536,6 +539,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiLight(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiLightDimmerController(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiMeshParticleSystem(nint self);
@@ -578,6 +584,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiShadeProperty(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiSingleInterpController(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiSkinData(nint self);
@@ -1270,6 +1279,11 @@ public static class NiRefObjectCasts
         public NiStringsExtraData? AsNiStringsExtraData() => NiStringsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringsExtraData(self.Address));
     }
 
+    extension(NiFloatInterpController self)
+    {
+        public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
+    }
+
     extension(NiFogProperty self)
     {
         public BSFogProperty? AsBSFogProperty() => BSFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSFogProperty(self.Address));
@@ -1297,7 +1311,10 @@ public static class NiRefObjectCasts
     extension(NiInterpController self)
     {
         public BSProceduralLightningController? AsBSProceduralLightningController() => BSProceduralLightningController.OrNull(NativeBindings.SF_NiRefObjectCast_BSProceduralLightningController(self.Address));
+        public NiFloatInterpController? AsNiFloatInterpController() => NiFloatInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpController(self.Address));
+        public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
         public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
+        public NiSingleInterpController? AsNiSingleInterpController() => NiSingleInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiSingleInterpController(self.Address));
     }
 
     extension(NiInterpolator self)
@@ -1439,6 +1456,7 @@ public static class NiRefObjectCasts
         public NiExtraData? AsNiExtraData() => NiExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiExtraData(self.Address));
         public NiFloatData? AsNiFloatData() => NiFloatData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatData(self.Address));
         public NiFloatExtraData? AsNiFloatExtraData() => NiFloatExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatExtraData(self.Address));
+        public NiFloatInterpController? AsNiFloatInterpController() => NiFloatInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpController(self.Address));
         public NiFloatInterpolator? AsNiFloatInterpolator() => NiFloatInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpolator(self.Address));
         public NiFloatsExtraData? AsNiFloatsExtraData() => NiFloatsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatsExtraData(self.Address));
         public NiFogProperty? AsNiFogProperty() => NiFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiFogProperty(self.Address));
@@ -1449,6 +1467,7 @@ public static class NiRefObjectCasts
         public NiInterpolator? AsNiInterpolator() => NiInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpolator(self.Address));
         public NiKeyBasedInterpolator? AsNiKeyBasedInterpolator() => NiKeyBasedInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiKeyBasedInterpolator(self.Address));
         public NiLight? AsNiLight() => NiLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiLight(self.Address));
+        public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
         public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
         public NiNode? AsNiNode() => NiNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiNode(self.Address));
@@ -1462,6 +1481,7 @@ public static class NiRefObjectCasts
         public NiPointLight? AsNiPointLight() => NiPointLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiPointLight(self.Address));
         public NiProperty? AsNiProperty() => NiProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiProperty(self.Address));
         public NiShadeProperty? AsNiShadeProperty() => NiShadeProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiShadeProperty(self.Address));
+        public NiSingleInterpController? AsNiSingleInterpController() => NiSingleInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiSingleInterpController(self.Address));
         public NiSkinData? AsNiSkinData() => NiSkinData.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinData(self.Address));
         public NiSkinInstance? AsNiSkinInstance() => NiSkinInstance.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinInstance(self.Address));
         public NiSkinPartition? AsNiSkinPartition() => NiSkinPartition.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinPartition(self.Address));
@@ -1788,6 +1808,7 @@ public static class NiRefObjectCasts
         public NiExtraData? AsNiExtraData() => NiExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiExtraData(self.Address));
         public NiFloatData? AsNiFloatData() => NiFloatData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatData(self.Address));
         public NiFloatExtraData? AsNiFloatExtraData() => NiFloatExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatExtraData(self.Address));
+        public NiFloatInterpController? AsNiFloatInterpController() => NiFloatInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpController(self.Address));
         public NiFloatInterpolator? AsNiFloatInterpolator() => NiFloatInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpolator(self.Address));
         public NiFloatsExtraData? AsNiFloatsExtraData() => NiFloatsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatsExtraData(self.Address));
         public NiFogProperty? AsNiFogProperty() => NiFogProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiFogProperty(self.Address));
@@ -1798,6 +1819,7 @@ public static class NiRefObjectCasts
         public NiInterpolator? AsNiInterpolator() => NiInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpolator(self.Address));
         public NiKeyBasedInterpolator? AsNiKeyBasedInterpolator() => NiKeyBasedInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiKeyBasedInterpolator(self.Address));
         public NiLight? AsNiLight() => NiLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiLight(self.Address));
+        public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
         public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
         public NiNode? AsNiNode() => NiNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiNode(self.Address));
@@ -1812,6 +1834,7 @@ public static class NiRefObjectCasts
         public NiPointLight? AsNiPointLight() => NiPointLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiPointLight(self.Address));
         public NiProperty? AsNiProperty() => NiProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiProperty(self.Address));
         public NiShadeProperty? AsNiShadeProperty() => NiShadeProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiShadeProperty(self.Address));
+        public NiSingleInterpController? AsNiSingleInterpController() => NiSingleInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiSingleInterpController(self.Address));
         public NiSkinData? AsNiSkinData() => NiSkinData.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinData(self.Address));
         public NiSkinInstance? AsNiSkinInstance() => NiSkinInstance.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinInstance(self.Address));
         public NiSkinPartition? AsNiSkinPartition() => NiSkinPartition.OrNull(NativeBindings.SF_NiRefObjectCast_NiSkinPartition(self.Address));
@@ -1890,6 +1913,12 @@ public static class NiRefObjectCasts
         public BSWaterShaderProperty? AsBSWaterShaderProperty() => BSWaterShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSWaterShaderProperty(self.Address));
     }
 
+    extension(NiSingleInterpController self)
+    {
+        public NiFloatInterpController? AsNiFloatInterpController() => NiFloatInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpController(self.Address));
+        public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
+    }
+
     extension(NiSkinInstance self)
     {
         public BSDismemberSkinInstance? AsBSDismemberSkinInstance() => BSDismemberSkinInstance.OrNull(NativeBindings.SF_NiRefObjectCast_BSDismemberSkinInstance(self.Address));
@@ -1904,8 +1933,11 @@ public static class NiRefObjectCasts
     {
         public BSProceduralLightningController? AsBSProceduralLightningController() => BSProceduralLightningController.OrNull(NativeBindings.SF_NiRefObjectCast_BSProceduralLightningController(self.Address));
         public BSSimpleScaleController? AsBSSimpleScaleController() => BSSimpleScaleController.OrNull(NativeBindings.SF_NiRefObjectCast_BSSimpleScaleController(self.Address));
+        public NiFloatInterpController? AsNiFloatInterpController() => NiFloatInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpController(self.Address));
         public NiInterpController? AsNiInterpController() => NiInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpController(self.Address));
+        public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
         public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
+        public NiSingleInterpController? AsNiSingleInterpController() => NiSingleInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiSingleInterpController(self.Address));
     }
 
     extension(NiTriBasedGeomData self)
@@ -2534,6 +2566,18 @@ public static class NiExtraDataCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing INiFloatInterpController, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiFloatInterpControllerCasts
+{
+    extension<T>(T self) where T : INiFloatInterpController
+    {
+        public NiFloatInterpController AsNiFloatInterpController() => NiFloatInterpController.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing INiFogProperty, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -2734,6 +2778,18 @@ public static class NiShadePropertyCasts
     extension<T>(T self) where T : INiShadeProperty
     {
         public NiShadeProperty AsNiShadeProperty() => NiShadeProperty.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiSingleInterpController, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiSingleInterpControllerCasts
+{
+    extension<T>(T self) where T : INiSingleInterpController
+    {
+        public NiSingleInterpController AsNiSingleInterpController() => NiSingleInterpController.FromAddress(self.Address);
     }
 }
 

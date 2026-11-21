@@ -10,6 +10,7 @@ public static class BSDynamicTriShapeBindings
     extension(BSDynamicTriShape self)
     {
         public BSDynamicTriShape? Ctor() => BSDynamicTriShape.OrNull(NativeBindings.SF_BSDynamicTriShape_ctor(self.Address));
+        public BSDynamicTriShape? Ctor(ulong vertexDesc, ushort vertexCount, ushort triangleCount, uint dataSize) => BSDynamicTriShape.OrNull(NativeBindings.SF_BSDynamicTriShape_ctor_2(self.Address, vertexDesc, vertexCount, triangleCount, dataSize));
         public BSDynamicTriShape.DYNAMIC_TRISHAPE_RUNTIME_DATA DynamicTrishapeRuntimeData => BSDynamicTriShape.DYNAMIC_TRISHAPE_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSDynamicTriShape_GetDynamicTrishapeRuntimeData(self.Address));
     }
 }

@@ -213,8 +213,6 @@ public static class ActorBindings
         public bool IsOnMount() => NativeBindings.SF_Actor_IsOnMount(self.Address);
         public bool IsOnWaterTriangle() => NativeBindings.SF_Actor_IsOnWaterTriangle(self.Address);
         public bool IsOverEncumbered() => NativeBindings.SF_Actor_IsOverEncumbered(self.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public bool IsPathing() => NativeBindings.SF_Actor_IsPathing(self.Address);
         public bool IsPlayerTeammate() => NativeBindings.SF_Actor_IsPlayerTeammate(self.Address);
         public bool IsPowerAttackCoolingDown() => NativeBindings.SF_Actor_IsPowerAttackCoolingDown(self.Address);
@@ -290,8 +288,6 @@ public static class ActorBindings
         public void SetVampireFeed(bool set) => NativeBindings.SF_Actor_SetVampireFeed(self.Address, set);
         public bool StartCombat<TActor>(TActor target, CombatGroup? combatGroup = null) where TActor : IActor => NativeBindings.SF_Actor_StartCombat(self.Address, target.Address, combatGroup?.Address ?? 0);
         public void StartPowerAttackCoolDown() => NativeBindings.SF_Actor_StartPowerAttackCoolDown(self.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void StartSleeping(int hours) => NativeBindings.SF_Actor_StartSleeping(self.Address, hours);
         public void StealAlarm<TRef, TObject, TOwner>(TRef @ref, TObject @object, int num, int total, TOwner owner, bool allowWarning) where TRef : IObjectReference where TObject : IForm where TOwner : IForm => NativeBindings.SF_Actor_StealAlarm(self.Address, @ref.Address, @object.Address, num, total, owner.Address, allowWarning);
         public void StopAlarmOnActor() => NativeBindings.SF_Actor_StopAlarmOnActor(self.Address);

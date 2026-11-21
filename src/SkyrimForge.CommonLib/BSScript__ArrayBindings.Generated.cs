@@ -15,22 +15,14 @@ public static class BSScript__ArrayBindings
         public BSScript.Variable? Cbegin() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_cbegin(self.Address));
         public BSScript.Variable? Cend() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_cend(self.Address));
         public BSScript.Variable? Data() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_data(self.Address));
-        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
-        public void Delete() => NativeBindings.SF_BSScript__Array_Delete(self.Address);
         public bool Empty() => NativeBindings.SF_BSScript__Array_empty(self.Address);
         public BSScript.Variable? End() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_end(self.Address));
         public BSScript.Variable? Front() => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Array_front(self.Address));
         public IReadOnlyList<BSScript.Variable> GetEntries() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSScript__Array_Entries(self.Address, ref first, capacity), BSScript.Variable.OrNull);
+        public BSSpinLock? GetLock() => BSSpinLock.OrNull(NativeBindings.SF_BSScript__Array_getLock(self.Address));
         public uint MaxSize() => NativeBindings.SF_BSScript__Array_max_size(self.Address);
         public uint Size() => NativeBindings.SF_BSScript__Array_size(self.Address);
         public BSScript.TypeInfo.RawType Type() => NativeBindings.SF_BSScript__Array_type(self.Address);
         public BSScript.TypeInfo? TypeInfo() => BSScript.TypeInfo.OrNull(NativeBindings.SF_BSScript__Array_type_info(self.Address));
-    }
-
-    extension(BSScript.Array_)
-    {
-        /// <summary>Allocates RE::BSScript::Array on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
-        public static BSScript.Array_ New() => BSScript.Array_.FromAddress(NativeBindings.SF_BSScript__Array_New());
     }
 }

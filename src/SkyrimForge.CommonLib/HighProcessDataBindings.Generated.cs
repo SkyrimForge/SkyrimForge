@@ -18,6 +18,7 @@ public static class HighProcessDataBindings
         public BGSAnimationSequencer AnimSequencer => BGSAnimationSequencer.FromAddress(NativeBindings.SF_HighProcessData_AnimSequencer_Get(self.Address));
         public NiPoint3 AnimationAngleMod { get => NativeBindings.SF_HighProcessData_AnimationAngleMod_Get(self.Address); set => NativeBindings.SF_HighProcessData_AnimationAngleMod_Set(self.Address, value); }
         public NiPoint3 AnimationDelta { get => NativeBindings.SF_HighProcessData_AnimationDelta_Get(self.Address); set => NativeBindings.SF_HighProcessData_AnimationDelta_Set(self.Address, value); }
+        public bool AnimationDrivenMotion { get => NativeBindings.SF_HighProcessData_AnimationDrivenMotion_Get(self.Address); set => NativeBindings.SF_HighProcessData_AnimationDrivenMotion_Set(self.Address, value); }
         public bool ApproachingAutoTeleportDoor { get => NativeBindings.SF_HighProcessData_ApproachingAutoTeleportDoor_Get(self.Address); set => NativeBindings.SF_HighProcessData_ApproachingAutoTeleportDoor_Set(self.Address, value); }
         public bool Arrested { get => NativeBindings.SF_HighProcessData_Arrested_Get(self.Address); set => NativeBindings.SF_HighProcessData_Arrested_Set(self.Address, value); }
         public BGSAttackData? AttackData => BGSAttackData.OrNull(NativeBindings.SF_HighProcessData_AttackData_Get(self.Address));

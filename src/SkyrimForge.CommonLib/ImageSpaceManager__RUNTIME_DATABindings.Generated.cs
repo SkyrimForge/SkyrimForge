@@ -57,7 +57,6 @@ public static class ImageSpaceManager__RUNTIME_DATABindings
         public NiColorA RefractionTint { get => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_RefractionTint_Get(self.Address); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_RefractionTint_Set(self.Address, value); }
         public RENDER_TARGETS.RENDER_TARGET RenderTarget { get => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_RenderTarget_Get(self.Address); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_RenderTarget_Set(self.Address, value); }
         public ImageSpaceBaseData? UnderwaterBaseData { get => ImageSpaceBaseData.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_UnderwaterBaseData_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_UnderwaterBaseData_Set(self.Address, value?.Address ?? 0); }
-        public NiAVObject? UnderwaterSplitterGeom => NiAVObject.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_UnderwaterSplitterGeom_Get(self.Address));
         public bool UsesLDR { get => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_UsesLDR_Get(self.Address); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_UsesLDR_Set(self.Address, value); }
     }
 }

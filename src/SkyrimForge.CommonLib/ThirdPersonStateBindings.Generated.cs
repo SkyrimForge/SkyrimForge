@@ -25,8 +25,6 @@ public static class ThirdPersonStateBindings
         public NiPoint3 PosOffsetActual { get => NativeBindings.SF_ThirdPersonState_PosOffsetActual_Get(self.Address); set => NativeBindings.SF_ThirdPersonState_PosOffsetActual_Set(self.Address, value); }
         public NiPoint3 PosOffsetExpected { get => NativeBindings.SF_ThirdPersonState_PosOffsetExpected_Get(self.Address); set => NativeBindings.SF_ThirdPersonState_PosOffsetExpected_Set(self.Address, value); }
         public void ProcessWeaponDrawnChange(bool drawn) => NativeBindings.SF_ThirdPersonState_ProcessWeaponDrawnChange(self.Address, drawn);
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void ResetFreeRotation() => NativeBindings.SF_ThirdPersonState_ResetFreeRotation(self.Address);
         public NiQuaternion Rotation => NiQuaternion.FromAddress(NativeBindings.SF_ThirdPersonState_Rotation_Get(self.Address));
         public float SavedZoomOffset { get => NativeBindings.SF_ThirdPersonState_SavedZoomOffset_Get(self.Address); set => NativeBindings.SF_ThirdPersonState_SavedZoomOffset_Set(self.Address, value); }

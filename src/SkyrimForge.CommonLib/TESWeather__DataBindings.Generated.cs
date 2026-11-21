@@ -11,18 +11,18 @@ public static class TESWeather__DataBindings
     {
         public Weather.WeatherDataFlag Flags { get => (Weather.WeatherDataFlag)NativeBindings.SF_TESWeather__Data_Flags_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_Flags_Set(self.Address, (byte)value); }
         public Weather.Data.Color3 LightningColor => Weather.Data.Color3.FromAddress(NativeBindings.SF_TESWeather__Data_LightningColor_Get(self.Address));
-        public sbyte PrecipitationBeginFadeIn { get => NativeBindings.SF_TESWeather__Data_PrecipitationBeginFadeIn_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_PrecipitationBeginFadeIn_Set(self.Address, value); }
-        public sbyte PrecipitationEndFadeOut { get => NativeBindings.SF_TESWeather__Data_PrecipitationEndFadeOut_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_PrecipitationEndFadeOut_Set(self.Address, value); }
-        public sbyte SunDamage { get => NativeBindings.SF_TESWeather__Data_SunDamage_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_SunDamage_Set(self.Address, value); }
-        public sbyte SunGlare { get => NativeBindings.SF_TESWeather__Data_SunGlare_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_SunGlare_Set(self.Address, value); }
-        public sbyte ThunderLightningBeginFadeIn { get => NativeBindings.SF_TESWeather__Data_ThunderLightningBeginFadeIn_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_ThunderLightningBeginFadeIn_Set(self.Address, value); }
-        public sbyte ThunderLightningEndFadeOut { get => NativeBindings.SF_TESWeather__Data_ThunderLightningEndFadeOut_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_ThunderLightningEndFadeOut_Set(self.Address, value); }
-        public sbyte ThunderLightningFrequency { get => NativeBindings.SF_TESWeather__Data_ThunderLightningFrequency_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_ThunderLightningFrequency_Set(self.Address, value); }
-        public sbyte TransDelta { get => NativeBindings.SF_TESWeather__Data_TransDelta_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_TransDelta_Set(self.Address, value); }
-        public sbyte VisualEffectBegin { get => NativeBindings.SF_TESWeather__Data_VisualEffectBegin_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_VisualEffectBegin_Set(self.Address, value); }
-        public sbyte VisualEffectEnd { get => NativeBindings.SF_TESWeather__Data_VisualEffectEnd_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_VisualEffectEnd_Set(self.Address, value); }
-        public sbyte WindDirection { get => NativeBindings.SF_TESWeather__Data_WindDirection_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_WindDirection_Set(self.Address, value); }
-        public sbyte WindDirectionRange { get => NativeBindings.SF_TESWeather__Data_WindDirectionRange_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_WindDirectionRange_Set(self.Address, value); }
+        public byte PrecipitationBeginFadeIn { get => NativeBindings.SF_TESWeather__Data_PrecipitationBeginFadeIn_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_PrecipitationBeginFadeIn_Set(self.Address, value); }
+        public byte PrecipitationEndFadeOut { get => NativeBindings.SF_TESWeather__Data_PrecipitationEndFadeOut_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_PrecipitationEndFadeOut_Set(self.Address, value); }
+        public byte SunDamage { get => NativeBindings.SF_TESWeather__Data_SunDamage_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_SunDamage_Set(self.Address, value); }
+        public byte SunGlare { get => NativeBindings.SF_TESWeather__Data_SunGlare_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_SunGlare_Set(self.Address, value); }
+        public byte ThunderLightningBeginFadeIn { get => NativeBindings.SF_TESWeather__Data_ThunderLightningBeginFadeIn_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_ThunderLightningBeginFadeIn_Set(self.Address, value); }
+        public byte ThunderLightningEndFadeOut { get => NativeBindings.SF_TESWeather__Data_ThunderLightningEndFadeOut_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_ThunderLightningEndFadeOut_Set(self.Address, value); }
+        public byte ThunderLightningFrequency { get => NativeBindings.SF_TESWeather__Data_ThunderLightningFrequency_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_ThunderLightningFrequency_Set(self.Address, value); }
+        public byte TransDelta { get => NativeBindings.SF_TESWeather__Data_TransDelta_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_TransDelta_Set(self.Address, value); }
+        public byte VisualEffectBegin { get => NativeBindings.SF_TESWeather__Data_VisualEffectBegin_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_VisualEffectBegin_Set(self.Address, value); }
+        public byte VisualEffectEnd { get => NativeBindings.SF_TESWeather__Data_VisualEffectEnd_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_VisualEffectEnd_Set(self.Address, value); }
+        public byte WindDirection { get => NativeBindings.SF_TESWeather__Data_WindDirection_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_WindDirection_Set(self.Address, value); }
+        public byte WindDirectionRange { get => NativeBindings.SF_TESWeather__Data_WindDirectionRange_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_WindDirectionRange_Set(self.Address, value); }
         public byte WindSpeed { get => NativeBindings.SF_TESWeather__Data_WindSpeed_Get(self.Address); set => NativeBindings.SF_TESWeather__Data_WindSpeed_Set(self.Address, value); }
     }
 }

@@ -2618,6 +2618,32 @@ public readonly partial record struct AutoVanityState : ITESCameraState
     public static implicit operator TESCameraState(AutoVanityState view) => TESCameraState.FromAddress(view.address);
 }
 
+/// <summary>A view over RE::BGSAIWorldLocation. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct BGSAIWorldLocation : IAIWorldLocation_
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private BGSAIWorldLocation(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public BGSAIWorldLocation() => address = 0;
+
+    internal static BGSAIWorldLocation FromAddress(nint address) => new BGSAIWorldLocation(address);
+
+    internal static BGSAIWorldLocation? OrNull(nint address) => address != 0 ? new BGSAIWorldLocation(address) : null;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="IAIWorldLocation"/> it derives from, at the same address.</summary>
+    public static implicit operator IAIWorldLocation(BGSAIWorldLocation view) => IAIWorldLocation.FromAddress(view.address);
+}
+
 /// <summary>A view over RE::BGSAbilityPerkEntry. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct BGSAbilityPerkEntry : IBGSPerkEntry
 {
@@ -5416,6 +5442,35 @@ public readonly partial record struct BGSPackageDataList : IAddressable
     internal static BGSPackageDataList FromAddress(nint address) => new BGSPackageDataList(address);
 
     internal static BGSPackageDataList? OrNull(nint address) => address != 0 ? new BGSPackageDataList(address) : null;
+}
+
+/// <summary>A view over RE::BGSPackageDataLocationWrapper. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct BGSPackageDataLocationWrapper : IPackageDataAIWorldLocationHandle_
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private BGSPackageDataLocationWrapper(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public BGSPackageDataLocationWrapper() => address = 0;
+
+    internal static BGSPackageDataLocationWrapper FromAddress(nint address) => new BGSPackageDataLocationWrapper(address);
+
+    internal static BGSPackageDataLocationWrapper? OrNull(nint address) => address != 0 ? new BGSPackageDataLocationWrapper(address) : null;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="IPackageDataAIWorldLocationHandle"/> it derives from, at the same address.</summary>
+    public static implicit operator IPackageDataAIWorldLocationHandle(BGSPackageDataLocationWrapper view) => IPackageDataAIWorldLocationHandle.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="IAIWorldLocationHandle"/> it derives from, at the same address.</summary>
+    public static implicit operator IAIWorldLocationHandle(BGSPackageDataLocationWrapper view) => IAIWorldLocationHandle.FromAddress(view.address);
 }
 
 /// <summary>A view over RE::BGSPackageDataNameMap. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -8952,6 +9007,32 @@ public readonly partial record struct BSEffectShaderMaterial : IBSShaderMaterial
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="BSShaderMaterial"/> it derives from, at the same address.</summary>
     public static implicit operator BSShaderMaterial(BSEffectShaderMaterial view) => BSShaderMaterial.FromAddress(view.address);
+
+    /// <summary>
+    /// A view over RE::BSEffectShaderMaterial::VR_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial record struct VR_RUNTIME_DATA : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private VR_RUNTIME_DATA(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public VR_RUNTIME_DATA() => address = 0;
+
+        internal static VR_RUNTIME_DATA FromAddress(nint address) => new VR_RUNTIME_DATA(address);
+
+        internal static VR_RUNTIME_DATA? OrNull(nint address) => address != 0 ? new VR_RUNTIME_DATA(address) : null;
+    }
+
 }
 
 /// <summary>A view over RE::BSEffectShaderProperty. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -14915,6 +14996,31 @@ public readonly partial record struct BSShaderAccumulator : INiAlphaAccumulator
     public static implicit operator NiRefObject(BSShaderAccumulator view) => NiRefObject.FromAddress(view.address);
 
     /// <summary>
+    /// A view over RE::BSShaderAccumulator::DeferredAccumulation. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial record struct DeferredAccumulation : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private DeferredAccumulation(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. Use BSShaderAccumulator.DeferredAccumulation.New(), which allocates one on the game's heap.", error: true)]
+        public DeferredAccumulation() => address = 0;
+
+        internal static DeferredAccumulation FromAddress(nint address) => new DeferredAccumulation(address);
+
+        internal static DeferredAccumulation? OrNull(nint address) => address != 0 ? new DeferredAccumulation(address) : null;
+    }
+
+    /// <summary>
     /// A view over RE::BSShaderAccumulator::FLAT_RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
     /// </summary>
     public readonly partial record struct FLAT_RUNTIME_DATA : IAddressable
@@ -14951,6 +15057,7 @@ public readonly partial record struct BSShaderAccumulator : INiAlphaAccumulator
         kLocalMap = 18,
         kLodLandscapePass = 20,
         kWaterReflectionPass = 21,
+        kFirstPersonView = 22,
         kBloodDecalPass = 22,
         kAlphaTransparencyShadowPass = 23,
         kSEEndFirstPersonView = 24,
@@ -16656,6 +16763,32 @@ public readonly partial record struct BSTempEffectSimpleDecal : IBSTempEffect
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
     public static implicit operator NiRefObject(BSTempEffectSimpleDecal view) => NiRefObject.FromAddress(view.address);
+
+    /// <summary>
+    /// A view over RE::BSTempEffectSimpleDecal::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+    /// </summary>
+    public readonly partial record struct RUNTIME_DATA : IAddressable
+    {
+        private readonly nint address;
+
+        internal nint Address => Addresses.Check(address);
+
+        nint IAddressable.Address => Address;
+
+        /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+        public bool Exists => Addresses.CouldBeAddress(address);
+
+        private RUNTIME_DATA(nint address) => this.address = address;
+
+        /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        public RUNTIME_DATA() => address = 0;
+
+        internal static RUNTIME_DATA FromAddress(nint address) => new RUNTIME_DATA(address);
+
+        internal static RUNTIME_DATA? OrNull(nint address) => address != 0 ? new RUNTIME_DATA(address) : null;
+    }
+
 }
 
 /// <summary>A view over RE::BSTempEffectWeaponBlood. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -35807,8 +35940,34 @@ public readonly partial record struct HorseCameraState : IThirdPersonState
     public static implicit operator TESCameraState(HorseCameraState view) => TESCameraState.FromAddress(view.address);
 }
 
+/// <summary>A view over RE::IAITarget. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct IAITarget : IAIWorldLocationHandle_
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private IAITarget(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public IAITarget() => address = 0;
+
+    internal static IAITarget FromAddress(nint address) => new IAITarget(address);
+
+    internal static IAITarget? OrNull(nint address) => address != 0 ? new IAITarget(address) : null;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="IAIWorldLocationHandle"/> it derives from, at the same address.</summary>
+    public static implicit operator IAIWorldLocationHandle(IAITarget view) => IAIWorldLocationHandle.FromAddress(view.address);
+}
+
 /// <summary>A view over RE::IAIWorldLocation. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial record struct IAIWorldLocation : IAddressable
+public readonly partial record struct IAIWorldLocation : IAIWorldLocation_
 {
     private readonly nint address;
 
@@ -35858,6 +36017,14 @@ public readonly partial record struct IAIWorldLocationHandle : IAIWorldLocationH
 /// The generated IAIWorldLocationHandle members extend it.
 /// </summary>
 public interface IAIWorldLocationHandle_ : IAddressable
+{
+}
+
+/// <summary>
+/// Implemented by every view over RE::IAIWorldLocation and its subtypes.
+/// The generated IAIWorldLocation members extend it.
+/// </summary>
+public interface IAIWorldLocation_ : IAddressable
 {
 }
 
@@ -37774,6 +37941,14 @@ public interface INiFile : INiBinaryStream
 }
 
 /// <summary>
+/// Implemented by every view over RE::NiFloatInterpController and its subtypes.
+/// The generated NiFloatInterpController members extend it.
+/// </summary>
+public interface INiFloatInterpController : INiSingleInterpController
+{
+}
+
+/// <summary>
 /// Implemented by every view over RE::NiFogProperty and its subtypes.
 /// The generated NiFogProperty members extend it.
 /// </summary>
@@ -37926,6 +38101,14 @@ public interface INiShadeProperty : INiProperty
 }
 
 /// <summary>
+/// Implemented by every view over RE::NiSingleInterpController and its subtypes.
+/// The generated NiSingleInterpController members extend it.
+/// </summary>
+public interface INiSingleInterpController : INiInterpController
+{
+}
+
+/// <summary>
 /// Implemented by every view over RE::NiSkinInstance and its subtypes.
 /// The generated NiSkinInstance members extend it.
 /// </summary>
@@ -38055,7 +38238,7 @@ public readonly partial record struct IPackageData : IAddressable
 }
 
 /// <summary>A view over RE::IPackageDataAIWorldLocationHandle. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
-public readonly partial record struct IPackageDataAIWorldLocationHandle : IAIWorldLocationHandle_
+public readonly partial record struct IPackageDataAIWorldLocationHandle : IPackageDataAIWorldLocationHandle_
 {
     private readonly nint address;
 
@@ -38078,6 +38261,14 @@ public readonly partial record struct IPackageDataAIWorldLocationHandle : IAIWor
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="IAIWorldLocationHandle"/> it derives from, at the same address.</summary>
     public static implicit operator IAIWorldLocationHandle(IPackageDataAIWorldLocationHandle view) => IAIWorldLocationHandle.FromAddress(view.address);
+}
+
+/// <summary>
+/// Implemented by every view over RE::IPackageDataAIWorldLocationHandle and its subtypes.
+/// The generated IPackageDataAIWorldLocationHandle members extend it.
+/// </summary>
+public interface IPackageDataAIWorldLocationHandle_ : IAIWorldLocationHandle_
+{
 }
 
 /// <summary>
@@ -46749,6 +46940,44 @@ public readonly partial record struct NiFloatExtraData : INiExtraData
     public static implicit operator NiRefObject(NiFloatExtraData view) => NiRefObject.FromAddress(view.address);
 }
 
+/// <summary>A view over RE::NiFloatInterpController. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct NiFloatInterpController : INiFloatInterpController
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private NiFloatInterpController(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public NiFloatInterpController() => address = 0;
+
+    internal static NiFloatInterpController FromAddress(nint address) => new NiFloatInterpController(address);
+
+    internal static NiFloatInterpController? OrNull(nint address) => address != 0 ? new NiFloatInterpController(address) : null;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiSingleInterpController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiSingleInterpController(NiFloatInterpController view) => NiSingleInterpController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiInterpController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiInterpController(NiFloatInterpController view) => NiInterpController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiTimeController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiTimeController(NiFloatInterpController view) => NiTimeController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiObject(NiFloatInterpController view) => NiObject.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiRefObject(NiFloatInterpController view) => NiRefObject.FromAddress(view.address);
+}
+
 /// <summary>A view over RE::NiFloatInterpolator. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct NiFloatInterpolator : INiKeyBasedInterpolator
 {
@@ -47307,6 +47536,47 @@ public readonly partial record struct NiLight : INiLight
         internal static LIGHT_RUNTIME_DATA? OrNull(nint address) => address != 0 ? new LIGHT_RUNTIME_DATA(address) : null;
     }
 
+}
+
+/// <summary>A view over RE::NiLightDimmerController. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct NiLightDimmerController : INiFloatInterpController
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private NiLightDimmerController(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public NiLightDimmerController() => address = 0;
+
+    internal static NiLightDimmerController FromAddress(nint address) => new NiLightDimmerController(address);
+
+    internal static NiLightDimmerController? OrNull(nint address) => address != 0 ? new NiLightDimmerController(address) : null;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiFloatInterpController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiFloatInterpController(NiLightDimmerController view) => NiFloatInterpController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiSingleInterpController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiSingleInterpController(NiLightDimmerController view) => NiSingleInterpController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiInterpController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiInterpController(NiLightDimmerController view) => NiInterpController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiTimeController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiTimeController(NiLightDimmerController view) => NiTimeController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiObject(NiLightDimmerController view) => NiObject.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiRefObject(NiLightDimmerController view) => NiRefObject.FromAddress(view.address);
 }
 
 /// <summary>A view over RE::NiMatrix3. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -48241,6 +48511,41 @@ public readonly partial record struct NiShadeProperty : INiShadeProperty
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
     public static implicit operator NiRefObject(NiShadeProperty view) => NiRefObject.FromAddress(view.address);
+}
+
+/// <summary>A view over RE::NiSingleInterpController. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct NiSingleInterpController : INiSingleInterpController
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private NiSingleInterpController(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public NiSingleInterpController() => address = 0;
+
+    internal static NiSingleInterpController FromAddress(nint address) => new NiSingleInterpController(address);
+
+    internal static NiSingleInterpController? OrNull(nint address) => address != 0 ? new NiSingleInterpController(address) : null;
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiInterpController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiInterpController(NiSingleInterpController view) => NiInterpController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiTimeController"/> it derives from, at the same address.</summary>
+    public static implicit operator NiTimeController(NiSingleInterpController view) => NiTimeController.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiObject(NiSingleInterpController view) => NiObject.FromAddress(view.address);
+
+    /// <summary>Converts <paramref name="view"/> to the <see cref="NiRefObject"/> it derives from, at the same address.</summary>
+    public static implicit operator NiRefObject(NiSingleInterpController view) => NiRefObject.FromAddress(view.address);
 }
 
 /// <summary>A view over RE::NiSkinData. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
@@ -52163,6 +52468,25 @@ public readonly partial record struct QueuedItem : IAddressable
     internal static QueuedItem? OrNull(nint address) => address != 0 ? new QueuedItem(address) : null;
 }
 
+public static class QueuedMenuNodeUpdate
+{
+    /// <summary>Mirrors RE::QueuedMenuNodeUpdate::Flag.</summary>
+    [Flags]
+    public enum Flag : uint
+    {
+        kNone = 0,
+        kLinkMaterial = 1,
+        kSetRenderTarget = 2,
+        kAttachAlphaProperty = 4,
+        kSnowOff = 8,
+        kZBufferTestOff = 16,
+        kZBufferWrite = 32,
+        kVertexColors = 64,
+        kTwoSided = 128
+    }
+
+}
+
 /// <summary>A view over RE::QuickSaveLoadHandler. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct QuickSaveLoadHandler : IMenuEventHandler
 {
@@ -52844,16 +53168,16 @@ public readonly partial record struct RaceMenuSlider : IAddressable
     internal static RaceMenuSlider FromAddress(nint address) => new RaceMenuSlider(address);
 
     public const int kTypeHeadPart = 0;
-    public const int kTypeUnk1 = 1;
+    public const int kTypeMorph = 1;
     public const int kTypeDoubleMorph = 2;
     public const int kTypePreset = 3;
     public const int kTypeTintingMask = 4;
     public const int kTypeHairColorPreset = 5;
     public const int kTypeUnk6 = 6;
     public const int kTypeUnused7 = 7;
-    public const int kTypeUnk8 = 8;
-    public const int kTypeUnk9 = 9;
-    public const int kTypeUnk10 = 10;
+    public const int kTypeMask = 8;
+    public const int kTypeMaskColor = 9;
+    public const int kTypeFaceDetails = 10;
 
     internal static RaceMenuSlider? OrNull(nint address) => address != 0 ? new RaceMenuSlider(address) : null;
 }
@@ -61177,6 +61501,17 @@ public static class VRControls
 
 }
 
+/// <summary>Mirrors RE::VRMenuRenderTarget.</summary>
+public enum VRMenuRenderTarget : int
+{
+    kNone = -1,
+    kVRFramebuffer = 114,
+    kProjectedMenu = 115,
+    kHUDMenu = 116,
+    kFaderUI = 117,
+    kWorldUI5 = 123
+}
+
 /// <summary>A view over RE::VRWandEvent. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct VRWandEvent : IVRWandEvent
 {
@@ -61432,6 +61767,29 @@ public readonly partial record struct VoiceType : IForm
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="BaseFormComponent"/> it derives from, at the same address.</summary>
     public static implicit operator BaseFormComponent(VoiceType view) => BaseFormComponent.FromAddress(view.address);
+}
+
+/// <summary>A view over RE::VolumetricLightingDescriptor. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct VolumetricLightingDescriptor : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private VolumetricLightingDescriptor(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    public VolumetricLightingDescriptor() => address = 0;
+
+    internal static VolumetricLightingDescriptor FromAddress(nint address) => new VolumetricLightingDescriptor(address);
+
+    internal static VolumetricLightingDescriptor? OrNull(nint address) => address != 0 ? new VolumetricLightingDescriptor(address) : null;
 }
 
 /// <summary>A view over RE::VrSwimHandler. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>

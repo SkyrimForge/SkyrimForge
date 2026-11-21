@@ -107,9 +107,5 @@ extern "C" bool SF_Repair_BSScript__IVirtualMachine_SetPropertyValue(
 
 extern "C" bool SF_Repair_IPackageData_GetDataAsString(const RE::IPackageData* data, RE::BSString* text, const RE::TESPackage* package);
 
-// An insert through CommonLib requires this first.
-void SF_Repair_BSTScatterTable_WrapNextFree(RE::BSTHashMap<RE::BGSDialogueBranch*, RE::BSTArray<RE::TESTopic*>*>& table);
-void SF_Repair_BSTScatterTable_WrapNextFree(RE::PlayerCharacter::QuestTargetsMap& table);
-
 // Returns 0 if the address library lacks the ID. CommonLib would end the process.
 SF_EXPORT std::uintptr_t SF_Hook_FunctionAddress(std::uint64_t se, std::uint64_t ae, std::uint64_t vr, std::uint64_t vrOffset = 0);

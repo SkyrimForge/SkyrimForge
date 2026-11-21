@@ -29,5 +29,6 @@ public static class LOADED_CELL_DATABindings
         public bool RefsFullyLoaded { get => NativeBindings.SF_LOADED_CELL_DATA_RefsFullyLoaded_Get(self.Address); set => NativeBindings.SF_LOADED_CELL_DATA_RefsFullyLoaded_Set(self.Address, value); }
         public GameList<ObjectReference> SkyActors => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_LOADED_CELL_DATA_SkyActors(address, ref first, capacity), ObjectReference.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_LOADED_CELL_DATA_SkyActors), static (address, value) => NativeBindings.SF_LOADED_CELL_DATA_SkyActors_PushBack(address, value.Address), static address => NativeBindings.SF_LOADED_CELL_DATA_SkyActors_Clear(address), static (address, index) => NativeBindings.SF_LOADED_CELL_DATA_SkyActors_RemoveAt(address, index));
         public NiNode? SoundMarkerNode => NiNode.OrNull(NativeBindings.SF_LOADED_CELL_DATA_SoundMarkerNode_Get(self.Address));
+        public NiAVObject? WaterNode { get => NiAVObject.OrNull(NativeBindings.SF_LOADED_CELL_DATA_WaterNode_Get(self.Address)); set => NativeBindings.SF_LOADED_CELL_DATA_WaterNode_Set(self.Address, value?.Address ?? 0); }
     }
 }

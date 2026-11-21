@@ -13,4 +13,9 @@ public static class NiFloatInterpolatorBindings
         public float FloatValue { get => NativeBindings.SF_NiFloatInterpolator_FloatValue_Get(self.Address); set => NativeBindings.SF_NiFloatInterpolator_FloatValue_Set(self.Address, value); }
         public uint LastIndex { get => NativeBindings.SF_NiFloatInterpolator_LastIndex_Get(self.Address); set => NativeBindings.SF_NiFloatInterpolator_LastIndex_Set(self.Address, value); }
     }
+
+    extension(NiFloatInterpolator)
+    {
+        public static NiFloatInterpolator? Create() => NiFloatInterpolator.OrNull(NativeBindings.SF_NiFloatInterpolator_Create());
+    }
 }

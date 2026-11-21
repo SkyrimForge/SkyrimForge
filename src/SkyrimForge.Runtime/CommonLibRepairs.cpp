@@ -57,38 +57,6 @@ extern "C" bool SF_Repair_IPackageData_GetDataAsString(const RE::IPackageData* d
 	return reinterpret_cast<GetDataAsStringFunction>(slot)(data, text, package);
 }
 
-// The game can leave a scatter table's next free index at its capacity. CommonLib's get_free_entry tests that index before wrapping it, so an insert can write past the entries.
-namespace
-{
-	using BranchTable = RE::BSTHashMap<RE::BGSDialogueBranch*, RE::BSTArray<RE::TESTopic*>*>;
-
-	// The slot counts are protected, so a derived type forms member pointers to them.
-	template <class Table>
-	struct ScatterTable : Table
-	{
-		static void WrapNextFree(Table& a_table)
-		{
-			auto& nextFreeSlot = a_table.*(&ScatterTable::_good);
-			const auto capacity = a_table.*(&ScatterTable::_capacity);
-			if (capacity > 0 && nextFreeSlot >= capacity)
-			{
-				spdlog::info("Wrapped a table's next free slot {} to 0, since the table has {} slots.", nextFreeSlot, capacity);
-				nextFreeSlot = 0;
-			}
-		}
-	};
-}
-
-void SF_Repair_BSTScatterTable_WrapNextFree(BranchTable& table)
-{
-	ScatterTable<BranchTable>::WrapNextFree(table);
-}
-
-void SF_Repair_BSTScatterTable_WrapNextFree(RE::PlayerCharacter::QuestTargetsMap& table)
-{
-	ScatterTable<RE::PlayerCharacter::QuestTargetsMap>::WrapNextFree(table);
-}
-
 // The topic array is allocated on the game's heap and never freed.
 SF_EXPORT bool SF_Repair_TESQuest_BranchedDialogue_Emplace(
 	RE::TESQuest* quest, std::int32_t type, RE::BGSDialogueBranch* branch, RE::TESTopic* topic)
@@ -97,14 +65,13 @@ SF_EXPORT bool SF_Repair_TESQuest_BranchedDialogue_Emplace(
 	{
 		return false;
 	}
-	BranchTable& table = quest->branchedDialogue[type];
+	auto& table = quest->branchedDialogue[type];
 	if (table.find(branch) != table.end())
 	{
 		return true;
 	}
 	auto* topics = new RE::BSTArray<RE::TESTopic*>();
 	topics->push_back(topic);
-	SF_Repair_BSTScatterTable_WrapNextFree(table);
 	table.emplace(branch, topics);
 	return table.find(branch) != table.end();
 }

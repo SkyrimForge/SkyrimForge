@@ -49,4 +49,9 @@ public static class TESBindings
         public Sky? Sky { get => Sky.OrNull(NativeBindings.SF_TES_Sky_Get(self.Address)); set => NativeBindings.SF_TES_Sky_Set(self.Address, value?.Address ?? 0); }
         public BSTempNodeManager? TempNodeManager { get => BSTempNodeManager.OrNull(NativeBindings.SF_TES_TempNodeManager_Get(self.Address)); set => NativeBindings.SF_TES_TempNodeManager_Set(self.Address, value?.Address ?? 0); }
     }
+
+    extension(TES)
+    {
+        public static int GetGridsToLoadCopy() => NativeBindings.SF_TES_GetGridsToLoadCopy();
+    }
 }

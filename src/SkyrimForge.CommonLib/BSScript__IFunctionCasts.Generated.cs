@@ -7,6 +7,12 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_BSScript__IFunctionCast_BSScript__Internal__AutoPropGetFunction(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__IFunctionCast_BSScript__Internal__AutoPropSetFunction(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSScript__IFunctionCast_BSScript__Internal__ScriptFunction(nint self);
 
     [LibraryImport(library)]
@@ -22,6 +28,8 @@ public static class BSScript__IFunctionCasts
 {
     extension(SkyrimForge.Game.BSScript.IFunction self)
     {
+        public SkyrimForge.Game.BSScript.Internal.AutoPropGetFunction? AsBSScriptInternalAutoPropGetFunction() => SkyrimForge.Game.BSScript.Internal.AutoPropGetFunction.OrNull(NativeBindings.SF_BSScript__IFunctionCast_BSScript__Internal__AutoPropGetFunction(self.Address));
+        public SkyrimForge.Game.BSScript.Internal.AutoPropSetFunction? AsBSScriptInternalAutoPropSetFunction() => SkyrimForge.Game.BSScript.Internal.AutoPropSetFunction.OrNull(NativeBindings.SF_BSScript__IFunctionCast_BSScript__Internal__AutoPropSetFunction(self.Address));
         public SkyrimForge.Game.BSScript.Internal.ScriptFunction? AsBSScriptInternalScriptFunction() => SkyrimForge.Game.BSScript.Internal.ScriptFunction.OrNull(NativeBindings.SF_BSScript__IFunctionCast_BSScript__Internal__ScriptFunction(self.Address));
         public SkyrimForge.Game.BSScript.NF_util.NativeFunctionBase? AsBSScriptNF_utilNativeFunctionBase() => SkyrimForge.Game.BSScript.NF_util.NativeFunctionBase.OrNull(NativeBindings.SF_BSScript__IFunctionCast_BSScript__NF_util__NativeFunctionBase(self.Address));
     }

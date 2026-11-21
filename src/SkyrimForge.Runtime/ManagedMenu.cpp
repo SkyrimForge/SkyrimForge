@@ -134,6 +134,18 @@ namespace
 			}
 		}
 
+		// VR's IMenu has entries 09 and 0A, which CommonLib does not declare virtual in a build for all three runtimes. Declared after every override to occupy them.
+		// SetRenderTarget writes the 4 bytes at 0x30 as the game's entry 09 does, and ResetOnShow calls the game's entry 0A.
+		virtual void VRSetRenderTarget(RE::VRMenuRenderTarget a_target)
+		{
+			SetRenderTarget(a_target);
+		}
+
+		virtual void VRResetOnShow()
+		{
+			ResetOnShow();
+		}
+
 	private:
 		// RE::IMenu ends at 0x30 on SE and AE and at 0x40 on VR, where the game writes a menuName at 0x38. This unit is built for all three runtimes, so the base ends at 0x30.
 		// Reserving the range confines the game's VR writes to the object, and zero is an empty BSFixedString. Declared first, so that registration lies past the range.

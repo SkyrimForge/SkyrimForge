@@ -80,4 +80,10 @@ public static class SkyBindings
         public float WindSpeed { get => NativeBindings.SF_Sky_WindSpeed_Get(self.Address); set => NativeBindings.SF_Sky_WindSpeed_Set(self.Address, value); }
         public float WindowReflectionTimer { get => NativeBindings.SF_Sky_WindowReflectionTimer_Get(self.Address); set => NativeBindings.SF_Sky_WindowReflectionTimer_Set(self.Address, value); }
     }
+
+    extension(Sky)
+    {
+        public static float GetLightLODEndFadeSquared() => NativeBindings.SF_Sky_GetLightLODEndFadeSquared();
+        public static float GetLightLODStartFadeSquared() => NativeBindings.SF_Sky_GetLightLODStartFadeSquared();
+    }
 }

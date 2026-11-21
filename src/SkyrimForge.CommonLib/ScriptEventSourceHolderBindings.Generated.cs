@@ -11,6 +11,7 @@ public static class ScriptEventSourceHolderBindings
     {
         public void SendActivateEvent(ObjectReference? objectActivated, ObjectReference? actionRef) => NativeBindings.SF_ScriptEventSourceHolder_SendActivateEvent(self.Address, objectActivated?.Address ?? 0, actionRef?.Address ?? 0);
         public void SendOpenCloseEvent(ObjectReference? @ref, ObjectReference? activeRef, bool isOpened) => NativeBindings.SF_ScriptEventSourceHolder_SendOpenCloseEvent(self.Address, @ref?.Address ?? 0, activeRef?.Address ?? 0, isOpened);
+        public void SendPerkEntryRunEvent(uint perkFormID, ushort perkEntryID, ObjectReference? targetRef, ObjectReference? perkOwner) => NativeBindings.SF_ScriptEventSourceHolder_SendPerkEntryRunEvent(self.Address, perkFormID, perkEntryID, targetRef?.Address ?? 0, perkOwner?.Address ?? 0);
         public void SendSpellCastEvent(ObjectReference? @object, uint formID) => NativeBindings.SF_ScriptEventSourceHolder_SendSpellCastEvent(self.Address, @object?.Address ?? 0, formID);
     }
 }

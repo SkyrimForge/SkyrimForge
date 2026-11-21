@@ -9,11 +9,7 @@ public static class BSGraphics__RenderTargetManagerBindings
 {
     extension(BSGraphics.RenderTargetManager self)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void CreateCubeMapRenderTarget(RENDER_TARGETS_CUBEMAP.RENDER_TARGET_CUBEMAP renderTarget, BSGraphics.CubeMapRenderTargetProperties properties) => NativeBindings.SF_BSGraphics__RenderTargetManager_CreateCubeMapRenderTarget(self.Address, renderTarget, properties.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void CreateDepthStencilTarget(RENDER_TARGETS_DEPTHSTENCIL.RENDER_TARGET_DEPTHSTENCIL renderTarget, BSGraphics.DepthStencilTargetProperties properties) => NativeBindings.SF_BSGraphics__RenderTargetManager_CreateDepthStencilTarget(self.Address, renderTarget, properties.Address);
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__RenderTargetManager_Delete(self.Address);

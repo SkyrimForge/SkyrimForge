@@ -20,7 +20,6 @@ SF_EXPORT void SF_Player_SetQuestTargets(RE::TESQuest* quest, RE::TESQuestTarget
 		else if (count > 0)
 		{
 			cachedTargets = new RE::BSTArray<RE::TESQuestTarget*>();
-			SF_Repair_BSTScatterTable_WrapNextFree(table);
 			table.emplace(quest, cachedTargets);
 		}
 		if (cachedTargets != nullptr)

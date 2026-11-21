@@ -51,6 +51,7 @@ public static class PlayerCharacterBindings
         public PlayerCharacter.PlayerFlags GetPlayerFlags() => PlayerCharacter.PlayerFlags.FromAddress(NativeBindings.SF_PlayerCharacter_GetPlayerFlags(self.Address));
         public PlayerCharacter.PLAYER_RUNTIME_DATA PlayerRuntimeData => PlayerCharacter.PLAYER_RUNTIME_DATA.FromAddress(NativeBindings.SF_PlayerCharacter_GetPlayerRuntimeData(self.Address));
         public PlayerCharacter.RaceData GetRaceData() => PlayerCharacter.RaceData.FromAddress(NativeBindings.SF_PlayerCharacter_GetRaceData(self.Address));
+        public void RemoveWaypoint() => NativeBindings.SF_PlayerCharacter_RemoveWaypoint(self.Address);
         public void SetAIDriven(bool enable) => NativeBindings.SF_PlayerCharacter_SetAIDriven(self.Address, enable);
         public void SetEscaping(bool flag, bool escaped) => NativeBindings.SF_PlayerCharacter_SetEscaping(self.Address, flag, escaped);
         /// <summary>
@@ -59,9 +60,8 @@ public static class PlayerCharacterBindings
         /// </summary>
         [System.Obsolete(HazardWarnings.PlayerCharacter_SetGodMode, DiagnosticId = "SF0001")]
         public void SetGodMode(bool enable) => NativeBindings.SF_PlayerCharacter_SetGodMode(self.Address, enable);
+        public void SetWaypoint<TForm>(NiPoint3 position, TForm worldSpaceOrCell) where TForm : IForm => NativeBindings.SF_PlayerCharacter_SetWaypoint(self.Address, position, worldSpaceOrCell.Address);
         public void StartGrabObject(VRControls.VR_DEVICE device = VRControls.VR_DEVICE.kLeftController) => NativeBindings.SF_PlayerCharacter_StartGrabObject(self.Address, device);
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void StartWaiting(int hours) => NativeBindings.SF_PlayerCharacter_StartWaiting(self.Address, hours);
         public void UpdateCrosshairs() => NativeBindings.SF_PlayerCharacter_UpdateCrosshairs(self.Address);
         public void UpdateVRComfortCheck() => NativeBindings.SF_PlayerCharacter_UpdateVRComfortCheck(self.Address);

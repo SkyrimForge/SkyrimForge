@@ -1,0 +1,16 @@
+diff --git a/src/RE/T/TypeInfo.cpp b/src/RE/T/TypeInfo.cpp
+index 68b5d278..03a121a2 100644
+--- a/src/RE/T/TypeInfo.cpp
++++ b/src/RE/T/TypeInfo.cpp
+@@ -80,7 +80,10 @@ namespace RE
+ 
+ 		ObjectTypeInfo* TypeInfo::GetTypeInfo() const
+ 		{
+-			assert(IsObject() || IsObjectArray());
++			// A raw type below kArraysEnd is a type code, which names no class. kObject and kObjectArray are among them.
++			if (_rawType < RawType::kArraysEnd) {
++				return nullptr;
++			}
+ 			// class types are the ObjectTypeInfo pointer itself, bit 0 is the array flag
+ 			return reinterpret_cast<ObjectTypeInfo*>(std::to_underlying(GetRawType()) & ~std::to_underlying(RawType::kObject));
+ 		}

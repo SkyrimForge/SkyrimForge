@@ -699,7 +699,7 @@ internal sealed unsafe partial class GameEvents
     private static void OnPapyrusStatsHook(uint runningStacksCount, uint suspendedStacksCount, uint functionMsgCount, uint detachedObjectCount) => instance!.onPapyrusStats.Raise(new PapyrusStatsEventArgs(runningStacksCount, suspendedStacksCount, functionMsgCount, detachedObjectCount));
 
     [UnmanagedCallersOnly]
-    private static void OnPerkEntryRunHook() => instance!.onPerkEntryRun.Raise(new PerkEntryRunEventArgs());
+    private static void OnPerkEntryRunHook(nint targetRef, nint perkOwnerRef, uint perkFormID, ushort perkEntryID) => instance!.onPerkEntryRun.Raise(new PerkEntryRunEventArgs(ObjectReference.OrNull(targetRef), ObjectReference.OrNull(perkOwnerRef), perkFormID != 0 ? new FormId<Form>(perkFormID) : null, perkEntryID));
 
     [UnmanagedCallersOnly]
     private static void OnPlayerBowShotHook(uint weapon, uint ammo, float shotPower, int isSunGazing) => instance!.onPlayerBowShot.Raise(new PlayerBowShotEventArgs(weapon != 0 ? new FormId<Form>(weapon) : null, ammo != 0 ? new FormId<Form>(ammo) : null, shotPower, isSunGazing != 0));

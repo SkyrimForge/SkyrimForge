@@ -26,8 +26,6 @@ public static class TESWaterSystemBindings
         public bool PlayerUnderwater { get => NativeBindings.SF_TESWaterSystem_PlayerUnderwater_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_PlayerUnderwater_Set(self.Address, value); }
         public uint ReflectionExteriorCount { get => NativeBindings.SF_TESWaterSystem_ReflectionExteriorCount_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_ReflectionExteriorCount_Set(self.Address, value); }
         public uint ReflectionInteriorCount { get => NativeBindings.SF_TESWaterSystem_ReflectionInteriorCount_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_ReflectionInteriorCount_Set(self.Address, value); }
-        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void RemoveLODWater<TNiAVObject, TNiNode>(TNiAVObject lODWater, TNiNode waterLODRoot) where TNiAVObject : INiAVObject where TNiNode : INiNode => NativeBindings.SF_TESWaterSystem_RemoveLODWater(self.Address, lODWater.Address, waterLODRoot.Address);
         public bool RemoveWater<TNiAVObject>(TNiAVObject waterObj) where TNiAVObject : INiAVObject => NativeBindings.SF_TESWaterSystem_RemoveWater(self.Address, waterObj.Address);
         public bool ShowProcedualWater { get => NativeBindings.SF_TESWaterSystem_ShowProcedualWater_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_ShowProcedualWater_Set(self.Address, value); }

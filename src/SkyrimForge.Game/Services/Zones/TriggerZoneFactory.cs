@@ -10,28 +10,26 @@ internal sealed class TriggerZoneFactory : ITriggerZoneFactory
 {
     private static readonly TimeSpan checkInterval = TimeSpan.FromSeconds(0.25);
 
+    private readonly IGameSession session;
     private readonly IPerPluginSavedState savedState;
     private readonly ILog log;
     private readonly Func<WorldspaceOrCellPosition?> getPlayerPosition;
     private readonly Func<FormId<ObjectReference>, WorldspaceOrCellPosition?> getReferencePosition;
     private readonly List<Zone> zones = [];
 
-    // Frames run at the main menu, before the game may have built the player, and during a load, before the load has moved the player.
-    private bool gameLoaded;
-
-    internal TriggerZoneFactory(IGameEvents events, IPerPluginSavedState savedState, ILog log, Func<WorldspaceOrCellPosition?> getPlayerPosition, Func<FormId<ObjectReference>, WorldspaceOrCellPosition?> getReferencePosition)
+    internal TriggerZoneFactory(IGameEvents events, IGameSession session, IPerPluginSavedState savedState, ILog log, Func<WorldspaceOrCellPosition?> getPlayerPosition,
+        Func<FormId<ObjectReference>, WorldspaceOrCellPosition?> getReferencePosition)
     {
+        this.session = session;
         this.savedState = savedState;
         this.log = log;
         this.getPlayerPosition = getPlayerPosition;
         this.getReferencePosition = getReferencePosition;
         events.OnFrame.SubscribeEvery(checkInterval, _ => Check());
-        events.OnNewGameOrSaveLoading.Subscribe(_ => gameLoaded = false);
-        events.OnNewGameOrSaveLoaded.Subscribe(_ => gameLoaded = true);
     }
 
-    internal static TriggerZoneFactory Create(GameTarget gameTarget, IGameEvents events, IPerPluginSavedState savedState, ILog log) =>
-        new(events, savedState, log, () => gameTarget.Player.Is3DLoaded() ? GetWorldspaceOrCellPosition(gameTarget.Player) : null, referenceId => referenceId.FormOrNull is { } reference ? GetWorldspaceOrCellPosition(reference) : null);
+    internal static TriggerZoneFactory Create(GameTarget gameTarget, IGameEvents events, IGameSession session, IPerPluginSavedState savedState, ILog log) =>
+        new(events, session, savedState, log, () => gameTarget.Player.Is3DLoaded() ? GetWorldspaceOrCellPosition(gameTarget.Player) : null, referenceId => referenceId.FormOrNull is { } reference ? GetWorldspaceOrCellPosition(reference) : null);
 
     /// <inheritdoc/>
     public ITriggerZone Create(string key, Func<FormId<ObjectReference>?> getCenterId, float radius)
@@ -51,7 +49,8 @@ internal sealed class TriggerZoneFactory : ITriggerZoneFactory
 
     private void Check()
     {
-        if (!gameLoaded || zones.Count == 0 || getPlayerPosition() is not { } position)
+        // Frames run at the main menu, before the game may have built the player, and during a load, before the load has moved the player.
+        if (!session.IsGameInProgress || zones.Count == 0 || getPlayerPosition() is not { } position)
         {
             return;
         }

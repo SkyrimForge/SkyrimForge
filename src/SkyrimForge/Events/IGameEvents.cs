@@ -6,7 +6,7 @@ namespace SkyrimForge.Events;
 /// <summary>The game events the framework exposes to plugins.</summary>
 /// <remarks>
 /// A handler runs on the thread that raises its event, before the code that raised it continues.
-/// The game's thread raises <see cref="OnFrame"/>, the SKSE events from <see cref="OnPostLoad"/> to <see cref="OnSaveDeleted"/> other than <see cref="OnDataLoaded"/>,
+/// The game's thread raises <see cref="OnFrame"/>, the events from <see cref="OnPostLoad"/> to <see cref="OnSaveDeleted"/> other than <see cref="OnDataLoaded"/>,
 /// mouse events mostly, and most events of menus, the crosshair, sleeping, waiting, crafting, and loading cells.
 /// Most other events arrive on worker threads, or on a cell-loading thread. Handlers on different worker threads run at the same time.
 /// In a handler on any of those threads,
@@ -62,6 +62,17 @@ public partial interface IGameEvents
     /// <summary>Raised as a new game starts, after <see cref="OnNewGame"/>, and once a save finishes loading, after <see cref="OnSaveLoaded"/>.</summary>
     /// <remarks>For a new game it is raised before the game has loaded the character, as <see cref="OnNewGame"/> is.</remarks>
     IGameEvent<NewGameOrSaveLoadedEventArgs> OnNewGameOrSaveLoaded { get; }
+
+    /// <summary>Raised as a game begins, after <see cref="OnNewGameOrSaveLoaded"/>.</summary>
+    /// <remarks>
+    /// Also raised as the loading menu closes with the player in a cell while no game is in progress,
+    /// as when the console's coc command begins a game at the main menu, which raises no <see cref="OnNewGameOrSaveLoaded"/>.
+    /// <see cref="IGameSession.IsGameInProgress"/> is true from this event until <see cref="OnGameEnd"/>.
+    /// </remarks>
+    IGameEvent<GameBeginEventArgs> OnGameBegin { get; }
+
+    /// <summary>Raised as the game in progress ends, when the main menu opens or before <see cref="OnNewGameOrSaveLoading"/>.</summary>
+    IGameEvent<GameEndEventArgs> OnGameEnd { get; }
 
     /// <summary>Raised as the game begins writing a save file.</summary>
     /// <remarks>

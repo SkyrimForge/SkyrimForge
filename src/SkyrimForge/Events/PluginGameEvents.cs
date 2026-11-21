@@ -26,6 +26,10 @@ internal sealed partial class PluginGameEvents(IGameEvents events, ILog log) : I
 
     public IGameEvent<NewGameOrSaveLoadedEventArgs> OnNewGameOrSaveLoaded => WithLog(events.OnNewGameOrSaveLoaded, nameof(OnNewGameOrSaveLoaded));
 
+    public IGameEvent<GameBeginEventArgs> OnGameBegin => WithLog(events.OnGameBegin, nameof(OnGameBegin));
+
+    public IGameEvent<GameEndEventArgs> OnGameEnd => WithLog(events.OnGameEnd, nameof(OnGameEnd));
+
     public IGameEvent<SaveEventArgs> OnSaveWriting => WithLog(events.OnSaveWriting, nameof(OnSaveWriting));
 
     public IGameEvent<SaveEventArgs> OnSaveDeleted => WithLog(events.OnSaveDeleted, nameof(OnSaveDeleted));

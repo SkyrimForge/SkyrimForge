@@ -21,6 +21,8 @@ internal sealed unsafe partial class GameEvents : IGameEvents
     private readonly GameEvent<NewGameOrSaveLoadingEventArgs> onNewGameOrSaveLoading;
     private readonly GameEvent<SaveLoadedEventArgs> onSaveLoaded;
     private readonly GameEvent<NewGameOrSaveLoadedEventArgs> onNewGameOrSaveLoaded;
+    private readonly GameEvent<GameBeginEventArgs> onGameBegin;
+    private readonly GameEvent<GameEndEventArgs> onGameEnd;
     private readonly GameEvent<SaveEventArgs> onSaveWriting;
     private readonly GameEvent<SaveEventArgs> onSaveDeleted;
     private readonly ILog log;
@@ -31,15 +33,19 @@ internal sealed unsafe partial class GameEvents : IGameEvents
     // Real time, because the game's run-time counter runs slow and its frame interval runs ahead while a menu opens or closes.
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private readonly Func<bool> isGamePaused;
+    private readonly Func<bool> isPlayerInCell;
     private readonly KeyCombinationEvents keyCombinations;
 
     private TimeSpan unpausedTime;
     private TimeSpan? lastFrameTime;
+    // Changed only on the game's thread, which receives the SKSE new-game and load messages and the main and loading menu events.
+    private bool gameInProgress;
 
-    private GameEvents(ILog log, bool runningVr, Func<bool> isGamePaused, IKeyboardReader keyboardReader)
+    private GameEvents(ILog log, bool runningVr, Func<bool> isGamePaused, Func<bool> isPlayerInCell, IKeyboardReader keyboardReader)
     {
         this.log = log;
         this.isGamePaused = isGamePaused;
+        this.isPlayerInCell = isPlayerInCell;
         onFrame = new GameEvent<FrameEventArgs>(ex => LogSubscriberDropped(nameof(OnFrame), ex));
         onPostLoad = new GameEvent<PostLoadEventArgs>(ex => LogSubscriberDropped(nameof(OnPostLoad), ex));
         onPostPostLoad = new GameEvent<PostPostLoadEventArgs>(ex => LogSubscriberDropped(nameof(OnPostPostLoad), ex));
@@ -50,11 +56,26 @@ internal sealed unsafe partial class GameEvents : IGameEvents
         onNewGameOrSaveLoading = new GameEvent<NewGameOrSaveLoadingEventArgs>(ex => LogSubscriberDropped(nameof(OnNewGameOrSaveLoading), ex));
         onSaveLoaded = new GameEvent<SaveLoadedEventArgs>(ex => LogSubscriberDropped(nameof(OnSaveLoaded), ex));
         onNewGameOrSaveLoaded = new GameEvent<NewGameOrSaveLoadedEventArgs>(ex => LogSubscriberDropped(nameof(OnNewGameOrSaveLoaded), ex));
+        onGameBegin = new GameEvent<GameBeginEventArgs>(ex => LogSubscriberDropped(nameof(OnGameBegin), ex));
+        onGameEnd = new GameEvent<GameEndEventArgs>(ex => LogSubscriberDropped(nameof(OnGameEnd), ex));
         onSaveWriting = new GameEvent<SaveEventArgs>(ex => LogSubscriberDropped(nameof(OnSaveWriting), ex));
         onSaveDeleted = new GameEvent<SaveEventArgs>(ex => LogSubscriberDropped(nameof(OnSaveDeleted), ex));
         OnPostLoad = runningVr ? new UnraisedVrEvent<PostLoadEventArgs>(onPostLoad, nameof(OnPostLoad), log) : onPostLoad;
         OnPostPostLoad = runningVr ? new UnraisedVrEvent<PostPostLoadEventArgs>(onPostPostLoad, nameof(OnPostPostLoad), log) : onPostPostLoad;
         InitializeGeneratedEvents();
+        // Subscribed first, so OnGameBegin and OnGameEnd are raised before a plugin's handler for the same menu event runs.
+        // The loading menu also closes at startup and after a return to the main menu, both times with the player in no cell.
+        onMenuOpenClose.Subscribe(args =>
+        {
+            if (args.MenuName == MainMenu.MenuName && args.Opening)
+            {
+                EndGame();
+            }
+            else if (args.MenuName == LoadingMenu.MenuName && !args.Opening && isPlayerInCell())
+            {
+                BeginGame();
+            }
+        });
         keyCombinations = new KeyCombinationEvents(onInput, keyboardReader, ex => LogSubscriberDropped(nameof(OnKeyDown), ex));
     }
 
@@ -89,6 +110,12 @@ internal sealed unsafe partial class GameEvents : IGameEvents
     public IGameEvent<NewGameOrSaveLoadedEventArgs> OnNewGameOrSaveLoaded => onNewGameOrSaveLoaded;
 
     /// <inheritdoc/>
+    public IGameEvent<GameBeginEventArgs> OnGameBegin => onGameBegin;
+
+    /// <inheritdoc/>
+    public IGameEvent<GameEndEventArgs> OnGameEnd => onGameEnd;
+
+    /// <inheritdoc/>
     public IGameEvent<SaveEventArgs> OnSaveWriting => onSaveWriting;
 
     /// <inheritdoc/>
@@ -97,9 +124,9 @@ internal sealed unsafe partial class GameEvents : IGameEvents
     /// <inheritdoc/>
     public IGameEvent<InputEventArgs> OnKeyDown(BSKeyboardDevice.Keys.Key key, ModifierKeys modifiers) => keyCombinations.Get(key, modifiers);
 
-    public static GameEvents Create(ILog log, bool runningVr, Func<bool> isGamePaused, IKeyboardReader keyboardReader)
+    public static GameEvents Create(ILog log, bool runningVr, Func<bool> isGamePaused, Func<bool> isPlayerInCell, IKeyboardReader keyboardReader)
     {
-        var events = new GameEvents(log, runningVr, isGamePaused, keyboardReader);
+        var events = new GameEvents(log, runningVr, isGamePaused, isPlayerInCell, keyboardReader);
         instance = events;
         InstallOnFrame(log);
         NativeGlobals.SF_Lifecycle_Register(&OnLifecycleHook);
@@ -120,21 +147,43 @@ internal sealed unsafe partial class GameEvents : IGameEvents
             case SessionMessage.InputLoaded: events.onInputLoaded.Raise(default); break;
             case SessionMessage.DataLoaded: events.onDataLoaded.Raise(default); break;
             case SessionMessage.NewGame:
+                events.EndGame();
                 events.onNewGameOrSaveLoading.Raise(default);
                 events.onNewGame.Raise(default);
                 events.onNewGameOrSaveLoaded.Raise(default);
+                events.BeginGame();
                 break;
             case SessionMessage.PreLoadGame:
+                events.EndGame();
                 events.onNewGameOrSaveLoading.Raise(default);
                 events.onSaveLoading.Raise(save);
                 break;
             case SessionMessage.PostLoadGame:
                 events.onSaveLoaded.Raise(default);
                 events.onNewGameOrSaveLoaded.Raise(default);
+                events.BeginGame();
                 break;
             case SessionMessage.SaveGame: events.onSaveWriting.Raise(save); break;
             case SessionMessage.DeleteGame: events.onSaveDeleted.Raise(save); break;
             default: break;
+        }
+    }
+
+    private void BeginGame()
+    {
+        if (!gameInProgress)
+        {
+            gameInProgress = true;
+            onGameBegin.Raise(default);
+        }
+    }
+
+    private void EndGame()
+    {
+        if (gameInProgress)
+        {
+            gameInProgress = false;
+            onGameEnd.Raise(default);
         }
     }
 

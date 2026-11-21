@@ -21,9 +21,11 @@ internal sealed class ServiceResolver
         ServiceCollection.Add<IConsole>(() => new GameConsole());
         ServiceCollection.Add<IConsoleCommands>(() => new ConsoleCommands());
         ServiceCollection.Add<IFrameworkFunctionHooks>(() => new FunctionHooks(Product.Name));
-        ServiceCollection.Add<IGameSession>(() => new GameSession(events, log));
+        // Constructed here rather than on first request, so it receives every OnGameBegin and OnGameEnd, and its handlers run before any plugin's.
+        var session = new GameSession(events, log);
+        ServiceCollection.Add<IGameSession>(() => session);
         ServiceCollection.Add<IDebug>(() => new Debug());
-        ServiceCollection.Add<ITimekeeper>(() => new Timekeeper(events, ServiceCollection.GetRequired<IGameSession>(), TimeProvider.System));
+        ServiceCollection.Add<ITimekeeper>(() => new Timekeeper(events, session, TimeProvider.System));
         ServiceCollection.Add<IModEvents>(() => new ModEvents());
         ServiceCollection.Add<IGameFileSystem>(() => new GameFileSystem());
         ServiceCollection.Add<ISkseLogDirectory>(() => new SkseLogDirectory(skseLogDirectory));

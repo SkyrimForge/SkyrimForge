@@ -44,9 +44,11 @@ public static class Bootstrap
         {
             log.Write($"{StartedMessage} on .NET {Environment.Version} in {CurrentProcessFileName} (Process ID: {Environment.ProcessId})");
 
-            GameTarget gameTarget = new(new SingletonSource());
+            var singletonSource = new SingletonSource();
+            GameTarget gameTarget = new(singletonSource);
 
-            IGameEvents events = GameEvents.Create(log, CurrentGameEdition.Value == GameEdition.VR, () => gameTarget.UI.GameIsPaused(), new KeyboardReader(gameTarget));
+            IGameEvents events = GameEvents.Create(log, CurrentGameEdition.Value == GameEdition.VR, () => gameTarget.UI.GameIsPaused(),
+                () => PlayerCharacter.OrNull(singletonSource.GetPlayerAddress())?.ParentCell != null, new KeyboardReader(gameTarget));
 
             RunPlugins(gameTarget, events, log, logDirectory);
             return 0;

@@ -14,4 +14,8 @@ public interface IGameSession
     /// A cancellation token canceled as a new game starts or a save starts loading, on <see cref="IGameEvents.OnNewGameOrSaveLoading"/>.
     /// </summary>
     CancellationToken NewGameOrSaveLoading { get; }
+
+    /// <summary>Whether a game is in progress, from <see cref="IGameEvents.OnGameBegin"/> until <see cref="IGameEvents.OnGameEnd"/>.</summary>
+    /// <remarks>It is false at the main menu and while a save loads.</remarks>
+    bool IsGameInProgress { get; }
 }

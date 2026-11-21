@@ -7,24 +7,22 @@ namespace SkyrimForge.Game;
 
 internal sealed class CalendarTimerFactory : ICalendarTimerFactory
 {
+    private readonly IGameSession session;
     private readonly IPerPluginSavedState savedState;
     private readonly ILog log;
     private readonly Func<TimeSpan> getTimePassed;
     private readonly List<CalendarTimer> timers = [];
 
-    // Frames run at the main menu and during a load.
-    private bool gameLoaded;
-
     private TimeSpan? nextDueTime;
 
-    internal CalendarTimerFactory(IGameEvents events, IPerPluginSavedState savedState, ILog log, Func<TimeSpan> getTimePassed)
+    internal CalendarTimerFactory(IGameEvents events, IGameSession session, IPerPluginSavedState savedState, ILog log, Func<TimeSpan> getTimePassed)
     {
+        this.session = session;
         this.savedState = savedState;
         this.log = log;
         this.getTimePassed = getTimePassed;
         events.OnFrame.Subscribe(_ => Check());
-        events.OnNewGameOrSaveLoading.Subscribe(_ => gameLoaded = false);
-        events.OnNewGameOrSaveLoaded.Subscribe(_ => Load());
+        events.OnGameBegin.Subscribe(_ => UpdateNextDueTime());
     }
 
     /// <inheritdoc/>
@@ -38,25 +36,17 @@ internal sealed class CalendarTimerFactory : ICalendarTimerFactory
         }
         var timer = new CalendarTimer(key, savedState.GetRecordPair<SavedCalendarTimer>(keyPrefix + key), getTimePassed, UpdateNextDueTime, log);
         timers.Add(timer);
-        // A timer created in a loaded game can be running in it.
-        if (gameLoaded)
-        {
-            UpdateNextDueTime();
-        }
-        return timer;
-    }
-
-    private void Load()
-    {
-        gameLoaded = true;
+        // A timer created in a game in progress can be running in it.
         UpdateNextDueTime();
+        return timer;
     }
 
     private void UpdateNextDueTime() => nextDueTime = timers.Min(timer => timer.DueTime);
 
     private void Check()
     {
-        if (!gameLoaded || nextDueTime is not { } dueTime)
+        // Frames run at the main menu and during a load.
+        if (!session.IsGameInProgress || nextDueTime is not { } dueTime)
         {
             return;
         }

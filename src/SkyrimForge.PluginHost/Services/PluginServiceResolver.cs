@@ -71,6 +71,7 @@ internal sealed class PluginServiceResolver
             (
                 serviceCollection.GetRequired<GameTarget>(),
                 serviceCollection.GetRequired<IGameEvents>(),
+                serviceCollection.GetRequired<IGameSession>(),
                 serviceCollection.GetRequired<IPerPluginSavedState>(),
                 serviceCollection.GetRequired<ILog>()
             ));
@@ -80,6 +81,7 @@ internal sealed class PluginServiceResolver
             return new CalendarTimerFactory
             (
                 serviceCollection.GetRequired<IGameEvents>(),
+                serviceCollection.GetRequired<IGameSession>(),
                 serviceCollection.GetRequired<IPerPluginSavedState>(),
                 serviceCollection.GetRequired<ILog>(),
                 () => gameTarget.Calendar.TimePassed

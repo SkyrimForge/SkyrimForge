@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Runtime.InteropServices;
 
 namespace SkyrimForge.Game;
@@ -71,6 +72,17 @@ public static class GFxValueExtensions
             return NativeSupplements.SF_GFxValue_SetElementString(value.Address, idx, val);
         }
 
+        /// <summary>Copies the elements of this ActionScript array into values that stay valid, even if the array changes, until the list is disposed.</summary>
+        /// <exception cref="InvalidOperationException">The value is not an ActionScript array.</exception>
+        public ScaleformValueList GetElements()
+        {
+            if (!value.IsArray())
+            {
+                throw new InvalidOperationException("The Scaleform value is not an array, so it has no elements.");
+            }
+            return new ScaleformValueList([.. Enumerable.Range(0, (int)value.GetArraySize()).Select(i => CopyElement(value, (uint)i))]);
+        }
+
         /// <summary>Reads the member <paramref name="name"/> of this ActionScript object if it is an ActionScript Boolean.</summary>
         /// <returns>Whether the object has the member and it is a Boolean.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="name"/> is <c>null</c>.</exception>
@@ -113,6 +125,14 @@ public static class GFxValueExtensions
             ScaleformArgument.Split(args, out uint[] kinds, out double[] numbers, out string?[] texts, out nint[] values);
             return NativeSupplements.SF_GFxValue_InvokeArguments(value.Address, name, result?.Address ?? 0, kinds, numbers, texts, values, args.Length);
         }
+    }
+
+    // A new value is undefined, and stays undefined if the element cannot be read.
+    private static ScaleformValue CopyElement(GFxValue array, uint index)
+    {
+        ScaleformValue element = ScaleformValue.Create();
+        array.GetElement(index, element.Value);
+        return element;
     }
 }
 

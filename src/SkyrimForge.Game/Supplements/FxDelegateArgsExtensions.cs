@@ -15,11 +15,8 @@ public static class FxDelegateArgsExtensions
         public IReadOnlyList<GFxValue> Args =>
             [.. Enumerable.Range(0, (int)call.GetArgCount()).Select(i => GFxValue.FromAddress(NativeSupplements.SF_FxDelegateArgs_Arg(call.Address, (uint)i)))];
 
-        /// <summary>Copies the values in the array of parameters the movie passed, so they can be read after the call's handler returns.</summary>
-        /// <returns>
-        /// Each value as a string for an ActionScript String, a double for a Number, and a bool for a Boolean,
-        /// or <c>null</c> for any other value. An object, an array, or a display object is part of the movie and is not copied.
-        /// </returns>
+        /// <summary>Copies the values the movie passed, so they can be read after the call's handler returns.</summary>
+        /// <returns>Each String as a string, Number as a double, and Boolean as a bool, or <c>null</c> for any other value and for a String whose text pointer is null.</returns>
         /// <remarks>Call it only while the call's handler runs.</remarks>
         public IReadOnlyList<object?> CopyArgs() => [.. call.Args.Select(CopyPlainValue)];
 

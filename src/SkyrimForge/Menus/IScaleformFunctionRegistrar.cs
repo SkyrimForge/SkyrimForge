@@ -32,6 +32,27 @@ public interface IScaleformFunctionRegistrar
     /// <exception cref="InvalidOperationException">Setting the member on <paramref name="target"/> returned false.</exception>
     void Register(IGFxMovie movie, GFxValue target, string name, Action<GFxFunctionHandler.Params> handler);
 
+    /// <summary>Replaces the function named <paramref name="name"/> on <paramref name="target"/> with a delegate that can run the function it replaces.</summary>
+    /// <param name="movie">The movie that contains <paramref name="target"/>, which is <c>UiMovie</c> on the menu being extended.</param>
+    /// <param name="target">The ActionScript object whose member is replaced, such as a clip or a class's prototype.</param>
+    /// <param name="name">The member's name.</param>
+    /// <param name="handler">
+    /// The delegate that runs for each call, with the call as <see cref="Register"/> passes it.
+    /// Its second argument runs the replaced function with the same <c>this</c> and arguments,
+    /// and writes the function's return value into <c>RetVal</c>, which the delegate may then change. Both arguments are valid only while the delegate runs.
+    /// </param>
+    /// <remarks>
+    /// The replaced function is stored as a member of the movie's <c>_global</c> until the movie is destroyed.
+    /// Wrapping the member again wraps this delegate, which then runs when the later delegate calls its second argument.
+    /// </remarks>
+    /// <exception cref="ArgumentNullException"><paramref name="name"/> or <paramref name="handler"/> is <c>null</c>.</exception>
+    /// <exception cref="ArgumentException"><paramref name="name"/> is empty.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// <paramref name="target"/> has no member named <paramref name="name"/> whose value is an object, as a function is,
+    /// the movie's <c>_global</c> would not store the function, or setting the member on <paramref name="target"/> returned false.
+    /// </exception>
+    void Wrap(IGFxMovie movie, GFxValue target, string name, Action<GFxFunctionHandler.Params, Action> handler);
+
     /// <summary>
     /// Handles the calls a game menu's movie makes through <c>gfx.io.GameDelegate.call</c> under <paramref name="name"/>,
     /// in place of the handler the game registers for the name, if it registers one.

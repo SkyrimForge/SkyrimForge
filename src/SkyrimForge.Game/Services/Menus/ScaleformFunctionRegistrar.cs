@@ -4,6 +4,7 @@ using SkyrimForge.Menus;
 using System;
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace SkyrimForge.Game;
 
@@ -13,6 +14,8 @@ internal sealed class ScaleformFunctionRegistrar(ILog log) : IScaleformFunctionR
 
     // Static because SKSE calls one callback for every plugin.
     private static readonly ConcurrentQueue<GameEvent<ScaleformMovieCreatedEventArgs>> movieEvents = new();
+
+    private static int wrapCount;
 
     private GameEvent<ScaleformMovieCreatedEventArgs>? onMovieCreated;
 
@@ -34,6 +37,40 @@ internal sealed class ScaleformFunctionRegistrar(ILog log) : IScaleformFunctionR
             }
         }
         throw new InvalidOperationException($"The Scaleform object rejected a member named \"{name}\".");
+    }
+
+    public void Wrap(IGFxMovie movie, GFxValue target, string name, Action<GFxFunctionHandler.Params, Action> handler)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        ArgumentNullException.ThrowIfNull(handler);
+
+        // The replaced function is stored in the movie, which frees it when the movie is destroyed.
+        // The count is shared by every plugin, so no two wraps store their replaced functions under the same name.
+        string replacedPath = $"_global.skyrimForgeReplaced{Interlocked.Increment(ref wrapCount)}";
+        using (ScaleformValue replaced = ScaleformValue.Create())
+        {
+            if (!target.GetMember(name, replaced.Value) || !replaced.Value.IsObject())
+            {
+                throw new InvalidOperationException($"The Scaleform object has no member named \"{name}\" whose value is an object, as a function is.");
+            }
+            if (!movie.SetVariable(replacedPath, replaced.Value, GFxMovie.SetVarType.kNormal))
+            {
+                throw new InvalidOperationException($"The movie's _global would not store the replaced function \"{name}\".");
+            }
+        }
+        Register(movie, target, name, call => handler(call, () => CallReplaced(call, replacedPath)));
+    }
+
+    // Function.prototype.call takes the value of this ahead of the arguments.
+    private static void CallReplaced(GFxFunctionHandler.Params call, string replacedPath)
+    {
+        using (ScaleformValue replaced = ScaleformValue.Create(), undefined = ScaleformValue.Create())
+        {
+            if (call.Movie is { } movie && movie.GetVariable(replaced.Value, replacedPath))
+            {
+                replaced.Value.Invoke("call", call.RetVal, [call.ThisPtr ?? undefined.Value, .. call.Args.Get()]);
+            }
+        }
     }
 
     public void RegisterMenuCall(string typeName, string name, Action<FxDelegateArgs, Action> handler)

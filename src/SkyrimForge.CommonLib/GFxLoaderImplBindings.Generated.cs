@@ -9,6 +9,7 @@ public static class GFxLoaderImplBindings
 {
     extension(GFxLoaderImpl self)
     {
+        public bool IsVerboseActionErrors() => NativeBindings.SF_GFxLoaderImpl_IsVerboseActionErrors(self.Address);
         public GLock Lock => GLock.FromAddress(NativeBindings.SF_GFxLoaderImpl_Lock_Get(self.Address));
         public GFxStateBagImpl? StateBagImpl { get => GFxStateBagImpl.OrNull(NativeBindings.SF_GFxLoaderImpl_StateBagImpl_Get(self.Address)); set => NativeBindings.SF_GFxLoaderImpl_StateBagImpl_Set(self.Address, value?.Address ?? 0); }
     }

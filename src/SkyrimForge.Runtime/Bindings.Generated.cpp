@@ -7467,9 +7467,13 @@ SF_EXPORT RE::IXAudio2* SF_BSXAudio2Audio_XAudio_Get(RE::BSXAudio2Audio* self) {
 SF_EXPORT void SF_BSXAudio2Audio_XAudio_Set(RE::BSXAudio2Audio* self, RE::IXAudio2* value) { self->XAudio = value; }
 SF_EXPORT unsigned int SF_BSXAudio2DataSrc_AudioBytes_Get(RE::BSXAudio2DataSrc* self) { return self->audioBytes; }
 SF_EXPORT void SF_BSXAudio2DataSrc_AudioBytes_Set(RE::BSXAudio2DataSrc* self, unsigned int value) { self->audioBytes = value; }
+SF_EXPORT unsigned int SF_BSXAudio2DataSrc_Flags_Get(RE::BSXAudio2DataSrc* self) { return self->flags; }
+SF_EXPORT void SF_BSXAudio2DataSrc_Flags_Set(RE::BSXAudio2DataSrc* self, unsigned int value) { self->flags = value; }
 SF_EXPORT RE::tWAVEFORMATEX* SF_BSXAudio2DataSrc_Format_Get(RE::BSXAudio2DataSrc* self) { return &self->format; }
 SF_EXPORT unsigned int SF_BSXAudio2DataSrc_SourceBytes_Get(RE::BSXAudio2DataSrc* self) { return self->sourceBytes; }
 SF_EXPORT void SF_BSXAudio2DataSrc_SourceBytes_Set(RE::BSXAudio2DataSrc* self, unsigned int value) { self->sourceBytes = value; }
+SF_EXPORT RE::BSResource::StreamBase* SF_BSXAudio2DataSrc_Stream_Get(RE::BSXAudio2DataSrc* self) { return self->stream; }
+SF_EXPORT void SF_BSXAudio2DataSrc_Stream_Set(RE::BSXAudio2DataSrc* self, RE::BSResource::StreamBase* value) { self->stream = value; }
 SF_EXPORT std::int32_t SF_BSXAudio2DataSrc__StreamPacket_Data(RE::BSXAudio2DataSrc::StreamPacket* self, std::byte* buffer, std::int32_t capacity) { return SF_CopyEntries(self->data, buffer, capacity); }
 SF_EXPORT bool SF_BSXAudio2DataSrc__StreamPacket_Data_Set(RE::BSXAudio2DataSrc::StreamPacket* self, std::int32_t index, std::byte value) { if (index >= 0 && static_cast<std::size_t>(index) < std::size(self->data)) { self->data[index] = value; return true; } return false; }
 SF_EXPORT unsigned int SF_BSXAudio2DataSrc__StreamPacket_DataOffset_Get(RE::BSXAudio2DataSrc::StreamPacket* self) { return self->dataOffset; }
@@ -11120,9 +11124,11 @@ SF_EXPORT RE::GFxLoaderImpl* SF_GFxLoader_GetLoaderImpl(RE::GFxLoader* self) { r
 SF_EXPORT RE::GFxStateBag* SF_GFxLoader_GetStateBagImpl(RE::GFxLoader* self) { return self->GetStateBagImpl(); }
 SF_EXPORT RE::GFxLoaderImpl* SF_GFxLoader_Impl_Get(RE::GFxLoader* self) { return self->impl.get(); }
 SF_EXPORT RE::GFxResourceLib* SF_GFxLoader_StrongResourceLib_Get(RE::GFxLoader* self) { return self->strongResourceLib.get(); }
+SF_EXPORT bool SF_GFxLoaderImpl_IsVerboseActionErrors(RE::GFxLoaderImpl* self) { return self->IsVerboseActionErrors(); }
 SF_EXPORT RE::GLock* SF_GFxLoaderImpl_Lock_Get(RE::GFxLoaderImpl* self) { return &self->lock; }
 SF_EXPORT RE::GFxStateBagImpl* SF_GFxLoaderImpl_StateBagImpl_Get(RE::GFxLoaderImpl* self) { return self->stateBagImpl; }
 SF_EXPORT void SF_GFxLoaderImpl_StateBagImpl_Set(RE::GFxLoaderImpl* self, RE::GFxStateBagImpl* value) { self->stateBagImpl = value; }
+SF_EXPORT bool SF_GFxLog_IsVerboseActionErrors(RE::GFxLog* self) { return self->IsVerboseActionErrors(); }
 SF_EXPORT void SF_GFxMovie_CreateArray(RE::GFxMovie* self, RE::GFxValue* a0) { self->CreateArray(a0); }
 SF_EXPORT void SF_GFxMovie_CreateFunction(RE::GFxMovie* self, RE::GFxValue* a0, RE::GFxFunctionHandler* a1, void* a2) { self->CreateFunction(a0, a1, a2); }
 SF_EXPORT void SF_GFxMovie_CreateObject(RE::GFxMovie* self, RE::GFxValue* a0, const char* a1, RE::GFxValue* const* a2, std::int32_t a2Count) { std::vector<RE::GFxValue> local2; local2.reserve(a2Count); for (std::int32_t a2Index = 0; a2Index < a2Count; ++a2Index) { local2.push_back(*a2[a2Index]); } self->CreateObject(a0, a1, local2.data(), static_cast<unsigned int>(local2.size())); }
@@ -11286,6 +11292,7 @@ SF_EXPORT RE::GFxState::StateType SF_GFxState_GetStateType(RE::GFxState* self) {
 SF_EXPORT RE::GFxState* SF_GFxStateBag_GetState(RE::GFxStateBag* self, RE::GFxState::StateType a0) { return self->GetState(a0).get(); }
 SF_EXPORT RE::GFxState* SF_GFxStateBag_GetStateAddRef(RE::GFxStateBag* self, RE::GFxState::StateType a0) { return self->GetStateAddRef(a0); }
 SF_EXPORT void SF_GFxStateBag_SetState(RE::GFxStateBag* self, RE::GFxState::StateType a0, RE::GFxState* a1) { self->SetState(a0, a1); }
+SF_EXPORT bool SF_GFxStateBagImpl_IsVerboseActionErrors(RE::GFxStateBagImpl* self) { return self->IsVerboseActionErrors(); }
 SF_EXPORT bool SF_GFxTranslator_CanReceiveHTML(RE::GFxTranslator* self) { return self->CanReceiveHTML(); }
 SF_EXPORT RE::GFxTranslator::TranslateCap SF_GFxTranslator_GetCaps(RE::GFxTranslator* self) { return self->GetCaps(); }
 SF_EXPORT bool SF_GFxTranslator_HandlesCustomWordWrapping(RE::GFxTranslator* self) { return self->HandlesCustomWordWrapping(); }
@@ -11827,8 +11834,14 @@ SF_EXPORT int SF_GViewport_Width_Get(RE::GViewport* self) { return self->width; 
 SF_EXPORT void SF_GViewport_Width_Set(RE::GViewport* self, int value) { self->width = value; }
 SF_EXPORT bool SF_GameSettingCollection_CloseHandle(RE::GameSettingCollection* self) { return self->CloseHandle(); }
 SF_EXPORT RE::Setting* SF_GameSettingCollection_GetSetting(RE::GameSettingCollection* self, const char* a0) { return self->GetSetting(a0); }
+SF_EXPORT void* SF_GameSettingCollection_Handle_Get(RE::GameSettingCollection* self) { return self->handle; }
+SF_EXPORT void SF_GameSettingCollection_InsertSetting(RE::GameSettingCollection* self, RE::Setting* a0) { self->InsertSetting(a0); }
 SF_EXPORT bool SF_GameSettingCollection_OpenHandle(RE::GameSettingCollection* self, bool a0) { return self->OpenHandle(a0); }
+SF_EXPORT void SF_GameSettingCollection_ReadAllSettings(RE::GameSettingCollection* self) { self->ReadAllSettings(); }
 SF_EXPORT bool SF_GameSettingCollection_ReadSetting(RE::GameSettingCollection* self, RE::Setting* a0) { return self->ReadSetting(a0); }
+SF_EXPORT void SF_GameSettingCollection_RemoveSetting(RE::GameSettingCollection* self, RE::Setting* a0) { self->RemoveSetting(a0); }
+SF_EXPORT const char* SF_GameSettingCollection_SubKey_Get(RE::GameSettingCollection* self) { return self->subKey; }
+SF_EXPORT void SF_GameSettingCollection_WriteAllSettings(RE::GameSettingCollection* self) { self->WriteAllSettings(); }
 SF_EXPORT bool SF_GameSettingCollection_WriteSetting(RE::GameSettingCollection* self, RE::Setting* a0) { return self->WriteSetting(a0); }
 SF_EXPORT RE::IGiftMenuScriptCallback* SF_GiftMenu_GetCallbackFn() { return RE::GiftMenu::GetCallbackFn(); }
 SF_EXPORT RE::BGSListForm* SF_GiftMenu_GetFilterList() { return RE::GiftMenu::GetFilterList(); }
@@ -12489,12 +12502,18 @@ SF_EXPORT bool SF_IMovementState_CanStrafe(RE::IMovementState* self) { return se
 SF_EXPORT void SF_IMovementState_DoGetMovementRotation(RE::IMovementState* self, RE::NiPoint3* a0) { self->DoGetMovementRotation(*a0); }
 SF_EXPORT float SF_IMovementState_DoGetMovementSpeed(RE::IMovementState* self) { return self->DoGetMovementSpeed(); }
 SF_EXPORT float SF_IMovementState_DoGetRotationSpeed(RE::IMovementState* self) { return self->DoGetRotationSpeed(); }
-SF_EXPORT void SF_INIPrefSettingCollection_ReadAllSettings(RE::INIPrefSettingCollection* self) { self->ReadAllSettings(); }
-SF_EXPORT void SF_INIPrefSettingCollection_WriteAllSettings(RE::INIPrefSettingCollection* self) { self->WriteAllSettings(); }
 SF_EXPORT bool SF_INISettingCollection_CloseHandle(RE::INISettingCollection* self) { return self->CloseHandle(); }
 SF_EXPORT RE::Setting* SF_INISettingCollection_GetSetting(RE::INISettingCollection* self, const char* a0) { return self->GetSetting(std::string_view(a0)); }
+SF_EXPORT void* SF_INISettingCollection_Handle_Get(RE::INISettingCollection* self) { return self->handle; }
+SF_EXPORT void SF_INISettingCollection_InsertSetting(RE::INISettingCollection* self, RE::Setting* a0) { self->InsertSetting(a0); }
 SF_EXPORT bool SF_INISettingCollection_OpenHandle(RE::INISettingCollection* self, bool a0) { return self->OpenHandle(a0); }
+SF_EXPORT void SF_INISettingCollection_ReadAllSettings(RE::INISettingCollection* self) { self->ReadAllSettings(); }
 SF_EXPORT bool SF_INISettingCollection_ReadSetting(RE::INISettingCollection* self, RE::Setting* a0) { return self->ReadSetting(a0); }
+SF_EXPORT void SF_INISettingCollection_RemoveSetting(RE::INISettingCollection* self, RE::Setting* a0) { self->RemoveSetting(a0); }
+SF_EXPORT std::int32_t SF_INISettingCollection_Settings(RE::INISettingCollection* self, RE::Setting ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->settings, buffer, capacity); }
+SF_EXPORT void SF_INISettingCollection_Settings_PushBack(RE::INISettingCollection* self, RE::Setting * value) { auto& list = self->settings; if (list.empty()) { list.push_front(value); return; } auto last = list.begin(); for (auto next = std::next(last); next != list.end(); ++next) { last = next; } list.insert_after(last, value); }
+SF_EXPORT const char* SF_INISettingCollection_SubKey_Get(RE::INISettingCollection* self) { return self->subKey; }
+SF_EXPORT void SF_INISettingCollection_WriteAllSettings(RE::INISettingCollection* self) { self->WriteAllSettings(); }
 SF_EXPORT bool SF_INISettingCollection_WriteSetting(RE::INISettingCollection* self, RE::Setting* a0) { return self->WriteSetting(a0); }
 SF_EXPORT std::uint32_t SF_INTERIOR_DATA_Ambient_Get(RE::INTERIOR_DATA* self) { return SF_ToBits(self->ambient); }
 SF_EXPORT void SF_INTERIOR_DATA_Ambient_Set(RE::INTERIOR_DATA* self, std::uint32_t value) { self->ambient = SF_FromBits<RE::Color>(value); }

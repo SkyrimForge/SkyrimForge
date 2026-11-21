@@ -21908,6 +21908,12 @@ internal static partial class NativeBindings
     internal static partial void SF_BSXAudio2DataSrc_AudioBytes_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial uint SF_BSXAudio2DataSrc_Flags_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2DataSrc_Flags_Set(nint self, uint value);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSXAudio2DataSrc_Format_Get(nint self);
 
     [LibraryImport(library)]
@@ -21915,6 +21921,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSXAudio2DataSrc_SourceBytes_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSXAudio2DataSrc_Stream_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSXAudio2DataSrc_Stream_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial int SF_BSXAudio2DataSrc__StreamPacket_Data(nint self, ref byte buffer, int capacity);
@@ -32974,6 +32986,10 @@ internal static partial class NativeBindings
     internal static partial nint SF_GFxImageLoader_LoadImage(nint self, string url);
 
     [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_GFxLoaderImpl_IsVerboseActionErrors(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_GFxLoaderImpl_Lock_Get(nint self);
 
     [LibraryImport(library)]
@@ -33006,6 +33022,10 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_GFxLoader_StrongResourceLib_Get(nint self);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_GFxLog_IsVerboseActionErrors(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_GFxMovieDef_CreateInstance(nint self, [MarshalAs(UnmanagedType.U1)] bool initFirstFrame, ulong memoryArena);
@@ -33513,6 +33533,10 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_GFxResource_SetOwnerResourceLib(nint self, nint lib);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_GFxStateBagImpl_IsVerboseActionErrors(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_GFxStateBag_GetState(nint self, GFxState.StateType stateType);
@@ -35166,12 +35190,30 @@ internal static partial class NativeBindings
     internal static partial nint SF_GameSettingCollection_GetSetting(nint self, string name);
 
     [LibraryImport(library)]
+    internal static partial nint SF_GameSettingCollection_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GameSettingCollection_InsertSetting(nint self, nint setting);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_GameSettingCollection_OpenHandle(nint self, [MarshalAs(UnmanagedType.U1)] bool create);
 
     [LibraryImport(library)]
+    internal static partial void SF_GameSettingCollection_ReadAllSettings(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_GameSettingCollection_ReadSetting(nint self, nint setting);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GameSettingCollection_RemoveSetting(nint self, nint setting);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_GameSettingCollection_SubKey_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GameSettingCollection_WriteAllSettings(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
@@ -37271,12 +37313,6 @@ internal static partial class NativeBindings
     internal static partial float SF_IMovementState_DoGetRotationSpeed(nint self);
 
     [LibraryImport(library)]
-    internal static partial void SF_INIPrefSettingCollection_ReadAllSettings(nint self);
-
-    [LibraryImport(library)]
-    internal static partial void SF_INIPrefSettingCollection_WriteAllSettings(nint self);
-
-    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_INISettingCollection_CloseHandle(nint self);
 
@@ -37284,12 +37320,36 @@ internal static partial class NativeBindings
     internal static partial nint SF_INISettingCollection_GetSetting(nint self, string name);
 
     [LibraryImport(library)]
+    internal static partial nint SF_INISettingCollection_Handle_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_INISettingCollection_InsertSetting(nint self, nint setting);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_INISettingCollection_OpenHandle(nint self, [MarshalAs(UnmanagedType.U1)] bool create);
 
     [LibraryImport(library)]
+    internal static partial void SF_INISettingCollection_ReadAllSettings(nint self);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_INISettingCollection_ReadSetting(nint self, nint setting);
+
+    [LibraryImport(library)]
+    internal static partial void SF_INISettingCollection_RemoveSetting(nint self, nint setting);
+
+    [LibraryImport(library)]
+    internal static partial int SF_INISettingCollection_Settings(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_INISettingCollection_Settings_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_INISettingCollection_SubKey_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_INISettingCollection_WriteAllSettings(nint self);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]

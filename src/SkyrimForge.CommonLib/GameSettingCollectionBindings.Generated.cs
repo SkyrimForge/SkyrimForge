@@ -11,8 +11,14 @@ public static class GameSettingCollectionBindings
     {
         public bool CloseHandle() => NativeBindings.SF_GameSettingCollection_CloseHandle(self.Address);
         public Setting? GetSetting(string name) => Setting.OrNull(NativeBindings.SF_GameSettingCollection_GetSetting(self.Address, name ?? throw new System.ArgumentNullException(nameof(name))));
+        public nint Handle => NativeBindings.SF_GameSettingCollection_Handle_Get(self.Address);
+        public void InsertSetting(Setting setting) => NativeBindings.SF_GameSettingCollection_InsertSetting(self.Address, setting.Address);
         public bool OpenHandle(bool create) => NativeBindings.SF_GameSettingCollection_OpenHandle(self.Address, create);
+        public void ReadAllSettings() => NativeBindings.SF_GameSettingCollection_ReadAllSettings(self.Address);
         public bool ReadSetting(Setting setting) => NativeBindings.SF_GameSettingCollection_ReadSetting(self.Address, setting.Address);
+        public void RemoveSetting(Setting setting) => NativeBindings.SF_GameSettingCollection_RemoveSetting(self.Address, setting.Address);
+        public string SubKey => BindingUtility.CopyFixedString(NativeBindings.SF_GameSettingCollection_SubKey_Get(self.Address), 260);
+        public void WriteAllSettings() => NativeBindings.SF_GameSettingCollection_WriteAllSettings(self.Address);
         public bool WriteSetting(Setting setting) => NativeBindings.SF_GameSettingCollection_WriteSetting(self.Address, setting.Address);
     }
 }

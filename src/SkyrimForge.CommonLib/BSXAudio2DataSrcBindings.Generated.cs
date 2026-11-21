@@ -10,7 +10,9 @@ public static class BSXAudio2DataSrcBindings
     extension(BSXAudio2DataSrc self)
     {
         public uint AudioBytes { get => NativeBindings.SF_BSXAudio2DataSrc_AudioBytes_Get(self.Address); set => NativeBindings.SF_BSXAudio2DataSrc_AudioBytes_Set(self.Address, value); }
+        public uint Flags { get => NativeBindings.SF_BSXAudio2DataSrc_Flags_Get(self.Address); set => NativeBindings.SF_BSXAudio2DataSrc_Flags_Set(self.Address, value); }
         public tWAVEFORMATEX Format => tWAVEFORMATEX.FromAddress(NativeBindings.SF_BSXAudio2DataSrc_Format_Get(self.Address));
         public uint SourceBytes { get => NativeBindings.SF_BSXAudio2DataSrc_SourceBytes_Get(self.Address); set => NativeBindings.SF_BSXAudio2DataSrc_SourceBytes_Set(self.Address, value); }
+        public BSResource.StreamBase? Stream { get => BSResource.StreamBase.OrNull(NativeBindings.SF_BSXAudio2DataSrc_Stream_Get(self.Address)); set => NativeBindings.SF_BSXAudio2DataSrc_Stream_Set(self.Address, value?.Address ?? 0); }
     }
 }

@@ -8,16 +8,6 @@ namespace
 		return package && package->data ? skyrim_cast<RE::TESCustomPackageData*>(package->data) : nullptr;
 	}
 
-	std::int32_t Copy(const char* text, char* buffer, std::int32_t capacity)
-	{
-		auto length = static_cast<std::int32_t>(text ? std::strlen(text) : 0);
-		if (length > 0 && length <= capacity)
-		{
-			std::memcpy(buffer, text, static_cast<std::size_t>(length));
-		}
-		return length;
-	}
-
 	const char* GetName(RE::TESCustomPackageData* data, std::int8_t uid)
 	{
 		for (RE::TESCustomPackageData* source : { data, GetCustomData(data->templateParent) })
@@ -57,13 +47,13 @@ SF_EXPORT std::int32_t SF_Package_DataName(RE::TESPackage* package, std::int32_t
 	{
 		return 0;
 	}
-	return Copy(GetName(data, data->data.uids[index]), buffer, capacity);
+	return SF_CopyString(GetName(data, data->data.uids[index]), buffer, capacity);
 }
 
 SF_EXPORT std::int32_t SF_Package_DataTypeName(RE::TESPackage* package, std::int32_t index, char* buffer, std::int32_t capacity)
 {
 	RE::IPackageData* entry = GetEntry(package, index);
-	return entry ? Copy(entry->GetTypeName().c_str(), buffer, capacity) : 0;
+	return entry ? SF_CopyString(entry->GetTypeName(), buffer, capacity) : 0;
 }
 
 SF_EXPORT std::int32_t SF_Package_DataValue(RE::TESPackage* package, std::int32_t index, char* buffer, std::int32_t capacity)
@@ -75,5 +65,5 @@ SF_EXPORT std::int32_t SF_Package_DataValue(RE::TESPackage* package, std::int32_
 	}
 	RE::BSString text;
 	SF_Repair_IPackageData_GetDataAsString(entry, &text, package);
-	return Copy(text.c_str(), buffer, capacity);
+	return SF_CopyString(text, buffer, capacity);
 }

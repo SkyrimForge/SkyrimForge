@@ -101,9 +101,7 @@ SF_EXPORT std::int32_t SF_Saving_SaveFolder(char* buffer, std::int32_t capacity)
     std::filesystem::path folder = logDirectory->parent_path();
     folder += "\\";
     folder += isSet ? localSavePath->GetString() : "Saves\\";
-    const std::u8string utf8Folder = folder.u8string();
-    std::copy_n(utf8Folder.data(), std::min<std::size_t>(utf8Folder.size(), static_cast<std::size_t>(capacity)), buffer);
-    return static_cast<std::int32_t>(utf8Folder.size());
+    return SF_CopyString(reinterpret_cast<const char*>(folder.u8string().c_str()), buffer, capacity);
 }
 
 // Call after the managed side sets its handlers, since SKSE may load a save immediately.

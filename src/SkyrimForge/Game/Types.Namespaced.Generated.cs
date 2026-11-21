@@ -1858,6 +1858,10 @@ namespace SkyrimForge.Game.BSResource
 
         internal static StreamBase FromAddress(nint address) => new StreamBase(address);
 
+        public const uint kWritable = 1;
+        public const uint kRefCountBeg = 4096;
+        public const uint kRefCountMask = 4294963200;
+
         internal static StreamBase? OrNull(nint address) => address != 0 ? new StreamBase(address) : null;
 
         /// <summary>
@@ -2808,6 +2812,9 @@ namespace SkyrimForge.Game.BSScript
 
             internal static NamedStateInfo FromAddress(nint address) => new NamedStateInfo(address);
 
+            public const uint kFuncCountMask = 511;
+            public const uint kFuncOffsetShift = 9;
+
             internal static NamedStateInfo? OrNull(nint address) => address != 0 ? new NamedStateInfo(address) : null;
 
             /// <summary>
@@ -2910,6 +2917,8 @@ namespace SkyrimForge.Game.BSScript
             public UserFlagInfo() => address = 0;
 
             internal static UserFlagInfo FromAddress(nint address) => new UserFlagInfo(address);
+
+            public const ulong kSetOnObject = 1;
 
             internal static UserFlagInfo? OrNull(nint address) => address != 0 ? new UserFlagInfo(address) : null;
         }
@@ -5088,6 +5097,10 @@ namespace SkyrimForge.Game.Movement
         public MaxSpeeds() => address = 0;
 
         internal static MaxSpeeds FromAddress(nint address) => new MaxSpeeds(address);
+
+        public const int kWalk = 0;
+        public const int kRun = 1;
+        public const int kTotal = 2;
 
         internal static MaxSpeeds? OrNull(nint address) => address != 0 ? new MaxSpeeds(address) : null;
     }

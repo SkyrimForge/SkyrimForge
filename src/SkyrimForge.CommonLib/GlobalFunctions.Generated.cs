@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 
 namespace SkyrimForge.Game;
 
-/// <summary>The game's free functions that act on no bound object. One whose first parameter is a bound object is a member of that object's view instead.</summary>
+/// <summary>The free functions CommonLib declares in RE and SKSE, except those whose first parameter points to a bound type, which are members of that type's view.</summary>
 public static class GlobalFunctions
 {
     public static string? ActorValueToString(ActorValue actorValue) => BindingUtility.CopyString(NativeBindings.SF_ActorValueToString(actorValue, out int length), length);
@@ -66,6 +66,44 @@ public static class GlobalFunctions
         public static NiColor Mix(NiColor src, NiColor dest, float percentage) => NativeBindings.SF_ColorUtil_Mix(src, dest, percentage);
     }
 
+    /// <summary>The free functions CommonLib declares in SKSE::InputMap, and the enumerators of the unnamed enums it declares there.</summary>
+    public static class InputMap
+    {
+        public const int kMacro_KeyboardOffset = 0;
+        public const int kMacro_NumKeyboardKeys = 256;
+        public const int kMacro_MouseButtonOffset = 256;
+        public const int kMacro_NumMouseButtons = 8;
+        public const int kMacro_MouseWheelOffset = 264;
+        public const int kMacro_MouseWheelDirections = 2;
+        public const int kMacro_GamepadOffset = 266;
+        public const int kMacro_NumGamepadButtons = 16;
+        public const int kMaxMacros = 282;
+        public const int kGamepadButtonOffset_DPAD_UP = 266;
+        public const int kGamepadButtonOffset_DPAD_DOWN = 267;
+        public const int kGamepadButtonOffset_DPAD_LEFT = 268;
+        public const int kGamepadButtonOffset_DPAD_RIGHT = 269;
+        public const int kGamepadButtonOffset_START = 270;
+        public const int kGamepadButtonOffset_BACK = 271;
+        public const int kGamepadButtonOffset_LEFT_THUMB = 272;
+        public const int kGamepadButtonOffset_RIGHT_THUMB = 273;
+        public const int kGamepadButtonOffset_LEFT_SHOULDER = 274;
+        public const int kGamepadButtonOffset_RIGHT_SHOULDER = 275;
+        public const int kGamepadButtonOffset_A = 276;
+        public const int kGamepadButtonOffset_B = 277;
+        public const int kGamepadButtonOffset_X = 278;
+        public const int kGamepadButtonOffset_Y = 279;
+        public const int kGamepadButtonOffset_LT = 280;
+        public const int kGamepadButtonOffset_RT = 281;
+        public static uint GamepadKeycodeToMask(uint keyCode) => NativeBindings.SF_InputMap_GamepadKeycodeToMask(keyCode);
+        public static uint GamepadMaskToKeycode(uint keyMask) => NativeBindings.SF_InputMap_GamepadMaskToKeycode(keyMask);
+        public static string? GetGamepadButtonName(uint keyCode) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_InputMap_GetGamepadButtonName(keyCode, ref first, capacity));
+        public static string? GetKeyName(uint keyCode) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_InputMap_GetKeyName(keyCode, ref first, capacity));
+        public static string? GetKeyboardKeyName(uint keyCode) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_InputMap_GetKeyboardKeyName(keyCode, ref first, capacity));
+        public static string? GetMouseButtonName(uint keyCode) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_InputMap_GetMouseButtonName(keyCode, ref first, capacity));
+        public static uint ScePadOffsetToXInput(uint keyMask) => NativeBindings.SF_InputMap_ScePadOffsetToXInput(keyMask);
+        public static uint XInputToScePadOffset(uint keyMask) => NativeBindings.SF_InputMap_XInputToScePadOffset(keyMask);
+    }
+
     /// <summary>The free functions CommonLib declares in RE::MagicFormulas.</summary>
     public static class MagicFormulas
     {
@@ -104,6 +142,13 @@ public static class GlobalFunctions
         public static ObjectReference? FindCollidableRef<ThkpCollidable>(ThkpCollidable linkedCollidable) where ThkpCollidable : IhkpCollidable => ObjectReference.OrNull(NativeBindings.SF_TESHavokUtilities_FindCollidableRef(linkedCollidable.Address));
         public static float GetDamageForImpact(float mass, float speed) => NativeBindings.SF_TESHavokUtilities_GetDamageForImpact(mass, speed);
         public static float ScaleGameplayImpulseForce<TbhkRigidBody>(float inputForce, TbhkRigidBody body, bool factorMass) where TbhkRigidBody : IbhkRigidBody => NativeBindings.SF_TESHavokUtilities_ScaleGameplayImpulseForce(inputForce, body.Address, factorMass);
+    }
+
+    /// <summary>The free functions CommonLib declares in SKSE::Translation.</summary>
+    public static class Translation
+    {
+        public static void ParseTranslation(string name) => NativeBindings.SF_Translation_ParseTranslation(name ?? throw new System.ArgumentNullException(nameof(name)));
+        public static string? Translate(string key) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_Translation_Translate(key ?? throw new System.ArgumentNullException(nameof(key)), ref first, capacity));
     }
 
     /// <summary>The free functions CommonLib declares in RE::UIMessageDataFactory.</summary>

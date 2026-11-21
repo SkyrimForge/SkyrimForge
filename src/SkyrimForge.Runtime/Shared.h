@@ -6,6 +6,16 @@
 
 #define SF_EXPORT extern "C" __declspec(dllexport)
 
+inline std::int32_t SF_CopyString(std::string_view text, char* buffer, std::int32_t capacity)
+{
+	const auto total = static_cast<std::int32_t>(text.size());
+	if (total > 0 && total <= capacity)
+	{
+		std::memcpy(buffer, text.data(), static_cast<std::size_t>(total));
+	}
+	return total;
+}
+
 // Returns null on success and a message otherwise. report must not be null.
 extern "C" const char* StartClr(void (*report)(const char*), const char* logDirectory);
 

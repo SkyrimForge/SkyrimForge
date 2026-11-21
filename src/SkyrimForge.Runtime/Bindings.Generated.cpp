@@ -3641,12 +3641,7 @@ SF_EXPORT const char* SF_BSFaceGenKeyframeMultiple_GetCustomName(unsigned int a0
 SF_EXPORT const char* SF_BSFaceGenKeyframeMultiple_GetExpressionName(unsigned int a0) { return RE::BSFaceGenKeyframeMultiple::GetExpressionName(a0); }
 SF_EXPORT const char* SF_BSFaceGenKeyframeMultiple_GetModifierName(unsigned int a0) { return RE::BSFaceGenKeyframeMultiple::GetModifierName(a0); }
 SF_EXPORT const char* SF_BSFaceGenKeyframeMultiple_GetPhonemeName(unsigned int a0) { return RE::BSFaceGenKeyframeMultiple::GetPhonemeName(a0); }
-SF_EXPORT std::int32_t SF_BSFaceGenKeyframeMultiple_GetValueName(RE::BSFaceGenKeyframe::Type a0, unsigned int a1, char* buffer, std::int32_t capacity) {
-    auto built = RE::BSFaceGenKeyframeMultiple::GetValueName(a0, a1);
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_BSFaceGenKeyframeMultiple_GetValueName(RE::BSFaceGenKeyframe::Type a0, unsigned int a1, char* buffer, std::int32_t capacity) { return SF_CopyString(RE::BSFaceGenKeyframeMultiple::GetValueName(a0, a1), buffer, capacity); }
 SF_EXPORT bool SF_BSFaceGenKeyframeMultiple_IsUpdated_Get(RE::BSFaceGenKeyframeMultiple* self) { return self->isUpdated; }
 SF_EXPORT void SF_BSFaceGenKeyframeMultiple_IsUpdated_Set(RE::BSFaceGenKeyframeMultiple* self, bool value) { self->isUpdated = value; }
 SF_EXPORT bool SF_BSFaceGenKeyframeMultiple_IsValueValid(RE::BSFaceGenKeyframeMultiple* self, unsigned int a0) { return self->IsValueValid(a0); }
@@ -4155,9 +4150,7 @@ SF_EXPORT void SF_BSIInputDevice_ClearInputState(RE::BSIInputDevice* self) { sel
 SF_EXPORT std::int32_t SF_BSIInputDevice_GetButtonNameFromID(RE::BSIInputDevice* self, int a0, char* buffer, std::int32_t capacity) {
     RE::detail::BSFixedString<char> destination;
     if (!self->GetButtonNameFromID(a0, destination)) { return 0; }
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT bool SF_BSIInputDevice_GetKeyCodeFromID(RE::BSIInputDevice* self, int a0, unsigned int* a1) { return self->GetKeyCodeFromID(a0, *a1); }
 SF_EXPORT unsigned int SF_BSIInputDevice_GetMappingKey(RE::BSIInputDevice* self, const char* a0) { return self->GetMappingKey(RE::BSFixedString(a0)); }
@@ -4313,16 +4306,12 @@ SF_EXPORT bool SF_BSInputDeviceManager_Devices_Set(RE::BSInputDeviceManager* sel
 SF_EXPORT std::int32_t SF_BSInputDeviceManager_GetButtonNameFromID(RE::BSInputDeviceManager* self, RE::INPUT_DEVICES::INPUT_DEVICE a0, int a1, char* buffer, std::int32_t capacity) {
     RE::detail::BSFixedString<char> destination;
     if (!self->GetButtonNameFromID(a0, a1, destination)) { return 0; }
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT std::int32_t SF_BSInputDeviceManager_GetDeviceButtonNameFromID(RE::BSInputDeviceManager* self, RE::INPUT_DEVICES::INPUT_DEVICE a0, unsigned int a1, char* buffer, std::int32_t capacity) {
     RE::detail::BSFixedString<char> destination;
     if (!self->GetDeviceButtonNameFromID(a0, a1, destination)) { return 0; }
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT bool SF_BSInputDeviceManager_GetDeviceKeyCodeFromID(RE::BSInputDeviceManager* self, RE::INPUT_DEVICES::INPUT_DEVICE a0, unsigned int a1, unsigned int* a2) { return self->GetDeviceKeyCodeFromID(a0, a1, *a2); }
 SF_EXPORT RE::BSPCGamepadDeviceDelegate* SF_BSInputDeviceManager_GetGamepad(RE::BSInputDeviceManager* self) { return self->GetGamepad(); }
@@ -5556,9 +5545,7 @@ SF_EXPORT RE::BSResource::ErrorCode SF_BSResource__Stream_DoCreateAsync(RE::BSRe
 SF_EXPORT std::int32_t SF_BSResource__Stream_DoGetName(RE::BSResource::Stream* self, char* buffer, std::int32_t capacity) {
     RE::detail::BSFixedString<char> destination;
     if (!self->DoGetName(destination)) { return 0; }
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT RE::BSResource::ErrorCode SF_BSResource__Stream_DoRead(RE::BSResource::Stream* self, void* a0, unsigned long long a1, unsigned long long* a2) { return self->DoRead(a0, a1, *a2); }
 SF_EXPORT RE::BSResource::ErrorCode SF_BSResource__Stream_DoSeek(RE::BSResource::Stream* self, unsigned long long a0, RE::BSResource::SeekMode a1, unsigned long long* a2) { return self->DoSeek(a0, a1, *a2); }
@@ -5738,9 +5725,7 @@ SF_EXPORT const char* SF_BSScript__IFunction_GetObjectTypeName(RE::BSScript::IFu
 SF_EXPORT std::int32_t SF_BSScript__IFunction_GetParam(RE::BSScript::IFunction* self, unsigned int a0, RE::BSScript::TypeInfo& a1, char* buffer, std::int32_t capacity) {
     RE::detail::BSFixedString<char> destination;
     self->GetParam(a0, destination, a1);
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT unsigned int SF_BSScript__IFunction_GetParamCount(RE::BSScript::IFunction* self) { return self->GetParamCount(); }
 SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__IFunction_GetReturnType(RE::BSScript::IFunction* self) { return SF_CopyToGameHeap([&] { return self->GetReturnType(); }); }
@@ -5751,9 +5736,7 @@ SF_EXPORT unsigned int SF_BSScript__IFunction_GetUserFlags(RE::BSScript::IFuncti
 SF_EXPORT std::int32_t SF_BSScript__IFunction_GetVarNameForStackIndex(RE::BSScript::IFunction* self, unsigned int a0, char* buffer, std::int32_t capacity) {
     RE::detail::BSFixedString<char> destination;
     if (!self->GetVarNameForStackIndex(a0, destination)) { return 0; }
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT void SF_BSScript__IFunction_InsertLocals(RE::BSScript::IFunction* self, RE::BSScript::StackFrame* a0) { self->InsertLocals(a0); }
 SF_EXPORT void SF_BSScript__IFunction_SetCallableFromTasklets(RE::BSScript::IFunction* self, bool a0) { self->SetCallableFromTasklets(a0); }
@@ -5767,9 +5750,7 @@ SF_EXPORT unsigned int SF_BSScript__IMemoryPagePolicy_MaximumPageSize(RE::BSScri
 SF_EXPORT std::int32_t SF_BSScript__IObjectHandlePolicy_ConvertHandleToString(RE::BSScript::IObjectHandlePolicy* self, unsigned long long a0, char* buffer, std::int32_t capacity) {
     RE::detail::BSFixedString<char> destination;
     self->ConvertHandleToString(a0, destination);
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT unsigned long long SF_BSScript__IObjectHandlePolicy_EmptyHandle(RE::BSScript::IObjectHandlePolicy* self) { return self->EmptyHandle(); }
 SF_EXPORT unsigned long long SF_BSScript__IObjectHandlePolicy_GetHandleForObject(RE::BSScript::IObjectHandlePolicy* self, RE::FormType a0, const RE::TESForm* a1) { return self->GetHandleForObject(a0, a1); }
@@ -6223,12 +6204,7 @@ SF_EXPORT RE::BSScript::ObjectTypeInfo::UnlinkedNativeFunction* SF_BSScript__Obj
 SF_EXPORT void SF_BSScript__ObjectTypeInfo__UnlinkedNativeFunction_Next_Set(RE::BSScript::ObjectTypeInfo::UnlinkedNativeFunction* self, RE::BSScript::ObjectTypeInfo::UnlinkedNativeFunction* value) { self->next = value; }
 SF_EXPORT unsigned long long SF_BSScript__ObjectTypeInfo__UserFlagInfo_Data_Get(RE::BSScript::ObjectTypeInfo::UserFlagInfo* self) { return self->data; }
 SF_EXPORT void SF_BSScript__ObjectTypeInfo__UserFlagInfo_Data_Set(RE::BSScript::ObjectTypeInfo::UserFlagInfo* self, unsigned long long value) { self->data = value; }
-SF_EXPORT std::int32_t SF_BSScript__ObjectTypeInfo__UserFlagInfo_GetUserFlag(RE::BSScript::ObjectTypeInfo::UserFlagInfo* self, char* buffer, std::int32_t capacity) {
-    auto built = self->GetUserFlag();
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_BSScript__ObjectTypeInfo__UserFlagInfo_GetUserFlag(RE::BSScript::ObjectTypeInfo::UserFlagInfo* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetUserFlag(), buffer, capacity); }
 SF_EXPORT const char* SF_BSScript__ObjectTypeInfo__VariableInfo_Name_Get(RE::BSScript::ObjectTypeInfo::VariableInfo* self) { return self->name.c_str(); }
 SF_EXPORT void SF_BSScript__ObjectTypeInfo__VariableInfo_Name_Set(RE::BSScript::ObjectTypeInfo::VariableInfo* self, const char* value) { self->name = value != nullptr ? value : ""; }
 SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__ObjectTypeInfo__VariableInfo_Type_Get(RE::BSScript::ObjectTypeInfo::VariableInfo* self) { return &self->type; }
@@ -6336,12 +6312,7 @@ SF_EXPORT bool SF_BSScript__TypeInfo_IsObjectArray(RE::BSScript::TypeInfo* self)
 SF_EXPORT bool SF_BSScript__TypeInfo_IsString(RE::BSScript::TypeInfo* self) { return self->IsString(); }
 SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__TypeInfo_New() { return SF_NewOnGameHeap<RE::BSScript::TypeInfo>(); }
 SF_EXPORT void SF_BSScript__TypeInfo_SetType(RE::BSScript::TypeInfo* self, RE::BSScript::TypeInfo::RawType a0) { self->SetType(a0); }
-SF_EXPORT std::int32_t SF_BSScript__TypeInfo_TypeAsString(RE::BSScript::TypeInfo* self, char* buffer, std::int32_t capacity) {
-    auto built = self->TypeAsString();
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_BSScript__TypeInfo_TypeAsString(RE::BSScript::TypeInfo* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->TypeAsString(), buffer, capacity); }
 SF_EXPORT const char* SF_BSScript__UnlinkedTypes__Function_DocString_Get(RE::BSScript::UnlinkedTypes::Function* self) { return self->docString.c_str(); }
 SF_EXPORT void SF_BSScript__UnlinkedTypes__Function_DocString_Set(RE::BSScript::UnlinkedTypes::Function* self, const char* value) { self->docString = value != nullptr ? value : ""; }
 SF_EXPORT RE::BSScript::UnlinkedTypes::InstructionStream* SF_BSScript__UnlinkedTypes__Function_InstructionStream_Get(RE::BSScript::UnlinkedTypes::Function* self) { return &self->instructionStream; }
@@ -7893,12 +7864,7 @@ SF_EXPORT RE::TESGlobal* SF_Calendar_GameYear_Get(RE::Calendar* self) { return s
 SF_EXPORT void SF_Calendar_GameYear_Set(RE::Calendar* self, RE::TESGlobal* value) { self->gameYear = value; }
 SF_EXPORT float SF_Calendar_GetCurrentGameTime(RE::Calendar* self) { return self->GetCurrentGameTime(); }
 SF_EXPORT float SF_Calendar_GetDay(RE::Calendar* self) { return self->GetDay(); }
-SF_EXPORT std::int32_t SF_Calendar_GetDayName(RE::Calendar* self, char* buffer, std::int32_t capacity) {
-    auto built = self->GetDayName();
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_Calendar_GetDayName(RE::Calendar* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetDayName(), buffer, capacity); }
 SF_EXPORT unsigned int SF_Calendar_GetDayOfWeek(RE::Calendar* self) { return self->GetDayOfWeek(); }
 SF_EXPORT float SF_Calendar_GetDaysPassed(RE::Calendar* self) { return self->GetDaysPassed(); }
 SF_EXPORT float SF_Calendar_GetHour(RE::Calendar* self) { return self->GetHour(); }
@@ -7906,18 +7872,8 @@ SF_EXPORT float SF_Calendar_GetHoursPassed(RE::Calendar* self) { return self->Ge
 SF_EXPORT float SF_Calendar_GetHoursPerDay() { return RE::Calendar::GetHoursPerDay(); }
 SF_EXPORT unsigned int SF_Calendar_GetMinutes(RE::Calendar* self) { return self->GetMinutes(); }
 SF_EXPORT unsigned int SF_Calendar_GetMonth(RE::Calendar* self) { return self->GetMonth(); }
-SF_EXPORT std::int32_t SF_Calendar_GetMonthName(RE::Calendar* self, char* buffer, std::int32_t capacity) {
-    auto built = self->GetMonthName();
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
-SF_EXPORT std::int32_t SF_Calendar_GetOrdinalSuffix(RE::Calendar* self, char* buffer, std::int32_t capacity) {
-    auto built = self->GetOrdinalSuffix();
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_Calendar_GetMonthName(RE::Calendar* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetMonthName(), buffer, capacity); }
+SF_EXPORT std::int32_t SF_Calendar_GetOrdinalSuffix(RE::Calendar* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetOrdinalSuffix(), buffer, capacity); }
 SF_EXPORT tm SF_Calendar_GetTime(RE::Calendar* self) { return self->GetTime(); }
 SF_EXPORT std::int32_t SF_Calendar_GetTimeDateString(RE::Calendar* self, bool a2, char* buffer, std::int32_t capacity) {
     if (capacity <= 0) { return 0; }
@@ -8744,9 +8700,7 @@ SF_EXPORT bool SF_ControlMap_AreControlsEnabled(RE::ControlMap* self, RE::UserEv
 SF_EXPORT std::int32_t SF_ControlMap_GetButtonNameFromUserEvent(RE::ControlMap* self, const char* a0, RE::INPUT_DEVICES::INPUT_DEVICE a1, char* buffer, std::int32_t capacity) {
     RE::detail::BSFixedString<char> destination;
     if (!self->GetButtonNameFromUserEvent(RE::BSFixedString(a0), a1, destination)) { return 0; }
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT void SF_ControlMap_GetControlsState(RE::ControlMap* self, unsigned int* a0, unsigned int* a1) { self->GetControlsState(*a0, *a1); }
 SF_EXPORT RE::PC_GAMEPAD_TYPE SF_ControlMap_GetGamePadType(RE::ControlMap* self) { return self->GetGamePadType(); }
@@ -9344,12 +9298,7 @@ SF_EXPORT void SF_EffectSetting_EffectSounds_PushBack(RE::EffectSetting* self, c
 SF_EXPORT void* SF_EffectSetting_FilterValidationFunction_Get(RE::EffectSetting* self) { return self->filterValidationFunction; }
 SF_EXPORT void* SF_EffectSetting_FilterValidationItem_Get(RE::EffectSetting* self) { return self->filterValidationItem; }
 SF_EXPORT RE::EffectArchetypes::ArchetypeID SF_EffectSetting_GetArchetype(RE::EffectSetting* self) { return self->GetArchetype(); }
-SF_EXPORT std::int32_t SF_EffectSetting_GetArchetypeAsString(RE::EffectSetting* self, char* buffer, std::int32_t capacity) {
-    auto built = self->GetArchetypeAsString();
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_EffectSetting_GetArchetypeAsString(RE::EffectSetting* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetArchetypeAsString(), buffer, capacity); }
 SF_EXPORT RE::ActorValue SF_EffectSetting_GetMagickSkill(RE::EffectSetting* self) { return self->GetMagickSkill(); }
 SF_EXPORT int SF_EffectSetting_GetMinimumSkillLevel(RE::EffectSetting* self) { return self->GetMinimumSkillLevel(); }
 SF_EXPORT bool SF_EffectSetting_HasArchetype(RE::EffectSetting* self, RE::EffectArchetypes::ArchetypeID a0) { return self->HasArchetype(a0); }
@@ -12747,12 +12696,7 @@ SF_EXPORT std::int32_t SF_ImageSpaceManager_GetAllEffects(RE::ImageSpaceManager:
 SF_EXPORT RE::ImageSpaceBaseData* SF_ImageSpaceManager_GetCurrentBaseData(RE::ImageSpaceManager* self) { return self->GetCurrentBaseData(); }
 SF_EXPORT unsigned short SF_ImageSpaceManager_GetCurrentIndex(RE::ImageSpaceManager::ImageSpaceEffectEnum a0) { return RE::ImageSpaceManager::GetCurrentIndex(a0); }
 SF_EXPORT RE::ImageSpaceData& SF_ImageSpaceManager_GetImageSpaceData(RE::ImageSpaceManager* self) { return self->GetImageSpaceData(); }
-SF_EXPORT std::int32_t SF_ImageSpaceManager_GetImageSpaceEffectName(RE::ImageSpaceManager::ImageSpaceEffectEnum a0, char* buffer, std::int32_t capacity) {
-    auto built = RE::ImageSpaceManager::GetImageSpaceEffectName(a0);
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_ImageSpaceManager_GetImageSpaceEffectName(RE::ImageSpaceManager::ImageSpaceEffectEnum a0, char* buffer, std::int32_t capacity) { return SF_CopyString(RE::ImageSpaceManager::GetImageSpaceEffectName(a0), buffer, capacity); }
 SF_EXPORT RE::ImageSpaceBaseData* SF_ImageSpaceManager_GetOverrideBaseData(RE::ImageSpaceManager* self) { return self->GetOverrideBaseData(); }
 SF_EXPORT unsigned short SF_ImageSpaceManager_GetSEIndex(RE::ImageSpaceManager::ImageSpaceEffectEnum a0) { return RE::ImageSpaceManager::GetSEIndex(a0); }
 SF_EXPORT unsigned short SF_ImageSpaceManager_GetTotal() { return RE::ImageSpaceManager::GetTotal(); }
@@ -13050,9 +12994,7 @@ SF_EXPORT std::int32_t SF_ImageSpaceModifierInstance_PrintInfo(RE::ImageSpaceMod
     char scratch[512] = {};
     self->PrintInfo(scratch);
     scratch[512 - 1] = '\0';
-    auto total = static_cast<std::int32_t>(std::strlen(scratch));
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, scratch, static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(scratch, buffer, capacity);
 }
 SF_EXPORT float SF_ImageSpaceModifierInstance_Strength_Get(RE::ImageSpaceModifierInstance* self) { return self->strength; }
 SF_EXPORT void SF_ImageSpaceModifierInstance_Strength_Set(RE::ImageSpaceModifierInstance* self, float value) { self->strength = value; }
@@ -17908,12 +17850,7 @@ SF_EXPORT unsigned short SF_SCRIPT_FUNCTION__ScriptData_Opcode_Get(RE::SCRIPT_FU
 SF_EXPORT void SF_SCRIPT_FUNCTION__ScriptData_Opcode_Set(RE::SCRIPT_FUNCTION::ScriptData* self, unsigned short value) { self->opcode = value; }
 SF_EXPORT void SF_SCRIPT_FUNCTION__StringChunk_Delete(RE::SCRIPT_FUNCTION::StringChunk* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::SCRIPT_FUNCTION::Chunk* SF_SCRIPT_FUNCTION__StringChunk_GetNext(RE::SCRIPT_FUNCTION::StringChunk* self) { return self->GetNext(); }
-SF_EXPORT std::int32_t SF_SCRIPT_FUNCTION__StringChunk_GetString(RE::SCRIPT_FUNCTION::StringChunk* self, char* buffer, std::int32_t capacity) {
-    auto built = self->GetString();
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_SCRIPT_FUNCTION__StringChunk_GetString(RE::SCRIPT_FUNCTION::StringChunk* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetString(), buffer, capacity); }
 SF_EXPORT unsigned short SF_SCRIPT_FUNCTION__StringChunk_Length_Get(RE::SCRIPT_FUNCTION::StringChunk* self) { return self->length; }
 SF_EXPORT void SF_SCRIPT_FUNCTION__StringChunk_Length_Set(RE::SCRIPT_FUNCTION::StringChunk* self, unsigned short value) { self->length = value; }
 SF_EXPORT RE::SCRIPT_FUNCTION::StringChunk* SF_SCRIPT_FUNCTION__StringChunk_New() { return SF_NewOnGameHeap<RE::SCRIPT_FUNCTION::StringChunk>(); }
@@ -18048,12 +17985,7 @@ SF_EXPORT void SF_Script_CompileAndRun(RE::Script* self, RE::ScriptCompiler* a0,
 SF_EXPORT void SF_Script_CompileAndRun_2(RE::Script* self, RE::TESObjectREFR* a0, RE::COMPILER_NAME a1) { self->CompileAndRun(a0, a1); }
 SF_EXPORT RE::SCRIPT_FUNCTION::ScriptData* SF_Script_Data_Get(RE::Script* self) { return self->data; }
 SF_EXPORT void SF_Script_Data_Set(RE::Script* self, RE::SCRIPT_FUNCTION::ScriptData* value) { self->data = value; }
-SF_EXPORT std::int32_t SF_Script_GetCommand(RE::Script* self, char* buffer, std::int32_t capacity) {
-    auto built = self->GetCommand();
-    auto total = static_cast<std::int32_t>(built.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, built.c_str(), static_cast<std::size_t>(total)); }
-    return total;
-}
+SF_EXPORT std::int32_t SF_Script_GetCommand(RE::Script* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->GetCommand(), buffer, capacity); }
 SF_EXPORT bool SF_Script_GetProcessScripts() { return RE::Script::GetProcessScripts(); }
 SF_EXPORT RE::SCRIPT_HEADER* SF_Script_Header_Get(RE::Script* self) { return &self->header; }
 SF_EXPORT RE::TESQuest* SF_Script_ParentQuest_Get(RE::Script* self) { return self->parentQuest; }
@@ -18911,9 +18843,7 @@ SF_EXPORT RE::NiAVObject* SF_TESBoundObject_Clone3D(RE::TESBoundObject* self, RE
 SF_EXPORT std::int32_t SF_TESBoundObject_GetActivateText(RE::TESBoundObject* self, RE::TESObjectREFR* a0, char* buffer, std::int32_t capacity) {
     RE::BSStringT<char, 4294967295, RE::DynamicMemoryManagementPol> destination;
     if (!self->GetActivateText(a0, destination)) { return 0; }
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT RE::BGSDestructibleObjectForm* SF_TESBoundObject_GetDestructibleForm(RE::TESBoundObject* self) { return self->GetDestructibleForm(); }
 SF_EXPORT RE::BGSVoiceType* SF_TESBoundObject_GetObjectVoiceType(RE::TESBoundObject* self) { return self->GetObjectVoiceType(); }
@@ -19124,9 +19054,7 @@ SF_EXPORT void SF_TESDescription_FileOffset_Set(RE::TESDescription* self, unsign
 SF_EXPORT std::int32_t SF_TESDescription_GetDescription(RE::TESDescription* self, RE::TESForm* a0, unsigned int a1, char* buffer, std::int32_t capacity) {
     RE::BSStringT<char, 4294967295, RE::DynamicMemoryManagementPol> destination;
     self->GetDescription(destination, a0, a1);
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT RE::EffectShaderData* SF_TESEffectShader_Data_Get(RE::TESEffectShader* self) { return &self->data; }
 SF_EXPORT RE::TESTexture* SF_TESEffectShader_FillTexture_Get(RE::TESEffectShader* self) { return &self->fillTexture; }
@@ -19835,9 +19763,7 @@ SF_EXPORT std::int32_t SF_TESObjectARMA_GetNodeName(RE::TESObjectARMA* self, con
     char scratch[512] = {};
     self->GetNodeName(scratch, a1, a2, a3);
     scratch[512 - 1] = '\0';
-    auto total = static_cast<std::int32_t>(std::strlen(scratch));
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, scratch, static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(scratch, buffer, capacity);
 }
 SF_EXPORT bool SF_TESObjectARMA_IsValidRace(RE::TESObjectARMA* self, RE::TESRace* a0) { return self->IsValidRace(a0); }
 SF_EXPORT std::int32_t SF_TESObjectARMA_SkinTextureSwapLists(RE::TESObjectARMA* self, RE::BGSListForm ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->skinTextureSwapLists, buffer, capacity); }
@@ -20336,9 +20262,7 @@ SF_EXPORT std::int32_t SF_TESObjectWEAP_GetNodeName(RE::TESObjectWEAP* self, cha
     char scratch[512] = {};
     self->GetNodeName(scratch);
     scratch[512 - 1] = '\0';
-    auto total = static_cast<std::int32_t>(std::strlen(scratch));
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, scratch, static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(scratch, buffer, capacity);
 }
 SF_EXPORT float SF_TESObjectWEAP_GetReach(RE::TESObjectWEAP* self) { return self->GetReach(); }
 SF_EXPORT float SF_TESObjectWEAP_GetSpeed(RE::TESObjectWEAP* self) { return self->GetSpeed(); }
@@ -20501,9 +20425,7 @@ SF_EXPORT unsigned short SF_TESQuest_GetCurrentStageID(RE::TESQuest* self) { ret
 SF_EXPORT std::int32_t SF_TESQuest_GetJournalTextForInstance(RE::TESQuest* self, unsigned int a0, char* buffer, std::int32_t capacity) {
     RE::BSStringT<char, 4294967295, RE::DynamicMemoryManagementPol> destination;
     self->GetJournalTextForInstance(destination, a0);
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT RE::QUEST_DATA::Type SF_TESQuest_GetType(RE::TESQuest* self) { return self->GetType(); }
 SF_EXPORT std::int32_t SF_TESQuest_Topics(RE::TESQuest* self, std::int32_t a0, RE::TESTopic ** buffer, std::int32_t capacity) { return (a0 < 0 || a0 >= 6) ? 0 : SF_CopyEntries(self->topics[a0], buffer, capacity); }
@@ -23789,9 +23711,7 @@ SF_EXPORT std::int32_t SF_hkpBroadPhase_CalcAabbCache(RE::hkpBroadPhase* self, c
     char scratch[512] = {};
     self->CalcAabbCache(a0, scratch);
     scratch[512 - 1] = '\0';
-    auto total = static_cast<std::int32_t>(std::strlen(scratch));
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, scratch, static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(scratch, buffer, capacity);
 }
 SF_EXPORT unsigned int SF_hkpBroadPhase_Caps_Get(RE::hkpBroadPhase* self) { return self->caps.underlying(); }
 SF_EXPORT void SF_hkpBroadPhase_CastAabb(RE::hkpBroadPhase* self, const RE::hkpBroadPhase::hkpCastAabbInput& a0, RE::hkpBroadPhaseCastCollector& a1) { self->CastAabb(a0, a1); }
@@ -25271,9 +25191,7 @@ SF_EXPORT RE::BGSSoundDescriptorForm* SF_MagicSystem_GetMagicFailureSound(RE::Ma
 SF_EXPORT std::int32_t SF_MagicSystem_GetMagicItemDescription(RE::MagicItem* a0, const char* a1, const char* a2, char* buffer, std::int32_t capacity) {
     RE::BSStringT<char, 4294967295, RE::DynamicMemoryManagementPol> destination;
     RE::MagicSystem::GetMagicItemDescription(destination, a0, a1, a2);
-    auto total = static_cast<std::int32_t>(destination.size());
-    if (total > 0 && total <= capacity) { std::memcpy(buffer, destination.c_str(), static_cast<std::size_t>(total)); }
-    return total;
+    return SF_CopyString(destination, buffer, capacity);
 }
 SF_EXPORT void SF_ActiveEffectFactory_ReportAddTargetFailure(RE::ActiveEffectFactory::CheckTargetArgs& a0) { RE::ActiveEffectFactory::ReportAddTargetFailure(a0); }
 SF_EXPORT RE::BSResource::ErrorCode SF_BSModelDB_Demand(const char* a0, RE::NiNode** a1, const RE::BSModelDB::DBTraits::ArgsType& a2) { RE::NiPointer<RE::NiNode> local1; auto returnValue = RE::BSModelDB::Demand(a0, local1, a2); *a1 = local1.get(); return returnValue; }
@@ -25294,6 +25212,20 @@ SF_EXPORT RE::TESObjectREFR* SF_TESHavokUtilities_FindCollidableRef(const RE::hk
 SF_EXPORT float SF_TESHavokUtilities_GetDamageForImpact(float a0, float a1) { return RE::TESHavokUtilities::GetDamageForImpact(a0, a1); }
 SF_EXPORT float SF_TESHavokUtilities_ScaleGameplayImpulseForce(float a0, RE::bhkRigidBody* a1, bool a2) { return RE::TESHavokUtilities::ScaleGameplayImpulseForce(a0, a1, a2); }
 SF_EXPORT RE::IUIMessageData* SF_UIMessageDataFactory_Create(const char* a0) { return RE::UIMessageDataFactory::Create(RE::BSFixedString(a0)); }
+SF_EXPORT unsigned int SF_InputMap_GamepadKeycodeToMask(unsigned int a0) { return SKSE::InputMap::GamepadKeycodeToMask(a0); }
+SF_EXPORT unsigned int SF_InputMap_GamepadMaskToKeycode(unsigned int a0) { return SKSE::InputMap::GamepadMaskToKeycode(a0); }
+SF_EXPORT std::int32_t SF_InputMap_GetGamepadButtonName(unsigned int a0, char* buffer, std::int32_t capacity) { return SF_CopyString(SKSE::InputMap::GetGamepadButtonName(a0), buffer, capacity); }
+SF_EXPORT std::int32_t SF_InputMap_GetKeyName(unsigned int a0, char* buffer, std::int32_t capacity) { return SF_CopyString(SKSE::InputMap::GetKeyName(a0), buffer, capacity); }
+SF_EXPORT std::int32_t SF_InputMap_GetKeyboardKeyName(unsigned int a0, char* buffer, std::int32_t capacity) { return SF_CopyString(SKSE::InputMap::GetKeyboardKeyName(a0), buffer, capacity); }
+SF_EXPORT std::int32_t SF_InputMap_GetMouseButtonName(unsigned int a0, char* buffer, std::int32_t capacity) { return SF_CopyString(SKSE::InputMap::GetMouseButtonName(a0), buffer, capacity); }
+SF_EXPORT unsigned int SF_InputMap_ScePadOffsetToXInput(unsigned int a0) { return SKSE::InputMap::ScePadOffsetToXInput(a0); }
+SF_EXPORT unsigned int SF_InputMap_XInputToScePadOffset(unsigned int a0) { return SKSE::InputMap::XInputToScePadOffset(a0); }
+SF_EXPORT void SF_Translation_ParseTranslation(const char* a0) { SKSE::Translation::ParseTranslation(std::basic_string<char>(a0)); }
+SF_EXPORT std::int32_t SF_Translation_Translate(const char* a0, char* buffer, std::int32_t capacity) {
+    std::basic_string<char> destination;
+    if (!SKSE::Translation::Translate(std::basic_string<char>(a0), destination)) { return 0; }
+    return SF_CopyString(destination, buffer, capacity);
+}
 
 // skyrim_cast with the RTTI constants given, for a class whose constant CommonLib declares in RE and not as the class's RTTI member.
 // The statics cache the type descriptors, as skyrim_cast's do.

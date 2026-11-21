@@ -116,13 +116,7 @@ SF_EXPORT std::int32_t SF_GFxValue_GetMemberString(RE::GFxValue* self, const cha
 	{
 		return -1;
 	}
-	const char* text = member.GetString();
-	const auto total = static_cast<std::int32_t>(std::strlen(text));
-	if (total > 0 && total <= capacity)
-	{
-		std::memcpy(buffer, text, static_cast<std::size_t>(total));
-	}
-	return total;
+	return SF_CopyString(member.GetString(), buffer, capacity);
 }
 
 SF_EXPORT bool SF_GFxValue_InvokeArguments(RE::GFxValue* self, const char* name, RE::GFxValue* result, const std::uint32_t* kinds, const double* numbers, const char* const* texts,

@@ -537,519 +537,261 @@ internal sealed unsafe partial class GameEvents
     }
 
     [UnmanagedCallersOnly]
-    private static void OnActionHook(uint type, nint actor, nint sourceForm, uint slot)
-    {
-        instance!.onAction.Raise(new ActionEventArgs((ActionEvent.Type)type, Actor.OrNull(actor), Form.OrNull(sourceForm), (ActionEvent.Slot)slot));
-    }
+    private static void OnActionHook(uint type, nint actor, nint sourceForm, uint slot) => instance!.onAction.Raise(new ActionEventArgs((ActionEvent.Type)type, Actor.OrNull(actor), Form.OrNull(sourceForm), (ActionEvent.Slot)slot));
 
     [UnmanagedCallersOnly]
-    private static void OnActivateHook(nint objectActivated, nint actionRef)
-    {
-        instance!.onActivate.Raise(new ActivateEventArgs(ObjectReference.OrNull(objectActivated), ObjectReference.OrNull(actionRef)));
-    }
+    private static void OnActivateHook(nint objectActivated, nint actionRef) => instance!.onActivate.Raise(new ActivateEventArgs(ObjectReference.OrNull(objectActivated), ObjectReference.OrNull(actionRef)));
 
     [UnmanagedCallersOnly]
-    private static void OnActiveEffectApplyRemoveHook(nint caster, nint target, ushort activeEffectUniqueID, int isApplied)
-    {
-        instance!.onActiveEffectApplyRemove.Raise(new ActiveEffectApplyRemoveEventArgs(ObjectReference.OrNull(caster), ObjectReference.OrNull(target), activeEffectUniqueID, isApplied != 0));
-    }
+    private static void OnActiveEffectApplyRemoveHook(nint caster, nint target, ushort activeEffectUniqueID, int isApplied) => instance!.onActiveEffectApplyRemove.Raise(new ActiveEffectApplyRemoveEventArgs(ObjectReference.OrNull(caster), ObjectReference.OrNull(target), activeEffectUniqueID, isApplied != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnActorCellHook(uint cellID, uint flags)
-    {
-        instance!.onActorCell.Raise(new ActorCellEventArgs(cellID != 0 ? new FormId<Form>(cellID) : null, (BGSActorCellEvent.CellFlag)flags));
-    }
+    private static void OnActorCellHook(uint cellID, uint flags) => instance!.onActorCell.Raise(new ActorCellEventArgs(cellID != 0 ? new FormId<Form>(cellID) : null, (BGSActorCellEvent.CellFlag)flags));
 
     [UnmanagedCallersOnly]
-    private static void OnActorDeathHook()
-    {
-        instance!.onActorDeath.Raise(new ActorDeathEventArgs());
-    }
+    private static void OnActorDeathHook() => instance!.onActorDeath.Raise(new ActorDeathEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnActorKillHook(nint killer, nint victim)
-    {
-        instance!.onActorKill.Raise(new ActorKillEventArgs(Actor.OrNull(killer), Actor.OrNull(victim)));
-    }
+    private static void OnActorKillHook(nint killer, nint victim) => instance!.onActorKill.Raise(new ActorKillEventArgs(Actor.OrNull(killer), Actor.OrNull(victim)));
 
     [UnmanagedCallersOnly]
-    private static void OnActorLocationChangeHook(nint actor, nint oldLoc, nint newLoc)
-    {
-        instance!.onActorLocationChange.Raise(new ActorLocationChangeEventArgs(Actor.OrNull(actor), Location.OrNull(oldLoc), Location.OrNull(newLoc)));
-    }
+    private static void OnActorLocationChangeHook(nint actor, nint oldLoc, nint newLoc) => instance!.onActorLocationChange.Raise(new ActorLocationChangeEventArgs(Actor.OrNull(actor), Location.OrNull(oldLoc), Location.OrNull(newLoc)));
 
     [UnmanagedCallersOnly]
-    private static void OnBookReadHook(nint @ref, uint baseFormID, ushort uniqueID)
-    {
-        instance!.onBookRead.Raise(new BookReadEventArgs(ObjectReference.OrNull(@ref), baseFormID != 0 ? new FormId<Form>(baseFormID) : null, uniqueID));
-    }
+    private static void OnBookReadHook(nint @ref, uint baseFormID, ushort uniqueID) => instance!.onBookRead.Raise(new BookReadEventArgs(ObjectReference.OrNull(@ref), baseFormID != 0 ? new FormId<Form>(baseFormID) : null, uniqueID));
 
     [UnmanagedCallersOnly]
-    private static void OnBooksReadHook(nint book, int skillBook)
-    {
-        instance!.onBooksRead.Raise(new BooksReadEventArgs(Book.OrNull(book), skillBook != 0));
-    }
+    private static void OnBooksReadHook(nint book, int skillBook) => instance!.onBooksRead.Raise(new BooksReadEventArgs(Book.OrNull(book), skillBook != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnCameraHook(nint oldState, nint newState)
-    {
-        instance!.onCamera.Raise(new CameraEventArgs(TESCameraState.OrNull(oldState), TESCameraState.OrNull(newState)));
-    }
+    private static void OnCameraHook(nint oldState, nint newState) => instance!.onCamera.Raise(new CameraEventArgs(TESCameraState.OrNull(oldState), TESCameraState.OrNull(newState)));
 
     [UnmanagedCallersOnly]
-    private static void OnCellAttachDetachHook(nint reference, int attached)
-    {
-        instance!.onCellAttachDetach.Raise(new CellAttachDetachEventArgs(ObjectReference.OrNull(reference), attached != 0));
-    }
+    private static void OnCellAttachDetachHook(nint reference, int attached) => instance!.onCellAttachDetach.Raise(new CellAttachDetachEventArgs(ObjectReference.OrNull(reference), attached != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnCellFullyLoadedHook(nint cell)
-    {
-        instance!.onCellFullyLoaded.Raise(new CellFullyLoadedEventArgs(Cell.OrNull(cell)));
-    }
+    private static void OnCellFullyLoadedHook(nint cell) => instance!.onCellFullyLoaded.Raise(new CellFullyLoadedEventArgs(Cell.OrNull(cell)));
 
     [UnmanagedCallersOnly]
-    private static void OnCellReadyToApplyDecalsHook()
-    {
-        instance!.onCellReadyToApplyDecals.Raise(new CellReadyToApplyDecalsEventArgs());
-    }
+    private static void OnCellReadyToApplyDecalsHook() => instance!.onCellReadyToApplyDecals.Raise(new CellReadyToApplyDecalsEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnChestsLootedHook()
-    {
-        instance!.onChestsLooted.Raise(new ChestsLootedEventArgs());
-    }
+    private static void OnChestsLootedHook() => instance!.onChestsLooted.Raise(new ChestsLootedEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnCombatHook(nint actor, nint targetActor, uint newState)
-    {
-        instance!.onCombat.Raise(new CombatEventArgs(Actor.OrNull(actor), Actor.OrNull(targetActor), (ACTOR_COMBAT_STATE)newState));
-    }
+    private static void OnCombatHook(nint actor, nint targetActor, uint newState) => instance!.onCombat.Raise(new CombatEventArgs(Actor.OrNull(actor), Actor.OrNull(targetActor), (ACTOR_COMBAT_STATE)newState));
 
     [UnmanagedCallersOnly]
-    private static void OnContainerChangedHook(uint oldContainer, uint newContainer, uint baseObj, int itemCount, nint reference, ushort uniqueID)
-    {
-        instance!.onContainerChanged.Raise(new ContainerChangedEventArgs(oldContainer != 0 ? new FormId<Form>(oldContainer) : null, newContainer != 0 ? new FormId<Form>(newContainer) : null, baseObj != 0 ? new FormId<Form>(baseObj) : null, itemCount, ObjectReference.OrNull(reference), uniqueID));
-    }
+    private static void OnContainerChangedHook(uint oldContainer, uint newContainer, uint baseObj, int itemCount, nint reference, ushort uniqueID) => instance!.onContainerChanged.Raise(new ContainerChangedEventArgs(oldContainer != 0 ? new FormId<Form>(oldContainer) : null, newContainer != 0 ? new FormId<Form>(newContainer) : null, baseObj != 0 ? new FormId<Form>(baseObj) : null, itemCount, ObjectReference.OrNull(reference), uniqueID));
 
     [UnmanagedCallersOnly]
-    private static void OnCriticalHitHook(nint aggressor, nint weapon, int sneakHit)
-    {
-        instance!.onCriticalHit.Raise(new CriticalHitEventArgs(ObjectReference.OrNull(aggressor), Weapon.OrNull(weapon), sneakHit != 0));
-    }
+    private static void OnCriticalHitHook(nint aggressor, nint weapon, int sneakHit) => instance!.onCriticalHit.Raise(new CriticalHitEventArgs(ObjectReference.OrNull(aggressor), Weapon.OrNull(weapon), sneakHit != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnCrosshairReferenceHook(nint crosshairRef)
-    {
-        instance!.onCrosshairReference.Raise(new CrosshairReferenceEventArgs(ObjectReference.OrNull(crosshairRef)));
-    }
+    private static void OnCrosshairReferenceHook(nint crosshairRef) => instance!.onCrosshairReference.Raise(new CrosshairReferenceEventArgs(ObjectReference.OrNull(crosshairRef)));
 
     [UnmanagedCallersOnly]
-    private static void OnDeathHook(nint actorDying, nint actorKiller, int dead)
-    {
-        instance!.onDeath.Raise(new DeathEventArgs(Actor.OrNull(actorDying), Actor.OrNull(actorKiller), dead != 0));
-    }
+    private static void OnDeathHook(nint actorDying, nint actorKiller, int dead) => instance!.onDeath.Raise(new DeathEventArgs(Actor.OrNull(actorDying), Actor.OrNull(actorKiller), dead != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnDestructionStageChangedHook()
-    {
-        instance!.onDestructionStageChanged.Raise(new DestructionStageChangedEventArgs());
-    }
+    private static void OnDestructionStageChangedHook() => instance!.onDestructionStageChanged.Raise(new DestructionStageChangedEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnDisarmedHook(nint source, nint target)
-    {
-        instance!.onDisarmed.Raise(new DisarmedEventArgs(Actor.OrNull(source), Actor.OrNull(target)));
-    }
+    private static void OnDisarmedHook(nint source, nint target) => instance!.onDisarmed.Raise(new DisarmedEventArgs(Actor.OrNull(source), Actor.OrNull(target)));
 
     [UnmanagedCallersOnly]
-    private static void OnDragonSoulsGainedHook(float souls)
-    {
-        instance!.onDragonSoulsGained.Raise(new DragonSoulsGainedEventArgs(souls));
-    }
+    private static void OnDragonSoulsGainedHook(float souls) => instance!.onDragonSoulsGained.Raise(new DragonSoulsGainedEventArgs(souls));
 
     [UnmanagedCallersOnly]
-    private static void OnEnterBleedoutHook(nint actor)
-    {
-        instance!.onEnterBleedout.Raise(new EnterBleedoutEventArgs(Actor.OrNull(actor)));
-    }
+    private static void OnEnterBleedoutHook(nint actor) => instance!.onEnterBleedout.Raise(new EnterBleedoutEventArgs(Actor.OrNull(actor)));
 
     [UnmanagedCallersOnly]
-    private static void OnEquipHook(nint actor, uint baseObject, uint originalRefr, ushort uniqueID, int equipped)
-    {
-        instance!.onEquip.Raise(new EquipEventArgs(Actor.OrNull(actor), baseObject != 0 ? new FormId<Form>(baseObject) : null, originalRefr != 0 ? new FormId<Form>(originalRefr) : null, uniqueID, equipped != 0));
-    }
+    private static void OnEquipHook(nint actor, uint baseObject, uint originalRefr, ushort uniqueID, int equipped) => instance!.onEquip.Raise(new EquipEventArgs(Actor.OrNull(actor), baseObject != 0 ? new FormId<Form>(baseObject) : null, originalRefr != 0 ? new FormId<Form>(originalRefr) : null, uniqueID, equipped != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnEventProcessedHook()
-    {
-        instance!.onEventProcessed.Raise(new EventProcessedEventArgs());
-    }
+    private static void OnEventProcessedHook() => instance!.onEventProcessed.Raise(new EventProcessedEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnFormDeleteHook(uint formID)
-    {
-        instance!.onFormDelete.Raise(new FormDeleteEventArgs(formID != 0 ? new FormId<Form>(formID) : null));
-    }
+    private static void OnFormDeleteHook(uint formID) => instance!.onFormDelete.Raise(new FormDeleteEventArgs(formID != 0 ? new FormId<Form>(formID) : null));
 
     [UnmanagedCallersOnly]
-    private static void OnFurnitureHook(nint actor, nint targetFurniture, uint type)
-    {
-        instance!.onFurniture.Raise(new FurnitureEventArgs(Actor.OrNull(actor), ObjectReference.OrNull(targetFurniture), (TESFurnitureEvent.FurnitureEventType)type));
-    }
+    private static void OnFurnitureHook(nint actor, nint targetFurniture, uint type) => instance!.onFurniture.Raise(new FurnitureEventArgs(Actor.OrNull(actor), ObjectReference.OrNull(targetFurniture), (TESFurnitureEvent.FurnitureEventType)type));
 
     [UnmanagedCallersOnly]
-    private static void OnGrabReleaseHook(nint @ref, int grabbed)
-    {
-        instance!.onGrabRelease.Raise(new GrabReleaseEventArgs(ObjectReference.OrNull(@ref), grabbed != 0));
-    }
+    private static void OnGrabReleaseHook(nint @ref, int grabbed) => instance!.onGrabRelease.Raise(new GrabReleaseEventArgs(ObjectReference.OrNull(@ref), grabbed != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnHitHook(nint target, nint cause, uint source, uint projectile, byte flags)
-    {
-        instance!.onHit.Raise(new HitEventArgs(ObjectReference.OrNull(target), ObjectReference.OrNull(cause), source != 0 ? new FormId<Form>(source) : null, projectile != 0 ? new FormId<Form>(projectile) : null, (TESHitEvent.Flag)flags));
-    }
+    private static void OnHitHook(nint target, nint cause, uint source, uint projectile, byte flags) => instance!.onHit.Raise(new HitEventArgs(ObjectReference.OrNull(target), ObjectReference.OrNull(cause), source != 0 ? new FormId<Form>(source) : null, projectile != 0 ? new FormId<Form>(projectile) : null, (TESHitEvent.Flag)flags));
 
     [UnmanagedCallersOnly]
-    private static void OnInitScriptHook(nint objectInitialized)
-    {
-        instance!.onInitScript.Raise(new InitScriptEventArgs(ObjectReference.OrNull(objectInitialized)));
-    }
+    private static void OnInitScriptHook(nint objectInitialized) => instance!.onInitScript.Raise(new InitScriptEventArgs(ObjectReference.OrNull(objectInitialized)));
 
     [UnmanagedCallersOnly]
-    private static void OnInputHook(nint raised)
-    {
-        instance!.onInput.Raise(new InputEventArgs(InputEvent.FromAddress(raised)));
-    }
+    private static void OnInputHook(nint raised) => instance!.onInput.Raise(new InputEventArgs(InputEvent.FromAddress(raised)));
 
     [UnmanagedCallersOnly]
-    private static void OnInventoryHook(nint objRefr, nint entryData, int newCount, int prevCount)
-    {
-        instance!.onInventory.Raise(new InventoryEventArgs(ObjectReference.OrNull(objRefr), InventoryEntryData.OrNull(entryData), newCount, prevCount));
-    }
+    private static void OnInventoryHook(nint objRefr, nint entryData, int newCount, int prevCount) => instance!.onInventory.Raise(new InventoryEventArgs(ObjectReference.OrNull(objRefr), InventoryEntryData.OrNull(entryData), newCount, prevCount));
 
     [UnmanagedCallersOnly]
-    private static void OnItemCraftedHook(nint item)
-    {
-        instance!.onItemCrafted.Raise(new ItemCraftedEventArgs(Form.OrNull(item)));
-    }
+    private static void OnItemCraftedHook(nint item) => instance!.onItemCrafted.Raise(new ItemCraftedEventArgs(Form.OrNull(item)));
 
     [UnmanagedCallersOnly]
-    private static void OnItemHarvestedHook(nint produceItem, nint harvester)
-    {
-        instance!.onItemHarvested.Raise(new ItemHarvestedEventArgs(TESBoundObject.OrNull(produceItem), Actor.OrNull(harvester)));
-    }
+    private static void OnItemHarvestedHook(nint produceItem, nint harvester) => instance!.onItemHarvested.Raise(new ItemHarvestedEventArgs(TESBoundObject.OrNull(produceItem), Actor.OrNull(harvester)));
 
     [UnmanagedCallersOnly]
-    private static void OnItemsPickpocketedHook(int numItems)
-    {
-        instance!.onItemsPickpocketed.Raise(new ItemsPickpocketedEventArgs(numItems));
-    }
+    private static void OnItemsPickpocketedHook(int numItems) => instance!.onItemsPickpocketed.Raise(new ItemsPickpocketedEventArgs(numItems));
 
     [UnmanagedCallersOnly]
-    private static void OnLevelIncreaseHook(nint player, ushort newLevel)
-    {
-        instance!.onLevelIncrease.Raise(new LevelIncreaseEventArgs(PlayerCharacter.OrNull(player), newLevel));
-    }
+    private static void OnLevelIncreaseHook(nint player, ushort newLevel) => instance!.onLevelIncrease.Raise(new LevelIncreaseEventArgs(PlayerCharacter.OrNull(player), newLevel));
 
     [UnmanagedCallersOnly]
-    private static void OnLoadGameHook()
-    {
-        instance!.onLoadGame.Raise(new LoadGameEventArgs());
-    }
+    private static void OnLoadGameHook() => instance!.onLoadGame.Raise(new LoadGameEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnLocationClearedHook()
-    {
-        instance!.onLocationCleared.Raise(new LocationClearedEventArgs());
-    }
+    private static void OnLocationClearedHook() => instance!.onLocationCleared.Raise(new LocationClearedEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnLocationDiscoveryHook(nint mapMarkerData, nint worldspaceID)
-    {
-        instance!.onLocationDiscovery.Raise(new LocationDiscoveryEventArgs(MapMarkerData.OrNull(mapMarkerData), Marshal.PtrToStringUTF8(worldspaceID)));
-    }
+    private static void OnLocationDiscoveryHook(nint mapMarkerData, nint worldspaceID) => instance!.onLocationDiscovery.Raise(new LocationDiscoveryEventArgs(MapMarkerData.OrNull(mapMarkerData), Marshal.PtrToStringUTF8(worldspaceID)));
 
     [UnmanagedCallersOnly]
-    private static void OnLockChangedHook(nint lockedObject)
-    {
-        instance!.onLockChanged.Raise(new LockChangedEventArgs(ObjectReference.OrNull(lockedObject)));
-    }
+    private static void OnLockChangedHook(nint lockedObject) => instance!.onLockChanged.Raise(new LockChangedEventArgs(ObjectReference.OrNull(lockedObject)));
 
     [UnmanagedCallersOnly]
-    private static void OnMagicEffectApplyHook(nint target, nint caster, uint magicEffect)
-    {
-        instance!.onMagicEffectApply.Raise(new MagicEffectApplyEventArgs(ObjectReference.OrNull(target), ObjectReference.OrNull(caster), magicEffect != 0 ? new FormId<Form>(magicEffect) : null));
-    }
+    private static void OnMagicEffectApplyHook(nint target, nint caster, uint magicEffect) => instance!.onMagicEffectApply.Raise(new MagicEffectApplyEventArgs(ObjectReference.OrNull(target), ObjectReference.OrNull(caster), magicEffect != 0 ? new FormId<Form>(magicEffect) : null));
 
     [UnmanagedCallersOnly]
-    private static void OnMagicWardHitHook()
-    {
-        instance!.onMagicWardHit.Raise(new MagicWardHitEventArgs());
-    }
+    private static void OnMagicWardHitHook() => instance!.onMagicWardHit.Raise(new MagicWardHitEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnMenuModeChangeHook(nint menu, byte mode)
-    {
-        instance!.onMenuModeChange.Raise(new MenuModeChangeEventArgs(BindingUtility.CopyNonNullString(menu), (MenuModeChangeEvent.Mode)BindingUtility.WidenEnum(mode)));
-    }
+    private static void OnMenuModeChangeHook(nint menu, byte mode) => instance!.onMenuModeChange.Raise(new MenuModeChangeEventArgs(BindingUtility.CopyNonNullString(menu), (MenuModeChangeEvent.Mode)BindingUtility.WidenEnum(mode)));
 
     [UnmanagedCallersOnly]
-    private static void OnMenuOpenCloseHook(nint menuName, int opening)
-    {
-        instance!.onMenuOpenClose.Raise(new MenuOpenCloseEventArgs(BindingUtility.CopyNonNullString(menuName), opening != 0));
-    }
+    private static void OnMenuOpenCloseHook(nint menuName, int opening) => instance!.onMenuOpenClose.Raise(new MenuOpenCloseEventArgs(BindingUtility.CopyNonNullString(menuName), opening != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnModCallbackHook(nint eventName, nint strArg, float numArg, nint sender)
-    {
-        instance!.onModCallback.Raise(new ModCallbackEventArgs(BindingUtility.CopyNonNullString(eventName), BindingUtility.CopyNonNullString(strArg), numArg, Form.OrNull(sender)));
-    }
+    private static void OnModCallbackHook(nint eventName, nint strArg, float numArg, nint sender) => instance!.onModCallback.Raise(new ModCallbackEventArgs(BindingUtility.CopyNonNullString(eventName), BindingUtility.CopyNonNullString(strArg), numArg, Form.OrNull(sender)));
 
     [UnmanagedCallersOnly]
-    private static void OnMoveAttachDetachHook(nint movedRef, int isCellAttached)
-    {
-        instance!.onMoveAttachDetach.Raise(new MoveAttachDetachEventArgs(ObjectReference.OrNull(movedRef), isCellAttached != 0));
-    }
+    private static void OnMoveAttachDetachHook(nint movedRef, int isCellAttached) => instance!.onMoveAttachDetach.Raise(new MoveAttachDetachEventArgs(ObjectReference.OrNull(movedRef), isCellAttached != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnNiNodeUpdateHook(nint reference)
-    {
-        instance!.onNiNodeUpdate.Raise(new NiNodeUpdateEventArgs(ObjectReference.OrNull(reference)));
-    }
+    private static void OnNiNodeUpdateHook(nint reference) => instance!.onNiNodeUpdate.Raise(new NiNodeUpdateEventArgs(ObjectReference.OrNull(reference)));
 
     [UnmanagedCallersOnly]
-    private static void OnObjectLoadedHook(uint formID, int loaded)
-    {
-        instance!.onObjectLoaded.Raise(new ObjectLoadedEventArgs(formID != 0 ? new FormId<Form>(formID) : null, loaded != 0));
-    }
+    private static void OnObjectLoadedHook(uint formID, int loaded) => instance!.onObjectLoaded.Raise(new ObjectLoadedEventArgs(formID != 0 ? new FormId<Form>(formID) : null, loaded != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnObjectREFRTranslationHook()
-    {
-        instance!.onObjectREFRTranslation.Raise(new ObjectREFRTranslationEventArgs());
-    }
+    private static void OnObjectREFRTranslationHook() => instance!.onObjectREFRTranslation.Raise(new ObjectREFRTranslationEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnObjectiveStateHook(nint objective, QUEST_OBJECTIVE_STATE oldState, QUEST_OBJECTIVE_STATE newState)
-    {
-        instance!.onObjectiveState.Raise(new ObjectiveStateEventArgs(BGSQuestObjective.OrNull(objective), oldState, newState));
-    }
+    private static void OnObjectiveStateHook(nint objective, QUEST_OBJECTIVE_STATE oldState, QUEST_OBJECTIVE_STATE newState) => instance!.onObjectiveState.Raise(new ObjectiveStateEventArgs(BGSQuestObjective.OrNull(objective), oldState, newState));
 
     [UnmanagedCallersOnly]
-    private static void OnOpenCloseHook(nint @ref, nint activeRef, int opened)
-    {
-        instance!.onOpenClose.Raise(new OpenCloseEventArgs(ObjectReference.OrNull(@ref), ObjectReference.OrNull(activeRef), opened != 0));
-    }
+    private static void OnOpenCloseHook(nint @ref, nint activeRef, int opened) => instance!.onOpenClose.Raise(new OpenCloseEventArgs(ObjectReference.OrNull(@ref), ObjectReference.OrNull(activeRef), opened != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnPackageHook()
-    {
-        instance!.onPackage.Raise(new PackageEventArgs());
-    }
+    private static void OnPackageHook() => instance!.onPackage.Raise(new PackageEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnPapyrusLogHook(nint errorMsg, SkyrimForge.Game.BSScript.ErrorLogger.Severity severity)
-    {
-        instance!.onPapyrusLog.Raise(new PapyrusLogEventArgs(Marshal.PtrToStringUTF8(errorMsg), severity));
-    }
+    private static void OnPapyrusLogHook(nint errorMsg, SkyrimForge.Game.BSScript.ErrorLogger.Severity severity) => instance!.onPapyrusLog.Raise(new PapyrusLogEventArgs(Marshal.PtrToStringUTF8(errorMsg), severity));
 
     [UnmanagedCallersOnly]
-    private static void OnPapyrusStatsHook(uint runningStacksCount, uint suspendedStacksCount, uint functionMsgCount, uint detachedObjectCount)
-    {
-        instance!.onPapyrusStats.Raise(new PapyrusStatsEventArgs(runningStacksCount, suspendedStacksCount, functionMsgCount, detachedObjectCount));
-    }
+    private static void OnPapyrusStatsHook(uint runningStacksCount, uint suspendedStacksCount, uint functionMsgCount, uint detachedObjectCount) => instance!.onPapyrusStats.Raise(new PapyrusStatsEventArgs(runningStacksCount, suspendedStacksCount, functionMsgCount, detachedObjectCount));
 
     [UnmanagedCallersOnly]
-    private static void OnPerkEntryRunHook()
-    {
-        instance!.onPerkEntryRun.Raise(new PerkEntryRunEventArgs());
-    }
+    private static void OnPerkEntryRunHook() => instance!.onPerkEntryRun.Raise(new PerkEntryRunEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnPlayerBowShotHook(uint weapon, uint ammo, float shotPower, int isSunGazing)
-    {
-        instance!.onPlayerBowShot.Raise(new PlayerBowShotEventArgs(weapon != 0 ? new FormId<Form>(weapon) : null, ammo != 0 ? new FormId<Form>(ammo) : null, shotPower, isSunGazing != 0));
-    }
+    private static void OnPlayerBowShotHook(uint weapon, uint ammo, float shotPower, int isSunGazing) => instance!.onPlayerBowShot.Raise(new PlayerBowShotEventArgs(weapon != 0 ? new FormId<Form>(weapon) : null, ammo != 0 ? new FormId<Form>(ammo) : null, shotPower, isSunGazing != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnPositionPlayerHook(uint type)
-    {
-        instance!.onPositionPlayer.Raise(new PositionPlayerEventArgs((PositionPlayerEvent.EVENT_TYPE)type));
-    }
+    private static void OnPositionPlayerHook(uint type) => instance!.onPositionPlayer.Raise(new PositionPlayerEventArgs((PositionPlayerEvent.EVENT_TYPE)type));
 
     [UnmanagedCallersOnly]
-    private static void OnQuestInitHook(uint formID)
-    {
-        instance!.onQuestInit.Raise(new QuestInitEventArgs(formID != 0 ? new FormId<Form>(formID) : null));
-    }
+    private static void OnQuestInitHook(uint formID) => instance!.onQuestInit.Raise(new QuestInitEventArgs(formID != 0 ? new FormId<Form>(formID) : null));
 
     [UnmanagedCallersOnly]
-    private static void OnQuestStageHook(nint finishedCallback, uint formID, ushort stage, byte itemIndex)
-    {
-        instance!.onQuestStage.Raise(new QuestStageEventArgs(finishedCallback, formID != 0 ? new FormId<Form>(formID) : null, stage, itemIndex));
-    }
+    private static void OnQuestStageHook(nint finishedCallback, uint formID, ushort stage, byte itemIndex) => instance!.onQuestStage.Raise(new QuestStageEventArgs(finishedCallback, formID != 0 ? new FormId<Form>(formID) : null, stage, itemIndex));
 
     [UnmanagedCallersOnly]
-    private static void OnQuestStageItemDoneHook()
-    {
-        instance!.onQuestStageItemDone.Raise(new QuestStageItemDoneEventArgs());
-    }
+    private static void OnQuestStageItemDoneHook() => instance!.onQuestStageItemDone.Raise(new QuestStageItemDoneEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnQuestStartStopHook(uint formID, int started, int failed)
-    {
-        instance!.onQuestStartStop.Raise(new QuestStartStopEventArgs(formID != 0 ? new FormId<Form>(formID) : null, started != 0, failed != 0));
-    }
+    private static void OnQuestStartStopHook(uint formID, int started, int failed) => instance!.onQuestStartStop.Raise(new QuestStartStopEventArgs(formID != 0 ? new FormId<Form>(formID) : null, started != 0, failed != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnQuestStatusHook(nint quest, QuestStatus.Status status)
-    {
-        instance!.onQuestStatus.Raise(new QuestStatusEventArgs(Quest.OrNull(quest), status));
-    }
+    private static void OnQuestStatusHook(nint quest, QuestStatus.Status status) => instance!.onQuestStatus.Raise(new QuestStatusEventArgs(Quest.OrNull(quest), status));
 
     [UnmanagedCallersOnly]
-    private static void OnResetHook(nint @object)
-    {
-        instance!.onReset.Raise(new ResetEventArgs(ObjectReference.OrNull(@object)));
-    }
+    private static void OnResetHook(nint @object) => instance!.onReset.Raise(new ResetEventArgs(ObjectReference.OrNull(@object)));
 
     [UnmanagedCallersOnly]
-    private static void OnResolveNPCTemplatesHook(uint templateID)
-    {
-        instance!.onResolveNPCTemplates.Raise(new ResolveNPCTemplatesEventArgs(templateID != 0 ? new FormId<Form>(templateID) : null));
-    }
+    private static void OnResolveNPCTemplatesHook(uint templateID) => instance!.onResolveNPCTemplates.Raise(new ResolveNPCTemplatesEventArgs(templateID != 0 ? new FormId<Form>(templateID) : null));
 
     [UnmanagedCallersOnly]
-    private static void OnSceneHook()
-    {
-        instance!.onScene.Raise(new SceneEventArgs());
-    }
+    private static void OnSceneHook() => instance!.onScene.Raise(new SceneEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnSceneActionHook()
-    {
-        instance!.onSceneAction.Raise(new SceneActionEventArgs());
-    }
+    private static void OnSceneActionHook() => instance!.onSceneAction.Raise(new SceneActionEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnScenePhaseHook()
-    {
-        instance!.onScenePhase.Raise(new ScenePhaseEventArgs());
-    }
+    private static void OnScenePhaseHook() => instance!.onScenePhase.Raise(new ScenePhaseEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnSellHook()
-    {
-        instance!.onSell.Raise(new SellEventArgs());
-    }
+    private static void OnSellHook() => instance!.onSell.Raise(new SellEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnShoutAttackHook(nint shout)
-    {
-        instance!.onShoutAttack.Raise(new ShoutAttackEventArgs(Shout.OrNull(shout)));
-    }
+    private static void OnShoutAttackHook(nint shout) => instance!.onShoutAttack.Raise(new ShoutAttackEventArgs(Shout.OrNull(shout)));
 
     [UnmanagedCallersOnly]
-    private static void OnSkillIncreaseHook(nint player, ActorValue actorValue)
-    {
-        instance!.onSkillIncrease.Raise(new SkillIncreaseEventArgs(PlayerCharacter.OrNull(player), actorValue));
-    }
+    private static void OnSkillIncreaseHook(nint player, ActorValue actorValue) => instance!.onSkillIncrease.Raise(new SkillIncreaseEventArgs(PlayerCharacter.OrNull(player), actorValue));
 
     [UnmanagedCallersOnly]
-    private static void OnSleepStartHook()
-    {
-        instance!.onSleepStart.Raise(new SleepStartEventArgs());
-    }
+    private static void OnSleepStartHook() => instance!.onSleepStart.Raise(new SleepStartEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnSleepStopHook(int interrupted)
-    {
-        instance!.onSleepStop.Raise(new SleepStopEventArgs(interrupted != 0));
-    }
+    private static void OnSleepStopHook(int interrupted) => instance!.onSleepStop.Raise(new SleepStopEventArgs(interrupted != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnSoulsTrappedHook(nint trapper, nint target)
-    {
-        instance!.onSoulsTrapped.Raise(new SoulsTrappedEventArgs(Actor.OrNull(trapper), Actor.OrNull(target)));
-    }
+    private static void OnSoulsTrappedHook(nint trapper, nint target) => instance!.onSoulsTrapped.Raise(new SoulsTrappedEventArgs(Actor.OrNull(trapper), Actor.OrNull(target)));
 
     [UnmanagedCallersOnly]
-    private static void OnSpellCastHook(nint @object, uint spell)
-    {
-        instance!.onSpellCast.Raise(new SpellCastEventArgs(ObjectReference.OrNull(@object), spell != 0 ? new FormId<Form>(spell) : null));
-    }
+    private static void OnSpellCastHook(nint @object, uint spell) => instance!.onSpellCast.Raise(new SpellCastEventArgs(ObjectReference.OrNull(@object), spell != 0 ? new FormId<Form>(spell) : null));
 
     [UnmanagedCallersOnly]
-    private static void OnSpellsLearnedHook()
-    {
-        instance!.onSpellsLearned.Raise(new SpellsLearnedEventArgs());
-    }
+    private static void OnSpellsLearnedHook() => instance!.onSpellsLearned.Raise(new SpellsLearnedEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnSwitchRaceCompleteHook(nint subject)
-    {
-        instance!.onSwitchRaceComplete.Raise(new SwitchRaceCompleteEventArgs(Actor.OrNull(subject)));
-    }
+    private static void OnSwitchRaceCompleteHook(nint subject) => instance!.onSwitchRaceComplete.Raise(new SwitchRaceCompleteEventArgs(Actor.OrNull(subject)));
 
     [UnmanagedCallersOnly]
-    private static void OnTopicInfoHook(nint callback, nint speakerRef, uint topicInfoFormID, uint type, ushort stage)
-    {
-        instance!.onTopicInfo.Raise(new TopicInfoEventArgs(SkyrimForge.Game.REFREventCallbacks.IEventCallback.OrNull(callback), ObjectReference.OrNull(speakerRef), topicInfoFormID != 0 ? new FormId<Form>(topicInfoFormID) : null, (TESTopicInfoEvent.TopicInfoEventType)type, stage));
-    }
+    private static void OnTopicInfoHook(nint callback, nint speakerRef, uint topicInfoFormID, uint type, ushort stage) => instance!.onTopicInfo.Raise(new TopicInfoEventArgs(SkyrimForge.Game.REFREventCallbacks.IEventCallback.OrNull(callback), ObjectReference.OrNull(speakerRef), topicInfoFormID != 0 ? new FormId<Form>(topicInfoFormID) : null, (TESTopicInfoEvent.TopicInfoEventType)type, stage));
 
     [UnmanagedCallersOnly]
-    private static void OnTrackedStatsHook(nint stat, int value)
-    {
-        instance!.onTrackedStats.Raise(new TrackedStatsEventArgs(BindingUtility.CopyNonNullString(stat), value));
-    }
+    private static void OnTrackedStatsHook(nint stat, int value) => instance!.onTrackedStats.Raise(new TrackedStatsEventArgs(BindingUtility.CopyNonNullString(stat), value));
 
     [UnmanagedCallersOnly]
-    private static void OnTrapHitHook()
-    {
-        instance!.onTrapHit.Raise(new TrapHitEventArgs());
-    }
+    private static void OnTrapHitHook() => instance!.onTrapHit.Raise(new TrapHitEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnTriggerHook(nint trigger, nint actionRef)
-    {
-        instance!.onTrigger.Raise(new TriggerEventArgs(ObjectReference.OrNull(trigger), ObjectReference.OrNull(actionRef)));
-    }
+    private static void OnTriggerHook(nint trigger, nint actionRef) => instance!.onTrigger.Raise(new TriggerEventArgs(ObjectReference.OrNull(trigger), ObjectReference.OrNull(actionRef)));
 
     [UnmanagedCallersOnly]
-    private static void OnTriggerEnterHook(nint trigger, nint actionRef)
-    {
-        instance!.onTriggerEnter.Raise(new TriggerEnterEventArgs(ObjectReference.OrNull(trigger), ObjectReference.OrNull(actionRef)));
-    }
+    private static void OnTriggerEnterHook(nint trigger, nint actionRef) => instance!.onTriggerEnter.Raise(new TriggerEnterEventArgs(ObjectReference.OrNull(trigger), ObjectReference.OrNull(actionRef)));
 
     [UnmanagedCallersOnly]
-    private static void OnTriggerLeaveHook(nint trigger, nint actionRef)
-    {
-        instance!.onTriggerLeave.Raise(new TriggerLeaveEventArgs(ObjectReference.OrNull(trigger), ObjectReference.OrNull(actionRef)));
-    }
+    private static void OnTriggerLeaveHook(nint trigger, nint actionRef) => instance!.onTriggerLeave.Raise(new TriggerLeaveEventArgs(ObjectReference.OrNull(trigger), ObjectReference.OrNull(actionRef)));
 
     [UnmanagedCallersOnly]
-    private static void OnUniqueIDChangeHook(uint oldBaseID, uint newBaseID, uint objectID, ushort oldUniqueID, ushort newUniqueID)
-    {
-        instance!.onUniqueIDChange.Raise(new UniqueIDChangeEventArgs(oldBaseID != 0 ? new FormId<Form>(oldBaseID) : null, newBaseID != 0 ? new FormId<Form>(newBaseID) : null, objectID != 0 ? new FormId<Form>(objectID) : null, oldUniqueID, newUniqueID));
-    }
+    private static void OnUniqueIDChangeHook(uint oldBaseID, uint newBaseID, uint objectID, ushort oldUniqueID, ushort newUniqueID) => instance!.onUniqueIDChange.Raise(new UniqueIDChangeEventArgs(oldBaseID != 0 ? new FormId<Form>(oldBaseID) : null, newBaseID != 0 ? new FormId<Form>(newBaseID) : null, objectID != 0 ? new FormId<Form>(objectID) : null, oldUniqueID, newUniqueID));
 
     [UnmanagedCallersOnly]
-    private static void OnUserEventEnabledHook(uint newUserEventFlag, uint oldUserEventFlag)
-    {
-        instance!.onUserEventEnabled.Raise(new UserEventEnabledEventArgs((UserEvents.USER_EVENT_FLAG)newUserEventFlag, (UserEvents.USER_EVENT_FLAG)oldUserEventFlag));
-    }
+    private static void OnUserEventEnabledHook(uint newUserEventFlag, uint oldUserEventFlag) => instance!.onUserEventEnabled.Raise(new UserEventEnabledEventArgs((UserEvents.USER_EVENT_FLAG)newUserEventFlag, (UserEvents.USER_EVENT_FLAG)oldUserEventFlag));
 
     [UnmanagedCallersOnly]
-    private static void OnWaitStartHook()
-    {
-        instance!.onWaitStart.Raise(new WaitStartEventArgs());
-    }
+    private static void OnWaitStartHook() => instance!.onWaitStart.Raise(new WaitStartEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnWaitStopHook(int interrupted)
-    {
-        instance!.onWaitStop.Raise(new WaitStopEventArgs(interrupted != 0));
-    }
+    private static void OnWaitStopHook(int interrupted) => instance!.onWaitStop.Raise(new WaitStopEventArgs(interrupted != 0));
 
 }

@@ -2588,7 +2588,4 @@ namespace
 	};
 }
 
-std::span<const SF_VirtualFunction> SF_VirtualFunctions()
-{
-	return g_functions;
-}
+std::span<const SF_VirtualFunction> SF_VirtualFunctions() { return g_functions; }

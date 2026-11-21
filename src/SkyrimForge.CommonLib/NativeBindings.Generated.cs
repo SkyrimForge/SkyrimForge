@@ -39015,6 +39015,30 @@ internal static partial class NativeBindings
     internal static partial nint SF_InputEvent_QUserEvent(nint self);
 
     [LibraryImport(library)]
+    internal static partial uint SF_InputMap_GamepadKeycodeToMask(uint keyCode);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_InputMap_GamepadMaskToKeycode(uint keyMask);
+
+    [LibraryImport(library)]
+    internal static partial int SF_InputMap_GetGamepadButtonName(uint keyCode, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_InputMap_GetKeyName(uint keyCode, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_InputMap_GetKeyboardKeyName(uint keyCode, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_InputMap_GetMouseButtonName(uint keyCode, ref byte buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_InputMap_ScePadOffsetToXInput(uint keyMask);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_InputMap_XInputToScePadOffset(uint keyMask);
+
+    [LibraryImport(library)]
     internal static partial nint SF_InterfaceStrings_BarterMenu_Get(nint self);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
@@ -63290,6 +63314,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_TrainingMenu__RUNTIME_DATA_TrainingMenuObj_Get(nint self);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void SF_Translation_ParseTranslation(string name);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial int SF_Translation_Translate(string key, ref byte buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_TutorialMenu_GetRoot(nint self);

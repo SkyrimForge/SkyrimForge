@@ -1026,6 +1026,9 @@ public readonly partial record struct ActorBase : ITESActorBase
 
         internal static FaceData FromAddress(nint address) => new FaceData(address);
 
+        public const int kDefault = 2139095039;
+        public const int kTotalPresets = 4;
+
         internal static FaceData? OrNull(nint address) => address != 0 ? new FaceData(address) : null;
     }
 
@@ -1094,6 +1097,26 @@ public readonly partial record struct ActorBase : ITESActorBase
         public Skills() => address = 0;
 
         internal static Skills FromAddress(nint address) => new Skills(address);
+
+        public const int kOneHanded = 0;
+        public const int kTwoHanded = 1;
+        public const int kMarksman = 2;
+        public const int kBlock = 3;
+        public const int kSmithing = 4;
+        public const int kHeavyArmor = 5;
+        public const int kLightArmor = 6;
+        public const int kPickpocket = 7;
+        public const int kLockpicking = 8;
+        public const int kSneak = 9;
+        public const int kAlchemy = 10;
+        public const int kSpeechcraft = 11;
+        public const int kAlteration = 12;
+        public const int kConjuration = 13;
+        public const int kDestruction = 14;
+        public const int kIllusion = 15;
+        public const int kRestoration = 16;
+        public const int kEnchanting = 17;
+        public const int kTotal = 18;
 
         internal static Skills? OrNull(nint address) => address != 0 ? new Skills(address) : null;
     }
@@ -8297,6 +8320,11 @@ public readonly partial record struct BSBloodSplatterShaderProperty : IBSShaderP
 
     internal static BSBloodSplatterShaderProperty FromAddress(nint address) => new BSBloodSplatterShaderProperty(address);
 
+    public const uint kBloodColor = 0;
+    public const uint kBloodAlpha = 1;
+    public const uint kFlareColor = 2;
+    public const uint kTotal = 3;
+
     internal static BSBloodSplatterShaderProperty? OrNull(nint address) => address != 0 ? new BSBloodSplatterShaderProperty(address) : null;
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="BSShaderProperty"/> it derives from, at the same address.</summary>
@@ -10004,6 +10032,9 @@ public readonly partial record struct BSHandleRefObject : INiRefObject
     public BSHandleRefObject() => address = 0;
 
     internal static BSHandleRefObject FromAddress(nint address) => new BSHandleRefObject(address);
+
+    public const int kRefCountMask = 1023;
+    public const int kHandleValid = 1024;
 
     internal static BSHandleRefObject? OrNull(nint address) => address != 0 ? new BSHandleRefObject(address) : null;
 
@@ -14302,6 +14333,9 @@ public readonly partial record struct BSReadWriteLock : IAddressable
 
     internal static BSReadWriteLock FromAddress(nint address) => new BSReadWriteLock(address);
 
+    public const int kLockWrite = -2147483648;
+    public const int kLockCountMask = 268435455;
+
     internal static BSReadWriteLock? OrNull(nint address) => address != 0 ? new BSReadWriteLock(address) : null;
 }
 
@@ -15814,6 +15848,8 @@ public readonly partial record struct BSSoundHandle : IAddressable
 
     internal static BSSoundHandle FromAddress(nint address) => new BSSoundHandle(address);
 
+    public const uint kInvalidID = 4294967295;
+
     internal static BSSoundHandle? OrNull(nint address) => address != 0 ? new BSSoundHandle(address) : null;
 
     /// <summary>Mirrors RE::BSSoundHandle::AssumedState.</summary>
@@ -15892,6 +15928,8 @@ public readonly partial record struct BSSpinLock : IAddressable
     public BSSpinLock() => address = 0;
 
     internal static BSSpinLock FromAddress(nint address) => new BSSpinLock(address);
+
+    public const int kFastSpinThreshold = 10000;
 
     internal static BSSpinLock? OrNull(nint address) => address != 0 ? new BSSpinLock(address) : null;
 }
@@ -19805,6 +19843,8 @@ public readonly partial record struct Clouds : ISkyObject
 
     internal static Clouds FromAddress(nint address) => new Clouds(address);
 
+    public const int kTotalLayers = 32;
+
     internal static Clouds? OrNull(nint address) => address != 0 ? new Clouds(address) : null;
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="SkyObject"/> it derives from, at the same address.</summary>
@@ -22553,6 +22593,8 @@ public readonly partial record struct ControlMap : IAddressable
     public ControlMap() => address = 0;
 
     internal static ControlMap FromAddress(nint address) => new ControlMap(address);
+
+    public const uint kInvalid = 255;
 
     internal static ControlMap? OrNull(nint address) => address != 0 ? new ControlMap(address) : null;
 
@@ -34154,6 +34196,15 @@ public readonly partial record struct GRenderer : IAddressable
 
         internal static Cxform FromAddress(nint address) => new Cxform(address);
 
+        public const int kR = 0;
+        public const int kG = 1;
+        public const int kB = 2;
+        public const int kA = 3;
+        public const int kRGBA = 4;
+        public const int kMult = 0;
+        public const int kAdd = 1;
+        public const int kMultAdd = 2;
+
         internal static Cxform? OrNull(nint address) => address != 0 ? new Cxform(address) : null;
     }
 
@@ -40113,6 +40164,26 @@ public readonly partial record struct ImageSpaceModData : IAddressable
 
     internal static ImageSpaceModData FromAddress(nint address) => new ImageSpaceModData(address);
 
+    public const int kFadeAmount = 0;
+    public const int kFadeR = 1;
+    public const int kFadeG = 2;
+    public const int kFadeB = 3;
+    public const int kBlurRadius = 4;
+    public const int kDoubleVisionStrength = 5;
+    public const int kRadialBlurStrength = 6;
+    public const int kRadialBlurRampup = 7;
+    public const int kRadialBlurStart = 8;
+    public const int kRadialBlurRampdown = 9;
+    public const int kRadialBlurDownStart = 10;
+    public const int kRadialBlurCenterX = 11;
+    public const int kRadialBlurCenterY = 12;
+    public const int kDOFStrength = 13;
+    public const int kDOFDistance = 14;
+    public const int kDOFRange = 15;
+    public const int kDOFMode = 16;
+    public const int kMotionBlurStrength = 17;
+    public const int kTotal = 18;
+
     internal static ImageSpaceModData? OrNull(nint address) => address != 0 ? new ImageSpaceModData(address) : null;
 }
 
@@ -45779,6 +45850,9 @@ public readonly partial record struct NiBillboardNode : INiNode
     public NiBillboardNode() => address = 0;
 
     internal static NiBillboardNode FromAddress(nint address) => new NiBillboardNode(address);
+
+    public const int FACE_MODE_POS = 0;
+    public const int FACE_MODE_MASK = 7;
 
     internal static NiBillboardNode? OrNull(nint address) => address != 0 ? new NiBillboardNode(address) : null;
 
@@ -52112,6 +52186,8 @@ public readonly partial record struct RACE_DATA : IAddressable
 
     internal static RACE_DATA FromAddress(nint address) => new RACE_DATA(address);
 
+    public const int kNumSkillBoosts = 7;
+
     internal static RACE_DATA? OrNull(nint address) => address != 0 ? new RACE_DATA(address) : null;
 
     /// <summary>Mirrors RE::RACE_DATA::Flag.</summary>
@@ -52565,6 +52641,12 @@ public readonly partial record struct Race : IForm
 
         internal static FaceRelatedData FromAddress(nint address) => new FaceRelatedData(address);
 
+        public const int kNose = 0;
+        public const int kBrows = 1;
+        public const int kEyes = 2;
+        public const int kLips = 3;
+        public const int kNumVariants = 4;
+
         internal static FaceRelatedData? OrNull(nint address) => address != 0 ? new FaceRelatedData(address) : null;
 
         /// <summary>
@@ -52737,6 +52819,18 @@ public readonly partial record struct RaceMenuSlider : IAddressable
     public RaceMenuSlider() => address = 0;
 
     internal static RaceMenuSlider FromAddress(nint address) => new RaceMenuSlider(address);
+
+    public const int kTypeHeadPart = 0;
+    public const int kTypeUnk1 = 1;
+    public const int kTypeDoubleMorph = 2;
+    public const int kTypePreset = 3;
+    public const int kTypeTintingMask = 4;
+    public const int kTypeHairColorPreset = 5;
+    public const int kTypeUnk6 = 6;
+    public const int kTypeUnused7 = 7;
+    public const int kTypeUnk8 = 8;
+    public const int kTypeUnk9 = 9;
+    public const int kTypeUnk10 = 10;
 
     internal static RaceMenuSlider? OrNull(nint address) => address != 0 ? new RaceMenuSlider(address) : null;
 }
@@ -56252,6 +56346,8 @@ public readonly partial record struct StatsMenu : IMenu_
 
     /// <summary>The name the game registers this menu under, which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.</summary>
     public const string MenuName = "StatsMenu";
+
+    public const int kTotalTrees = 18;
 
     internal static StatsMenu? OrNull(nint address) => address != 0 ? new StatsMenu(address) : null;
 
@@ -60587,6 +60683,8 @@ public readonly partial record struct UIMessageQueue : IAddressable
 
     internal static UIMessageQueue FromAddress(nint address) => new UIMessageQueue(address);
 
+    public const int kPoolSize = 64;
+
     internal static UIMessageQueue? OrNull(nint address) => address != 0 ? new UIMessageQueue(address) : null;
 }
 
@@ -61966,6 +62064,8 @@ public readonly partial record struct Weather : IForm
     public Weather() => address = 0;
 
     internal static Weather FromAddress(nint address) => new Weather(address);
+
+    public const int kTotalLayers = 32;
 
     internal static Weather? OrNull(nint address) => address != 0 ? new Weather(address) : null;
 
@@ -65676,6 +65776,8 @@ public readonly partial record struct hkReferencedObject : IhkReferencedObject
     public hkReferencedObject() => address = 0;
 
     internal static hkReferencedObject FromAddress(nint address) => new hkReferencedObject(address);
+
+    public const int kMemSize = 32767;
 
     internal static hkReferencedObject? OrNull(nint address) => address != 0 ? new hkReferencedObject(address) : null;
 
@@ -70768,6 +70870,9 @@ public readonly partial record struct hkpDynamicsCpIdMgr : IAddressable
 
     internal static hkpDynamicsCpIdMgr FromAddress(nint address) => new hkpDynamicsCpIdMgr(address);
 
+    public const int kMaxIDsPerObject = 8;
+    public const int kFreeValue = 255;
+
     internal static hkpDynamicsCpIdMgr? OrNull(nint address) => address != 0 ? new hkpDynamicsCpIdMgr(address) : null;
 }
 
@@ -71314,6 +71419,9 @@ public readonly partial record struct hkpListShape : IhkpShapeCollection
 
     internal static hkpListShape FromAddress(nint address) => new hkpListShape(address);
 
+    public const int kMaxChildrenForSPUMidPhase = 252;
+    public const int kMaxDisabledChildren = 256;
+
     internal static hkpListShape? OrNull(nint address) => address != 0 ? new hkpListShape(address) : null;
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="hkpShapeCollection"/> it derives from, at the same address.</summary>
@@ -71586,6 +71694,8 @@ public readonly partial record struct hkpMotion : IhkpMotion
     public hkpMotion() => address = 0;
 
     internal static hkpMotion FromAddress(nint address) => new hkpMotion(address);
+
+    public const int kNumInactiveFramesToDeactivate = 5;
 
     internal static hkpMotion? OrNull(nint address) => address != 0 ? new hkpMotion(address) : null;
 
@@ -72573,6 +72683,8 @@ public readonly partial record struct hkpShapeRayCastOutput : IhkpShapeRayCastOu
 
     internal static hkpShapeRayCastOutput FromAddress(nint address) => new hkpShapeRayCastOutput(address);
 
+    public const int kMaxHierarchyDepth = 8;
+
     internal static hkpShapeRayCastOutput? OrNull(nint address) => address != 0 ? new hkpShapeRayCastOutput(address) : null;
 
     /// <summary>Converts <paramref name="view"/> to the <see cref="hkpShapeRayCastCollectorOutput"/> it derives from, at the same address.</summary>
@@ -73292,6 +73404,8 @@ public readonly partial record struct hkpTypedBroadPhaseHandle : IhkpBroadPhaseH
     public hkpTypedBroadPhaseHandle() => address = 0;
 
     internal static hkpTypedBroadPhaseHandle FromAddress(nint address) => new hkpTypedBroadPhaseHandle(address);
+
+    public const int kInvalidOffset = 127;
 
     internal static hkpTypedBroadPhaseHandle? OrNull(nint address) => address != 0 ? new hkpTypedBroadPhaseHandle(address) : null;
 

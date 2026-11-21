@@ -13,19 +13,19 @@ public static class GameSettingCollectionExtensions
         /// <exception cref="ArgumentNullException"><paramref name="name"/> is <c>null</c>.</exception>
         /// <exception cref="KeyNotFoundException">The game has no setting named <paramref name="name"/>.</exception>
         /// <exception cref="ArgumentException">The setting named <paramref name="name"/> is not of this type.</exception>
-        public bool GetBool(string name) => GetTypedSetting(settings, name, Setting.Type.kBool).GetBool();
+        public bool GetBool(string name) => TypedSettings.RequireType(settings.GetSetting(name), name, Setting.Type.kBool).GetBool();
 
         /// <summary>Returns the value of the float game setting named <paramref name="name"/>, such as fJumpHeightMin, as Papyrus's Game.GetGameSettingFloat does.</summary>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/remarks"/>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/exception"/>
-        public float GetFloat(string name) => GetTypedSetting(settings, name, Setting.Type.kFloat).GetFloat();
+        public float GetFloat(string name) => TypedSettings.RequireType(settings.GetSetting(name), name, Setting.Type.kFloat).GetFloat();
 
         /// <summary>
         /// Returns the value of the integer game setting named <paramref name="name"/>, such as iTrainingNumAllowedPerLevel, as Papyrus's Game.GetGameSettingInt does.
         /// </summary>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/remarks"/>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/exception"/>
-        public int GetInteger(string name) => GetTypedSetting(settings, name, Setting.Type.kInteger).GetInteger();
+        public int GetInteger(string name) => TypedSettings.RequireType(settings.GetSetting(name), name, Setting.Type.kInteger).GetInteger();
 
         /// <summary>
         /// Returns the value of the string game setting named <paramref name="name"/>, such as sAddItemtoInventory, as Papyrus's Game.GetGameSettingString does.
@@ -33,21 +33,21 @@ public static class GameSettingCollectionExtensions
         /// <returns>The text, or <c>null</c> if the setting stores none.</returns>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/remarks"/>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/exception"/>
-        public string? GetString(string name) => GetTypedSetting(settings, name, Setting.Type.kString).GetString();
+        public string? GetString(string name) => TypedSettings.RequireType(settings.GetSetting(name), name, Setting.Type.kString).GetString();
 
         /// <summary>
         /// Sets the bool game setting named <paramref name="name"/>, such as bDisableAllGore, to <paramref name="value"/>, as Papyrus's Game.SetGameSettingBool does.
         /// </summary>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/remarks"/>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/exception"/>
-        public void SetBool(string name, bool value) => GetTypedSetting(settings, name, Setting.Type.kBool).SetBool(value);
+        public void SetBool(string name, bool value) => TypedSettings.RequireType(settings.GetSetting(name), name, Setting.Type.kBool).SetBool(value);
 
         /// <summary>
         /// Sets the float game setting named <paramref name="name"/>, such as fJumpHeightMin, to <paramref name="value"/>, as Papyrus's Game.SetGameSettingFloat does.
         /// </summary>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/remarks"/>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/exception"/>
-        public void SetFloat(string name, float value) => GetTypedSetting(settings, name, Setting.Type.kFloat).SetFloat(value);
+        public void SetFloat(string name, float value) => TypedSettings.RequireType(settings.GetSetting(name), name, Setting.Type.kFloat).SetFloat(value);
 
         /// <summary>
         /// Sets the integer game setting named <paramref name="name"/>, such as iTrainingNumAllowedPerLevel, to <paramref name="value"/>,
@@ -55,7 +55,7 @@ public static class GameSettingCollectionExtensions
         /// </summary>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/remarks"/>
         /// <inheritdoc cref="GetBool(GameSettingCollection, string)" path="/exception"/>
-        public void SetInteger(string name, int value) => GetTypedSetting(settings, name, Setting.Type.kInteger).SetInteger(value);
+        public void SetInteger(string name, int value) => TypedSettings.RequireType(settings.GetSetting(name), name, Setting.Type.kInteger).SetInteger(value);
 
         /// <summary>
         /// Sets the string game setting named <paramref name="name"/>, such as sAddItemtoInventory, to <paramref name="value"/>, as Papyrus's Game.SetGameSettingString does.
@@ -64,17 +64,6 @@ public static class GameSettingCollectionExtensions
         /// <exception cref="ArgumentNullException"><paramref name="name"/> or <paramref name="value"/> is <c>null</c>.</exception>
         /// <exception cref="KeyNotFoundException">The game has no setting named <paramref name="name"/>.</exception>
         /// <exception cref="ArgumentException">The setting named <paramref name="name"/> is not of this type.</exception>
-        public void SetString(string name, string value) => GetTypedSetting(settings, name, Setting.Type.kString).SetString(value);
-    }
-
-    private static Setting GetTypedSetting(GameSettingCollection settings, string name, Setting.Type type)
-    {
-        Setting setting = settings.GetSetting(name) ?? throw new KeyNotFoundException($"The game has no setting named {name}.");
-        Setting.Type settingType = setting.GetSettingType();
-        if (settingType != type)
-        {
-            throw new ArgumentException($"{name} is a {settingType} setting, not a {type} setting.", nameof(name));
-        }
-        return setting;
+        public void SetString(string name, string value) => TypedSettings.RequireType(settings.GetSetting(name), name, Setting.Type.kString).SetString(value);
     }
 }

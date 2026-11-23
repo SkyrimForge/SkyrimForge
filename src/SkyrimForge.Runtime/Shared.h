@@ -26,6 +26,9 @@ extern "C" void SF_Events_Install();
 
 extern "C" bool SF_StartFramework();
 
+// The version of the VR Address Library the bindings are generated against, which Bindings.Generated.cpp defines.
+extern const char* const g_vrAddressLibraryVersion;
+
 extern "C" bool SF_FrameworkRunning();
 
 extern "C" void SF_Faults_Install();

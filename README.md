@@ -15,7 +15,7 @@ Players install SkyrimForge from [Nexus Mods](https://www.nexusmods.com/skyrimsp
 
 - [SKSE](https://skse.silverlock.org/)
 - [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
-(or [VR Address Library for SKSEVR](https://www.nexusmods.com/skyrimspecialedition/mods/58101))
+(or, on Skyrim VR, [VR Address Library for SKSEVR](https://www.nexusmods.com/skyrimspecialedition/mods/58101) 0.304.0 or later)
 - .NET 10 Runtime (x64)
 
 ## Writing a Plugin

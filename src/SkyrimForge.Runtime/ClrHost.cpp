@@ -179,7 +179,7 @@ extern "C" void ShowStartFailure(const char* error, bool logged)
 	if (runtimeMissing)
 	{
 		std::string text = summary + "SkyrimForge needs a version of .NET that is not installed. Install the current .NET Runtime from "
-			+ downloadPage + ", and then start the game again.\n\nWould you like to open that page now?";
+			+ downloadPage + " and then start the game again.\n\nWould you like to open that page now?";
 		if (ShowMessage(text, MB_YESNO | MB_ICONERROR) == IDYES)
 		{
 			ShellExecuteA(nullptr, "open", downloadPage, nullptr, nullptr, SW_SHOWNORMAL);

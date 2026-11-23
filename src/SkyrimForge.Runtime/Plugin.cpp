@@ -76,6 +76,16 @@ extern "C" bool SF_StartFramework()
         return false;
     }
 
+    // A VR Address Library older than the one the bindings are generated against can lack an identifier a binding resolves, on which CommonLib ends the process.
+    if (REL::Module::IsVR() && !REL::IDDB::get().IsVRAddressLibraryAtLeastVersion(g_vrAddressLibraryVersion))
+    {
+        const std::string error = std::format("SkyrimForge requires VR Address Library for SKSEVR {} or later, and the installed version is older. "
+            "Install the current version from https://www.nexusmods.com/skyrimspecialedition/mods/58101 and then start the game again.", g_vrAddressLibraryVersion);
+        spdlog::error("{} The framework will not run.", error);
+        ShowStartFailure(error.c_str(), false);
+        return false;
+    }
+
     // Installed before plugins start, so SafetyHook's handler, created later, runs first.
     SF_Faults_Install();
 

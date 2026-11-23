@@ -25502,6 +25502,9 @@ SF_EXPORT std::int32_t SF_Translation_Translate(const char* a0, char* buffer, st
     return SF_CopyString(destination, buffer, capacity);
 }
 
+// The version of the VR Address Library the bindings are generated against. SF_StartFramework requires it or a later one on Skyrim VR.
+const char* const g_vrAddressLibraryVersion = "0.304.0";
+
 // skyrim_cast with the RTTI constants given, for a class whose constant CommonLib declares in RE and not as the class's RTTI member.
 // The statics cache the type descriptors, as skyrim_cast's do.
 template <class To, const auto& FromRtti, const auto& ToRtti>

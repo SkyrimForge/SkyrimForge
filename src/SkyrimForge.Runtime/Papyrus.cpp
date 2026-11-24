@@ -1,5 +1,5 @@
 ﻿// CommonLib constructs IFunctionArguments only through a variadic template.
-// A form is bound once the function is known, since its class depends on the declared parameter.
+// An object is bound once the function is known, since its class depends on the declared parameter.
 #include "Shared.h"
 #include <algorithm>
 #include <cstdint>
@@ -12,14 +12,16 @@ namespace
 	enum class PendingBinding
 	{
 		Nothing,
-		Form,
-		FormArray
+		Object,
+		ObjectArray
 	};
+	// An object is a form, a quest alias, or an active magic effect.
 	struct Argument
 	{
 		RE::BSScript::Variable value;
 		PendingBinding pendingBinding = PendingBinding::Nothing;
-		std::vector<RE::TESForm*> forms;
+		std::vector<const void*> objects;
+		std::vector<std::int32_t> typeIds;
 	};
 	// A deque, since managed code receives the address of each Variable.
 	class SuppliedArguments : public RE::BSScript::IFunctionArguments
@@ -40,7 +42,8 @@ namespace
 	{
 		return static_cast<SuppliedArguments*>(args);
 	}
-	// Zero is the type ID of Form, so whether the class resolved is a separate result.
+	// For a script class, classId is the nearest game class it extends, and resolved stays false, since an object written under that class binds as the game's class.
+	// Zero is the type ID of Form.
 	// Separate from its __try callers, since GetName returns a BSFixedString, which needs destruction.
 	void ReadDeclaredClass(RE::BSScript::Internal::VirtualMachine* machine,
 		const RE::BSScript::TypeInfo& declaredType, std::int32_t* classId, bool* resolved)
@@ -57,14 +60,18 @@ namespace
 		}
 		RE::BSScript::ObjectTypeInfo* scriptClass =
 			reinterpret_cast<RE::BSScript::ObjectTypeInfo*>(rawType & ~static_cast<std::size_t>(1));
-		RE::VMTypeID typeId = 0;
-		if (scriptClass != nullptr && machine->GetTypeIDForScriptObject(scriptClass->GetName(), typeId))
+		for (RE::BSScript::ObjectTypeInfo* type = scriptClass; type != nullptr; type = type->GetParent())
 		{
-			*classId = static_cast<std::int32_t>(typeId);
-			*resolved = true;
+			RE::VMTypeID typeId = 0;
+			if (machine->GetTypeIDForScriptObject(type->GetName(), typeId))
+			{
+				*classId = static_cast<std::int32_t>(typeId);
+				*resolved = type == scriptClass;
+				return;
+			}
 		}
 	}
-	// Separate from TryReadReturnedClass, since GetReturnType returns a TypeInfo by value. A class that does not resolve leaves zero, which is Form.
+	// Separate from TryReadReturnedClass, since GetReturnType returns a TypeInfo by value. A script class that extends none of the game's classes leaves zero, which is Form.
 	void ReadReturnedClass(RE::BSScript::Internal::VirtualMachine* machine,
 		RE::BSScript::IFunction* function, std::int32_t* classId)
 	{
@@ -84,6 +91,18 @@ namespace
 		{
 			return false;
 		}
+	}
+	// For an object with no handle, such as an active magic effect with a UsUniqueID of 0, PackHandle binds a new script object that is not None, so None is written.
+	void PackObject(RE::BSScript::Variable* variable, const void* object, std::int32_t typeId)
+	{
+		RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		RE::BSScript::IObjectHandlePolicy* policy = machine != nullptr ? machine->GetObjectHandlePolicy() : nullptr;
+		if (object != nullptr && policy != nullptr && policy->GetHandleForObject(static_cast<RE::VMTypeID>(typeId), object) == policy->EmptyHandle())
+		{
+			variable->SetNone();
+			return;
+		}
+		RE::BSScript::PackHandle(variable, object, static_cast<RE::VMTypeID>(typeId));
 	}
 	// An unlinked type is skipped, since its function tables are not yet valid.
 	RE::BSScript::IFunction* FindFunction(RE::BSScript::ObjectTypeInfo* objectType, const char* name)
@@ -143,17 +162,33 @@ SF_EXPORT RE::BSScript::Variable* SF_Papyrus_AppendArgument(
 {
 	return &AsArgumentList(args)->arguments.emplace_back().value;
 }
-// The Variable stays None until SF_Papyrus_BindArgumentsFor binds the form to the declared class.
-SF_EXPORT void SF_Papyrus_AppendForm(RE::BSScript::IFunctionArguments* args,
-	RE::TESForm* form)
+// The Variable stays None until SF_Papyrus_BindArgumentsFor binds the object to the declared class.
+SF_EXPORT void SF_Papyrus_AppendObject(RE::BSScript::IFunctionArguments* args,
+	const void* object, std::int32_t typeId)
 {
-	AsArgumentList(args)->arguments.push_back({ .pendingBinding = PendingBinding::Form, .forms = { form } });
+	AsArgumentList(args)->arguments.push_back({ .pendingBinding = PendingBinding::Object, .objects = { object }, .typeIds = { typeId } });
 }
 // SF_Papyrus_BindArgumentsFor allocates the array, since CreateArray requires the declared element class.
-SF_EXPORT void SF_Papyrus_AppendFormArray(RE::BSScript::IFunctionArguments* args,
-	RE::TESForm* const* forms, std::int32_t count)
+SF_EXPORT void SF_Papyrus_AppendObjectArray(RE::BSScript::IFunctionArguments* args,
+	const void* const* objects, const std::int32_t* typeIds, std::int32_t count)
 {
-	AsArgumentList(args)->arguments.push_back({ .pendingBinding = PendingBinding::FormArray, .forms = std::vector<RE::TESForm*>(forms, forms + count) });
+	AsArgumentList(args)->arguments.push_back({ .pendingBinding = PendingBinding::ObjectArray, .objects = std::vector<const void*>(objects, objects + count),
+		.typeIds = std::vector<std::int32_t>(typeIds, typeIds + count) });
+}
+// Whether an object of the class typeId identifies can be stored where declaredTypeId is declared. The handle policy reads the object as the declared class,
+// so an alias or an active magic effect fits only its own class, and either kind of alias also fits Alias. A form fits any form class.
+SF_EXPORT bool SF_Papyrus_FitsClass(std::int32_t typeId, std::int32_t declaredTypeId)
+{
+	constexpr auto formTypeCount = static_cast<std::int32_t>(RE::FormType::Max);
+	if (declaredTypeId < formTypeCount)
+	{
+		return typeId < formTypeCount;
+	}
+	if (declaredTypeId == static_cast<std::int32_t>(RE::BGSBaseAlias::VMTYPEID))
+	{
+		return typeId == static_cast<std::int32_t>(RE::BGSRefAlias::VMTYPEID) || typeId == static_cast<std::int32_t>(RE::BGSLocAlias::VMTYPEID) || typeId == declaredTypeId;
+	}
+	return typeId == declaredTypeId;
 }
 // An object bound to any other class makes the VM accept the dispatch, skip the function, and return None.
 // The function is looked up first, since dispatching an unresolvable name crashes the VM.
@@ -211,7 +246,7 @@ SF_EXPORT std::int32_t SF_Papyrus_BindArgumentsFor(
 		{
 			return 8;
 		}
-		if (argument.pendingBinding == PendingBinding::Form)
+		if (argument.pendingBinding == PendingBinding::Object)
 		{
 			if (!declaredType.IsObject())
 			{
@@ -221,7 +256,11 @@ SF_EXPORT std::int32_t SF_Papyrus_BindArgumentsFor(
 			{
 				return 5;
 			}
-			RE::BSScript::PackHandle(&argument.value, argument.forms.front(), static_cast<RE::VMTypeID>(id));
+			if (argument.objects.front() != nullptr && !SF_Papyrus_FitsClass(argument.typeIds.front(), id))
+			{
+				return 11;
+			}
+			PackObject(&argument.value, argument.objects.front(), id);
 			continue;
 		}
 		if (!declaredType.IsObjectArray())
@@ -233,21 +272,25 @@ SF_EXPORT std::int32_t SF_Papyrus_BindArgumentsFor(
 			return 5;
 		}
 		RE::BSTSmartPointer<RE::BSScript::Array> array;
-		std::uint32_t formCount = static_cast<std::uint32_t>(argument.forms.size());
-		if (!machine->CreateArray(declaredType, formCount, array) || !array || array->size() != formCount)
+		std::uint32_t objectCount = static_cast<std::uint32_t>(argument.objects.size());
+		if (!machine->CreateArray(declaredType, objectCount, array) || !array || array->size() != objectCount)
 		{
 			return 10;
 		}
-		for (std::uint32_t i = 0; i < formCount; ++i)
+		for (std::uint32_t i = 0; i < objectCount; ++i)
 		{
-			RE::BSScript::PackHandle(&(*array)[i], argument.forms[i], static_cast<RE::VMTypeID>(id));
+			if (argument.objects[i] != nullptr && !SF_Papyrus_FitsClass(argument.typeIds[i], id))
+			{
+				return 11;
+			}
+			PackObject(&(*array)[i], argument.objects[i], id);
 		}
 		argument.value.SetArray(array);
 	}
 	return 0;
 }
-SF_EXPORT void SF_Papyrus_SetVariableForm(RE::BSScript::Variable* variable,
-	RE::TESForm* form, std::int32_t typeId)
+SF_EXPORT void SF_Papyrus_SetVariableObject(RE::BSScript::Variable* variable,
+	const void* papyrusObject, std::int32_t typeId)
 {
-	RE::BSScript::PackHandle(variable, form, static_cast<RE::VMTypeID>(typeId));
+	PackObject(variable, papyrusObject, typeId);
 }

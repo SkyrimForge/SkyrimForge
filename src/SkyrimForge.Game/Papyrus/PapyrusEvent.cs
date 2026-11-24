@@ -48,7 +48,7 @@ public sealed class PapyrusEvent
     /// <summary>Registers an active magic effect, so scripts attached to it receive this event.</summary>
     /// <returns>
     /// Whether this registered it, false if it was registered already or the game could give no handle for it.
-    /// The game gives an effect a handle only if it has a target and a non-zero <c>UsUniqueID</c>, and many effects have a <c>UsUniqueID</c> of 0.
+    /// The game gives an effect a handle only if it has a target and a nonzero <c>UsUniqueID</c>, and many effects have a <c>UsUniqueID</c> of 0.
     /// </returns>
     /// <exception cref="ArgumentNullException"><paramref name="target"/> is <c>null</c>.</exception>
     public bool Register(IActiveMagicEffect target)
@@ -99,7 +99,7 @@ public sealed class PapyrusEvent
     /// </param>
     /// <exception cref="InvalidOperationException">
     /// No Papyrus VM exists.
-    /// <paramref name="arguments"/> was passed to a call already, or contains a form if the event was declared by name alone.
+    /// <paramref name="arguments"/> was passed to a call already, or contains a Papyrus object if the event was declared by name alone.
     /// For an event declared with a script, the script does not declare the event or the arguments do not match its declaration.
     /// </exception>
     public void Send(PapyrusArguments? arguments = null)
@@ -112,9 +112,9 @@ public sealed class PapyrusEvent
             {
                 virtualMachineArgumentList.Bind(scriptName, Name);
             }
-            else if (virtualMachineArgumentList.ContainsForms)
+            else if (virtualMachineArgumentList.ContainsObjects)
             {
-                throw new InvalidOperationException($"{Name} was declared by name alone, so a form argument cannot be bound to a class. Declare the event with the name of the script that declares it.");
+                throw new InvalidOperationException($"{Name} was declared by name alone, so an object argument cannot be bound to a class. Declare the event with the name of the script that declares it.");
             }
             if (!NativePapyrus.SF_PapyrusEvents_Send(registrationSet, virtualMachineArgumentList.NativeArguments.Address))
             {

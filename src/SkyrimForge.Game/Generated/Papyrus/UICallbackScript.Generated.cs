@@ -15,7 +15,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class UICallbackScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("UICallback");
 
     /// <summary>Creates a new UICallback and returns the handle.</summary>

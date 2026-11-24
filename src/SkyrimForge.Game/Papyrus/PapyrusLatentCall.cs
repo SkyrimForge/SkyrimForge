@@ -22,12 +22,12 @@ public sealed class PapyrusLatentCall
 {
     private readonly uint stackId;
 
-    private readonly FormType returnObjectType;
+    private readonly int returnObjectTypeId;
 
-    internal PapyrusLatentCall(uint stackId, FormType returnObjectType)
+    internal PapyrusLatentCall(uint stackId, int returnObjectTypeId)
     {
         this.stackId = stackId;
-        this.returnObjectType = returnObjectType;
+        this.returnObjectTypeId = returnObjectTypeId;
     }
 
     /// <summary>Resumes the script with None, which a latent function declaring no return type returns.</summary>
@@ -55,19 +55,27 @@ public sealed class PapyrusLatentCall
         Resume(returnVariable => returnVariable.SetString(value));
     }
 
-    /// <summary>Resumes the script with a form, bound to the class the function was registered as returning.</summary>
-    /// <exception cref="ArgumentNullException"><paramref name="form"/> is <c>null</c>.</exception>
-    /// <inheritdoc cref="Return()" path="/exception"/>
-    public void Return<TForm>(TForm form) where TForm : IForm
+    /// <summary>Resumes the script with a Papyrus object, bound to the class the function was registered as returning.</summary>
+    /// <exception cref="ArgumentNullException"><paramref name="value"/> is <c>null</c>.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The Papyrus VM does not exist yet or has been destroyed, or the class of <paramref name="value"/> does not fit the class the function was registered as returning.
+    /// The script is not resumed in either case.
+    /// </exception>
+    public void Return<TObject>(TObject value) where TObject : IPapyrusObject
     {
-        ArgumentNullException.ThrowIfNull(form);
-        Resume(returnVariable => NativePapyrus.SF_Papyrus_SetVariableForm(returnVariable.Address, form.Address, returnObjectType));
+        ArgumentNullException.ThrowIfNull(value);
+        Resume(returnVariable => PapyrusObjectType.Write(returnVariable.Address, value, returnObjectTypeId));
     }
 
-    /// <summary>Resumes the script with a form, bound to the class the function was registered as returning, or with None if <paramref name="form"/> is <c>null</c>.</summary>
-    /// <inheritdoc cref="Return()" path="/exception"/>
-    public void Return<TForm>(TForm? form) where TForm : struct, IForm =>
-        Resume(returnVariable => NativePapyrus.SF_Papyrus_SetVariableForm(returnVariable.Address, form?.Address ?? 0, returnObjectType));
+    /// <summary>
+    /// Resumes the script with a Papyrus object, bound to the class the function was registered as returning, or with None if <paramref name="value"/> is <c>null</c>.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">
+    /// The Papyrus VM does not exist yet or has been destroyed, or the class of <paramref name="value"/> does not fit the class the function was registered as returning.
+    /// The script is not resumed in either case.
+    /// </exception>
+    public void Return<TObject>(TObject? value) where TObject : struct, IPapyrusObject =>
+        Resume(returnVariable => PapyrusObjectType.Write(returnVariable.Address, value, returnObjectTypeId));
 
     // Managed code obtains a Variable by appending to an argument list.
     private void Resume(Action<Variable> fill)

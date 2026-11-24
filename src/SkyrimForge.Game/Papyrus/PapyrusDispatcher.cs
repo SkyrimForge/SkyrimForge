@@ -27,23 +27,28 @@ internal sealed class PapyrusDispatcher(GameTarget gameTarget, ITaskQueue taskQu
         return DispatchAsync(className, functionName, arguments, _ => true, (virtualMachine, callback) => virtualMachine.DispatchStaticCall(className, functionName, callback));
     }
 
-    internal Task<T?> DispatchFunctionCallAsync<T>(IForm self, string className, string functionName, PapyrusArguments? arguments = null)
+    internal Task<T?> DispatchFunctionCallAsync<T>(IPapyrusObject self, string className, string functionName, PapyrusArguments? arguments = null)
     {
         return DispatchAsync(className, functionName, arguments, value => value.As<T>(), (virtualMachine, callback) => virtualMachine.DispatchFunctionCall(self, className, functionName, callback));
     }
 
-    internal Task<T?> DispatchPropertyGetAsync<T>(IForm receiver, string className, string propertyName)
+    internal Task<T?> DispatchPropertyGetAsync<T>(IPapyrusObject receiver, string className, string propertyName)
     {
+        // Before the callback is built, so a throw leaves nothing allocated.
+        int receiverTypeId = PapyrusObjectType.GetTypeId(receiver);
         return DispatchAsync(className, propertyName, null, value => value.As<T>(), (_, callback) =>
         {
-            int status = NativePapyrus.SF_Papyrus_GetPropertyIntoCallback(receiver.Address, className, propertyName, callback.Functor.Address);
+            callback.SetReturnObjectTypeId(PapyrusPropertyAccessor.GetReadTypeId(className, propertyName));
+            int status = NativePapyrus.SF_Papyrus_GetPropertyIntoCallback(receiver.Address, receiverTypeId, className, propertyName, callback.Functor.Address);
             CheckPropertyStatus(status, className, propertyName, callback, "read");
         });
     }
 
     // Returns no task because the Papyrus VM releases the callback before the setter runs.
-    internal void SetProperty(IForm receiver, string className, string propertyName, Action<Variable> setPropertyValue)
+    internal void SetProperty(IPapyrusObject receiver, string className, string propertyName, Action<Variable> setPropertyValue)
     {
+        // Before the callback is built, so a throw leaves nothing allocated.
+        int receiverTypeId = PapyrusObjectType.GetTypeId(receiver);
         VirtualMachineArgumentList virtualMachineArgumentList = VirtualMachineArgumentList.Allocate();
         Variable value = virtualMachineArgumentList.Append();
 
@@ -61,11 +66,11 @@ internal sealed class PapyrusDispatcher(GameTarget gameTarget, ITaskQueue taskQu
 
         // Outside the try. This call releases the callback if the Papyrus virtual machine returns false, so a catch around it would free the list twice.
         // The Papyrus VM copies the value during the call, then releases the callback and the value as the call returns.
-        int status = NativePapyrus.SF_Papyrus_SetPropertyIntoCallback(receiver.Address, className, propertyName, value.Address, callback.Functor.Address);
+        int status = NativePapyrus.SF_Papyrus_SetPropertyIntoCallback(receiver.Address, receiverTypeId, className, propertyName, value.Address, callback.Functor.Address);
         CheckPropertyStatus(status, className, propertyName, callback, "write");
     }
 
-    internal Task DispatchFunctionCallAsync(IForm self, string className, string functionName, PapyrusArguments? arguments = null)
+    internal Task DispatchFunctionCallAsync(IPapyrusObject self, string className, string functionName, PapyrusArguments? arguments = null)
     {
         return DispatchAsync(className, functionName, arguments, _ => true, (virtualMachine, callback) => virtualMachine.DispatchFunctionCall(self, className, functionName, callback));
     }
@@ -118,7 +123,7 @@ internal sealed class PapyrusDispatcher(GameTarget gameTarget, ITaskQueue taskQu
             throw new InvalidOperationException(status switch
             {
                 1 => $"There is no Papyrus virtual machine, so the {readOrWrite} of {className}.{propertyName} did not happen.",
-                2 => $"That form has no instance of {className} bound to it, so it has no {propertyName} to {readOrWrite}.",
+                2 => $"That receiver has no instance of {className} bound to it, so it has no {propertyName} to {readOrWrite}.",
                 3 => $"The Papyrus virtual machine did not {readOrWrite} {className}.{propertyName}.",
                 _ => $"The {readOrWrite} of {className}.{propertyName} returned the unrecognized status {status}."
             });
@@ -129,8 +134,8 @@ internal sealed class PapyrusDispatcher(GameTarget gameTarget, ITaskQueue taskQu
 internal static partial class NativePapyrus
 {
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_GetPropertyIntoCallback(nint receiver, string className, string propertyName, nint callback);
+    internal static partial int SF_Papyrus_GetPropertyIntoCallback(nint receiver, int receiverTypeId, string className, string propertyName, nint callback);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_SetPropertyIntoCallback(nint receiver, string className, string propertyName, nint value, nint callback);
+    internal static partial int SF_Papyrus_SetPropertyIntoCallback(nint receiver, int receiverTypeId, string className, string propertyName, nint value, nint callback);
 }

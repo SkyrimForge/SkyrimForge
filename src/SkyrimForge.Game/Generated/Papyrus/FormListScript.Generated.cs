@@ -12,7 +12,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class FormListScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("FormList");
 
     extension(PapyrusScript<FormList> self)
@@ -51,6 +51,6 @@ public static class FormListScript
 
         /// <summary>Adds an Array of Forms to this list</summary>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="forms"/> has more than 128 entries.</exception>
-        public Task AddForms<TForm>(IReadOnlyCollection<TForm> forms) where TForm : IForm => Dispatcher.CallAsync(self.Receiver, "AddForms", new PapyrusArguments().Add(forms));
+        public Task AddForms<TObject>(IReadOnlyCollection<TObject> forms) where TObject : IForm => Dispatcher.CallAsync(self.Receiver, "AddForms", new PapyrusArguments().Add(forms));
     }
 }

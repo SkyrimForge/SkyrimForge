@@ -16,7 +16,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class SpawnerTaskScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("SpawnerTask");
 
     public static Task<int> Create() => Dispatcher.CallAsync<int>("Create");

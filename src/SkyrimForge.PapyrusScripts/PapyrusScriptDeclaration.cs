@@ -18,7 +18,7 @@ internal sealed class PapyrusScriptDeclaration
     private const int maximumParameterCount = 11;
 
     private static readonly DiagnosticDescriptor unsupportedType = new("SF1001", "Papyrus cannot declare the type",
-        "{0} is {1}, which Papyrus cannot declare. Use int, float, bool, string, a form view with a Papyrus script type, such as Actor, "
+        "{0} is {1}, which Papyrus cannot declare. Use int, float, bool, string, a view with a Papyrus script type, such as Actor, "
         + "or a one-dimensional array of one of those.",
         category, DiagnosticSeverity.Error, isEnabledByDefault: true);
 
@@ -127,7 +127,7 @@ internal sealed class PapyrusScriptDeclaration
         if (receivesSelf && extendedType == null)
         {
             methodErrors.Add(Diagnostic.Create(unsupportedFunction, methodLocation,
-                $"{method.Name} has a [PapyrusSelf] parameter, and {scriptName} extends no form type. Set Extends on its PapyrusScript attribute."));
+                $"{method.Name} has a [PapyrusSelf] parameter, and {scriptName} extends none of the game's classes. Set Extends on its PapyrusScript attribute."));
         }
         else if (receivesSelf && !SymbolEqualityComparer.Default.Equals(method.Parameters[0].Type, extendedType))
         {

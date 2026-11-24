@@ -9,6 +9,7 @@ namespace SkyrimForge.Papyrus;
 
 /// <summary>Calls the functions and accesses the properties of one Papyrus script, for a script with no generated binding.</summary>
 /// <remarks>
+/// An active magic effect can be a receiver only if it has a target and a nonzero <c>UsUniqueID</c>, without which the game gives it no handle.
 /// A string or an array read as a result or a property is never <c>null</c>. Papyrus has no None string, and a None array reads as one with no entries.
 /// Every task here completes from work queued on <see cref="ITaskQueue"/>, under the terms that interface documents.
 /// </remarks>
@@ -26,7 +27,7 @@ public sealed class PapyrusScriptDispatcher
     /// <summary>The script these calls name.</summary>
     public string ScriptName { get; }
 
-    /// <summary>Calls a function of this script on a form, reading the return value as <typeparamref name="TValue"/>.</summary>
+    /// <summary>Calls a function of this script on a receiver, reading the return value as <typeparamref name="TValue"/>.</summary>
     /// <returns>
     /// A task with the return value. It faults if the value cannot be read as <typeparamref name="TValue"/>,
     /// and is canceled if the call was destroyed without running.
@@ -34,11 +35,11 @@ public sealed class PapyrusScriptDispatcher
     /// <exception cref="InvalidOperationException">
     /// <paramref name="arguments"/> was passed to a call already. The exception is stored in the returned task instead if no Papyrus virtual machine exists,
     /// the script or the function does not exist, the arguments do not match the parameters the function declares,
-    /// or the form has no instance of the script bound, which <see cref="Bind"/> makes.
+    /// or the receiver has no instance of the script bound, which <see cref="Bind"/> makes.
     /// </exception>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="functionName"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="functionName"/> is empty.</exception>
-    public Task<TValue?> CallAsync<TValue>(IForm receiver, string functionName, PapyrusArguments? arguments = null)
+    public Task<TValue?> CallAsync<TValue>(IPapyrusObject receiver, string functionName, PapyrusArguments? arguments = null)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(functionName);
@@ -47,8 +48,8 @@ public sealed class PapyrusScriptDispatcher
     }
 
     /// <summary>Calls a function whose return value is of no interest.</summary>
-    /// <inheritdoc cref="CallAsync{TValue}(IForm, string, PapyrusArguments?)" path="/exception"/>
-    public Task CallAsync(IForm receiver, string functionName, PapyrusArguments? arguments = null)
+    /// <inheritdoc cref="CallAsync{TValue}(IPapyrusObject, string, PapyrusArguments?)" path="/exception"/>
+    public Task CallAsync(IPapyrusObject receiver, string functionName, PapyrusArguments? arguments = null)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(functionName);
@@ -57,7 +58,7 @@ public sealed class PapyrusScriptDispatcher
     }
 
     /// <summary>Calls a global (static) function of this script.</summary>
-    /// <inheritdoc cref="CallAsync{TValue}(IForm, string, PapyrusArguments?)" path="/returns"/>
+    /// <inheritdoc cref="CallAsync{TValue}(IPapyrusObject, string, PapyrusArguments?)" path="/returns"/>
     /// <exception cref="InvalidOperationException">
     /// <paramref name="arguments"/> was passed to a call already. The exception is stored in the returned task instead if no Papyrus virtual machine exists,
     /// the script or the function does not exist, or the arguments do not match the parameters the function declares.
@@ -80,12 +81,12 @@ public sealed class PapyrusScriptDispatcher
         return PapyrusDispatcher.Instance.DispatchStaticCallAsync(ScriptName, functionName, arguments);
     }
 
-    /// <summary>Reads an Auto property of this script from a form, for one with no generated binding.</summary>
+    /// <summary>Reads an Auto property of this script from a receiver.</summary>
     /// <remarks>Read a full property through <see cref="CallGetterAsync"/>. Call on the game's thread.</remarks>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">The property could not be read.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public TValue? GetProperty<TValue>(IForm receiver, string propertyName)
+    public TValue? GetProperty<TValue>(IPapyrusObject receiver, string propertyName)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
@@ -94,9 +95,8 @@ public sealed class PapyrusScriptDispatcher
 
     /// <summary>Returns the type of the property <paramref name="propertyName"/> that this script declares or inherits, or <c>null</c> if it has none.</summary>
     /// <remarks>
-    /// A property that declares a script's class, rather than one of the game's,
-    /// reports <see cref="PapyrusType.Form(FormType)"/> with <see cref="FormType.None"/>, the type of Form, and an array of that class reports an array of Form.
-    /// Call on the game's thread.
+    /// A property declaring a script's class, or an array of one, reports the nearest game class the script extends, such as ReferenceAlias,
+    /// or <see cref="PapyrusType.Form(FormType)"/> with <see cref="FormType.None"/> if it extends none. Call on the game's thread.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
@@ -109,90 +109,90 @@ public sealed class PapyrusScriptDispatcher
         return PapyrusPropertyAccessor.GetPropertyType(ScriptName, propertyName);
     }
 
-    /// <summary>Writes an int into an Auto property of this script on a form.</summary>
-    /// <remarks>Write a full property through <see cref="CallSetter(IForm, string, int)"/>. Call on the game's thread.</remarks>
+    /// <summary>Writes an int into an Auto property of this script on a receiver.</summary>
+    /// <remarks>Write a full property through <see cref="CallSetter(IPapyrusObject, string, int)"/>. Call on the game's thread.</remarks>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">The property could not be written.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public void SetProperty(IForm receiver, string propertyName, int value) => SetProperty(receiver, propertyName, variable => variable.SetSInt(value));
+    public void SetProperty(IPapyrusObject receiver, string propertyName, int value) => SetProperty(receiver, propertyName, variable => variable.SetSInt(value));
 
-    /// <summary>Writes a float into an Auto property of this script on a form.</summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/exception"/>
-    public void SetProperty(IForm receiver, string propertyName, float value) => SetProperty(receiver, propertyName, variable => variable.SetFloat(value));
+    /// <summary>Writes a float into an Auto property of this script on a receiver.</summary>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/exception"/>
+    public void SetProperty(IPapyrusObject receiver, string propertyName, float value) => SetProperty(receiver, propertyName, variable => variable.SetFloat(value));
 
-    /// <summary>Writes a bool into an Auto property of this script on a form.</summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/exception"/>
-    public void SetProperty(IForm receiver, string propertyName, bool value) => SetProperty(receiver, propertyName, variable => variable.SetBool(value));
+    /// <summary>Writes a bool into an Auto property of this script on a receiver.</summary>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/exception"/>
+    public void SetProperty(IPapyrusObject receiver, string propertyName, bool value) => SetProperty(receiver, propertyName, variable => variable.SetBool(value));
 
-    /// <summary>Writes a string into an Auto property of this script on a form. Null is written as the empty string.</summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/exception"/>
-    public void SetProperty(IForm receiver, string propertyName, string? value) => SetProperty(receiver, propertyName, variable => variable.SetString(value ?? ""));
+    /// <summary>Writes a string into an Auto property of this script on a receiver. Null is written as the empty string.</summary>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/exception"/>
+    public void SetProperty(IPapyrusObject receiver, string propertyName, string? value) => SetProperty(receiver, propertyName, variable => variable.SetString(value ?? ""));
 
     /// <summary>
-    /// Writes a form into an Auto form property of this script on a form. Null writes None.
-    /// A literal <c>null</c> matches several overloads and does not compile, so pass <c>(IForm?)null</c>.
+    /// Writes a Papyrus object, or None for null, into an Auto object property of this script on a receiver.
+    /// A literal <c>null</c> matches several overloads and does not compile, so pass <c>(IPapyrusObject?)null</c>.
     /// </summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/exception"/>
-    public void SetProperty(IForm receiver, string propertyName, IForm? value)
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/exception"/>
+    public void SetProperty(IPapyrusObject receiver, string propertyName, IPapyrusObject? value)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
-        PapyrusPropertyAccessor.SetForm(receiver, ScriptName, propertyName, value);
+        PapyrusPropertyAccessor.SetObject(receiver, ScriptName, propertyName, value);
     }
 
-    /// <summary>Writes an array of ints into an Auto array property of this script on a form. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
+    /// <summary>Writes an array of ints into an Auto array property of this script on a receiver. Null writes None, not an empty array.</summary>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="values"/> has more than 128 entries.</exception>
     /// <exception cref="InvalidOperationException">The property could not be written.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public void SetProperty(IForm receiver, string propertyName, IReadOnlyCollection<int>? values) =>
+    public void SetProperty(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<int>? values) =>
         SetPropertyArray(receiver, propertyName, values, (entry, value) => entry.SetSInt(value));
 
-    /// <summary>Writes an array of floats into an Auto array property of this script on a form. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="SetProperty(IForm, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void SetProperty(IForm receiver, string propertyName, IReadOnlyCollection<float>? values) =>
+    /// <summary>Writes an array of floats into an Auto array property of this script on a receiver. Null writes None, not an empty array.</summary>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
+    public void SetProperty(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<float>? values) =>
         SetPropertyArray(receiver, propertyName, values, (entry, value) => entry.SetFloat(value));
 
-    /// <summary>Writes an array of bools into an Auto array property of this script on a form. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="SetProperty(IForm, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void SetProperty(IForm receiver, string propertyName, IReadOnlyCollection<bool>? values) =>
+    /// <summary>Writes an array of bools into an Auto array property of this script on a receiver. Null writes None, not an empty array.</summary>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
+    public void SetProperty(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<bool>? values) =>
         SetPropertyArray(receiver, propertyName, values, (entry, value) => entry.SetBool(value));
 
     /// <summary>
-    /// Writes an array of strings into an Auto array property of this script on a form.
+    /// Writes an array of strings into an Auto array property of this script on a receiver.
     /// Null writes None, not an empty array, and a <c>null</c> entry is written as the empty string.
     /// </summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="SetProperty(IForm, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void SetProperty(IForm receiver, string propertyName, IReadOnlyCollection<string?>? values) =>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
+    public void SetProperty(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<string?>? values) =>
         SetPropertyArray(receiver, propertyName, values, (entry, value) => entry.SetString(value ?? ""));
 
-    /// <summary>Writes an array of forms into an Auto array property of this script on a form. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="SetProperty(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="SetProperty(IForm, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void SetProperty<TForm>(IForm receiver, string propertyName, IReadOnlyCollection<TForm>? values) where TForm : IForm
+    /// <summary>Writes an array of Papyrus objects into an Auto array property of this script on a receiver. Null writes None, not an empty array.</summary>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
+    public void SetProperty<TObject>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<TObject>? values) where TObject : IPapyrusObject
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
         PapyrusArguments.ThrowIfArrayTooLong(values);
-        PapyrusPropertyAccessor.SetFormArray(receiver, ScriptName, propertyName, values);
+        PapyrusPropertyAccessor.SetObjectArray(receiver, ScriptName, propertyName, values);
     }
 
-    internal void SetProperty(IForm receiver, string propertyName, Action<Variable> setPropertyValue)
+    internal void SetProperty(IPapyrusObject receiver, string propertyName, Action<Variable> setPropertyValue)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
         PapyrusPropertyAccessor.Set(receiver, ScriptName, propertyName, setPropertyValue);
     }
 
-    private void SetPropertyArray<T>(IForm receiver, string propertyName, IReadOnlyCollection<T>? values, Action<Variable, T> setEntry)
+    private void SetPropertyArray<T>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<T>? values, Action<Variable, T> setEntry)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
@@ -204,7 +204,7 @@ public sealed class PapyrusScriptDispatcher
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">The getter could not be called. The exception is stored in the returned task.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public Task<TValue?> CallGetterAsync<TValue>(IForm receiver, string propertyName)
+    public Task<TValue?> CallGetterAsync<TValue>(IPapyrusObject receiver, string propertyName)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
@@ -216,90 +216,91 @@ public sealed class PapyrusScriptDispatcher
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">The setter could not be called.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public void CallSetter(IForm receiver, string propertyName, int value) => CallSetter(receiver, propertyName, variable => variable.SetSInt(value));
+    public void CallSetter(IPapyrusObject receiver, string propertyName, int value) => CallSetter(receiver, propertyName, variable => variable.SetSInt(value));
 
     /// <summary>Runs a full property's setter with a float.</summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="CallSetter(IForm, string, int)" path="/exception"/>
-    public void CallSetter(IForm receiver, string propertyName, float value) => CallSetter(receiver, propertyName, variable => variable.SetFloat(value));
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/exception"/>
+    public void CallSetter(IPapyrusObject receiver, string propertyName, float value) => CallSetter(receiver, propertyName, variable => variable.SetFloat(value));
 
     /// <summary>Runs a full property's setter with a bool.</summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="CallSetter(IForm, string, int)" path="/exception"/>
-    public void CallSetter(IForm receiver, string propertyName, bool value) => CallSetter(receiver, propertyName, variable => variable.SetBool(value));
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/exception"/>
+    public void CallSetter(IPapyrusObject receiver, string propertyName, bool value) => CallSetter(receiver, propertyName, variable => variable.SetBool(value));
 
     /// <summary>Runs a full property's setter with a string. Null is written as the empty string.</summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, int)" path="/remarks"/>
-    /// <inheritdoc cref="CallSetter(IForm, string, int)" path="/exception"/>
-    public void CallSetter(IForm receiver, string propertyName, string? value) => CallSetter(receiver, propertyName, variable => variable.SetString(value ?? ""));
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/exception"/>
+    public void CallSetter(IPapyrusObject receiver, string propertyName, string? value) => CallSetter(receiver, propertyName, variable => variable.SetString(value ?? ""));
 
-    /// <summary>Runs a full form property's setter with a form. Null writes None.</summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, int)" path="/remarks"/>
+    /// <summary>Runs a full object property's setter with a Papyrus object. Null writes None.</summary>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/remarks"/>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
-    /// <exception cref="InvalidOperationException">The setter could not be called, or the property is not declared as a form.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The setter could not be called, the property is not declared as an object, or the class of <paramref name="value"/> does not fit the class the property declares.
+    /// </exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public void CallSetter(IForm receiver, string propertyName, IForm? value)
+    public void CallSetter(IPapyrusObject receiver, string propertyName, IPapyrusObject? value)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
-        FormType formClass = PapyrusPropertyAccessor.GetDeclaredFormClass(ScriptName, propertyName, "write");
-        nint formAddress = value?.Address ?? 0;
-        PapyrusDispatcher.Instance.SetProperty(receiver, ScriptName, propertyName, variable => NativePapyrus.SF_Papyrus_SetVariableForm(variable.Address, formAddress, formClass));
+        int classId = PapyrusPropertyAccessor.GetDeclaredClassId(ScriptName, propertyName, "write");
+        PapyrusDispatcher.Instance.SetProperty(receiver, ScriptName, propertyName, variable => PapyrusObjectType.Write(variable.Address, value, classId));
     }
 
     /// <summary>Runs a full array property's setter with an array of ints. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, int)" path="/remarks"/>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/remarks"/>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="values"/> has more than 128 entries.</exception>
     /// <exception cref="InvalidOperationException">The setter could not be called, or the property is not declared as an array.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public void CallSetter(IForm receiver, string propertyName, IReadOnlyCollection<int>? values) =>
+    public void CallSetter(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<int>? values) =>
         CallSetterArray(receiver, propertyName, values, (entry, value) => entry.SetSInt(value));
 
     /// <summary>Runs a full array property's setter with an array of floats. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, IReadOnlyCollection{int})" path="/remarks"/>
-    /// <inheritdoc cref="CallSetter(IForm, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void CallSetter(IForm receiver, string propertyName, IReadOnlyCollection<float>? values) =>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/remarks"/>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
+    public void CallSetter(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<float>? values) =>
         CallSetterArray(receiver, propertyName, values, (entry, value) => entry.SetFloat(value));
 
     /// <summary>Runs a full array property's setter with an array of bools. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, IReadOnlyCollection{int})" path="/remarks"/>
-    /// <inheritdoc cref="CallSetter(IForm, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void CallSetter(IForm receiver, string propertyName, IReadOnlyCollection<bool>? values) =>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/remarks"/>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
+    public void CallSetter(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<bool>? values) =>
         CallSetterArray(receiver, propertyName, values, (entry, value) => entry.SetBool(value));
 
     /// <summary>
     /// Runs a full array property's setter with an array of strings.
     /// Null writes None, not an empty array, and a <c>null</c> entry is written as the empty string.
     /// </summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, IReadOnlyCollection{int})" path="/remarks"/>
-    /// <inheritdoc cref="CallSetter(IForm, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void CallSetter(IForm receiver, string propertyName, IReadOnlyCollection<string?>? values) =>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/remarks"/>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
+    public void CallSetter(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<string?>? values) =>
         CallSetterArray(receiver, propertyName, values, (entry, value) => entry.SetString(value ?? ""));
 
-    /// <summary>Runs a full array property's setter with an array of forms. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="CallSetter(IForm, string, IReadOnlyCollection{int})" path="/remarks"/>
-    /// <inheritdoc cref="CallSetter(IForm, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void CallSetter<TForm>(IForm receiver, string propertyName, IReadOnlyCollection<TForm>? values) where TForm : IForm
+    /// <summary>Runs a full array property's setter with an array of Papyrus objects. Null writes None, not an empty array.</summary>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/remarks"/>
+    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
+    public void CallSetter<TObject>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<TObject>? values) where TObject : IPapyrusObject
     {
         PapyrusArguments.ThrowIfArrayTooLong(values);
         CallSetter(receiver, propertyName, argument =>
         {
             if (values != null)
             {
-                PapyrusPropertyAccessor.WriteFormArray(ScriptName, propertyName, argument, values);
+                PapyrusPropertyAccessor.WriteObjectArray(ScriptName, propertyName, argument, values);
             }
         });
     }
 
-    private void CallSetter(IForm receiver, string propertyName, Action<Variable> setPropertyValue)
+    private void CallSetter(IPapyrusObject receiver, string propertyName, Action<Variable> setPropertyValue)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
         PapyrusDispatcher.Instance.SetProperty(receiver, ScriptName, propertyName, setPropertyValue);
     }
 
-    private void CallSetterArray<T>(IForm receiver, string propertyName, IReadOnlyCollection<T>? values, Action<Variable, T> setEntry)
+    private void CallSetterArray<T>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<T>? values, Action<Variable, T> setEntry)
     {
         PapyrusArguments.ThrowIfArrayTooLong(values);
         CallSetter(receiver, propertyName, argument =>
@@ -312,7 +313,7 @@ public sealed class PapyrusScriptDispatcher
         });
     }
 
-    /// <summary>Binds an instance of this script to a form. Does nothing if one is bound already.</summary>
+    /// <summary>Binds an instance of this script to a receiver. Does nothing if one is bound already.</summary>
     /// <remarks>
     /// Call on the game's thread. An instance bound here starts at the defaults its script declares, because no Creation Kit record supplies its property values.
     /// A save records the binding and the property values, so the script must stay installed while those saves are played.
@@ -320,44 +321,44 @@ public sealed class PapyrusScriptDispatcher
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">Nothing was bound.</exception>
-    public void Bind(IForm receiver)
+    public void Bind(IPapyrusObject receiver)
     {
         ArgumentNullException.ThrowIfNull(receiver);
-        int status = NativePapyrus.SF_Papyrus_BindScript(receiver.Address, ScriptName);
+        int status = NativePapyrus.SF_Papyrus_BindScript(receiver.Address, PapyrusObjectType.GetTypeId(receiver), ScriptName);
         if (status != 0)
         {
             throw new InvalidOperationException(status switch
             {
                 1 => $"There is no Papyrus virtual machine, so {ScriptName} was not bound.",
-                2 => $"The Papyrus virtual machine has no handle for that form, so {ScriptName} cannot be bound to it.",
+                2 => $"The Papyrus virtual machine has no handle for that receiver, so {ScriptName} cannot be bound to it.",
                 3 => $"The Papyrus virtual machine has no script called {ScriptName}, or the script did not link. Install the compiled {ScriptName}.pex in the game's Data\\Scripts folder.",
                 4 => $"The Papyrus virtual machine did not create an instance of {ScriptName}.",
-                5 => $"The bind of {ScriptName} to that form ran, but reading it back found nothing bound.",
-                6 => $"The Papyrus virtual machine did not bind {ScriptName} to that form. A script binds only to a form of the class its Scriptname extends.",
+                5 => $"The bind of {ScriptName} to that receiver ran, but reading it back found nothing bound.",
+                6 => $"The Papyrus virtual machine did not bind {ScriptName} to that receiver. A script binds only to an object of the class its Scriptname extends.",
                 _ => $"Binding {ScriptName} returned the unrecognized status {status}."
             });
         }
     }
 
     /// <summary>Returns whether an instance of this script, or of a script that extends it, is bound to <paramref name="receiver"/>.</summary>
-    /// <remarks>A script that is not installed is bound to no form. Call on the game's thread.</remarks>
+    /// <remarks>A script that is not installed is bound to nothing. Call on the game's thread.</remarks>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">No Papyrus virtual machine exists.</exception>
-    public bool IsBoundTo(IForm receiver)
+    public bool IsBoundTo(IPapyrusObject receiver)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         return IsBound(receiver, ScriptName);
     }
 
-    internal static bool IsBound(IForm receiver, string className)
+    internal static bool IsBound(IPapyrusObject receiver, string className)
     {
-        int status = NativePapyrus.SF_Papyrus_HasBoundObject(receiver.Address, className);
+        int status = NativePapyrus.SF_Papyrus_HasBoundObject(receiver.Address, PapyrusObjectType.GetTypeId(receiver), className);
         return status switch
         {
             0 => true,
             2 => false,
-            1 => throw new InvalidOperationException($"There is no Papyrus virtual machine, so whether {className} is bound to that form is unknown."),
-            _ => throw new InvalidOperationException($"Testing whether {className} is bound to that form returned the unrecognized status {status}.")
+            1 => throw new InvalidOperationException($"There is no Papyrus virtual machine, so whether {className} is bound to that receiver is unknown."),
+            _ => throw new InvalidOperationException($"Testing whether {className} is bound to that receiver returned the unrecognized status {status}.")
         };
     }
 }
@@ -365,8 +366,8 @@ public sealed class PapyrusScriptDispatcher
 internal static partial class NativePapyrus
 {
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_BindScript(nint receiver, string className);
+    internal static partial int SF_Papyrus_BindScript(nint receiver, int receiverTypeId, string className);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_HasBoundObject(nint receiver, string className);
+    internal static partial int SF_Papyrus_HasBoundObject(nint receiver, int receiverTypeId, string className);
 }

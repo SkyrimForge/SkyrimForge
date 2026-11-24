@@ -36048,7 +36048,7 @@ public interface IActionInput : IAddressable
 /// Implemented by every view over RE::ActiveEffect and its subtypes.
 /// The generated ActiveMagicEffect members extend it.
 /// </summary>
-public interface IActiveMagicEffect : IAddressable
+public interface IActiveMagicEffect : IPapyrusObject
 {
 }
 
@@ -36072,7 +36072,7 @@ public interface IActorPackageData : IAddressable
 /// Implemented by every view over RE::BGSBaseAlias and its subtypes.
 /// The generated Alias members extend it.
 /// </summary>
-public interface IAlias : IAddressable
+public interface IAlias : IPapyrusObject
 {
 }
 

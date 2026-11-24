@@ -24,15 +24,15 @@ internal static class PapyrusScriptRegistration
             {
                 if (candidate.Name == (receivesSelf ? nameof(PapyrusFunctionRegistrarExtensions.RegisterInstance) : nameof(PapyrusFunctionRegistrarExtensions.RegisterStatic)))
                 {
-                    // The body's type name (such as Func`3 or Action`2) identifies the overload.
-                    ParameterInfo lastParameter = candidate.GetParameters()[^1];
-                    return lastParameter.ParameterType.Name == bodyType.Name;
+                    // The body's type name (such as Func`3 or Action`2) identifies the overload. The body precedes callableFromTasklets.
+                    ParameterInfo bodyParameter = candidate.GetParameters()[^2];
+                    return bodyParameter.ParameterType.Name == bodyType.Name;
                 }
                 return false;
             });
             Delegate body = method.CreateDelegate(bodyType, method.IsStatic ? null : script);
             (overload.IsGenericMethodDefinition ? overload.MakeGenericMethod(bodyType.GetGenericArguments()) : overload)
-                .Invoke(null, BindingFlags.DoNotWrapExceptions, null, [registrar, scriptType.Name, method.Name, body], null);
+                .Invoke(null, BindingFlags.DoNotWrapExceptions, null, [registrar, scriptType.Name, method.Name, body, false], null);
         }
     }
 }

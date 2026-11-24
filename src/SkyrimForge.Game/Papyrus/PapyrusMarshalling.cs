@@ -1,4 +1,5 @@
 ﻿using SkyrimForge.Game;
+using SkyrimForge.Game.BSScript;
 using System;
 
 namespace SkyrimForge.Papyrus;
@@ -44,7 +45,7 @@ internal static class PapyrusMarshalling<T>
         }
 
         PapyrusObjectType objectType = PapyrusObjectType.FromView(underlyingType);
-        return (PapyrusType.Form(objectType.FormType), argument => argument.GetFormAddress() is var address and not 0
+        return (new PapyrusType(TypeInfo.RawType.kObject, objectType.TypeId), argument => argument.GetObjectAddress(objectType) is var address and not 0
             ? objectType.CreateView(address)
                 ?? throw new InvalidOperationException($"A Papyrus value storing a form of type {Form.FromAddress(address).GetFormType()} was read as {underlyingType.Name}, which that form is not.")
             : null);
@@ -57,7 +58,7 @@ internal static class PapyrusMarshalling<T>
         for (int i = 0; i < entries.Count; i++)
         {
             object? entry = readEntry(entries[i]);
-            // SetValue would write the default for a None entry, which for a form view is a view over address zero.
+            // SetValue would write a None entry as the default, which for a view is a view over address zero.
             if (entry == null && elementType.IsValueType && Nullable.GetUnderlyingType(elementType) == null)
             {
                 throw new InvalidOperationException($"Entry {i} of a Papyrus array is None, which {elementType} cannot represent. Declare the entries nullable to accept it.");
@@ -69,7 +70,7 @@ internal static class PapyrusMarshalling<T>
 
     internal static PapyrusType DeclaredParameterType { get; }
 
-    // Returns object? because an unconstrained T? returns None as default(T) for a value type, which for a form view is a view over address zero.
+    // Returns object? because an unconstrained T? returns None as default(T) for a value type, which for a view is a view over address zero.
     // Read through PapyrusValue.As, which tests for null, instead of casting this directly.
     internal static Func<PapyrusValue, object?> ReadArgument { get; }
 }

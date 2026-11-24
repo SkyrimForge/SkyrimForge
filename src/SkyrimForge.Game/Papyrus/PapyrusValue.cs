@@ -12,12 +12,12 @@ public readonly ref struct PapyrusValue
 {
     private readonly Variable variable;
 
-    private readonly FormType objectType;
+    private readonly int objectTypeId;
 
-    internal PapyrusValue(Variable variable, FormType objectType)
+    internal PapyrusValue(Variable variable, int objectTypeId)
     {
         this.variable = variable;
-        this.objectType = objectType;
+        this.objectTypeId = objectTypeId;
     }
 
     /// <summary>The shims dereference the variable without checking, so a missing one would fault the game.</summary>
@@ -42,8 +42,8 @@ public readonly ref struct PapyrusValue
     public string String => Variable.IsString() ? Variable.GetString() : throw GetTypeMismatchException("String");
 
     /// <summary>The value as a form, or <c>null</c> if it is None.</summary>
-    /// <exception cref="InvalidOperationException">It stores a type other than an object.</exception>
-    public Form? Form => Game.Form.OrNull(GetFormAddress());
+    /// <exception cref="InvalidOperationException">It stores a type other than an object, or its declared class is a quest alias or an active magic effect.</exception>
+    public Form? Form => PapyrusObjectType.IsForm(objectTypeId) ? Game.Form.OrNull(GetObjectAddress()) : throw GetTypeMismatchException("a form");
 
     /// <summary>Reads the value as an array, with no entries if the value is None.</summary>
     /// <exception cref="InvalidOperationException">It stores a type other than an array.</exception>
@@ -54,14 +54,15 @@ public readonly ref struct PapyrusValue
             throw GetTypeMismatchException("an array");
         }
 
-        return new PapyrusArray(Variable.GetArray() is { } array ? array.GetEntries() : [], objectType);
+        return new PapyrusArray(Variable.GetArray() is { } array ? array.GetEntries() : [], objectTypeId);
     }
 
     /// <summary>
-    /// Reads the value as <typeparamref name="T"/>, which is <c>int</c>, <c>float</c>, <c>bool</c>, <c>string</c>, a form view, or an array of one of those.
+    /// Reads the value as <typeparamref name="T"/>, which is <c>int</c>, <c>float</c>, <c>bool</c>, <c>string</c>,
+    /// a view that implements <see cref="IPapyrusObject"/>, such as <see cref="Actor"/> or <see cref="ReferenceAlias"/>, or an array of one of those.
     /// </summary>
     /// <exception cref="InvalidOperationException">
-    /// It stores another type, a form that is not a <typeparamref name="T"/>, an array entry that is not of <typeparamref name="T"/>'s element type,
+    /// It stores another type, an object that is not a <typeparamref name="T"/>, an array entry that is not of <typeparamref name="T"/>'s element type,
     /// or it is None and <typeparamref name="T"/> is a non-nullable value type.
     /// </exception>
     /// <exception cref="TypeInitializationException">Papyrus has no such type, wrapping the <see cref="NotSupportedException"/> that identifies it.</exception>
@@ -75,13 +76,27 @@ public readonly ref struct PapyrusValue
         return (T?)argumentValue;
     }
 
-    internal nint GetFormAddress()
+    internal nint GetObjectAddress()
     {
         if (!(Variable.IsObject() || Variable.IsNoneObject()))
         {
             throw GetTypeMismatchException("an object");
         }
-        return Variable.GetObject()?.Resolve((uint)objectType) ?? 0;
+        return Variable.GetObject()?.Resolve((uint)objectTypeId) ?? 0;
+    }
+
+    /// <summary>Returns the stored object's address, or zero for None, after checking that its class fits <paramref name="view"/>.</summary>
+    internal nint GetObjectAddress(PapyrusObjectType view)
+    {
+        nint address = GetObjectAddress();
+        if (address == 0)
+        {
+            return address;
+        }
+        // An object resolved as an alias class is an alias, which reports its own class. Any other object is of the class the value declares.
+        int ownTypeId = NativePapyrus.SF_Papyrus_FitsClass(objectTypeId, PapyrusObjectType.FromView(typeof(Alias)).TypeId) ? (int)Alias.FromAddress(address).GetVMTypeID() : objectTypeId;
+        return NativePapyrus.SF_Papyrus_FitsClass(ownTypeId, view.TypeId)
+            ? address : throw new InvalidOperationException($"A Papyrus value storing an object of the class with type ID {ownTypeId} was read as {view.View.Name}, which that object is not.");
     }
 
     private InvalidOperationException GetTypeMismatchException(string readAs)

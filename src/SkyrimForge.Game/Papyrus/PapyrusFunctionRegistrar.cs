@@ -11,32 +11,32 @@ internal sealed class PapyrusFunctionRegistrar(ILog log) : IPapyrusFunctionRegis
 {
     private static readonly TokenRegistry<Func<Variable, StackFrame, Variable, uint, bool>> implementationsByToken = new();
 
-    public void RegisterStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body)
+    public void RegisterStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body, bool callableFromTasklets = false)
     {
         ArgumentException.ThrowIfNullOrEmpty(className);
         ArgumentNullException.ThrowIfNull(body);
-        Bind(className, returnType, functionName, parameterTypes, AdaptImmediate(body), isStatic: true, isLatent: false, FormType.None);
+        Bind(className, returnType, functionName, parameterTypes, AdaptImmediate(body), isStatic: true, isLatent: false, selfObjectTypeId: 0, callableFromTasklets);
     }
 
-    public void RegisterInstance(string selfClassName, FormType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body)
+    public void RegisterInstance(string selfClassName, PapyrusType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body, bool callableFromTasklets = false)
     {
         ArgumentException.ThrowIfNullOrEmpty(selfClassName);
         ArgumentNullException.ThrowIfNull(body);
-        Bind(selfClassName, returnType, functionName, parameterTypes, AdaptImmediate(body), isStatic: false, isLatent: false, selfType);
+        Bind(selfClassName, returnType, functionName, parameterTypes, AdaptImmediate(body), isStatic: false, isLatent: false, selfType.GetReceiverTypeId(nameof(selfType)), callableFromTasklets);
     }
 
-    public void RegisterLatentStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body)
+    public void RegisterLatentStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body, bool callableFromTasklets = false)
     {
         ArgumentException.ThrowIfNullOrEmpty(className);
         ArgumentNullException.ThrowIfNull(body);
-        Bind(className, returnType, functionName, parameterTypes, AdaptLatent(body, returnType.ObjectType), isStatic: true, isLatent: true, FormType.None);
+        Bind(className, returnType, functionName, parameterTypes, AdaptLatent(body, returnType.ObjectTypeId), isStatic: true, isLatent: true, selfObjectTypeId: 0, callableFromTasklets);
     }
 
-    public void RegisterLatentInstance(string selfClassName, FormType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body)
+    public void RegisterLatentInstance(string selfClassName, PapyrusType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body, bool callableFromTasklets = false)
     {
         ArgumentException.ThrowIfNullOrEmpty(selfClassName);
         ArgumentNullException.ThrowIfNull(body);
-        Bind(selfClassName, returnType, functionName, parameterTypes, AdaptLatent(body, returnType.ObjectType), isStatic: false, isLatent: true, selfType);
+        Bind(selfClassName, returnType, functionName, parameterTypes, AdaptLatent(body, returnType.ObjectTypeId), isStatic: false, isLatent: true, selfType.GetReceiverTypeId(nameof(selfType)), callableFromTasklets);
     }
 
     private static Func<PapyrusCall, uint, bool> AdaptImmediate(Action<PapyrusCall> body)
@@ -48,12 +48,12 @@ internal sealed class PapyrusFunctionRegistrar(ILog log) : IPapyrusFunctionRegis
         };
     }
 
-    private static Func<PapyrusCall, uint, bool> AdaptLatent(Func<PapyrusCall, PapyrusLatentCall, bool> body, FormType returnObjectType)
+    private static Func<PapyrusCall, uint, bool> AdaptLatent(Func<PapyrusCall, PapyrusLatentCall, bool> body, int returnObjectTypeId)
     {
-        return (call, stackId) => body(call, new PapyrusLatentCall(stackId, returnObjectType));
+        return (call, stackId) => body(call, new PapyrusLatentCall(stackId, returnObjectTypeId));
     }
 
-    private unsafe void Bind(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, uint, bool> body, bool isStatic, bool isLatent, FormType selfObjectType)
+    private unsafe void Bind(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, uint, bool> body, bool isStatic, bool isLatent, int selfObjectTypeId, bool callableFromTasklets)
     {
         ArgumentException.ThrowIfNullOrEmpty(functionName);
         ArgumentNullException.ThrowIfNull(parameterTypes);
@@ -62,7 +62,7 @@ internal sealed class PapyrusFunctionRegistrar(ILog log) : IPapyrusFunctionRegis
             throw new ArgumentException("A latent function cannot return an array.", nameof(returnType));
         }
         TypeInfo.RawType[] rawTypes = [.. parameterTypes.Select(parameter => parameter.Raw)];
-        FormType[] objectTypes = [.. parameterTypes.Select(parameter => parameter.ObjectType)];
+        int[] objectTypeIds = [.. parameterTypes.Select(parameter => parameter.ObjectTypeId)];
 
         bool InvokeBodyWithTryCatch(Variable returnValue, StackFrame frame, Variable self, uint stackId)
         {
@@ -70,7 +70,7 @@ internal sealed class PapyrusFunctionRegistrar(ILog log) : IPapyrusFunctionRegis
             {
                 // Inside the try because reading the frame and defaulting the variable can throw.
                 returnValue.SetNone();
-                return body(new PapyrusCall(frame, returnValue, objectTypes, returnType.ObjectType, returnType.Raw, self, selfObjectType, isLatent), stackId);
+                return body(new PapyrusCall(frame, returnValue, objectTypeIds, returnType.ObjectTypeId, returnType.Raw, self, selfObjectTypeId, isLatent), stackId);
             }
             catch (Exception ex)
             {
@@ -83,7 +83,7 @@ internal sealed class PapyrusFunctionRegistrar(ILog log) : IPapyrusFunctionRegis
         NativePapyrus.SF_Papyrus_SetCallback(&OnCall);
         int token = implementationsByToken.Add(InvokeBodyWithTryCatch);
 
-        int status = NativePapyrus.SF_Papyrus_BindFunction(className, functionName, rawTypes, objectTypes, rawTypes.Length, returnType.Raw, returnType.ObjectType, token, isStatic, isLatent);
+        int status = NativePapyrus.SF_Papyrus_BindFunction(className, functionName, rawTypes, objectTypeIds, rawTypes.Length, returnType.Raw, returnType.ObjectTypeId, token, isStatic, isLatent, callableFromTasklets);
         string? failure = status switch
         {
             0 => DescribeUnbound(className, functionName, token),
@@ -144,5 +144,5 @@ internal static unsafe partial class NativePapyrus
     internal static partial int SF_Papyrus_GetBinding(string className, string functionName, int token, byte* scriptDeclaration, byte* registration, int bufferSize);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_BindFunction(string className, string functionName, [In] TypeInfo.RawType[] parameterRawTypes, [In] FormType[] parameterObjectTypes, int parameterCount, TypeInfo.RawType returnRawType, FormType returnObjectType, int token, [MarshalAs(UnmanagedType.U1)] bool isStatic, [MarshalAs(UnmanagedType.U1)] bool isLatent);
+    internal static partial int SF_Papyrus_BindFunction(string className, string functionName, [In] TypeInfo.RawType[] parameterRawTypes, [In] int[] parameterObjectTypes, int parameterCount, TypeInfo.RawType returnRawType, int returnObjectTypeId, int token, [MarshalAs(UnmanagedType.U1)] bool isStatic, [MarshalAs(UnmanagedType.U1)] bool isLatent, [MarshalAs(UnmanagedType.U1)] bool isCallableFromTasklets);
 }

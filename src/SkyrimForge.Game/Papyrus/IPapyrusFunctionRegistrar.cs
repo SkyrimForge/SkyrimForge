@@ -10,7 +10,10 @@ namespace SkyrimForge.Papyrus;
 /// The plugin ships a compiled script that declares the function as native. Register from <see cref="IGameEvents.OnDataLoaded"/>.
 /// Registering during <see cref="IPlugin.Start"/> throws, because the virtual machine does not exist.
 /// Registering also throws if the script does not exist or does not declare the function with these types, or if the function is already registered.
-/// Each call a script makes to a native registered here takes one frame.
+/// Each script call to a native registered here takes one frame, unless <c>callableFromTasklets</c> is <c>true</c>, which runs it at once.
+/// The body runs on a Papyrus thread while the game's thread waits, never during an <see cref="IGameEvents.OnFrame"/> handler.
+/// Natives with <c>callableFromTasklets</c> set to <c>true</c> can run concurrently on different threads, so state their bodies share needs a lock.
+/// An active magic effect a script passes after it is dispelled arrives as <c>null</c>, although the script's variable still compares unequal to None.
 /// </remarks>
 public interface IPapyrusFunctionRegistrar
 {
@@ -25,7 +28,7 @@ public interface IPapyrusFunctionRegistrar
     /// </exception>
     /// <exception cref="ArgumentException"><paramref name="className"/> or <paramref name="functionName"/> is empty.</exception>
     /// <exception cref="InvalidOperationException">The function was not registered, or no script call would reach it. The message states the reason.</exception>
-    void RegisterStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body);
+    void RegisterStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body, bool callableFromTasklets = false);
 
     /// <summary>Registers a <c>global</c> native that stops the calling script until the plugin returns a value.</summary>
     /// <remarks>
@@ -44,11 +47,12 @@ public interface IPapyrusFunctionRegistrar
     /// <paramref name="className"/> or <paramref name="functionName"/> is empty, or <paramref name="returnType"/> is an array.
     /// </exception>
     /// <inheritdoc cref="RegisterStatic" path="/exception[@cref='T:System.InvalidOperationException']"/>
-    void RegisterLatentStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body);
+    void RegisterLatentStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body, bool callableFromTasklets = false);
 
     /// <summary>
     /// Registers an implementation for a native function a script declares without <c>global</c>.
-    /// The receiver arrives as <see cref="PapyrusCall.Self"/>, and <see cref="PapyrusScriptDispatcher.Bind"/> puts an instance on a form.
+    /// The receiver arrives as <see cref="PapyrusCall.Self"/>,
+    /// and <see cref="PapyrusScriptDispatcher.Bind"/> binds an instance to a form, a quest alias, or an active magic effect.
     /// </summary>
     /// <remarks>
     /// <paramref name="selfType"/> is the type the script extends rather than the script itself. <see cref="PapyrusCall.Self"/> reads None if the receiver does not resolve as it.
@@ -59,9 +63,11 @@ public interface IPapyrusFunctionRegistrar
     /// <exception cref="ArgumentNullException">
     /// <paramref name="selfClassName"/>, <paramref name="functionName"/>, <paramref name="parameterTypes"/>, or <paramref name="body"/> is <c>null</c>.
     /// </exception>
-    /// <exception cref="ArgumentException"><paramref name="selfClassName"/> or <paramref name="functionName"/> is empty.</exception>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="selfClassName"/> or <paramref name="functionName"/> is empty, or <paramref name="selfType"/> is not the type of a Papyrus object.
+    /// </exception>
     /// <inheritdoc cref="RegisterStatic" path="/exception[@cref='T:System.InvalidOperationException']"/>
-    void RegisterInstance(string selfClassName, FormType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body);
+    void RegisterInstance(string selfClassName, PapyrusType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body, bool callableFromTasklets = false);
 
     /// <summary><see cref="RegisterLatentStatic"/> for a native declared without <c>global</c>.</summary>
     /// <remarks>
@@ -73,8 +79,9 @@ public interface IPapyrusFunctionRegistrar
     /// <paramref name="selfClassName"/>, <paramref name="functionName"/>, <paramref name="parameterTypes"/>, or <paramref name="body"/> is <c>null</c>.
     /// </exception>
     /// <exception cref="ArgumentException">
-    /// <paramref name="selfClassName"/> or <paramref name="functionName"/> is empty, or <paramref name="returnType"/> is an array.
+    /// <paramref name="selfClassName"/> or <paramref name="functionName"/> is empty, <paramref name="selfType"/> is not the type of a Papyrus object,
+    /// or <paramref name="returnType"/> is an array.
     /// </exception>
     /// <inheritdoc cref="RegisterStatic" path="/exception[@cref='T:System.InvalidOperationException']"/>
-    void RegisterLatentInstance(string selfClassName, FormType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body);
+    void RegisterLatentInstance(string selfClassName, PapyrusType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body, bool callableFromTasklets = false);
 }

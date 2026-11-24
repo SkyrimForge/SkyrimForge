@@ -60,7 +60,7 @@ internal static class PapyrusWrapperRenderer
         {
             if (!function.IsGlobal && receiver == null)
             {
-                omittedMembers.Add(new OmittedMember(script.Name, function.Name, $"neither {script.Name} nor a script it extends is a form type with a C# type, so the function has no object to be called on", function.Line));
+                omittedMembers.Add(new OmittedMember(script.Name, function.Name, $"neither {script.Name} nor a script it extends is a game class with a C# type, so the generated function would have no receiver", function.Line));
                 continue;
             }
             if (FindUnmappedType(function, types) is { } unmappedType)
@@ -128,7 +128,7 @@ internal static class PapyrusWrapperRenderer
 
     private static string RenderBlock(string scriptName, List<string> methods, IEnumerable<string> staticMethods, IEnumerable<string> constants, string? constraint, string? receiver)
     {
-        string dispatcher = "    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>\n"
+        string dispatcher = "    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>\n"
             + $"    public static PapyrusScriptDispatcher Dispatcher {{ get; }} = new PapyrusScriptDispatcher(\"{scriptName}\");";
         List<string> parts = [dispatcher, .. constants];
         if (methods.Count > 0)
@@ -249,7 +249,7 @@ internal static class PapyrusWrapperRenderer
             // A type parameter appearing only in an omitted parameter cannot be inferred, so GetAllArmor("Skyrim.esm") would be CS0411.
             if (PapyrusTypes.IsArray(papyrusType) && !IsDeclaredOptional(function.Parameters[i], types) && types.GetInterfaceType(PapyrusTypes.GetElementTypeName(papyrusType)) is { } constraint)
             {
-                string name = typeParametersByIndex.Count == 0 ? "TForm" : $"TForm{typeParametersByIndex.Count + 1}";
+                string name = typeParametersByIndex.Count == 0 ? "TObject" : $"TObject{typeParametersByIndex.Count + 1}";
                 typeParametersByIndex[i] = name;
                 constraints += $" where {name} : {constraint}";
             }

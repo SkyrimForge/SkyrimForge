@@ -7,7 +7,7 @@ namespace SkyrimForge.Papyrus;
 /// <remarks>
 /// <para>
 /// The framework constructs the class as it constructs an <see cref="IPlugin"/> class, and registers each public method once the game's data has loaded.
-/// A parameter or return value is int, float, bool, string, a form view for which Papyrus has a script type, such as Actor, or an array of one of those.
+/// A parameter or return value is int, float, bool, string, a view for which Papyrus has a script type, such as Actor, or an array of one of those.
 /// A method is a <c>global native</c> function unless its first parameter is marked <see cref="PapyrusSelfAttribute"/>.
 /// </para>
 /// <para>
@@ -37,9 +37,7 @@ namespace SkyrimForge.Papyrus;
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
 public sealed class PapyrusScriptAttribute : Attribute
 {
-    /// <summary>
-    /// The form view whose Papyrus script type the script extends, such as <see cref="ObjectReference"/>. Null for a script that extends none.
-    /// </summary>
+    /// <summary>The view whose Papyrus script type the script extends, such as <see cref="ObjectReference"/>, or null for none of the game's classes.</summary>
     /// <remarks>A script that extends none is declared <c>Hidden</c> and cannot be attached to a form.</remarks>
     public Type? Extends { get; init; }
 }

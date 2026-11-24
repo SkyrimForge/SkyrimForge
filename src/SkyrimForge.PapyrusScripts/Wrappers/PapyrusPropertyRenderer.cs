@@ -13,7 +13,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     {
         if (receiver == null)
         {
-            omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"neither {scriptName} nor a script it extends is a form type with a C# type, so the property has no object to be read from", property.Line));
+            omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"neither {scriptName} nor a script it extends is a game class with a C# type, so the generated property would have no receiver", property.Line));
         }
         else if (types.GetValueType(property.Type) == null)
         {
@@ -35,7 +35,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         string readExpression = $"Dispatcher.GetProperty<{surfaceType}>(self.Receiver, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)}";
         string head = CSharpFormatting.RenderSummary(property.Comment, "        ") + annotations.RenderPropertyObsolete(scriptName, property, types, receiver);
 
-        // Only a scalar has one C# property for both directions. A form's setter accepts the interface while the getter returns the view.
+        // Only a scalar has one C# property for both directions. An object property's setter accepts the interface, and its getter returns the view.
         string writeCall = $"Dispatcher.SetProperty(self.Receiver, \"{property.Name}\", value)";
         if (property.IsWritable && PapyrusTypes.IsScalar(property.Type))
         {
@@ -48,7 +48,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         {
             return;
         }
-        AddFormOrArraySetter(property, writeCall);
+        AddObjectOrArraySetter(property, writeCall);
     }
 
     private void AddFullProperty(PapyrusProperty property)
@@ -76,12 +76,12 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
             AddSetterMethod(property, $"{surfaceType} value", writeCall);
             return;
         }
-        AddFormOrArraySetter(property, writeCall);
+        AddObjectOrArraySetter(property, writeCall);
     }
 
-    private void AddFormOrArraySetter(PapyrusProperty property, string writeCall)
+    private void AddObjectOrArraySetter(PapyrusProperty property, string writeCall)
     {
-        if (types.IsForm(property.Type))
+        if (types.IsObject(property.Type))
         {
             AddSetterMethod(property, $"{types.GetReceiverType(property.Type)}? value", writeCall);
             return;
@@ -95,9 +95,9 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         }
 
         string? constraint = types.GetInterfaceType(element);
-        string entry = constraint == null ? types.GetValueType(element)! : "TForm";
-        AddSetterMethod(property, $"IReadOnlyCollection<{entry}>? value", writeCall, constraint == null ? "" : "<TForm>",
-            constraint == null ? "" : $" where TForm : {constraint}");
+        string entry = constraint == null ? types.GetValueType(element)! : "TObject";
+        AddSetterMethod(property, $"IReadOnlyCollection<{entry}>? value", writeCall, constraint == null ? "" : "<TObject>",
+            constraint == null ? "" : $" where TObject : {constraint}");
     }
 
     private void AddSetterMethod(PapyrusProperty property, string parameter, string writeCall, string typeParameters = "", string constraints = "")

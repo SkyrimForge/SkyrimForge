@@ -145,6 +145,10 @@ internal static class PapyrusObjectTypes
         PapyrusObjectType.Create<TESWaterForm>(FormType.Water),
         PapyrusObjectType.Create<Weather>(FormType.Weather),
         PapyrusObjectType.Create<WordOfPower>(FormType.WordOfPower),
-        PapyrusObjectType.Create<WorldSpace>(FormType.WorldSpace)
+        PapyrusObjectType.Create<WorldSpace>(FormType.WorldSpace),
+        PapyrusObjectType.Create<Alias>(139, Alias.FromAddress),
+        PapyrusObjectType.Create<ReferenceAlias>(140, ReferenceAlias.FromAddress),
+        PapyrusObjectType.Create<LocationAlias>(141, LocationAlias.FromAddress),
+        PapyrusObjectType.Create<ActiveMagicEffect>(142, ActiveMagicEffect.FromAddress)
     }.ToDictionary(objectType => objectType.View);
 }

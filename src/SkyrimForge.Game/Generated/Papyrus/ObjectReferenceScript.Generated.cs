@@ -12,7 +12,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class ObjectReferenceScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("ObjectReference");
 
     // Set of read-only properties to essentually make a fake enum for motion types passed in to the trap hit
@@ -622,6 +622,9 @@ public static class ObjectReferenceScript
         /// <summary>Returns the number of ref aliases holding this reference</summary>
         public Task<int> GetNumReferenceAliases() => Dispatcher.CallAsync<int>(self.Receiver, "GetNumReferenceAliases");
 
+        /// <summary>Returns the nth ReferenceAlias holding this reference</summary>
+        public Task<ReferenceAlias?> GetNthReferenceAlias(int n) => Dispatcher.CallAsync<ReferenceAlias?>(self.Receiver, "GetNthReferenceAlias", new PapyrusArguments().Add(n));
+
         /// <summary>Returns the poison applied to the weapon</summary>
         public Task<Potion?> GetPoison() => Dispatcher.CallAsync<Potion?>(self.Receiver, "GetPoison");
 
@@ -630,6 +633,9 @@ public static class ObjectReferenceScript
 
         /// <summary>Returns all base forms from the container into a new array</summary>
         public Task<Form[]> GetContainerForms() => Dispatcher.CallAsync<Form[]>(self.Receiver, "GetContainerForms")!;
+
+        /// <summary>Returns all of the aliases holding this reference</summary>
+        public Task<ReferenceAlias[]> GetReferenceAliases() => Dispatcher.CallAsync<ReferenceAlias[]>(self.Receiver, "GetReferenceAliases")!;
 
         /// <summary>Property to obtain the current X position of the object</summary>
         [Obsolete("Uses the Papyrus virtual machine. Prefer GetPositionX().", DiagnosticId = "SF0004")]

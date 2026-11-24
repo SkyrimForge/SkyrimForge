@@ -18,7 +18,7 @@ internal sealed class VirtualMachineArgumentList
 
     internal IFunctionArguments NativeArguments { get; }
 
-    internal bool ContainsForms { get; private set; }
+    internal bool ContainsObjects { get; private set; }
 
     internal void Free() => NativePapyrus.SF_Papyrus_DeleteArguments(NativeArguments.Address);
 
@@ -29,26 +29,26 @@ internal sealed class VirtualMachineArgumentList
         return Variable.FromAddress(NativePapyrus.SF_Papyrus_AppendArgument(NativeArguments.Address));
     }
 
-    internal void AppendForm(nint form)
+    internal void AppendObject(nint papyrusObject, int typeId)
     {
         count++;
-        if (form != 0)
+        if (papyrusObject != 0)
         {
-            ContainsForms = true;
+            ContainsObjects = true;
         }
-        NativePapyrus.SF_Papyrus_AppendForm(NativeArguments.Address, form);
+        NativePapyrus.SF_Papyrus_AppendObject(NativeArguments.Address, papyrusObject, typeId);
     }
 
-    internal void AppendFormArray(nint[] forms)
+    internal void AppendObjectArray(nint[] objects, int[] typeIds)
     {
-        NativePapyrus.SF_Papyrus_AppendFormArray(NativeArguments.Address, forms, forms.Length);
+        NativePapyrus.SF_Papyrus_AppendObjectArray(NativeArguments.Address, objects, typeIds, objects.Length);
         count++;
-        ContainsForms = true;
+        ContainsObjects = true;
     }
 
     internal void AppendArray<T>(IReadOnlyCollection<T> values, TypeInfo.RawType arrayRawType, Action<Variable, T> setEntry)
     {
-        Array_ array = Array_.OrNull(NativePapyrus.SF_Papyrus_SetVariableArray(Append().Address, arrayRawType, FormType.None, (uint)values.Count)) ??
+        Array_ array = Array_.OrNull(NativePapyrus.SF_Papyrus_SetVariableArray(Append().Address, arrayRawType, 0, (uint)values.Count)) ??
             throw new InvalidOperationException($"No {arrayRawType} of {values.Count} entries was allocated. Either no Papyrus virtual machine exists, or it did not allocate the array.");
         foreach ((Variable entry, T value) in array.GetEntries().Zip(values))
         {
@@ -56,13 +56,13 @@ internal sealed class VirtualMachineArgumentList
         }
     }
 
-    internal FormType Bind(string className, string functionName)
+    internal int Bind(string className, string functionName)
     {
-        // A form bound to any class other than the one its parameter declares makes the Papyrus VM skip the function and return None to the callback.
+        // An object bound to any class other than the one its parameter declares makes the Papyrus VM skip the function and return None to the callback.
         int status = NativePapyrus.SF_Papyrus_BindArgumentsFor(NativeArguments.Address, className, functionName, out int declaredCount, out int returnObjectType);
         if (status == 0)
         {
-            if (returnObjectType >= 0) { return (FormType)returnObjectType; }
+            if (returnObjectType >= 0) { return returnObjectType; }
 
             throw new InvalidOperationException($"Reading the declared return type of {className}.{functionName} faulted.");
         }
@@ -73,12 +73,13 @@ internal sealed class VirtualMachineArgumentList
             2 => $"The Papyrus virtual machine has no script class {className}, or the class did not link.",
             3 => $"Neither {className} nor any class it inherits from has a function {functionName}.",
             4 => $"{className}.{functionName} declares {declaredCount} parameter(s), but {count} argument(s) were passed.",
-            5 => $"{className}.{functionName} declares an object parameter of a class the Papyrus virtual machine cannot name, because it is a script and not a form.",
-            6 => $"{className}.{functionName} received a form for a parameter that is not an object.",
+            5 => $"{className}.{functionName} declares an object parameter of a script's class rather than one of the game's classes, so no object can be passed to it from C#.",
+            6 => $"{className}.{functionName} received a form, a quest alias, or an active magic effect for a parameter that is not an object.",
             7 => $"{className}.{functionName} received a scalar for a parameter that is an object.",
             8 => $"Reading a declared parameter type of {className}.{functionName} faulted.",
-            9 => $"{className}.{functionName} received an array of forms for a parameter that is not an array of objects.",
+            9 => $"{className}.{functionName} received an array of objects for a parameter that is not an array of objects.",
             10 => $"The Papyrus virtual machine did not allocate the array {className}.{functionName} declares, or allocated one of another length.",
+            11 => $"{className}.{functionName} received an object of a class its parameter does not accept, such as a quest alias where a form is declared.",
             _ => $"Binding the arguments for {className}.{functionName} returned the unrecognized status {status}."
         });
     }
@@ -97,18 +98,18 @@ internal static partial class NativePapyrus
     internal static partial nint SF_Papyrus_AppendArgument(nint args);
 
     [LibraryImport(library)]
-    internal static partial void SF_Papyrus_AppendForm(nint args, nint form);
+    internal static partial void SF_Papyrus_AppendObject(nint args, nint papyrusObject, int typeId);
 
     [LibraryImport(library)]
-    internal static partial void SF_Papyrus_AppendFormArray(nint args, [In] nint[] forms, int count);
+    internal static partial void SF_Papyrus_AppendObjectArray(nint args, [In] nint[] objects, [In] int[] typeIds, int count);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_BindArgumentsFor(nint args, string className, string functionName, out int declaredCount, out int returnObjectType);
 
     [LibraryImport(library)]
-    internal static partial void SF_Papyrus_SetVariableForm(nint variable, nint form, FormType typeId);
+    internal static partial void SF_Papyrus_SetVariableObject(nint variable, nint papyrusObject, int typeId);
 
     // The raw type is the array's. The object type is read only for an array of objects.
     [LibraryImport(library)]
-    internal static partial nint SF_Papyrus_SetVariableArray(nint variable, TypeInfo.RawType rawType, FormType objectType, uint size);
+    internal static partial nint SF_Papyrus_SetVariableArray(nint variable, TypeInfo.RawType rawType, int objectTypeId, uint size);
 }

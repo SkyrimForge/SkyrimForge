@@ -82,7 +82,7 @@ public static class TESDataHandlerExtensions
         {
             if (PapyrusObjectTypes.Known.TryGetValue(typeof(TForm), out PapyrusObjectType? objectType))
             {
-                return [.. dataHandler.GetFormArray(objectType.FormType).Select(FormCasts.CastOrNull<Form, TForm>).WhereNotNull()];
+                return [.. dataHandler.GetFormArray((FormType)objectType.TypeId).Select(FormCasts.CastOrNull<Form, TForm>).WhereNotNull()];
             }
             throw new NotSupportedException($"{typeof(TForm).Name} has no form type of its own, so no form array lists it.");
         }

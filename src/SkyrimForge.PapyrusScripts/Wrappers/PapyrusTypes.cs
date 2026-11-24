@@ -43,7 +43,7 @@ internal sealed class PapyrusTypes(IReadOnlyDictionary<string, string> views, IR
         return GetInterfaceType(papyrusClass) ?? (views.TryGetValue(papyrusClass, out string? view) ? view : null);
     }
 
-    internal bool IsForm(string papyrusType)
+    internal bool IsObject(string papyrusType)
     {
         return !IsArray(papyrusType) && GetValueType(papyrusType) != null && !IsScalar(papyrusType);
     }
@@ -53,7 +53,7 @@ internal sealed class PapyrusTypes(IReadOnlyDictionary<string, string> views, IR
         return GetValueType(papyrusType) != null && (IsArray(papyrusType) || !IsScalar(papyrusType));
     }
 
-    /// <summary>A form is nullable, since Papyrus can return None for one. A scalar has no None, and an array that is None reads as empty.</summary>
+    /// <summary>An object is nullable, since Papyrus can return None for one. A scalar has no None, and an array that is None reads as empty.</summary>
     internal string GetDispatchResultType(string papyrusType)
     {
         string mappedType = GetValueType(papyrusType)!;

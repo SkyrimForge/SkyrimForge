@@ -86,24 +86,27 @@ public sealed class PapyrusArguments
     /// <summary>Appends a string. Null is appended as the empty string.</summary>
     public PapyrusArguments Add(string? value) => Record(virtualMachineArgumentList => virtualMachineArgumentList.Append().SetString(value ?? ""));
 
-    /// <summary>Appends a form, bound to the class the function declares.</summary>
-    public PapyrusArguments Add(IForm? form)
+    /// <summary>Appends a Papyrus object, bound to the class the parameter declares.</summary>
+    public PapyrusArguments Add(IPapyrusObject? papyrusObject)
     {
-        nint formAddress = form?.Address ?? 0;
-        return Record(virtualMachineArgumentList => virtualMachineArgumentList.AppendForm(formAddress));
+        nint objectAddress = papyrusObject?.Address ?? 0;
+        int typeId = papyrusObject != null ? PapyrusObjectType.GetTypeId(papyrusObject) : 0;
+        return Record(virtualMachineArgumentList => virtualMachineArgumentList.AppendObject(objectAddress, typeId));
     }
 
-    /// <summary>Appends an array of forms, bound to the class the parameter declares. Null or an empty sequence arrives in Papyrus as None.</summary>
-    /// <exception cref="ArgumentOutOfRangeException"><paramref name="forms"/> has more than 128 entries.</exception>
-    public PapyrusArguments Add<TForm>(IEnumerable<TForm>? forms) where TForm : IForm
+    /// <summary>Appends an array of Papyrus objects, bound to the class the parameter declares. Null or an empty sequence arrives in Papyrus as None.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="objects"/> has more than 128 entries.</exception>
+    public PapyrusArguments Add<TObject>(IEnumerable<TObject>? objects) where TObject : IPapyrusObject
     {
-        if (forms == null)
+        if (objects == null)
         {
             return AddNone();
         }
-        nint[] formAddresses = [.. forms.Select(form => form.Address)];
-        ThrowIfArrayTooLong(formAddresses, nameof(forms));
-        return Record(virtualMachineArgumentList => virtualMachineArgumentList.AppendFormArray(formAddresses));
+        TObject[] entries = [.. objects];
+        ThrowIfArrayTooLong(entries, nameof(objects));
+        nint[] objectAddresses = [.. entries.Select(papyrusObject => papyrusObject.Address)];
+        int[] typeIds = [.. entries.Select(papyrusObject => PapyrusObjectType.GetTypeId(papyrusObject))];
+        return Record(virtualMachineArgumentList => virtualMachineArgumentList.AppendObjectArray(objectAddresses, typeIds));
     }
 
     /// <summary>Appends an array of ints. Null appends None, not an empty array.</summary>

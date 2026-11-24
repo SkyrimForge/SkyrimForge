@@ -20,7 +20,7 @@ internal sealed class PapyrusCallback
 
     // Assigned after construction because the bind can throw, and the callback must exist then to free the argument list.
     // Written on the dispatching thread and read on the Papyrus VM's thread.
-    private volatile FormType returnObjectType;
+    private volatile int returnObjectTypeId;
 
     static unsafe PapyrusCallback()
     {
@@ -43,8 +43,10 @@ internal sealed class PapyrusCallback
 
     internal void BindArguments(string className, string functionName)
     {
-        returnObjectType = virtualMachineArgumentList.Bind(className, functionName);
+        returnObjectTypeId = virtualMachineArgumentList.Bind(className, functionName);
     }
+
+    internal void SetReturnObjectTypeId(int objectTypeId) => returnObjectTypeId = objectTypeId;
 
     // A callback built but not dispatched otherwise leaks with its list, because the dispatch acquires the first reference.
     internal void DeleteCallback() => NativePapyrus.SF_Papyrus_DeleteCallback(Functor.Address);
@@ -65,7 +67,7 @@ internal sealed class PapyrusCallback
             return;
         }
 
-        callback.InvokeWithTryCatch(() => callback.onReturn(new PapyrusValue(returnedVariable, callback.returnObjectType)));
+        callback.InvokeWithTryCatch(() => callback.onReturn(new PapyrusValue(returnedVariable, callback.returnObjectTypeId)));
     }
 
     // An exception cannot propagate through the Papyrus VM's dispatch.

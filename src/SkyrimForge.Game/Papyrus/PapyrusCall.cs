@@ -12,9 +12,9 @@ public readonly ref struct PapyrusCall
     private readonly StackFrame frame;
     private readonly Variable returnValue;
 
-    private readonly FormType[] objectTypes;
+    private readonly int[] objectTypeIds;
 
-    private readonly FormType returnObjectType;
+    private readonly int returnObjectTypeId;
 
     private readonly TypeInfo.RawType returnRawType;
 
@@ -22,19 +22,19 @@ public readonly ref struct PapyrusCall
 
     private readonly Variable self;
 
-    private readonly FormType selfObjectType;
+    private readonly int selfObjectTypeId;
 
     private readonly bool isLatent;
 
-    internal PapyrusCall(StackFrame frame, Variable returnValue, FormType[] objectTypes, FormType returnObjectType, TypeInfo.RawType returnRawType, Variable self, FormType selfObjectType, bool isLatent)
+    internal PapyrusCall(StackFrame frame, Variable returnValue, int[] objectTypeIds, int returnObjectTypeId, TypeInfo.RawType returnRawType, Variable self, int selfObjectTypeId, bool isLatent)
     {
         this.frame = frame;
         this.returnValue = returnValue;
-        this.objectTypes = objectTypes;
-        this.returnObjectType = returnObjectType;
+        this.objectTypeIds = objectTypeIds;
+        this.returnObjectTypeId = returnObjectTypeId;
         this.returnRawType = returnRawType;
         this.self = self;
-        this.selfObjectType = selfObjectType;
+        this.selfObjectTypeId = selfObjectTypeId;
         this.isLatent = isLatent;
         page = frame.GetPageForFrame();
     }
@@ -48,16 +48,16 @@ public readonly ref struct PapyrusCall
     /// A function registered through <see cref="IPapyrusFunctionRegistrar.RegisterStatic"/> is static and reads None here.
     /// </summary>
     /// <remarks>The receiver occupies no argument index.</remarks>
-    public PapyrusValue Self => self.Exists ? new PapyrusValue(self, selfObjectType) : throw new InvalidOperationException("The call has no receiver.");
+    public PapyrusValue Self => self.Exists ? new PapyrusValue(self, selfObjectTypeId) : throw new InvalidOperationException("The call has no receiver.");
 
     /// <summary>Reads the argument at <paramref name="index"/> as whichever type is requested of it: <c>call.GetArgument(0).Int</c>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The function was registered with no parameter at that index.</exception>
     public PapyrusValue GetArgument(int index)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(index);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, objectTypes.Length);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, objectTypeIds.Length);
         Variable variable = frame.GetStackFrameVariable((uint)index, page) ?? throw new InvalidOperationException($"The stack frame has no variable at index {index}.");
-        return new PapyrusValue(variable, objectTypes[index]);
+        return new PapyrusValue(variable, objectTypeIds[index]);
     }
 
     /// <summary>Sets the return value to an int.</summary>
@@ -81,25 +81,33 @@ public readonly ref struct PapyrusCall
         ReturnValue.SetString(value);
     }
 
-    /// <summary>Sets the return value to a form, bound to the class the function was registered as returning.</summary>
-    /// <exception cref="ArgumentNullException"><paramref name="form"/> is <c>null</c>.</exception>
-    /// <inheritdoc cref="Return(int)" path="/exception"/>
-    public void Return<TForm>(TForm form) where TForm : IForm
+    /// <summary>Sets the return value to a Papyrus object, bound to the class the function was registered as returning.</summary>
+    /// <exception cref="ArgumentNullException"><paramref name="value"/> is <c>null</c>.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The function was registered as latent, whose value goes through <see cref="PapyrusLatentCall"/>,
+    /// or the class of <paramref name="value"/> does not fit the class the function was registered as returning.
+    /// </exception>
+    public void Return<TObject>(TObject value) where TObject : IPapyrusObject
     {
-        ArgumentNullException.ThrowIfNull(form);
-        NativePapyrus.SF_Papyrus_SetVariableForm(ReturnValue.Address, form.Address, returnObjectType);
+        ArgumentNullException.ThrowIfNull(value);
+        PapyrusObjectType.Write(ReturnValue.Address, value, returnObjectTypeId);
     }
 
-    /// <summary>Sets the return value to a form, bound to the class the function was registered as returning, or to None if <paramref name="form"/> is <c>null</c>.</summary>
-    /// <inheritdoc cref="Return(int)" path="/exception"/>
-    public void Return<TForm>(TForm? form) where TForm : struct, IForm
+    /// <summary>
+    /// Sets the return value to a Papyrus object, bound to the class the function was registered as returning, or to None if <paramref name="value"/> is <c>null</c>.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">
+    /// The function was registered as latent, whose value goes through <see cref="PapyrusLatentCall"/>,
+    /// or the class of <paramref name="value"/> does not fit the class the function was registered as returning.
+    /// </exception>
+    public void Return<TObject>(TObject? value) where TObject : struct, IPapyrusObject
     {
-        NativePapyrus.SF_Papyrus_SetVariableForm(ReturnValue.Address, form?.Address ?? 0, returnObjectType);
+        PapyrusObjectType.Write(ReturnValue.Address, value, returnObjectTypeId);
     }
 
     /// <summary>Sets the return value to an array.</summary>
     /// <remarks>
-    /// Every entry must be of the array type the function was registered as returning: int, float, bool, string, or form.
+    /// Every entry must be of the array type the function was registered as returning: int, float, bool, string, or a Papyrus object.
     /// A <c>null</c> entry reads in the script as the default of that type.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="values"/> is <c>null</c>.</exception>
@@ -136,7 +144,7 @@ public readonly ref struct PapyrusCall
                 throw new InvalidOperationException($"The function is registered as returning {returnRawType}, and entry {i} of the array returned is a {value.GetType().Name}.");
             }
         }
-        Array_ array = Array_.OrNull(NativePapyrus.SF_Papyrus_SetVariableArray(ReturnValue.Address, returnRawType, returnObjectType, (uint)values.Length))
+        Array_ array = Array_.OrNull(NativePapyrus.SF_Papyrus_SetVariableArray(ReturnValue.Address, returnRawType, returnObjectTypeId, (uint)values.Length))
             ?? throw new InvalidOperationException("The Papyrus virtual machine did not allocate an array of "
                 + $"{values.Length} entries of the type this function declares. A Papyrus array has at most 128 entries, and only a function declaring an array can return one.");
 
@@ -155,8 +163,8 @@ public readonly ref struct PapyrusCall
             case float number: variable.SetFloat(number); break;
             case bool flag: variable.SetBool(flag); break;
             case string text: variable.SetString(text); break;
-            case IForm form:
-                NativePapyrus.SF_Papyrus_SetVariableForm(variable.Address, form.Address, returnObjectType);
+            case IPapyrusObject papyrusObject:
+                PapyrusObjectType.Write(variable.Address, papyrusObject, returnObjectTypeId);
                 break;
             case null: break;
             default: throw CreateUnsupportedTypeException(value);
@@ -169,10 +177,11 @@ public readonly ref struct PapyrusCall
         float => TypeInfo.RawType.kFloatArray,
         bool => TypeInfo.RawType.kBoolArray,
         string => TypeInfo.RawType.kStringArray,
-        IForm => TypeInfo.RawType.kObjectArray,
+        IPapyrusObject => TypeInfo.RawType.kObjectArray,
         _ => throw CreateUnsupportedTypeException(value)
     };
 
     private static NotSupportedException CreateUnsupportedTypeException(object value) =>
-        new($"{value.GetType()} is not a Papyrus type. A return value is int, float, bool, string, a form view such as ObjectReference or Actor, or an array of those.");
+        new($"{value.GetType()} is not a Papyrus type. A return value is int, float, bool, string, an IPapyrusObject view, or an array of those. "
+            + "An IPapyrusObject view is a view over a form, a quest alias, or an active magic effect.");
 }

@@ -10,12 +10,12 @@ namespace SkyrimForge.Papyrus;
 public readonly ref struct PapyrusArray
 {
     private readonly IReadOnlyList<Variable> entries;
-    private readonly FormType objectType;
+    private readonly int objectTypeId;
 
-    internal PapyrusArray(IReadOnlyList<Variable> entries, FormType objectType)
+    internal PapyrusArray(IReadOnlyList<Variable> entries, int objectTypeId)
     {
         this.entries = entries;
-        this.objectType = objectType;
+        this.objectTypeId = objectTypeId;
     }
 
     /// <summary>The number of entries. Zero for a None array.</summary>
@@ -31,7 +31,7 @@ public readonly ref struct PapyrusArray
         {
             ArgumentOutOfRangeException.ThrowIfNegative(index);
             ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, Count);
-            return new(Entries[index], objectType);
+            return new(Entries[index], objectTypeId);
         }
     }
 }

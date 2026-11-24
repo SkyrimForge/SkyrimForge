@@ -12,7 +12,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class UtilityScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("Utility");
 
     /// <summary>
@@ -111,6 +111,8 @@ public static class UtilityScript
 
     public static Task<Form?[]> CreateFormArray(int size, IForm? fill = null) => Dispatcher.CallAsync<Form?[]>("CreateFormArray", new PapyrusArguments().Add(size).Add(fill))!;
 
+    public static Task<Alias?[]> CreateAliasArray(int size, IAlias? fill = null) => Dispatcher.CallAsync<Alias?[]>("CreateAliasArray", new PapyrusArguments().Add(size).Add(fill))!;
+
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="source"/> has more than 128 entries.</exception>
     public static Task<float[]> ResizeFloatArray(IReadOnlyCollection<float> source, int size, float fill = 0.0f) => Dispatcher.CallAsync<float[]>("ResizeFloatArray", new PapyrusArguments().Add(source).Add(size).Add(fill))!;
 
@@ -124,5 +126,8 @@ public static class UtilityScript
     public static Task<string[]> ResizeStringArray(IReadOnlyCollection<string?> source, int size, string fill = "") => Dispatcher.CallAsync<string[]>("ResizeStringArray", new PapyrusArguments().Add(source).Add(size).Add(fill))!;
 
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="source"/> has more than 128 entries.</exception>
-    public static Task<Form?[]> ResizeFormArray<TForm>(IReadOnlyCollection<TForm> source, int size, IForm? fill = null) where TForm : IForm => Dispatcher.CallAsync<Form?[]>("ResizeFormArray", new PapyrusArguments().Add(source).Add(size).Add(fill))!;
+    public static Task<Form?[]> ResizeFormArray<TObject>(IReadOnlyCollection<TObject> source, int size, IForm? fill = null) where TObject : IForm => Dispatcher.CallAsync<Form?[]>("ResizeFormArray", new PapyrusArguments().Add(source).Add(size).Add(fill))!;
+
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="source"/> has more than 128 entries.</exception>
+    public static Task<Alias?[]> ResizeAliasArray<TObject>(IReadOnlyCollection<TObject> source, int size, IAlias? fill = null) where TObject : IAlias => Dispatcher.CallAsync<Alias?[]>("ResizeAliasArray", new PapyrusArguments().Add(source).Add(size).Add(fill))!;
 }

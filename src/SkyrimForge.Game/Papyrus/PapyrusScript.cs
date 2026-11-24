@@ -2,15 +2,14 @@
 
 namespace SkyrimForge.Papyrus;
 
-/// <summary>A form with its Papyrus functions reachable on it, which <c>form.Papyrus</c> returns.</summary>
+/// <summary>A Papyrus object with its Papyrus functions callable on it, which the object's <c>Papyrus</c> property returns.</summary>
 /// <remarks>
-/// A function that both a script and a script it extends declare is instead a static of each script's class, which takes the form first,
-/// as <c>FormScript.GetWeight(form)</c> and <c>ActorBaseScript.GetWeight(actorBase)</c> do.
+/// A function both a script and a script it extends declare is instead a static of each script's class taking the receiver first, such as <c>FormScript.GetWeight(form)</c>.
 /// </remarks>
-public sealed class PapyrusScript<T> where T : IForm
+public sealed class PapyrusScript<T> where T : IPapyrusObject
 {
     internal PapyrusScript(T receiver) => Receiver = receiver;
 
-    /// <summary>The receiving form.</summary>
+    /// <summary>The object the functions are called on.</summary>
     public T Receiver { get; }
 }

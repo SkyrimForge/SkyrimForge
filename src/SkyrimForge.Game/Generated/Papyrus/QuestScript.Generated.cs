@@ -14,7 +14,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class QuestScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("Quest");
 
     extension(PapyrusScript<Quest> self)
@@ -39,6 +39,9 @@ public static class QuestScript
 
         /// <summary>Flags all objectives as failed</summary>
         public Task FailAllObjectives() => Dispatcher.CallAsync(self.Receiver, "FailAllObjectives");
+
+        /// <summary>Obtains the specified alias on the quest</summary>
+        public Task<Alias?> GetAlias(int aiAliasID) => Dispatcher.CallAsync<Alias?>(self.Receiver, "GetAlias", new PapyrusArguments().Add(aiAliasID));
 
         /// <summary>Obtains the id of the highest completed stage on this quest</summary>
         public Task<int> GetCurrentStageID() => Dispatcher.CallAsync<int>(self.Receiver, "GetCurrentStageID");
@@ -135,6 +138,18 @@ public static class QuestScript
 
         /// <summary>returns the number of aliases associated with the quest</summary>
         public Task<int> GetNumAliases() => Dispatcher.CallAsync<int>(self.Receiver, "GetNumAliases");
+
+        /// <summary>returns the specified alias associated with the queest</summary>
+        public Task<Alias?> GetNthAlias(int index) => Dispatcher.CallAsync<Alias?>(self.Receiver, "GetNthAlias", new PapyrusArguments().Add(index));
+
+        /// <summary>returns the alias associated with the quest by name</summary>
+        public Task<Alias?> GetAliasByName(string name) => Dispatcher.CallAsync<Alias?>(self.Receiver, "GetAliasByName", new PapyrusArguments().Add(name));
+
+        /// <summary>returns the alias by AlisID</summary>
+        public Task<Alias?> GetAliasById(int aliasId) => Dispatcher.CallAsync<Alias?>(self.Receiver, "GetAliasById", new PapyrusArguments().Add(aliasId));
+
+        /// <summary>Returns all the aliases of this quest</summary>
+        public Task<Alias[]> GetAliases() => Dispatcher.CallAsync<Alias[]>(self.Receiver, "GetAliases")!;
     }
 
     /// <summary>returns the quest with the specified editor id</summary>

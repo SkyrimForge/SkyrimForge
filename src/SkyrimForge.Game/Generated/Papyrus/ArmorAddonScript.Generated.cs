@@ -10,7 +10,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class ArmorAddonScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("ArmorAddon");
 
     extension(PapyrusScript<ArmorAddon> self)

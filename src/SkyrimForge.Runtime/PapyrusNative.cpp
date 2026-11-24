@@ -38,7 +38,7 @@ namespace
 		ManagedFunction(std::string_view a_function, std::string_view a_class, std::uint16_t a_parameterCount,
 			const RE::BSScript::TypeInfo::RawType* a_parameterRawTypes, const std::int32_t* a_parameterObjectTypes,
 			RE::BSScript::TypeInfo::RawType a_returnRawType, std::int32_t a_returnObjectType, std::int32_t a_token, bool a_isStatic,
-			bool a_isLatent) :
+			bool a_isLatent, bool a_isCallableFromTasklets) :
 			NativeFunctionBase(a_function, a_class, a_isStatic, a_parameterCount),
 			token(a_token)
 		{
@@ -48,6 +48,7 @@ namespace
 				_descTable.entries[i].second.SetType(ToRawType(a_parameterRawTypes[i], a_parameterObjectTypes[i]));
 			}
 			_isLatent = a_isLatent;
+			_isCallableFromTasklet = a_isCallableFromTasklets;
 		}
 
 		bool HasStub() const override
@@ -158,7 +159,7 @@ SF_EXPORT RE::BSScript::Array* SF_Papyrus_SetVariableArray(
 SF_EXPORT std::int32_t SF_Papyrus_BindFunction(const char* className, const char* functionName,
 	const RE::BSScript::TypeInfo::RawType* parameterRawTypes, const std::int32_t* parameterObjectTypes, std::int32_t parameterCount,
 	RE::BSScript::TypeInfo::RawType returnRawType, std::int32_t returnObjectType, std::int32_t token, bool isStatic,
-	bool isLatent)
+	bool isLatent, bool isCallableFromTasklets)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
 	if (machine == nullptr)
@@ -185,7 +186,7 @@ SF_EXPORT std::int32_t SF_Papyrus_BindFunction(const char* className, const char
 	// Stored even if the VM rejects the function, so SF_Papyrus_GetBinding can describe it.
 	ManagedFunction* managedFunction = new ManagedFunction(functionName, className,
 		static_cast<std::uint16_t>(parameterCount), parameterRawTypes, parameterObjectTypes, returnRawType,
-		returnObjectType, token, isStatic, isLatent);
+		returnObjectType, token, isStatic, isLatent, isCallableFromTasklets);
 	{
 		std::scoped_lock lock(g_functionsLock);
 		g_functions[token] = RE::BSTSmartPointer<ManagedFunction>(managedFunction);

@@ -5,12 +5,14 @@ namespace SkyrimForge.PapyrusScripts;
 
 internal static class PapyrusTypeNames
 {
-    // Each form view a native function can declare, keyed by its full name, with the Papyrus type the .psc writes for it.
+    // Each view a native function can declare, keyed by its full name, with the Papyrus type the .psc writes for it.
     internal static Dictionary<string, string> Known { get; } = new Dictionary<string, string>
     {
+        { "SkyrimForge.Game.ActiveMagicEffect", "ActiveMagicEffect" },
         { "SkyrimForge.Game.Actor", "Actor" },
         { "SkyrimForge.Game.ActorBase", "ActorBase" },
         { "SkyrimForge.Game.ActorValueInfo", "ActorValueInfo" },
+        { "SkyrimForge.Game.Alias", "Alias" },
         { "SkyrimForge.Game.Ammo", "Ammo" },
         { "SkyrimForge.Game.Apparatus", "Apparatus" },
         { "SkyrimForge.Game.Armor", "Armor" },
@@ -52,6 +54,7 @@ internal static class PapyrusTypeNames
         { "SkyrimForge.Game.LeveledSpell", "LeveledSpell" },
         { "SkyrimForge.Game.Light", "Light" },
         { "SkyrimForge.Game.Location", "Location" },
+        { "SkyrimForge.Game.LocationAlias", "LocationAlias" },
         { "SkyrimForge.Game.LocationRefType", "LocationRefType" },
         { "SkyrimForge.Game.MagicEffect", "MagicEffect" },
         { "SkyrimForge.Game.Message", "Message" },
@@ -64,6 +67,7 @@ internal static class PapyrusTypeNames
         { "SkyrimForge.Game.Potion", "Potion" },
         { "SkyrimForge.Game.Quest", "Quest" },
         { "SkyrimForge.Game.Race", "Race" },
+        { "SkyrimForge.Game.ReferenceAlias", "ReferenceAlias" },
         { "SkyrimForge.Game.Scene", "Scene" },
         { "SkyrimForge.Game.Scroll", "Scroll" },
         { "SkyrimForge.Game.ShaderParticleGeometry", "ShaderParticleGeometry" },
@@ -90,7 +94,9 @@ internal static class PapyrusTypeNames
     // The interface that the C# generated from a .psc declares for each of those views that has one, keyed by the view's name.
     internal static Dictionary<string, string> Interfaces { get; } = new Dictionary<string, string>
     {
+        { "ActiveMagicEffect", "IActiveMagicEffect" },
         { "Actor", "IActor" },
+        { "Alias", "IAlias" },
         { "Form", "IForm" },
         { "Keyword", "IPapyrusKeyword" },
         { "MiscObject", "IMiscObject" },

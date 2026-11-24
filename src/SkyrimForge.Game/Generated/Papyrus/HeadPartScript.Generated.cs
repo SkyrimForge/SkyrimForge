@@ -11,7 +11,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class HeadPartScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("HeadPart");
 
     public const int Type_Misc = 0;

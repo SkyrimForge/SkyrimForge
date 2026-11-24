@@ -15,24 +15,28 @@ internal static class IVirtualMachineExtensions
     }
 
     // A dispatch with no bound object ends the process. Binding here would make a function call create an instance of the script.
-    private static void ThrowIfNotBound(IForm receiver, string className, string functionName)
+    private static void ThrowIfNotBound(IPapyrusObject receiver, string className, string functionName)
     {
         if (!PapyrusScriptDispatcher.IsBound(receiver, className))
         {
-            throw new InvalidOperationException($"That form has no instance of {className} bound to it, and dispatching "
+            throw new InvalidOperationException($"That receiver has no instance of {className} bound to it, and dispatching "
                 + $"{className}.{functionName} on it would end the process. Bind one first with {nameof(PapyrusScriptDispatcher)}.{nameof(PapyrusScriptDispatcher.Bind)}.");
         }
     }
 
-    private static ulong GetHandle<T>(T virtualMachine, IForm receiver) where T : IVirtualMachine_
+    private static ulong GetHandle<T>(T virtualMachine, IPapyrusObject receiver) where T : IVirtualMachine_
     {
         if (virtualMachine.GetObjectHandlePolicy() is not { } policy)
         {
             throw new InvalidOperationException("The Papyrus virtual machine has no object handle policy, so a function has no receiver.");
         }
+        if (receiver.Address == 0)
+        {
+            throw new InvalidOperationException("The receiver is a view over address zero, so no function can be called on it.");
+        }
 
-        ulong receiverHandle = policy.GetHandleForObject(receiver.GetFormType(), receiver);
-        return receiverHandle != policy.EmptyHandle() ? receiverHandle : throw new InvalidOperationException("The Papyrus virtual machine has no handle for that form, so that form cannot be a receiver.");
+        ulong receiverHandle = policy.GetHandleForObject((uint)PapyrusObjectType.GetTypeId(receiver), receiver.Address);
+        return receiverHandle != policy.EmptyHandle() ? receiverHandle : throw new InvalidOperationException("The Papyrus virtual machine has no handle for that receiver, so no function can be called on it.");
     }
 
     // Dispatching a name the Papyrus VM cannot resolve ends the process, and binding the arguments detects that first.
@@ -54,7 +58,7 @@ internal static class IVirtualMachineExtensions
             ThrowIfNotDispatched(dispatched, className, functionName);
         }
 
-        public void DispatchFunctionCall(IForm receiver, string className, string functionName, PapyrusCallback callback)
+        public void DispatchFunctionCall(IPapyrusObject receiver, string className, string functionName, PapyrusCallback callback)
         {
             ulong receiverHandle;
             try

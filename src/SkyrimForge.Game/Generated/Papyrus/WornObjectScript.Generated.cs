@@ -22,7 +22,7 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 public static class WornObjectScript
 {
-    /// <summary>The dispatcher that binds this script to a form and calls the functions and properties that have no generated member.</summary>
+    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
     public static PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("WornObject");
 
     // Tempering
@@ -79,6 +79,12 @@ public static class WornObjectScript
     /// <summary>Returns the number of ref aliases holding this reference</summary>
     public static Task<int> GetNumReferenceAliases(IActor akActor, int handSlot, int slotMask) => Dispatcher.CallAsync<int>("GetNumReferenceAliases", new PapyrusArguments().Add(akActor).Add(handSlot).Add(slotMask));
 
+    /// <summary>Returns the nth ReferenceAlias holding this reference</summary>
+    public static Task<ReferenceAlias?> GetNthReferenceAlias(IActor akActor, int handSlot, int slotMask, int n) => Dispatcher.CallAsync<ReferenceAlias?>("GetNthReferenceAlias", new PapyrusArguments().Add(akActor).Add(handSlot).Add(slotMask).Add(n));
+
     /// <summary>Returns the poison on the specified item</summary>
     public static Task<Potion?> GetPoison(IActor akActor, int handSlot, int slotMask) => Dispatcher.CallAsync<Potion?>("GetPoison", new PapyrusArguments().Add(akActor).Add(handSlot).Add(slotMask));
+
+    /// <summary>Returns all of the ReferenceAlias holding this reference</summary>
+    public static Task<ReferenceAlias[]> GetReferenceAliases(IActor akActor, int handSlot, int slotMask) => Dispatcher.CallAsync<ReferenceAlias[]>("GetReferenceAliases", new PapyrusArguments().Add(akActor).Add(handSlot).Add(slotMask))!;
 }

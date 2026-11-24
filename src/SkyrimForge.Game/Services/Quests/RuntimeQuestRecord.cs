@@ -161,7 +161,7 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
 
     private void StartOrStop(Quest quest, QuestRecordAliases aliases, bool runs)
     {
-        // CommonLib's IsRunning is true of a quest never started, testing only that it is neither stopping nor promoting.
+        // IsEnabled, not IsRunning, since a quest whose start is in progress is enabled but not yet running.
         bool started = quest.IsEnabled();
         if (runs)
         {

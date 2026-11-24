@@ -1,0 +1,28 @@
+diff --git a/src/RE/T/TESQuest.cpp b/src/RE/T/TESQuest.cpp
+index 012ea5b..8abe7b2 100644
+--- a/src/RE/T/TESQuest.cpp
++++ b/src/RE/T/TESQuest.cpp
+@@ -75,12 +75,12 @@ namespace RE
+ 
+ 	bool TESQuest::IsRunning() const
+ 	{
+-		return !IsStopping() && !promoteTask;
++		return IsEnabled() && data.flags.none(QuestFlag::kStageWait) && !promoteTask;
+ 	}
+ 
+ 	bool TESQuest::IsStarting() const
+ 	{
+-		return IsEnabled() && (data.flags == QuestFlag::kStopStart || promoteTask);
++		return IsEnabled() && (data.flags.any(QuestFlag::kStageWait) || promoteTask);
+ 	}
+ 
+ 	bool TESQuest::IsStopped() const
+@@ -90,7 +90,7 @@ namespace RE
+ 
+ 	bool TESQuest::IsStopping() const
+ 	{
+-		return !IsEnabled() && data.flags == QuestFlag::kStopStart;
++		return !IsEnabled() && data.flags.any(QuestFlag::kStageWait);
+ 	}
+ 
+ 	void TESQuest::Reset()

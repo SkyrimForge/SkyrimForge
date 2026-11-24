@@ -18,7 +18,7 @@ vcpkg_from_github(
                 TESWaterNormals-noiseLayer-type.patch TES-ParticleObjectCache-clones-type.patch BSAnimationGraphManager-subManagers-type.patch
                 PlayerCharacter-standingStonePerks-type.patch BSScriptObjectBindPolicy-attachedScripts-type.patch BGSConstructFormsInAllFilesMap-files-type.patch
                 Relocation-zero-ids.patch Setting-SetString-allocator.patch BSTempEffectSimpleDecal-VR-layout.patch TypeInfo-GetTypeInfo-type-code.patch
-                ImageSpaceManager-unk218-type.patch
+                ImageSpaceManager-unk218-type.patch TESQuest-state-flags.patch
 )
 
 # The entries IDDB-VR-supplement.patch includes, in their own file so an entry is added without regenerating the patch.

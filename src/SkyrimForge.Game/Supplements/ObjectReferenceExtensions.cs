@@ -47,6 +47,23 @@ public static class ObjectReferenceExtensions
             reference.Update3DPosition(false);
         }
 
+        /// <summary>Moves the reference to <paramref name="destination"/> and completes on the next frame.</summary>
+        /// <param name="destination">The reference whose position, cell, and angle the reference takes.</param>
+        /// <param name="timekeeper">The service through which the task waits for the next frame.</param>
+        /// <param name="cancellationToken">Cancels the wait on the next frame. A new game or a save load also cancels the wait. The move has happened either way.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="timekeeper"/> is <c>null</c>.</exception>
+        /// <remarks>
+        /// The move ends any combat the moved actor is in, including combat started earlier in the same frame, but not combat started after the task completes.
+        /// Call on the game's thread.
+        /// </remarks>
+        public Task MoveToAsync<TDestination>(TDestination destination, ITimekeeper timekeeper, CancellationToken cancellationToken = default)
+            where TDestination : IObjectReference
+        {
+            ArgumentNullException.ThrowIfNull(timekeeper);
+            reference.MoveTo(destination);
+            return timekeeper.WaitForGameThreadAsync(cancellationToken);
+        }
+
         /// <summary>Whether the reference is in an interior cell, as Papyrus's IsInInterior returns it.</summary>
         /// <remarks>False for a reference in no cell. Call on the game's thread.</remarks>
         public bool IsInInterior => reference.ParentCell is { } cell && cell.IsInteriorCell();

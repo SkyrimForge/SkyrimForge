@@ -365,7 +365,10 @@ public static class ObjectReferenceScript
         public Task Lock(bool abLock = true, bool abAsOwner = false) => Dispatcher.CallAsync(self.Receiver, "Lock", new PapyrusArguments().Add(abLock).Add(abAsOwner));
 
         /// <summary>Moves this object to the position of the specified object, with an offset, and optionally matching its rotation</summary>
-        /// <remarks>Without the VM: ObjectReference.MoveTo(IObjectReference). It takes no offsets and uses the target's full angle while Papyrus sets an actor's pitch and roll to zero.</remarks>
+        /// <remarks>
+        /// SkyrimForge Note: Ends the moved actor's combat. In C#, see ObjectReference.MoveToAsync.
+        /// Without the VM: ObjectReference.MoveTo(IObjectReference). It takes no offsets and uses the target's full angle while Papyrus sets an actor's pitch and roll to zero.
+        /// </remarks>
         public Task MoveTo(IObjectReference akTarget, float afXOffset = 0.0f, float afYOffset = 0.0f, float afZOffset = 0.0f, bool abMatchRotation = true) => Dispatcher.CallAsync(self.Receiver, "MoveTo", new PapyrusArguments().Add(akTarget).Add(afXOffset).Add(afYOffset).Add(afZOffset).Add(abMatchRotation));
 
         /// <summary>Moves this object to the position (and rotation) of the specified object's interaction position</summary>

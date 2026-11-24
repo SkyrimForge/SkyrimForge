@@ -19,18 +19,14 @@ public static class PapyrusScriptExtensions
         }
 
         /// <summary>Returns how many of the item <paramref name="akItem"/> identifies are in this reference's inventory.</summary>
-        /// <exception cref="InvalidOperationException">
-        /// No form has the ID, or the form is not a <typeparamref name="TForm"/>. The exception is stored in the returned task.
-        /// </exception>
+        /// <inheritdoc cref="extension{T}(PapyrusScript{T}).AddItem{TForm}(FormId{TForm}, int, bool)" path="/exception"/>
         public async Task<int> GetItemCount<TForm>(FormId<TForm> akItem) where TForm : struct, IForm
         {
             return await self.GetItemCount(akItem.Form);
         }
 
         /// <summary>Removes the item <paramref name="akItemToRemove"/> identifies from this reference's inventory.</summary>
-        /// <exception cref="InvalidOperationException">
-        /// No form has the ID, or the form is not a <typeparamref name="TForm"/>. The exception is stored in the returned task.
-        /// </exception>
+        /// <inheritdoc cref="extension{T}(PapyrusScript{T}).AddItem{TForm}(FormId{TForm}, int, bool)" path="/exception"/>
         public async Task RemoveItem<TForm>(FormId<TForm> akItemToRemove, int aiCount = 1, bool abSilent = false, IObjectReference? akOtherContainer = null) where TForm : struct, IForm
         {
             await self.RemoveItem(akItemToRemove.Form, aiCount, abSilent, akOtherContainer);

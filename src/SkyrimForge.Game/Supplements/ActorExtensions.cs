@@ -59,7 +59,7 @@ public static class ActorExtensions
         public float GetBaseActorValue(ActorValue actorValue) => actor.AsActorValueOwner().GetBaseActorValue(actorValue);
 
         /// <summary>Restores up to <paramref name="amount"/> of the damage to <paramref name="actorValue"/>, as Papyrus's RestoreActorValue does.</summary>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="actorValue"/> is not a value the game describes, or the game forbids scripts to change it.</exception>
+        /// <inheritdoc cref="ForceActorValue" path="/exception"/>
         /// <remarks>
         /// The sign of <paramref name="amount"/> is ignored. An actor value without damage is unchanged, except an inverted one, whose damage modifier is always lowered.
         /// Call on the game's thread.
@@ -77,7 +77,7 @@ public static class ActorExtensions
         }
 
         /// <summary>Damages <paramref name="actorValue"/> by <paramref name="amount"/>, as Papyrus's DamageActorValue does.</summary>
-        /// <exception cref="ArgumentOutOfRangeException"><paramref name="actorValue"/> is not a value the game describes, or the game forbids scripts to change it.</exception>
+        /// <inheritdoc cref="ForceActorValue" path="/exception"/>
         /// <remarks>
         /// The sign of <paramref name="amount"/> is ignored. An inverted actor value's damage modifier is raised, and any other's is lowered.
         /// Call on the game's thread.

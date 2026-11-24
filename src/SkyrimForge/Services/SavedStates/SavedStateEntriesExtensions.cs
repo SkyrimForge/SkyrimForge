@@ -79,9 +79,8 @@ public static class SavedStateEntriesExtensions
         }
 
         /// <summary>Returns a dictionary in this store whose values are stores of their own.</summary>
-        /// <remarks>A set, list, or dictionary uses the store nested under its key, so two of them under one key read and change each other's entries.</remarks>
-        /// <exception cref="ArgumentNullException"><paramref name="key"/> is <c>null</c>.</exception>
-        /// <exception cref="NotSupportedException"><typeparamref name="TKey"/> is neither a built-in integer type, <see cref="byte"/> included, nor an enum.</exception>
+        /// <inheritdoc cref="GetStringSet" path="/remarks"/>
+        /// <inheritdoc cref="GetDictionary{TKey, TValue}" path="/exception"/>
         public ISavedStateEntriesDictionary<TKey> GetEntriesDictionary<TKey>(string key)
             where TKey : struct, IConvertible
         {

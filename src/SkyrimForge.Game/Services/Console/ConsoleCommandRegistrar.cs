@@ -9,6 +9,8 @@ namespace SkyrimForge.Game;
 
 internal sealed unsafe class ConsoleCommandRegistrar(ILog log) : IConsoleCommandRegistrar
 {
+    private const string WhiteSpaceNameMessage = "A console command name cannot contain white space.";
+
     // Keyed by the command's parameter array address, which the native handler passes.
     private static readonly ConcurrentDictionary<long, Command> commandsById = new();
 
@@ -22,11 +24,11 @@ internal sealed unsafe class ConsoleCommandRegistrar(ILog log) : IConsoleCommand
         ArgumentNullException.ThrowIfNull(handler);
         if (name.Any(char.IsWhiteSpace))
         {
-            throw new ArgumentException("A console command name cannot contain white space.", nameof(name));
+            throw new ArgumentException(WhiteSpaceNameMessage, nameof(name));
         }
         if (shortName?.Any(char.IsWhiteSpace) == true)
         {
-            throw new ArgumentException("A console command name cannot contain white space.", nameof(shortName));
+            throw new ArgumentException(WhiteSpaceNameMessage, nameof(shortName));
         }
         NativeSupplements.SF_ConsoleCommand_SetHandler(&Run);
         string[] parameters = [.. parameterNames];

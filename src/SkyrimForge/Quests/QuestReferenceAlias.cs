@@ -132,7 +132,7 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     /// </summary>
     /// <param name="package">The package record and the keyword of its link, such as <see cref="LinkedRefPackage.Sandbox"/> or <see cref="LinkedRefPackage.Sit"/>.</param>
     /// <param name="getLinkedRefId">Returns the reference the link is set to. Null counts as the condition failing.</param>
-    /// <param name="condition">Returns whether the actor it receives runs the package. Null runs it whenever the alias is filled.</param>
+    /// <param name="condition"><inheritdoc cref="AddPackage(FormId{Package}, Func{Actor, bool}?)" path="/param[@name='condition']/node()"/></param>
     /// <remarks>
     /// The package joins the stack <see cref="AddPackage(FormId{Package}, Func{Actor, bool}?)"/> describes,
     /// and restarts whenever the reference <paramref name="getLinkedRefId"/> returns changes.
@@ -146,7 +146,7 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     /// <summary>Gives the actor filling the alias a travel package whose location is near the reference <paramref name="getDestinationId"/> returns.</summary>
     /// <param name="getDestinationId">Returns the reference the package's location is near. Null counts as the condition failing.</param>
     /// <param name="radius">The distance from the reference, in units, that counts as at the location.</param>
-    /// <param name="condition">Returns whether the actor it receives runs the package. Null runs it whenever the alias is filled.</param>
+    /// <param name="condition"><inheritdoc cref="AddPackage(FormId{Package}, Func{Actor, bool}?)" path="/param[@name='condition']/node()"/></param>
     /// <param name="speed">The speed the actor moves at. Null selects the package's default.</param>
     /// <remarks>
     /// The package joins the stack <see cref="AddPackage(FormId{Package}, Func{Actor, bool}?)"/> describes.

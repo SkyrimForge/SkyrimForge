@@ -9,6 +9,8 @@ namespace SkyrimForge.Quests;
 /// <summary>A dialogue action of a <see cref="ScenePhase"/>, in which the actor filling an alias says responses.</summary>
 public sealed record SceneLine : SceneAction
 {
+    private const string BothLookSettingsMessage = "A scene line cannot set both LookTarget and LooksAtPlayer.";
+
     /// <summary>Creates a line of one variant.</summary>
     /// <param name="speaker">The alias whose actor says the line.</param>
     /// <param name="responses">The responses, said in order. A string converts to an unvoiced response.</param>
@@ -114,7 +116,7 @@ public sealed record SceneLine : SceneAction
         {
             if (value != null && LooksAtPlayer)
             {
-                throw new ArgumentException("A scene line cannot set both LookTarget and LooksAtPlayer.", nameof(LookTarget));
+                throw new ArgumentException(BothLookSettingsMessage, nameof(LookTarget));
             }
             field = value;
         }
@@ -129,7 +131,7 @@ public sealed record SceneLine : SceneAction
         {
             if (value && LookTarget != null)
             {
-                throw new ArgumentException("A scene line cannot set both LookTarget and LooksAtPlayer.", nameof(LooksAtPlayer));
+                throw new ArgumentException(BothLookSettingsMessage, nameof(LooksAtPlayer));
             }
             field = value;
         }

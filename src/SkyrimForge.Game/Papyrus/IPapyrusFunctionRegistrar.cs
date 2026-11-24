@@ -43,7 +43,7 @@ public interface IPapyrusFunctionRegistrar
     /// <exception cref="ArgumentException">
     /// <paramref name="className"/> or <paramref name="functionName"/> is empty, or <paramref name="returnType"/> is an array.
     /// </exception>
-    /// <exception cref="InvalidOperationException">The function was not registered, or no script call would reach it. The message states the reason.</exception>
+    /// <inheritdoc cref="RegisterStatic" path="/exception[@cref='T:System.InvalidOperationException']"/>
     void RegisterLatentStatic(string className, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body);
 
     /// <summary>
@@ -60,7 +60,7 @@ public interface IPapyrusFunctionRegistrar
     /// <paramref name="selfClassName"/>, <paramref name="functionName"/>, <paramref name="parameterTypes"/>, or <paramref name="body"/> is <c>null</c>.
     /// </exception>
     /// <exception cref="ArgumentException"><paramref name="selfClassName"/> or <paramref name="functionName"/> is empty.</exception>
-    /// <exception cref="InvalidOperationException">The function was not registered, or no script call would reach it. The message states the reason.</exception>
+    /// <inheritdoc cref="RegisterStatic" path="/exception[@cref='T:System.InvalidOperationException']"/>
     void RegisterInstance(string selfClassName, FormType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Action<PapyrusCall> body);
 
     /// <summary><see cref="RegisterLatentStatic"/> for a native declared without <c>global</c>.</summary>
@@ -75,6 +75,6 @@ public interface IPapyrusFunctionRegistrar
     /// <exception cref="ArgumentException">
     /// <paramref name="selfClassName"/> or <paramref name="functionName"/> is empty, or <paramref name="returnType"/> is an array.
     /// </exception>
-    /// <exception cref="InvalidOperationException">The function was not registered, or no script call would reach it. The message states the reason.</exception>
+    /// <inheritdoc cref="RegisterStatic" path="/exception[@cref='T:System.InvalidOperationException']"/>
     void RegisterLatentInstance(string selfClassName, FormType selfType, PapyrusType returnType, string functionName, IReadOnlyCollection<PapyrusType> parameterTypes, Func<PapyrusCall, PapyrusLatentCall, bool> body);
 }

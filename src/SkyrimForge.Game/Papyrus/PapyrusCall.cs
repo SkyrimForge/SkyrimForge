@@ -65,16 +65,16 @@ public readonly ref struct PapyrusCall
     public void Return(int value) => ReturnValue.SetSInt(value);
 
     /// <summary>Sets the return value to a float.</summary>
-    /// <exception cref="InvalidOperationException">The function was registered as latent, whose value goes through <see cref="PapyrusLatentCall"/>.</exception>
+    /// <inheritdoc cref="Return(int)" path="/exception"/>
     public void Return(float value) => ReturnValue.SetFloat(value);
 
     /// <summary>Sets the return value to a bool.</summary>
-    /// <exception cref="InvalidOperationException">The function was registered as latent, whose value goes through <see cref="PapyrusLatentCall"/>.</exception>
+    /// <inheritdoc cref="Return(int)" path="/exception"/>
     public void Return(bool value) => ReturnValue.SetBool(value);
 
     /// <summary>Sets the return value to a string.</summary>
     /// <exception cref="ArgumentNullException"><paramref name="value"/> is <c>null</c>.</exception>
-    /// <exception cref="InvalidOperationException">The function was registered as latent, whose value goes through <see cref="PapyrusLatentCall"/>.</exception>
+    /// <inheritdoc cref="Return(int)" path="/exception"/>
     public void Return(string value)
     {
         ArgumentNullException.ThrowIfNull(value);
@@ -83,7 +83,7 @@ public readonly ref struct PapyrusCall
 
     /// <summary>Sets the return value to a form, bound to the class the function was registered as returning.</summary>
     /// <exception cref="ArgumentNullException"><paramref name="form"/> is <c>null</c>.</exception>
-    /// <exception cref="InvalidOperationException">The function was registered as latent, whose value goes through <see cref="PapyrusLatentCall"/>.</exception>
+    /// <inheritdoc cref="Return(int)" path="/exception"/>
     public void Return<TForm>(TForm form) where TForm : IForm
     {
         ArgumentNullException.ThrowIfNull(form);
@@ -91,7 +91,7 @@ public readonly ref struct PapyrusCall
     }
 
     /// <summary>Sets the return value to a form, bound to the class the function was registered as returning, or to None if <paramref name="form"/> is <c>null</c>.</summary>
-    /// <exception cref="InvalidOperationException">The function was registered as latent, whose value goes through <see cref="PapyrusLatentCall"/>.</exception>
+    /// <inheritdoc cref="Return(int)" path="/exception"/>
     public void Return<TForm>(TForm? form) where TForm : struct, IForm
     {
         NativePapyrus.SF_Papyrus_SetVariableForm(ReturnValue.Address, form?.Address ?? 0, returnObjectType);

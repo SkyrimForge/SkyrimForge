@@ -132,13 +132,13 @@ public static class ObjectReferenceExtensions
         public bool SetAnimationVariableBool(string variableName, bool value) => reference.AsIAnimationGraphManagerHolder().SetGraphVariableBool(variableName, value);
 
         /// <summary>Sets the float animation graph variable <paramref name="variableName"/> to <paramref name="value"/>, as Papyrus's SetAnimationVariableFloat does.</summary>
-        /// <returns>The game's result, which is true even for a name the graph does not declare.</returns>
+        /// <inheritdoc cref="SetAnimationVariableBool" path="/returns"/>
         /// <exception cref="ArgumentNullException"><paramref name="variableName"/> is <c>null</c>.</exception>
         /// <remarks>Call on the game's thread.</remarks>
         public bool SetAnimationVariableFloat(string variableName, float value) => reference.AsIAnimationGraphManagerHolder().SetGraphVariableFloat(variableName, value);
 
         /// <summary>Sets the int animation graph variable <paramref name="variableName"/> to <paramref name="value"/>, as Papyrus's SetAnimationVariableInt does.</summary>
-        /// <returns>The game's result, which is true even for a name the graph does not declare.</returns>
+        /// <inheritdoc cref="SetAnimationVariableBool" path="/returns"/>
         /// <exception cref="ArgumentNullException"><paramref name="variableName"/> is <c>null</c>.</exception>
         /// <remarks>Call on the game's thread.</remarks>
         public bool SetAnimationVariableInt(string variableName, int value) => reference.AsIAnimationGraphManagerHolder().SetGraphVariableInt(variableName, value);
@@ -278,7 +278,7 @@ public static class ObjectReferenceExtensions
             // In an exterior the game puts the reference in the cell that contains the position, not in this reference's cell.
             ObjectReference placedReference = dataHandler.CreateReferenceAtLocation(baseObject, position, new NiPoint3(0f, 0f, float.DegreesToRadians(yawDegrees)),
                 reference.ParentCell, reference.GetWorldspace(), null, null, null, true, true)
-                ?? throw new InvalidOperationException($"The game created no reference of {baseObject.FormID:X8}.");
+                ?? throw new InvalidOperationException(CreateNoReferenceMessage(baseObject));
             // A reference Papyrus's PlaceAtMe returns has ObjectReference's script bound, which a Papyrus call on it requires.
             ObjectReferenceScript.Dispatcher.Bind(placedReference);
             return placedReference;
@@ -288,10 +288,7 @@ public static class ObjectReferenceExtensions
         /// Creates a persistent reference of the base object with <paramref name="baseObjectId"/> and lays it on the ground at <paramref name="position"/>,
         /// with the heading <paramref name="yawDegrees"/>, as <c>LayOnGround</c> does.
         /// </summary>
-        /// <exception cref="ArgumentException">The base object is a leveled list, which Papyrus's PlaceAtMe resolves first.</exception>
-        /// <exception cref="InvalidOperationException">
-        /// No form has <paramref name="baseObjectId"/>, the form is not a <typeparamref name="TBase"/>, or the game created no reference.
-        /// </exception>
+        /// <inheritdoc cref="extension{TReference}(TReference).Place{TBase}(TESDataHandler, FormId{TBase}, NiPoint3, float)" path="/exception"/>
         /// <remarks>Call on the game's thread.</remarks>
         public ObjectReference PlaceOnGround<TBase>(TES tes, TESDataHandler dataHandler, FormId<TBase> baseObjectId, NiPoint3 position, float yawDegrees, float span) where TBase : struct, ITESBoundObject
         {
@@ -377,7 +374,7 @@ public static class ObjectReferenceExtensions
         {
             ArgumentNullException.ThrowIfNull(name);
             ThrowIfLeveledList(baseObject);
-            ObjectReference placedReference = reference.PlaceObjectAtMe(baseObject, false) ?? throw new InvalidOperationException($"The game created no reference of {baseObject.FormID:X8}.");
+            ObjectReference placedReference = reference.PlaceObjectAtMe(baseObject, false) ?? throw new InvalidOperationException(CreateNoReferenceMessage(baseObject));
             try
             {
                 if (!placedReference.SetDisplayName(name, true))
@@ -404,6 +401,8 @@ public static class ObjectReferenceExtensions
             throw new ArgumentException("The base object is a leveled list, which this placement does not resolve. Pass one of its entries.", nameof(baseObject));
         }
     }
+
+    private static string CreateNoReferenceMessage<TBase>(TBase baseObject) where TBase : ITESBoundObject => $"The game created no reference of {baseObject.FormID:X8}.";
 
     /// <summary>Sets kHandChanged to <paramref name="isPublic"/> and clears kWarnToLeave on a cell that has an owner, as Papyrus's Lock does on each side of a door.</summary>
     private static void SetOwnedCellPublic(Cell? cell, bool isPublic)

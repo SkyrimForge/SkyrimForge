@@ -70,11 +70,7 @@ public interface IConsoleCommands
     /// <summary>
     /// Runs <paramref name="commandLine"/>, the text as typed in the console, such as <c>player.additem f 100</c>, with no reference selected.
     /// </summary>
-    /// <remarks>
-    /// The game returns no result, so read a command's output from <c>ConsoleLog.LastMessage</c> after the call.
-    /// A command the compiler rejects prints its error there. A command that prints nothing, such as <c>coc</c>, leaves the previous message there.
-    /// </remarks>
-    /// <exception cref="System.InvalidOperationException">The game could not create the script that compiles the line.</exception>
-    /// <exception cref="System.ArgumentNullException"><paramref name="commandLine"/> is <c>null</c>.</exception>
+    /// <inheritdoc cref="RunLine{TObjectReference}(TObjectReference, string)" path="/remarks"/>
+    /// <inheritdoc cref="RunLine{TObjectReference}(TObjectReference, string)" path="/exception"/>
     void RunLine(string commandLine);
 }

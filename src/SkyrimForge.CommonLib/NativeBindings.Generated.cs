@@ -16467,6 +16467,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScaleformManager_LoadMovieEx(nint self, nint menu, string fileName, GFxMovieView.ScaleModeType mode, float backGroundAlpha, nint callback, nint callbackReference);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScaleformManager_LoadMovieEx_2(nint self, nint menu, string fileName, GFxMovieView.ScaleModeType mode, nint callback, nint callbackReference);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSScaleformManager_LoadMovieEx_3(nint self, nint menu, string fileName, nint callback, nint callbackReference);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_BSScaleformManager_LoadMovie_Impl(nint self, nint menu, out nint viewOut, string fileName, GFxMovieView.ScaleModeType mode, float backGroundAlpha);
 
     [LibraryImport(library)]
@@ -34185,6 +34197,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_GFxValue_ToString(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_GFxValue_VisitMembers(nint self, nint visitor, nint visitorReference);
+
+    [LibraryImport(library)]
     internal static partial void SF_GFxValue__DisplayInfo_Clear(nint self);
 
     [LibraryImport(library)]
@@ -35625,7 +35640,13 @@ internal static partial class NativeBindings
     internal static partial void SF_GiftMenu_OpenMenuAsGifter(nint receiver);
 
     [LibraryImport(library)]
+    internal static partial void SF_GiftMenu_OpenMenuAsGifter_2(nint receiver, nint callbackFn, nint callbackFnReference, nint filterList, [MarshalAs(UnmanagedType.U1)] bool showStolenItems);
+
+    [LibraryImport(library)]
     internal static partial void SF_GiftMenu_OpenMenuAsReceiver(nint gifter);
+
+    [LibraryImport(library)]
+    internal static partial void SF_GiftMenu_OpenMenuAsReceiver_2(nint gifter, nint callbackFn, nint callbackFnReference, nint filterList, [MarshalAs(UnmanagedType.U1)] bool showStolenItems);
 
     [LibraryImport(library)]
     internal static partial nint SF_GiftMenu__RUNTIME_DATA_ItemCard_Get(nint self);
@@ -44899,6 +44920,18 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_NiAVObject_TintScenegraph(nint self, NiColorA color);
+
+    [LibraryImport(library)]
+    internal static partial BSVisit.BSVisitControl SF_NiAVObject_TraverseScenegraphCollision(nint self, nint func, nint funcReference);
+
+    [LibraryImport(library)]
+    internal static partial BSVisit.BSVisitControl SF_NiAVObject_TraverseScenegraphGeometries(nint self, nint func, nint funcReference);
+
+    [LibraryImport(library)]
+    internal static partial BSVisit.BSVisitControl SF_NiAVObject_TraverseScenegraphLights(nint self, nint func, nint funcReference);
+
+    [LibraryImport(library)]
+    internal static partial BSVisit.BSVisitControl SF_NiAVObject_TraverseScenegraphObjects(nint self, nint func, nint funcReference);
 
     [LibraryImport(library)]
     internal static partial void SF_NiAVObject_Update(nint self, nint data);
@@ -60086,6 +60119,9 @@ internal static partial class NativeBindings
     internal static partial int SF_TESObjectREFR_GetDroppedInventory(nint self, ref Entry_TESBoundObject_int_ObjectReference buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial nint SF_TESObjectREFR_GetDroppedInventory_2(nint self, nint filter, nint filterReference);
+
+    [LibraryImport(library)]
     internal static partial nint SF_TESObjectREFR_GetEditorLocation(nint self);
 
     [LibraryImport(library)]
@@ -60146,10 +60182,16 @@ internal static partial class NativeBindings
     internal static partial int SF_TESObjectREFR_GetInventoryCounts(nint self, ref Entry_TESBoundObject_int buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial nint SF_TESObjectREFR_GetInventoryCounts_2(nint self, nint filter, nint filterReference, [MarshalAs(UnmanagedType.U1)] bool noInit);
+
+    [LibraryImport(library)]
     internal static partial nint SF_TESObjectREFR_GetInventoryItemAt(nint self, int index, [MarshalAs(UnmanagedType.U1)] bool isViewingContainer);
 
     [LibraryImport(library)]
     internal static partial int SF_TESObjectREFR_GetInventoryItemCount(nint self, [MarshalAs(UnmanagedType.U1)] bool isViewingContainer, [MarshalAs(UnmanagedType.U1)] bool playable);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_TESObjectREFR_GetInventory_2(nint self, nint filter, nint filterReference, [MarshalAs(UnmanagedType.U1)] bool noInit);
 
     [LibraryImport(library)]
     internal static partial void SF_TESObjectREFR_GetLinearVelocity(nint self, out NiPoint3 velocity);
@@ -75593,7 +75635,13 @@ internal static partial class NativeBindings
     internal static partial void SF_tWAVEFORMATEX_WFormatTag_Set(nint self, ushort value);
 
     [LibraryImport(library, EntryPoint = "SF_Snapshot_Read")]
+    internal static partial int SF_Snapshot_Read_Entry_TESBoundObject_int(nint snapshot, ref Entry_TESBoundObject_int buffer, int capacity);
+
+    [LibraryImport(library, EntryPoint = "SF_Snapshot_Read")]
     internal static partial int SF_Snapshot_Read_Entry_TESBoundObject_int_InventoryEntryData(nint snapshot, ref Entry_TESBoundObject_int_InventoryEntryData buffer, int capacity);
+
+    [LibraryImport(library, EntryPoint = "SF_Snapshot_Read")]
+    internal static partial int SF_Snapshot_Read_Entry_TESBoundObject_int_ObjectReference(nint snapshot, ref Entry_TESBoundObject_int_ObjectReference buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial void SF_Snapshot_Release(nint snapshot);

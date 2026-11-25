@@ -92,6 +92,17 @@ struct SF_VirtualFunction
 
 std::span<const SF_VirtualFunction> SF_VirtualFunctions();
 
+// Shared by every copy of a std::function parameter and the managed side's reference. Destroying the last releases the registration, possibly after the call returns.
+struct SF_ManagedCallback
+{
+	explicit SF_ManagedCallback(std::int32_t a_token) : token(a_token) {}
+	SF_ManagedCallback(const SF_ManagedCallback&) = delete;
+	SF_ManagedCallback& operator=(const SF_ManagedCallback&) = delete;
+	~SF_ManagedCallback();
+
+	std::int32_t token;
+};
+
 const RE::RTTI::CompleteObjectLocator* SF_RTTI_Locator(std::uintptr_t vtable);
 
 // The first descriptor is the type's own.

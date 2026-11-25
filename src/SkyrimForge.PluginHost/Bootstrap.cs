@@ -65,6 +65,7 @@ public static class Bootstrap
         string hostDirectory = Path.GetDirectoryName(typeof(Bootstrap).Assembly.Location) ?? AppContext.BaseDirectory;
         string directory = Path.Combine(hostDirectory, PluginDirectoryName);
         TaskQueueSource.Install(log);
+        NativeCallbacks.Install(log);
         PapyrusDispatcher.Install(new PapyrusDispatcher(gameTarget, TaskQueueSource.CreateLogTaskQueue(log), log));
 
         var plugins = new PluginCollection();

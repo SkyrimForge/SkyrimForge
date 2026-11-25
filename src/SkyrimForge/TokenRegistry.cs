@@ -25,4 +25,6 @@ internal sealed class TokenRegistry<T>
     internal bool TryGetValue(int token, [MaybeNullWhen(false)] out T value) => entries.TryGetValue(token, out value);
 
     internal bool TryRemove(int token, [MaybeNullWhen(false)] out T value) => entries.TryRemove(token, out value);
+
+    internal int Count => entries.Count;
 }

@@ -67,6 +67,12 @@ public static class GFxValueBindings
         public bool SetText(string text) => NativeBindings.SF_GFxValue_SetText(self.Address, text ?? throw new System.ArgumentNullException(nameof(text)));
         public bool SetTextHTML(string html) => NativeBindings.SF_GFxValue_SetTextHTML(self.Address, html ?? throw new System.ArgumentNullException(nameof(html)));
         public void SetUndefined() => NativeBindings.SF_GFxValue_SetUndefined(self.Address);
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public void VisitMembers(System.Action<string?, GFxValue> visitor) => NativeCallbacks.Invoke(visitor, visitorReference => NativeBindings.SF_GFxValue_VisitMembers(self.Address, CallbackFunctions.Action_NullableString_GFxValue, visitorReference));
     }
 
     extension(GFxValue)

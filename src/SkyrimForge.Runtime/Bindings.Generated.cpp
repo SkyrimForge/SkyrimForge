@@ -5679,6 +5679,9 @@ SF_EXPORT bool SF_BSScaleformManager_FileExists(const char* a0) { return RE::BSS
 SF_EXPORT RE::BSScaleformImageLoader* SF_BSScaleformManager_ImageLoader_Get(RE::BSScaleformManager* self) { return self->imageLoader.get(); }
 SF_EXPORT bool SF_BSScaleformManager_IsValidName(RE::BSScaleformManager* self, const char* a0) { return self->IsValidName(a0); }
 SF_EXPORT bool SF_BSScaleformManager_LoadMovie(RE::BSScaleformManager* self, RE::IMenu* a0, RE::GFxMovieView** a1, const char* a2, RE::GFxMovieView::ScaleModeType a3, float a4) { RE::GPtr<RE::GFxMovieView> local1; auto returnValue = self->LoadMovie(a0, local1, a2, a3, a4); *a1 = local1.get(); return returnValue; }
+SF_EXPORT bool SF_BSScaleformManager_LoadMovieEx(RE::BSScaleformManager* self, RE::IMenu* a0, const char* a1, RE::GFxMovieView::ScaleModeType a2, float a3, void (*a4)(std::int32_t, RE::GFxMovieDef*), const std::shared_ptr<SF_ManagedCallback>* a4Reference) { return self->LoadMovieEx(a0, std::string_view(a1), a2, a3, std::function<void (RE::GFxMovieDef*)>([a4, callback = *a4Reference](RE::GFxMovieDef* p0) { a4(callback->token, p0); })); }
+SF_EXPORT bool SF_BSScaleformManager_LoadMovieEx_2(RE::BSScaleformManager* self, RE::IMenu* a0, const char* a1, RE::GFxMovieView::ScaleModeType a2, void (*a3)(std::int32_t, RE::GFxMovieDef*), const std::shared_ptr<SF_ManagedCallback>* a3Reference) { return self->LoadMovieEx(a0, std::string_view(a1), a2, std::function<void (RE::GFxMovieDef*)>([a3, callback = *a3Reference](RE::GFxMovieDef* p0) { a3(callback->token, p0); })); }
+SF_EXPORT bool SF_BSScaleformManager_LoadMovieEx_3(RE::BSScaleformManager* self, RE::IMenu* a0, const char* a1, void (*a2)(std::int32_t, RE::GFxMovieDef*), const std::shared_ptr<SF_ManagedCallback>* a2Reference) { return self->LoadMovieEx(a0, std::string_view(a1), std::function<void (RE::GFxMovieDef*)>([a2, callback = *a2Reference](RE::GFxMovieDef* p0) { a2(callback->token, p0); })); }
 SF_EXPORT bool SF_BSScaleformManager_LoadMovie_Impl(RE::BSScaleformManager* self, RE::IMenu* a0, RE::GFxMovieView** a1, const char* a2, RE::GFxMovieView::ScaleModeType a3, float a4) { RE::GPtr<RE::GFxMovieView> local1; auto returnValue = self->LoadMovie_Impl(a0, local1, a2, a3, a4); *a1 = local1.get(); return returnValue; }
 SF_EXPORT RE::GFxLoader* SF_BSScaleformManager_Loader_Get(RE::BSScaleformManager* self) { return self->loader; }
 SF_EXPORT void SF_BSScaleformManager_Loader_Set(RE::BSScaleformManager* self, RE::GFxLoader* value) { self->loader = value; }
@@ -11501,6 +11504,7 @@ SF_EXPORT void SF_GFxValue_SetNumber(RE::GFxValue* self, double a0) { self->SetN
 SF_EXPORT bool SF_GFxValue_SetText(RE::GFxValue* self, const char* a0) { return self->SetText(a0); }
 SF_EXPORT bool SF_GFxValue_SetTextHTML(RE::GFxValue* self, const char* a0) { return self->SetTextHTML(a0); }
 SF_EXPORT void SF_GFxValue_SetUndefined(RE::GFxValue* self) { self->SetUndefined(); }
+SF_EXPORT void SF_GFxValue_VisitMembers(RE::GFxValue* self, void (*a0)(std::int32_t, const char*, const RE::GFxValue*), const std::shared_ptr<SF_ManagedCallback>* a0Reference) { self->VisitMembers(std::function<void (const char*, const RE::GFxValue&)>([a0, callback = *a0Reference](const char* p0, const RE::GFxValue& p1) { a0(callback->token, p0, &p1); })); }
 SF_EXPORT void SF_GFxValue__DisplayInfo_Clear(RE::GFxValue::DisplayInfo* self) { self->Clear(); }
 SF_EXPORT void SF_GFxValue__DisplayInfo_Delete(RE::GFxValue::DisplayInfo* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT double SF_GFxValue__DisplayInfo_GetAlpha(RE::GFxValue::DisplayInfo* self) { return self->GetAlpha(); }
@@ -11978,7 +11982,9 @@ SF_EXPORT bool SF_GiftMenu_GetShowStolenItems() { return RE::GiftMenu::GetShowSt
 SF_EXPORT bool SF_GiftMenu_IsPlayerGifting(RE::GiftMenu* self) { return self->IsPlayerGifting(); }
 SF_EXPORT bool SF_GiftMenu_IsPlayerReceiving(RE::GiftMenu* self) { return self->IsPlayerReceiving(); }
 SF_EXPORT void SF_GiftMenu_OpenMenuAsGifter(RE::Actor* a0) { RE::GiftMenu::OpenMenuAsGifter(a0); }
+SF_EXPORT void SF_GiftMenu_OpenMenuAsGifter_2(RE::Actor* a0, void (*a1)(std::int32_t, int), const std::shared_ptr<SF_ManagedCallback>* a1Reference, RE::BGSListForm* a2, bool a3) { RE::GiftMenu::OpenMenuAsGifter(a0, std::function<void (int)>([a1, callback = *a1Reference](int p0) { a1(callback->token, p0); }), a2, a3); }
 SF_EXPORT void SF_GiftMenu_OpenMenuAsReceiver(RE::Actor* a0) { RE::GiftMenu::OpenMenuAsReceiver(a0); }
+SF_EXPORT void SF_GiftMenu_OpenMenuAsReceiver_2(RE::Actor* a0, void (*a1)(std::int32_t, int), const std::shared_ptr<SF_ManagedCallback>* a1Reference, RE::BGSListForm* a2, bool a3) { RE::GiftMenu::OpenMenuAsReceiver(a0, std::function<void (int)>([a1, callback = *a1Reference](int p0) { a1(callback->token, p0); }), a2, a3); }
 SF_EXPORT RE::GiftMenu::RUNTIME_DATA& SF_GiftMenu_GetRuntimeData(RE::GiftMenu* self) { return self->GetRuntimeData(); }
 SF_EXPORT RE::ItemCard* SF_GiftMenu__RUNTIME_DATA_ItemCard_Get(RE::GiftMenu::RUNTIME_DATA* self) { return self->itemCard; }
 SF_EXPORT void SF_GiftMenu__RUNTIME_DATA_ItemCard_Set(RE::GiftMenu::RUNTIME_DATA* self, RE::ItemCard* value) { self->itemCard = value; }
@@ -15035,6 +15041,10 @@ SF_EXPORT void SF_NiAVObject_SetSelectiveUpdateFlags(RE::NiAVObject* self, bool*
 SF_EXPORT void SF_NiAVObject_SetUserData(RE::NiAVObject* self, RE::TESObjectREFR* a0) { self->SetUserData(a0); }
 SF_EXPORT RE::BSLightingShaderProperty* SF_NiAVObject_temp_nicast(RE::NiAVObject* self, RE::BSGeometry* a0) { return self->temp_nicast(a0); }
 SF_EXPORT void SF_NiAVObject_TintScenegraph(RE::NiAVObject* self, RE::NiColorA a0) { self->TintScenegraph(a0); }
+SF_EXPORT RE::BSVisit::BSVisitControl SF_NiAVObject_TraverseScenegraphCollision(RE::NiAVObject* self, RE::BSVisit::BSVisitControl (*a0)(std::int32_t, RE::bhkNiCollisionObject*), const std::shared_ptr<SF_ManagedCallback>* a0Reference) { return RE::BSVisit::TraverseScenegraphCollision(self, std::function<RE::BSVisit::BSVisitControl (RE::bhkNiCollisionObject*)>([a0, callback = *a0Reference](RE::bhkNiCollisionObject* p0) { return a0(callback->token, p0); })); }
+SF_EXPORT RE::BSVisit::BSVisitControl SF_NiAVObject_TraverseScenegraphGeometries(RE::NiAVObject* self, RE::BSVisit::BSVisitControl (*a0)(std::int32_t, RE::BSGeometry*), const std::shared_ptr<SF_ManagedCallback>* a0Reference) { return RE::BSVisit::TraverseScenegraphGeometries(self, std::function<RE::BSVisit::BSVisitControl (RE::BSGeometry*)>([a0, callback = *a0Reference](RE::BSGeometry* p0) { return a0(callback->token, p0); })); }
+SF_EXPORT RE::BSVisit::BSVisitControl SF_NiAVObject_TraverseScenegraphLights(RE::NiAVObject* self, RE::BSVisit::BSVisitControl (*a0)(std::int32_t, RE::NiPointLight*), const std::shared_ptr<SF_ManagedCallback>* a0Reference) { return RE::BSVisit::TraverseScenegraphLights(self, std::function<RE::BSVisit::BSVisitControl (RE::NiPointLight*)>([a0, callback = *a0Reference](RE::NiPointLight* p0) { return a0(callback->token, p0); })); }
+SF_EXPORT RE::BSVisit::BSVisitControl SF_NiAVObject_TraverseScenegraphObjects(RE::NiAVObject* self, RE::BSVisit::BSVisitControl (*a0)(std::int32_t, RE::NiAVObject*), const std::shared_ptr<SF_ManagedCallback>* a0Reference) { return RE::BSVisit::TraverseScenegraphObjects(self, std::function<RE::BSVisit::BSVisitControl (RE::NiAVObject*)>([a0, callback = *a0Reference](RE::NiAVObject* p0) { return a0(callback->token, p0); })); }
 SF_EXPORT void SF_NiAVObject_Update(RE::NiAVObject* self, RE::NiUpdateData& a0) { self->Update(a0); }
 SF_EXPORT void SF_NiAVObject_UpdateBodyTint(RE::NiAVObject* self, RE::NiColor a0) { self->UpdateBodyTint(a0); }
 SF_EXPORT void SF_NiAVObject_UpdateControllers(RE::NiAVObject* self, RE::NiUpdateData& a0) { self->UpdateControllers(a0); }
@@ -20303,6 +20313,22 @@ SF_EXPORT std::int32_t SF_TESObjectREFR_GetDroppedInventory(RE::TESObjectREFR* s
     }
     return total;
 }
+SF_EXPORT SF_Snapshot* SF_TESObjectREFR_GetDroppedInventory_2(RE::TESObjectREFR* self, bool (*a0)(std::int32_t, RE::TESBoundObject*), const std::shared_ptr<SF_ManagedCallback>* a0Reference) {
+    using Container = std::remove_cvref_t<decltype(self->GetDroppedInventory(std::function<bool (RE::TESBoundObject&)>([a0, callback = *a0Reference](RE::TESBoundObject& p0) { return a0(callback->token, &p0); })))>;
+    struct Retained final : SF_Snapshot {
+        Container container;
+        explicit Retained(Container&& source) : container(std::move(source)) {}
+        std::int32_t Read(void* entries, std::int32_t capacity) const override {
+            auto* buffer = static_cast<SF_Entry_TESBoundObject_int_ObjectReference*>(entries);
+            std::int32_t total = 0;
+            for (const auto& outer : container) {
+                total = SF_CopyEntries(outer.second.second, buffer, capacity, [&](auto& slot, const auto& entry) { slot = { outer.first, outer.second.first, [](const auto& handle) { return handle.get().get(); }(entry) }; }, total);
+            }
+            return total;
+        }
+    };
+    return new Retained(self->GetDroppedInventory(std::function<bool (RE::TESBoundObject&)>([a0, callback = *a0Reference](RE::TESBoundObject& p0) { return a0(callback->token, &p0); })));
+}
 SF_EXPORT RE::BGSLocation* SF_TESObjectREFR_GetEditorLocation(RE::TESObjectREFR* self) { return self->GetEditorLocation(); }
 SF_EXPORT bool SF_TESObjectREFR_GetEditorLocation_2(RE::TESObjectREFR* self, RE::NiPoint3* a0, RE::NiPoint3* a1, RE::TESForm** a2, RE::TESObjectCELL* a3) { return self->GetEditorLocation(*a0, *a1, *a2, a3); }
 SF_EXPORT RE::EnchantmentItem* SF_TESObjectREFR_GetEnchantment(RE::TESObjectREFR* self) { return self->GetEnchantment(); }
@@ -20334,9 +20360,33 @@ SF_EXPORT SF_Snapshot* SF_TESObjectREFR_GetInventory(RE::TESObjectREFR* self) {
     };
     return new Retained(self->GetInventory());
 }
+SF_EXPORT SF_Snapshot* SF_TESObjectREFR_GetInventory_2(RE::TESObjectREFR* self, bool (*a0)(std::int32_t, RE::TESBoundObject*), const std::shared_ptr<SF_ManagedCallback>* a0Reference, bool a1) {
+    using Container = std::remove_cvref_t<decltype(self->GetInventory(std::function<bool (RE::TESBoundObject&)>([a0, callback = *a0Reference](RE::TESBoundObject& p0) { return a0(callback->token, &p0); }), a1))>;
+    struct Retained final : SF_Snapshot {
+        Container container;
+        explicit Retained(Container&& source) : container(std::move(source)) {}
+        std::int32_t Read(void* entries, std::int32_t capacity) const override {
+            auto* buffer = static_cast<SF_Entry_TESBoundObject_int_InventoryEntryData*>(entries);
+            return SF_CopyEntries(container, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second.first, entry.second.second.get() }; });
+        }
+    };
+    return new Retained(self->GetInventory(std::function<bool (RE::TESBoundObject&)>([a0, callback = *a0Reference](RE::TESBoundObject& p0) { return a0(callback->token, &p0); }), a1));
+}
 SF_EXPORT RE::InventoryChanges* SF_TESObjectREFR_GetInventoryChanges(RE::TESObjectREFR* self, bool a0) { return self->GetInventoryChanges(a0); }
 SF_EXPORT int SF_TESObjectREFR_GetInventoryCount(RE::TESObjectREFR* self, bool a0) { return self->GetInventoryCount(a0); }
 SF_EXPORT std::int32_t SF_TESObjectREFR_GetInventoryCounts(RE::TESObjectREFR* self, SF_Entry_TESBoundObject_int* buffer, std::int32_t capacity) { return SF_CopyEntries(self->GetInventoryCounts(), buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; }); }
+SF_EXPORT SF_Snapshot* SF_TESObjectREFR_GetInventoryCounts_2(RE::TESObjectREFR* self, bool (*a0)(std::int32_t, RE::TESBoundObject*), const std::shared_ptr<SF_ManagedCallback>* a0Reference, bool a1) {
+    using Container = std::remove_cvref_t<decltype(self->GetInventoryCounts(std::function<bool (RE::TESBoundObject&)>([a0, callback = *a0Reference](RE::TESBoundObject& p0) { return a0(callback->token, &p0); }), a1))>;
+    struct Retained final : SF_Snapshot {
+        Container container;
+        explicit Retained(Container&& source) : container(std::move(source)) {}
+        std::int32_t Read(void* entries, std::int32_t capacity) const override {
+            auto* buffer = static_cast<SF_Entry_TESBoundObject_int*>(entries);
+            return SF_CopyEntries(container, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first, entry.second }; });
+        }
+    };
+    return new Retained(self->GetInventoryCounts(std::function<bool (RE::TESBoundObject&)>([a0, callback = *a0Reference](RE::TESBoundObject& p0) { return a0(callback->token, &p0); }), a1));
+}
 SF_EXPORT RE::InventoryEntryData* SF_TESObjectREFR_GetInventoryItemAt(RE::TESObjectREFR* self, int a0, bool a1) { return self->GetInventoryItemAt(a0, a1); }
 SF_EXPORT int SF_TESObjectREFR_GetInventoryItemCount(RE::TESObjectREFR* self, bool a0, bool a1) { return self->GetInventoryItemCount(a0, a1); }
 SF_EXPORT void SF_TESObjectREFR_GetLinearVelocity(RE::TESObjectREFR* self, RE::NiPoint3* a0) { self->GetLinearVelocity(*a0); }

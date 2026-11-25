@@ -12,6 +12,24 @@ public static class BSScaleformManagerBindings
         public BSScaleformImageLoader? ImageLoader => BSScaleformImageLoader.OrNull(NativeBindings.SF_BSScaleformManager_ImageLoader_Get(self.Address));
         public bool IsValidName(string name) => NativeBindings.SF_BSScaleformManager_IsValidName(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)));
         public bool LoadMovie<TIMenu>(TIMenu menu, out GFxMovieView? viewOut, string fileName, GFxMovieView.ScaleModeType mode = GFxMovieView.ScaleModeType.kShowAll, float backGroundAlpha = 0f) where TIMenu : IMenu_ => BindingUtility.WriteBack(NativeBindings.SF_BSScaleformManager_LoadMovie(self.Address, menu.Address, out nint viewOutAddress, fileName ?? throw new System.ArgumentNullException(nameof(fileName)), mode, backGroundAlpha), GFxMovieView.OrNull(viewOutAddress), out viewOut);
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public bool LoadMovieEx<TIMenu>(TIMenu menu, string fileName, GFxMovieView.ScaleModeType mode, float backGroundAlpha, System.Action<GFxMovieDef?> callback) where TIMenu : IMenu_ => NativeCallbacks.Invoke(callback, callbackReference => NativeBindings.SF_BSScaleformManager_LoadMovieEx(self.Address, menu.Address, fileName ?? throw new System.ArgumentNullException(nameof(fileName)), mode, backGroundAlpha, CallbackFunctions.Action_NullableGFxMovieDef, callbackReference));
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public bool LoadMovieEx<TIMenu>(TIMenu menu, string fileName, GFxMovieView.ScaleModeType mode, System.Action<GFxMovieDef?> callback) where TIMenu : IMenu_ => NativeCallbacks.Invoke(callback, callbackReference => NativeBindings.SF_BSScaleformManager_LoadMovieEx_2(self.Address, menu.Address, fileName ?? throw new System.ArgumentNullException(nameof(fileName)), mode, CallbackFunctions.Action_NullableGFxMovieDef, callbackReference));
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public bool LoadMovieEx<TIMenu>(TIMenu menu, string fileName, System.Action<GFxMovieDef?> callback) where TIMenu : IMenu_ => NativeCallbacks.Invoke(callback, callbackReference => NativeBindings.SF_BSScaleformManager_LoadMovieEx_3(self.Address, menu.Address, fileName ?? throw new System.ArgumentNullException(nameof(fileName)), CallbackFunctions.Action_NullableGFxMovieDef, callbackReference));
         public bool LoadMovieImpl<TIMenu>(TIMenu menu, out GFxMovieView? viewOut, string fileName, GFxMovieView.ScaleModeType mode = GFxMovieView.ScaleModeType.kShowAll, float backGroundAlpha = 0f) where TIMenu : IMenu_ => BindingUtility.WriteBack(NativeBindings.SF_BSScaleformManager_LoadMovie_Impl(self.Address, menu.Address, out nint viewOutAddress, fileName ?? throw new System.ArgumentNullException(nameof(fileName)), mode, backGroundAlpha), GFxMovieView.OrNull(viewOutAddress), out viewOut);
         public GFxLoader? Loader { get => GFxLoader.OrNull(NativeBindings.SF_BSScaleformManager_Loader_Get(self.Address)); set => NativeBindings.SF_BSScaleformManager_Loader_Set(self.Address, value?.Address ?? 0); }
         public BSScaleformRenderer? Renderer { get => BSScaleformRenderer.OrNull(NativeBindings.SF_BSScaleformManager_Renderer_Get(self.Address)); set => NativeBindings.SF_BSScaleformManager_Renderer_Set(self.Address, value?.Address ?? 0); }

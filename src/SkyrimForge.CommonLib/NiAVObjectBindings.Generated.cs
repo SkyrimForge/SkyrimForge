@@ -52,6 +52,30 @@ public static class NiAVObjectBindings
         public void SetUserData<TObjectReference>(TObjectReference @ref) where TObjectReference : IObjectReference => NativeBindings.SF_NiAVObject_SetUserData(self.Address, @ref.Address);
         public BSLightingShaderProperty? TempNicast<TBSGeometry>(TBSGeometry geometry) where TBSGeometry : IBSGeometry => BSLightingShaderProperty.OrNull(NativeBindings.SF_NiAVObject_temp_nicast(self.Address, geometry.Address));
         public void TintScenegraph(NiColorA color) => NativeBindings.SF_NiAVObject_TintScenegraph(self.Address, color);
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again, and the game receives the default value of its return type from that invocation and every later one.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public BSVisit.BSVisitControl TraverseScenegraphCollision(System.Func<bhkNiCollisionObject?, BSVisit.BSVisitControl> func) => NativeCallbacks.Invoke(func, funcReference => NativeBindings.SF_NiAVObject_TraverseScenegraphCollision(self.Address, CallbackFunctions.Func_NullableBhkNiCollisionObject_BSVisit_BSVisitControl, funcReference));
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again, and the game receives the default value of its return type from that invocation and every later one.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public BSVisit.BSVisitControl TraverseScenegraphGeometries(System.Func<BSGeometry?, BSVisit.BSVisitControl> func) => NativeCallbacks.Invoke(func, funcReference => NativeBindings.SF_NiAVObject_TraverseScenegraphGeometries(self.Address, CallbackFunctions.Func_NullableBSGeometry_BSVisit_BSVisitControl, funcReference));
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again, and the game receives the default value of its return type from that invocation and every later one.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public BSVisit.BSVisitControl TraverseScenegraphLights(System.Func<NiPointLight?, BSVisit.BSVisitControl> func) => NativeCallbacks.Invoke(func, funcReference => NativeBindings.SF_NiAVObject_TraverseScenegraphLights(self.Address, CallbackFunctions.Func_NullableNiPointLight_BSVisit_BSVisitControl, funcReference));
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again, and the game receives the default value of its return type from that invocation and every later one.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public BSVisit.BSVisitControl TraverseScenegraphObjects(System.Func<NiAVObject?, BSVisit.BSVisitControl> func) => NativeCallbacks.Invoke(func, funcReference => NativeBindings.SF_NiAVObject_TraverseScenegraphObjects(self.Address, CallbackFunctions.Func_NullableNiAVObject_BSVisit_BSVisitControl, funcReference));
         public void Update(NiUpdateData data) => NativeBindings.SF_NiAVObject_Update(self.Address, data.Address);
         public void UpdateBodyTint(NiColor color) => NativeBindings.SF_NiAVObject_UpdateBodyTint(self.Address, color);
         public void UpdateControllers(NiUpdateData data) => NativeBindings.SF_NiAVObject_UpdateControllers(self.Address, data.Address);

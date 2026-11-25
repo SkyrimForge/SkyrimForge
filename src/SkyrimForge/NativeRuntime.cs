@@ -20,4 +20,13 @@ internal static partial class NativeRuntime
 
     [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Hook_FindVirtualFunction(string typeName, string functionName, out uint table, out uint index);
+
+    [LibraryImport(Library)]
+    internal static partial void SF_Callbacks_SetRelease(nint release);
+
+    [LibraryImport(Library)]
+    internal static partial nint SF_Callbacks_Create(int token);
+
+    [LibraryImport(Library)]
+    internal static partial void SF_Callbacks_Release(nint callback);
 }

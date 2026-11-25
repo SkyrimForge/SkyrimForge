@@ -4047,6 +4047,17 @@ namespace SkyrimForge.Game.BSSmallBlockAllocatorUtil
 
 }
 
+namespace SkyrimForge.Game.BSVisit
+{
+    /// <summary>Mirrors RE::BSVisit::BSVisitControl.</summary>
+    public enum BSVisitControl : int
+    {
+        kContinue = 0,
+        kStop = 1
+    }
+
+}
+
 namespace SkyrimForge.Game.ColorUtil
 {
     /// <summary>Mirrors RE::ColorUtil::BLEND_MODE.</summary>

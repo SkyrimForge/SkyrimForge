@@ -22,6 +22,18 @@ internal static class Sequences
         return [.. buffer.Take(total).Select(selector)];
     }
 
+    internal static IReadOnlyList<TResult> ReadSnapshot<TResult>(nint snapshot, Func<nint, IReadOnlyList<TResult>> read, Action<nint> release)
+    {
+        try
+        {
+            return read(snapshot);
+        }
+        finally
+        {
+            release(snapshot);
+        }
+    }
+
     // Nullable, so a generated selector's null branch converts without naming the type.
     internal static KeyValuePair<TKey, TValue>? Pair<TKey, TValue>(TKey key, TValue value) => new(key, value);
 

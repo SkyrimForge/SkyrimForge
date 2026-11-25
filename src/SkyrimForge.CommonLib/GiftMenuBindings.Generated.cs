@@ -22,6 +22,18 @@ public static class GiftMenuBindings
         public static uint GetReceiverRefHandle() => NativeBindings.SF_GiftMenu_GetReceiverRefHandle();
         public static bool GetShowStolenItems() => NativeBindings.SF_GiftMenu_GetShowStolenItems();
         public static void OpenMenuAsGifter<TActor>(TActor receiver) where TActor : IActor => NativeBindings.SF_GiftMenu_OpenMenuAsGifter(receiver.Address);
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public static void OpenMenuAsGifter<TActor>(TActor receiver, System.Action<int> callbackFn, FormList? filterList, bool showStolenItems) where TActor : IActor => NativeCallbacks.Invoke(callbackFn, callbackFnReference => NativeBindings.SF_GiftMenu_OpenMenuAsGifter_2(receiver.Address, CallbackFunctions.Action_Int, callbackFnReference, filterList?.Address ?? 0, showStolenItems));
         public static void OpenMenuAsReceiver<TActor>(TActor gifter) where TActor : IActor => NativeBindings.SF_GiftMenu_OpenMenuAsReceiver(gifter.Address);
+        /// <remarks>
+        /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
+        /// After the delegate throws, it is not invoked again.
+        /// An exception the delegate throws while this member runs is rethrown from this member. One it throws after this member returns is written to SkyrimForge.log.
+        /// </remarks>
+        public static void OpenMenuAsReceiver<TActor>(TActor gifter, System.Action<int> callbackFn, FormList? filterList, bool showStolenItems) where TActor : IActor => NativeCallbacks.Invoke(callbackFn, callbackFnReference => NativeBindings.SF_GiftMenu_OpenMenuAsReceiver_2(gifter.Address, CallbackFunctions.Action_Int, callbackFnReference, filterList?.Address ?? 0, showStolenItems));
     }
 }

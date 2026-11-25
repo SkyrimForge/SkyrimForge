@@ -35,9 +35,22 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     private readonly ConcurrentDictionary<FormId<Actor>, OwnedResponses> greetings = new();
 
+    // The responses written into a dialogue item built outside a conversation, by speaker and topic info, until the game raises kTopicBegin for that info.
+    private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), WrittenResponse[]> pendingLines = new();
+
     internal void Install()
     {
-        events.OnNewGameOrSaveLoading.Subscribe(_ => ClearGreeters());
+        events.OnNewGameOrSaveLoading.Subscribe(_ => ClearSessionState());
+        // A topic event arrives on a worker thread, which BeginLine's callees allow. UnvoicedLipSync.Begin moves to the game's thread, and SubtitleSwitch.BeginLine takes a lock.
+        // Both end the line on the matching kTopicEnd event.
+        events.OnTopicInfo.Subscribe(args =>
+        {
+            if (args.Type == TESTopicInfoEvent.TopicInfoEventType.kTopicBegin && (FormId<TopicInfo>?)args.TopicInfoFormID is { } infoId && args.SpeakerReference?.AsActor() is { } speaker
+                && pendingLines.TryRemove((speaker.FormId, infoId), out WrittenResponse[]? writtenResponses))
+            {
+                BeginLine(speaker.FormId, infoId, writtenResponses, false);
+            }
+        });
         unvoicedLipSync.Install();
         try
         {
@@ -108,12 +121,13 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
     }
 
-    private void ClearGreeters()
+    private void ClearSessionState()
     {
         goodbyes.Clear();
         silencedGreeters.Clear();
         silencedRemarkers.Clear();
         greetings.Clear();
+        pendingLines.Clear();
     }
 
     private static WrittenResponse[] ToWrittenResponses(IReadOnlyList<ReplyResponse> responses) => [.. responses.SelectMany(ToWrittenResponses)];
@@ -245,9 +259,24 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             dialogueResponse.SpeakerIdle = writtenResponse.SpeakerIdle;
             dialogueResponse.ListenIdle = writtenResponse.ListenerIdle;
         }
+        if (inConversation)
+        {
+            // An entry left by an item built for this line outside a conversation and never spoken would begin the line a second time on its kTopicBegin event.
+            pendingLines.TryRemove((speaker.FormId, info.FormId), out _);
+            BeginLine(speaker.FormId, info.FormId, writtenResponses, true);
+        }
+        // A dialogue item built outside a conversation may never be spoken, so its line begins on the game's kTopicBegin event for that info.
+        else if (writtenResponses.Any(writtenResponse => writtenResponse.Unvoiced))
+        {
+            pendingLines[(speaker.FormId, info.FormId)] = writtenResponses;
+        }
+    }
+
+    private void BeginLine(FormId<Actor> speakerId, FormId<TopicInfo> infoId, WrittenResponse[] writtenResponses, bool inConversation)
+    {
         if (writtenResponses.Length > 0 && writtenResponses.All(writtenResponse => writtenResponse.Unvoiced))
         {
-            unvoicedLipSync.Begin(speaker.FormId, info.FormId, inConversation);
+            unvoicedLipSync.Begin(speakerId, infoId, inConversation);
         }
         if (writtenResponses.Any(writtenResponse => writtenResponse.Unvoiced))
         {
@@ -257,7 +286,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             }
             else
             {
-                subtitleSwitch.BeginLine(info.FormId);
+                subtitleSwitch.BeginLine(infoId);
             }
         }
     }

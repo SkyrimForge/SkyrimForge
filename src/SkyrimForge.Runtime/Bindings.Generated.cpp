@@ -20716,7 +20716,8 @@ SF_EXPORT RE::QUEST_DATA* SF_TESQuest_Data_Get(RE::TESQuest* self) { return &sel
 SF_EXPORT bool SF_TESQuest_EnsureQuestStarted(RE::TESQuest* self, bool* a0, bool a1) { return self->EnsureQuestStarted(*a0, a1); }
 SF_EXPORT RE::QuestEvent SF_TESQuest_EventID_Get(RE::TESQuest* self) { return self->eventID; }
 SF_EXPORT void SF_TESQuest_EventID_Set(RE::TESQuest* self, RE::QuestEvent value) { self->eventID = value; }
-SF_EXPORT std::int32_t SF_TESQuest_ExecutedStages(RE::TESQuest* self, const RE::TESQuestStage** buffer, std::int32_t capacity) { return SF_CopyEntries(self->executedStages, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
+SF_EXPORT std::int32_t SF_TESQuest_ExecutedStages(RE::TESQuest* self, RE::TESQuestStage ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->executedStages, buffer, capacity); }
+SF_EXPORT void SF_TESQuest_ExecutedStages_PushBack(RE::TESQuest* self, RE::TESQuestStage * value) { auto& list = self->executedStages; if (list.empty()) { list.push_front(value); return; } auto last = list.begin(); for (auto next = std::next(last); next != list.end(); ++next) { last = next; } list.insert_after(last, value); }
 SF_EXPORT void SF_TESQuest_ForceRefIntoAlias(RE::TESQuest* self, unsigned int a0, RE::TESObjectREFR* a1) { self->ForceRefIntoAlias(a0, a1); }
 SF_EXPORT const char* SF_TESQuest_FormEditorID_Get(RE::TESQuest* self) { return self->formEditorID.c_str(); }
 SF_EXPORT RE::TESObjectREFR* SF_TESQuest_GetAliasedRef(RE::TESQuest* self, unsigned int a0) { return [](const auto& handle) { return handle.get().get(); }(self->GetAliasedRef(a0)); }
@@ -20769,7 +20770,6 @@ SF_EXPORT void SF_TESQuest_Stop(RE::TESQuest* self) { self->Stop(); }
 SF_EXPORT RE::TESCondition* SF_TESQuest_StoryManagerConditions_Get(RE::TESQuest* self) { return &self->storyManagerConditions; }
 SF_EXPORT std::int32_t SF_TESQuest_TextGlobals(RE::TESQuest* self, RE::TESGlobal ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->textGlobals, buffer, capacity); }
 SF_EXPORT bool SF_TESQuest_UpdateCurrentInstanceGlobal(RE::TESQuest* self, RE::TESGlobal* a0) { return self->UpdateCurrentInstanceGlobal(a0); }
-SF_EXPORT std::int32_t SF_TESQuest_WaitingStages(RE::TESQuest* self, RE::TESQuestStage ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->waitingStages, buffer, capacity); }
 SF_EXPORT RE::QUEST_STAGE_DATA* SF_TESQuestStage_Data_Get(RE::TESQuestStage* self) { return &self->data; }
 SF_EXPORT void SF_TESQuestStage_Delete(RE::TESQuestStage* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT RE::TESQuestStage* SF_TESQuestStage_New() { return SF_NewOnGameHeap<RE::TESQuestStage>(); }

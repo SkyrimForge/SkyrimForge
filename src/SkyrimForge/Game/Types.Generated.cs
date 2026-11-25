@@ -52259,6 +52259,7 @@ public readonly partial record struct QUEST_STAGE_DATA : IAddressable
     public enum Flag : int
     {
         kNone = 0,
+        kDone = 1,
         kStartUpStage = 2,
         kShutDownStage = 4,
         kKeepInstanceDataFromHereOn = 8

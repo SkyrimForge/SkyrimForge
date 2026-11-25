@@ -34,6 +34,16 @@ public static class QuestExtensions
         public bool AddPlayerTopic(Topic topic) =>
             NativeSupplements.SF_Repair_TESQuest_BranchedDialogue_Emplace(quest.Address, (int)DIALOGUE_TYPES.DIALOGUE_TYPE.kPlayerDialogue, FindBranch(quest, topic).Address, topic.Address);
 
+        /// <summary>Returns whether the quest's stage <paramref name="stage"/> is done, as Papyrus's IsStageDone does.</summary>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="stage"/> is outside 0 to 65535.</exception>
+        /// <remarks>Returns <c>false</c> if the quest has no such stage. Call on the game's thread.</remarks>
+        public bool IsStageDone(int stage)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(stage);
+            ArgumentOutOfRangeException.ThrowIfGreaterThan(stage, ushort.MaxValue);
+            return quest.ExecutedStages.Get().FirstOrNull(candidate => candidate.Data.Index == stage)?.Data.Flags.HasFlag(QUEST_STAGE_DATA.Flag.kDone) == true;
+        }
+
         internal void StopIfEnabledAndNotStopping()
         {
             if (quest.IsEnabled() && !quest.IsStopping())

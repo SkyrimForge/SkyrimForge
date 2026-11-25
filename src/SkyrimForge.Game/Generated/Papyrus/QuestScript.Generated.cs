@@ -74,6 +74,7 @@ public static class QuestScript
         public Task<bool> IsRunning() => Dispatcher.CallAsync<bool>(self.Receiver, "IsRunning");
 
         /// <summary>Obtains whether the specified stage is done or not</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer Quest.IsStageDone(int).", DiagnosticId = "SF0004")]
         public Task<bool> IsStageDone(int aiStage) => Dispatcher.CallAsync<bool>(self.Receiver, "IsStageDone", new PapyrusArguments().Add(aiStage));
 
         /// <summary>Checks to see if the quest is enabled but not running yet</summary>

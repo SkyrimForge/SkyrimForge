@@ -1,0 +1,11 @@
+diff --git a/include/RE/T/TESQuest.h b/include/RE/T/TESQuest.h
+--- a/include/RE/T/TESQuest.h
++++ b/include/RE/T/TESQuest.h
+@@ -116,6 +116,7 @@ namespace RE
+ 		enum class Flag
+ 		{
+ 			kNone = 0,
++			kDone = 1 << 0,  // read by Papyrus Quest.IsStageDone
+ 			kStartUpStage = 1 << 1,
+ 			kShutDownStage = 1 << 2,
+ 			kKeepInstanceDataFromHereOn = 1 << 3

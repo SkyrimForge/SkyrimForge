@@ -61363,6 +61363,9 @@ internal static partial class NativeBindings
     internal static partial int SF_TESQuest_ExecutedStages(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
+    internal static partial void SF_TESQuest_ExecutedStages_PushBack(nint self, nint value);
+
+    [LibraryImport(library)]
     internal static partial void SF_TESQuest_ForceRefIntoAlias(nint self, uint aliasID, nint @ref);
 
     [LibraryImport(library)]
@@ -61494,9 +61497,6 @@ internal static partial class NativeBindings
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_TESQuest_UpdateCurrentInstanceGlobal(nint self, nint global);
-
-    [LibraryImport(library)]
-    internal static partial int SF_TESQuest_WaitingStages(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_TESRaceForm_Race_Get(nint self);

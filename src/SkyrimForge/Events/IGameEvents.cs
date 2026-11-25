@@ -17,6 +17,7 @@ public partial interface IGameEvents
 {
     /// <summary>Raised once per frame, from the game's startup onward.</summary>
     /// <remarks>
+    /// Raised after the game's per-frame update returns.
     /// The game is not fully initialized on early frames, and the save's player is in the world only once the player's 3D has loaded.
     /// <c>ObjectReference.Is3DLoaded</c> tests that, and <c>ObjectReference.WaitFor3DLoadAsync</c> waits for it.
     /// </remarks>

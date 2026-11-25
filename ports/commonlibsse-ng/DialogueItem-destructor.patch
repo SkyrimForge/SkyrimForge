@@ -1,0 +1,28 @@
+diff --git a/include/RE/D/DialogueItem.h b/include/RE/D/DialogueItem.h
+index 0ad0037..ed25fb2 100644
+--- a/include/RE/D/DialogueItem.h
++++ b/include/RE/D/DialogueItem.h
+@@ -45,7 +45,8 @@ namespace RE
+ 			Ctor(a_quest, a_topic, a_topicInfo, a_speaker);
+ 		}
+ 
+-		~DialogueItem() = default;
++		// The game's destructor frees each response in the list, and leaves the list empty.
++		~DialogueItem() { Dtor(); }
+ 
+ 		TES_HEAP_REDEFINE_NEW();
+ 
+@@ -66,6 +67,13 @@ namespace RE
+ 			static REL::Relocation<func_t> func{ RELOCATION_ID(34413, 35220) };
+ 			return func(this, a_quest, a_topic, a_topicInfo, a_speaker);
+ 		}
++
++		void Dtor()
++		{
++			using func_t = decltype(&DialogueItem::Dtor);
++			static REL::Relocation<func_t> func{ REL::VariantID(34414, 35221, 0x573180) };
++			func(this);
++		}
+ 	};
+ 	static_assert(sizeof(DialogueItem) == 0x48);
+ }

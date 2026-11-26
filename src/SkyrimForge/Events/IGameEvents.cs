@@ -9,7 +9,7 @@ namespace SkyrimForge.Events;
 /// The game's thread raises <see cref="OnFrame"/>, the events from <see cref="OnPostLoad"/> to <see cref="OnSaveDeleted"/> other than <see cref="OnDataLoaded"/>,
 /// mouse events mostly, and most events of menus, the crosshair, sleeping, waiting, crafting, and loading cells.
 /// Most other events arrive on worker threads, or on a cell-loading thread. Handlers on different worker threads run at the same time.
-/// In a handler on any of those threads,
+/// In a handler on any of those threads, other than a handler of <see cref="OnDataLoaded"/>,
 /// await <see cref="TimekeeperExtensions.WaitForGameThreadAsync"/> before changing the game or calling a member documented as called on the game's thread,
 /// or queue that work through <see cref="ITaskQueue"/>.
 /// </remarks>
@@ -38,6 +38,8 @@ public partial interface IGameEvents
     /// A form can first be looked up by editor ID here, and the arrays <c>TESDataHandler</c> exposes are populated only by now.
     /// Raised once per process. A handler subscribed in <see cref="IPlugin.Start"/> receives it.
     /// Menu, input, and SKSE events can arrive before this. The game's events about forms and references, <see cref="OnInitScript"/> among them, arrive only after it.
+    /// Raised on a thread other than the game's thread while the game's thread waits for the load to finish,
+    /// so a handler may change the game and call members documented as called on the game's thread without waiting for it.
     /// </remarks>
     IGameEvent<DataLoadedEventArgs> OnDataLoaded { get; }
 

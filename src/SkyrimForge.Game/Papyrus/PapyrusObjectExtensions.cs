@@ -9,7 +9,7 @@ public static class PapyrusObjectExtensions
     {
         /// <summary>This object with its Papyrus functions callable on it: <c>await actor.Papyrus.GetLevel()</c>.</summary>
         /// <remarks>
-        /// A call runs in the Papyrus VM a frame or two later, and its task completes on the game's thread.
+        /// A call runs in the Papyrus VM a frame or two later, and its task completes in work queued on <see cref="ITaskQueue"/>.
         /// A view's own declaration of the same function returns on the calling thread.
         /// </remarks>
         public PapyrusScript<T> Papyrus => new(self);

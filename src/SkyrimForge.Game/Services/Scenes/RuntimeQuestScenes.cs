@@ -240,7 +240,7 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
             {
                 continue;
             }
-            // A package record absent from the load order throws, and the other scenes still resume.
+            // GetRecord throws InvalidOperationException for a package record absent from the load order, and the other scenes still resume.
             try
             {
                 if (phase < scene.Phases.Count && GetRecord(scene, phase) is { } phaseRecord)
@@ -433,7 +433,7 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
         onEnd.Raise(new QuestSceneEndEventArgs(scene, reason, actorInCombat));
         if (reason == QuestSceneEndReason.Completed && scene.Repeats)
         {
-            // Start throws for a package record absent from the load order, and the frame event drops a handler that throws.
+            // Start throws InvalidOperationException for a package record absent from the load order, and the frame event drops a handler that throws.
             try
             {
                 Start(scene, 0, forced: false);

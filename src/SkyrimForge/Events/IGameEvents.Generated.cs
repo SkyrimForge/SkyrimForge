@@ -202,6 +202,13 @@ public partial interface IGameEvents
     IGameEvent<QuestInitEventArgs> OnQuestInit { get; }
 
     /// <summary>Raised on the game's TESQuestStageEvent.</summary>
+    /// <remarks>
+    /// Raised for each of the stage's items (<see cref="SkyrimForge.Game.TESQuestStageItem"/>, a log entry in the Creation Kit) whose conditions are true,
+    /// so one stage can raise it more than once, and a stage with no items does not raise it. <see cref="QuestStageEventArgs.ItemIndex"/> is the item's index.
+    /// Setting a stage whose <see cref="SkyrimForge.Game.QUEST_STAGE_DATA.Flag.kDone"/> flag is set raises nothing,
+    /// unless the quest's flags include <see cref="SkyrimForge.Game.QuestFlag.kAllowRepeatStages"/>.
+    /// The console command CompleteAllQuestStages raises it for every item without testing conditions.
+    /// </remarks>
     IGameEvent<QuestStageEventArgs> OnQuestStage { get; }
 
     /// <summary>Raised on the game's TESQuestStageItemDoneEvent.</summary>

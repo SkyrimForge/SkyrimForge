@@ -2116,30 +2116,6 @@ public static class TESBoundObjectCasts
 }
 
 /// <summary>
-/// The casts declared on every view implementing ITESFullName, each certain for those views.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class TESFullNameCasts
-{
-    extension<T>(T self) where T : ITESFullName
-    {
-        public TESFullName AsTESFullName() => TESFullName.FromAddress(self.Address);
-    }
-}
-
-/// <summary>
-/// The casts declared on every view implementing ITESModel, each certain for those views.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class TESModelCasts
-{
-    extension<T>(T self) where T : ITESModel
-    {
-        public TESModel AsTESModel() => TESModel.FromAddress(self.Address);
-    }
-}
-
-/// <summary>
 /// The casts declared on every view implementing ITESObject, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -2216,17 +2192,5 @@ public static class PackageCasts
     extension<T>(T self) where T : IPackage
     {
         public Package AsPackage() => Package.FromAddress(self.Address);
-    }
-}
-
-/// <summary>
-/// The casts declared on every view implementing ITESTexture, each certain for those views.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class TESTextureCasts
-{
-    extension<T>(T self) where T : ITESTexture
-    {
-        public TESTexture AsTESTexture() => TESTexture.FromAddress(self.Address);
     }
 }

@@ -26076,9 +26076,46 @@ SF_EXPORT RE::PlayerCharacter* SF_ActorValueOwnerCast_PlayerCharacter(RE::ActorV
 SF_EXPORT RE::TESActorBase* SF_ActorValueOwnerCast_TESActorBase(RE::ActorValueOwner* self) { return skyrim_cast<RE::TESActorBase*>(self); }
 SF_EXPORT RE::TESNPC* SF_ActorValueOwnerCast_TESNPC(RE::ActorValueOwner* self) { return skyrim_cast<RE::TESNPC*>(self); }
 
+// Casts from RE::BGSAttackDataForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESActorBase* SF_BGSAttackDataFormCast_TESActorBase(RE::BGSAttackDataForm* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESNPC* SF_BGSAttackDataFormCast_TESNPC(RE::BGSAttackDataForm* self) { return skyrim_cast<RE::TESNPC*>(self); }
+SF_EXPORT RE::TESRace* SF_BGSAttackDataFormCast_TESRace(RE::BGSAttackDataForm* self) { return skyrim_cast<RE::TESRace*>(self); }
+
 // Casts from RE::BGSBaseAlias. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::BGSLocAlias* SF_BGSBaseAliasCast_BGSLocAlias(RE::BGSBaseAlias* self) { return skyrim_cast<RE::BGSLocAlias*>(self); }
 SF_EXPORT RE::BGSRefAlias* SF_BGSBaseAliasCast_BGSRefAlias(RE::BGSBaseAlias* self) { return skyrim_cast<RE::BGSRefAlias*>(self); }
+
+// Casts from RE::BGSBipedObjectForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESObjectARMA* SF_BGSBipedObjectFormCast_TESObjectARMA(RE::BGSBipedObjectForm* self) { return skyrim_cast<RE::TESObjectARMA*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_BGSBipedObjectFormCast_TESObjectARMO(RE::BGSBipedObjectForm* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESRace* SF_BGSBipedObjectFormCast_TESRace(RE::BGSBipedObjectForm* self) { return skyrim_cast<RE::TESRace*>(self); }
+
+// Casts from RE::BGSBlockBashData. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESObjectARMO* SF_BGSBlockBashDataCast_TESObjectARMO(RE::BGSBlockBashData* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_BGSBlockBashDataCast_TESObjectWEAP(RE::BGSBlockBashData* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+
+// Casts from RE::BGSDestructibleObjectForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::AlchemyItem* SF_BGSDestructibleObjectFormCast_AlchemyItem(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_BGSDestructibleObjectFormCast_BGSApparatus(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::BGSMovableStatic* SF_BGSDestructibleObjectFormCast_BGSMovableStatic(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::BGSMovableStatic*>(self); }
+SF_EXPORT RE::BGSProjectile* SF_BGSDestructibleObjectFormCast_BGSProjectile(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::BGSProjectile*>(self); }
+SF_EXPORT RE::BGSTalkingActivator* SF_BGSDestructibleObjectFormCast_BGSTalkingActivator(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::BGSTalkingActivator*>(self); }
+SF_EXPORT RE::IngredientItem* SF_BGSDestructibleObjectFormCast_IngredientItem(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::ScrollItem* SF_BGSDestructibleObjectFormCast_ScrollItem(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::TESActorBase* SF_BGSDestructibleObjectFormCast_TESActorBase(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESFlora* SF_BGSDestructibleObjectFormCast_TESFlora(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESFlora*>(self); }
+SF_EXPORT RE::TESFurniture* SF_BGSDestructibleObjectFormCast_TESFurniture(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESFurniture*>(self); }
+SF_EXPORT RE::TESKey* SF_BGSDestructibleObjectFormCast_TESKey(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESNPC* SF_BGSDestructibleObjectFormCast_TESNPC(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESNPC*>(self); }
+SF_EXPORT RE::TESObjectACTI* SF_BGSDestructibleObjectFormCast_TESObjectACTI(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESObjectACTI*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_BGSDestructibleObjectFormCast_TESObjectARMO(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_BGSDestructibleObjectFormCast_TESObjectBOOK(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectCONT* SF_BGSDestructibleObjectFormCast_TESObjectCONT(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESObjectCONT*>(self); }
+SF_EXPORT RE::TESObjectDOOR* SF_BGSDestructibleObjectFormCast_TESObjectDOOR(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESObjectDOOR*>(self); }
+SF_EXPORT RE::TESObjectLIGH* SF_BGSDestructibleObjectFormCast_TESObjectLIGH(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESObjectLIGH*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_BGSDestructibleObjectFormCast_TESObjectMISC(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_BGSDestructibleObjectFormCast_TESObjectWEAP(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_BGSDestructibleObjectFormCast_TESSoulGem(RE::BGSDestructibleObjectForm* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
 
 // Casts from RE::BGSEntryPointFunctionData. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::BGSEntryPointFunctionDataActivateChoice* SF_BGSEntryPointFunctionDataCast_BGSEntryPointFunctionDataActivateChoice(RE::BGSEntryPointFunctionData* self) { return skyrim_cast<RE::BGSEntryPointFunctionDataActivateChoice*>(self); }
@@ -26086,8 +26123,62 @@ SF_EXPORT RE::BGSEntryPointFunctionDataOneValue* SF_BGSEntryPointFunctionDataCas
 SF_EXPORT RE::BGSEntryPointFunctionDataSpellItem* SF_BGSEntryPointFunctionDataCast_BGSEntryPointFunctionDataSpellItem(RE::BGSEntryPointFunctionData* self) { return skyrim_cast<RE::BGSEntryPointFunctionDataSpellItem*>(self); }
 SF_EXPORT RE::BGSEntryPointFunctionDataText* SF_BGSEntryPointFunctionDataCast_BGSEntryPointFunctionDataText(RE::BGSEntryPointFunctionData* self) { return skyrim_cast<RE::BGSEntryPointFunctionDataText*>(self); }
 
+// Casts from RE::BGSEquipType. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::AlchemyItem* SF_BGSEquipTypeCast_AlchemyItem(RE::BGSEquipType* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::IngredientItem* SF_BGSEquipTypeCast_IngredientItem(RE::BGSEquipType* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::ScrollItem* SF_BGSEquipTypeCast_ScrollItem(RE::BGSEquipType* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::SpellItem* SF_BGSEquipTypeCast_SpellItem(RE::BGSEquipType* self) { return skyrim_cast<RE::SpellItem*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_BGSEquipTypeCast_TESObjectARMO(RE::BGSEquipType* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectLIGH* SF_BGSEquipTypeCast_TESObjectLIGH(RE::BGSEquipType* self) { return skyrim_cast<RE::TESObjectLIGH*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_BGSEquipTypeCast_TESObjectWEAP(RE::BGSEquipType* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESShout* SF_BGSEquipTypeCast_TESShout(RE::BGSEquipType* self) { return skyrim_cast<RE::TESShout*>(self); }
+
+// Casts from RE::BGSIdleCollection. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSIdleMarker* SF_BGSIdleCollectionCast_BGSIdleMarker(RE::BGSIdleCollection* self) { return skyrim_cast<RE::BGSIdleMarker*>(self); }
+
+// Casts from RE::BGSKeywordForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::AlchemyItem* SF_BGSKeywordFormCast_AlchemyItem(RE::BGSKeywordForm* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_BGSKeywordFormCast_BGSApparatus(RE::BGSKeywordForm* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::BGSLocation* SF_BGSKeywordFormCast_BGSLocation(RE::BGSKeywordForm* self) { return skyrim_cast<RE::BGSLocation*>(self); }
+SF_EXPORT RE::BGSTalkingActivator* SF_BGSKeywordFormCast_BGSTalkingActivator(RE::BGSKeywordForm* self) { return skyrim_cast<RE::BGSTalkingActivator*>(self); }
+SF_EXPORT RE::EffectSetting* SF_BGSKeywordFormCast_EffectSetting(RE::BGSKeywordForm* self) { return skyrim_cast<RE::EffectSetting*>(self); }
+SF_EXPORT RE::EnchantmentItem* SF_BGSKeywordFormCast_EnchantmentItem(RE::BGSKeywordForm* self) { return skyrim_cast<RE::EnchantmentItem*>(self); }
+SF_EXPORT RE::IngredientItem* SF_BGSKeywordFormCast_IngredientItem(RE::BGSKeywordForm* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::MagicItem* SF_BGSKeywordFormCast_MagicItem(RE::BGSKeywordForm* self) { return skyrim_cast<RE::MagicItem*>(self); }
+SF_EXPORT RE::ScrollItem* SF_BGSKeywordFormCast_ScrollItem(RE::BGSKeywordForm* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::SpellItem* SF_BGSKeywordFormCast_SpellItem(RE::BGSKeywordForm* self) { return skyrim_cast<RE::SpellItem*>(self); }
+SF_EXPORT RE::TESActorBase* SF_BGSKeywordFormCast_TESActorBase(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESFlora* SF_BGSKeywordFormCast_TESFlora(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESFlora*>(self); }
+SF_EXPORT RE::TESFurniture* SF_BGSKeywordFormCast_TESFurniture(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESFurniture*>(self); }
+SF_EXPORT RE::TESKey* SF_BGSKeywordFormCast_TESKey(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESNPC* SF_BGSKeywordFormCast_TESNPC(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESNPC*>(self); }
+SF_EXPORT RE::TESObjectACTI* SF_BGSKeywordFormCast_TESObjectACTI(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESObjectACTI*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_BGSKeywordFormCast_TESObjectARMO(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_BGSKeywordFormCast_TESObjectBOOK(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_BGSKeywordFormCast_TESObjectMISC(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_BGSKeywordFormCast_TESObjectWEAP(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESRace* SF_BGSKeywordFormCast_TESRace(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESRace*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_BGSKeywordFormCast_TESSoulGem(RE::BGSKeywordForm* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
+
 // Casts from RE::BGSLoadGameBuffer. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::BGSLoadFormBuffer* SF_BGSLoadGameBufferCast_BGSLoadFormBuffer(RE::BGSLoadGameBuffer* self) { return skyrim_cast<RE::BGSLoadFormBuffer*>(self); }
+
+// Casts from RE::BGSMenuDisplayObject. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::EffectSetting* SF_BGSMenuDisplayObjectCast_EffectSetting(RE::BGSMenuDisplayObject* self) { return skyrim_cast<RE::EffectSetting*>(self); }
+SF_EXPORT RE::ScrollItem* SF_BGSMenuDisplayObjectCast_ScrollItem(RE::BGSMenuDisplayObject* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::SpellItem* SF_BGSMenuDisplayObjectCast_SpellItem(RE::BGSMenuDisplayObject* self) { return skyrim_cast<RE::SpellItem*>(self); }
+SF_EXPORT RE::TESShout* SF_BGSMenuDisplayObjectCast_TESShout(RE::BGSMenuDisplayObject* self) { return skyrim_cast<RE::TESShout*>(self); }
+
+// Casts from RE::BGSMessageIcon. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::AlchemyItem* SF_BGSMessageIconCast_AlchemyItem(RE::BGSMessageIcon* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_BGSMessageIconCast_BGSApparatus(RE::BGSMessageIcon* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::TESAmmo* SF_BGSMessageIconCast_TESAmmo(RE::BGSMessageIcon* self) { return skyrim_cast<RE::TESAmmo*>(self); }
+SF_EXPORT RE::TESKey* SF_BGSMessageIconCast_TESKey(RE::BGSMessageIcon* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_BGSMessageIconCast_TESObjectBOOK(RE::BGSMessageIcon* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectLIGH* SF_BGSMessageIconCast_TESObjectLIGH(RE::BGSMessageIcon* self) { return skyrim_cast<RE::TESObjectLIGH*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_BGSMessageIconCast_TESObjectMISC(RE::BGSMessageIcon* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_BGSMessageIconCast_TESObjectWEAP(RE::BGSMessageIcon* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_BGSMessageIconCast_TESSoulGem(RE::BGSMessageIcon* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
 
 // Casts from RE::BGSOpenCloseForm. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::BGSTalkingActivator* SF_BGSOpenCloseFormCast_BGSTalkingActivator(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::BGSTalkingActivator*>(self); }
@@ -26097,12 +26188,46 @@ SF_EXPORT RE::TESObjectACTI* SF_BGSOpenCloseFormCast_TESObjectACTI(RE::BGSOpenCl
 SF_EXPORT RE::TESObjectCONT* SF_BGSOpenCloseFormCast_TESObjectCONT(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::TESObjectCONT*>(self); }
 SF_EXPORT RE::TESObjectDOOR* SF_BGSOpenCloseFormCast_TESObjectDOOR(RE::BGSOpenCloseForm* self) { return skyrim_cast<RE::TESObjectDOOR*>(self); }
 
+// Casts from RE::BGSOverridePackCollection. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESNPC* SF_BGSOverridePackCollectionCast_TESNPC(RE::BGSOverridePackCollection* self) { return skyrim_cast<RE::TESNPC*>(self); }
+
 // Casts from RE::BGSPerkEntry. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::BGSAbilityPerkEntry* SF_BGSPerkEntryCast_BGSAbilityPerkEntry(RE::BGSPerkEntry* self) { return skyrim_cast<RE::BGSAbilityPerkEntry*>(self); }
 SF_EXPORT RE::BGSEntryPointPerkEntry* SF_BGSPerkEntryCast_BGSEntryPointPerkEntry(RE::BGSPerkEntry* self) { return skyrim_cast<RE::BGSEntryPointPerkEntry*>(self); }
 
+// Casts from RE::BGSPerkRankArray. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESActorBase* SF_BGSPerkRankArrayCast_TESActorBase(RE::BGSPerkRankArray* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESNPC* SF_BGSPerkRankArrayCast_TESNPC(RE::BGSPerkRankArray* self) { return skyrim_cast<RE::TESNPC*>(self); }
+
+// Casts from RE::BGSPickupPutdownSounds. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::AlchemyItem* SF_BGSPickupPutdownSoundsCast_AlchemyItem(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_BGSPickupPutdownSoundsCast_BGSApparatus(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::BGSNote* SF_BGSPickupPutdownSoundsCast_BGSNote(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::BGSNote*>(self); }
+SF_EXPORT RE::IngredientItem* SF_BGSPickupPutdownSoundsCast_IngredientItem(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::ScrollItem* SF_BGSPickupPutdownSoundsCast_ScrollItem(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::TESKey* SF_BGSPickupPutdownSoundsCast_TESKey(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_BGSPickupPutdownSoundsCast_TESObjectARMO(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_BGSPickupPutdownSoundsCast_TESObjectBOOK(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_BGSPickupPutdownSoundsCast_TESObjectMISC(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_BGSPickupPutdownSoundsCast_TESObjectWEAP(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_BGSPickupPutdownSoundsCast_TESSoulGem(RE::BGSPickupPutdownSounds* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
+
+// Casts from RE::BGSPreloadable. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSBodyPartData* SF_BGSPreloadableCast_BGSBodyPartData(RE::BGSPreloadable* self) { return skyrim_cast<RE::BGSBodyPartData*>(self); }
+SF_EXPORT RE::BGSDebris* SF_BGSPreloadableCast_BGSDebris(RE::BGSPreloadable* self) { return skyrim_cast<RE::BGSDebris*>(self); }
+SF_EXPORT RE::BGSExplosion* SF_BGSPreloadableCast_BGSExplosion(RE::BGSPreloadable* self) { return skyrim_cast<RE::BGSExplosion*>(self); }
+SF_EXPORT RE::BGSHazard* SF_BGSPreloadableCast_BGSHazard(RE::BGSPreloadable* self) { return skyrim_cast<RE::BGSHazard*>(self); }
+SF_EXPORT RE::BGSImpactDataSet* SF_BGSPreloadableCast_BGSImpactDataSet(RE::BGSPreloadable* self) { return skyrim_cast<RE::BGSImpactDataSet*>(self); }
+SF_EXPORT RE::BGSProjectile* SF_BGSPreloadableCast_BGSProjectile(RE::BGSPreloadable* self) { return skyrim_cast<RE::BGSProjectile*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_BGSPreloadableCast_TESObjectWEAP(RE::BGSPreloadable* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+
 // Casts from RE::BGSSaveGameBuffer. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::BGSSaveFormBuffer* SF_BGSSaveGameBufferCast_BGSSaveFormBuffer(RE::BGSSaveGameBuffer* self) { return skyrim_cast<RE::BGSSaveFormBuffer*>(self); }
+
+// Casts from RE::BGSSkinForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESActorBase* SF_BGSSkinFormCast_TESActorBase(RE::BGSSkinForm* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESNPC* SF_BGSSkinFormCast_TESNPC(RE::BGSSkinForm* self) { return skyrim_cast<RE::TESNPC*>(self); }
+SF_EXPORT RE::TESRace* SF_BGSSkinFormCast_TESRace(RE::BGSSkinForm* self) { return skyrim_cast<RE::TESRace*>(self); }
 
 // Casts from RE::BSAttachTechniques::AttachTechniqueInput. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::RefAttachTechniqueInput* SF_BSAttachTechniques__AttachTechniqueInputCast_RefAttachTechniqueInput(RE::BSAttachTechniques::AttachTechniqueInput* self) { return skyrim_cast<RE::RefAttachTechniqueInput*>(self); }
@@ -26301,6 +26426,9 @@ SF_EXPORT RE::LoadStorageWrapper* SF_BSStorageCast_LoadStorageWrapper(RE::BSStor
 SF_EXPORT RE::SaveStorageWrapper* SF_BSStorageCast_SaveStorageWrapper(RE::BSStorage* self) { return skyrim_cast<RE::SaveStorageWrapper*>(self); }
 SF_EXPORT RE::SkyrimScript::Store* SF_BSStorageCast_SkyrimScript__Store(RE::BSStorage* self) { return skyrim_cast<RE::SkyrimScript::Store*>(self); }
 
+// Casts from RE::BSSynchronizedClipGenerator::hkbDefaultSynchronizedScene. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BSSynchronizedClipGenerator::hkbSynchronizedAnimationScene* SF_BSSynchronizedClipGenerator__hkbDefaultSynchronizedSceneCast_BSSynchronizedClipGenerator__hkbSynchronizedAnimationScene(RE::BSSynchronizedClipGenerator::hkbDefaultSynchronizedScene* self) { return SF_RttiCast<RE::BSSynchronizedClipGenerator::hkbSynchronizedAnimationScene, RE::RTTI_BSSynchronizedClipGenerator__hkbDefaultSynchronizedScene, RE::BSSynchronizedClipGenerator::hkbSynchronizedAnimationScene::RTTI>(self); }
+
 // Casts from RE::BSTask. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::AddCellGrassTask* SF_BSTaskCast_AddCellGrassTask(RE::BSTask* self) { return skyrim_cast<RE::AddCellGrassTask*>(self); }
 SF_EXPORT RE::BSQueuedResourceCollectionBase* SF_BSTaskCast_BSQueuedResourceCollectionBase(RE::BSTask* self) { return skyrim_cast<RE::BSQueuedResourceCollectionBase*>(self); }
@@ -26326,6 +26454,12 @@ SF_EXPORT RE::JobListManager::ServingThread* SF_BSThreadCast_JobListManager__Ser
 SF_EXPORT RE::CombatBehaviorTreeLinkNode* SF_CombatBehaviorTreeNodeCast_CombatBehaviorTreeLinkNode(RE::CombatBehaviorTreeNode* self) { return skyrim_cast<RE::CombatBehaviorTreeLinkNode*>(self); }
 SF_EXPORT RE::CombatBehaviorTreeRootNode* SF_CombatBehaviorTreeNodeCast_CombatBehaviorTreeRootNode(RE::CombatBehaviorTreeNode* self) { return SF_RttiCast<RE::CombatBehaviorTreeRootNode, RE::CombatBehaviorTreeNode::RTTI, RE::RTTI_CombatBehaviorTreeRootNode>(self); }
 SF_EXPORT RE::CombatBehaviorTreeWrapperNode* SF_CombatBehaviorTreeNodeCast_CombatBehaviorTreeWrapperNode(RE::CombatBehaviorTreeNode* self) { return SF_RttiCast<RE::CombatBehaviorTreeWrapperNode, RE::CombatBehaviorTreeNode::RTTI, RE::RTTI_CombatBehaviorTreeWrapperNode>(self); }
+
+// Casts from RE::CraftingSubMenus::CraftingSubMenu. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::CraftingSubMenus::AlchemyMenu* SF_CraftingSubMenus__CraftingSubMenuCast_CraftingSubMenus__AlchemyMenu(RE::CraftingSubMenus::CraftingSubMenu* self) { return skyrim_cast<RE::CraftingSubMenus::AlchemyMenu*>(self); }
+SF_EXPORT RE::CraftingSubMenus::ConstructibleObjectMenu* SF_CraftingSubMenus__CraftingSubMenuCast_CraftingSubMenus__ConstructibleObjectMenu(RE::CraftingSubMenus::CraftingSubMenu* self) { return skyrim_cast<RE::CraftingSubMenus::ConstructibleObjectMenu*>(self); }
+SF_EXPORT RE::CraftingSubMenus::EnchantConstructMenu* SF_CraftingSubMenus__CraftingSubMenuCast_CraftingSubMenus__EnchantConstructMenu(RE::CraftingSubMenus::CraftingSubMenu* self) { return skyrim_cast<RE::CraftingSubMenus::EnchantConstructMenu*>(self); }
+SF_EXPORT RE::CraftingSubMenus::SmithingMenu* SF_CraftingSubMenus__CraftingSubMenuCast_CraftingSubMenus__SmithingMenu(RE::CraftingSubMenus::CraftingSubMenu* self) { return skyrim_cast<RE::CraftingSubMenus::SmithingMenu*>(self); }
 
 // Casts from RE::CraftingSubMenus::EnchantConstructMenu::CategoryListEntry. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::CraftingSubMenus::EnchantConstructMenu::EnchantmentEntry* SF_CraftingSubMenus__EnchantConstructMenu__CategoryListEntryCast_CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry(RE::CraftingSubMenus::EnchantConstructMenu::CategoryListEntry* self) { return skyrim_cast<RE::CraftingSubMenus::EnchantConstructMenu::EnchantmentEntry*>(self); }
@@ -26510,6 +26644,11 @@ SF_EXPORT RE::DeviceConnectEvent* SF_InputEventCast_DeviceConnectEvent(RE::Input
 SF_EXPORT RE::KinectEvent* SF_InputEventCast_KinectEvent(RE::InputEvent* self) { return skyrim_cast<RE::KinectEvent*>(self); }
 SF_EXPORT RE::VrWandTouchpadPositionEvent* SF_InputEventCast_VrWandTouchpadPositionEvent(RE::InputEvent* self) { return SF_RttiCast<RE::VrWandTouchpadPositionEvent, RE::InputEvent::RTTI, RE::RTTI_VrWandTouchpadPositionEvent>(self); }
 SF_EXPORT RE::VrWandTouchpadSwipeEvent* SF_InputEventCast_VrWandTouchpadSwipeEvent(RE::InputEvent* self) { return SF_RttiCast<RE::VrWandTouchpadSwipeEvent, RE::InputEvent::RTTI, RE::RTTI_VrWandTouchpadSwipeEvent>(self); }
+
+// Casts from RE::JournalTab. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::Journal_QuestsTab* SF_JournalTabCast_Journal_QuestsTab(RE::JournalTab* self) { return skyrim_cast<RE::Journal_QuestsTab*>(self); }
+SF_EXPORT RE::Journal_StatsTab* SF_JournalTabCast_Journal_StatsTab(RE::JournalTab* self) { return skyrim_cast<RE::Journal_StatsTab*>(self); }
+SF_EXPORT RE::Journal_SystemTab* SF_JournalTabCast_Journal_SystemTab(RE::JournalTab* self) { return skyrim_cast<RE::Journal_SystemTab*>(self); }
 
 // Casts from RE::MagicCaster. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::ActorMagicCaster* SF_MagicCasterCast_ActorMagicCaster(RE::MagicCaster* self) { return skyrim_cast<RE::ActorMagicCaster*>(self); }
@@ -26870,6 +27009,21 @@ SF_EXPORT RE::Sun* SF_SkyObjectCast_Sun(RE::SkyObject* self) { return skyrim_cas
 // Casts from RE::SyncQueueObj. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::RefrInteraction* SF_SyncQueueObjCast_RefrInteraction(RE::SyncQueueObj* self) { return skyrim_cast<RE::RefrInteraction*>(self); }
 
+// Casts from RE::TESAIForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESActorBase* SF_TESAIFormCast_TESActorBase(RE::TESAIForm* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESNPC* SF_TESAIFormCast_TESNPC(RE::TESAIForm* self) { return skyrim_cast<RE::TESNPC*>(self); }
+
+// Casts from RE::TESActorBaseData. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESActorBase* SF_TESActorBaseDataCast_TESActorBase(RE::TESActorBaseData* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESNPC* SF_TESActorBaseDataCast_TESNPC(RE::TESActorBaseData* self) { return skyrim_cast<RE::TESNPC*>(self); }
+
+// Casts from RE::TESAttackDamageForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESObjectWEAP* SF_TESAttackDamageFormCast_TESObjectWEAP(RE::TESAttackDamageForm* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESWaterForm* SF_TESAttackDamageFormCast_TESWaterForm(RE::TESAttackDamageForm* self) { return skyrim_cast<RE::TESWaterForm*>(self); }
+
+// Casts from RE::TESBipedModelForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESObjectARMO* SF_TESBipedModelFormCast_TESObjectARMO(RE::TESBipedModelForm* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+
 // Casts from RE::TESCamera. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::LocalMapCamera* SF_TESCameraCast_LocalMapCamera(RE::TESCamera* self) { return skyrim_cast<RE::LocalMapCamera*>(self); }
 SF_EXPORT RE::MapCamera* SF_TESCameraCast_MapCamera(RE::TESCamera* self) { return skyrim_cast<RE::MapCamera*>(self); }
@@ -26897,16 +27051,246 @@ SF_EXPORT RE::VATSCameraState* SF_TESCameraStateCast_VATSCameraState(RE::TESCame
 SF_EXPORT RE::NavMesh* SF_TESChildCellCast_NavMesh(RE::TESChildCell* self) { return skyrim_cast<RE::NavMesh*>(self); }
 SF_EXPORT RE::TESObjectLAND* SF_TESChildCellCast_TESObjectLAND(RE::TESChildCell* self) { return skyrim_cast<RE::TESObjectLAND*>(self); }
 
+// Casts from RE::TESContainer. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESActorBase* SF_TESContainerCast_TESActorBase(RE::TESContainer* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESNPC* SF_TESContainerCast_TESNPC(RE::TESContainer* self) { return skyrim_cast<RE::TESNPC*>(self); }
+SF_EXPORT RE::TESObjectCONT* SF_TESContainerCast_TESObjectCONT(RE::TESContainer* self) { return skyrim_cast<RE::TESObjectCONT*>(self); }
+
+// Casts from RE::TESDescription. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::ActorValueInfo* SF_TESDescriptionCast_ActorValueInfo(RE::TESDescription* self) { return skyrim_cast<RE::ActorValueInfo*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_TESDescriptionCast_BGSApparatus(RE::TESDescription* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::BGSCollisionLayer* SF_TESDescriptionCast_BGSCollisionLayer(RE::TESDescription* self) { return skyrim_cast<RE::BGSCollisionLayer*>(self); }
+SF_EXPORT RE::BGSMessage* SF_TESDescriptionCast_BGSMessage(RE::TESDescription* self) { return skyrim_cast<RE::BGSMessage*>(self); }
+SF_EXPORT RE::BGSPerk* SF_TESDescriptionCast_BGSPerk(RE::TESDescription* self) { return skyrim_cast<RE::BGSPerk*>(self); }
+SF_EXPORT RE::ScrollItem* SF_TESDescriptionCast_ScrollItem(RE::TESDescription* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::SpellItem* SF_TESDescriptionCast_SpellItem(RE::TESDescription* self) { return skyrim_cast<RE::SpellItem*>(self); }
+SF_EXPORT RE::TESClass* SF_TESDescriptionCast_TESClass(RE::TESDescription* self) { return skyrim_cast<RE::TESClass*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_TESDescriptionCast_TESObjectARMO(RE::TESDescription* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_TESDescriptionCast_TESObjectBOOK(RE::TESDescription* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_TESDescriptionCast_TESObjectWEAP(RE::TESDescription* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESRace* SF_TESDescriptionCast_TESRace(RE::TESDescription* self) { return skyrim_cast<RE::TESRace*>(self); }
+SF_EXPORT RE::TESShout* SF_TESDescriptionCast_TESShout(RE::TESDescription* self) { return skyrim_cast<RE::TESShout*>(self); }
+
+// Casts from RE::TESEnchantableForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSExplosion* SF_TESEnchantableFormCast_BGSExplosion(RE::TESEnchantableForm* self) { return skyrim_cast<RE::BGSExplosion*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_TESEnchantableFormCast_TESObjectARMO(RE::TESEnchantableForm* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_TESEnchantableFormCast_TESObjectWEAP(RE::TESEnchantableForm* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+
+// Casts from RE::TESFullName. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::ActorValueInfo* SF_TESFullNameCast_ActorValueInfo(RE::TESFullName* self) { return skyrim_cast<RE::ActorValueInfo*>(self); }
+SF_EXPORT RE::AlchemyItem* SF_TESFullNameCast_AlchemyItem(RE::TESFullName* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_TESFullNameCast_BGSApparatus(RE::TESFullName* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::BGSColorForm* SF_TESFullNameCast_BGSColorForm(RE::TESFullName* self) { return skyrim_cast<RE::BGSColorForm*>(self); }
+SF_EXPORT RE::BGSExplosion* SF_TESFullNameCast_BGSExplosion(RE::TESFullName* self) { return skyrim_cast<RE::BGSExplosion*>(self); }
+SF_EXPORT RE::BGSHazard* SF_TESFullNameCast_BGSHazard(RE::TESFullName* self) { return skyrim_cast<RE::BGSHazard*>(self); }
+SF_EXPORT RE::BGSHeadPart* SF_TESFullNameCast_BGSHeadPart(RE::TESFullName* self) { return skyrim_cast<RE::BGSHeadPart*>(self); }
+SF_EXPORT RE::BGSLocation* SF_TESFullNameCast_BGSLocation(RE::TESFullName* self) { return skyrim_cast<RE::BGSLocation*>(self); }
+SF_EXPORT RE::BGSMessage* SF_TESFullNameCast_BGSMessage(RE::TESFullName* self) { return skyrim_cast<RE::BGSMessage*>(self); }
+SF_EXPORT RE::BGSMovableStatic* SF_TESFullNameCast_BGSMovableStatic(RE::TESFullName* self) { return skyrim_cast<RE::BGSMovableStatic*>(self); }
+SF_EXPORT RE::BGSNote* SF_TESFullNameCast_BGSNote(RE::TESFullName* self) { return skyrim_cast<RE::BGSNote*>(self); }
+SF_EXPORT RE::BGSPerk* SF_TESFullNameCast_BGSPerk(RE::TESFullName* self) { return skyrim_cast<RE::BGSPerk*>(self); }
+SF_EXPORT RE::BGSProjectile* SF_TESFullNameCast_BGSProjectile(RE::TESFullName* self) { return skyrim_cast<RE::BGSProjectile*>(self); }
+SF_EXPORT RE::BGSSoundCategory* SF_TESFullNameCast_BGSSoundCategory(RE::TESFullName* self) { return skyrim_cast<RE::BGSSoundCategory*>(self); }
+SF_EXPORT RE::BGSTalkingActivator* SF_TESFullNameCast_BGSTalkingActivator(RE::TESFullName* self) { return skyrim_cast<RE::BGSTalkingActivator*>(self); }
+SF_EXPORT RE::EffectSetting* SF_TESFullNameCast_EffectSetting(RE::TESFullName* self) { return skyrim_cast<RE::EffectSetting*>(self); }
+SF_EXPORT RE::EnchantmentItem* SF_TESFullNameCast_EnchantmentItem(RE::TESFullName* self) { return skyrim_cast<RE::EnchantmentItem*>(self); }
+SF_EXPORT RE::IngredientItem* SF_TESFullNameCast_IngredientItem(RE::TESFullName* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::MagicItem* SF_TESFullNameCast_MagicItem(RE::TESFullName* self) { return skyrim_cast<RE::MagicItem*>(self); }
+SF_EXPORT RE::ScrollItem* SF_TESFullNameCast_ScrollItem(RE::TESFullName* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::SpellItem* SF_TESFullNameCast_SpellItem(RE::TESFullName* self) { return skyrim_cast<RE::SpellItem*>(self); }
+SF_EXPORT RE::TESActorBase* SF_TESFullNameCast_TESActorBase(RE::TESFullName* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESAmmo* SF_TESFullNameCast_TESAmmo(RE::TESFullName* self) { return skyrim_cast<RE::TESAmmo*>(self); }
+SF_EXPORT RE::TESClass* SF_TESFullNameCast_TESClass(RE::TESFullName* self) { return skyrim_cast<RE::TESClass*>(self); }
+SF_EXPORT RE::TESEyes* SF_TESFullNameCast_TESEyes(RE::TESFullName* self) { return skyrim_cast<RE::TESEyes*>(self); }
+SF_EXPORT RE::TESFaction* SF_TESFullNameCast_TESFaction(RE::TESFullName* self) { return skyrim_cast<RE::TESFaction*>(self); }
+SF_EXPORT RE::TESFlora* SF_TESFullNameCast_TESFlora(RE::TESFullName* self) { return skyrim_cast<RE::TESFlora*>(self); }
+SF_EXPORT RE::TESFurniture* SF_TESFullNameCast_TESFurniture(RE::TESFullName* self) { return skyrim_cast<RE::TESFurniture*>(self); }
+SF_EXPORT RE::TESKey* SF_TESFullNameCast_TESKey(RE::TESFullName* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESNPC* SF_TESFullNameCast_TESNPC(RE::TESFullName* self) { return skyrim_cast<RE::TESNPC*>(self); }
+SF_EXPORT RE::TESObjectACTI* SF_TESFullNameCast_TESObjectACTI(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectACTI*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_TESFullNameCast_TESObjectARMO(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_TESFullNameCast_TESObjectBOOK(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectCELL* SF_TESFullNameCast_TESObjectCELL(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectCELL*>(self); }
+SF_EXPORT RE::TESObjectCONT* SF_TESFullNameCast_TESObjectCONT(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectCONT*>(self); }
+SF_EXPORT RE::TESObjectDOOR* SF_TESFullNameCast_TESObjectDOOR(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectDOOR*>(self); }
+SF_EXPORT RE::TESObjectLIGH* SF_TESFullNameCast_TESObjectLIGH(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectLIGH*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_TESFullNameCast_TESObjectMISC(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectTREE* SF_TESFullNameCast_TESObjectTREE(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectTREE*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_TESFullNameCast_TESObjectWEAP(RE::TESFullName* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESQuest* SF_TESFullNameCast_TESQuest(RE::TESFullName* self) { return skyrim_cast<RE::TESQuest*>(self); }
+SF_EXPORT RE::TESRace* SF_TESFullNameCast_TESRace(RE::TESFullName* self) { return skyrim_cast<RE::TESRace*>(self); }
+SF_EXPORT RE::TESShout* SF_TESFullNameCast_TESShout(RE::TESFullName* self) { return skyrim_cast<RE::TESShout*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_TESFullNameCast_TESSoulGem(RE::TESFullName* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
+SF_EXPORT RE::TESTopic* SF_TESFullNameCast_TESTopic(RE::TESFullName* self) { return skyrim_cast<RE::TESTopic*>(self); }
+SF_EXPORT RE::TESWaterForm* SF_TESFullNameCast_TESWaterForm(RE::TESFullName* self) { return skyrim_cast<RE::TESWaterForm*>(self); }
+SF_EXPORT RE::TESWordOfPower* SF_TESFullNameCast_TESWordOfPower(RE::TESFullName* self) { return skyrim_cast<RE::TESWordOfPower*>(self); }
+SF_EXPORT RE::TESWorldSpace* SF_TESFullNameCast_TESWorldSpace(RE::TESFullName* self) { return skyrim_cast<RE::TESWorldSpace*>(self); }
+
+// Casts from RE::TESImageSpaceModifiableForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSCameraShot* SF_TESImageSpaceModifiableFormCast_BGSCameraShot(RE::TESImageSpaceModifiableForm* self) { return skyrim_cast<RE::BGSCameraShot*>(self); }
+SF_EXPORT RE::BGSExplosion* SF_TESImageSpaceModifiableFormCast_BGSExplosion(RE::TESImageSpaceModifiableForm* self) { return skyrim_cast<RE::BGSExplosion*>(self); }
+SF_EXPORT RE::BGSHazard* SF_TESImageSpaceModifiableFormCast_BGSHazard(RE::TESImageSpaceModifiableForm* self) { return skyrim_cast<RE::BGSHazard*>(self); }
+
+// Casts from RE::TESLeveledList. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESLevCharacter* SF_TESLeveledListCast_TESLevCharacter(RE::TESLeveledList* self) { return skyrim_cast<RE::TESLevCharacter*>(self); }
+SF_EXPORT RE::TESLevItem* SF_TESLeveledListCast_TESLevItem(RE::TESLeveledList* self) { return skyrim_cast<RE::TESLevItem*>(self); }
+SF_EXPORT RE::TESLevSpell* SF_TESLeveledListCast_TESLevSpell(RE::TESLeveledList* self) { return skyrim_cast<RE::TESLevSpell*>(self); }
+
+// Casts from RE::TESModel. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::AlchemyItem* SF_TESModelCast_AlchemyItem(RE::TESModel* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::BGSAddonNode* SF_TESModelCast_BGSAddonNode(RE::TESModel* self) { return skyrim_cast<RE::BGSAddonNode*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_TESModelCast_BGSApparatus(RE::TESModel* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::BGSArtObject* SF_TESModelCast_BGSArtObject(RE::TESModel* self) { return skyrim_cast<RE::BGSArtObject*>(self); }
+SF_EXPORT RE::BGSBehaviorGraphModel* SF_TESModelCast_BGSBehaviorGraphModel(RE::TESModel* self) { return skyrim_cast<RE::BGSBehaviorGraphModel*>(self); }
+SF_EXPORT RE::BGSBodyPartData* SF_TESModelCast_BGSBodyPartData(RE::TESModel* self) { return skyrim_cast<RE::BGSBodyPartData*>(self); }
+SF_EXPORT RE::BGSCameraShot* SF_TESModelCast_BGSCameraShot(RE::TESModel* self) { return skyrim_cast<RE::BGSCameraShot*>(self); }
+SF_EXPORT RE::BGSExplosion* SF_TESModelCast_BGSExplosion(RE::TESModel* self) { return skyrim_cast<RE::BGSExplosion*>(self); }
+SF_EXPORT RE::BGSHazard* SF_TESModelCast_BGSHazard(RE::TESModel* self) { return skyrim_cast<RE::BGSHazard*>(self); }
+SF_EXPORT RE::BGSHeadPart* SF_TESModelCast_BGSHeadPart(RE::TESModel* self) { return skyrim_cast<RE::BGSHeadPart*>(self); }
+SF_EXPORT RE::BGSIdleMarker* SF_TESModelCast_BGSIdleMarker(RE::TESModel* self) { return skyrim_cast<RE::BGSIdleMarker*>(self); }
+SF_EXPORT RE::BGSImpactData* SF_TESModelCast_BGSImpactData(RE::TESModel* self) { return skyrim_cast<RE::BGSImpactData*>(self); }
+SF_EXPORT RE::BGSMaterialObject* SF_TESModelCast_BGSMaterialObject(RE::TESModel* self) { return skyrim_cast<RE::BGSMaterialObject*>(self); }
+SF_EXPORT RE::BGSMovableStatic* SF_TESModelCast_BGSMovableStatic(RE::TESModel* self) { return skyrim_cast<RE::BGSMovableStatic*>(self); }
+SF_EXPORT RE::BGSNote* SF_TESModelCast_BGSNote(RE::TESModel* self) { return skyrim_cast<RE::BGSNote*>(self); }
+SF_EXPORT RE::BGSProjectile* SF_TESModelCast_BGSProjectile(RE::TESModel* self) { return skyrim_cast<RE::BGSProjectile*>(self); }
+SF_EXPORT RE::BGSRagdoll* SF_TESModelCast_BGSRagdoll(RE::TESModel* self) { return skyrim_cast<RE::BGSRagdoll*>(self); }
+SF_EXPORT RE::BGSStaticCollection* SF_TESModelCast_BGSStaticCollection(RE::TESModel* self) { return skyrim_cast<RE::BGSStaticCollection*>(self); }
+SF_EXPORT RE::BGSTalkingActivator* SF_TESModelCast_BGSTalkingActivator(RE::TESModel* self) { return skyrim_cast<RE::BGSTalkingActivator*>(self); }
+SF_EXPORT RE::BGSTextureModel* SF_TESModelCast_BGSTextureModel(RE::TESModel* self) { return skyrim_cast<RE::BGSTextureModel*>(self); }
+SF_EXPORT RE::IngredientItem* SF_TESModelCast_IngredientItem(RE::TESModel* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::ScrollItem* SF_TESModelCast_ScrollItem(RE::TESModel* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::TESAmmo* SF_TESModelCast_TESAmmo(RE::TESModel* self) { return skyrim_cast<RE::TESAmmo*>(self); }
+SF_EXPORT RE::TESFlora* SF_TESModelCast_TESFlora(RE::TESModel* self) { return skyrim_cast<RE::TESFlora*>(self); }
+SF_EXPORT RE::TESFurniture* SF_TESModelCast_TESFurniture(RE::TESModel* self) { return skyrim_cast<RE::TESFurniture*>(self); }
+SF_EXPORT RE::TESGrass* SF_TESModelCast_TESGrass(RE::TESModel* self) { return skyrim_cast<RE::TESGrass*>(self); }
+SF_EXPORT RE::TESKey* SF_TESModelCast_TESKey(RE::TESModel* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESLevCharacter* SF_TESModelCast_TESLevCharacter(RE::TESModel* self) { return skyrim_cast<RE::TESLevCharacter*>(self); }
+SF_EXPORT RE::TESModelPSA* SF_TESModelCast_TESModelPSA(RE::TESModel* self) { return skyrim_cast<RE::TESModelPSA*>(self); }
+SF_EXPORT RE::TESModelRDT* SF_TESModelCast_TESModelRDT(RE::TESModel* self) { return skyrim_cast<RE::TESModelRDT*>(self); }
+SF_EXPORT RE::TESModelTextureSwap* SF_TESModelCast_TESModelTextureSwap(RE::TESModel* self) { return skyrim_cast<RE::TESModelTextureSwap*>(self); }
+SF_EXPORT RE::TESModelTri* SF_TESModelCast_TESModelTri(RE::TESModel* self) { return skyrim_cast<RE::TESModelTri*>(self); }
+SF_EXPORT RE::TESObjectACTI* SF_TESModelCast_TESObjectACTI(RE::TESModel* self) { return skyrim_cast<RE::TESObjectACTI*>(self); }
+SF_EXPORT RE::TESObjectANIO* SF_TESModelCast_TESObjectANIO(RE::TESModel* self) { return skyrim_cast<RE::TESObjectANIO*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_TESModelCast_TESObjectBOOK(RE::TESModel* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectCONT* SF_TESModelCast_TESObjectCONT(RE::TESModel* self) { return skyrim_cast<RE::TESObjectCONT*>(self); }
+SF_EXPORT RE::TESObjectDOOR* SF_TESModelCast_TESObjectDOOR(RE::TESModel* self) { return skyrim_cast<RE::TESObjectDOOR*>(self); }
+SF_EXPORT RE::TESObjectLIGH* SF_TESModelCast_TESObjectLIGH(RE::TESModel* self) { return skyrim_cast<RE::TESObjectLIGH*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_TESModelCast_TESObjectMISC(RE::TESModel* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectSTAT* SF_TESModelCast_TESObjectSTAT(RE::TESModel* self) { return skyrim_cast<RE::TESObjectSTAT*>(self); }
+SF_EXPORT RE::TESObjectTREE* SF_TESModelCast_TESObjectTREE(RE::TESModel* self) { return skyrim_cast<RE::TESObjectTREE*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_TESModelCast_TESObjectWEAP(RE::TESModel* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_TESModelCast_TESSoulGem(RE::TESModel* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
+SF_EXPORT RE::TESWorldSpace* SF_TESModelCast_TESWorldSpace(RE::TESModel* self) { return skyrim_cast<RE::TESWorldSpace*>(self); }
+
+// Casts from RE::TESProduceForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESFlora* SF_TESProduceFormCast_TESFlora(RE::TESProduceForm* self) { return skyrim_cast<RE::TESFlora*>(self); }
+SF_EXPORT RE::TESObjectTREE* SF_TESProduceFormCast_TESObjectTREE(RE::TESProduceForm* self) { return skyrim_cast<RE::TESObjectTREE*>(self); }
+
+// Casts from RE::TESQualityForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSApparatus* SF_TESQualityFormCast_BGSApparatus(RE::TESQualityForm* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+
+// Casts from RE::TESRaceForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESNPC* SF_TESRaceFormCast_TESNPC(RE::TESRaceForm* self) { return skyrim_cast<RE::TESNPC*>(self); }
+SF_EXPORT RE::TESObjectARMA* SF_TESRaceFormCast_TESObjectARMA(RE::TESRaceForm* self) { return skyrim_cast<RE::TESObjectARMA*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_TESRaceFormCast_TESObjectARMO(RE::TESRaceForm* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+
+// Casts from RE::TESReactionForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESFaction* SF_TESReactionFormCast_TESFaction(RE::TESReactionForm* self) { return skyrim_cast<RE::TESFaction*>(self); }
+
 // Casts from RE::TESRegionData. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::TESRegionDataLandscape* SF_TESRegionDataCast_TESRegionDataLandscape(RE::TESRegionData* self) { return skyrim_cast<RE::TESRegionDataLandscape*>(self); }
 SF_EXPORT RE::TESRegionDataMap* SF_TESRegionDataCast_TESRegionDataMap(RE::TESRegionData* self) { return skyrim_cast<RE::TESRegionDataMap*>(self); }
 SF_EXPORT RE::TESRegionDataSound* SF_TESRegionDataCast_TESRegionDataSound(RE::TESRegionData* self) { return skyrim_cast<RE::TESRegionDataSound*>(self); }
 SF_EXPORT RE::TESRegionDataWeather* SF_TESRegionDataCast_TESRegionDataWeather(RE::TESRegionData* self) { return skyrim_cast<RE::TESRegionDataWeather*>(self); }
 
+// Casts from RE::TESSpellList. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::TESActorBase* SF_TESSpellListCast_TESActorBase(RE::TESSpellList* self) { return skyrim_cast<RE::TESActorBase*>(self); }
+SF_EXPORT RE::TESNPC* SF_TESSpellListCast_TESNPC(RE::TESSpellList* self) { return skyrim_cast<RE::TESNPC*>(self); }
+SF_EXPORT RE::TESRace* SF_TESSpellListCast_TESRace(RE::TESSpellList* self) { return skyrim_cast<RE::TESRace*>(self); }
+
+// Casts from RE::TESTexture. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::ActorValueInfo* SF_TESTextureCast_ActorValueInfo(RE::TESTexture* self) { return skyrim_cast<RE::ActorValueInfo*>(self); }
+SF_EXPORT RE::AlchemyItem* SF_TESTextureCast_AlchemyItem(RE::TESTexture* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_TESTextureCast_BGSApparatus(RE::TESTexture* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::BGSMenuIcon* SF_TESTextureCast_BGSMenuIcon(RE::TESTexture* self) { return skyrim_cast<RE::BGSMenuIcon*>(self); }
+SF_EXPORT RE::BGSNote* SF_TESTextureCast_BGSNote(RE::TESTexture* self) { return skyrim_cast<RE::BGSNote*>(self); }
+SF_EXPORT RE::BGSPerk* SF_TESTextureCast_BGSPerk(RE::TESTexture* self) { return skyrim_cast<RE::BGSPerk*>(self); }
+SF_EXPORT RE::IngredientItem* SF_TESTextureCast_IngredientItem(RE::TESTexture* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::TESAmmo* SF_TESTextureCast_TESAmmo(RE::TESTexture* self) { return skyrim_cast<RE::TESAmmo*>(self); }
+SF_EXPORT RE::TESClass* SF_TESTextureCast_TESClass(RE::TESTexture* self) { return skyrim_cast<RE::TESClass*>(self); }
+SF_EXPORT RE::TESEyes* SF_TESTextureCast_TESEyes(RE::TESTexture* self) { return skyrim_cast<RE::TESEyes*>(self); }
+SF_EXPORT RE::TESIcon* SF_TESTextureCast_TESIcon(RE::TESTexture* self) { return skyrim_cast<RE::TESIcon*>(self); }
+SF_EXPORT RE::TESKey* SF_TESTextureCast_TESKey(RE::TESTexture* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_TESTextureCast_TESObjectBOOK(RE::TESTexture* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectLIGH* SF_TESTextureCast_TESObjectLIGH(RE::TESTexture* self) { return skyrim_cast<RE::TESObjectLIGH*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_TESTextureCast_TESObjectMISC(RE::TESTexture* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_TESTextureCast_TESObjectWEAP(RE::TESTexture* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_TESTextureCast_TESSoulGem(RE::TESTexture* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
+SF_EXPORT RE::TESTexture1024* SF_TESTextureCast_TESTexture1024(RE::TESTexture* self) { return skyrim_cast<RE::TESTexture1024*>(self); }
+
+// Casts from RE::TESValueForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSApparatus* SF_TESValueFormCast_BGSApparatus(RE::TESValueForm* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::IngredientItem* SF_TESValueFormCast_IngredientItem(RE::TESValueForm* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::ScrollItem* SF_TESValueFormCast_ScrollItem(RE::TESValueForm* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::TESAmmo* SF_TESValueFormCast_TESAmmo(RE::TESValueForm* self) { return skyrim_cast<RE::TESAmmo*>(self); }
+SF_EXPORT RE::TESKey* SF_TESValueFormCast_TESKey(RE::TESValueForm* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_TESValueFormCast_TESObjectARMO(RE::TESValueForm* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_TESValueFormCast_TESObjectBOOK(RE::TESValueForm* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectLIGH* SF_TESValueFormCast_TESObjectLIGH(RE::TESValueForm* self) { return skyrim_cast<RE::TESObjectLIGH*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_TESValueFormCast_TESObjectMISC(RE::TESValueForm* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_TESValueFormCast_TESObjectWEAP(RE::TESValueForm* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_TESValueFormCast_TESSoulGem(RE::TESValueForm* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
+
+// Casts from RE::TESWeightForm. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::AlchemyItem* SF_TESWeightFormCast_AlchemyItem(RE::TESWeightForm* self) { return skyrim_cast<RE::AlchemyItem*>(self); }
+SF_EXPORT RE::BGSApparatus* SF_TESWeightFormCast_BGSApparatus(RE::TESWeightForm* self) { return skyrim_cast<RE::BGSApparatus*>(self); }
+SF_EXPORT RE::IngredientItem* SF_TESWeightFormCast_IngredientItem(RE::TESWeightForm* self) { return skyrim_cast<RE::IngredientItem*>(self); }
+SF_EXPORT RE::ScrollItem* SF_TESWeightFormCast_ScrollItem(RE::TESWeightForm* self) { return skyrim_cast<RE::ScrollItem*>(self); }
+SF_EXPORT RE::TESKey* SF_TESWeightFormCast_TESKey(RE::TESWeightForm* self) { return skyrim_cast<RE::TESKey*>(self); }
+SF_EXPORT RE::TESObjectARMO* SF_TESWeightFormCast_TESObjectARMO(RE::TESWeightForm* self) { return skyrim_cast<RE::TESObjectARMO*>(self); }
+SF_EXPORT RE::TESObjectBOOK* SF_TESWeightFormCast_TESObjectBOOK(RE::TESWeightForm* self) { return skyrim_cast<RE::TESObjectBOOK*>(self); }
+SF_EXPORT RE::TESObjectCONT* SF_TESWeightFormCast_TESObjectCONT(RE::TESWeightForm* self) { return skyrim_cast<RE::TESObjectCONT*>(self); }
+SF_EXPORT RE::TESObjectLIGH* SF_TESWeightFormCast_TESObjectLIGH(RE::TESWeightForm* self) { return skyrim_cast<RE::TESObjectLIGH*>(self); }
+SF_EXPORT RE::TESObjectMISC* SF_TESWeightFormCast_TESObjectMISC(RE::TESWeightForm* self) { return skyrim_cast<RE::TESObjectMISC*>(self); }
+SF_EXPORT RE::TESObjectWEAP* SF_TESWeightFormCast_TESObjectWEAP(RE::TESWeightForm* self) { return skyrim_cast<RE::TESObjectWEAP*>(self); }
+SF_EXPORT RE::TESSoulGem* SF_TESWeightFormCast_TESSoulGem(RE::TESWeightForm* self) { return skyrim_cast<RE::TESSoulGem*>(self); }
+
+// Casts from RE::hkLocalFrame. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkSimpleLocalFrame* SF_hkLocalFrameCast_hkSimpleLocalFrame(RE::hkLocalFrame* self) { return skyrim_cast<RE::hkSimpleLocalFrame*>(self); }
+
 // Casts from RE::hkMemoryAllocator. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::bhkThreadMemorySource* SF_hkMemoryAllocatorCast_bhkThreadMemorySource(RE::hkMemoryAllocator* self) { return skyrim_cast<RE::bhkThreadMemorySource*>(self); }
 SF_EXPORT RE::hkContainerHeapAllocator::Allocator* SF_hkMemoryAllocatorCast_hkContainerHeapAllocator__Allocator(RE::hkMemoryAllocator* self) { return skyrim_cast<RE::hkContainerHeapAllocator::Allocator*>(self); }
 SF_EXPORT RE::hkLifoAllocator* SF_hkMemoryAllocatorCast_hkLifoAllocator(RE::hkMemoryAllocator* self) { return skyrim_cast<RE::hkLifoAllocator*>(self); }
+
+// Casts from RE::hkaAnimation. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkaSplineCompressedAnimation* SF_hkaAnimationCast_hkaSplineCompressedAnimation(RE::hkaAnimation* self) { return skyrim_cast<RE::hkaSplineCompressedAnimation*>(self); }
+
+// Casts from RE::hkaAnimationControl. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkaDefaultAnimationControl* SF_hkaAnimationControlCast_hkaDefaultAnimationControl(RE::hkaAnimationControl* self) { return skyrim_cast<RE::hkaDefaultAnimationControl*>(self); }
+
+// Casts from RE::hkbBindable. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BSCyclicBlendTransitionGenerator* SF_hkbBindableCast_BSCyclicBlendTransitionGenerator(RE::hkbBindable* self) { return skyrim_cast<RE::BSCyclicBlendTransitionGenerator*>(self); }
+SF_EXPORT RE::BSLookAtModifier* SF_hkbBindableCast_BSLookAtModifier(RE::hkbBindable* self) { return skyrim_cast<RE::BSLookAtModifier*>(self); }
+SF_EXPORT RE::BSSynchronizedClipGenerator* SF_hkbBindableCast_BSSynchronizedClipGenerator(RE::hkbBindable* self) { return skyrim_cast<RE::BSSynchronizedClipGenerator*>(self); }
+SF_EXPORT RE::hkbBehaviorGraph* SF_hkbBindableCast_hkbBehaviorGraph(RE::hkbBindable* self) { return skyrim_cast<RE::hkbBehaviorGraph*>(self); }
+SF_EXPORT RE::hkbBlendingTransitionEffect* SF_hkbBindableCast_hkbBlendingTransitionEffect(RE::hkbBindable* self) { return skyrim_cast<RE::hkbBlendingTransitionEffect*>(self); }
+SF_EXPORT RE::hkbClipGenerator* SF_hkbBindableCast_hkbClipGenerator(RE::hkbBindable* self) { return skyrim_cast<RE::hkbClipGenerator*>(self); }
+SF_EXPORT RE::hkbGenerator* SF_hkbBindableCast_hkbGenerator(RE::hkbBindable* self) { return skyrim_cast<RE::hkbGenerator*>(self); }
+SF_EXPORT RE::hkbModifier* SF_hkbBindableCast_hkbModifier(RE::hkbBindable* self) { return skyrim_cast<RE::hkbModifier*>(self); }
+SF_EXPORT RE::hkbNode* SF_hkbBindableCast_hkbNode(RE::hkbBindable* self) { return skyrim_cast<RE::hkbNode*>(self); }
+SF_EXPORT RE::hkbStateMachine* SF_hkbBindableCast_hkbStateMachine(RE::hkbBindable* self) { return skyrim_cast<RE::hkbStateMachine*>(self); }
+SF_EXPORT RE::hkbStateMachine::StateInfo* SF_hkbBindableCast_hkbStateMachine__StateInfo(RE::hkbBindable* self) { return skyrim_cast<RE::hkbStateMachine::StateInfo*>(self); }
+SF_EXPORT RE::hkbTransitionEffect* SF_hkbBindableCast_hkbTransitionEffect(RE::hkbBindable* self) { return skyrim_cast<RE::hkbTransitionEffect*>(self); }
+
+// Casts from RE::hkpAction. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkpArrayAction* SF_hkpActionCast_hkpArrayAction(RE::hkpAction* self) { return skyrim_cast<RE::hkpArrayAction*>(self); }
+SF_EXPORT RE::hkpEaseConstraintsAction* SF_hkpActionCast_hkpEaseConstraintsAction(RE::hkpAction* self) { return skyrim_cast<RE::hkpEaseConstraintsAction*>(self); }
+SF_EXPORT RE::hkpMouseSpringAction* SF_hkpActionCast_hkpMouseSpringAction(RE::hkpAction* self) { return skyrim_cast<RE::hkpMouseSpringAction*>(self); }
+SF_EXPORT RE::hkpUnaryAction* SF_hkpActionCast_hkpUnaryAction(RE::hkpAction* self) { return skyrim_cast<RE::hkpUnaryAction*>(self); }
+
+// Casts from RE::hkpBroadPhase. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkp3AxisSweep* SF_hkpBroadPhaseCast_hkp3AxisSweep(RE::hkpBroadPhase* self) { return skyrim_cast<RE::hkp3AxisSweep*>(self); }
 
 // Casts from RE::hkpBroadPhaseCastCollector. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::hkpSimpleWorldRayCaster* SF_hkpBroadPhaseCastCollectorCast_hkpSimpleWorldRayCaster(RE::hkpBroadPhaseCastCollector* self) { return skyrim_cast<RE::hkpSimpleWorldRayCaster*>(self); }
@@ -26917,12 +27301,45 @@ SF_EXPORT RE::hkpWorldRayCaster* SF_hkpBroadPhaseCastCollectorCast_hkpWorldRayCa
 SF_EXPORT RE::bhkCharacterPointCollector* SF_hkpCdPointCollectorCast_bhkCharacterPointCollector(RE::hkpCdPointCollector* self) { return skyrim_cast<RE::bhkCharacterPointCollector*>(self); }
 SF_EXPORT RE::hkpAllCdPointCollector* SF_hkpCdPointCollectorCast_hkpAllCdPointCollector(RE::hkpCdPointCollector* self) { return skyrim_cast<RE::hkpAllCdPointCollector*>(self); }
 
+// Casts from RE::hkpCharacterProxy. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::ahkpCharacterProxy* SF_hkpCharacterProxyCast_ahkpCharacterProxy(RE::hkpCharacterProxy* self) { return skyrim_cast<RE::ahkpCharacterProxy*>(self); }
+
 // Casts from RE::hkpCharacterProxyListener. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::bhkCharProxyController* SF_hkpCharacterProxyListenerCast_bhkCharProxyController(RE::hkpCharacterProxyListener* self) { return skyrim_cast<RE::bhkCharProxyController*>(self); }
+
+// Casts from RE::hkpCharacterRigidBodyListener. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::bhkCharRigidBodyController* SF_hkpCharacterRigidBodyListenerCast_bhkCharRigidBodyController(RE::hkpCharacterRigidBodyListener* self) { return skyrim_cast<RE::bhkCharRigidBodyController*>(self); }
+
+// Casts from RE::hkpCharacterState. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::bhkCharacterState* SF_hkpCharacterStateCast_bhkCharacterState(RE::hkpCharacterState* self) { return skyrim_cast<RE::bhkCharacterState*>(self); }
+SF_EXPORT RE::bhkCharacterStateClimbing* SF_hkpCharacterStateCast_bhkCharacterStateClimbing(RE::hkpCharacterState* self) { return skyrim_cast<RE::bhkCharacterStateClimbing*>(self); }
+SF_EXPORT RE::bhkCharacterStateFlying* SF_hkpCharacterStateCast_bhkCharacterStateFlying(RE::hkpCharacterState* self) { return skyrim_cast<RE::bhkCharacterStateFlying*>(self); }
+SF_EXPORT RE::bhkCharacterStateInAir* SF_hkpCharacterStateCast_bhkCharacterStateInAir(RE::hkpCharacterState* self) { return skyrim_cast<RE::bhkCharacterStateInAir*>(self); }
+SF_EXPORT RE::bhkCharacterStateJumping* SF_hkpCharacterStateCast_bhkCharacterStateJumping(RE::hkpCharacterState* self) { return skyrim_cast<RE::bhkCharacterStateJumping*>(self); }
+SF_EXPORT RE::bhkCharacterStateOnGround* SF_hkpCharacterStateCast_bhkCharacterStateOnGround(RE::hkpCharacterState* self) { return skyrim_cast<RE::bhkCharacterStateOnGround*>(self); }
+SF_EXPORT RE::bhkCharacterStateSwimming* SF_hkpCharacterStateCast_bhkCharacterStateSwimming(RE::hkpCharacterState* self) { return skyrim_cast<RE::bhkCharacterStateSwimming*>(self); }
 
 // Casts from RE::hkpCollidableCollidableFilter. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::bhkCollisionFilter* SF_hkpCollidableCollidableFilterCast_bhkCollisionFilter(RE::hkpCollidableCollidableFilter* self) { return skyrim_cast<RE::bhkCollisionFilter*>(self); }
 SF_EXPORT RE::hkpCollisionFilter* SF_hkpCollidableCollidableFilterCast_hkpCollisionFilter(RE::hkpCollidableCollidableFilter* self) { return skyrim_cast<RE::hkpCollisionFilter*>(self); }
+
+// Casts from RE::hkpCollisionFilter. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::bhkCollisionFilter* SF_hkpCollisionFilterCast_bhkCollisionFilter(RE::hkpCollisionFilter* self) { return skyrim_cast<RE::bhkCollisionFilter*>(self); }
+
+// Casts from RE::hkpConstraintData. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkpLimitedHingeConstraintData* SF_hkpConstraintDataCast_hkpLimitedHingeConstraintData(RE::hkpConstraintData* self) { return skyrim_cast<RE::hkpLimitedHingeConstraintData*>(self); }
+SF_EXPORT RE::hkpRagdollConstraintData* SF_hkpConstraintDataCast_hkpRagdollConstraintData(RE::hkpConstraintData* self) { return skyrim_cast<RE::hkpRagdollConstraintData*>(self); }
+SF_EXPORT RE::hkpSimpleContactConstraintData* SF_hkpConstraintDataCast_hkpSimpleContactConstraintData(RE::hkpConstraintData* self) { return skyrim_cast<RE::hkpSimpleContactConstraintData*>(self); }
+
+// Casts from RE::hkpConstraintMotor. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkpCallbackConstraintMotor* SF_hkpConstraintMotorCast_hkpCallbackConstraintMotor(RE::hkpConstraintMotor* self) { return skyrim_cast<RE::hkpCallbackConstraintMotor*>(self); }
+SF_EXPORT RE::hkpLimitedForceConstraintMotor* SF_hkpConstraintMotorCast_hkpLimitedForceConstraintMotor(RE::hkpConstraintMotor* self) { return skyrim_cast<RE::hkpLimitedForceConstraintMotor*>(self); }
+SF_EXPORT RE::hkpPositionConstraintMotor* SF_hkpConstraintMotorCast_hkpPositionConstraintMotor(RE::hkpConstraintMotor* self) { return skyrim_cast<RE::hkpPositionConstraintMotor*>(self); }
+SF_EXPORT RE::hkpSpringDamperConstraintMotor* SF_hkpConstraintMotorCast_hkpSpringDamperConstraintMotor(RE::hkpConstraintMotor* self) { return skyrim_cast<RE::hkpSpringDamperConstraintMotor*>(self); }
+SF_EXPORT RE::hkpVelocityConstraintMotor* SF_hkpConstraintMotorCast_hkpVelocityConstraintMotor(RE::hkpConstraintMotor* self) { return skyrim_cast<RE::hkpVelocityConstraintMotor*>(self); }
+
+// Casts from RE::hkpConstraintOwner. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkpSimulationIsland* SF_hkpConstraintOwnerCast_hkpSimulationIsland(RE::hkpConstraintOwner* self) { return skyrim_cast<RE::hkpSimulationIsland*>(self); }
 
 // Casts from RE::hkpContactListener. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::FOCollisionListener* SF_hkpContactListenerCast_FOCollisionListener(RE::hkpContactListener* self) { return skyrim_cast<RE::FOCollisionListener*>(self); }
@@ -26930,12 +27347,21 @@ SF_EXPORT RE::bhkBackfaceContactListener* SF_hkpContactListenerCast_bhkBackfaceC
 SF_EXPORT RE::bhkContactListener* SF_hkpContactListenerCast_bhkContactListener(RE::hkpContactListener* self) { return skyrim_cast<RE::bhkContactListener*>(self); }
 SF_EXPORT RE::bhkTelekinesisListener* SF_hkpContactListenerCast_bhkTelekinesisListener(RE::hkpContactListener* self) { return skyrim_cast<RE::bhkTelekinesisListener*>(self); }
 
+// Casts from RE::hkpContactMgr. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkpDynamicsContactMgr* SF_hkpContactMgrCast_hkpDynamicsContactMgr(RE::hkpContactMgr* self) { return skyrim_cast<RE::hkpDynamicsContactMgr*>(self); }
+SF_EXPORT RE::hkpSimpleConstraintContactMgr* SF_hkpContactMgrCast_hkpSimpleConstraintContactMgr(RE::hkpContactMgr* self) { return skyrim_cast<RE::hkpSimpleConstraintContactMgr*>(self); }
+
 // Casts from RE::hkpEntityListener. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::BGSAcousticSpaceListener* SF_hkpEntityListenerCast_BGSAcousticSpaceListener(RE::hkpEntityListener* self) { return skyrim_cast<RE::BGSAcousticSpaceListener*>(self); }
 SF_EXPORT RE::ahkpCharacterProxy* SF_hkpEntityListenerCast_ahkpCharacterProxy(RE::hkpEntityListener* self) { return skyrim_cast<RE::ahkpCharacterProxy*>(self); }
 SF_EXPORT RE::bhkEntityListener* SF_hkpEntityListenerCast_bhkEntityListener(RE::hkpEntityListener* self) { return skyrim_cast<RE::bhkEntityListener*>(self); }
 SF_EXPORT RE::hkpCharacterProxy* SF_hkpEntityListenerCast_hkpCharacterProxy(RE::hkpEntityListener* self) { return skyrim_cast<RE::hkpCharacterProxy*>(self); }
 SF_EXPORT RE::hkpCharacterRigidBody* SF_hkpEntityListenerCast_hkpCharacterRigidBody(RE::hkpEntityListener* self) { return skyrim_cast<RE::hkpCharacterRigidBody*>(self); }
+
+// Casts from RE::hkpMotion. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::hkpFixedRigidMotion* SF_hkpMotionCast_hkpFixedRigidMotion(RE::hkpMotion* self) { return skyrim_cast<RE::hkpFixedRigidMotion*>(self); }
+SF_EXPORT RE::hkpKeyframedRigidMotion* SF_hkpMotionCast_hkpKeyframedRigidMotion(RE::hkpMotion* self) { return skyrim_cast<RE::hkpKeyframedRigidMotion*>(self); }
+SF_EXPORT RE::hkpMaxSizeMotion* SF_hkpMotionCast_hkpMaxSizeMotion(RE::hkpMotion* self) { return skyrim_cast<RE::hkpMaxSizeMotion*>(self); }
 
 // Casts from RE::hkpPhantomListener. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::ahkpCharacterProxy* SF_hkpPhantomListenerCast_ahkpCharacterProxy(RE::hkpPhantomListener* self) { return skyrim_cast<RE::ahkpCharacterProxy*>(self); }
@@ -26955,6 +27381,23 @@ SF_EXPORT RE::hkpClosestRayHitCollector* SF_hkpRayHitCollectorCast_hkpClosestRay
 SF_EXPORT RE::bhkCollisionFilter* SF_hkpRayShapeCollectionFilterCast_bhkCollisionFilter(RE::hkpRayShapeCollectionFilter* self) { return skyrim_cast<RE::bhkCollisionFilter*>(self); }
 SF_EXPORT RE::hkpCollisionFilter* SF_hkpRayShapeCollectionFilterCast_hkpCollisionFilter(RE::hkpRayShapeCollectionFilter* self) { return skyrim_cast<RE::hkpCollisionFilter*>(self); }
 
+// Casts from RE::hkpShape. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::BGSWaterCollisionManager::bhkPlaceableWater* SF_hkpShapeCast_BGSWaterCollisionManager__bhkPlaceableWater(RE::hkpShape* self) { return skyrim_cast<RE::BGSWaterCollisionManager::bhkPlaceableWater*>(self); }
+SF_EXPORT RE::BGSWaterCollisionManager::bhkWaterfall* SF_hkpShapeCast_BGSWaterCollisionManager__bhkWaterfall(RE::hkpShape* self) { return skyrim_cast<RE::BGSWaterCollisionManager::bhkWaterfall*>(self); }
+SF_EXPORT RE::hkMoppBvTreeShapeBase* SF_hkpShapeCast_hkMoppBvTreeShapeBase(RE::hkpShape* self) { return skyrim_cast<RE::hkMoppBvTreeShapeBase*>(self); }
+SF_EXPORT RE::hkpBoxShape* SF_hkpShapeCast_hkpBoxShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpBoxShape*>(self); }
+SF_EXPORT RE::hkpBvTreeShape* SF_hkpShapeCast_hkpBvTreeShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpBvTreeShape*>(self); }
+SF_EXPORT RE::hkpCapsuleShape* SF_hkpShapeCast_hkpCapsuleShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpCapsuleShape*>(self); }
+SF_EXPORT RE::hkpCompressedMeshShape* SF_hkpShapeCast_hkpCompressedMeshShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpCompressedMeshShape*>(self); }
+SF_EXPORT RE::hkpConvexShape* SF_hkpShapeCast_hkpConvexShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpConvexShape*>(self); }
+SF_EXPORT RE::hkpConvexVerticesShape* SF_hkpShapeCast_hkpConvexVerticesShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpConvexVerticesShape*>(self); }
+SF_EXPORT RE::hkpListShape* SF_hkpShapeCast_hkpListShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpListShape*>(self); }
+SF_EXPORT RE::hkpMoppBvTreeShape* SF_hkpShapeCast_hkpMoppBvTreeShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpMoppBvTreeShape*>(self); }
+SF_EXPORT RE::hkpPhantomCallbackShape* SF_hkpShapeCast_hkpPhantomCallbackShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpPhantomCallbackShape*>(self); }
+SF_EXPORT RE::hkpShapeCollection* SF_hkpShapeCast_hkpShapeCollection(RE::hkpShape* self) { return skyrim_cast<RE::hkpShapeCollection*>(self); }
+SF_EXPORT RE::hkpSphereRepShape* SF_hkpShapeCast_hkpSphereRepShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpSphereRepShape*>(self); }
+SF_EXPORT RE::hkpSphereShape* SF_hkpShapeCast_hkpSphereShape(RE::hkpShape* self) { return skyrim_cast<RE::hkpSphereShape*>(self); }
+
 // Casts from RE::hkpShapeCollectionFilter. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::bhkCollisionFilter* SF_hkpShapeCollectionFilterCast_bhkCollisionFilter(RE::hkpShapeCollectionFilter* self) { return skyrim_cast<RE::bhkCollisionFilter*>(self); }
 SF_EXPORT RE::hkpCollisionFilter* SF_hkpShapeCollectionFilterCast_hkpCollisionFilter(RE::hkpShapeCollectionFilter* self) { return skyrim_cast<RE::hkpCollisionFilter*>(self); }
@@ -26964,6 +27407,12 @@ SF_EXPORT RE::hkpCompressedMeshShape* SF_hkpShapeContainerCast_hkpCompressedMesh
 SF_EXPORT RE::hkpListShape* SF_hkpShapeContainerCast_hkpListShape(RE::hkpShapeContainer* self) { return skyrim_cast<RE::hkpListShape*>(self); }
 SF_EXPORT RE::hkpShapeCollection* SF_hkpShapeContainerCast_hkpShapeCollection(RE::hkpShapeContainer* self) { return skyrim_cast<RE::hkpShapeCollection*>(self); }
 SF_EXPORT RE::hkpSingleShapeContainer* SF_hkpShapeContainerCast_hkpSingleShapeContainer(RE::hkpShapeContainer* self) { return skyrim_cast<RE::hkpSingleShapeContainer*>(self); }
+
+// Casts from RE::hkpWorld. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::ahkpWorld* SF_hkpWorldCast_ahkpWorld(RE::hkpWorld* self) { return skyrim_cast<RE::ahkpWorld*>(self); }
+
+// Casts from RE::hkpWorldCinfo. Each returns null unless the object is the target type or derives from it.
+SF_EXPORT RE::bhkWorldCinfo* SF_hkpWorldCinfoCast_bhkWorldCinfo(RE::hkpWorldCinfo* self) { return skyrim_cast<RE::bhkWorldCinfo*>(self); }
 
 // Casts from RE::hkpWorldPostSimulationListener. Each returns null unless the object is the target type or derives from it.
 SF_EXPORT RE::hkpCharacterRigidBody* SF_hkpWorldPostSimulationListenerCast_hkpCharacterRigidBody(RE::hkpWorldPostSimulationListener* self) { return skyrim_cast<RE::hkpCharacterRigidBody*>(self); }

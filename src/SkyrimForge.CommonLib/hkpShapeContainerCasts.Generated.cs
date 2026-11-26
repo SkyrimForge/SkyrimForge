@@ -39,15 +39,3 @@ public static class hkpShapeContainerCasts
         public hkpShapeContainer AshkpShapeContainer() => hkpShapeContainer.FromAddress(self.Address);
     }
 }
-
-/// <summary>
-/// The casts declared on every view implementing IhkpShapeCollection, each certain for those views.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class hkpShapeCollectionCasts
-{
-    extension<T>(T self) where T : IhkpShapeCollection
-    {
-        public hkpShapeCollection AshkpShapeCollection() => hkpShapeCollection.FromAddress(self.Address);
-    }
-}

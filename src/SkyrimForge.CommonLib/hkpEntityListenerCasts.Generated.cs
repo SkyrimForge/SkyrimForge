@@ -60,15 +60,3 @@ public static class bhkEntityListenerCasts
         public bhkEntityListener AsbhkEntityListener() => bhkEntityListener.FromAddress(self.Address);
     }
 }
-
-/// <summary>
-/// The casts declared on every view implementing IhkpCharacterProxy, each certain for those views.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class hkpCharacterProxyCasts
-{
-    extension<T>(T self) where T : IhkpCharacterProxy
-    {
-        public hkpCharacterProxy AshkpCharacterProxy() => hkpCharacterProxy.FromAddress(self.Address);
-    }
-}

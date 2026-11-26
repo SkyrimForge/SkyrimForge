@@ -26,15 +26,3 @@ public static class hkpCollidableCollidableFilterCasts
         public hkpCollisionFilter? AshkpCollisionFilter() => hkpCollisionFilter.OrNull(NativeBindings.SF_hkpCollidableCollidableFilterCast_hkpCollisionFilter(self.Address));
     }
 }
-
-/// <summary>
-/// The casts declared on every view implementing IhkpCollisionFilter, each certain for those views.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class hkpCollisionFilterCasts
-{
-    extension<T>(T self) where T : IhkpCollisionFilter
-    {
-        public hkpCollisionFilter AshkpCollisionFilter() => hkpCollisionFilter.FromAddress(self.Address);
-    }
-}

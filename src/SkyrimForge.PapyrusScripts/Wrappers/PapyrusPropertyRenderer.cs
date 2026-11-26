@@ -52,21 +52,16 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         string surfaceType = types.GetDispatchResultType(property.Type);
         string readExpression = $"Dispatcher.GetProperty<{surfaceType}>({receiverArgument}, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)}";
 
-        // Of the properties this method renders, only a scalar has one C# property for both directions.
-        // An object property's setter accepts the interface, and its getter returns the view.
+        // A scalar or object property is one C# property, since the view of each derived class converts implicitly to an object property's type.
+        // An array property's setter is a method, since the getter returns an array and the setter accepts a read-only collection.
         string writeCall = $"Dispatcher.SetProperty({receiverArgument}, \"{property.Name}\", value)";
-        if (property.IsWritable && PapyrusTypes.IsScalar(property.Type))
+        if (property.IsWritable && PapyrusTypes.IsArray(property.Type))
         {
-            AddProperty(property, surfaceType, readExpression, writeCall);
+            AddProperty(property, surfaceType, readExpression, null);
+            AddObjectOrArraySetter(property, writeCall);
             return;
         }
-
-        AddProperty(property, surfaceType, readExpression, null);
-        if (!property.IsWritable)
-        {
-            return;
-        }
-        AddObjectOrArraySetter(property, writeCall);
+        AddProperty(property, surfaceType, readExpression, property.IsWritable ? writeCall : null);
     }
 
     /// <summary>The variable stores an instance of the script, which is read and written as the object the instance is bound to.</summary>

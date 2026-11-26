@@ -33,9 +33,9 @@ public sealed class PapyrusAttachPlugin(GameTarget gameTarget, IGameEvents event
 
         try
         {
-            SkyrimForgeCounterScript.Dispatcher.Bind(crosshairReference);
+            SkyrimForgeCounterScript counter = SkyrimForgeCounterScript.Bind(crosshairReference);
             // Counter is an Auto property, so reading it reads the instance's variable without a Papyrus call.
-            int activationCount = crosshairReference.Papyrus.Counter;
+            int activationCount = counter.Counter;
             log.Write($"{ScriptName} is bound to {crosshairReference.GetDisplayFullName()}, 0x{crosshairReference.FormId}. Activations: {activationCount}.");
         }
         catch (InvalidOperationException ex)

@@ -4,10 +4,15 @@ using System.Collections.Generic;
 namespace SkyrimForge.PapyrusScripts;
 
 internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes types, string? receiver, PapyrusAnnotations annotations, ICollection<string> methods,
-    ICollection<OmittedMember> omittedMembers, IEnumerable<string> generatedNames)
+    ICollection<OmittedMember> omittedMembers, IEnumerable<string> generatedNames, ScriptClass? instanceClass = null)
 {
     // GlobalVariable declares a property Value, whose setter would be SetValue, and a function SetValue.
     private readonly HashSet<string> claimedNames = new(generatedNames, StringComparer.OrdinalIgnoreCase);
+
+    // An extension block nests its members one level deeper than a class's.
+    private readonly string indent = instanceClass == null ? "        " : "    ";
+
+    private readonly string receiverArgument = instanceClass == null ? "self.Receiver" : "Receiver";
 
     internal void Add(PapyrusProperty property)
     {
@@ -18,6 +23,10 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         else if (types.GetValueType(property.Type) == null)
         {
             omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"no C# type corresponds to the Papyrus type {property.Type}", property.Line));
+        }
+        else if (PapyrusWrapperRenderer.GetUnavailableReason(instanceClass, scriptName, property.Name) is { } unavailableReason)
+        {
+            omittedMembers.Add(new OmittedMember(scriptName, property.Name, unavailableReason, property.Line));
         }
         else if (property.IsAuto)
         {
@@ -32,18 +41,18 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     private void AddAutoProperty(PapyrusProperty property)
     {
         string surfaceType = types.GetDispatchResultType(property.Type);
-        string readExpression = $"Dispatcher.GetProperty<{surfaceType}>(self.Receiver, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)}";
-        string head = CSharpFormatting.RenderSummary(property.Comment, "        ") + annotations.RenderPropertyObsolete(scriptName, property, types, receiver);
+        string readExpression = $"Dispatcher.GetProperty<{surfaceType}>({receiverArgument}, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)}";
+        string head = CSharpFormatting.RenderSummary(property.Comment, indent) + annotations.RenderPropertyObsolete(scriptName, property, types, receiver);
 
         // Only a scalar has one C# property for both directions. An object property's setter accepts the interface, and its getter returns the view.
-        string writeCall = $"Dispatcher.SetProperty(self.Receiver, \"{property.Name}\", value)";
+        string writeCall = $"Dispatcher.SetProperty({receiverArgument}, \"{property.Name}\", value)";
         if (property.IsWritable && PapyrusTypes.IsScalar(property.Type))
         {
-            methods.Add($"{head}        public {surfaceType} {property.Name}\n        {{\n            get => {readExpression};\n            set => {writeCall};\n        }}");
+            methods.Add($"{head}{indent}public {Declare(property.Name)}{surfaceType} {property.Name}\n{indent}{{\n{indent}    get => {readExpression};\n{indent}    set => {writeCall};\n{indent}}}");
             return;
         }
 
-        methods.Add($"{head}        public {surfaceType} {property.Name} => {readExpression};");
+        methods.Add($"{head}{indent}public {Declare(property.Name)}{surfaceType} {property.Name} => {readExpression};");
         if (!property.IsWritable)
         {
             return;
@@ -58,8 +67,8 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         if (property.IsReadable && !claimed)
         {
             claimedNames.Add(property.Name);
-            methods.Add($"{CSharpFormatting.RenderSummary(property.Comment, "        ")}{annotations.RenderPropertyObsolete(scriptName, property, types, receiver)}"
-                + $"        public Task<{surfaceType}> {property.Name} => Dispatcher.CallGetterAsync<{surfaceType}>(self.Receiver, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)};");
+            methods.Add($"{CSharpFormatting.RenderSummary(property.Comment, indent)}{annotations.RenderPropertyObsolete(scriptName, property, types, receiver)}"
+                + $"{indent}public {Declare(property.Name)}Task<{surfaceType}> {property.Name} => Dispatcher.CallGetterAsync<{surfaceType}>({receiverArgument}, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)};");
         }
         else if (property.IsReadable)
         {
@@ -70,7 +79,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         {
             return;
         }
-        string writeCall = $"Dispatcher.CallSetter(self.Receiver, \"{property.Name}\", value)";
+        string writeCall = $"Dispatcher.CallSetter({receiverArgument}, \"{property.Name}\", value)";
         if (PapyrusTypes.IsScalar(property.Type))
         {
             AddSetterMethod(property, $"{surfaceType} value", writeCall);
@@ -108,9 +117,16 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
             omittedMembers.Add(new OmittedMember(scriptName, setterName, $"the script also declares a function named {setterName}, which is generated instead", property.Line));
             return;
         }
+        if (PapyrusWrapperRenderer.GetUnavailableReason(instanceClass, scriptName, setterName) is { } unavailableReason)
+        {
+            omittedMembers.Add(new OmittedMember(scriptName, setterName, unavailableReason, property.Line));
+            return;
+        }
         claimedNames.Add(setterName);
         string timingRemark = property.IsAuto ? "The value is in the object's variable when this returns." : "This returns once the Papyrus virtual machine has accepted the write, which runs a frame or two later and reports nothing.";
-        methods.Add(CSharpFormatting.RenderDocElement("summary", $"Sets {scriptName}.{property.Name}. {timingRemark}", "        /// ") + "\n"
-            + $"        public void {setterName}{typeParameters}({parameter}){constraints} => {writeCall};");
+        methods.Add(CSharpFormatting.RenderDocElement("summary", $"Sets {scriptName}.{property.Name}. {timingRemark}", $"{indent}/// ") + "\n"
+            + $"{indent}public {Declare(setterName)}void {setterName}{typeParameters}({parameter}){constraints} => {writeCall};");
     }
+
+    private string Declare(string name) => instanceClass?.Declare(name) ?? "";
 }

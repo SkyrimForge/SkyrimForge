@@ -7,7 +7,8 @@ using System.Text.RegularExpressions;
 namespace SkyrimForge.PapyrusScripts;
 
 /// <summary>
-/// An instance function is an extension member of PapyrusScript{T}, not of the view, where Papyrus's GetName and the bound GetName would both apply to actor.GetName().
+/// A game script's instance function is an extension member of PapyrusScript{T}, not of the view,
+/// where Papyrus's GetName and the bound GetName would both apply to actor.GetName().
 /// If the two differed only by an optional parameter, overload resolution would silently choose the dispatch.
 /// </summary>
 internal static class PapyrusWrapperRenderer
@@ -44,11 +45,33 @@ internal static class PapyrusWrapperRenderer
         return char.ToUpperInvariant(function.Name[0]) + function.Name.Substring(1);
     }
 
+    // Members every class of a plugin's script declares, and members every C# object inherits.
+    private static readonly HashSet<string> classMemberNames = ["Bind", "GetIfBound", "Dispatcher", "Receiver", "Equals", "GetHashCode", "GetType", "ToString", "MemberwiseClone", "ReferenceEquals", "Finalize"];
+
+    internal static string? GetUnavailableReason(ScriptClass? instanceClass, string scriptName, string memberName)
+    {
+        if (instanceClass == null)
+        {
+            return null;
+        }
+        string className = GetClassName(scriptName);
+        if (memberName == className)
+        {
+            return $"a C# member cannot have the name of its class, {className}";
+        }
+        return classMemberNames.Contains(memberName) ? $"the generated class {className} already has a member named {memberName}" : null;
+    }
+
+    /// <summary>
+    /// Renders a script as a static class whose instance members extend PapyrusScript{T}, or, given <paramref name="scriptClass"/> and a script that extends a game class,
+    /// as a class whose instances are bound to an object.
+    /// </summary>
     internal static string? Render(PapyrusScript script, string namespaceName, PapyrusTypes types, IReadOnlyDictionary<string, string?> parents, ICollection<string> contestedNames,
-        ICollection<OmittedMember> omittedMembers, ICollection<string> generatedNames, PapyrusAnnotations annotations, string generatorName)
+        ICollection<OmittedMember> omittedMembers, ICollection<string> generatedNames, PapyrusAnnotations annotations, string generatorName, ScriptClass? scriptClass = null)
     {
         string? receiverClass = GetReceiverClass(script, types, parents);
         string? receiver = receiverClass == null ? null : types.GetReceiverType(receiverClass);
+        ScriptClass? instanceClass = receiver == null ? null : scriptClass;
         HashSet<string> headings = GetHeadings(script);
         List<string> methods = [];
         List<string> staticMethods = [];
@@ -68,23 +91,36 @@ internal static class PapyrusWrapperRenderer
                 omittedMembers.Add(new OmittedMember(script.Name, function.Name, $"no C# type corresponds to the Papyrus type {unmappedType}", function.Line));
                 continue;
             }
-            bool onClass = function.IsGlobal || contestedNames.Contains(function.Name);
+            if (GetUnavailableReason(instanceClass, script.Name, GetMethodName(function)) is { } unavailableReason)
+            {
+                omittedMembers.Add(new OmittedMember(script.Name, function.Name, unavailableReason, function.Line));
+                continue;
+            }
+            // Contested names concern extension members, which a script's class does not declare.
+            bool onClass = function.IsGlobal || (instanceClass == null && contestedNames.Contains(function.Name));
             string comment = GetCommentText(function);
             ref string last = ref (onClass ? ref lastOnClass : ref lastOnWrapper);
-            (onClass ? staticMethods : methods).Add(RenderMember(script, function, types, receiver, headings, onClass, comment == last, annotations));
+            (onClass ? staticMethods : methods).Add(RenderMember(script, function, types, receiver, headings, onClass, comment == last, annotations, instanceClass));
             last = comment;
             generatedNames.Add(GetMethodName(function));
         }
         // Papyrus writes enums as constant properties. Most of their comments head a run and describe the family, so each is written as a plain comment, not a summary.
-        List<string> constants = [.. script.Properties
-            .Where(property => IsConstant(property, types))
-            .Select(property => RenderHeading(property.Comment, "    ") + $"    public const {types.GetValueType(property.Type)} {property.Name} = {RenderLiteral(property.Type, property.Value, types)};")];
-        var propertyRenderer = new PapyrusPropertyRenderer(script.Name, types, receiver, annotations, methods, omittedMembers, generatedNames);
+        List<string> constants = [];
+        foreach (PapyrusProperty property in script.Properties.Where(property => IsConstant(property, types)))
+        {
+            if (GetUnavailableReason(instanceClass, script.Name, property.Name) is { } unavailableReason)
+            {
+                omittedMembers.Add(new OmittedMember(script.Name, property.Name, unavailableReason, property.Line));
+                continue;
+            }
+            constants.Add(RenderHeading(property.Comment, "    ") + $"    public {instanceClass?.Declare(property.Name)}const {types.GetValueType(property.Type)} {property.Name} = {RenderLiteral(property.Type, property.Value, types)};");
+        }
+        var propertyRenderer = new PapyrusPropertyRenderer(script.Name, types, receiver, annotations, methods, omittedMembers, generatedNames, instanceClass);
         foreach (PapyrusProperty property in script.Properties.Where(property => !IsConstant(property, types)))
         {
             propertyRenderer.Add(property);
         }
-        if (methods.Count == 0 && staticMethods.Count == 0 && constants.Count == 0)
+        if (instanceClass == null && methods.Count == 0 && staticMethods.Count == 0 && constants.Count == 0)
         {
             return null;
         }
@@ -105,7 +141,10 @@ internal static class PapyrusWrapperRenderer
             usings.Add("System");
         }
         string directives = CSharpFormatting.RenderDirectives(usings);
-        string body = RenderBlock(script.Name, methods, staticMethods, constants, receiverClass == null ? null : types.GetInterfaceType(receiverClass), receiver);
+        string? constraint = receiverClass == null ? null : types.GetInterfaceType(receiverClass);
+        string className = GetClassName(script.Name);
+        string declaration = instanceClass == null ? $"static class {className}" : instanceClass.BaseClassName == null ? $"class {className}" : $"class {className} : {instanceClass.BaseClassName}";
+        string body = instanceClass == null ? RenderBlock(script.Name, methods, staticMethods, constants, constraint, receiver) : RenderClassBlock(script.Name, instanceClass, methods, staticMethods, constants, (constraint ?? receiver)!);
         return $$"""
             // Generated by {{generatorName}} from {{script.Name}}.psc. Do not edit.
             #nullable enable
@@ -115,7 +154,7 @@ internal static class PapyrusWrapperRenderer
             /// <summary>
             /// Functions and comments from {{script.Name}}.psc.{{RenderPreamble(script)}}
             /// </summary>
-            public static class {{GetClassName(script.Name)}}
+            public {{declaration}}
             {
             {{body}}
             }
@@ -140,6 +179,38 @@ internal static class PapyrusWrapperRenderer
         return string.Join("\n\n", parts);
     }
 
+    /// <summary>A derived class declares no receiver of its own, and hides the static members of its base class, which have the same names and parameters.</summary>
+    private static string RenderClassBlock(string scriptName, ScriptClass instanceClass, IEnumerable<string> methods, IEnumerable<string> staticMethods, IEnumerable<string> constants, string receiverType)
+    {
+        string className = GetClassName(scriptName);
+        List<string> parts =
+        [
+            "    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>\n"
+                + $"    public static {instanceClass.Declare("Dispatcher")}PapyrusScriptDispatcher Dispatcher {{ get; }} = new PapyrusScriptDispatcher(\"{scriptName}\");"
+        ];
+        if (instanceClass.BaseClassName == null)
+        {
+            parts.Add($"    /// <summary>The object this instance of {scriptName} is bound to.</summary>\n    private protected IPapyrusObject Receiver {{ get; }}");
+            parts.Add($"    private protected {className}(IPapyrusObject receiver) => Receiver = receiver;");
+        }
+        else
+        {
+            parts.Add($"    private protected {className}(IPapyrusObject receiver) : base(receiver)\n    {{\n    }}");
+        }
+        parts.Add($"    /// <summary>Binds {scriptName} to <paramref name=\"receiver\"/>, unless it or a script that extends it is bound already, and returns the bound instance.</summary>\n"
+            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.Bind(IPapyrusObject)\" path=\"/remarks\"/>\n"
+            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.Bind(IPapyrusObject)\" path=\"/exception\"/>\n"
+            + $"    public static {instanceClass.Declare("Bind")}{className} Bind({receiverType} receiver)\n    {{\n        Dispatcher.Bind(receiver);\n        return new {className}(receiver);\n    }}");
+        parts.Add($"    /// <summary>Returns the instance of {scriptName}, or of a script that extends it, bound to <paramref name=\"receiver\"/>, or <c>null</c> if none is bound.</summary>\n"
+            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)\" path=\"/remarks\"/>\n"
+            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)\" path=\"/exception\"/>\n"
+            + $"    public static {instanceClass.Declare("GetIfBound")}{className}? GetIfBound({receiverType} receiver) => Dispatcher.IsBoundTo(receiver) ? new {className}(receiver) : null;");
+        parts.AddRange(constants);
+        parts.AddRange(methods);
+        parts.AddRange(staticMethods);
+        return string.Join("\n\n", parts);
+    }
+
     private static string? FindUnmappedType(PapyrusFunction function, PapyrusTypes types)
     {
         if (function.ReturnType != null && types.GetValueType(function.ReturnType) == null)
@@ -149,7 +220,7 @@ internal static class PapyrusWrapperRenderer
         return function.Parameters.FirstOrDefault(parameter => types.GetValueType(parameter.Type) == null)?.Type;
     }
 
-    private static string RenderMember(PapyrusScript script, PapyrusFunction function, PapyrusTypes types, string? receiver, ICollection<string> headings, bool onClass, bool repeated, PapyrusAnnotations annotations)
+    private static string RenderMember(PapyrusScript script, PapyrusFunction function, PapyrusTypes types, string? receiver, ICollection<string> headings, bool onClass, bool repeated, PapyrusAnnotations annotations, ScriptClass? instanceClass)
     {
         (Dictionary<int, string> typeParametersByIndex, string constraints) = GetTypeParameters(function, types);
         int requiredCount = function.Parameters.Count - CountDefaulted(function, types);
@@ -160,11 +231,12 @@ internal static class PapyrusWrapperRenderer
         string typeParameters = typeParametersByIndex.Count == 0 ? "" : $"<{string.Join(", ", typeParametersByIndex.Values)}>";
         string? resultType = function.ReturnType == null ? null : GetResultType(script, function, types, annotations);
         string typeArgument = resultType == null ? "" : $"<{resultType}>";
+        string hidingModifier = instanceClass?.Declare(GetMethodName(function)) ?? "";
 
         List<string> arguments = [];
         if (!function.IsGlobal)
         {
-            arguments.Add(onClass ? "self" : "self.Receiver");
+            arguments.Add(onClass ? "self" : instanceClass != null ? "Receiver" : "self.Receiver");
         }
         arguments.Add($"\"{function.Name}\"");
         if (function.Parameters.Count > 0)
@@ -172,7 +244,8 @@ internal static class PapyrusWrapperRenderer
             arguments.Add("new PapyrusArguments()" + string.Concat(function.Parameters.Select(parameter => $".Add({GetParameterName(parameter)})")));
         }
 
-        string indent = onClass ? "    " : "        ";
+        // An extension block nests its members one level deeper than a class's.
+        string indent = onClass || instanceClass != null ? "    " : "        ";
         // PapyrusArguments records the arguments and the call allocates them, so building the arguments throws only usage errors, and the task is returned directly.
         List<string> arrayNames = [.. function.Parameters.Where(parameter => PapyrusTypes.IsArray(parameter.Type)).Select(GetParameterName)];
         return (repeated ? "" : RenderSummary(function, headings, indent))
@@ -180,7 +253,7 @@ internal static class PapyrusWrapperRenderer
             + RenderArrayLengthException(arrayNames, indent)
             + (IsDeprecated(function) ? RenderPapyrusDeprecation(script, function, types, indent)
                 : annotations.RenderFunctionObsolete(script, function, types, receiver, onClass, typeParametersByIndex, constraints, indent))
-            + $"{indent}public {(onClass ? "static " : "")}{(resultType == null ? "Task" : $"Task<{resultType}>")} "
+            + $"{indent}public {(onClass ? "static " : "")}{hidingModifier}{(resultType == null ? "Task" : $"Task<{resultType}>")} "
             + $"{GetMethodName(function)}{typeParameters}({parameters}){constraints} => Dispatcher.CallAsync{typeArgument}({string.Join(", ", arguments)}){types.GetNullForgivingOperator(function.ReturnType)};";
     }
 

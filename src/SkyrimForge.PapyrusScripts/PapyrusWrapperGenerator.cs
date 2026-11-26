@@ -94,14 +94,28 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
             }
         }
 
-        Dictionary<string, HashSet<string>> contestedNames = PapyrusContestedNames.Find(scripts.ToDictionary(entry => entry.Key, entry => entry.Value.Script!, StringComparer.OrdinalIgnoreCase), parents);
         var annotations = new PapyrusAnnotations();
+        // Inherited and declared member names. Null while the script renders, which ends a cycle of scripts.
+        // A static class has an empty list, since every script that extends it also renders as a static class.
+        var memberNamesByScript = new Dictionary<string, IReadOnlyList<string>?>(StringComparer.OrdinalIgnoreCase);
         foreach (PscFile file in scripts.Values)
         {
+            Render(file);
+        }
+
+        // Renders the extended script first, since the class must mark each member that hides one of the base class's members.
+        IReadOnlyList<string>? Render(PscFile file)
+        {
             PapyrusScript script = file.Script!;
+            if (memberNamesByScript.TryGetValue(script.Name, out IReadOnlyList<string>? knownNames))
+            {
+                return knownNames;
+            }
+            memberNamesByScript[script.Name] = null;
+
+            ScriptClass scriptClass = script.Parent != null && scripts.TryGetValue(script.Parent, out PscFile? parentFile) && Render(parentFile) is { } parentNames ? new ScriptClass(PapyrusWrapperRenderer.GetClassName(parentFile.Script!.Name), parentNames) : new ScriptClass(null, []);
             List<OmittedMember> omittedMembers = [];
-            string? source = PapyrusWrapperRenderer.Render(script, namespaceName, types, parents, contestedNames.TryGetValue(script.Name, out HashSet<string>? names) ? names : [],
-                omittedMembers, [], annotations, "SkyrimForge");
+            string? source = PapyrusWrapperRenderer.Render(script, namespaceName, types, parents, [], omittedMembers, [], annotations, "SkyrimForge", scriptClass);
             if (source != null)
             {
                 // A function or property without a comment in the .psc becomes a member without a summary.
@@ -114,6 +128,9 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
                 Location location = Location.Create(file.Path, line.Span, file.Text.Lines.GetLinePositionSpan(line.Span));
                 context.ReportDiagnostic(Diagnostic.Create(omittedMember, location, member.Script, member.Member, member.Reason));
             }
+            IReadOnlyList<string> memberNames = scriptClass.MemberNames;
+            memberNamesByScript[script.Name] = memberNames;
+            return memberNames;
         }
     }
 }

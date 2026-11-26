@@ -25,9 +25,10 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
     private static readonly DiagnosticDescriptor omittedMember = new("SF1005", "No C# member is generated for a Papyrus function or property",
         "No C# member is generated for {0}.{1}, because {2}", category, DiagnosticSeverity.Warning, isEnabledByDefault: true);
 
-    private static readonly PapyrusTypes types = new(
-        PapyrusTypeNames.Known.ToDictionary(entry => entry.Value, entry => entry.Key.Substring(gameNamespacePrefix.Length), StringComparer.OrdinalIgnoreCase),
-        PapyrusTypeNames.Interfaces);
+    private static readonly Dictionary<string, string> views =
+        PapyrusTypeNames.Known.ToDictionary(entry => entry.Value, entry => entry.Key.Substring(gameNamespacePrefix.Length), StringComparer.OrdinalIgnoreCase);
+
+    private static readonly PapyrusTypes gameTypes = new(views, PapyrusTypeNames.Interfaces);
 
     /// <inheritdoc/>
     public void Initialize(IncrementalGeneratorInitializationContext context)
@@ -93,6 +94,17 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
                 scripts[script.Name] = file;
             }
         }
+
+        // A property whose type is a script that extends a game class has that script's class as its C# type.
+        var scriptTypes = new Dictionary<string, ScriptType>(StringComparer.OrdinalIgnoreCase);
+        foreach (PapyrusScript script in scripts.Values.Select(file => file.Script!))
+        {
+            if (PapyrusWrapperRenderer.GetReceiverClass(script, gameTypes, parents) is { } receiverClass)
+            {
+                scriptTypes[script.Name] = new ScriptType(PapyrusWrapperRenderer.GetClassName(script.Name), gameTypes.GetValueType(receiverClass)!);
+            }
+        }
+        var types = new PapyrusTypes(views, PapyrusTypeNames.Interfaces, scriptTypes);
 
         var annotations = new PapyrusAnnotations();
         // Inherited and declared member names. Null while the script renders, which ends a cycle of scripts.

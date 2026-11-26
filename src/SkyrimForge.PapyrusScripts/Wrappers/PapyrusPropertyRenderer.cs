@@ -16,17 +16,26 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
 
     internal void Add(PapyrusProperty property)
     {
+        ScriptType? scriptType = types.GetScriptType(property.Type);
         if (receiver == null)
         {
             omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"neither {scriptName} nor a script it extends is a game class with a C# type, so the generated property would have no receiver", property.Line));
         }
-        else if (types.GetValueType(property.Type) == null)
+        else if (scriptType == null && types.GetValueType(property.Type) == null)
         {
             omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"no C# type corresponds to the Papyrus type {property.Type}", property.Line));
+        }
+        else if (scriptType != null && !property.IsAuto)
+        {
+            omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"its type is the script {property.Type}, and only an Auto property of a script's type is generated", property.Line));
         }
         else if (PapyrusWrapperRenderer.GetUnavailableReason(instanceClass, scriptName, property.Name) is { } unavailableReason)
         {
             omittedMembers.Add(new OmittedMember(scriptName, property.Name, unavailableReason, property.Line));
+        }
+        else if (scriptType != null)
+        {
+            AddScriptProperty(property, scriptType);
         }
         else if (property.IsAuto)
         {
@@ -42,22 +51,36 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     {
         string surfaceType = types.GetDispatchResultType(property.Type);
         string readExpression = $"Dispatcher.GetProperty<{surfaceType}>({receiverArgument}, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)}";
-        string head = CSharpFormatting.RenderSummary(property.Comment, indent) + annotations.RenderPropertyObsolete(scriptName, property, types, receiver);
 
-        // Only a scalar has one C# property for both directions. An object property's setter accepts the interface, and its getter returns the view.
+        // Of the properties this method renders, only a scalar has one C# property for both directions.
+        // An object property's setter accepts the interface, and its getter returns the view.
         string writeCall = $"Dispatcher.SetProperty({receiverArgument}, \"{property.Name}\", value)";
         if (property.IsWritable && PapyrusTypes.IsScalar(property.Type))
         {
-            methods.Add($"{head}{indent}public {Declare(property.Name)}{surfaceType} {property.Name}\n{indent}{{\n{indent}    get => {readExpression};\n{indent}    set => {writeCall};\n{indent}}}");
+            AddProperty(property, surfaceType, readExpression, writeCall);
             return;
         }
 
-        methods.Add($"{head}{indent}public {Declare(property.Name)}{surfaceType} {property.Name} => {readExpression};");
+        AddProperty(property, surfaceType, readExpression, null);
         if (!property.IsWritable)
         {
             return;
         }
         AddObjectOrArraySetter(property, writeCall);
+    }
+
+    /// <summary>The variable stores an instance of the script, which is read and written as the object the instance is bound to.</summary>
+    private void AddScriptProperty(PapyrusProperty property, ScriptType scriptType)
+    {
+        string readExpression = $"Dispatcher.GetProperty<{scriptType.View}?>({receiverArgument}, \"{property.Name}\") is {{ }} receiver ? {scriptType.ClassName}.GetIfBound(receiver) : null";
+        AddProperty(property, scriptType.ClassName + "?", readExpression, property.IsWritable ? $"Dispatcher.SetProperty({receiverArgument}, \"{property.Name}\", value?.Receiver)" : null);
+    }
+
+    private void AddProperty(PapyrusProperty property, string surfaceType, string readExpression, string? writeCall)
+    {
+        string declaration = CSharpFormatting.RenderSummary(property.Comment, indent) + annotations.RenderPropertyObsolete(scriptName, property, types, receiver)
+            + $"{indent}public {Declare(property.Name)}{surfaceType} {property.Name}";
+        methods.Add(writeCall == null ? $"{declaration} => {readExpression};" : $"{declaration}\n{indent}{{\n{indent}    get => {readExpression};\n{indent}    set => {writeCall};\n{indent}}}");
     }
 
     private void AddFullProperty(PapyrusProperty property)

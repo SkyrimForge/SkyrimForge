@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 namespace SkyrimForge.PapyrusScripts;
 
-internal sealed class PapyrusTypes(IReadOnlyDictionary<string, string> views, IReadOnlyDictionary<string, string> interfacesByView)
+internal sealed class PapyrusTypes(IReadOnlyDictionary<string, string> views, IReadOnlyDictionary<string, string> interfacesByView,
+    IReadOnlyDictionary<string, ScriptType>? scriptTypes = null)
 {
     private static readonly Dictionary<string, string> scalars = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -31,6 +32,12 @@ internal sealed class PapyrusTypes(IReadOnlyDictionary<string, string> views, IR
         string element = array ? GetElementTypeName(papyrusType) : papyrusType;
         string? mappedType = scalars.TryGetValue(element, out string? scalar) ? scalar : views.TryGetValue(element, out string? view) ? view : null;
         return mappedType == null ? null : array ? mappedType + "[]" : mappedType;
+    }
+
+    /// <summary>Returns the class of a plugin's script, or null for any other type. A game class whose source the plugin includes is a view, not a script's class.</summary>
+    internal ScriptType? GetScriptType(string papyrusType)
+    {
+        return !views.ContainsKey(papyrusType) && scriptTypes != null && scriptTypes.TryGetValue(papyrusType, out ScriptType? scriptType) ? scriptType : null;
     }
 
     internal string? GetInterfaceType(string papyrusType)

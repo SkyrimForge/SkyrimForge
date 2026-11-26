@@ -135,7 +135,10 @@ public sealed class PapyrusScriptDispatcher
     /// Writes a Papyrus object, or None for null, into an Auto object property of this script on a receiver.
     /// A literal <c>null</c> matches several overloads and does not compile, so pass <c>(IPapyrusObject?)null</c>.
     /// </summary>
-    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <remarks>
+    /// A property declaring a script's class stores that script's instance bound to the object, and the write fails if none is bound.
+    /// Write a full property through <see cref="CallSetter(IPapyrusObject, string, int)"/>. Call on the game's thread.
+    /// </remarks>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/exception"/>
     public void SetProperty(IPapyrusObject receiver, string propertyName, IPapyrusObject? value)
     {

@@ -19,7 +19,7 @@ internal static class PapyrusWrapperRenderer
         + "namespace new null object operator out override params private protected public readonly ref return "
         + "sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using virtual void volatile while").Split(' ')];
 
-    private static string? GetReceiverClass(PapyrusScript script, PapyrusTypes types, IReadOnlyDictionary<string, string?> parents)
+    internal static string? GetReceiverClass(PapyrusScript script, PapyrusTypes types, IReadOnlyDictionary<string, string?> parents)
     {
         var visitedNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         for (string? current = script.Name; current != null && visitedNames.Add(current);
@@ -190,7 +190,7 @@ internal static class PapyrusWrapperRenderer
         ];
         if (instanceClass.BaseClassName == null)
         {
-            parts.Add($"    /// <summary>The object this instance of {scriptName} is bound to.</summary>\n    private protected IPapyrusObject Receiver {{ get; }}");
+            parts.Add($"    /// <summary>The object this instance of {scriptName} is bound to.</summary>\n    internal IPapyrusObject Receiver {{ get; }}");
             parts.Add($"    private protected {className}(IPapyrusObject receiver) => Receiver = receiver;");
         }
         else

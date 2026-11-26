@@ -32,8 +32,28 @@ internal static class PapyrusPropertyAccessor
     public static void SetObject(IPapyrusObject receiver, string className, string propertyName, IPapyrusObject? value)
     {
         // The class is read first. The other order writes a handle into a variable declared as something else, without a report.
-        int classId = GetDeclaredClassId(className, propertyName, "write");
-        PapyrusObjectType.Write(GetPropertyVariable(receiver, className, propertyName, "write").Address, value, classId);
+        int status = ReadDeclaredClass(className, propertyName, out int classId);
+        if (status is not (0 or 5))
+        {
+            throw CreateClassException(status, className, propertyName, "write");
+        }
+        nint variable = GetPropertyVariable(receiver, className, propertyName, "write").Address;
+        if (status == 0)
+        {
+            PapyrusObjectType.Write(variable, value, classId);
+            return;
+        }
+        // Status 5 marks a script's class, whose variable stores the script instance bound to the value.
+        int writeStatus = NativePapyrus.SF_Papyrus_SetVariableScriptObject(variable, className, propertyName, value?.Address ?? 0, value == null ? 0 : PapyrusObjectType.GetTypeId(value));
+        if (writeStatus != 0)
+        {
+            throw new InvalidOperationException(writeStatus switch
+            {
+                1 => $"{className}.{propertyName} does not declare a script's class.",
+                2 => $"No instance of the script class {className}.{propertyName} declares is bound to the {value!.GetType().Name}, so the property cannot store it.",
+                _ => $"Writing {className}.{propertyName} returned the unrecognized status {writeStatus}."
+            });
+        }
     }
 
     public static void SetArray<T>(IPapyrusObject receiver, string className, string propertyName, IReadOnlyCollection<T>? values, Action<Variable, T> setEntry)
@@ -104,13 +124,19 @@ internal static class PapyrusPropertyAccessor
 
     internal static int GetDeclaredClassId(string className, string propertyName, string operation)
     {
-        int status = NativePapyrus.SF_Papyrus_PropertyType(className, propertyName, out TypeInfo.RawType rawType, out int declaredClass);
+        int status = ReadDeclaredClass(className, propertyName, out int classId);
+        return status == 0 ? classId : throw CreateClassException(status, className, propertyName, operation);
+    }
+
+    private static int ReadDeclaredClass(string className, string propertyName, out int classId)
+    {
+        int status = NativePapyrus.SF_Papyrus_PropertyType(className, propertyName, out TypeInfo.RawType rawType, out classId);
         // The type is kNone only for a property not found.
         if (rawType is not (TypeInfo.RawType.kObject or TypeInfo.RawType.kNone))
         {
             throw new InvalidOperationException($"{className}.{propertyName} is not declared as an object, so no form, quest alias, or active magic effect can be written to it.");
         }
-        return status == 0 ? declaredClass : throw CreateClassException(status, className, propertyName, operation);
+        return status;
     }
 
     public static PapyrusType? GetPropertyType(string className, string propertyName)
@@ -155,7 +181,7 @@ internal static class PapyrusPropertyAccessor
             1 => $"There is no Papyrus virtual machine, so the {operation} of {className}.{propertyName} did not happen.",
             2 => $"The Papyrus virtual machine has no script class {className}, or the class did not link.",
             3 => $"{className} declares no property called {propertyName}.",
-            5 => $"{className}.{propertyName} declares a script's class rather than one of the game's classes, so no object can be written to it from C#.",
+            5 => $"{className}.{propertyName} declares a script's class rather than one of the game's classes, and C# writes an object to such a property only when it is Auto.",
             6 => $"Reading the class {className}.{propertyName} declares faulted.",
             _ => $"Reading the class {className}.{propertyName} declares returned the unrecognized status {status}."
         });
@@ -182,6 +208,9 @@ internal static partial class NativePapyrus
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_PropertyType(string className, string propertyName, out TypeInfo.RawType rawType, out int typeId);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial int SF_Papyrus_SetVariableScriptObject(nint variable, string className, string propertyName, nint papyrusObject, int typeId);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_PropertyArray(string className, string propertyName, nint variable, uint size, out nint array, out int elementTypeId);

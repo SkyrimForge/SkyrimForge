@@ -188,6 +188,35 @@ SF_EXPORT std::int32_t SF_Papyrus_PropertyType(const char* className,
 	*rawType = property != nullptr ? property->type.GetUnmangledRawType() : RE::BSScript::TypeInfo::RawType::kNone;
 	return status;
 }
+// Writes the instance of the property's declared script class that is bound to object, or None for a null object.
+// PackHandle looks the object up by the nearest game class instead, which finds any script bound to the object that extends that class.
+// Returns 0, 1 for a property that does not declare a script's class, and 2 for an object with no instance of that class bound to it.
+SF_EXPORT std::int32_t SF_Papyrus_SetVariableScriptObject(RE::BSScript::Variable* variable, const char* className, const char* propertyName,
+	const void* object, std::int32_t typeId)
+{
+	RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> type;
+	const RE::BSScript::PropertyTypeInfo* property = nullptr;
+	std::int32_t declaredClass = 0;
+	// Status 5 also covers an object type with no class, for which GetTypeInfo returns null.
+	RE::BSScript::ObjectTypeInfo* scriptClass = FindDeclaredProperty(className, propertyName, type, property, declaredClass) == 5 && property->type.IsObject()
+		? property->type.GetTypeInfo() : nullptr;
+	if (scriptClass == nullptr)
+	{
+		return 1;
+	}
+	if (object == nullptr)
+	{
+		variable->SetNone();
+		return 0;
+	}
+	RE::BSTSmartPointer<RE::BSScript::Object> instance;
+	if (!FindBoundObject(RE::BSScript::Internal::VirtualMachine::GetSingleton(), object, typeId, scriptClass->GetName(), instance) || !instance)
+	{
+		return 2;
+	}
+	variable->SetObject(instance, scriptClass->GetRawType());
+	return 0;
+}
 SF_EXPORT std::int32_t SF_Papyrus_PropertyArray(const char* className,
 	const char* propertyName, RE::BSScript::Variable* variable, std::uint32_t size,
 	RE::BSScript::Array** array, std::int32_t* elementType)

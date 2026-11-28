@@ -23,7 +23,7 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
         category, DiagnosticSeverity.Error, isEnabledByDefault: true);
 
     private static readonly DiagnosticDescriptor omittedMember = new("SF1005", "No C# member is generated for a Papyrus function or property",
-        "No C# member is generated for {0}.{1}, because {2}", category, DiagnosticSeverity.Warning, isEnabledByDefault: true);
+        "No C# member is generated for {0}.{1} because {2}", category, DiagnosticSeverity.Warning, isEnabledByDefault: true);
 
     private static readonly Dictionary<string, string> views =
         PapyrusTypeNames.Known.ToDictionary(entry => entry.Value, entry => entry.Key.Substring(gameNamespacePrefix.Length), StringComparer.OrdinalIgnoreCase);

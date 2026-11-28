@@ -72,6 +72,10 @@ public static class ObjectReferenceExtensions
         /// <remarks>Null if the reference has no lock or its lock takes no key. Call on the game's thread.</remarks>
         public Key? Key => reference.GetLock()?.Key;
 
+        /// <summary>The reference's enable parent, as Papyrus's GetEnableParent returns it.</summary>
+        /// <remarks>Null if the reference has no enable parent or the handle to its parent resolves to no reference. Call on the game's thread.</remarks>
+        public ObjectReference? EnableParent => reference.ExtraList.GetByType(ExtraDataType.kEnableStateParent)?.AsExtraEnableStateParent()?.Parent;
+
         /// <summary>Locks or unlocks the reference, as Papyrus's Lock does.</summary>
         /// <param name="locked">
         /// Whether to lock the reference. Locking closes the reference if its ExtraAction contains kOpen, and adds a lock if it has none.

@@ -598,6 +598,7 @@ public static class ObjectReferenceScript
         public Task<bool> SetDisplayName(string name, bool force = false) => Dispatcher.CallAsync<bool>(self.Receiver, "SetDisplayName", new PapyrusArguments().Add(name).Add(force));
 
         /// <summary>Returns the enable parent object</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer ObjectReference.EnableParent.", DiagnosticId = "SF0004")]
         public Task<ObjectReference?> GetEnableParent() => Dispatcher.CallAsync<ObjectReference?>(self.Receiver, "GetEnableParent");
 
         /// <summary>Returns the player-made enchantment if there is one</summary>

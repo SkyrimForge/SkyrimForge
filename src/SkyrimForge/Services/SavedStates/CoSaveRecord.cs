@@ -4,7 +4,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Text.Json;
 
-namespace SkyrimForge.Infrastructure;
+namespace SkyrimForge;
 
 internal sealed record CoSaveRecord(Dictionary<string, CoSaveEntries>? EntriesByPlugin, Dictionary<string, Dictionary<uint, CoSaveEntries>>? EntriesByPluginAndForm)
 {

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace SkyrimForge.Infrastructure;
+namespace SkyrimForge;
 
 // The helpers are methods, because the serializer writes every readable property into the record.
 internal sealed class CoSaveEntries

@@ -39,4 +39,8 @@ public interface IPerPluginSavedState : ISavedStateEntries
     /// </exception>
     /// <exception cref="System.IO.IOException">The co-save file exists and could not be read.</exception>
     IReadOnlyDictionary<string, string> ReadStringsFromSave(string saveFileName);
+
+    /// <summary>Creates an empty store that no save loads or writes, for a test that runs a plugin without the game.</summary>
+    /// <remarks><see cref="ReadStringsFromSave"/> returns empty for every save.</remarks>
+    static IPerPluginSavedState CreateWithoutGame() => new PerPluginSavedState(new CoSaveStore(), string.Empty, _ => null);
 }

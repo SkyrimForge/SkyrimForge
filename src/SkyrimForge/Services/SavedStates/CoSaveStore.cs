@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace SkyrimForge.Infrastructure;
+namespace SkyrimForge;
 
 // Plugins call it from concurrent worker threads, so every member acquires entriesLock and returns a copy.
 internal sealed class CoSaveStore

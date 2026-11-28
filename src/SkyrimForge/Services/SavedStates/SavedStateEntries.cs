@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace SkyrimForge.Infrastructure;
+namespace SkyrimForge;
 
 /// <summary>Resolves its scope on each call, so a view of a list element addresses its index rather than the entries it was read from.</summary>
 internal class SavedStateEntries(CoSaveStore store, CoSaveScope scope) : ISavedStateEntries

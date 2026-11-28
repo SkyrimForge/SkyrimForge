@@ -40,7 +40,8 @@ internal sealed class CoSave(ILog log)
     [UnmanagedCallersOnly]
     private static void OnRevert() => instance?.Revert();
 
-    public IPerPluginSavedState CreatePluginSavedState(string pluginTypeName) => new PerPluginSavedState(this, store, pluginTypeName);
+    public IPerPluginSavedState CreatePluginSavedState(string pluginTypeName) =>
+        new PerPluginSavedState(store, pluginTypeName, saveFileName => ReadEntries(pluginTypeName, saveFileName)?.Strings);
 
     public CoSaveEntries? ReadEntries(string pluginTypeName, string saveFileName)
     {

@@ -4,9 +4,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
-namespace SkyrimForge.Infrastructure;
+namespace SkyrimForge;
 
-internal sealed class PerPluginSavedState(CoSave coSave, CoSaveStore store, string pluginTypeName)
+/// <summary><paramref name="readStringsFromSave"/> returns the strings this plugin stored in a save, or null for a save with no co-save.</summary>
+internal sealed class PerPluginSavedState(CoSaveStore store, string pluginTypeName, Func<string, IReadOnlyDictionary<string, string>?> readStringsFromSave)
     : SavedStateEntries(store, new CoSaveScope(pluginTypeName, null, [])), IPerPluginSavedState
 {
     /// <inheritdoc/>
@@ -22,7 +23,6 @@ internal sealed class PerPluginSavedState(CoSave coSave, CoSaveStore store, stri
     public IReadOnlyDictionary<string, string> ReadStringsFromSave(string saveFileName)
     {
         ArgumentNullException.ThrowIfNull(saveFileName);
-        IReadOnlyDictionary<string, string>? strings = coSave.ReadEntries(pluginTypeName, saveFileName)?.Strings;
-        return strings ?? ReadOnlyDictionary<string, string>.Empty;
+        return readStringsFromSave(saveFileName) ?? ReadOnlyDictionary<string, string>.Empty;
     }
 }

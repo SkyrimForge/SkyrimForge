@@ -27,6 +27,11 @@
     </PropertyGroup>
     <ItemGroup>
       <_SkyrimForgePapyrusScript Include="$(_SkyrimForgeScriptSource)\*.psc" />
+      <!--
+      A .psc listed as AdditionalFiles outside Scripts\Source, such as another mod's script, is imported and not compiled,
+      so a script in Scripts\Source can extend or call it.
+      -->
+      <_SkyrimForgeImportScript Include="@(AdditionalFiles->'%(FullPath)')" Exclude="@(_SkyrimForgePapyrusScript)" Condition="'%(Extension)' == '.psc'" />
       <_SkyrimForgeCompiledScript Include="@(_SkyrimForgePapyrusScript->'$(_SkyrimForgeScriptOutput)\%(Filename).pex')" />
       <_SkyrimForgeCopiedSource Include="@(_SkyrimForgePapyrusScript->'$(_SkyrimForgeSourceOutput)\%(Filename)%(Extension)')" />
     </ItemGroup>
@@ -53,13 +58,15 @@
   -->
   <Target Name="_SkyrimForgeCompilePapyrusScripts"
     Condition="'@(_SkyrimForgePapyrusScript)' != '' and Exists('$(_SkyrimForgePapyrusCompiler)') and Exists('$(_SkyrimForgePapyrusFlags)')"
-    Inputs="@(_SkyrimForgePapyrusScript);$(_SkyrimForgePapyrusFlags)"
+    Inputs="@(_SkyrimForgePapyrusScript);@(_SkyrimForgeImportScript);$(_SkyrimForgePapyrusFlags)"
     Outputs="@(_SkyrimForgeCompiledScript)">
     <PropertyGroup>
       <!-- SKSE's versions of the game's scripts declare more functions, so they precede the game's. -->
       <_SkyrimForgeImports>$(_SkyrimForgeScriptSource)</_SkyrimForgeImports>
       <_SkyrimForgeImports Condition="Exists('$(_SkyrimForgeSkseScriptSource)')">$(_SkyrimForgeImports);$(_SkyrimForgeSkseScriptSource)</_SkyrimForgeImports>
       <_SkyrimForgeImports>$(_SkyrimForgeImports);$(_SkyrimForgeGameScriptSource)</_SkyrimForgeImports>
+      <!-- The folders of _SkyrimForgeImportScript are imported after the game's folder, so a copy of an SKSE or game script in one of them does not replace that script. -->
+      <_SkyrimForgeImports Condition="'@(_SkyrimForgeImportScript)' != ''">$(_SkyrimForgeImports);@(_SkyrimForgeImportScript->DirectoryName()->Distinct())</_SkyrimForgeImports>
     </PropertyGroup>
     <MakeDir Directories="$(_SkyrimForgeScriptOutput)" />
     <Exec Command="&quot;$(_SkyrimForgePapyrusCompiler)&quot; &quot;$(_SkyrimForgeScriptSource)&quot; -all -quiet &quot;-f=$(_SkyrimForgePapyrusFlags)&quot; &quot;-i=$(_SkyrimForgeImports)&quot; &quot;-o=$(_SkyrimForgeScriptOutput)&quot;"

@@ -78,6 +78,7 @@ internal static class PapyrusTypeNames
         { "SkyrimForge.Game.SoundDescriptor", "SoundDescriptor" },
         { "SkyrimForge.Game.Spell", "Spell" },
         { "SkyrimForge.Game.Static", "Static" },
+        { "SkyrimForge.Game.TESObjectACTI", "Activator" },
         { "SkyrimForge.Game.TalkingActivator", "TalkingActivator" },
         { "SkyrimForge.Game.TextureSet", "TextureSet" },
         { "SkyrimForge.Game.Topic", "Topic" },
@@ -102,6 +103,7 @@ internal static class PapyrusTypeNames
         { "MiscObject", "IMiscObject" },
         { "ObjectReference", "IObjectReference" },
         { "Package", "IPackage" },
-        { "Spell", "IPapyrusSpell" }
+        { "Spell", "IPapyrusSpell" },
+        { "TESObjectACTI", "ITESObjectACTI" }
     };
 }

@@ -60,7 +60,7 @@ internal static class PapyrusWrapperRenderer
     }
 
     // Members every class of a plugin's script declares, and members every C# object inherits.
-    private static readonly HashSet<string> classMemberNames = ["Bind", "GetIfBound", "Dispatcher", "Receiver", "Equals", "GetHashCode", "GetType", "ToString", "MemberwiseClone", "ReferenceEquals", "Finalize"];
+    private static readonly HashSet<string> classMemberNames = ["Bind", "GetBound", "GetIfBound", "Dispatcher", "Receiver", "Equals", "GetHashCode", "GetType", "ToString", "MemberwiseClone", "ReferenceEquals", "Finalize"];
 
     internal static string? GetUnavailableReason(ScriptClass? instanceClass, string scriptName, string memberName)
     {
@@ -222,6 +222,10 @@ internal static class PapyrusWrapperRenderer
             + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.Bind(IPapyrusObject)\" path=\"/remarks\"/>\n"
             + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.Bind(IPapyrusObject)\" path=\"/exception\"/>\n"
             + $"    public static {instanceClass.Declare("Bind")}{className} Bind({receiverType} receiver)\n    {{\n        Dispatcher.Bind(receiver);\n        return new {className}(receiver);\n    }}");
+        parts.Add($"    /// <summary>Returns the instance of {scriptName}, or of a script that extends it, bound to <paramref name=\"receiver\"/>, and throws if none is bound.</summary>\n"
+            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)\" path=\"/remarks\"/>\n"
+            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.ThrowIfNotBoundTo(IPapyrusObject)\" path=\"/exception\"/>\n"
+            + $"    public static {instanceClass.Declare("GetBound")}{className} GetBound({receiverType} receiver)\n    {{\n        Dispatcher.ThrowIfNotBoundTo(receiver);\n        return new {className}(receiver);\n    }}");
         parts.Add($"    /// <summary>Returns the instance of {scriptName}, or of a script that extends it, bound to <paramref name=\"receiver\"/>, or <c>null</c> if none is bound.</summary>\n"
             + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)\" path=\"/remarks\"/>\n"
             + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)\" path=\"/exception\"/>\n"

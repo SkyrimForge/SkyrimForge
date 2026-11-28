@@ -353,6 +353,30 @@ public sealed class PapyrusScriptDispatcher
         return IsBound(receiver, ScriptName);
     }
 
+    /// <summary>Throws unless an instance of this script, or of a script that extends it, is bound to <paramref name="receiver"/>.</summary>
+    /// <inheritdoc cref="IsBoundTo(IPapyrusObject)" path="/remarks"/>
+    /// <exception cref="ArgumentNullException"><paramref name="receiver"/> is <c>null</c>.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// No instance of this script, or of a script that extends it, is bound to <paramref name="receiver"/>, or no Papyrus virtual machine exists.
+    /// </exception>
+    public void ThrowIfNotBoundTo(IPapyrusObject receiver)
+    {
+        if (!IsBoundTo(receiver))
+        {
+            throw new InvalidOperationException($"Neither {ScriptName} nor a script that extends it is bound to {Describe(receiver)}. "
+                + "A script is bound to an object when a record attaches it to that object or a plugin binds it, and only while the script's .pex file is installed.");
+        }
+    }
+
+    private static string Describe(IPapyrusObject receiver) => receiver switch
+    {
+        { Address: 0 } => "a view over address zero",
+        IForm form => $"the form {form.FormID:X8}",
+        IAlias alias => alias.OwningQuest is { } quest ? $"the alias {alias.AliasName} of the quest {quest.FormID:X8}" : $"the alias {alias.AliasName}",
+        IActiveMagicEffect effect => effect.GetBaseObject() is { } magicEffect ? $"an active magic effect of the magic effect {magicEffect.FormID:X8}" : "an active magic effect",
+        _ => receiver.GetType().Name
+    };
+
     internal static bool IsBound(IPapyrusObject receiver, string className)
     {
         int status = NativePapyrus.SF_Papyrus_HasBoundObject(receiver.Address, PapyrusObjectType.GetTypeId(receiver), className);

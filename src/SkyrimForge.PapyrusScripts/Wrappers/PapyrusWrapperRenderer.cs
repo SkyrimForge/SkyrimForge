@@ -33,6 +33,20 @@ internal static class PapyrusWrapperRenderer
         return null;
     }
 
+    private static string GetNoReceiverReason(PapyrusScript script, IReadOnlyDictionary<string, string?> parents)
+    {
+        List<string> chain = [];
+        for (string? current = script.Parent; current != null && !chain.Contains(current, StringComparer.OrdinalIgnoreCase); current = parents[current])
+        {
+            chain.Add(current);
+            if (!parents.ContainsKey(current))
+            {
+                return $"{script.Name} extends {string.Join(", which extends ", chain)}, which is neither a game class with a C# type nor a script whose .psc is listed as AdditionalFiles";
+            }
+        }
+        return $"neither {script.Name} nor a script it extends is a game class with a C# type";
+    }
+
     internal static string GetClassName(string scriptName) => scriptName + "Script";
 
     internal static string GetParameterName(PapyrusParameter parameter)
@@ -83,7 +97,7 @@ internal static class PapyrusWrapperRenderer
         {
             if (!function.IsGlobal && receiver == null)
             {
-                omittedMembers.Add(new OmittedMember(script.Name, function.Name, $"neither {script.Name} nor a script it extends is a game class with a C# type, so the generated function would have no receiver", function.Line));
+                omittedMembers.Add(new OmittedMember(script.Name, function.Name, $"{GetNoReceiverReason(script, parents)}, so the generated function would have no receiver", function.Line));
                 continue;
             }
             if (FindUnmappedType(function, types) is { } unmappedType)
@@ -118,6 +132,11 @@ internal static class PapyrusWrapperRenderer
         var propertyRenderer = new PapyrusPropertyRenderer(script.Name, types, receiver, annotations, methods, omittedMembers, generatedNames, instanceClass);
         foreach (PapyrusProperty property in script.Properties.Where(property => !IsConstant(property, types)))
         {
+            if (receiver == null)
+            {
+                omittedMembers.Add(new OmittedMember(script.Name, property.Name, $"{GetNoReceiverReason(script, parents)}, so the generated property would have no receiver", property.Line));
+                continue;
+            }
             propertyRenderer.Add(property);
         }
         if (instanceClass == null && methods.Count == 0 && staticMethods.Count == 0 && constants.Count == 0)

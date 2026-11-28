@@ -17,11 +17,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     internal void Add(PapyrusProperty property)
     {
         ScriptType? scriptType = types.GetScriptType(property.Type);
-        if (receiver == null)
-        {
-            omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"neither {scriptName} nor a script it extends is a game class with a C# type, so the generated property would have no receiver", property.Line));
-        }
-        else if (scriptType == null && types.GetValueType(property.Type) == null)
+        if (scriptType == null && types.GetValueType(property.Type) == null)
         {
             omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"no C# type corresponds to the Papyrus type {property.Type}", property.Line));
         }

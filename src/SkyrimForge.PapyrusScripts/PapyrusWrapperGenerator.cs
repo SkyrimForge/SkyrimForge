@@ -17,8 +17,6 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
 {
     private const string category = "SkyrimForge.Papyrus";
 
-    private const string gameNamespacePrefix = "SkyrimForge.Game.";
-
     private static readonly DiagnosticDescriptor missingScriptname = new("SF1004", "The .psc declares no Scriptname", "{0} declares no Scriptname, so no C# is generated from it",
         category, DiagnosticSeverity.Error, isEnabledByDefault: true);
 
@@ -26,7 +24,7 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
         "No C# member is generated for {0}.{1} because {2}", category, DiagnosticSeverity.Warning, isEnabledByDefault: true);
 
     private static readonly Dictionary<string, string> views =
-        PapyrusTypeNames.Known.ToDictionary(entry => entry.Value, entry => entry.Key.Substring(gameNamespacePrefix.Length), StringComparer.OrdinalIgnoreCase);
+        PapyrusTypeNames.Known.ToDictionary(entry => entry.Value, entry => entry.Key, StringComparer.OrdinalIgnoreCase);
 
     private static readonly PapyrusTypes gameTypes = new(views, PapyrusTypeNames.Interfaces);
 

@@ -72,7 +72,7 @@ internal sealed class PapyrusScriptDeclaration
 
         ITypeSymbol? extendedType = attribute.NamedArguments.FirstOrDefault(argument => argument.Key == "Extends").Value.Value as ITypeSymbol;
         string? extendedScriptName = null;
-        if (extendedType != null && !PapyrusTypeNames.Known.TryGetValue(extendedType.ToDisplayString(), out extendedScriptName))
+        if (extendedType != null && !PapyrusTypeNames.KnownByFullName.TryGetValue(extendedType.ToDisplayString(), out extendedScriptName))
         {
             errors.Add(Diagnostic.Create(unsupportedScript, attributeLocation,
                 $"{extendedType.ToDisplayString()} has no Papyrus script type, so {scriptName} cannot extend it."));
@@ -199,7 +199,7 @@ internal sealed class PapyrusScriptDeclaration
             SpecialType.System_Single => "float",
             SpecialType.System_Boolean => "bool",
             SpecialType.System_String => "string",
-            _ => PapyrusTypeNames.Known.TryGetValue(underlyingType.ToDisplayString(), out string? papyrusType) ? papyrusType : null
+            _ => PapyrusTypeNames.KnownByFullName.TryGetValue(underlyingType.ToDisplayString(), out string? papyrusType) ? papyrusType : null
         };
     }
 }

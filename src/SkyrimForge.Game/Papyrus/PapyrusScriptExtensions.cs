@@ -31,5 +31,11 @@ public static class PapyrusScriptExtensions
         {
             await self.RemoveItem(akItemToRemove.Form, aiCount, abSilent, akOtherContainer);
         }
+
+        /// <summary>
+        /// Enables this reference with Papyrus's Enable if <paramref name="enabled"/> is true, and otherwise disables it with Disable,
+        /// passing <paramref name="fade"/> as abFadeIn or abFadeOut.
+        /// </summary>
+        public Task SetEnabled(bool enabled, bool fade = false) => enabled ? self.Enable(fade) : self.Disable(fade);
     }
 }

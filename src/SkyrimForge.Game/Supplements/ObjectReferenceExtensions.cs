@@ -211,6 +211,20 @@ public static class ObjectReferenceExtensions
         public bool Activate<TActivator>(TActivator activator, bool defaultProcessingOnly = false) where TActivator : IObjectReference =>
             reference.ActivateRef(activator, 0, null, 1, defaultProcessingOnly);
 
+        /// <summary>Enables the reference with <c>Enable(false)</c> or disables it with <c>Disable()</c>, at once and without a fade.</summary>
+        /// <remarks>Call on the game's thread.</remarks>
+        public void SetEnabled(bool enabled)
+        {
+            if (enabled)
+            {
+                reference.Enable(false);
+            }
+            else
+            {
+                reference.Disable();
+            }
+        }
+
         /// <summary>Disables the reference with <c>Disable()</c>, at once and without a fade, and marks it deleted with <c>SetDelete(true)</c>.</summary>
         /// <remarks>
         /// The form ID resolves until the game unloads the reference. A reference in an inventory stays in the inventory until removed from it.

@@ -7,7 +7,7 @@ public static class ImageSpaceModifierExtensions
     {
         /// <summary>Applies the modifier at <paramref name="strength"/>, as Papyrus's Apply does.</summary>
         /// <remarks>Call on the game's thread.</remarks>
-        public void Apply(float strength = 1f) => ImageSpaceModifierInstanceForm.Trigger(modifier, strength);
+        public void Apply(float strength = 1f) => ImageSpaceModifierInstanceForm.Trigger(modifier, strength, null);
 
         /// <summary>Removes the modifier, as Papyrus's Remove does.</summary>
         /// <remarks>Call on the game's thread.</remarks>
@@ -18,7 +18,7 @@ public static class ImageSpaceModifierExtensions
         public void PopTo(ImageSpaceModifier newModifier, float strength = 1f)
         {
             ImageSpaceModifierInstanceForm.Stop(modifier);
-            ImageSpaceModifierInstanceForm.Trigger(newModifier, strength);
+            ImageSpaceModifierInstanceForm.Trigger(newModifier, strength, null);
         }
     }
 }

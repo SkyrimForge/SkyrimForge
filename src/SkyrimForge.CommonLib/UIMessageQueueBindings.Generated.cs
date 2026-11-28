@@ -9,7 +9,7 @@ public static class UIMessageQueueBindings
 {
     extension(UIMessageQueue self)
     {
-        public void AddMessage(string menuName, UI_MESSAGE_TYPE type, IUIMessageData? data = null) => NativeBindings.SF_UIMessageQueue_AddMessage(self.Address, menuName ?? throw new System.ArgumentNullException(nameof(menuName)), type, data?.Address ?? 0);
+        public void AddMessage(string menuName, UI_MESSAGE_TYPE type, IUIMessageData? data) => NativeBindings.SF_UIMessageQueue_AddMessage(self.Address, menuName ?? throw new System.ArgumentNullException(nameof(menuName)), type, data?.Address ?? 0);
         public IUIMessageData? CreateUIMessageData(string name) => IUIMessageData.OrNull(NativeBindings.SF_UIMessageQueue_CreateUIMessageData(self.Address, name ?? throw new System.ArgumentNullException(nameof(name))));
         public ReadableGameList<UIMessage> MessagePool => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_UIMessageQueue_MessagePool(address, ref first, capacity), UIMessage.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_UIMessageQueue_MessagePool));
         public uint PoolUsed { get => NativeBindings.SF_UIMessageQueue_PoolUsed_Get(self.Address); set => NativeBindings.SF_UIMessageQueue_PoolUsed_Set(self.Address, value); }

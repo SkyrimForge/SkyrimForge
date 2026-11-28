@@ -17,6 +17,6 @@ public static class ImageSpaceModifierInstanceFormBindings
     {
         public static void Stop(ImageSpaceModifier imod) => NativeBindings.SF_ImageSpaceModifierInstanceForm_Stop(imod.Address);
         public static void StopCrossFade(float seconds) => NativeBindings.SF_ImageSpaceModifierInstanceForm_StopCrossFade(seconds);
-        public static ImageSpaceModifierInstanceForm? Trigger(ImageSpaceModifier imod, float strength, NiAVObject? target = null) => ImageSpaceModifierInstanceForm.OrNull(NativeBindings.SF_ImageSpaceModifierInstanceForm_Trigger(imod.Address, strength, target?.Address ?? 0));
+        public static ImageSpaceModifierInstanceForm? Trigger(ImageSpaceModifier imod, float strength, NiAVObject? target) => ImageSpaceModifierInstanceForm.OrNull(NativeBindings.SF_ImageSpaceModifierInstanceForm_Trigger(imod.Address, strength, target?.Address ?? 0));
     }
 }

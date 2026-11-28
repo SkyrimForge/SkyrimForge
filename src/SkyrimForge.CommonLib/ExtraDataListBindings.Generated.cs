@@ -20,7 +20,7 @@ public static class ExtraDataListBindings
         public EncounterZone? GetEncounterZone() => EncounterZone.OrNull(NativeBindings.SF_ExtraDataList_GetEncounterZone(self.Address));
         public IReadOnlyList<BSExtraData> GetExtraData() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ExtraDataList_ExtraData(self.Address, ref first, capacity), BSExtraData.OrNull);
         public ExtraTextDisplayData? GetExtraTextDisplayData() => ExtraTextDisplayData.OrNull(NativeBindings.SF_ExtraDataList_GetExtraTextDisplayData(self.Address));
-        public ObjectReference? GetLinkedRef(Keyword? keyword = null) => ObjectReference.OrNull(NativeBindings.SF_ExtraDataList_GetLinkedRef(self.Address, keyword?.Address ?? 0));
+        public ObjectReference? GetLinkedRef(Keyword? keyword) => ObjectReference.OrNull(NativeBindings.SF_ExtraDataList_GetLinkedRef(self.Address, keyword?.Address ?? 0));
         /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public float GetObjectHealth() => NativeBindings.SF_ExtraDataList_GetObjectHealth(self.Address);
@@ -40,9 +40,10 @@ public static class ExtraDataListBindings
         public void SetExtraFlags(ExtraFlags.Flag flags, bool enable) => NativeBindings.SF_ExtraDataList_SetExtraFlags(self.Address, flags, enable);
         public void SetInventoryChanges(InventoryChanges changes) => NativeBindings.SF_ExtraDataList_SetInventoryChanges(self.Address, changes.Address);
         public void SetLevCreaModifier(LEV_CREA_MODIFIER modifier) => NativeBindings.SF_ExtraDataList_SetLevCreaModifier(self.Address, modifier);
-        public void SetLinkedRef(ObjectReference? targetRef = null, Keyword? keyword = null) => NativeBindings.SF_ExtraDataList_SetLinkedRef(self.Address, targetRef?.Address ?? 0, keyword?.Address ?? 0);
+        public void SetLinkedRef(ObjectReference? targetRef, Keyword? keyword) => NativeBindings.SF_ExtraDataList_SetLinkedRef(self.Address, targetRef?.Address ?? 0, keyword?.Address ?? 0);
         public void SetOverrideName(string name) => NativeBindings.SF_ExtraDataList_SetOverrideName(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)));
-        public void SetOwner<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_ExtraDataList_SetOwner(self.Address, owner.Address);
+        /// <remarks>A null owner removes the owner. An owner created at runtime, whose form ID starts with FF, is ignored, and the current owner is unchanged.</remarks>
+        public void SetOwner(Form? owner) => NativeBindings.SF_ExtraDataList_SetOwner(self.Address, owner?.Address ?? 0);
         public void SetStartingPosition<TObjectReference>(TObjectReference refr, NiPoint3 position, NiPoint3 rotation, Location location) where TObjectReference : IObjectReference => NativeBindings.SF_ExtraDataList_SetStartingPosition(self.Address, refr.Address, position, rotation, location.Address);
     }
 }

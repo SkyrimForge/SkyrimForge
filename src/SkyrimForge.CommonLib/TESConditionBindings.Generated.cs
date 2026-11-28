@@ -13,7 +13,7 @@ public static class TESConditionBindings
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESCondition_Delete(self.Address);
         public TESConditionItem? Head { get => TESConditionItem.OrNull(NativeBindings.SF_TESCondition_Head_Get(self.Address)); set => NativeBindings.SF_TESCondition_Head_Set(self.Address, value?.Address ?? 0); }
-        public bool IsTrue<TObjectReference>(TObjectReference actionRef, ObjectReference? targetRef = null) where TObjectReference : IObjectReference => NativeBindings.SF_TESCondition_IsTrue(self.Address, actionRef.Address, targetRef?.Address ?? 0);
+        public bool IsTrue<TObjectReference>(TObjectReference actionRef, ObjectReference? targetRef) where TObjectReference : IObjectReference => NativeBindings.SF_TESCondition_IsTrue(self.Address, actionRef.Address, targetRef?.Address ?? 0);
     }
 
     extension(TESCondition)

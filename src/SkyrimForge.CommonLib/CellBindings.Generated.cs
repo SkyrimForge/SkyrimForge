@@ -44,7 +44,8 @@ public static class CellBindings
         public void SetFogPlanes(float near, float far) => NativeBindings.SF_TESObjectCELL_SetFogPlanes(self.Address, near, far);
         public void SetFogPower(float power) => NativeBindings.SF_TESObjectCELL_SetFogPower(self.Address, power);
         public void SetHandChanged(bool changed) => NativeBindings.SF_TESObjectCELL_SetHandChanged(self.Address, changed);
-        public void SetOwner<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_TESObjectCELL_SetOwner(self.Address, owner.Address);
+        /// <remarks>A null owner removes the owner. An owner created at runtime, whose form ID starts with FF, is ignored, and the current owner is unchanged.</remarks>
+        public void SetOwner(Form? owner) => NativeBindings.SF_TESObjectCELL_SetOwner(self.Address, owner?.Address ?? 0);
         public void SetPublic(bool @public) => NativeBindings.SF_TESObjectCELL_SetPublic(self.Address, @public);
         public bool UsesSkyLighting() => NativeBindings.SF_TESObjectCELL_UsesSkyLighting(self.Address);
     }

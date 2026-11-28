@@ -11,7 +11,7 @@ public static class MagicItemBindings
     {
         public void AdjustCost<TActor>(ref float cost, TActor actor) where TActor : IActor => NativeBindings.SF_MagicItem_AdjustCost(self.Address, ref cost, actor.Address);
         public MagicEffect? AvEffectSetting { get => MagicEffect.OrNull(NativeBindings.SF_MagicItem_AvEffectSetting_Get(self.Address)); set => NativeBindings.SF_MagicItem_AvEffectSetting_Set(self.Address, value?.Address ?? 0); }
-        public float CalculateMagickaCost(Actor? caster = null) => NativeBindings.SF_MagicItem_CalculateMagickaCost(self.Address, caster?.Address ?? 0);
+        public float CalculateMagickaCost(Actor? caster) => NativeBindings.SF_MagicItem_CalculateMagickaCost(self.Address, caster?.Address ?? 0);
         public float CalculateTotalGoldValue(Actor? caster = null) => NativeBindings.SF_MagicItem_CalculateTotalGoldValue(self.Address, caster?.Address ?? 0);
         /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
         public MagicItemDataCollector CollectData() => MagicItemDataCollector.FromAddress(NativeBindings.SF_MagicItem_CollectData(self.Address));

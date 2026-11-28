@@ -14,7 +14,7 @@ public static class ObjectReferenceBindings
         public bool ActivateRef<TObjectReference>(TObjectReference activator, byte arg2, TESBoundObject? @object, int count, bool defaultProcessingOnly) where TObjectReference : IObjectReference => NativeBindings.SF_TESObjectREFR_ActivateRef(self.Address, activator.Address, arg2, @object?.Address ?? 0, count, defaultProcessingOnly);
         public REFR_LOCK? AddLock() => REFR_LOCK.OrNull(NativeBindings.SF_TESObjectREFR_AddLock(self.Address));
         public void AddLockChange() => NativeBindings.SF_TESObjectREFR_AddLockChange(self.Address);
-        public void AddObjectToContainer<TTESBoundObject>(TTESBoundObject @object, ExtraDataList? extraList, int count, ObjectReference? fromRefr = null) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_TESObjectREFR_AddObjectToContainer(self.Address, @object.Address, extraList?.Address ?? 0, count, fromRefr?.Address ?? 0);
+        public void AddObjectToContainer<TTESBoundObject>(TTESBoundObject @object, ExtraDataList? extraList, int count, ObjectReference? fromRefr) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_TESObjectREFR_AddObjectToContainer(self.Address, @object.Address, extraList?.Address ?? 0, count, fromRefr?.Address ?? 0);
         public DoorTeleportData? AddTeleport() => DoorTeleportData.OrNull(NativeBindings.SF_TESObjectREFR_AddTeleport(self.Address));
         public bool AddWornItem<TTESBoundObject>(TTESBoundObject item, int count, bool forceEquip, uint arg4, uint arg5) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_TESObjectREFR_AddWornItem(self.Address, item.Address, count, forceEquip, arg4, arg5);
         public ModelReferenceEffect? ApplyArtObject(Art artObject, float duration = -1f, ObjectReference? facingRef = null, bool faceTarget = false, bool attachToCamera = false, NiAVObject? attachNode = null, bool interfaceEffect = false) => ModelReferenceEffect.OrNull(NativeBindings.SF_TESObjectREFR_ApplyArtObject(self.Address, artObject.Address, duration, facingRef?.Address ?? 0, faceTarget, attachToCamera, attachNode?.Address ?? 0, interfaceEffect));
@@ -123,7 +123,7 @@ public static class ObjectReferenceBindings
         public InventoryEntryData? GetInventoryItemAt(int index, bool isViewingContainer = false) => InventoryEntryData.OrNull(NativeBindings.SF_TESObjectREFR_GetInventoryItemAt(self.Address, index, isViewingContainer));
         public int GetInventoryItemCount(bool isViewingContainer = false, bool playable = true) => NativeBindings.SF_TESObjectREFR_GetInventoryItemCount(self.Address, isViewingContainer, playable);
         public void GetLinearVelocity(out NiPoint3 velocity) => NativeBindings.SF_TESObjectREFR_GetLinearVelocity(self.Address, out velocity);
-        public ObjectReference? GetLinkedRef(Keyword? keyword = null) => ObjectReference.OrNull(NativeBindings.SF_TESObjectREFR_GetLinkedRef(self.Address, keyword?.Address ?? 0));
+        public ObjectReference? GetLinkedRef(Keyword? keyword) => ObjectReference.OrNull(NativeBindings.SF_TESObjectREFR_GetLinkedRef(self.Address, keyword?.Address ?? 0));
         public REFR_LOCK? GetLock() => REFR_LOCK.OrNull(NativeBindings.SF_TESObjectREFR_GetLock(self.Address));
         public LOCK_LEVEL GetLockLevel() => NativeBindings.SF_TESObjectREFR_GetLockLevel(self.Address);
         public NiPoint3 GetLookingAtLocation() => NativeBindings.SF_TESObjectREFR_GetLookingAtLocation(self.Address);
@@ -206,7 +206,7 @@ public static class ObjectReferenceBindings
         public bool QCanUpdateSync() => NativeBindings.SF_TESObjectREFR_QCanUpdateSync(self.Address);
         public ObjectReference.REFERENCE_RUNTIME_DATA ReferenceRuntimeData => ObjectReference.REFERENCE_RUNTIME_DATA.FromAddress(NativeBindings.SF_TESObjectREFR_GetReferenceRuntimeData(self.Address));
         public void Release3DRelatedData() => NativeBindings.SF_TESObjectREFR_Release3DRelatedData(self.Address);
-        public ObjectReference? RemoveItem<TTESBoundObject>(TTESBoundObject item, int count, ITEM_REMOVE_REASON reason, ExtraDataList? extraList = null, ObjectReference? moveToRef = null, NiPoint3? dropLoc = null, NiPoint3? rotate = null) where TTESBoundObject : ITESBoundObject => ObjectReference.OrNull(NativeBindings.SF_TESObjectREFR_RemoveItem(self.Address, item.Address, count, reason, extraList?.Address ?? 0, moveToRef?.Address ?? 0, dropLoc.GetValueOrDefault(), dropLoc.HasValue, rotate.GetValueOrDefault(), rotate.HasValue));
+        public ObjectReference? RemoveItem<TTESBoundObject>(TTESBoundObject item, int count, ITEM_REMOVE_REASON reason, ExtraDataList? extraList, ObjectReference? moveToRef, NiPoint3? dropLoc = null, NiPoint3? rotate = null) where TTESBoundObject : ITESBoundObject => ObjectReference.OrNull(NativeBindings.SF_TESObjectREFR_RemoveItem(self.Address, item.Address, count, reason, extraList?.Address ?? 0, moveToRef?.Address ?? 0, dropLoc.GetValueOrDefault(), dropLoc.HasValue, rotate.GetValueOrDefault(), rotate.HasValue));
         public void RemoveWeapon(BIPED_OBJECTS.BIPED_OBJECT equipIndex) => NativeBindings.SF_TESObjectREFR_RemoveWeapon(self.Address, equipIndex);
         public void ResetInventory(bool leveledOnly) => NativeBindings.SF_TESObjectREFR_ResetInventory(self.Address, leveledOnly);
         public void SendInventoryUpdateMessage<TTESBoundObject>(TTESBoundObject updateObj) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_TESObjectREFR_SendInventoryUpdateMessage(self.Address, updateObj.Address);
@@ -220,7 +220,7 @@ public static class ObjectReferenceBindings
         public void SetBiped(BipedAnim? biped) => NativeBindings.SF_TESObjectREFR_SetBiped(self.Address, biped?.Address ?? 0);
         public void SetCollision(bool enable) => NativeBindings.SF_TESObjectREFR_SetCollision(self.Address, enable);
         public void SetCurrentScene(Scene scene) => NativeBindings.SF_TESObjectREFR_SetCurrentScene(self.Address, scene.Address);
-        public bool SetDialogueWithPlayer(bool flag, bool forceGreet, TopicInfo? topic = null) => NativeBindings.SF_TESObjectREFR_SetDialogueWithPlayer(self.Address, flag, forceGreet, topic?.Address ?? 0);
+        public bool SetDialogueWithPlayer(bool flag, bool forceGreet, TopicInfo? topic) => NativeBindings.SF_TESObjectREFR_SetDialogueWithPlayer(self.Address, flag, forceGreet, topic?.Address ?? 0);
         public bool SetDisplayName(string name, bool force) => NativeBindings.SF_TESObjectREFR_SetDisplayName(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)), force);
         public void SetEncounterZone(EncounterZone zone) => NativeBindings.SF_TESObjectREFR_SetEncounterZone(self.Address, zone.Address);
         public void SetExclusiveBranch(BGSDialogueBranch branch) => NativeBindings.SF_TESObjectREFR_SetExclusiveBranch(self.Address, branch.Address);
@@ -229,7 +229,8 @@ public static class ObjectReferenceBindings
         public bool SetMotionType(hkpMotion.MotionType motionType, bool allowActivate = true) => NativeBindings.SF_TESObjectREFR_SetMotionType(self.Address, motionType, allowActivate);
         public void SetMovementComplete(bool set) => NativeBindings.SF_TESObjectREFR_SetMovementComplete(self.Address, set);
         public void SetObjectReference<TTESBoundObject>(TTESBoundObject @object) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_TESObjectREFR_SetObjectReference(self.Address, @object.Address);
-        public void SetOwner<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_TESObjectREFR_SetOwner(self.Address, owner.Address);
+        /// <remarks>A null owner removes the owner. On a load door this also removes the destination door's owner. The Papyrus SetActorOwner and SetFactionOwner do not.</remarks>
+        public void SetOwner(Form? owner) => NativeBindings.SF_TESObjectREFR_SetOwner(self.Address, owner?.Address ?? 0);
         public void SetParentCell(Cell cell) => NativeBindings.SF_TESObjectREFR_SetParentCell(self.Address, cell.Address);
         public void SetPosition(NiPoint3 pos) => NativeBindings.SF_TESObjectREFR_SetPosition(self.Address, pos);
         public void SetPosition(float x, float y, float z) => NativeBindings.SF_TESObjectREFR_SetPosition_2(self.Address, x, y, z);

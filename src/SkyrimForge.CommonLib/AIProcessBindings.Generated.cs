@@ -15,7 +15,7 @@ public static class AIProcessBindings
         public CachedValues? CachedValues { get => CachedValues.OrNull(NativeBindings.SF_AIProcess_CachedValues_Get(self.Address)); set => NativeBindings.SF_AIProcess_CachedValues_Set(self.Address, value?.Address ?? 0); }
         public void ClearActionHeadtrackTarget(bool defaultHold) => NativeBindings.SF_AIProcess_ClearActionHeadtrackTarget(self.Address, defaultHold);
         public void ClearFurniture() => NativeBindings.SF_AIProcess_ClearFurniture(self.Address);
-        public void ClearFurniture(Actor? actor = null) => NativeBindings.SF_AIProcess_ClearFurniture_2(self.Address, actor?.Address ?? 0);
+        public void ClearFurniture(Actor? actor) => NativeBindings.SF_AIProcess_ClearFurniture_2(self.Address, actor?.Address ?? 0);
         public void ClearMuzzleFlashes() => NativeBindings.SF_AIProcess_ClearMuzzleFlashes(self.Address);
         public void ComputeLastTimeProcessed() => NativeBindings.SF_AIProcess_ComputeLastTimeProcessed(self.Address);
         public ActorPackage CurrentPackage => ActorPackage.FromAddress(NativeBindings.SF_AIProcess_CurrentPackage_Get(self.Address));

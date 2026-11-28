@@ -11,6 +11,6 @@ public static class TESDescriptionBindings
     {
         public BGSLocalizedStringDL DescriptionText => BGSLocalizedStringDL.FromAddress(NativeBindings.SF_TESDescription_DescriptionText_Get(self.Address));
         public uint FileOffset { get => NativeBindings.SF_TESDescription_FileOffset_Get(self.Address); set => NativeBindings.SF_TESDescription_FileOffset_Set(self.Address, value); }
-        public string? GetDescription(Form? parent = null, uint fieldType = 0x43534544) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_TESDescription_GetDescription(self.Address, parent?.Address ?? 0, fieldType, ref first, capacity));
+        public string? GetDescription(Form? parent, uint fieldType = 0x43534544) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_TESDescription_GetDescription(self.Address, parent?.Address ?? 0, fieldType, ref first, capacity));
     }
 }

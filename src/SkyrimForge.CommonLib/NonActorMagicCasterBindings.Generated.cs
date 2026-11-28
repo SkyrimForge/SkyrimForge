@@ -10,7 +10,7 @@ public static class NonActorMagicCasterBindings
     extension(NonActorMagicCaster self)
     {
         public Actor? BlameActor { get => Actor.OrNull(NativeBindings.SF_NonActorMagicCaster_BlameActor_Get(self.Address)); set => NativeBindings.SF_NonActorMagicCaster_BlameActor_Set(self.Address, value?.Address ?? 0); }
-        public void CastSpellImmediate<TMagicItem>(TMagicItem spell, bool noHitEffectArt, ObjectReference? target, float effectiveness, bool hostileEffectivenessOnly, float magnitudeOverride, Actor? blameActor = null) where TMagicItem : IMagicItem => NativeBindings.SF_NonActorMagicCaster_CastSpellImmediate(self.Address, spell.Address, noHitEffectArt, target?.Address ?? 0, effectiveness, hostileEffectivenessOnly, magnitudeOverride, blameActor?.Address ?? 0);
+        public void CastSpellImmediate<TMagicItem>(TMagicItem spell, bool noHitEffectArt, ObjectReference? target, float effectiveness, bool hostileEffectivenessOnly, float magnitudeOverride, Actor? blameActor) where TMagicItem : IMagicItem => NativeBindings.SF_NonActorMagicCaster_CastSpellImmediate(self.Address, spell.Address, noHitEffectArt, target?.Address ?? 0, effectiveness, hostileEffectivenessOnly, magnitudeOverride, blameActor?.Address ?? 0);
         public void FinishCastImpl() => NativeBindings.SF_NonActorMagicCaster_FinishCastImpl(self.Address);
         public Actor? GetCasterAsActor() => Actor.OrNull(NativeBindings.SF_NonActorMagicCaster_GetCasterAsActor(self.Address));
         public ObjectReference? GetCasterObjectReference(out Actor? outCaster) => ObjectReference.OrNull(BindingUtility.WriteBack(NativeBindings.SF_NonActorMagicCaster_GetCasterObjectReference(self.Address, out nint outCasterAddress), Actor.OrNull(outCasterAddress), out outCaster));

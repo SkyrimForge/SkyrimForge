@@ -103,11 +103,11 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
             }
             foreach ((TESBoundObject heldWeapon, int count) in heldWeapons)
             {
-                actor.RemoveItem(heldWeapon, count, ITEM_REMOVE_REASON.kRemove);
+                actor.RemoveItem(heldWeapon, count, ITEM_REMOVE_REASON.kRemove, null, null);
             }
             foreach (FormId<Weapon> weaponId in weaponIds)
             {
-                actor.AddObjectToContainer(weaponId.Form, null, 1);
+                actor.AddObjectToContainer(weaponId.Form, null, 1, null);
             }
             if (weaponIds.Count > 0)
             {

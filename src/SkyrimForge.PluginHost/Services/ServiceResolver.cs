@@ -28,7 +28,9 @@ internal sealed class ServiceResolver
         ServiceCollection.Add<IDebug>(() => new Debug());
         ServiceCollection.Add<ITimekeeper>(() => new Timekeeper(events, session, TimeProvider.System));
         ServiceCollection.Add<IModEvents>(() => new ModEvents());
-        ServiceCollection.Add<IGameFileSystem>(() => new GameFileSystem());
+        // Constructed here rather than on first request, so its handler of OnDataLoaded runs before any plugin's.
+        var gameFileSystem = new GameFileSystem(events);
+        ServiceCollection.Add<IGameFileSystem>(() => gameFileSystem);
         ServiceCollection.Add<ISkseLogDirectory>(() => new SkseLogDirectory(skseLogDirectory));
         ServiceCollection.Add<CoSave>();
         ServiceCollection.Add<MouthAnimator>();

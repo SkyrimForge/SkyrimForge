@@ -2,6 +2,7 @@
 using SkyrimForge.Game;
 using SkyrimForge.Hooks;
 using SkyrimForge.Infrastructure;
+using SkyrimForge.Papyrus;
 using SkyrimForge.World;
 using System;
 
@@ -36,6 +37,7 @@ internal sealed class ServiceResolver
         ServiceCollection.Add<VoiceSilencer>();
         ServiceCollection.Add<TopicHider>();
         ServiceCollection.Add<ICourier, Courier>();
+        ServiceCollection.Add<IPapyrusScriptBlocker, PapyrusScriptBlocker>();
     }
 
     public IGameEvents Events => ServiceCollection.GetRequired<IGameEvents>();

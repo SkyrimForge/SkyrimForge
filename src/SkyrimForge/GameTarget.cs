@@ -15,4 +15,6 @@ public sealed partial class GameTarget
 
     /// <summary>Creates a GameTarget whose properties all throw <see cref="System.InvalidOperationException"/>, for a test that runs a plugin without the game.</summary>
     public static GameTarget CreateWithoutGame() => new(new EmptySingletonSource());
+
+    internal bool HasPapyrusVirtualMachine => PapyrusVirtualMachineOrNull != null;
 }

@@ -74,6 +74,9 @@ public sealed record SceneLine : SceneAction
 
     internal Func<Actor, IEnumerable<TopicResponse>>? ComputeResponses { get; }
 
+    // A response from the game's data needs the speaker, which is known as the line's phase begins.
+    internal bool ResolvesAtPhaseBegin => ComputeResponses != null || Variants.Any(variant => variant.Any(response => response.IsFromGameData));
+
     /// <summary>Whether each variant is said only once in this save and every later one, until <see cref="IRuntimeQuest.RemoveFromJournalAndReset"/> resets its quest.</summary>
     /// <remarks>
     /// A random line chooses among the variants not yet said, and a line whose variants have all been said says nothing.

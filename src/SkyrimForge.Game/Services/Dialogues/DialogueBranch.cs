@@ -206,7 +206,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         {
             if (shownTopics.Count > 0 && actor != null)
             {
-                voiceSilencer.SetGreeting(currentSpeakerId, this, resumed ? [] : [.. computeGreeting(actor.Value).Select(voices.ToReplyResponse)]);
+                voiceSilencer.SetGreeting(currentSpeakerId, this, resumed ? [] : [.. computeGreeting(actor.Value).Select(response => voices.ToReplyResponse(response, actor))]);
             }
             else
             {
@@ -224,7 +224,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         }
         if (actor != null)
         {
-            voiceSilencer.SetGoodbye(speakerId, this, [.. computeGoodbye(actor.Value).Select(voices.ToReplyResponse)]);
+            voiceSilencer.SetGoodbye(speakerId, this, [.. computeGoodbye(actor.Value).Select(response => voices.ToReplyResponse(response, actor))]);
         }
         else
         {
@@ -288,7 +288,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         }
     }
 
-    private Reply CreateReply(DialogueTopic topic, Actor speaker) => new([.. topic.GetResponses(speaker).Select(voices.ToReplyResponse)], topic.IsGoodbye);
+    private Reply CreateReply(DialogueTopic topic, Actor speaker) => new([.. topic.GetResponses(speaker).Select(response => voices.ToReplyResponse(response, speaker))], topic.IsGoodbye);
 
     private async Task ChooseAsync(PlayerTopicSelectedEventArgs args)
     {

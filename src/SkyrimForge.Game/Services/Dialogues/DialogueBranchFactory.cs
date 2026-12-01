@@ -26,11 +26,11 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
             throw new ArgumentException($"The dialogue branch \"{key}\" shows {otherCount} topics and {goodbyeCount} goodbye topics at once. The limit for each is {maxShownTopics}.",
                 nameof(startingTopic));
         }
-        // Fixed voice files are resolved now, so a missing one throws as the plugin starts.
+        // Checked now, so a missing voice file throws as the plugin starts.
         IReadOnlyList<DialogueTopic> reachableTopics = DialogueBranchRules.GetReachableTopics(startingTopic);
         foreach (TopicResponse response in reachableTopics.SelectMany(topic => topic.FixedResponses))
         {
-            _ = voices.ToReplyResponse(response);
+            voices.CheckPluginVoiceFile(response);
         }
         if (!keys.Add(key))
         {

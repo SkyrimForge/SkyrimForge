@@ -97,7 +97,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
             throw new ArgumentException($"The scene \"{takenScene.Name}\" already belongs to the quest \"{takenScene.Quest.Name}\". A scene belongs to one quest only.", nameof(scenes));
         }
         // Checked before the quest is built, because its scenes subscribe to game events, and nothing ends those subscriptions for a quest whose creation throws.
-        RuntimeQuestScenes.ResolveVoices(voices, declaration.Scenes);
+        RuntimeQuestScenes.CheckPluginVoiceFiles(voices, declaration.Scenes);
         var store = new SavedQuestStore(savedState, savedState.GetRecordPair<SavedQuest>(keyPrefix + key));
         var record = new RuntimeQuestRecord(gameTarget, timekeeper, session, log, store, declaration, name, type);
         var packages = new AliasPackages(name, store.GetReference, actor => IsSpeaking(actor) || IsInScene(actor), record.SetPackage, linkedRefs, session, log);

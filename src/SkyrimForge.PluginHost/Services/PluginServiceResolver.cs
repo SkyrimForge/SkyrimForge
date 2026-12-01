@@ -58,7 +58,7 @@ internal sealed class PluginServiceResolver
         serviceCollection.Add<IWorldMapMarkers, WorldMapMarkers>();
         serviceCollection.Add<ISksePluginMessenger, SksePluginMessenger>();
         serviceCollection.Add<PlayerTopicFactory>();
-        serviceCollection.Add(() => new PluginVoices(pluginType.Assembly.GetName().Name!));
+        serviceCollection.Add(() => new PluginVoices(pluginType.Assembly.GetName().Name!, serviceCollection.GetRequired<IGameFileSystem>(), serviceCollection.GetRequired<IGameEvents>()));
         serviceCollection.Add<IRuntimeQuestFactory, RuntimeQuestFactory>();
         serviceCollection.Add<IUnvoicedSpeech, UnvoicedSpeech>();
         serviceCollection.Add<IForceGreet, ForceGreet>();

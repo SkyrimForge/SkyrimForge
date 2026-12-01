@@ -118,11 +118,11 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
 
     internal IEnumerable<Quest> QuestRecords => hostQuests.Values.Select(hostQuest => hostQuest.Quest);
 
-    internal static void ResolveVoices(PluginVoices voices, IEnumerable<QuestScene> scenes)
+    internal static void CheckPluginVoiceFiles(PluginVoices voices, IEnumerable<QuestScene> scenes)
     {
         foreach (TopicResponse response in scenes.SelectMany(scene => scene.Phases).SelectMany(phase => phase.Actions).OfType<SceneLine>().SelectMany(line => line.Variants).SelectMany(variant => variant))
         {
-            _ = voices.ToReplyResponse(response);
+            voices.CheckPluginVoiceFile(response);
         }
     }
 
@@ -394,7 +394,7 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
         onPhaseBegin.Raise(new QuestScenePhaseEventArgs(scene, phase));
         SceneRecordAction[] begunActions = [.. play.SceneRecord.Actions.Where(action => action.StartPhase == phase)];
         play.RunningActions.UnionWith(begunActions);
-        WriteComputedLines(scene, play.SceneRecord, begunActions);
+        WriteResolvedLines(scene, play.SceneRecord, begunActions);
         foreach (ScenePackage travel in begunActions.Select(action => action.Action).OfType<ScenePackage>().Where(action => action.Travels && sceneReferences.IsPlayer(action.Actor)))
         {
             playerControl.SetPlayerLink(play, travel);
@@ -476,28 +476,26 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
     internal bool DrivesPlayer => plays.Values.Any(play => play.PlayerDriven);
 
     // The game builds a line from its info's responses in the frame after its phase is read as begun, so a line says the responses written here.
-    private void WriteComputedLines(QuestScene scene, SceneRecord sceneRecord, IReadOnlyCollection<SceneRecordAction> begunActions)
+    private void WriteResolvedLines(QuestScene scene, SceneRecord sceneRecord, IReadOnlyCollection<SceneRecordAction> begunActions)
     {
-        foreach ((TopicInfo info, SceneLine line, _) in sceneRecord.Lines)
+        foreach ((TopicInfo info, SceneLine line, int variantIndex) in sceneRecord.Lines)
         {
-            if (line.ComputeResponses != null && begunActions.Any(action => ReferenceEquals(action.Action, line))
+            if (line.ResolvesAtPhaseBegin && begunActions.Any(action => ReferenceEquals(action.Action, line))
                 && owner.GetReference(line.Speaker)?.FormOrNull?.AsActor() is { } speaker)
             {
-                TopicResponse[] responses = [];
                 ReplyResponse[] replies = [];
                 try
                 {
-                    TopicResponse[] computedResponses = [.. line.ComputeResponses!(speaker)];
-                    replies = [.. computedResponses.Select(voices.ToReplyResponse)];
-                    responses = computedResponses;
+                    TopicResponse[] responses = line.ComputeResponses != null ? [.. line.ComputeResponses(speaker)] : [.. line.Variants[variantIndex]];
+                    replies = [.. responses.Select(response => voices.ToReplyResponse(response, speaker))];
                 }
                 catch (Exception ex)
                 {
-                    log.Write($"The responses of a line the alias \"{line.Speaker.Name}\" says in the scene \"{scene.Name}\" of the quest \"{questName}\" were not computed, "
+                    log.Write($"The responses of a line the alias \"{line.Speaker.Name}\" says in the scene \"{scene.Name}\" of the quest \"{questName}\" were not built, "
                         + $"and the line says nothing: {ex}");
                 }
                 voiceSilencer.UpdateResponses(info, replies, true);
-                lineTracker.SetComputedResponses(info, responses);
+                lineTracker.SetResolvedReplies(info, replies);
             }
         }
     }

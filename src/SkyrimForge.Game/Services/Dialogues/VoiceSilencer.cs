@@ -83,6 +83,24 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
     }
 
+    /// <summary>Builds the dialogue item the game builds for <paramref name="info"/> said by <paramref name="speaker"/>, without this class's responses.</summary>
+    /// <remarks>Delete the item afterward.</remarks>
+    internal static DialogueItem BuildOriginalDialogueItem(TopicInfo info, Actor speaker)
+    {
+        // The size CommonLib asserts for DialogueItem.
+        const int dialogueItemSize = 0x48;
+        if (originalDialogueItemConstructor == null || instance == null)
+        {
+            // With no detour installed, GetDialogueData calls the game's constructor unchanged.
+            return info.GetDialogueData(speaker);
+        }
+        // The game's constructor is called directly, bypassing the detour, on memory from the game's heap, which DialogueItem.Delete frees.
+        nint item = GameHeap.AllocateZeroed(instance.gameTarget, dialogueItemSize);
+        Topic? topic = info.ParentTopic;
+        originalDialogueItemConstructor(item, topic?.OwnerQuest?.Address ?? 0, topic?.Address ?? 0, info.Address, speaker.Address);
+        return DialogueItem.FromAddress(item);
+    }
+
     internal void SilenceGreetings(FormId<Actor> actorId, object owner) => silencedGreeters.GetOrAdd(actorId, _ => []).Add(owner);
 
     internal void RestoreGreetings(FormId<Actor> actorId, object owner) => RemoveOwner(silencedGreeters, actorId, owner);

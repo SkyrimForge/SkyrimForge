@@ -42,7 +42,9 @@ public interface IDialogueBranchFactory
     /// <exception cref="ArgumentException">
     /// This plugin created a branch with <paramref name="key"/> already, or the branch shows more than 50 goodbye topics or 50 other topics at once.
     /// </exception>
-    /// <exception cref="System.IO.FileNotFoundException">The voice file of a fixed response does not exist.</exception>
+    /// <exception cref="System.IO.FileNotFoundException">
+    /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
+    /// </exception>
     /// <remarks>
     /// Callable from a plugin's start, before the game has loaded its data. The game never frees a branch's records, so create each branch once.
     /// </remarks>

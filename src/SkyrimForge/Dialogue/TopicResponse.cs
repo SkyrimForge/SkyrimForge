@@ -1,6 +1,8 @@
 ﻿using SkyrimForge.Game;
 using SkyrimForge.Quests;
 using System;
+using System.IO;
+using System.Linq;
 
 namespace SkyrimForge.Dialogue;
 
@@ -22,23 +24,70 @@ public sealed record TopicResponse
     /// <summary>Creates a response.</summary>
     /// <param name="text">The subtitle.</param>
     /// <param name="voiceRelativePath">
-    /// The .fuz voice file, relative to the plugin's subdirectory of <see cref="VoiceDirectory"/>.
+    /// The .fuz voice file, relative to the plugin's subdirectory of <see cref="VoiceDirectory"/>. <see cref="FromVoicePath"/> names a file elsewhere.
     /// Null creates an unvoiced response, shown for about 0.045 seconds per character, from about 3 to 13 total seconds.
     /// A missing file throws <see cref="System.IO.FileNotFoundException"/> from <see cref="IDialogueBranchFactory.Create"/> for a topic's fixed responses,
     /// from <see cref="IRuntimeQuestFactory.Create"/> for a scene line's fixed responses, and when the menu shows the topic for a topic's computed ones.
     /// A scene line's computed response that specifies a missing file is logged, and the line says nothing.
     /// </param>
-    /// <exception cref="ArgumentException"><paramref name="voiceRelativePath"/> does not end in .fuz.</exception>
+    /// <exception cref="ArgumentException"><paramref name="voiceRelativePath"/> does not end in .fuz, is rooted, or contains a ".." segment.</exception>
     /// <exception cref="ArgumentNullException"><paramref name="text"/> is <c>null</c>.</exception>
     public TopicResponse(string text, string? voiceRelativePath = null)
     {
         ArgumentNullException.ThrowIfNull(text);
-        if (voiceRelativePath != null && !voiceRelativePath.EndsWith(".fuz", StringComparison.OrdinalIgnoreCase))
+        if (voiceRelativePath != null)
         {
-            throw new ArgumentException($"The voice file \"{voiceRelativePath}\" does not end in .fuz. The game ends a voice on the player's click only where it reads a .fuz.", nameof(voiceRelativePath));
+            CheckVoicePath(voiceRelativePath, $"A voice file outside the plugin's subdirectory of {VoiceDirectory} is named through TopicResponse.FromVoicePath.", nameof(voiceRelativePath));
         }
         Text = text;
         VoiceRelativePath = voiceRelativePath;
+    }
+
+    /// <summary>Creates a response voiced by a .fuz file anywhere under the game's Data\Sound\Voice folder, loose or packed in a .bsa archive.</summary>
+    /// <param name="text">The subtitle.</param>
+    /// <param name="voicePath">The .fuz voice file, relative to Data\Sound\Voice, as in <c>Skyrim.esm\MaleNord\dialoguege_offerservicesto_0007f6bc_1.fuz</c>.</param>
+    /// <remarks>
+    /// The file is looked up when a reply with the response is first built. A missing file throws <see cref="FileNotFoundException"/> from IDialogueBranch.Show.
+    /// Found by the branch's update on each frame, it is logged and stops that update for the rest of the session.
+    /// Found as the player chooses a topic, it is logged, and the branch no longer handles a choice of that topic.
+    /// In a scene line, it is logged as the line's phase begins and leaves the line silent.
+    /// </remarks>
+    /// <exception cref="ArgumentException"><paramref name="voicePath"/> does not end in .fuz, is rooted, or contains a ".." segment.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="text"/> or <paramref name="voicePath"/> is <c>null</c>.</exception>
+    public static TopicResponse FromVoicePath(string text, string voicePath)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        ArgumentNullException.ThrowIfNull(voicePath);
+        CheckVoicePath(voicePath, @"The path is relative to Data\Sound\Voice.", nameof(voicePath));
+        return new TopicResponse(text) { GameVoicePath = voicePath };
+    }
+
+    /// <summary>Creates a response that reuses one response of an existing topic info, as the Creation Kit's Shared Info does.</summary>
+    /// <param name="infoId">The topic info.</param>
+    /// <param name="responseNumber">The response's number within the info, counted from 1 as the Creation Kit numbers them.</param>
+    /// <remarks>
+    /// When a reply with the response is built for a speaker, the response takes the info's text, emotion, and idles,
+    /// and the voice file the game names for that response and the speaker's voice type. A speaker whose voice type has no such file says the text unvoiced.
+    /// <see cref="Text"/> is empty, and the properties that set an emotion or an idle are not used.
+    /// A missing info or response throws <see cref="InvalidOperationException"/> where <see cref="FromVoicePath"/> throws for a missing file.
+    /// </remarks>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="responseNumber"/> is less than 1.</exception>
+    public static TopicResponse FromInfo(FormId<TopicInfo> infoId, int responseNumber = 1)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(responseNumber, 1);
+        return new TopicResponse("") { InfoId = infoId, ResponseNumber = responseNumber };
+    }
+
+    private static void CheckVoicePath(string path, string pathRule, string parameterName)
+    {
+        if (!path.EndsWith(".fuz", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new ArgumentException($"The voice file \"{path}\" does not end in .fuz. The game ends a voice on the player's click only where it reads a .fuz.", parameterName);
+        }
+        if (Path.IsPathRooted(path) || path.Split('\\', '/').Contains(".."))
+        {
+            throw new ArgumentException($"The voice file \"{path}\" is rooted or contains a \"..\" segment. {pathRule}", parameterName);
+        }
     }
 
     /// <summary>Creates a response with no subtitle and a silent voice lasting about <paramref name="duration"/>, during which the speaker's mouth does not move.</summary>
@@ -54,13 +103,23 @@ public sealed record TopicResponse
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="duration"/> is less than <see cref="MinimumSilence"/>.</exception>
     public static TopicResponse Idle(FormId<Idle> idleId, TimeSpan duration) => Silence(duration) with { SpeakerIdleId = idleId };
 
-    /// <summary>The subtitle.</summary>
+    /// <summary>The subtitle. It is empty for a response from <see cref="FromInfo"/>, which says its info's text.</summary>
     public string Text { get; }
 
     internal TimeSpan? SilenceDuration { get; private init; }
 
-    /// <summary>The .fuz voice file. It is null for an unvoiced response.</summary>
+    /// <summary>The .fuz voice file in the plugin's subdirectory of <see cref="VoiceDirectory"/>, or null for a response that names no file there.</summary>
     public string? VoiceRelativePath { get; }
+
+    // Relative to Data\Sound\Voice.
+    internal string? GameVoicePath { get; private init; }
+
+    internal FormId<TopicInfo>? InfoId { get; private init; }
+
+    internal int ResponseNumber { get; private init; }
+
+    // Resolved when a reply is built, since the game's data may not have loaded when the response is created.
+    internal bool IsFromGameData => GameVoicePath != null || InfoId != null;
 
     /// <summary>The emotion the speaker's face shows during the response, neutral by default.</summary>
     public EmotionType Emotion { get; init; }

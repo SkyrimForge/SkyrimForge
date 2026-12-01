@@ -22,7 +22,9 @@ public interface IRuntimeQuestFactory
     /// Whether the quest becomes the journal's active quest as it displays its first objective, including after <see cref="IRuntimeQuest.RemoveFromJournalAndReset"/>.
     /// </param>
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="name"/> is <c>null</c>.</exception>
-    /// <exception cref="System.IO.FileNotFoundException">A scene line's fixed response specifies a voice file that does not exist.</exception>
+    /// <exception cref="System.IO.FileNotFoundException">
+    /// A scene line's fixed response specifies a voice file in the plugin's subdirectory of <see cref="Dialogue.TopicResponse.VoiceDirectory"/> that does not exist.
+    /// </exception>
     /// <exception cref="ArgumentException">
     /// This plugin created a quest with <paramref name="key"/> already, or two of the quest's stages or objectives share an index, or two of its aliases or scenes share a name,
     /// or a stage both completes and fails one objective, or completes or fails an objective created with no index that no stage displays,

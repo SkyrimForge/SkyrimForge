@@ -253,7 +253,8 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
                 TESCondition infoConditions = info.ObjConditions;
                 infoConditions.Head = lineCondition.CreateConditionItem();
             }
-            voiceSilencer.UpdateResponses(info, [.. variant.Select(voices.ToReplyResponse)], line.ComputeResponses != null);
+            ReplyResponse[] replies = line.ResolvesAtPhaseBegin ? [] : [.. variant.Select(response => voices.ToReplyResponse(response, null))];
+            voiceSilencer.UpdateResponses(info, replies, line.ResolvesAtPhaseBegin);
             lines.Add(new SceneRecordLine(info, line, i));
             infos.Add(info);
         }
@@ -274,9 +275,13 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
         return action;
     }
 
-    private static string GetSayOnceKey(QuestScene scene, IReadOnlyList<TopicResponse> variant) =>
-        $"{scene.Name}: {string.Join(' ', variant.Select(response =>
-            response.SilenceDuration is { } duration ? $"silence {response.SpeakerIdleId?.Value:X8} {duration.Ticks}" : response.Text))}";
+    private static string GetSayOnceKey(QuestScene scene, IReadOnlyList<TopicResponse> variant) => $"{scene.Name}: {string.Join(' ', variant.Select(GetResponseKey))}";
+
+    // A response from an info has no text of its own.
+    private static string GetResponseKey(TopicResponse response)
+    {
+        return response.SilenceDuration is { } duration ? $"silence {response.SpeakerIdleId?.Value:X8} {duration.Ticks}" : response.InfoId is { } infoId ? $"info {infoId.Value:X8} {response.ResponseNumber}" : response.Text;
+    }
 
     private readonly record struct PhaseRange(ushort Start, ushort End);
 }

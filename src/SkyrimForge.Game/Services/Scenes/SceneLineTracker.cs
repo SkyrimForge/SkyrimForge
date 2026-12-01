@@ -21,7 +21,8 @@ internal sealed class SceneLineTracker
     // A scene's entries are removed as it ends, because the game may not raise the end of a line the scene's end cut short.
     private readonly HashSet<uint> activeLineInfos = [];
 
-    private readonly Dictionary<uint, IReadOnlyList<TopicResponse>> computedResponses = [];
+    // Resolved as their phases begin, since their responses can have no text of their own.
+    private readonly Dictionary<uint, IReadOnlyList<ReplyResponse>> resolvedReplies = [];
 
     private (uint InfoId, int BeginCount, string? Subtitle)? playerLine;
 
@@ -49,7 +50,7 @@ internal sealed class SceneLineTracker
                 {
                     if (isPlayer(saidLine.Line.Speaker))
                     {
-                        ShowPlayerSubtitle(infoId, computedResponses.GetValueOrDefault(infoId) ?? saidLine.Line.Variants[saidLine.VariantIndex]);
+                        ShowPlayerSubtitle(infoId, GetTexts(infoId, saidLine));
                     }
                     if (activeLineInfos.Add(infoId))
                     {
@@ -86,7 +87,7 @@ internal sealed class SceneLineTracker
     {
         sayOnceInfos.Clear();
         lineInfos.Clear();
-        computedResponses.Clear();
+        resolvedReplies.Clear();
         activeLineInfos.Clear();
         playerLine = null;
     }
@@ -100,7 +101,7 @@ internal sealed class SceneLineTracker
         activeLineInfos.RemoveWhere(infoId => lineInfos.TryGetValue(infoId, out LineVariant? saidLine) && saidLine.Scene == scene);
     }
 
-    internal void SetComputedResponses(TopicInfo info, IReadOnlyList<TopicResponse> responses) => computedResponses[info.FormId.Value] = responses;
+    internal void SetResolvedReplies(TopicInfo info, IReadOnlyList<ReplyResponse> replies) => resolvedReplies[info.FormId.Value] = replies;
 
     internal IEnumerable<string> GetSaidKeys() => sayOnceInfos.Where(sayOnceInfo => sayOnceInfo.Info.SaidOnce).Select(sayOnceInfo => sayOnceInfo.Key);
 
@@ -117,14 +118,23 @@ internal sealed class SceneLineTracker
         }
     }
 
+    private IEnumerable<(string Text, TimeSpan? Silence)> GetTexts(uint infoId, LineVariant line)
+    {
+        if (resolvedReplies.TryGetValue(infoId, out IReadOnlyList<ReplyResponse>? replies))
+        {
+            return replies.Select(reply => (reply.Text, reply.Silence));
+        }
+        return line.Line.Variants[line.VariantIndex].Select(response => (response.Text, response.SilenceDuration));
+    }
+
     // The game shows no subtitle for a line the player says. It raises a beginning for each response it says of the info, in order,
     // and says a silence longer than the longest silent voice as several responses.
-    private void ShowPlayerSubtitle(uint infoId, IReadOnlyList<TopicResponse> responses)
+    private void ShowPlayerSubtitle(uint infoId, IEnumerable<(string Text, TimeSpan? Silence)> responses)
     {
         int beginCount = playerLine is { } line && line.InfoId == infoId ? line.BeginCount : 0;
         HidePlayerSubtitle();
         string[] texts = [.. responses.SelectMany(response =>
-            Enumerable.Repeat(response.Text, response.SilenceDuration is { } silenceDuration ? TopicResponse.GetSilentResponseCount(silenceDuration) : 1))];
+            Enumerable.Repeat(response.Text, response.Silence is { } silenceDuration ? TopicResponse.GetSilentResponseCount(silenceDuration) : 1))];
         string? subtitle = beginCount < texts.Length && texts[beginCount].Length > 0 ? texts[beginCount] : null;
         if (subtitle != null)
         {

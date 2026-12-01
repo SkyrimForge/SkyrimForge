@@ -36,6 +36,8 @@ public sealed class DialogueBranchPlugin(GameTarget gameTarget, IGameEvents even
                 new DialogueTopic("How often have I said that?", _ => [$"That makes {words}."]),
                 new DialogueTopic(speaker => $"Tell me about yourself, {speaker.GetDisplayFullName() ?? "friend"}.", ["There is not much to tell."]),
                 new DialogueTopic("Tell me a secret.", ["Only this once...", "Secret."]) { IsSaidOnce = true },
+                // Skyrim.esm's vendor line "Take a look.", in the speaker's voice where that voice type has it recorded.
+                new DialogueTopic("Have you anything for sale?", TopicResponse.FromInfo(new FormId<TopicInfo>(0x0007F6BC))),
                 new DialogueTopic("Send me a notification.", ["Look up once I finish."])
                 {
                     EndCallback = context =>

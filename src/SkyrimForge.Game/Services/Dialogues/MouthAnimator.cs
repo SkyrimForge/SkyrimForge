@@ -36,13 +36,19 @@ internal sealed class MouthAnimator(ITimekeeper timekeeper)
         {
             // A phoneme weight left in the phoneme keyframe overrides the game's lip sync for every later line.
             // BSFaceGenAnimationData.Reset does not clear the phoneme keyframe, but BSFaceGenKeyframeMultiple.Reset does.
+            // SetExpressionPhoneme's weight also remains in Phoneme3, so that keyframe is reset too.
             if (!newGameOrSaveLoadingToken.IsCancellationRequested && speakerId.FormOrNull?.GetFaceGenAnimationData() is { } animationData)
             {
-                BSFaceGenKeyframeMultiple phonemes = animationData.PhenomeKeyFrame;
-                phonemes.Reset();
-                phonemes.IsUpdated = true;
+                Clear(animationData.PhenomeKeyFrame);
+                Clear(animationData.Phoneme3);
             }
         }
+    }
+
+    private static void Clear(BSFaceGenKeyframeMultiple phonemes)
+    {
+        phonemes.Reset();
+        phonemes.IsUpdated = true;
     }
 
     private static async Task<bool> SetPhonemeAsync(Actor speaker, float weight)

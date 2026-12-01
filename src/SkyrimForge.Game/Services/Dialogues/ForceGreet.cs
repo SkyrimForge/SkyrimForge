@@ -11,22 +11,24 @@ internal sealed class ForceGreet(GameTarget gameTarget, ITimekeeper timekeeper, 
 
     public async Task StartAsync<TActor>(TActor actor, CancellationToken cancellationToken = default) where TActor : IActor
     {
-        const float minimumDistanceToGiveAgain = 600f;
         const float secondsBetweenChecks = 0.25f;
+        // Two seconds, so an actor whose greeting opens no conversation is not assigned the package four times a second.
+        const int checksBetweenAssignments = 8;
         Package package = PackageId.Form;
         FormId<Actor> actorId = actor.GetFormId<Actor>();
         using (CancellationTokenSource stopSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, session.NewGameOrSaveLoading))
         {
             stopSource.Token.ThrowIfCancellationRequested();
-            bool given = false;
+            int checksSinceAssigned = checksBetweenAssignments;
             while (!gameTarget.MenuTopicManager.IsConversationOpenWith(actorId))
             {
-                if (actorId.FormOrNull is { } currentActor && currentActor.Is3DLoaded() && currentActor.GetCurrentPackage()?.FormId != PackageId
-                    && (!given || currentActor.GetDistance(gameTarget.Player) > minimumDistanceToGiveAgain))
+                // An actor's own greeting to the player replaces the package with the game's dialogue package, so it is assigned again.
+                if (checksSinceAssigned >= checksBetweenAssignments && actorId.FormOrNull is { } currentActor && currentActor.Is3DLoaded() && currentActor.GetCurrentPackage()?.FormId != PackageId)
                 {
                     currentActor.PutCreatedPackage(package, true, false, true);
-                    given = true;
+                    checksSinceAssigned = 0;
                 }
+                checksSinceAssigned++;
                 await timekeeper.WaitSecondsAsync(secondsBetweenChecks, cancellationToken: stopSource.Token);
             }
         }

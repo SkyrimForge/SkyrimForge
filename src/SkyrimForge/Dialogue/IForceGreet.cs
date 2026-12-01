@@ -6,8 +6,8 @@ namespace SkyrimForge.Dialogue;
 
 /// <summary>Makes an actor walk to the player and start a conversation, using the game's force-greet package.</summary>
 /// <remarks>
-/// The actor is given the package again if it ends away from the player.
-/// An actor the player cannot talk to plays a greeting instead of opening a conversation.
+/// The actor is assigned the package again every two seconds while the package is not running.
+/// An actor the player cannot talk to plays a greeting instead of opening a conversation, so the package repeats until the task is canceled.
 /// Call members on the game's thread.
 /// </remarks>
 public interface IForceGreet

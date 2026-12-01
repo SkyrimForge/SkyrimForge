@@ -26,6 +26,9 @@ internal sealed class DialogueBranch : IDialogueBranch
 
     private readonly List<(PlayerTopic PlayerTopic, DialogueTopic Topic)> shownTopics = [];
 
+    // Whether shownTopics are a chosen topic's choices, during which the speaker's other topics are hidden.
+    private bool showsChoices;
+
     // The text is part of the key, since the player can choose from a menu that the latest change of a created topic's text has not reached.
     private readonly Dictionary<(PlayerTopic PlayerTopic, string Text), DialogueTopic> choices = [];
 
@@ -141,7 +144,8 @@ internal sealed class DialogueBranch : IDialogueBranch
             voiceSilencer.RemoveGoodbye(speakerId.Value, this);
         }
         speakerId = id;
-        ShowTopics(speakerId?.FormOrNull is { } speakerActor ? Open(speakerActor).Topics : []);
+        (IReadOnlyList<DialogueTopic> topics, bool resumed) = speakerId?.FormOrNull is { } speakerActor ? Open(speakerActor) : ([], false);
+        ShowTopics(topics, resumed);
     }
 
     private void OnCrosshairReference(CrosshairReferenceEventArgs args)
@@ -198,9 +202,9 @@ internal sealed class DialogueBranch : IDialogueBranch
             return;
         }
         (IReadOnlyList<DialogueTopic> topics, bool resumed) = actor != null ? Open(actor.Value) : ([], false);
-        if (!IsShown(topics, actor))
+        if (!IsShown(topics, actor) || resumed != showsChoices)
         {
-            ShowTopics(topics);
+            ShowTopics(topics, resumed);
         }
         if (computeGreeting != null)
         {
@@ -238,9 +242,10 @@ internal sealed class DialogueBranch : IDialogueBranch
     private bool IsShown(IReadOnlyList<DialogueTopic> topics, Actor? actor) =>
         topics.Count == shownTopics.Count && topics.Zip(shownTopics).All(pair => pair.First == pair.Second.Topic && actor != null && pair.First.GetText(actor.Value) == pair.Second.PlayerTopic.Text);
 
-    private void ShowTopics(IReadOnlyList<DialogueTopic> topics)
+    private void ShowTopics(IReadOnlyList<DialogueTopic> topics, bool areChoices)
     {
         shownTopics.Clear();
+        showsChoices = areChoices;
         if (speakerId?.FormOrNull is { } speakerActor)
         {
             int otherCount = 0;
@@ -271,7 +276,7 @@ internal sealed class DialogueBranch : IDialogueBranch
 
     private void UpdateHiding()
     {
-        FormId<Actor>? speakerToHide = shownTopics.Any(entry => entry.Topic.HidesOtherTopics) ? speakerId : null;
+        FormId<Actor>? speakerToHide = showsChoices || shownTopics.Any(entry => entry.Topic.HidesOtherTopics) ? speakerId : null;
         if (speakerToHide == hiddenSpeakerId)
         {
             return;
@@ -302,8 +307,8 @@ internal sealed class DialogueBranch : IDialogueBranch
         resumePoint = resumes && !chosenTopic.IsGoodbye ? (actor.FormId, chosenTopic) : null;
         var context = new DialogueTopicContext(chosenTopic, actor, session.NewGameOrSaveLoading);
         // A topic is recorded by the text it showed, since a computed text can change between showing it and choosing it.
-        (IReadOnlyList<DialogueTopic> next, Task beginTask) = DialogueBranchRules.Choose(chosenTopic, startingTopics, context, topic => IsSaid(topic, actor), _ => saidTexts.Add(GetSaidKey(actor, args.Text)));
-        ShowTopics(next);
+        (IReadOnlyList<DialogueTopic> next, bool areChoices, Task beginTask) = DialogueBranchRules.Choose(chosenTopic, startingTopics, context, topic => IsSaid(topic, actor), _ => saidTexts.Add(GetSaidKey(actor, args.Text)));
+        ShowTopics(next, areChoices);
         await beginTask;
         if (chosenTopic.EndCallback != null)
         {
@@ -345,6 +350,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         resumePoint = null;
         chosenTopics.Clear();
         shownTopics.Clear();
+        showsChoices = false;
         choices.Clear();
         UpdateHiding();
     }

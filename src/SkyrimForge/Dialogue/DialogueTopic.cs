@@ -63,8 +63,11 @@ public sealed class DialogueTopic
     /// <remarks>The saved state records the speaker and the text, so a topic whose text changes is shown again, as is the same topic with another speaker.</remarks>
     public bool IsSaidOnce { get; init; }
 
-    /// <summary>Whether the speaker's other topics are hidden while the branch shows this topic for that speaker.</summary>
-    /// <remarks>If multiple branches show such a topic for one speaker, the topics of those branches all remain.</remarks>
+    /// <summary>Whether the speaker's other topics are hidden while the branch shows this topic among its starting topics for that speaker.</summary>
+    /// <remarks>
+    /// While the branch shows a chosen topic's <see cref="Choices"/>, the speaker's other topics are hidden whatever this value is.
+    /// If multiple branches hide the other topics of one speaker, the topics of those branches all remain.
+    /// </remarks>
     public bool HidesOtherTopics { get; init; }
 
     /// <summary>Returns whether the menu shows the topic for the speaker. A null value always shows the topic.</summary>
@@ -87,6 +90,7 @@ public sealed class DialogueTopic
 
     /// <summary>The topics shown once the player chooses this one, in menu order, as the remarks of <see cref="IDialogueBranchFactory"/> describe.</summary>
     /// <remarks>
+    /// While the branch shows them, the speaker's other topics are hidden, as <see cref="HidesOtherTopics"/> describes.
     /// A choice may be a topic shown earlier, which returns the conversation to that topic, and a topic may be a choice of multiple topics.
     /// A change after <see cref="IDialogueBranchFactory"/> creates a branch that reaches the topic throws <see cref="InvalidOperationException"/>.
     /// </remarks>

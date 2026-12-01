@@ -13,16 +13,16 @@ internal static class DialogueBranchRules
     internal static (IReadOnlyList<DialogueTopic> Topics, bool Resumed) Open(IReadOnlyList<DialogueTopic> startingTopics, DialogueTopic? resumedTopic, Actor speaker, Func<DialogueTopic, bool> isSaid) =>
         resumedTopic != null && GetShowableTopics(resumedTopic.Choices, speaker, isSaid) is { Count: > 0 } resumedChoices ? (resumedChoices, true) : (Start(startingTopics, speaker, isSaid), false);
 
-    internal static (IReadOnlyList<DialogueTopic> Next, Task BeginTask) Choose(DialogueTopic chosenTopic, IReadOnlyList<DialogueTopic> startingTopics, DialogueTopicContext context, Func<DialogueTopic, bool> isSaid, Action<DialogueTopic> markSaid)
+    internal static (IReadOnlyList<DialogueTopic> Next, bool AreChoices, Task BeginTask) Choose(DialogueTopic chosenTopic, IReadOnlyList<DialogueTopic> startingTopics, DialogueTopicContext context, Func<DialogueTopic, bool> isSaid, Action<DialogueTopic> markSaid)
     {
         markSaid(chosenTopic);
         Task beginTask = chosenTopic.BeginCallback?.Invoke(context) ?? Task.CompletedTask;
         if (chosenTopic.IsGoodbye)
         {
-            return ([], beginTask);
+            return ([], false, beginTask);
         }
         IReadOnlyList<DialogueTopic> next = GetShowableTopics(chosenTopic.Choices, context.Speaker, isSaid);
-        return (next.Count > 0 ? next : Start(startingTopics, context.Speaker, isSaid), beginTask);
+        return next.Count > 0 ? (next, true, beginTask) : (Start(startingTopics, context.Speaker, isSaid), false, beginTask);
     }
 
     internal static IReadOnlyList<DialogueTopic> GetReachableTopics(IReadOnlyList<DialogueTopic> startingTopics)

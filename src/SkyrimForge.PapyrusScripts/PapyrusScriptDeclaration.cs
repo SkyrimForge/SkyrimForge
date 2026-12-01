@@ -105,7 +105,11 @@ internal sealed class PapyrusScriptDeclaration
         // Hidden removes a script that cannot be attached to a form from the Creation Kit's lists.
         string header = extendedScriptName != null ? $"Scriptname {scriptName} extends {extendedScriptName}" : $"Scriptname {scriptName} Hidden";
         string classFullName = scriptClass.ToDisplayString();
-        string pscContents = $"{header}\r\n\r\n{GeneratedCommentPrefix}{classFullName}. Do not edit.\r\n\r\n" + string.Join("\r\n", functionDeclarations);
+        string pscContents = $"{header}\r\n"
+            + "\r\n"
+            + $"{GeneratedCommentPrefix}{classFullName}. Do not edit.\r\n"
+            + "\r\n"
+            + string.Join("\r\n", functionDeclarations);
         return new PapyrusScriptDeclaration(scriptName, classFullName, attributeLocation, pscContents, [.. errors]);
     }
 

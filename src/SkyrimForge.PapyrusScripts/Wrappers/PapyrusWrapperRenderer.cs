@@ -183,18 +183,31 @@ internal static class PapyrusWrapperRenderer
             """;
     }
 
-    private static string RenderPreamble(PapyrusScript script) => script.Comment.Count == 0 ? ""
-            : $"\n/// <para>\n{string.Concat(script.Comment.Select(line => CSharpFormatting.RenderDocLines(CSharpFormatting.EscapeXml(line), "/// ") + "\n"))}/// </para>";
+    private static string RenderPreamble(PapyrusScript script) => script.Comment.Count == 0 ? "" : $"""
+
+        /// <para>
+        {string.Join("\n", script.Comment.Select(line => CSharpFormatting.RenderDocLines(CSharpFormatting.EscapeXml(line), "/// ")))}
+        /// </para>
+        """;
+
+    private static string RenderDispatcher(string scriptName, string hidingModifier) => $$"""
+            /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>
+            public static {{hidingModifier}}PapyrusScriptDispatcher Dispatcher { get; } = new PapyrusScriptDispatcher("{{scriptName}}");
+        """;
 
     private static string RenderBlock(string scriptName, List<string> methods, IEnumerable<string> staticMethods, IEnumerable<string> constants, string? constraint, string? receiver)
     {
-        string dispatcher = "    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>\n"
-            + $"    public static PapyrusScriptDispatcher Dispatcher {{ get; }} = new PapyrusScriptDispatcher(\"{scriptName}\");";
-        List<string> parts = [dispatcher, .. constants];
+        List<string> parts = [RenderDispatcher(scriptName, ""), .. constants];
         if (methods.Count > 0)
         {
-            string header = constraint != null ? $"    extension<T>(PapyrusScript<T> self) where T : {constraint}" : $"    extension(PapyrusScript<{receiver}> self)";
-            parts.Add($"{header}\n    {{\n{string.Join("\n\n", methods)}\n    }}");
+            string header = constraint != null ? $"extension<T>(PapyrusScript<T> self) where T : {constraint}" : $"extension(PapyrusScript<{receiver}> self)";
+            string members = string.Join("\n\n", methods);
+            parts.Add($$"""
+                    {{header}}
+                    {
+                {{members}}
+                    }
+                """);
         }
         parts.AddRange(staticMethods);
         return string.Join("\n\n", parts);
@@ -204,37 +217,55 @@ internal static class PapyrusWrapperRenderer
     private static string RenderClassBlock(string scriptName, ScriptClass instanceClass, IEnumerable<string> methods, IEnumerable<string> staticMethods, IEnumerable<string> constants, string receiverType)
     {
         string className = GetClassName(scriptName);
-        List<string> parts =
-        [
-            "    /// <summary>The dispatcher that binds this script to an object and calls the functions and properties that have no generated member.</summary>\n"
-                + $"    public static {instanceClass.Declare("Dispatcher")}PapyrusScriptDispatcher Dispatcher {{ get; }} = new PapyrusScriptDispatcher(\"{scriptName}\");"
-        ];
+        List<string> parts = [RenderDispatcher(scriptName, instanceClass.Declare("Dispatcher"))];
         if (instanceClass.BaseClassName == null)
         {
-            parts.Add($"    /// <summary>The object this instance of {scriptName} is bound to.</summary>\n    internal IPapyrusObject Receiver {{ get; }}");
-            parts.Add($"    private protected {className}(IPapyrusObject receiver) => Receiver = receiver;");
+            parts.Add($$"""
+                    /// <summary>The object this instance of {{scriptName}} is bound to.</summary>
+                    public {{receiverType}} Receiver { get; }
+
+                    private protected {{className}}({{receiverType}} receiver) => Receiver = receiver;
+                """);
         }
         else
         {
-            parts.Add($"    private protected {className}(IPapyrusObject receiver) : base(receiver)\n    {{\n    }}");
+            parts.Add($$"""
+                    private protected {{className}}({{receiverType}} receiver) : base(receiver)
+                    {
+                    }
+                """);
         }
-        parts.Add($"    /// <summary>Binds {scriptName} to <paramref name=\"receiver\"/>, unless it or a script that extends it is bound already, and returns the bound instance.</summary>\n"
-            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.Bind(IPapyrusObject)\" path=\"/remarks\"/>\n"
-            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.Bind(IPapyrusObject)\" path=\"/exception\"/>\n"
-            + $"    public static {instanceClass.Declare("Bind")}{className} Bind({receiverType} receiver)\n    {{\n        Dispatcher.Bind(receiver);\n        return new {className}(receiver);\n    }}");
-        parts.Add($"    /// <summary>Returns the instance of {scriptName}, or of a script that extends it, bound to <paramref name=\"receiver\"/>, and throws if none is bound.</summary>\n"
-            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)\" path=\"/remarks\"/>\n"
-            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.ThrowIfNotBoundTo(IPapyrusObject)\" path=\"/exception\"/>\n"
-            + $"    public static {instanceClass.Declare("GetBound")}{className} GetBound({receiverType} receiver)\n    {{\n        Dispatcher.ThrowIfNotBoundTo(receiver);\n        return new {className}(receiver);\n    }}");
-        parts.Add($"    /// <summary>Returns the instance of {scriptName}, or of a script that extends it, bound to <paramref name=\"receiver\"/>, or <c>null</c> if none is bound.</summary>\n"
-            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)\" path=\"/remarks\"/>\n"
-            + "    /// <inheritdoc cref=\"PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)\" path=\"/exception\"/>\n"
-            + $"    public static {instanceClass.Declare("GetIfBound")}{className}? GetIfBound({receiverType} receiver) => Dispatcher.IsBoundTo(receiver) ? new {className}(receiver) : null;");
+        parts.Add(RenderBindMembers(scriptName, instanceClass, className, receiverType));
         parts.AddRange(constants);
         parts.AddRange(methods);
         parts.AddRange(staticMethods);
         return string.Join("\n\n", parts);
     }
+
+    private static string RenderBindMembers(string scriptName, ScriptClass instanceClass, string className, string receiverType) => $$"""
+            /// <summary>Binds {{scriptName}} to <paramref name="receiver"/>, unless it or a script that extends it is bound already, and returns the bound instance.</summary>
+            /// <inheritdoc cref="PapyrusScriptDispatcher.Bind(IPapyrusObject)" path="/remarks"/>
+            /// <inheritdoc cref="PapyrusScriptDispatcher.Bind(IPapyrusObject)" path="/exception"/>
+            public static {{instanceClass.Declare("Bind")}}{{className}} Bind({{receiverType}} receiver)
+            {
+                Dispatcher.Bind(receiver);
+                return new {{className}}(receiver);
+            }
+
+            /// <summary>Returns the instance of {{scriptName}}, or of a script that extends it, bound to <paramref name="receiver"/>, and throws if none is bound.</summary>
+            /// <inheritdoc cref="PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)" path="/remarks"/>
+            /// <inheritdoc cref="PapyrusScriptDispatcher.ThrowIfNotBoundTo(IPapyrusObject)" path="/exception"/>
+            public static {{instanceClass.Declare("GetBound")}}{{className}} GetBound({{receiverType}} receiver)
+            {
+                Dispatcher.ThrowIfNotBoundTo(receiver);
+                return new {{className}}(receiver);
+            }
+
+            /// <summary>Returns the instance of {{scriptName}}, or of a script that extends it, bound to <paramref name="receiver"/>, or <c>null</c> if none is bound.</summary>
+            /// <inheritdoc cref="PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)" path="/remarks"/>
+            /// <inheritdoc cref="PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)" path="/exception"/>
+            public static {{instanceClass.Declare("GetIfBound")}}{{className}}? GetIfBound({{receiverType}} receiver) => Dispatcher.IsBoundTo(receiver) ? new {{className}}(receiver) : null;
+        """;
 
     private static string? FindUnmappedType(PapyrusFunction function, PapyrusTypes types)
     {

@@ -31,7 +31,11 @@ internal static class CSharpFormatting
     internal static string RenderDocElement(string tag, string inner, string prefix, string attributes = "")
     {
         string singleLine = $"{prefix}<{tag}{attributes}>{inner}</{tag}>";
-        return singleLine.Length <= 180 ? singleLine : $"{prefix}<{tag}{attributes}>\n{RenderDocLines(inner, prefix)}\n{prefix}</{tag}>";
+        return singleLine.Length <= 180 ? singleLine : $"""
+            {prefix}<{tag}{attributes}>
+            {RenderDocLines(inner, prefix)}
+            {prefix}</{tag}>
+            """;
     }
 
     internal static string RenderSummary(IReadOnlyList<string> comment, string indent)
@@ -41,8 +45,12 @@ internal static class CSharpFormatting
         {
             0 => "",
             1 => RenderDocElement("summary", lines.First(), $"{indent}/// ") + "\n",
-            _ => $"{indent}/// <summary>\n{string.Concat(lines.Select(line => RenderDocLines(line, $"{indent}/// ") + "\n"))}"
-                + $"{indent}/// </summary>\n"
+            _ => $"""
+                {indent}/// <summary>
+                {string.Join("\n", lines.Select(line => RenderDocLines(line, $"{indent}/// ")))}
+                {indent}/// </summary>
+
+                """
         };
     }
 

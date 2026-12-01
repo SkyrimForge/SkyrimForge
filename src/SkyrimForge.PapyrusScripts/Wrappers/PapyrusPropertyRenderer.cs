@@ -71,7 +71,13 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     {
         string declaration = CSharpFormatting.RenderSummary(property.Comment, indent) + annotations.RenderPropertyObsolete(scriptName, property, types, receiver)
             + $"{indent}public {Declare(property.Name)}{surfaceType} {property.Name}";
-        methods.Add(writeCall == null ? $"{declaration} => {readExpression};" : $"{declaration}\n{indent}{{\n{indent}    get => {readExpression};\n{indent}    set => {writeCall};\n{indent}}}");
+        methods.Add(writeCall != null ? $$"""
+            {{declaration}}
+            {{indent}}{
+            {{indent}}    get => {{readExpression}};
+            {{indent}}    set => {{writeCall}};
+            {{indent}}}
+            """ : $"{declaration} => {readExpression};");
     }
 
     private void AddFullProperty(PapyrusProperty property)
@@ -138,8 +144,11 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         }
         claimedNames.Add(setterName);
         string timingRemark = property.IsAuto ? "The value is in the object's variable when this returns." : "This returns once the Papyrus virtual machine has accepted the write, which runs a frame or two later and reports nothing.";
-        methods.Add(CSharpFormatting.RenderDocElement("summary", $"Sets {scriptName}.{property.Name}. {timingRemark}", $"{indent}/// ") + "\n"
-            + $"{indent}public {Declare(setterName)}void {setterName}{typeParameters}({parameter}){constraints} => {writeCall};");
+        string summary = CSharpFormatting.RenderDocElement("summary", $"Sets {scriptName}.{property.Name}. {timingRemark}", $"{indent}/// ");
+        methods.Add($"""
+            {summary}
+            {indent}public {Declare(setterName)}void {setterName}{typeParameters}({parameter}){constraints} => {writeCall};
+            """);
     }
 
     private string Declare(string name) => instanceClass?.Declare(name) ?? "";

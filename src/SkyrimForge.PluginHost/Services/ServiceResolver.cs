@@ -38,6 +38,7 @@ internal sealed class ServiceResolver
         ServiceCollection.Add<UnvoicedLipSync>();
         ServiceCollection.Add<VoiceSilencer>();
         ServiceCollection.Add<TopicHider>();
+        ServiceCollection.Add<DefaultTopicQuest>();
         ServiceCollection.Add<ICourier, Courier>();
         ServiceCollection.Add<IPapyrusScriptBlocker, PapyrusScriptBlocker>();
     }

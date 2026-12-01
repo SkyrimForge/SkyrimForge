@@ -32,7 +32,10 @@ public interface IDialogueBranchFactory
     /// Choosing a goodbye, starting a new game, and loading a save clear that topic.
     /// </param>
     /// <param name="questId">
-    /// The ID of the quest that lists the topics, from an .esm, .esp, or .esl file. Null means DialogueGeneric.
+    /// The ID of the quest that lists the topics, from an .esm, .esp, or .esl file.
+    /// The game lists them only for a speaker for whom the quest's Dialogue Conditions, as the Creation Kit labels them, are true.
+    /// DialogueGeneric's, for example, are false for a speaker whose voice type is not in DefaultNPCVoiceTypes.
+    /// Null means a quest SkyrimForge creates, which has no Dialogue Conditions.
     /// If no quest has the ID once the game has loaded its data, the topics have no records, and the log states the reason.
     /// To show the branch for an alias of a runtime quest, pass the alias to <see cref="IDialogueBranch.Show(QuestReferenceAlias, Func{bool})"/>.
     /// </param>

@@ -13,6 +13,7 @@ internal sealed class PlayerTopicFactory
     private readonly IUnvoicedSpeech unvoicedSpeech;
     private readonly VoiceSilencer voiceSilencer;
     private readonly TopicHider topicHider;
+    private readonly DefaultTopicQuest defaultQuest;
     private readonly ILog log;
 
     private readonly List<PlayerTopic> allTopics = [];
@@ -21,13 +22,14 @@ internal sealed class PlayerTopicFactory
     // Read and written on the game's thread.
     private TaskCompletionSource? replyEndSource;
 
-    public PlayerTopicFactory(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, IUnvoicedSpeech unvoicedSpeech, VoiceSilencer voiceSilencer, TopicHider topicHider, ILog log)
+    public PlayerTopicFactory(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, IUnvoicedSpeech unvoicedSpeech, VoiceSilencer voiceSilencer, TopicHider topicHider, DefaultTopicQuest defaultQuest, ILog log)
     {
         this.gameTarget = gameTarget;
         this.timekeeper = timekeeper;
         this.unvoicedSpeech = unvoicedSpeech;
         this.voiceSilencer = voiceSilencer;
         this.topicHider = topicHider;
+        this.defaultQuest = defaultQuest;
         this.log = log;
         events.OnFrame.Subscribe(CreatePendingTopics);
         events.OnFrame.Subscribe(_ => EndReplyOutsideConversation());
@@ -56,7 +58,7 @@ internal sealed class PlayerTopicFactory
         {
             try
             {
-                if (!topic.CreateRecords())
+                if (!topic.CreateRecords(defaultQuest))
                 {
                     log.Write($"The player topic \"{topic.Text}\" was not added because its quest's table of branches does not list the topic's branch.");
                 }

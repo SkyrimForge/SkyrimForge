@@ -9,7 +9,6 @@ namespace SkyrimForge.Game;
 /// <remarks>Call members on the game's thread.</remarks>
 internal sealed class PlayerTopic(FormId<Quest>? questId, byte priority, VoiceSilencer voiceSilencer, TopicHider topicHider, Action<Exception> reportFailure)
 {
-    private static readonly FormId<Quest> dialogueGeneric = new(0x00013EB3);
     private static readonly FormId<TopicInfo> offerServicesInfo = new(0x0007F6BC);
 
     private readonly GameEvent<PlayerTopicSelectedEventArgs> onSelected = new(reportFailure);
@@ -83,9 +82,9 @@ internal sealed class PlayerTopic(FormId<Quest>? questId, byte priority, VoiceSi
     internal void ResetForLoad() => speakerAddress = 0;
 
     // The priority is set before the quest lists the topic, in case the game orders a quest's branches as they are added.
-    internal bool CreateRecords()
+    internal bool CreateRecords(DefaultTopicQuest defaultQuest)
     {
-        Quest owner = (questId ?? dialogueGeneric).Form;
+        Quest owner = questId?.Form ?? defaultQuest.Quest;
         record = offerServicesInfo.Form;
         topic = RuntimeForms.Create(FormType.Dialogue).AsTopic()!.Value;
         global = RuntimeConditions.CreateGlobal();

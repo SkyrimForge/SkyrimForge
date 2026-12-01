@@ -8,12 +8,12 @@ namespace SkyrimForge.Dialogue;
 
 internal static class DialogueBranchRules
 {
-    internal static IReadOnlyList<DialogueTopic> Start(DialogueTopic startingTopic, Actor speaker, Func<DialogueTopic, bool> isSaid) => GetShowableTopics([startingTopic], speaker, isSaid);
+    internal static IReadOnlyList<DialogueTopic> Start(IReadOnlyList<DialogueTopic> startingTopics, Actor speaker, Func<DialogueTopic, bool> isSaid) => GetShowableTopics(startingTopics, speaker, isSaid);
 
-    internal static (IReadOnlyList<DialogueTopic> Topics, bool Resumed) Open(DialogueTopic startingTopic, DialogueTopic? resumedTopic, Actor speaker, Func<DialogueTopic, bool> isSaid) =>
-        resumedTopic != null && GetShowableTopics(resumedTopic.Choices, speaker, isSaid) is { Count: > 0 } resumedChoices ? (resumedChoices, true) : (Start(startingTopic, speaker, isSaid), false);
+    internal static (IReadOnlyList<DialogueTopic> Topics, bool Resumed) Open(IReadOnlyList<DialogueTopic> startingTopics, DialogueTopic? resumedTopic, Actor speaker, Func<DialogueTopic, bool> isSaid) =>
+        resumedTopic != null && GetShowableTopics(resumedTopic.Choices, speaker, isSaid) is { Count: > 0 } resumedChoices ? (resumedChoices, true) : (Start(startingTopics, speaker, isSaid), false);
 
-    internal static (IReadOnlyList<DialogueTopic> Next, Task BeginTask) Choose(DialogueTopic chosenTopic, DialogueTopic startingTopic, DialogueTopicContext context, Func<DialogueTopic, bool> isSaid, Action<DialogueTopic> markSaid)
+    internal static (IReadOnlyList<DialogueTopic> Next, Task BeginTask) Choose(DialogueTopic chosenTopic, IReadOnlyList<DialogueTopic> startingTopics, DialogueTopicContext context, Func<DialogueTopic, bool> isSaid, Action<DialogueTopic> markSaid)
     {
         markSaid(chosenTopic);
         Task beginTask = chosenTopic.BeginCallback?.Invoke(context) ?? Task.CompletedTask;
@@ -22,13 +22,13 @@ internal static class DialogueBranchRules
             return ([], beginTask);
         }
         IReadOnlyList<DialogueTopic> next = GetShowableTopics(chosenTopic.Choices, context.Speaker, isSaid);
-        return (next.Count > 0 ? next : Start(startingTopic, context.Speaker, isSaid), beginTask);
+        return (next.Count > 0 ? next : Start(startingTopics, context.Speaker, isSaid), beginTask);
     }
 
-    internal static IReadOnlyList<DialogueTopic> GetReachableTopics(DialogueTopic startingTopic)
+    internal static IReadOnlyList<DialogueTopic> GetReachableTopics(IReadOnlyList<DialogueTopic> startingTopics)
     {
         var reachedTopics = new HashSet<DialogueTopic>();
-        var pendingTopics = new Queue<DialogueTopic>([startingTopic]);
+        var pendingTopics = new Queue<DialogueTopic>(startingTopics);
         var orderedTopics = new List<DialogueTopic>();
         while (pendingTopics.TryDequeue(out DialogueTopic? topic))
         {
@@ -44,10 +44,10 @@ internal static class DialogueBranchRules
         return orderedTopics;
     }
 
-    internal static (int OtherCount, int GoodbyeCount) CountMaxShownTopics(DialogueTopic startingTopic) =>
-        GetReachableTopics(startingTopic)
+    internal static (int OtherCount, int GoodbyeCount) CountMaxShownTopics(IReadOnlyList<DialogueTopic> startingTopics) =>
+        GetReachableTopics(startingTopics)
         .Select(topic => topic.Choices.AsEnumerable())
-        .Append([startingTopic])
+        .Append(startingTopics)
         .Aggregate((OtherCount: 0, GoodbyeCount: 0), (maximum, listing) => (Math.Max(maximum.OtherCount, listing.Count(topic => !topic.IsGoodbye)), Math.Max(maximum.GoodbyeCount, listing.Count(topic => topic.IsGoodbye))));
 
     private static IReadOnlyList<DialogueTopic> GetShowableTopics(IEnumerable<DialogueTopic> topics, Actor speaker, Func<DialogueTopic, bool> isSaid) =>

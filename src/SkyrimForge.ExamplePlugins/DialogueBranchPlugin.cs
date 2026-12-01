@@ -13,18 +13,18 @@ public sealed class DialogueBranchPlugin(GameTarget gameTarget, IGameEvents even
     /// <inheritdoc/>
     public void Start()
     {
-        branch = dialogueBranchFactory.Create("example", CreateStartingTopic(debug), greeting: _ => ["Well met."]);
+        branch = dialogueBranchFactory.Create("example", CreateStartingTopics(debug), greeting: _ => ["Well met."]);
         branch.OnConversationEnd.Subscribe(args => log.Write($"Conversation with {args.Speaker?.GetDisplayFullName() ?? "an actor the game no longer has"} ended: {args.Reason}."));
         events.OnKeyDown(BSKeyboardDevice.Keys.Key.kF2, ModifierKeys.None).Subscribe(_ => ShowAsync());
         log.Write("F2 shows the example dialogue branch for actors of the crosshair actor's race.");
     }
 
-    // A choice's responses are computed after the starting topic's BeginCallback, so the count includes the current one.
-    private static DialogueTopic CreateStartingTopic(IDebug debug)
+    // A choice's responses are computed after the BeginCallback of the topic before it, so the count includes the current one.
+    private static DialogueTopic[] CreateStartingTopics(IDebug debug)
     {
         int words = 0;
         var goodbye = new DialogueTopic("Goodbye.") { IsGoodbye = true };
-        return new DialogueTopic("May I have a word?", ["Go on."])
+        var word = new DialogueTopic("May I have a word?", ["Go on."])
         {
             BeginCallback = _ =>
             {
@@ -49,6 +49,7 @@ public sealed class DialogueBranchPlugin(GameTarget gameTarget, IGameEvents even
                 goodbye
             }
         };
+        return [word, goodbye];
     }
 
     private async Task ShowAsync()

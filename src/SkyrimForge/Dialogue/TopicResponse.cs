@@ -26,7 +26,7 @@ public sealed record TopicResponse
     /// <param name="voiceRelativePath">
     /// The .fuz voice file, relative to the plugin's subdirectory of <see cref="VoiceDirectory"/>. <see cref="FromVoicePath"/> names a file elsewhere.
     /// Null creates an unvoiced response, shown for about 0.045 seconds per character, from about 3 to 13 total seconds.
-    /// A missing file throws <see cref="System.IO.FileNotFoundException"/> from <see cref="IDialogueBranchFactory.Create"/> for a topic's fixed responses,
+    /// A missing file throws <see cref="System.IO.FileNotFoundException"/> from the methods of <see cref="IDialogueBranchFactory"/> for a topic's fixed responses,
     /// from <see cref="IRuntimeQuestFactory.Create"/> for a scene line's fixed responses, and when the menu shows the topic for a topic's computed ones.
     /// A scene line's computed response that specifies a missing file is logged, and the line says nothing.
     /// </param>
@@ -62,17 +62,30 @@ public sealed record TopicResponse
         return new TopicResponse(text) { GameVoicePath = voicePath };
     }
 
-    /// <summary>Creates a response that reuses one response of an existing topic info, as the Creation Kit's Shared Info does.</summary>
+    /// <summary>Creates a response that reuses every response of an existing topic info, as the Creation Kit's Shared Info does.</summary>
     /// <param name="infoId">The topic info.</param>
-    /// <param name="responseNumber">The response's number within the info, counted from 1 as the Creation Kit numbers them.</param>
+    /// <remarks>
+    /// When a reply with the response is built for a speaker, the response is replaced by the info's responses, in the order the game says them,
+    /// each resolved as <see cref="FromInfo(FormId{TopicInfo}, int)"/> describes.
+    /// A missing info throws <see cref="InvalidOperationException"/> where <see cref="FromVoicePath"/> throws for a missing file.
+    /// </remarks>
+    public static TopicResponse FromInfo(FormId<TopicInfo> infoId) => new("") { InfoId = infoId };
+
+    /// <summary>Creates a response that reuses one response of an existing topic info.</summary>
+    /// <param name="infoId">The topic info.</param>
+    /// <param name="responseNumber">
+    /// The response's position among the info's responses, counted from 1, in the order the game says them, which is their order in the file.
+    /// </param>
     /// <remarks>
     /// When a reply with the response is built for a speaker, the response takes the info's text, emotion, and idles,
     /// and the voice file the game names for that response and the speaker's voice type. A speaker whose voice type has no such file says the text unvoiced.
     /// <see cref="Text"/> is empty, and the properties that set an emotion or an idle are not used.
     /// A missing info or response throws <see cref="InvalidOperationException"/> where <see cref="FromVoicePath"/> throws for a missing file.
+    /// The game deletes the topic infos of a quest after it stops running, except those of shared info topics, and reads them from the file again as it starts,
+    /// so an info of a quest that is not running may not exist.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="responseNumber"/> is less than 1.</exception>
-    public static TopicResponse FromInfo(FormId<TopicInfo> infoId, int responseNumber = 1)
+    public static TopicResponse FromInfo(FormId<TopicInfo> infoId, int responseNumber)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(responseNumber, 1);
         return new TopicResponse("") { InfoId = infoId, ResponseNumber = responseNumber };
@@ -103,7 +116,7 @@ public sealed record TopicResponse
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="duration"/> is less than <see cref="MinimumSilence"/>.</exception>
     public static TopicResponse Idle(FormId<Idle> idleId, TimeSpan duration) => Silence(duration) with { SpeakerIdleId = idleId };
 
-    /// <summary>The subtitle. It is empty for a response from <see cref="FromInfo"/>, which says its info's text.</summary>
+    /// <summary>The subtitle, empty for a response from either FromInfo method.</summary>
     public string Text { get; }
 
     internal TimeSpan? SilenceDuration { get; private init; }
@@ -116,7 +129,8 @@ public sealed record TopicResponse
 
     internal FormId<TopicInfo>? InfoId { get; private init; }
 
-    internal int ResponseNumber { get; private init; }
+    // Null selects every response of the info.
+    internal int? ResponseNumber { get; private init; }
 
     // Resolved when a reply is built, since the game's data may not have loaded when the response is created.
     internal bool IsFromGameData => GameVoicePath != null || InfoId != null;

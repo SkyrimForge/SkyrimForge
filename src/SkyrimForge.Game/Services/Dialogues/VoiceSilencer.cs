@@ -61,6 +61,8 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             delegate* unmanaged<nint, nint, nint, nint, nint, nint> constructorReplacement = &OnDialogueItemConstructed;
             originalDialogueItemConstructor = (delegate* unmanaged<nint, nint, nint, nint, nint, nint>)functionHooks.DetourFunction(GameFunction.DialogueItem__Ctor,
                 (nint)constructorReplacement);
+            // topicInfoAddressesToResponses is keyed by the address of a created topic info, which TopicInfoClearHook stops the game from deleting.
+            TopicInfoClearHook.Install(functionHooks);
         }
         catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException)
         {

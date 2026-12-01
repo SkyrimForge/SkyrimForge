@@ -133,7 +133,7 @@ public sealed class PapyrusScriptDispatcher
 
     /// <summary>
     /// Writes a Papyrus object, or None for null, into an Auto object property of this script on a receiver.
-    /// A literal <c>null</c> matches several overloads and does not compile, so pass <c>(IPapyrusObject?)null</c>.
+    /// A literal <c>null</c> matches multiple overloads and does not compile, so pass <c>(IPapyrusObject?)null</c>.
     /// </summary>
     /// <remarks>
     /// A property declaring a script's class stores that script's instance bound to the object, and the write fails if none is bound.

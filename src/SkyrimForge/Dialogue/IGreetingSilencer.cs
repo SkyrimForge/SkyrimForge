@@ -7,7 +7,7 @@ namespace SkyrimForge.Dialogue;
 /// and the remarks it says unprompted outside a conversation: idle chatter and the lines said on noticing a corpse.
 /// </summary>
 /// <remarks>
-/// The goodbye parameter of <see cref="IDialogueBranchFactory.Create"/> silences or replaces the goodbye said as a conversation closes.
+/// The goodbye parameter of the methods of <see cref="IDialogueBranchFactory"/> silences or replaces the goodbye said as a conversation closes.
 /// The greeting of a dialogue branch shown for the actor is said in place of the silence.
 /// The silence ends for every actor when a save starts loading or a new game begins.
 /// Call members on the game's thread.

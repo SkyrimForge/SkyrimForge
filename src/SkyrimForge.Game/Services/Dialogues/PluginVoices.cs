@@ -3,6 +3,7 @@ using SkyrimForge.Events;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace SkyrimForge.Game;
 
@@ -19,7 +20,7 @@ internal sealed class PluginVoices
     private readonly HashSet<string> foundVoicePaths = new(StringComparer.OrdinalIgnoreCase);
 
     // Keyed by speaker, whose voice type selects the voice file.
-    private readonly Dictionary<(FormId<TopicInfo> InfoId, int ResponseNumber, FormId<Actor> SpeakerId), ReplyResponse> infoReplies = [];
+    private readonly Dictionary<(FormId<TopicInfo> InfoId, FormId<Actor> SpeakerId), ReplyResponse[]> infoReplies = [];
 
     public PluginVoices(string pluginAssemblyName, IGameFileSystem gameFileSystem, IGameEvents events)
     {
@@ -37,19 +38,26 @@ internal sealed class PluginVoices
         }
     }
 
-    /// <summary>
-    /// Resolves <paramref name="response"/> to the text and voice file the game is given. A response from <see cref="TopicResponse.FromInfo"/> requires <paramref name="speaker"/>.
-    /// </summary>
-    internal ReplyResponse ToReplyResponse(TopicResponse response, Actor? speaker)
+    /// <summary>Returns one response, or every response of the info for a response from TopicResponse.FromInfo with no number.</summary>
+    internal IReadOnlyList<ReplyResponse> ToReplyResponses(TopicResponse response, Actor? speaker)
     {
         if (response.InfoId is { } infoId)
         {
-            return GetInfoReply(infoId, response.ResponseNumber, speaker ?? throw new InvalidOperationException($"The response of the topic info {infoId} was built with no speaker."));
+            ReplyResponse[] replies = GetInfoReplies(infoId, speaker ?? throw new InvalidOperationException($"The response of the topic info {infoId} was built with no speaker."));
+            if (response.ResponseNumber is not { } responseNumber)
+            {
+                return replies;
+            }
+            if (responseNumber <= replies.Length)
+            {
+                return [replies[responseNumber - 1]];
+            }
+            throw new InvalidOperationException($"The topic info {infoId} has {replies.Length} response(s), so it has no response {responseNumber}.");
         }
         ResponseEmotion emotion = new(response.Emotion, response.EmotionValue, response.UsesEmotionAnimation);
         string? voicePath = response.VoiceRelativePath != null ? GetPluginVoicePath(response.VoiceRelativePath) : response.GameVoicePath != null ? GetGameVoicePath(response.GameVoicePath) : null;
         // Only an unvoiced response has a silence duration.
-        return new ReplyResponse(response.Text, voicePath, emotion, response.SpeakerIdleId, response.ListenerIdleId, response.SilenceDuration);
+        return [new ReplyResponse(response.Text, voicePath, emotion, response.SpeakerIdleId, response.ListenerIdleId, response.SilenceDuration)];
     }
 
     private string GetPluginVoicePath(string voiceRelativePath)
@@ -82,33 +90,28 @@ internal sealed class PluginVoices
         return voicePath;
     }
 
-    private ReplyResponse GetInfoReply(FormId<TopicInfo> infoId, int responseNumber, Actor speaker)
+    private ReplyResponse[] GetInfoReplies(FormId<TopicInfo> infoId, Actor speaker)
     {
-        var key = (infoId, responseNumber, speaker.FormId);
-        if (infoReplies.TryGetValue(key, out ReplyResponse knownReply))
+        var key = (infoId, speaker.FormId);
+        if (infoReplies.TryGetValue(key, out ReplyResponse[]? knownReplies))
         {
-            return knownReply;
+            return knownReplies;
         }
-        DialogueItem item = VoiceSilencer.BuildOriginalDialogueItem(infoId.Form, speaker);
-        ReplyResponse reply;
+        TopicInfo info = Form.LookupByID(infoId.Value) != null ? infoId.Form : throw new InvalidOperationException(
+            $"No topic info has the ID {infoId} in the loaded game. The game deletes the topic infos of a quest after it stops running, and reads them from the file again as it starts.");
+        DialogueItem item = VoiceSilencer.BuildOriginalDialogueItem(info, speaker);
+        ReplyResponse[] replies;
         try
         {
-            IReadOnlyList<DialogueResponse> responses = item.Responses.Get();
-            if (responseNumber > responses.Count)
-            {
-                throw new InvalidOperationException($"The topic info {infoId} has {responses.Count} response(s), so it has no response {responseNumber}.");
-            }
-            DialogueResponse response = responses[responseNumber - 1];
-            ResponseEmotion emotion = new(response.AnimFaceArchType, response.Percent, response.UseEmotion);
-            string? voicePath = HasGameVoiceFile(response.Voice) ? response.Voice : null;
-            reply = new ReplyResponse(response.Text, voicePath, emotion, response.SpeakerIdle?.FormId, response.ListenIdle?.FormId);
+            replies = [.. item.Responses.Get().Select(response => new ReplyResponse(response.Text, HasGameVoiceFile(response.Voice) ? response.Voice : null,
+                new ResponseEmotion(response.AnimFaceArchType, response.Percent, response.UseEmotion), response.SpeakerIdle?.FormId, response.ListenIdle?.FormId))];
         }
         finally
         {
             item.Delete();
         }
-        infoReplies[key] = reply;
-        return reply;
+        infoReplies[key] = replies;
+        return replies;
     }
 
     // The game names a .wav, relative to the game's executable, and plays a .fuz or an .xwm of the same name in its place.

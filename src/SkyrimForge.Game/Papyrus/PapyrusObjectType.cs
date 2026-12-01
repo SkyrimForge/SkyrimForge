@@ -7,7 +7,7 @@ namespace SkyrimForge.Papyrus;
 // The type ID cannot be read from the C# type at runtime, so the generator writes the pairing into PapyrusObjectTypes.Generated.cs.
 internal sealed record PapyrusObjectType(Type View, int TypeId, Func<nint, object?> CreateView)
 {
-    // Several views share a form type, so the view is checked against the form's runtime type.
+    // Multiple views share a form type, so the view is checked against the form's runtime type.
     internal static PapyrusObjectType Create<TView>(FormType formType) where TView : struct =>
         new(typeof(TView), (int)formType, address => FormCasts.CastOrNull<Form, TView>(Form.FromAddress(address)));
 

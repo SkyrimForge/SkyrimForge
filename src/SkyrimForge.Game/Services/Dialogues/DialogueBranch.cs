@@ -11,7 +11,7 @@ namespace SkyrimForge.Game;
 internal sealed class DialogueBranch : IDialogueBranch
 {
     private readonly ISavedStateStringSet saidTexts;
-    private readonly DialogueTopic startingTopic;
+    private readonly IReadOnlyList<DialogueTopic> startingTopics;
     private readonly Func<Actor, IEnumerable<TopicResponse>>? computeGreeting;
     private readonly Func<Actor, IEnumerable<TopicResponse>>? computeGoodbye;
     private readonly bool resumes;
@@ -47,10 +47,10 @@ internal sealed class DialogueBranch : IDialogueBranch
 
     private (FormId<Actor> SpeakerId, DialogueTopic Topic)? resumePoint;
 
-    internal DialogueBranch(ISavedStateStringSet saidTexts, DialogueTopic startingTopic, Func<Actor, IEnumerable<TopicResponse>>? computeGreeting, Func<Actor, IEnumerable<TopicResponse>>? computeGoodbye, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events, IGameSession session, GameTarget gameTarget, ILog log)
+    internal DialogueBranch(ISavedStateStringSet saidTexts, IReadOnlyList<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>>? computeGreeting, Func<Actor, IEnumerable<TopicResponse>>? computeGoodbye, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events, IGameSession session, GameTarget gameTarget, ILog log)
     {
         this.saidTexts = saidTexts;
-        this.startingTopic = startingTopic;
+        this.startingTopics = startingTopics;
         this.computeGreeting = computeGreeting;
         this.computeGoodbye = computeGoodbye;
         this.resumes = resumes;
@@ -206,7 +206,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         {
             if (shownTopics.Count > 0 && actor != null)
             {
-                voiceSilencer.SetGreeting(currentSpeakerId, this, resumed ? [] : [.. computeGreeting(actor.Value).Select(response => voices.ToReplyResponse(response, actor))]);
+                voiceSilencer.SetGreeting(currentSpeakerId, this, resumed ? [] : [.. computeGreeting(actor.Value).SelectMany(response => voices.ToReplyResponses(response, actor))]);
             }
             else
             {
@@ -224,7 +224,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         }
         if (actor != null)
         {
-            voiceSilencer.SetGoodbye(speakerId, this, [.. computeGoodbye(actor.Value).Select(response => voices.ToReplyResponse(response, actor))]);
+            voiceSilencer.SetGoodbye(speakerId, this, [.. computeGoodbye(actor.Value).SelectMany(response => voices.ToReplyResponses(response, actor))]);
         }
         else
         {
@@ -233,7 +233,7 @@ internal sealed class DialogueBranch : IDialogueBranch
     }
 
     private (IReadOnlyList<DialogueTopic> Topics, bool Resumed) Open(Actor actor) =>
-        DialogueBranchRules.Open(startingTopic, resumePoint is { } point && point.SpeakerId == actor.FormId ? point.Topic : null, actor, topic => IsSaid(topic, actor));
+        DialogueBranchRules.Open(startingTopics, resumePoint is { } point && point.SpeakerId == actor.FormId ? point.Topic : null, actor, topic => IsSaid(topic, actor));
 
     private bool IsShown(IReadOnlyList<DialogueTopic> topics, Actor? actor) =>
         topics.Count == shownTopics.Count && topics.Zip(shownTopics).All(pair => pair.First == pair.Second.Topic && actor != null && pair.First.GetText(actor.Value) == pair.Second.PlayerTopic.Text);
@@ -288,7 +288,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         }
     }
 
-    private Reply CreateReply(DialogueTopic topic, Actor speaker) => new([.. topic.GetResponses(speaker).Select(response => voices.ToReplyResponse(response, speaker))], topic.IsGoodbye);
+    private Reply CreateReply(DialogueTopic topic, Actor speaker) => new([.. topic.GetResponses(speaker).SelectMany(response => voices.ToReplyResponses(response, speaker))], topic.IsGoodbye);
 
     private async Task ChooseAsync(PlayerTopicSelectedEventArgs args)
     {
@@ -302,7 +302,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         resumePoint = resumes && !chosenTopic.IsGoodbye ? (actor.FormId, chosenTopic) : null;
         var context = new DialogueTopicContext(chosenTopic, actor, session.NewGameOrSaveLoading);
         // A topic is recorded by the text it showed, since a computed text can change between showing it and choosing it.
-        (IReadOnlyList<DialogueTopic> next, Task beginTask) = DialogueBranchRules.Choose(chosenTopic, startingTopic, context, topic => IsSaid(topic, actor), _ => saidTexts.Add(GetSaidKey(actor, args.Text)));
+        (IReadOnlyList<DialogueTopic> next, Task beginTask) = DialogueBranchRules.Choose(chosenTopic, startingTopics, context, topic => IsSaid(topic, actor), _ => saidTexts.Add(GetSaidKey(actor, args.Text)));
         ShowTopics(next);
         await beginTask;
         if (chosenTopic.EndCallback != null)

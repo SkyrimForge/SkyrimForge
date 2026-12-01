@@ -8,7 +8,10 @@ using System.Threading.Tasks;
 namespace SkyrimForge.Dialogue;
 
 /// <summary>A player dialogue topic in a dialogue branch that <see cref="IDialogueBranchFactory"/> creates.</summary>
-/// <remarks>After a topic with no <see cref="Choices"/> that pass and with <see cref="IsGoodbye"/> false, the menu shows the branch's starting topic again.</remarks>
+/// <remarks>
+/// After a topic with no <see cref="Choices"/> that pass and with <see cref="IsGoodbye"/> false, the menu returns to the branch's starting topics and shows those that pass.
+/// If none passes, the branch shows no topic until the conversation ends or the branch is hidden and shown again.
+/// </remarks>
 public sealed class DialogueTopic
 {
     private readonly Func<Actor, string>? computeText;
@@ -61,18 +64,19 @@ public sealed class DialogueTopic
     public bool IsSaidOnce { get; init; }
 
     /// <summary>Whether the speaker's other topics are hidden while the branch shows this topic for that speaker.</summary>
-    /// <remarks>If several branches show such a topic for one speaker, the topics of those branches all remain.</remarks>
+    /// <remarks>If multiple branches show such a topic for one speaker, the topics of those branches all remain.</remarks>
     public bool HidesOtherTopics { get; init; }
 
     /// <summary>Returns whether the menu shows the topic for the speaker. A null value always shows the topic.</summary>
     /// <remarks>
     /// It is called on each frame for a topic the branch shows with no conversation open.
-    /// For a choice, it is called once the topic before it is chosen, after that topic's <see cref="BeginCallback"/>.
+    /// In a conversation, after a chosen topic whose <see cref="IsGoodbye"/> is false returns its <see cref="BeginCallback"/> task,
+    /// it is called for the chosen topic's choices and, if none passes, for the branch's starting topics.
     /// </remarks>
     public Func<Actor, bool>? Condition { get; init; }
 
     /// <summary>Runs on the game's thread when the player chooses the topic, as the speaker's responses start.</summary>
-    /// <remarks>The conditions of <see cref="Choices"/> are evaluated when it returns its task, so only state changed before its first await affects them.</remarks>
+    /// <remarks>The conditions of the topics the menu shows next are evaluated when it returns its task, so only state changed before its first await affects them.</remarks>
     public Func<DialogueTopicContext, Task>? BeginCallback { get; init; }
 
     /// <summary>
@@ -81,10 +85,10 @@ public sealed class DialogueTopic
     /// </summary>
     public Func<DialogueTopicContext, Task>? EndCallback { get; init; }
 
-    /// <summary>The topics shown once the player chooses this one, in the order the menu shows them.</summary>
+    /// <summary>The topics shown once the player chooses this one, in menu order, as the remarks of <see cref="IDialogueBranchFactory"/> describe.</summary>
     /// <remarks>
-    /// A choice may be a topic shown earlier, which returns the conversation to that topic, and a topic may be a choice of several topics.
-    /// Add choices before <see cref="IDialogueBranchFactory.Create"/> is called. A change after it throws <see cref="InvalidOperationException"/>.
+    /// A choice may be a topic shown earlier, which returns the conversation to that topic, and a topic may be a choice of multiple topics.
+    /// A change after <see cref="IDialogueBranchFactory"/> creates a branch that reaches the topic throws <see cref="InvalidOperationException"/>.
     /// </remarks>
     public IList<DialogueTopic> Choices => choices;
 

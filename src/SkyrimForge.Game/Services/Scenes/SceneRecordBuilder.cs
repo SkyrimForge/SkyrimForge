@@ -253,7 +253,7 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
                 TESCondition infoConditions = info.ObjConditions;
                 infoConditions.Head = lineCondition.CreateConditionItem();
             }
-            ReplyResponse[] replies = line.ResolvesAtPhaseBegin ? [] : [.. variant.Select(response => voices.ToReplyResponse(response, null))];
+            ReplyResponse[] replies = line.ResolvesAtPhaseBegin ? [] : [.. variant.SelectMany(response => voices.ToReplyResponses(response, null))];
             voiceSilencer.UpdateResponses(info, replies, line.ResolvesAtPhaseBegin);
             lines.Add(new SceneRecordLine(info, line, i));
             infos.Add(info);
@@ -280,7 +280,7 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
     // A response from an info has no text of its own.
     private static string GetResponseKey(TopicResponse response)
     {
-        return response.SilenceDuration is { } duration ? $"silence {response.SpeakerIdleId?.Value:X8} {duration.Ticks}" : response.InfoId is { } infoId ? $"info {infoId.Value:X8} {response.ResponseNumber}" : response.Text;
+        return response.SilenceDuration is { } duration ? $"silence {response.SpeakerIdleId?.Value:X8} {duration.Ticks}" : response.InfoId is { } infoId ? $"info {infoId.Value:X8} {response.ResponseNumber?.ToString() ?? "all"}" : response.Text;
     }
 
     private readonly record struct PhaseRange(ushort Start, ushort End);

@@ -14,20 +14,31 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
 
     public IDialogueBranch Create(string key, DialogueTopic startingTopic, Func<Actor, IEnumerable<TopicResponse>>? greeting = null, Func<Actor, IEnumerable<TopicResponse>>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null)
     {
+        ArgumentNullException.ThrowIfNull(startingTopic);
+        return Create(key, [startingTopic], greeting, goodbye, resumes, questId);
+    }
+
+    public IDialogueBranch Create(string key, IEnumerable<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>>? greeting = null, Func<Actor, IEnumerable<TopicResponse>>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null)
+    {
         // The Creation Kit's default topic priority is 50. Goodbye topics are given priorities below it and other topics priorities above it.
         const int maxShownTopics = 50;
         const byte topPriority = 100;
         const byte topGoodbyePriority = 49;
         ArgumentNullException.ThrowIfNull(key);
-        ArgumentNullException.ThrowIfNull(startingTopic);
-        (int otherCount, int goodbyeCount) = DialogueBranchRules.CountMaxShownTopics(startingTopic);
+        ArgumentNullException.ThrowIfNull(startingTopics);
+        DialogueTopic[] topics = [.. startingTopics];
+        if (topics.Length == 0)
+        {
+            throw new ArgumentException($"The dialogue branch \"{key}\" is given no starting topic.", nameof(startingTopics));
+        }
+        (int otherCount, int goodbyeCount) = DialogueBranchRules.CountMaxShownTopics(topics);
         if (otherCount > maxShownTopics || goodbyeCount > maxShownTopics)
         {
             throw new ArgumentException($"The dialogue branch \"{key}\" shows {otherCount} topics and {goodbyeCount} goodbye topics at once. The limit for each is {maxShownTopics}.",
-                nameof(startingTopic));
+                nameof(startingTopics));
         }
         // Checked now, so a missing voice file throws as the plugin starts.
-        IReadOnlyList<DialogueTopic> reachableTopics = DialogueBranchRules.GetReachableTopics(startingTopic);
+        IReadOnlyList<DialogueTopic> reachableTopics = DialogueBranchRules.GetReachableTopics(topics);
         foreach (TopicResponse response in reachableTopics.SelectMany(topic => topic.FixedResponses))
         {
             voices.CheckPluginVoiceFile(response);
@@ -43,6 +54,6 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
         PlayerTopic[] otherTopics = [.. Enumerable.Range(0, otherCount).Select(i => topicFactory.Create((byte)(topPriority - i), questId))];
         PlayerTopic[] goodbyeTopics = [.. Enumerable.Range(0, goodbyeCount).Select(i => topicFactory.Create((byte)(topGoodbyePriority - i), questId))];
         var saidStringSet = savedState.GetStringSet($"{keyPrefix}{key}.said");
-        return new DialogueBranch(saidStringSet, startingTopic, greeting, goodbye, resumes, otherTopics, goodbyeTopics, voices, voiceSilencer, topicHider, events, session, gameTarget, log);
+        return new DialogueBranch(saidStringSet, topics, greeting, goodbye, resumes, otherTopics, goodbyeTopics, voices, voiceSilencer, topicHider, events, session, gameTarget, log);
     }
 }

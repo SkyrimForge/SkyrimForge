@@ -8,7 +8,7 @@ namespace SkyrimForge.ExamplePlugins;
 /// <summary>Receives the player's animation events and logs each kind once, along with three other events about the player.</summary>
 /// <remarks>
 /// An animation event marks a point in one actor's animation, such as a hit landing or an arrow being released.
-/// Animation events arrive several times a second during movement or combat.
+/// Animation events arrive multiple times a second during movement or combat.
 /// </remarks>
 public sealed class AnimationPlugin(GameTarget gameTarget, IGameEvents events, IAnimationEvents animationEvents, ILog log) : IPlugin
 {

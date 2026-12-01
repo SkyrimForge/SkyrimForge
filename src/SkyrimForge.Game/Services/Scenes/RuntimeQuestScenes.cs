@@ -487,7 +487,7 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
                 try
                 {
                     TopicResponse[] responses = line.ComputeResponses != null ? [.. line.ComputeResponses(speaker)] : [.. line.Variants[variantIndex]];
-                    replies = [.. responses.Select(response => voices.ToReplyResponse(response, speaker))];
+                    replies = [.. responses.SelectMany(response => voices.ToReplyResponses(response, speaker))];
                 }
                 catch (Exception ex)
                 {

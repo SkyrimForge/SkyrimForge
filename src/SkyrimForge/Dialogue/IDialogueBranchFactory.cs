@@ -7,14 +7,15 @@ namespace SkyrimForge.Dialogue;
 
 /// <summary>Creates dialogue branches at runtime, without an .esp file, from <see cref="DialogueTopic"/> trees.</summary>
 /// <remarks>
-/// Topics of several branches shown for one speaker appear in no set order.
+/// Topics of multiple branches shown for one speaker appear in an unspecified order. To list topics in a fixed order, pass them to one branch as its starting topics.
+/// A branch lists goodbye topics after every other topic.
 /// An exception thrown by a function given to a branch reaches the caller of IDialogueBranch.Show when that call runs the function.
 /// Elsewhere it is logged and ends the handler that ran it, such as the branch's update on each frame or its tracking of the crosshair.
 /// Call members on the game's thread.
 /// </remarks>
 public interface IDialogueBranchFactory
 {
-    /// <summary>Creates a hidden branch.</summary>
+    /// <summary>Creates a hidden branch with one starting topic.</summary>
     /// <param name="key">
     /// The name under which the topics the player has chosen are stored. Use a name unique among this plugin's branches and the same in every version of the plugin.
     /// </param>
@@ -46,8 +47,49 @@ public interface IDialogueBranchFactory
     /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
     /// </exception>
     /// <remarks>
-    /// Callable from a plugin's start, before the game has loaded its data. The game never frees a branch's records, so create each branch once.
+    /// Callable from a plugin's start, before the game has loaded its data. SkyrimForge never frees a branch's records, so create each branch once.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="startingTopic"/> is <c>null</c>.</exception>
     IDialogueBranch Create(string key, DialogueTopic startingTopic, Func<Actor, IEnumerable<TopicResponse>>? greeting = null, Func<Actor, IEnumerable<TopicResponse>>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null);
+
+    /// <summary>Creates a hidden branch with one or more starting topics, such as the player's possible replies to a greeting.</summary>
+    /// <param name="key">
+    /// The name under which the topics the player has chosen are stored. Use a name unique among this plugin's branches and the same in every version of the plugin.
+    /// </param>
+    /// <param name="startingTopics">
+    /// The topics the branch starts with, in the order the menu shows them.
+    /// Once the player chooses one, the menu shows that topic's choices that pass in their place. <see cref="DialogueTopic"/> describes when it shows the starting topics again.
+    /// </param>
+    /// <param name="greeting">
+    /// Returns the responses that replace the speaker's greeting as a conversation opens while the branch shows its starting topics.
+    /// An empty result makes the speaker say nothing. It is called on each frame with no conversation open. A null value leaves the game's greeting.
+    /// </param>
+    /// <param name="goodbye">
+    /// Returns the responses that replace the speaker's line as the player leaves a conversation without choosing a topic whose <see cref="DialogueTopic.IsGoodbye"/> is true.
+    /// An empty result makes the speaker say nothing. It is called on each frame the branch shows a topic for the speaker. A null value leaves the game's goodbye.
+    /// </param>
+    /// <param name="resumes">
+    /// Whether a new conversation with the speaker of the last topic chosen shows that topic's choices in place of the starting topics, with no greeting.
+    /// Choosing a goodbye, starting a new game, and loading a save clear that topic.
+    /// </param>
+    /// <param name="questId">
+    /// The ID of the quest that lists the topics, from an .esm, .esp, or .esl file.
+    /// The game lists them only for a speaker for whom the quest's Dialogue Conditions, as the Creation Kit labels them, are true.
+    /// DialogueGeneric's, for example, are false for a speaker whose voice type is not in DefaultNPCVoiceTypes.
+    /// Null means a quest SkyrimForge creates, which has no Dialogue Conditions.
+    /// If no quest has the ID once the game has loaded its data, the topics have no records, and the log states the reason.
+    /// To show the branch for an alias of a runtime quest, pass the alias to <see cref="IDialogueBranch.Show(QuestReferenceAlias, Func{bool})"/>.
+    /// </param>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="startingTopics"/> is empty, this plugin created a branch with <paramref name="key"/> already,
+    /// or the branch shows more than 50 goodbye topics or 50 other topics at once.
+    /// </exception>
+    /// <exception cref="System.IO.FileNotFoundException">
+    /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
+    /// </exception>
+    /// <remarks>
+    /// Callable from a plugin's start, before the game has loaded its data. SkyrimForge never frees a branch's records, so create each branch once.
+    /// </remarks>
+    /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="startingTopics"/> is <c>null</c>.</exception>
+    IDialogueBranch Create(string key, IEnumerable<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>>? greeting = null, Func<Actor, IEnumerable<TopicResponse>>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null);
 }

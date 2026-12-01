@@ -128,7 +128,7 @@ internal sealed class SceneLineTracker
     }
 
     // The game shows no subtitle for a line the player says. It raises a beginning for each response it says of the info, in order,
-    // and says a silence longer than the longest silent voice as several responses.
+    // and says a silence longer than the longest silent voice as multiple responses.
     private void ShowPlayerSubtitle(uint infoId, IEnumerable<(string Text, TimeSpan? Silence)> responses)
     {
         int beginCount = playerLine is { } line && line.InfoId == infoId ? line.BeginCount : 0;

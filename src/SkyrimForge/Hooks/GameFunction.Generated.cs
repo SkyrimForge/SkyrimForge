@@ -13,6 +13,9 @@ public readonly partial record struct GameFunction
     /// <summary>RE::DialogueItem::Ctor, by the identifiers CommonLib states for it.</summary>
     public static GameFunction DialogueItem__Ctor { get; } = new(34413, 35220);
 
+    /// <summary>RE::Script::CompileAndRun_Impl, by the identifiers CommonLib states for it.</summary>
+    public static GameFunction Script__CompileAndRun_Impl { get; } = new(21416, new System.Version(1, 6, 1130, 0), 21890, 441582);
+
     /// <summary>RE::TESQuest::GetJournalTextForInstance, by the identifiers CommonLib states for it.</summary>
     public static GameFunction TESQuest__GetJournalTextForInstance { get; } = new(24549, 25078);
 }

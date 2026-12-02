@@ -77,6 +77,7 @@ public static class Bootstrap
 
         serviceResolver.CoSaveIfPreviouslyRequested?.Install();
         serviceResolver.VoiceSilencerIfPreviouslyRequested?.Install();
+        serviceResolver.RuntimeQuestConsoleCommandsIfPreviouslyRequested?.Install();
 
         var startFailures = new List<string>();
         foreach (IPlugin plugin in plugins)

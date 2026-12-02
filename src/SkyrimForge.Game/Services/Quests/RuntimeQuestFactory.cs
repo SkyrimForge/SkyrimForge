@@ -25,7 +25,8 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
 
     private ISubscription? packageRunSubscription;
 
-    public RuntimeQuestFactory(GameTarget gameTarget, IGameEvents events, IGameSession session, ITimekeeper timekeeper, IFrameworkFunctionHooks functionHooks, IPerPluginSavedState savedState, VoiceSilencer voiceSilencer, PluginVoices voices, ILog log)
+    public RuntimeQuestFactory(GameTarget gameTarget, IGameEvents events, IGameSession session, ITimekeeper timekeeper, IFrameworkFunctionHooks functionHooks, IPerPluginSavedState savedState, VoiceSilencer voiceSilencer, PluginVoices voices,
+        RuntimeQuestConsoleCommands consoleCommands, ILog log)
     {
         this.gameTarget = gameTarget;
         this.events = events;
@@ -35,6 +36,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         this.voiceSilencer = voiceSilencer;
         this.voices = voices;
         this.log = log;
+        consoleCommands.Add(quests);
         // Constructed first, so its load handler restores the links the save recorded before ApplyAll resumes a scene that points one again.
         linkedRefs = new LinkedRefChanges(events, savedState);
         events.OnNewGameOrSaveLoading.Subscribe(_ =>

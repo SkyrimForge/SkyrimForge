@@ -39,6 +39,7 @@ internal sealed class ServiceResolver
         ServiceCollection.Add<VoiceSilencer>();
         ServiceCollection.Add<TopicHider>();
         ServiceCollection.Add<DefaultTopicQuest>();
+        ServiceCollection.Add<RuntimeQuestConsoleCommands>();
         ServiceCollection.Add<ICourier, Courier>();
         ServiceCollection.Add<IPapyrusScriptBlocker, PapyrusScriptBlocker>();
     }
@@ -50,4 +51,6 @@ internal sealed class ServiceResolver
     public CoSave? CoSaveIfPreviouslyRequested => ServiceCollection.GetConstructedInstance<CoSave>();
 
     public VoiceSilencer? VoiceSilencerIfPreviouslyRequested => ServiceCollection.GetConstructedInstance<VoiceSilencer>();
+
+    public RuntimeQuestConsoleCommands? RuntimeQuestConsoleCommandsIfPreviouslyRequested => ServiceCollection.GetConstructedInstance<RuntimeQuestConsoleCommands>();
 }

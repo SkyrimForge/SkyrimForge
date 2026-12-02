@@ -5,7 +5,14 @@ using System.Collections.Generic;
 namespace SkyrimForge.Quests;
 
 /// <summary>Creates quests that the journal lists, at runtime and without an .esp file.</summary>
-/// <remarks>Each quest's progress is stored in the co-save and applied again after every load. Call members on the game's thread.</remarks>
+/// <remarks>
+/// <para>Each quest's progress is stored in the co-save and applied again after every load. Call members on the game's thread.</para>
+/// <para>
+/// The console commands GetStage, GetStageDone, SetStage, and ShowQuestStages (SQS) accept a runtime quest's <see cref="IRuntimeQuest.Key"/>, in any letter case,
+/// in place of an editor ID. A data file's quest with that editor ID takes precedence. A key that more than one plugin's quest shares runs the command on none of them,
+/// and a key that contains white space cannot be passed.
+/// </para>
+/// </remarks>
 public interface IRuntimeQuestFactory
 {
     /// <summary>The quests this plugin has created, in the order it created them.</summary>

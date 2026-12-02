@@ -39,6 +39,10 @@ internal sealed class PapyrusScript(string name, string? parent, IReadOnlyList<s
 
     private static readonly Regex endFunctionPattern = new(@"^\s*EndFunction\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+    private static readonly Regex statePattern = new(@"^\s*(?:Auto\s+)?State\s+[A-Za-z_]\w*\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex endStatePattern = new(@"^\s*EndState\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
     internal static PapyrusScript Read(string path, IEnumerable<string> lines)
     {
         string? name = null;
@@ -49,6 +53,8 @@ internal sealed class PapyrusScript(string name, string? parent, IReadOnlyList<s
         bool inDocString = false;
         bool inBody = false;
         bool documentationAssigned = false;
+        int? stateStart = null;
+        HashSet<int> stateFunctionIndexes = [];
         List<string> header = [];
         List<string> documentation = [];
         List<string> docString = [];
@@ -121,6 +127,16 @@ internal sealed class PapyrusScript(string name, string? parent, IReadOnlyList<s
                 inProperty = code.IndexOf("EndProperty", StringComparison.OrdinalIgnoreCase) < 0;
                 continue;
             }
+            // Functions are marked only when EndState closes a state, so brace documentation that matches statePattern cannot mark a function outside a state.
+            if (statePattern.IsMatch(code))
+            {
+                stateStart = functions.Count;
+            }
+            else if (endStatePattern.IsMatch(code) && stateStart is { } start)
+            {
+                stateFunctionIndexes.UnionWith(Enumerable.Range(start, functions.Count - start));
+                stateStart = null;
+            }
             if (propertyPattern.Match(code) is { Success: true } propertyMatch)
             {
                 bool auto = autoPropertyPattern.IsMatch(code);
@@ -184,7 +200,10 @@ internal sealed class PapyrusScript(string name, string? parent, IReadOnlyList<s
             documentation.Clear();
         }
 
-        return name != null ? new PapyrusScript(name, parent, header, functions, properties) : throw new InvalidDataException($"{path} declares no Scriptname.");
+        // The compiler requires a function declared in a state to be declared outside every state too, in this script or one it extends, so the state's declaration is left out.
+        // It is removed after reading, not skipped, so its body and brace documentation do not attach to the function before it.
+        List<PapyrusFunction> declaredFunctions = [.. functions.Where((function, i) => !stateFunctionIndexes.Contains(i))];
+        return name != null ? new PapyrusScript(name, parent, header, declaredFunctions, properties) : throw new InvalidDataException($"{path} declares no Scriptname.");
     }
 
     private static IEnumerable<(int Number, string Text)> JoinContinuedLines(IEnumerable<string> lines)

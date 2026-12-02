@@ -11,7 +11,8 @@ public static partial class AddressLibrary
     /// <remarks>
     /// The Skyrim VR library contains a subset of the Special Edition identifiers. Do not call a bound member whose identifier is missing, because CommonLib ends the process.
     /// </remarks>
-    public static bool Contains(GameFunction function) => SF_AddressLibrary_Names(function.SpecialEdition, function.AnniversaryEdition, function.VR, function.VROffset);
+    public static bool Contains(GameFunction function) =>
+        SF_AddressLibrary_Names(function.SpecialEdition, function.GetAnniversaryEdition(NativeRuntime.GameVersion), function.VR, function.VROffset);
 
     /// <summary>Whether the library contains the variable's identifier for the running edition or, on Skyrim VR, the variable states an offset.</summary>
     /// <remarks>The Skyrim VR library contains a subset of the Special Edition identifiers.</remarks>
@@ -19,7 +20,8 @@ public static partial class AddressLibrary
 
     /// <summary>The address of a function on the running edition.</summary>
     /// <exception cref="InvalidOperationException">The library does not contain the identifier the function states for the running edition.</exception>
-    public static nint Resolve(GameFunction function) => Resolve(function.SpecialEdition, function.AnniversaryEdition, function.VR, function.VROffset, function);
+    public static nint Resolve(GameFunction function) =>
+        Resolve(function.SpecialEdition, function.GetAnniversaryEdition(NativeRuntime.GameVersion), function.VR, function.VROffset, function);
 
     /// <summary>The address of the instruction at an offset into a function, using the offset stated for the running edition.</summary>
     /// <exception cref="InvalidOperationException">The library does not contain the identifier the function states for the running edition.</exception>

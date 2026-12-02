@@ -18,7 +18,7 @@ public static unsafe partial class GameModule
     public static int Size { get; } = GameMemory.AsRef<int>(Base + GameMemory.AsRef<int>(Base + newHeaderOffset) + imageSizeOffset);
 
     /// <summary>The executable's version, such as 1.6.1170.0.</summary>
-    public static Version Version { get; } = ReadVersion();
+    public static Version Version => NativeRuntime.GameVersion;
 
     /// <summary>Every address in the executable's code at which a pattern matches, in ascending order.</summary>
     /// <remarks>Each call reads the whole code segment.</remarks>
@@ -41,18 +41,8 @@ public static unsafe partial class GameModule
         return matches;
     }
 
-    private static Version ReadVersion()
-    {
-        ushort* parts = stackalloc ushort[4];
-        SF_Module_Version(parts);
-        return new Version(parts[0], parts[1], parts[2], parts[3]);
-    }
-
     [LibraryImport(NativeRuntime.Library)]
     private static partial nint SF_Module_Base();
-
-    [LibraryImport(NativeRuntime.Library)]
-    private static partial void SF_Module_Version(ushort* parts);
 
     [LibraryImport(NativeRuntime.Library)]
     private static partial void SF_Module_Segment(uint name, nint* address, nuint* size);

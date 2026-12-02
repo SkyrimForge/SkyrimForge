@@ -8,9 +8,17 @@
 // An unmarked entry is the only function in range equal to the identifier's, whose instructions occur once in each executable.
 // An entry marked (data) is the offset every matched pair addresses where its SkyrimSE.exe function addresses the identifier's data.
 // Two or more pairs address it, or one does and the nearest data already placed within 0x100 bytes lies at the same distance from it in both executables.
+// An aligned pair is two functions the CSV or this file places whose instructions have the same codes and memory bases in order, but are not equal,
+// and at least one of whose RIP-relative targets the CSV or this file places, each at the VR target in the same position.
+// An entry marked (aligned data) is data no matched pair addresses, and the offset every aligned pair addresses where its SkyrimSE.exe function addresses the data.
 { 101632, 0x1371E60 },  // BSLightingShader::GetVertexTechnique
 { 508302, 0x1EA9C10 },  // BGSTerrainManager::Enabled (data)
+{ 516050, 0x2FD4300 },  // BGSDistantObjectBlock::GetSnowLODMaterial (aligned data)
+{ 516051, 0x2FD4308 },  // BGSDistantObjectBlock::GetSnowLODMaterialHD (aligned data)
+{ 516052, 0x2FD4310 },  // BGSDistantObjectBlock::GetAshLODMaterial (aligned data)
+{ 516053, 0x2FD4318 },  // BGSDistantObjectBlock::GetAshLODMaterialHD (aligned data)
 { 516087, 0x2FDA668 },  // BGSDistantTreeBlock::GetSharedAlpha (data)
 { 516088, 0x2FDA670 },  // BGSDistantTreeBlock::GetTreeTypes (data)
 { 516109, 0x2FE8BA1 },  // BGSTerrainManager::CameraAboveMaxHeight (data)
 { 516172, 0x2FE8D90 },  // BGSTerrainManager::GetLODRoot (data)
+{ 519336, 0x3011410 },  // Console::GetCommandScriptParentQuest (aligned data)

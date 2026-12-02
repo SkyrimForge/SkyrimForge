@@ -1,4 +1,5 @@
 ﻿using SkyrimForge.Hooks;
+using System;
 using System.Runtime.InteropServices;
 
 namespace SkyrimForge;
@@ -7,7 +8,20 @@ internal static partial class NativeRuntime
 {
     internal const string Library = "SkyrimForge.Runtime.dll";
 
-    internal static nint GetAddress(GameFunction function) => SF_Hook_FunctionAddress(function.SpecialEdition, function.AnniversaryEdition, function.VR, function.VROffset);
+    internal static Version GameVersion { get; } = ReadGameVersion();
+
+    internal static nint GetAddress(GameFunction function) =>
+        SF_Hook_FunctionAddress(function.SpecialEdition, function.GetAnniversaryEdition(GameVersion), function.VR, function.VROffset);
+
+    private static unsafe Version ReadGameVersion()
+    {
+        ushort* parts = stackalloc ushort[4];
+        SF_Module_Version(parts);
+        return new Version(parts[0], parts[1], parts[2], parts[3]);
+    }
+
+    [LibraryImport(Library)]
+    private static unsafe partial void SF_Module_Version(ushort* parts);
 
     [LibraryImport(Library)]
     internal static partial nint SF_Hook_FunctionAddress(ulong se, ulong ae, ulong vr, ulong vrOffset);

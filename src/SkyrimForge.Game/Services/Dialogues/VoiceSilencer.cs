@@ -111,7 +111,9 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     internal void RestoreRemarks(FormId<Actor> actorId, object owner) => RemoveOwner(silencedRemarkers, actorId, owner);
 
-    internal void SetGreeting(FormId<Actor> actorId, object owner, IReadOnlyList<ReplyResponse> responses) => SetResponses(greetings, actorId, owner, responses);
+    // written is called with the speaker's ID once the responses are written into a conversation's greeting, on the thread the game writes it from.
+    internal void SetGreeting(FormId<Actor> actorId, object owner, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>>? written) =>
+        SetResponses(greetings, actorId, owner, responses, written);
 
     internal void RemoveGreeting(FormId<Actor> actorId, object owner) => RemoveResponses(greetings, actorId, owner);
 
@@ -127,10 +129,11 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
     }
 
-    private void SetResponses(ConcurrentDictionary<FormId<Actor>, OwnedResponses> responsesByActor, FormId<Actor> actorId, object owner, IReadOnlyList<ReplyResponse> responses)
+    private void SetResponses(ConcurrentDictionary<FormId<Actor>, OwnedResponses> responsesByActor, FormId<Actor> actorId, object owner, IReadOnlyList<ReplyResponse> responses,
+        Action<FormId<Actor>>? written = null)
     {
         subtitleSwitch.FindSettings();
-        responsesByActor[actorId] = new(owner, ToWrittenResponses(responses));
+        responsesByActor[actorId] = new(owner, ToWrittenResponses(responses), written);
     }
 
     private static void RemoveResponses(ConcurrentDictionary<FormId<Actor>, OwnedResponses> responsesByActor, FormId<Actor> actorId, object owner)
@@ -195,6 +198,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                     {
                         instance.Write(speaker, info, responses, dialogue.Responses.Add, greeting.Responses, true);
                         Silence(responses.Skip(greeting.Responses.Length));
+                        greeting.Written?.Invoke(speakerId);
                     }
                     else if (instance.silencedGreeters.ContainsKey(speakerId))
                     {
@@ -343,5 +347,5 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     // The idles are resolved when recorded, since the game enters the replacements from any thread and they look up no form.
     private readonly record struct WrittenResponse(string Text, string Voice, bool Unvoiced, ResponseEmotion Emotion, Idle? SpeakerIdle, Idle? ListenerIdle);
 
-    private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses);
+    private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses, Action<FormId<Actor>>? Written);
 }

@@ -3,6 +3,7 @@ using SkyrimForge.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
@@ -12,13 +13,15 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
 
     private readonly HashSet<string> keys = new(StringComparer.Ordinal);
 
-    public IDialogueBranch Create(string key, DialogueTopic startingTopic, Func<Actor, IEnumerable<TopicResponse>>? greeting = null, Func<Actor, IEnumerable<TopicResponse>>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null)
+    public IDialogueBranch Create(string key, DialogueTopic startingTopic, Func<Actor, IEnumerable<TopicResponse>>? greeting = null, Func<Actor, IEnumerable<TopicResponse>>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null,
+        Func<DialogueGreetingContext, Task>? greetingCallback = null)
     {
         ArgumentNullException.ThrowIfNull(startingTopic);
-        return Create(key, [startingTopic], greeting, goodbye, resumes, questId);
+        return Create(key, [startingTopic], greeting, goodbye, resumes, questId, greetingCallback);
     }
 
-    public IDialogueBranch Create(string key, IEnumerable<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>>? greeting = null, Func<Actor, IEnumerable<TopicResponse>>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null)
+    public IDialogueBranch Create(string key, IEnumerable<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>>? greeting = null, Func<Actor, IEnumerable<TopicResponse>>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null,
+        Func<DialogueGreetingContext, Task>? greetingCallback = null)
     {
         // The Creation Kit's default topic priority is 50. Goodbye topics are given priorities below it and other topics priorities above it.
         const int maxShownTopics = 50;
@@ -27,9 +30,13 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
         ArgumentNullException.ThrowIfNull(key);
         ArgumentNullException.ThrowIfNull(startingTopics);
         DialogueTopic[] topics = [.. startingTopics];
-        if (topics.Length == 0)
+        if (topics.Length == 0 && greeting == null && goodbye == null)
         {
-            throw new ArgumentException($"The dialogue branch \"{key}\" is given no starting topic.", nameof(startingTopics));
+            throw new ArgumentException($"The dialogue branch \"{key}\" is given no starting topic, greeting, or goodbye.", nameof(startingTopics));
+        }
+        if (greetingCallback != null && greeting == null)
+        {
+            throw new ArgumentException($"The dialogue branch \"{key}\" is given a greeting callback with no greeting.", nameof(greetingCallback));
         }
         (int otherCount, int goodbyeCount) = DialogueBranchRules.CountMaxShownTopics(topics);
         if (otherCount > maxShownTopics || goodbyeCount > maxShownTopics)
@@ -54,6 +61,6 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
         PlayerTopic[] otherTopics = [.. Enumerable.Range(0, otherCount).Select(i => topicFactory.Create((byte)(topPriority - i), questId))];
         PlayerTopic[] goodbyeTopics = [.. Enumerable.Range(0, goodbyeCount).Select(i => topicFactory.Create((byte)(topGoodbyePriority - i), questId))];
         var saidStringSet = savedState.GetStringSet($"{keyPrefix}{key}.said");
-        return new DialogueBranch(saidStringSet, topics, greeting, goodbye, resumes, otherTopics, goodbyeTopics, voices, voiceSilencer, topicHider, events, session, gameTarget, log);
+        return new DialogueBranch(saidStringSet, topics, greeting, goodbye, greetingCallback, resumes, otherTopics, goodbyeTopics, voices, voiceSilencer, topicHider, events, session, gameTarget, log);
     }
 }

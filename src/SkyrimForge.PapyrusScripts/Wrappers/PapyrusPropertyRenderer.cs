@@ -69,6 +69,11 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
 
     private void AddProperty(PapyrusProperty property, string surfaceType, string readExpression, string? writeCall)
     {
+        if (claimedNames.Contains(property.Name))
+        {
+            omittedMembers.Add(new OmittedMember(scriptName, property.Name, GetClaimedReason(property.Name), property.Line));
+            return;
+        }
         string declaration = CSharpFormatting.RenderSummary(property.Comment, indent) + annotations.RenderPropertyObsolete(scriptName, property, types, receiver)
             + $"{indent}public {Declare(property.Name)}{surfaceType} {property.Name}";
         methods.Add(writeCall != null ? $$"""
@@ -92,7 +97,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         }
         else if (property.IsReadable)
         {
-            omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"the script also declares a function named {property.Name}, which is generated instead", property.Line));
+            omittedMembers.Add(new OmittedMember(scriptName, property.Name, GetClaimedReason(property.Name), property.Line));
         }
 
         if (!property.IsWritable)
@@ -134,7 +139,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         string setterName = "Set" + property.Name;
         if (claimedNames.Contains(setterName))
         {
-            omittedMembers.Add(new OmittedMember(scriptName, setterName, $"the script also declares a function named {setterName}, which is generated instead", property.Line));
+            omittedMembers.Add(new OmittedMember(scriptName, setterName, GetClaimedReason(setterName), property.Line));
             return;
         }
         if (PapyrusWrapperRenderer.GetUnavailableReason(instanceClass, scriptName, setterName) is { } unavailableReason)
@@ -152,4 +157,6 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     }
 
     private string Declare(string name) => instanceClass?.Declare(name) ?? "";
+
+    internal static string GetClaimedReason(string name) => $"the script also declares a function named {name}, which is generated instead";
 }

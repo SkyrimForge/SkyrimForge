@@ -127,6 +127,11 @@ internal static class PapyrusWrapperRenderer
                 omittedMembers.Add(new OmittedMember(script.Name, property.Name, unavailableReason, property.Line));
                 continue;
             }
+            if (generatedNames.Contains(property.Name, StringComparer.OrdinalIgnoreCase))
+            {
+                omittedMembers.Add(new OmittedMember(script.Name, property.Name, PapyrusPropertyRenderer.GetClaimedReason(property.Name), property.Line));
+                continue;
+            }
             constants.Add(RenderHeading(property.Comment, "    ") + $"    public {instanceClass?.Declare(property.Name)}const {types.GetValueType(property.Type)} {property.Name} = {RenderLiteral(property.Type, property.Value, types)};");
         }
         var propertyRenderer = new PapyrusPropertyRenderer(script.Name, types, receiver, annotations, methods, omittedMembers, generatedNames, instanceClass);

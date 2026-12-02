@@ -626,7 +626,7 @@ public static class ActorScript
         public Task SetBribed(bool abBribe = true) => Dispatcher.CallAsync(self.Receiver, "SetBribed", new PapyrusArguments().Add(abBribe));
 
         /// <summary>Sets the faction this actor reports crimes to</summary>
-        public Task SetCrimeFaction(Faction akFaction) => Dispatcher.CallAsync(self.Receiver, "SetCrimeFaction", new PapyrusArguments().Add(akFaction));
+        public Task SetCrimeFaction(Faction? akFaction) => Dispatcher.CallAsync(self.Receiver, "SetCrimeFaction", new PapyrusArguments().Add(akFaction));
 
         /// <summary>
         /// Sets this actor's critical stage, which is one of the following (properties below also match this)
@@ -670,7 +670,7 @@ public static class ActorScript
         /// params:
         /// - aMarker:  The ObjectReference to set as this actor's landing marker
         /// </summary>
-        public Task SetForcedLandingMarker(IObjectReference aMarker) => Dispatcher.CallAsync(self.Receiver, "SetForcedLandingMarker", new PapyrusArguments().Add(aMarker));
+        public Task SetForcedLandingMarker(IObjectReference? aMarker) => Dispatcher.CallAsync(self.Receiver, "SetForcedLandingMarker", new PapyrusArguments().Add(aMarker));
 
         /// <summary>Flags/unflags this actor as a ghost</summary>
         public Task SetGhost(bool abIsGhost = true) => Dispatcher.CallAsync(self.Receiver, "SetGhost", new PapyrusArguments().Add(abIsGhost));
@@ -730,7 +730,7 @@ public static class ActorScript
         /// Attach the actor to (or detach it from) a horse, cart, or other vehicle.
         /// akVehicle is the vehicle ref.  To detach the actor from its current vehicle, set akVehicle to None (or to the Actor itself).
         /// </summary>
-        public Task SetVehicle(IObjectReference akVehicle) => Dispatcher.CallAsync(self.Receiver, "SetVehicle", new PapyrusArguments().Add(akVehicle));
+        public Task SetVehicle(IObjectReference? akVehicle) => Dispatcher.CallAsync(self.Receiver, "SetVehicle", new PapyrusArguments().Add(akVehicle));
 
         /// <summary>
         /// Sets the voice recovery timer on the actor

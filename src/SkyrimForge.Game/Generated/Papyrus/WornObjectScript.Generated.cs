@@ -63,7 +63,7 @@ public static class WornObjectScript
     /// None enchantment will remove the existing enchantment
     /// does not delete the custom enchantment, only removes it
     /// </summary>
-    public static Task SetEnchantment(IActor akActor, int handSlot, int slotMask, Enchantment source, float maxCharge) => Dispatcher.CallAsync("SetEnchantment", new PapyrusArguments().Add(akActor).Add(handSlot).Add(slotMask).Add(source).Add(maxCharge));
+    public static Task SetEnchantment(IActor akActor, int handSlot, int slotMask, Enchantment? source, float maxCharge) => Dispatcher.CallAsync("SetEnchantment", new PapyrusArguments().Add(akActor).Add(handSlot).Add(slotMask).Add(source).Add(maxCharge));
 
     /// <summary>
     /// Creates a new enchantment on the item given the specified parameters

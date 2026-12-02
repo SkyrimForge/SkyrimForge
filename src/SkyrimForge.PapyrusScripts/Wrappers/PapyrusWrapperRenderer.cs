@@ -281,7 +281,7 @@ internal static class PapyrusWrapperRenderer
         (Dictionary<int, string> typeParametersByIndex, string constraints) = GetTypeParameters(function, types);
         int requiredCount = function.Parameters.Count - CountDefaulted(function, types);
         IEnumerable<string> parameterList = function.Parameters.Select((parameter, i) =>
-            $"{RenderParameterType(parameter, types, typeParametersByIndex.TryGetValue(i, out string? typeParameter) ? typeParameter : null)} {GetParameterName(parameter)}"
+            $"{RenderParameterType(parameter, types, typeParametersByIndex.TryGetValue(i, out string? typeParameter) ? typeParameter : null, annotations.AcceptsNone(script.Name, function, parameter))} {GetParameterName(parameter)}"
             + (i < requiredCount ? "" : $" = {GetParameterDefault(parameter, types)}"));
         string parameters = string.Join(", ", onClass && !function.IsGlobal ? parameterList.Prepend($"{receiver} self") : parameterList);
         string typeParameters = typeParametersByIndex.Count == 0 ? "" : $"<{string.Join(", ", typeParametersByIndex.Values)}>";
@@ -455,7 +455,11 @@ internal static class PapyrusWrapperRenderer
         return PapyrusTypes.IsArray(function.ReturnType) && annotations.ReturnsNoneEntries(script.Name, function) ? resultType.Substring(0, resultType.Length - 2) + "?[]" : resultType;
     }
 
-    internal static string RenderParameterType(PapyrusParameter parameter, PapyrusTypes types, string? typeParameter)
+    /// <summary>
+    /// Papyrus accepts None for any object or array, but an unmarked null is likelier a caller's mistake,
+    /// so a parameter is nullable only if the script defaults it to None or <paramref name="acceptsNone"/> is true.
+    /// </summary>
+    internal static string RenderParameterType(PapyrusParameter parameter, PapyrusTypes types, string? typeParameter, bool acceptsNone = false)
     {
         string declaration;
         if (PapyrusTypes.IsArray(parameter.Type))
@@ -467,12 +471,9 @@ internal static class PapyrusWrapperRenderer
         {
             declaration = types.GetReceiverType(parameter.Type) ?? types.GetValueType(parameter.Type)!;
         }
-        return IsDeclaredOptional(parameter, types) ? declaration + "?" : declaration;
+        return IsDeclaredOptional(parameter, types) || acceptsNone ? declaration + "?" : declaration;
     }
 
-    /// <summary>
-    /// Papyrus accepts None for any object or array, but an unmarked null is likelier a caller's mistake, so only a parameter the script defaults to None is nullable.
-    /// </summary>
     private static bool IsDeclaredOptional(PapyrusParameter parameter, PapyrusTypes types)
     {
         return string.Equals(parameter.DefaultValue, "None", StringComparison.OrdinalIgnoreCase) && types.CanBeNone(parameter.Type);

@@ -459,7 +459,7 @@ public static class ObjectReferenceScript
         public Task SetActorCause(IActor akActor) => Dispatcher.CallAsync(self.Receiver, "SetActorCause", new PapyrusArguments().Add(akActor));
 
         /// <summary>Sets this object's owner to the specified actor base - None means to remove ownership</summary>
-        public Task SetActorOwner(ActorBase akActorBase) => Dispatcher.CallAsync(self.Receiver, "SetActorOwner", new PapyrusArguments().Add(akActorBase));
+        public Task SetActorOwner(ActorBase? akActorBase) => Dispatcher.CallAsync(self.Receiver, "SetActorOwner", new PapyrusArguments().Add(akActorBase));
 
         /// <summary>Set the orientation of the object (angles are in degrees)</summary>
         public Task SetAngle(float afXAngle, float afYAngle, float afZAngle) => Dispatcher.CallAsync(self.Receiver, "SetAngle", new PapyrusArguments().Add(afXAngle).Add(afYAngle).Add(afZAngle));
@@ -480,7 +480,7 @@ public static class ObjectReferenceScript
         public Task SetDestroyed(bool abDestroyed = true) => Dispatcher.CallAsync(self.Receiver, "SetDestroyed", new PapyrusArguments().Add(abDestroyed));
 
         /// <summary>Sets this object's owner to the specified faction</summary>
-        public Task SetFactionOwner(Faction akFaction) => Dispatcher.CallAsync(self.Receiver, "SetFactionOwner", new PapyrusArguments().Add(akFaction));
+        public Task SetFactionOwner(Faction? akFaction) => Dispatcher.CallAsync(self.Receiver, "SetFactionOwner", new PapyrusArguments().Add(akFaction));
 
         /// <summary>Sets the lock level on this object. Will add an unlocked lock to it if it doesn't have one</summary>
         [Obsolete("Uses the Papyrus virtual machine. Prefer ObjectReference.SetLockLevel(int).", DiagnosticId = "SF0004")]
@@ -610,7 +610,7 @@ public static class ObjectReferenceScript
         /// None enchantment will remove the existing enchantment
         /// does not delete the custom enchantment, only removes it
         /// </summary>
-        public Task SetEnchantment(Enchantment source, float maxCharge) => Dispatcher.CallAsync(self.Receiver, "SetEnchantment", new PapyrusArguments().Add(source).Add(maxCharge));
+        public Task SetEnchantment(Enchantment? source, float maxCharge) => Dispatcher.CallAsync(self.Receiver, "SetEnchantment", new PapyrusArguments().Add(source).Add(maxCharge));
 
         /// <summary>
         /// Creates a new enchantment on the item given the specified parameters

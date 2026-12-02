@@ -30,7 +30,7 @@ public static class ReferenceAliasScript
         public Task<ObjectReference?> GetReference() => Dispatcher.CallAsync<ObjectReference?>(self.Receiver, "GetReference");
 
         /// <summary>Forces this alias to use the specified reference</summary>
-        public Task ForceRefTo(IObjectReference akNewRef) => Dispatcher.CallAsync(self.Receiver, "ForceRefTo", new PapyrusArguments().Add(akNewRef));
+        public Task ForceRefTo(IObjectReference? akNewRef) => Dispatcher.CallAsync(self.Receiver, "ForceRefTo", new PapyrusArguments().Add(akNewRef));
 
         /// <summary>Remove all inventory event filters from this alias - all item added/removed events will now be received</summary>
         public Task RemoveAllInventoryEventFilters() => Dispatcher.CallAsync(self.Receiver, "RemoveAllInventoryEventFilters");

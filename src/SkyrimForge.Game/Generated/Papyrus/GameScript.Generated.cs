@@ -402,7 +402,7 @@ public static class GameScript
     public static Task SetMiscStat(string name, int value) => Dispatcher.CallAsync("SetMiscStat", new PapyrusArguments().Add(name).Add(value));
 
     /// <summary>Sets the players last ridden horse, None will clear the lastRiddenHorse</summary>
-    public static Task SetPlayersLastRiddenHorse(IActor horse) => Dispatcher.CallAsync("SetPlayersLastRiddenHorse", new PapyrusArguments().Add(horse));
+    public static Task SetPlayersLastRiddenHorse(IActor? horse) => Dispatcher.CallAsync("SetPlayersLastRiddenHorse", new PapyrusArguments().Add(horse));
 
     /// <summary>
     /// Returns the legendary level for the skill

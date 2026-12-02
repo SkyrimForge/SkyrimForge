@@ -1,11 +1,17 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace SkyrimForge.Quests;
 
 /// <summary>A quest created by <see cref="IRuntimeQuestFactory"/>.</summary>
-/// <remarks>Call members on the game's thread with a game loaded. Reading <see cref="Name"/> or <see cref="Scenes"/> does not need a game loaded.</remarks>
+/// <remarks>
+/// Call members on the game's thread with a game loaded. Reading <see cref="Key"/>, <see cref="Name"/>, <see cref="Stages"/>, or <see cref="Scenes"/> does not need a game loaded.
+/// </remarks>
 public interface IRuntimeQuest
 {
+    /// <summary>The key passed to <see cref="IRuntimeQuestFactory.Create"/>, under which the quest's progress is stored.</summary>
+    string Key { get; }
+
     /// <summary>The name the journal shows.</summary>
     string Name { get; }
 
@@ -22,6 +28,9 @@ public interface IRuntimeQuest
 
     /// <summary>Whether the quest is failed in the loaded game.</summary>
     bool IsFailed { get; }
+
+    /// <summary>The quest's stages, ordered by index.</summary>
+    IReadOnlyList<QuestStage> Stages { get; }
 
     /// <summary>The stage set last in the loaded game. Null means no stage is set.</summary>
     QuestStage? CurrentStage { get; }

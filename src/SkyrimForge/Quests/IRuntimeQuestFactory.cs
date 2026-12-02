@@ -8,6 +8,9 @@ namespace SkyrimForge.Quests;
 /// <remarks>Each quest's progress is stored in the co-save and applied again after every load. Call members on the game's thread.</remarks>
 public interface IRuntimeQuestFactory
 {
+    /// <summary>The quests this plugin has created, in the order it created them.</summary>
+    IReadOnlyList<IRuntimeQuest> Quests { get; }
+
     /// <summary>Creates a quest that the journal lists once it displays an objective.</summary>
     /// <param name="key">The name the quest's progress is stored under, unique among this plugin's quests and the same in every version of the plugin.</param>
     /// <param name="name">The name the journal shows.</param>

@@ -20,7 +20,7 @@ internal sealed partial class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQ
     private readonly IGameSession session;
     private readonly ILog log;
 
-    internal RuntimeQuest(RuntimeQuestFactory factory, string name, QuestDeclaration declaration, bool activeOnStart, SavedQuestStore store, RuntimeQuestRecord record, IGameSession session, ILog log, Func<RuntimeQuest, RuntimeQuestAliases> createAliases, Func<RuntimeQuest, RuntimeQuestScenes> createScenes)
+    internal RuntimeQuest(RuntimeQuestFactory factory, string key, string name, QuestDeclaration declaration, bool activeOnStart, SavedQuestStore store, RuntimeQuestRecord record, IGameSession session, ILog log, Func<RuntimeQuest, RuntimeQuestAliases> createAliases, Func<RuntimeQuest, RuntimeQuestScenes> createScenes)
     {
         this.factory = factory;
         this.declaration = declaration;
@@ -29,12 +29,18 @@ internal sealed partial class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQ
         this.record = record;
         this.session = session;
         this.log = log;
+        Key = key;
         Name = name;
+        Stages = [.. declaration.Stages.Values.OrderBy(stage => stage.Index)];
         Aliases = createAliases(this);
         Scenes = createScenes(this);
     }
 
+    public string Key { get; }
+
     public string Name { get; }
+
+    public IReadOnlyList<QuestStage> Stages { get; }
 
     IQuestScenes IRuntimeQuest.Scenes => Scenes;
 

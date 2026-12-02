@@ -19,7 +19,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     private readonly PluginVoices voices;
     private readonly ILog log;
     private readonly LinkedRefChanges linkedRefs;
-    private readonly Dictionary<string, RuntimeQuest> quests = new(StringComparer.Ordinal);
+    private readonly List<RuntimeQuest> quests = [];
     private bool dataLoaded;
     private bool gameLoaded;
 
@@ -39,7 +39,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         linkedRefs = new LinkedRefChanges(events, savedState);
         events.OnNewGameOrSaveLoading.Subscribe(_ =>
         {
-            foreach (RuntimeQuest quest in quests.Values)
+            foreach (RuntimeQuest quest in quests)
             {
                 quest.Aliases.Packages.ClearAppliedPackages();
             }
@@ -48,7 +48,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         {
             dataLoaded = true;
             QuestDescriptions.Hook(functionHooks, log);
-            foreach (RuntimeQuest quest in quests.Values)
+            foreach (RuntimeQuest quest in quests)
             {
                 quest.Build();
             }
@@ -56,7 +56,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         events.OnSaveLoaded.Subscribe(_ => ApplyAll());
         events.OnSaveWriting.Subscribe(_ =>
         {
-            foreach (RuntimeQuest quest in quests.Values)
+            foreach (RuntimeQuest quest in quests)
             {
                 quest.WriteSaveTimeState();
             }
@@ -65,7 +65,9 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         events.OnNewGame.Subscribe(_ => ApplyAll());
     }
 
-    internal IEnumerable<RuntimeQuestScenes> Scenes => quests.Values.Select(quest => quest.Scenes);
+    internal IEnumerable<RuntimeQuestScenes> Scenes => quests.Select(quest => quest.Scenes);
+
+    public IReadOnlyList<IRuntimeQuest> Quests => quests;
 
     public IRuntimeQuest Create(string key, string name, IEnumerable<QuestStage>? stages = null, QUEST_DATA.Type type = QUEST_DATA.Type.kSideQuest, IEnumerable<QuestScene>? scenes = null, IEnumerable<QuestAlias>? aliases = null,
         bool activeOnStart = false)
@@ -73,7 +75,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         const string keyPrefix = "SkyrimForge.RuntimeQuest.";
         ArgumentNullException.ThrowIfNull(key);
         ArgumentNullException.ThrowIfNull(name);
-        if (quests.ContainsKey(key))
+        if (quests.Any(quest => quest.Key == key))
         {
             throw new ArgumentException($"This plugin already created a quest with the key \"{key}\".", nameof(key));
         }
@@ -101,10 +103,10 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         var store = new SavedQuestStore(savedState, savedState.GetRecordPair<SavedQuest>(keyPrefix + key));
         var record = new RuntimeQuestRecord(gameTarget, timekeeper, session, log, store, declaration, name, type);
         var packages = new AliasPackages(name, store.GetReference, actor => IsSpeaking(actor) || IsInScene(actor), record.SetPackage, linkedRefs, session, log);
-        var runtimeQuest = new RuntimeQuest(this, name, declaration, activeOnStart, store, record, session, log,
+        var runtimeQuest = new RuntimeQuest(this, key, name, declaration, activeOnStart, store, record, session, log,
             quest => new RuntimeQuestAliases(quest, this, gameTarget, events, timekeeper, session, store, record, packages, new AliasActorState(savedState, store.Key), declaration),
             quest => new RuntimeQuestScenes(gameTarget, events, timekeeper, session, voiceSilencer, voices, log, linkedRefs, quest, declaration.Scenes));
-        quests.Add(key, runtimeQuest);
+        quests.Add(runtimeQuest);
         foreach (QuestAlias alias in declaredAliases)
         {
             alias.QuestAliasesOrNull = runtimeQuest.Aliases;
@@ -136,7 +138,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     {
         packageRunSubscription ??= events.OnFrame.SubscribeEvery(TimeSpan.FromSeconds(0.25), _ =>
         {
-            foreach (RuntimeQuest quest in quests.Values)
+            foreach (RuntimeQuest quest in quests)
             {
                 quest.Aliases.Packages.Run();
             }
@@ -144,7 +146,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     }
 
     // The game's current scene of an actor does not decide this, since a data file's scene can stay in phase 0 while the actor runs its own packages.
-    private bool IsInScene(Actor actor) => quests.Values.Any(quest => quest.Scenes.HasActor(actor.FormId));
+    private bool IsInScene(Actor actor) => quests.Any(quest => quest.Scenes.HasActor(actor.FormId));
 
     // UnvoicedSpeech gives a speaker outside a conversation the wait-for-dialogue package.
     private bool IsSpeaking(Actor actor) =>
@@ -153,7 +155,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     private void ApplyAll()
     {
         gameLoaded = true;
-        foreach (RuntimeQuest quest in quests.Values)
+        foreach (RuntimeQuest quest in quests)
         {
             quest.ApplyAfterLoad();
         }
@@ -163,7 +165,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     // The flag is cleared on the next frame, since the journal shows no objectives of a quest that states it.
     private void ExcludeFromSave()
     {
-        List<Quest> records = [.. quests.Values.Select(quest => quest.Quest).WhereNotNull(), .. quests.Values.SelectMany(quest => quest.Scenes.QuestRecords)];
+        List<Quest> records = [.. quests.Select(quest => quest.Quest).WhereNotNull(), .. quests.SelectMany(quest => quest.Scenes.QuestRecords)];
         foreach (Quest record in records)
         {
             RuntimeForms.SetTemporary(record, true);

@@ -24,16 +24,15 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     // A created form is never freed, so its address outlives a load. The game enters the replacements, which read this, from any thread.
     private readonly ConcurrentDictionary<nint, WrittenResponse[]> topicInfoAddressesToResponses = new();
 
-    // Only the game's thread writes a set, and the replacements read only the keys.
+    // The actors whose kIdle and kNoticeCorpse lines a playing scene silences. Only the game's thread writes a set, and the replacements read only the keys.
     // Cleared on a load or a new game, since a form ID the game assigns at runtime can identify another reference after a load.
-    private readonly ConcurrentDictionary<FormId<Actor>, HashSet<object>> silencedGreeters = new();
-
-    // Remarks are idle chatter and corpse notices.
     private readonly ConcurrentDictionary<FormId<Actor>, HashSet<object>> silencedRemarkers = new();
 
     private readonly ConcurrentDictionary<FormId<Actor>, OwnedResponses> goodbyes = new();
 
     private readonly ConcurrentDictionary<FormId<Actor>, OwnedResponses> greetings = new();
+
+    private readonly ConcurrentDictionary<(FormId<Actor> Speaker, DIALOGUE_DATA.Subtype Subtype), OwnedResponses> replacedLines = new();
 
     // The responses written into a dialogue item built outside a conversation, by speaker and topic info, until the game raises kTopicBegin for that info.
     private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), WrittenResponse[]> pendingLines = new();
@@ -103,10 +102,6 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         return DialogueItem.FromAddress(item);
     }
 
-    internal void SilenceGreetings(FormId<Actor> actorId, object owner) => silencedGreeters.GetOrAdd(actorId, _ => []).Add(owner);
-
-    internal void RestoreGreetings(FormId<Actor> actorId, object owner) => RemoveOwner(silencedGreeters, actorId, owner);
-
     internal void SilenceRemarks(FormId<Actor> actorId, object owner) => silencedRemarkers.GetOrAdd(actorId, _ => []).Add(owner);
 
     internal void RestoreRemarks(FormId<Actor> actorId, object owner) => RemoveOwner(silencedRemarkers, actorId, owner);
@@ -121,6 +116,11 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     internal void RemoveGoodbye(FormId<Actor> actorId, object owner) => RemoveResponses(goodbyes, actorId, owner);
 
+    internal void SetReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner, IReadOnlyList<ReplyResponse> responses) =>
+        SetResponses(replacedLines, (actorId, subtype), owner, responses);
+
+    internal void RemoveReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner) => RemoveResponses(replacedLines, (actorId, subtype), owner);
+
     private static void RemoveOwner(ConcurrentDictionary<FormId<Actor>, HashSet<object>> ownersByActor, FormId<Actor> actorId, object owner)
     {
         if (ownersByActor.TryGetValue(actorId, out HashSet<object>? owners) && owners.Remove(owner) && owners.Count == 0)
@@ -129,27 +129,27 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
     }
 
-    private void SetResponses(ConcurrentDictionary<FormId<Actor>, OwnedResponses> responsesByActor, FormId<Actor> actorId, object owner, IReadOnlyList<ReplyResponse> responses,
-        Action<FormId<Actor>>? written = null)
+    private void SetResponses<TKey>(ConcurrentDictionary<TKey, OwnedResponses> responsesByKey, TKey key, object owner, IReadOnlyList<ReplyResponse> responses,
+        Action<FormId<Actor>>? written = null) where TKey : notnull
     {
         subtitleSwitch.FindSettings();
-        responsesByActor[actorId] = new(owner, ToWrittenResponses(responses), written);
+        responsesByKey[key] = new(owner, ToWrittenResponses(responses), written);
     }
 
-    private static void RemoveResponses(ConcurrentDictionary<FormId<Actor>, OwnedResponses> responsesByActor, FormId<Actor> actorId, object owner)
+    private static void RemoveResponses<TKey>(ConcurrentDictionary<TKey, OwnedResponses> responsesByKey, TKey key, object owner) where TKey : notnull
     {
-        if (responsesByActor.TryGetValue(actorId, out OwnedResponses? ownedResponses) && ownedResponses.Owner == owner)
+        if (responsesByKey.TryGetValue(key, out OwnedResponses? ownedResponses) && ownedResponses.Owner == owner)
         {
-            responsesByActor.TryRemove(new KeyValuePair<FormId<Actor>, OwnedResponses>(actorId, ownedResponses));
+            responsesByKey.TryRemove(new KeyValuePair<TKey, OwnedResponses>(key, ownedResponses));
         }
     }
 
     private void ClearSessionState()
     {
         goodbyes.Clear();
-        silencedGreeters.Clear();
         silencedRemarkers.Clear();
         greetings.Clear();
+        replacedLines.Clear();
         pendingLines.Clear();
     }
 
@@ -180,7 +180,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             // The game can pass no response.
             if (response.Exists
                 && instance != null
-                && (!instance.topicInfoAddressesToResponses.IsEmpty || !instance.silencedGreeters.IsEmpty || !instance.greetings.IsEmpty)
+                && (!instance.topicInfoAddressesToResponses.IsEmpty || !instance.greetings.IsEmpty || !instance.replacedLines.IsEmpty)
                 && instance.gameTarget.MenuTopicManager is { MenuOpen: true } menu
                 && menu.Speaker?.Address == speaker.Address
                 && menu.LastSelectedDialogue is { ParentTopicInfo: { } info } dialogue
@@ -194,15 +194,13 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                 else if (info.ParentTopic?.Data.GetSubtype() == DIALOGUE_DATA.Subtype.kHello)
                 {
                     FormId<Actor> speakerId = speaker.FormId;
-                    if (instance.greetings.TryGetValue(speakerId, out OwnedResponses? greeting))
+                    // A dialogue branch's greeting takes precedence over a replaced greeting.
+                    if (instance.greetings.TryGetValue(speakerId, out OwnedResponses? greeting)
+                        || instance.replacedLines.TryGetValue((speakerId, DIALOGUE_DATA.Subtype.kHello), out greeting))
                     {
                         instance.Write(speaker, info, responses, dialogue.Responses.Add, greeting.Responses, true);
                         Silence(responses.Skip(greeting.Responses.Length));
                         greeting.Written?.Invoke(speakerId);
-                    }
-                    else if (instance.silencedGreeters.ContainsKey(speakerId))
-                    {
-                        Silence(responses);
                     }
                 }
             }
@@ -230,16 +228,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             {
                 instance.Write(actor, topicInfo, responses, dialogueItem.Responses.Add, writtenResponses, false);
             }
-            // The game builds a greeting said outside a conversation here. A greeting that opens a conversation is not built here.
-            else if (instance != null
-                && !instance.silencedGreeters.IsEmpty
-                && Topic.OrNull(topic)?.Data.GetSubtype() == DIALOGUE_DATA.Subtype.kHello
-                && ObjectReference.OrNull(speaker)?.AsActor() is { } greetingSpeaker
-                && instance.silencedGreeters.ContainsKey(greetingSpeaker.FormId)
-                && DialogueItem.OrNull(item)?.Responses.Get() is { } greetingResponses)
-            {
-                Silence(greetingResponses);
-            }
+            // A playing scene's silence takes precedence over a replaced line.
             else if (instance != null
                 && !instance.silencedRemarkers.IsEmpty
                 && Topic.OrNull(topic)?.Data.GetSubtype() is DIALOGUE_DATA.Subtype.kIdle or DIALOGUE_DATA.Subtype.kNoticeCorpse
@@ -249,18 +238,18 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             {
                 Silence(remarkResponses);
             }
-            // The game builds a goodbye here, after the dialogue menu has closed.
+            // Writes a plugin's replacement into a line said outside a conversation. The game builds a goodbye here once the dialogue menu has closed.
             else if (instance != null
-                && !instance.goodbyes.IsEmpty
-                && Topic.OrNull(topic)?.Data.GetSubtype() == DIALOGUE_DATA.Subtype.kGoodBye
-                && ObjectReference.OrNull(speaker)?.AsActor() is { } goodbyeSpeaker
-                && instance.goodbyes.TryGetValue(goodbyeSpeaker.FormId, out OwnedResponses? goodbye)
-                && DialogueItem.OrNull(item) is { } goodbyeItem
-                && goodbyeItem.Responses.Get() is { Count: > 0 } goodbyeResponses
-                && TopicInfo.OrNull(info) is { } goodbyeInfo)
+                && (!instance.goodbyes.IsEmpty || !instance.replacedLines.IsEmpty)
+                && Topic.OrNull(topic)?.Data.GetSubtype() is { } subtype
+                && ObjectReference.OrNull(speaker)?.AsActor() is { } lineSpeaker
+                && instance.FindReplacement(lineSpeaker, subtype) is { } replacement
+                && DialogueItem.OrNull(item) is { } lineItem
+                && lineItem.Responses.Get() is { Count: > 0 } lineResponses
+                && TopicInfo.OrNull(info) is { } lineInfo)
             {
-                instance.Write(goodbyeSpeaker, goodbyeInfo, goodbyeResponses, goodbyeItem.Responses.Add, goodbye.Responses, false);
-                Silence(goodbyeResponses.Skip(goodbye.Responses.Length));
+                instance.Write(lineSpeaker, lineInfo, lineResponses, lineItem.Responses.Add, replacement.Responses, false);
+                Silence(lineResponses.Skip(replacement.Responses.Length));
             }
         }
         catch (Exception ex)
@@ -269,6 +258,12 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
         return constructedItem;
     }
+
+    // A dialogue branch's goodbye takes precedence over a replaced goodbye.
+    private OwnedResponses? FindReplacement(Actor speaker, DIALOGUE_DATA.Subtype subtype) =>
+        subtype == DIALOGUE_DATA.Subtype.kGoodBye && goodbyes.TryGetValue(speaker.FormId, out OwnedResponses? goodbye) ? goodbye
+        : replacedLines.TryGetValue((speaker.FormId, subtype), out OwnedResponses? replacedLine) ? replacedLine
+        : null;
 
     private void Write(Actor speaker, TopicInfo info, IReadOnlyList<DialogueResponse> responses, Action<DialogueResponse> append, WrittenResponse[] writtenResponses, bool inConversation)
     {

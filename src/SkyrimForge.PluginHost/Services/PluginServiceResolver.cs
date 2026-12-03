@@ -62,7 +62,8 @@ internal sealed class PluginServiceResolver
         serviceCollection.Add<IRuntimeQuestFactory, RuntimeQuestFactory>();
         serviceCollection.Add<IUnvoicedSpeech, UnvoicedSpeech>();
         serviceCollection.Add<IForceGreet, ForceGreet>();
-        serviceCollection.Add<IGreetingSilencer, GreetingSilencer>();
+        serviceCollection.Add<IDialogueLineReplacer, DialogueLineReplacer>();
+        serviceCollection.Add<IObjectReferenceSpeech, ObjectReferenceSpeech>();
         serviceCollection.Add<IFollowers, Followers>();
         serviceCollection.Add<IScaleformFunctionRegistrar, ScaleformFunctionRegistrar>();
         serviceCollection.Add<IDialogueBranchFactory, DialogueBranchFactory>();

@@ -11,11 +11,15 @@ namespace SkyrimForge.Game;
 
 internal sealed class DialogueBranch : IDialogueBranch
 {
+    // Shared by every plugin, to order branches of equal priority by creation.
+    private static long createdCount;
+
     private readonly ISavedStateStringSet saidTexts;
     private readonly IReadOnlyList<DialogueTopic> startingTopics;
-    private readonly Func<Actor, IEnumerable<TopicResponse>>? computeGreeting;
-    private readonly Func<Actor, IEnumerable<TopicResponse>>? computeGoodbye;
+    private readonly Func<Actor, IEnumerable<TopicResponse>?>? computeGreeting;
+    private readonly Func<Actor, IEnumerable<TopicResponse>?>? computeGoodbye;
     private readonly Func<DialogueGreetingContext, Task>? greetingCallback;
+    private readonly (int Priority, long Created) rank;
     private readonly bool resumes;
     private readonly PlayerTopic[] otherTopics;
     private readonly PlayerTopic[] goodbyeTopics;
@@ -59,8 +63,8 @@ internal sealed class DialogueBranch : IDialogueBranch
 
     private (FormId<Actor> SpeakerId, DialogueTopic Topic)? resumePoint;
 
-    internal DialogueBranch(ISavedStateStringSet saidTexts, IReadOnlyList<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>>? computeGreeting, Func<Actor, IEnumerable<TopicResponse>>? computeGoodbye,
-        Func<DialogueGreetingContext, Task>? greetingCallback, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events,
+    internal DialogueBranch(ISavedStateStringSet saidTexts, IReadOnlyList<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>?>? computeGreeting, Func<Actor, IEnumerable<TopicResponse>?>? computeGoodbye,
+        Func<DialogueGreetingContext, Task>? greetingCallback, int priority, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events,
         IGameSession session, GameTarget gameTarget, ILog log)
     {
         this.saidTexts = saidTexts;
@@ -68,6 +72,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         this.computeGreeting = computeGreeting;
         this.computeGoodbye = computeGoodbye;
         this.greetingCallback = greetingCallback;
+        rank = (priority, ++createdCount);
         this.resumes = resumes;
         this.otherTopics = otherTopics;
         this.goodbyeTopics = goodbyeTopics;
@@ -231,10 +236,12 @@ internal sealed class DialogueBranch : IDialogueBranch
         bool shown = shownTopics.Count > 0 || startingTopics.Count == 0;
         if (computeGreeting != null)
         {
-            if (shown && actor != null)
+            // A conversation that resumes has no greeting, so the branch gives an empty one.
+            IEnumerable<TopicResponse>? greeting = !shown || actor == null ? null : resumed ? [] : computeGreeting(actor.Value);
+            if (greeting != null)
             {
                 Action<FormId<Actor>>? written = resumed || greetingCallback == null ? null : addGreetedSpeaker;
-                voiceSilencer.SetGreeting(currentSpeakerId, this, resumed ? [] : [.. computeGreeting(actor.Value).SelectMany(response => voices.ToReplyResponses(response, actor))], written);
+                voiceSilencer.SetGreeting(currentSpeakerId, this, rank, [.. greeting.SelectMany(response => voices.ToReplyResponses(response, actor))], written);
             }
             else
             {
@@ -253,9 +260,9 @@ internal sealed class DialogueBranch : IDialogueBranch
         {
             return;
         }
-        if (actor != null)
+        if (actor != null && computeGoodbye(actor.Value) is { } goodbye)
         {
-            voiceSilencer.SetGoodbye(speakerId, this, [.. computeGoodbye(actor.Value).SelectMany(response => voices.ToReplyResponses(response, actor))]);
+            voiceSilencer.SetGoodbye(speakerId, this, rank, [.. goodbye.SelectMany(response => voices.ToReplyResponses(response, actor))]);
         }
         else
         {

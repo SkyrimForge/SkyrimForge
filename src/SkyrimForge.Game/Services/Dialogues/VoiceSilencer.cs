@@ -28,9 +28,9 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     // Cleared on a load or a new game, since a form ID the game assigns at runtime can identify another reference after a load.
     private readonly ConcurrentDictionary<FormId<Actor>, HashSet<object>> silencedRemarkers = new();
 
-    private readonly ConcurrentDictionary<FormId<Actor>, OwnedResponses> goodbyes = new();
-
-    private readonly ConcurrentDictionary<FormId<Actor>, OwnedResponses> greetings = new();
+    // Highest rank first. Only the game's thread writes them, and it never modifies a stored array.
+    private readonly ConcurrentDictionary<FormId<Actor>, OwnedResponses[]> goodbyes = new();
+    private readonly ConcurrentDictionary<FormId<Actor>, OwnedResponses[]> greetings = new();
 
     private readonly ConcurrentDictionary<(FormId<Actor> Speaker, DIALOGUE_DATA.Subtype Subtype), OwnedResponses> replacedLines = new();
 
@@ -107,19 +107,29 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     internal void RestoreRemarks(FormId<Actor> actorId, object owner) => RemoveOwner(silencedRemarkers, actorId, owner);
 
     // written is called with the speaker's ID once the responses are written into a conversation's greeting, on the thread the game writes it from.
-    internal void SetGreeting(FormId<Actor> actorId, object owner, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>>? written) =>
-        SetResponses(greetings, actorId, owner, responses, written);
+    internal void SetGreeting(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>>? written) =>
+        SetRankedResponses(greetings, actorId, new OwnedResponses(owner, ToWrittenResponses(responses), written, rank));
 
-    internal void RemoveGreeting(FormId<Actor> actorId, object owner) => RemoveResponses(greetings, actorId, owner);
+    internal void RemoveGreeting(FormId<Actor> actorId, object owner) => RemoveRankedResponses(greetings, actorId, owner);
 
-    internal void SetGoodbye(FormId<Actor> actorId, object owner, IReadOnlyList<ReplyResponse> responses) => SetResponses(goodbyes, actorId, owner, responses);
+    internal void SetGoodbye(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses) =>
+        SetRankedResponses(goodbyes, actorId, new OwnedResponses(owner, ToWrittenResponses(responses), null, rank));
 
-    internal void RemoveGoodbye(FormId<Actor> actorId, object owner) => RemoveResponses(goodbyes, actorId, owner);
+    internal void RemoveGoodbye(FormId<Actor> actorId, object owner) => RemoveRankedResponses(goodbyes, actorId, owner);
 
-    internal void SetReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner, IReadOnlyList<ReplyResponse> responses) =>
-        SetResponses(replacedLines, (actorId, subtype), owner, responses);
+    internal void SetReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner, IReadOnlyList<ReplyResponse> responses)
+    {
+        subtitleSwitch.FindSettings();
+        replacedLines[(actorId, subtype)] = new OwnedResponses(owner, ToWrittenResponses(responses), null);
+    }
 
-    internal void RemoveReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner) => RemoveResponses(replacedLines, (actorId, subtype), owner);
+    internal void RemoveReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner)
+    {
+        if (replacedLines.TryGetValue((actorId, subtype), out OwnedResponses? replacedLine) && replacedLine.Owner == owner)
+        {
+            replacedLines.TryRemove(KeyValuePair.Create((actorId, subtype), replacedLine));
+        }
+    }
 
     private static void RemoveOwner(ConcurrentDictionary<FormId<Actor>, HashSet<object>> ownersByActor, FormId<Actor> actorId, object owner)
     {
@@ -129,20 +139,33 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
     }
 
-    private void SetResponses<TKey>(ConcurrentDictionary<TKey, OwnedResponses> responsesByKey, TKey key, object owner, IReadOnlyList<ReplyResponse> responses,
-        Action<FormId<Actor>>? written = null) where TKey : notnull
+    private void SetRankedResponses(ConcurrentDictionary<FormId<Actor>, OwnedResponses[]> responsesByActor, FormId<Actor> actorId, OwnedResponses responses)
     {
         subtitleSwitch.FindSettings();
-        responsesByKey[key] = new(owner, ToWrittenResponses(responses), written);
+        responsesByActor.AddOrUpdate(actorId, _ => [responses],
+            (_, current) => [.. current.Where(entry => entry.Owner != responses.Owner).Append(responses).OrderByDescending(entry => entry.Rank)]);
     }
 
-    private static void RemoveResponses<TKey>(ConcurrentDictionary<TKey, OwnedResponses> responsesByKey, TKey key, object owner) where TKey : notnull
+    private static void RemoveRankedResponses(ConcurrentDictionary<FormId<Actor>, OwnedResponses[]> responsesByActor, FormId<Actor> actorId, object owner)
     {
-        if (responsesByKey.TryGetValue(key, out OwnedResponses? ownedResponses) && ownedResponses.Owner == owner)
+        if (responsesByActor.TryGetValue(actorId, out OwnedResponses[]? current) && current.Any(entry => entry.Owner == owner))
         {
-            responsesByKey.TryRemove(new KeyValuePair<TKey, OwnedResponses>(key, ownedResponses));
+            OwnedResponses[] others = [.. current.Where(entry => entry.Owner != owner)];
+            if (others.Length > 0)
+            {
+                responsesByActor[actorId] = others;
+            }
+            else
+            {
+                responsesByActor.TryRemove(actorId, out _);
+            }
         }
     }
+
+    // An entry is removed with its last responses, so a stored array is never empty.
+    private static OwnedResponses? FindFirst(ConcurrentDictionary<FormId<Actor>, OwnedResponses[]> responsesByActor, FormId<Actor> actorId) =>
+        responsesByActor.TryGetValue(actorId, out OwnedResponses[]? ranked) ? ranked[0] : null;
+
 
     private void ClearSessionState()
     {
@@ -195,8 +218,8 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                 {
                     FormId<Actor> speakerId = speaker.FormId;
                     // A dialogue branch's greeting takes precedence over a replaced greeting.
-                    if (instance.greetings.TryGetValue(speakerId, out OwnedResponses? greeting)
-                        || instance.replacedLines.TryGetValue((speakerId, DIALOGUE_DATA.Subtype.kHello), out greeting))
+                    OwnedResponses? greeting = FindFirst(instance.greetings, speakerId);
+                    if (greeting != null || instance.replacedLines.TryGetValue((speakerId, DIALOGUE_DATA.Subtype.kHello), out greeting))
                     {
                         instance.Write(speaker, info, responses, dialogue.Responses.Add, greeting.Responses, true);
                         Silence(responses.Skip(greeting.Responses.Length));
@@ -261,7 +284,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     // A dialogue branch's goodbye takes precedence over a replaced goodbye.
     private OwnedResponses? FindReplacement(Actor speaker, DIALOGUE_DATA.Subtype subtype) =>
-        subtype == DIALOGUE_DATA.Subtype.kGoodBye && goodbyes.TryGetValue(speaker.FormId, out OwnedResponses? goodbye) ? goodbye
+        subtype == DIALOGUE_DATA.Subtype.kGoodBye && FindFirst(goodbyes, speaker.FormId) is { } goodbye ? goodbye
         : replacedLines.TryGetValue((speaker.FormId, subtype), out OwnedResponses? replacedLine) ? replacedLine
         : null;
 
@@ -342,5 +365,6 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     // The idles are resolved when recorded, since the game enters the replacements from any thread and they look up no form.
     private readonly record struct WrittenResponse(string Text, string Voice, bool Unvoiced, ResponseEmotion Emotion, Idle? SpeakerIdle, Idle? ListenerIdle);
 
-    private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses, Action<FormId<Actor>>? Written);
+    // Rank orders a dialogue branch's greetings and goodbyes, by priority and then by the order the branches were created in. A replaced line leaves it unused.
+    private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses, Action<FormId<Actor>>? Written, (int Priority, long Created) Rank = default);
 }

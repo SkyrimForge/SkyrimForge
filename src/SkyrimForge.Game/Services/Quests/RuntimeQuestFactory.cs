@@ -16,7 +16,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     private readonly ITimekeeper timekeeper;
     private readonly IPerPluginSavedState savedState;
     private readonly VoiceSilencer voiceSilencer;
-    private readonly PluginVoices voices;
+    private readonly PluginVoices? voices;
     private readonly ILog log;
     private readonly LinkedRefChanges linkedRefs;
     private readonly List<RuntimeQuest> quests = [];
@@ -25,8 +25,8 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
 
     private ISubscription? packageRunSubscription;
 
-    public RuntimeQuestFactory(GameTarget gameTarget, IGameEvents events, IGameSession session, ITimekeeper timekeeper, IFrameworkFunctionHooks functionHooks, IPerPluginSavedState savedState, VoiceSilencer voiceSilencer, PluginVoices voices,
-        RuntimeQuestConsoleCommands consoleCommands, ILog log)
+    public RuntimeQuestFactory(GameTarget gameTarget, IGameEvents events, IGameSession session, ITimekeeper timekeeper, IFrameworkFunctionHooks functionHooks, IPerPluginSavedState savedState, VoiceSilencer voiceSilencer, PluginVoices? voices,
+        RuntimeQuestConsoleCommands? consoleCommands, ILog log)
     {
         this.gameTarget = gameTarget;
         this.events = events;
@@ -36,7 +36,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         this.voiceSilencer = voiceSilencer;
         this.voices = voices;
         this.log = log;
-        consoleCommands.Add(quests);
+        consoleCommands?.Add(quests);
         // Constructed first, so its load handler restores the links the save recorded before ApplyAll resumes a scene that points one again.
         linkedRefs = new LinkedRefChanges(events, savedState);
         events.OnNewGameOrSaveLoading.Subscribe(_ =>
@@ -68,6 +68,19 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     }
 
     internal IEnumerable<RuntimeQuestScenes> Scenes => quests.Select(quest => quest.Scenes);
+
+    internal static RuntimeQuestFactory CreateWithoutGame(IGameEvents events, IGameSession session, IPerPluginSavedState savedState, RuntimeQuestConsoleCommands? consoleCommands, ILog log) =>
+        new(GameTarget.CreateWithoutGame(), events, session,
+            // Read only after the game has loaded its data, begun writing a save, or returned one of its references, none of which happens without the game.
+            timekeeper: null!,
+            // Read only as the game loads its data.
+            functionHooks: null!,
+            savedState,
+            // Read only by a scene that has started, and a scene starts only after the game has loaded its data.
+            voiceSilencer: null!,
+            // Null since PluginVoices reads the game's Data folder.
+            voices: null,
+            consoleCommands, log);
 
     public IReadOnlyList<IRuntimeQuest> Quests => quests;
 
@@ -101,13 +114,16 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
             throw new ArgumentException($"The scene \"{takenScene.Name}\" already belongs to the quest \"{takenScene.Quest.Name}\". A scene belongs to one quest only.", nameof(scenes));
         }
         // Checked before the quest is built, because its scenes subscribe to game events, and nothing ends those subscriptions for a quest whose creation throws.
-        RuntimeQuestScenes.CheckPluginVoiceFiles(voices, declaration.Scenes);
+        if (voices != null)
+        {
+            RuntimeQuestScenes.CheckPluginVoiceFiles(voices, declaration.Scenes);
+        }
         var store = new SavedQuestStore(savedState, savedState.GetRecordPair<SavedQuest>(keyPrefix + key));
         var record = new RuntimeQuestRecord(gameTarget, timekeeper, session, log, store, declaration, name, type);
         var packages = new AliasPackages(name, store.GetReference, actor => IsSpeaking(actor) || IsInScene(actor), record.SetPackage, linkedRefs, session, log);
         var runtimeQuest = new RuntimeQuest(this, key, name, declaration, activeOnStart, store, record, session, log,
             quest => new RuntimeQuestAliases(quest, this, gameTarget, events, timekeeper, session, store, record, packages, new AliasActorState(savedState, store.Key), declaration),
-            quest => new RuntimeQuestScenes(gameTarget, events, timekeeper, session, voiceSilencer, voices, log, linkedRefs, quest, declaration.Scenes));
+            quest => new RuntimeQuestScenes(gameTarget, events, timekeeper, session, voiceSilencer, voices!, log, linkedRefs, quest, declaration.Scenes));
         quests.Add(runtimeQuest);
         foreach (QuestAlias alias in declaredAliases)
         {

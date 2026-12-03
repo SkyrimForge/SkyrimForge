@@ -32,6 +32,7 @@
     <InternalsVisibleTo Include="SkyrimForge.CommonLib" />
     <InternalsVisibleTo Include="SkyrimForge.ApiSanityCheck" />
     <InternalsVisibleTo Include="SkyrimForge.Tests" />
+    <InternalsVisibleTo Include="SkyrimForge.DocsGenerator" />
   </ItemGroup>
 
 </Project>

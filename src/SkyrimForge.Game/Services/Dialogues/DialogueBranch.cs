@@ -240,8 +240,8 @@ internal sealed class DialogueBranch : IDialogueBranch
             IEnumerable<TopicResponse>? greeting = !shown || actor == null ? null : resumed ? [] : computeGreeting(actor.Value);
             if (greeting != null)
             {
-                Action<FormId<Actor>>? written = resumed || greetingCallback == null ? null : addGreetedSpeaker;
-                voiceSilencer.SetGreeting(currentSpeakerId, this, rank, [.. greeting.SelectMany(response => voices.ToReplyResponses(response, actor))], written);
+                Action<FormId<Actor>>? begun = resumed || greetingCallback == null ? null : addGreetedSpeaker;
+                voiceSilencer.SetGreeting(currentSpeakerId, this, rank, [.. greeting.SelectMany(response => voices.ToReplyResponses(response, actor))], begun);
             }
             else
             {

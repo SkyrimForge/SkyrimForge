@@ -1,5 +1,7 @@
 ﻿using SkyrimForge.Game;
+using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace SkyrimForge.Dialogue;
 
@@ -25,13 +27,19 @@ public interface IDialogueLineReplacer
     /// <param name="actor">The actor whose lines are replaced.</param>
     /// <param name="subtype">The subtype of the lines' topic, such as <see cref="DIALOGUE_DATA.Subtype.kAttack"/>.</param>
     /// <param name="responses">The responses said in place of each line's. None makes the actor say nothing.</param>
+    /// <param name="beginCallback">
+    /// Runs on the game's thread after the actor begins a line said with <paramref name="responses"/>, or silenced if there are none. An exception it throws is logged.
+    /// A line the game builds and never says does not run it. A line the game built before a later call for the actor and subtype, or before <see cref="Restore"/>,
+    /// is said with <paramref name="responses"/> and runs this callback.
+    /// </param>
     /// <exception cref="System.ArgumentNullException"><paramref name="responses"/> is <c>null</c>.</exception>
     /// <exception cref="System.IO.FileNotFoundException">A response's voice file does not exist.</exception>
     /// <exception cref="System.InvalidOperationException">
     /// A response from <see cref="TopicResponse.FromInfo(FormId{TopicInfo})"/> or <see cref="TopicResponse.FromInfo(FormId{TopicInfo}, int)"/>
     /// names a topic info or a response number that does not exist.
     /// </exception>
-    void Replace<TActor>(TActor actor, DIALOGUE_DATA.Subtype subtype, IEnumerable<TopicResponse> responses) where TActor : IActor;
+    void Replace<TActor>(TActor actor, DIALOGUE_DATA.Subtype subtype, IEnumerable<TopicResponse> responses, Func<ReplacedLineContext, Task>? beginCallback = null)
+        where TActor : IActor;
 
     /// <summary>
     /// Ends this plugin's replacement of the lines of <paramref name="subtype"/> for <paramref name="actor"/>. A replacement another plugin has made since remains.

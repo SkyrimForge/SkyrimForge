@@ -34,8 +34,8 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     private readonly ConcurrentDictionary<(FormId<Actor> Speaker, DIALOGUE_DATA.Subtype Subtype), OwnedResponses> replacedLines = new();
 
-    // The responses written into a dialogue item built outside a conversation, by speaker and topic info, until the game raises kTopicBegin for that info.
-    private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), WrittenResponse[]> pendingLines = new();
+    // Lines written into dialogue items built outside a conversation, until the game raises kTopicBegin for their info.
+    private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), (WrittenResponse[] Responses, Action<FormId<Actor>>? Begun)> pendingLines = new();
 
     internal void Install()
     {
@@ -45,9 +45,10 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         events.OnTopicInfo.Subscribe(args =>
         {
             if (args.Type == TESTopicInfoEvent.TopicInfoEventType.kTopicBegin && (FormId<TopicInfo>?)args.TopicInfoFormID is { } infoId && args.SpeakerReference?.AsActor() is { } speaker
-                && pendingLines.TryRemove((speaker.FormId, infoId), out WrittenResponse[]? writtenResponses))
+                && pendingLines.TryRemove((speaker.FormId, infoId), out var pendingLine))
             {
-                BeginLine(speaker.FormId, infoId, writtenResponses, false);
+                BeginLine(speaker.FormId, infoId, pendingLine.Responses, false);
+                pendingLine.Begun?.Invoke(speaker.FormId);
             }
         });
         unvoicedLipSync.Install();
@@ -106,9 +107,9 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     internal void RestoreRemarks(FormId<Actor> actorId, object owner) => RemoveOwner(silencedRemarkers, actorId, owner);
 
-    // written is called with the speaker's ID once the responses are written into a conversation's greeting, on the thread the game writes it from.
-    internal void SetGreeting(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>>? written) =>
-        SetRankedResponses(greetings, actorId, new OwnedResponses(owner, ToWrittenResponses(responses), written, rank));
+    // begun is called, from any thread, with the speaker's ID when the speaker begins a line written with these responses.
+    internal void SetGreeting(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>>? begun) =>
+        SetRankedResponses(greetings, actorId, new OwnedResponses(owner, ToWrittenResponses(responses), begun, rank));
 
     internal void RemoveGreeting(FormId<Actor> actorId, object owner) => RemoveRankedResponses(greetings, actorId, owner);
 
@@ -117,10 +118,11 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     internal void RemoveGoodbye(FormId<Actor> actorId, object owner) => RemoveRankedResponses(goodbyes, actorId, owner);
 
-    internal void SetReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner, IReadOnlyList<ReplyResponse> responses)
+    // begun is called, from any thread, with the speaker's ID when the speaker begins a line written with these responses.
+    internal void SetReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>>? begun)
     {
         subtitleSwitch.FindSettings();
-        replacedLines[(actorId, subtype)] = new OwnedResponses(owner, ToWrittenResponses(responses), null);
+        replacedLines[(actorId, subtype)] = new OwnedResponses(owner, ToWrittenResponses(responses), begun);
     }
 
     internal void RemoveReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner)
@@ -203,16 +205,18 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             // The game can pass no response.
             if (response.Exists
                 && instance != null
-                && (!instance.topicInfoAddressesToResponses.IsEmpty || !instance.greetings.IsEmpty || !instance.replacedLines.IsEmpty)
+                && (!instance.topicInfoAddressesToResponses.IsEmpty || !instance.greetings.IsEmpty || !instance.replacedLines.IsEmpty || !instance.pendingLines.IsEmpty)
                 && instance.gameTarget.MenuTopicManager is { MenuOpen: true } menu
                 && menu.Speaker?.Address == speaker.Address
                 && menu.LastSelectedDialogue is { ParentTopicInfo: { } info } dialogue
                 && dialogue.Responses.Get() is { Count: > 0 } responses
                 && responses[0].Address == response.Address)
             {
+                // An item built for this speaker and info outside a conversation, and never said, can leave an entry, which this line's kTopicBegin event would take as its own.
+                instance.pendingLines.TryRemove((speaker.FormId, info.FormId), out _);
                 if (instance.topicInfoAddressesToResponses.TryGetValue(info.Address, out WrittenResponse[]? writtenResponses))
                 {
-                    instance.Write(speaker, info, responses, dialogue.Responses.Add, writtenResponses, true);
+                    instance.Write(speaker, info, responses, dialogue.Responses.Add, writtenResponses, null, true);
                 }
                 else if (info.ParentTopic?.Data.GetSubtype() == DIALOGUE_DATA.Subtype.kHello)
                 {
@@ -221,9 +225,8 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                     OwnedResponses? greeting = FindFirst(instance.greetings, speakerId);
                     if (greeting != null || instance.replacedLines.TryGetValue((speakerId, DIALOGUE_DATA.Subtype.kHello), out greeting))
                     {
-                        instance.Write(speaker, info, responses, dialogue.Responses.Add, greeting.Responses, true);
+                        instance.Write(speaker, info, responses, dialogue.Responses.Add, greeting.Responses, greeting.Begun, true);
                         Silence(responses.Skip(greeting.Responses.Length));
-                        greeting.Written?.Invoke(speakerId);
                     }
                 }
             }
@@ -242,6 +245,12 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         nint constructedItem = originalDialogueItemConstructor(item, quest, topic, info, speaker);
         try
         {
+            // An earlier item for this speaker and info that the game did not say can leave an entry, which the kTopicBegin event of this item's line would take as its own.
+            // If this item is rewritten, its own entry is added below.
+            if (instance != null && !instance.pendingLines.IsEmpty && ObjectReference.OrNull(speaker)?.AsActor() is { } builtSpeaker && TopicInfo.OrNull(info) is { } builtInfo)
+            {
+                instance.pendingLines.TryRemove((builtSpeaker.FormId, builtInfo.FormId), out _);
+            }
             if (instance != null
                 && instance.topicInfoAddressesToResponses.TryGetValue(info, out WrittenResponse[]? writtenResponses)
                 && DialogueItem.OrNull(item) is { } dialogueItem
@@ -249,7 +258,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                 && ObjectReference.OrNull(speaker)?.AsActor() is { } actor
                 && TopicInfo.OrNull(info) is { } topicInfo)
             {
-                instance.Write(actor, topicInfo, responses, dialogueItem.Responses.Add, writtenResponses, false);
+                instance.Write(actor, topicInfo, responses, dialogueItem.Responses.Add, writtenResponses, null, false);
             }
             // A playing scene's silence takes precedence over a replaced line.
             else if (instance != null
@@ -271,7 +280,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                 && lineItem.Responses.Get() is { Count: > 0 } lineResponses
                 && TopicInfo.OrNull(info) is { } lineInfo)
             {
-                instance.Write(lineSpeaker, lineInfo, lineResponses, lineItem.Responses.Add, replacement.Responses, false);
+                instance.Write(lineSpeaker, lineInfo, lineResponses, lineItem.Responses.Add, replacement.Responses, replacement.Begun, false);
                 Silence(lineResponses.Skip(replacement.Responses.Length));
             }
         }
@@ -288,7 +297,8 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         : replacedLines.TryGetValue((speaker.FormId, subtype), out OwnedResponses? replacedLine) ? replacedLine
         : null;
 
-    private void Write(Actor speaker, TopicInfo info, IReadOnlyList<DialogueResponse> responses, Action<DialogueResponse> append, WrittenResponse[] writtenResponses, bool inConversation)
+    private void Write(Actor speaker, TopicInfo info, IReadOnlyList<DialogueResponse> responses, Action<DialogueResponse> append, WrittenResponse[] writtenResponses,
+        Action<FormId<Actor>>? begun, bool inConversation)
     {
         foreach (var (i, writtenResponse) in writtenResponses.Index())
         {
@@ -303,14 +313,13 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
         if (inConversation)
         {
-            // An entry left by an item built for this line outside a conversation and never spoken would begin the line a second time on its kTopicBegin event.
-            pendingLines.TryRemove((speaker.FormId, info.FormId), out _);
             BeginLine(speaker.FormId, info.FormId, writtenResponses, true);
+            begun?.Invoke(speaker.FormId);
         }
         // A dialogue item built outside a conversation may never be spoken, so its line begins on the game's kTopicBegin event for that info.
-        else if (writtenResponses.Any(writtenResponse => writtenResponse.Unvoiced))
+        else if (begun != null || writtenResponses.Any(writtenResponse => writtenResponse.Unvoiced))
         {
-            pendingLines[(speaker.FormId, info.FormId)] = writtenResponses;
+            pendingLines[(speaker.FormId, info.FormId)] = (writtenResponses, begun);
         }
     }
 
@@ -366,5 +375,5 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     private readonly record struct WrittenResponse(string Text, string Voice, bool Unvoiced, ResponseEmotion Emotion, Idle? SpeakerIdle, Idle? ListenerIdle);
 
     // Rank orders a dialogue branch's greetings and goodbyes, by priority and then by the order the branches were created in. A replaced line leaves it unused.
-    private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses, Action<FormId<Actor>>? Written, (int Priority, long Created) Rank = default);
+    private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses, Action<FormId<Actor>>? Begun, (int Priority, long Created) Rank = default);
 }

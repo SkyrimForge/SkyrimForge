@@ -32,7 +32,7 @@ internal sealed class TriggerZoneFactory : ITriggerZoneFactory
         new(events, session, savedState, log, () => gameTarget.Player.Is3DLoaded() ? GetWorldspaceOrCellPosition(gameTarget.Player) : null, referenceId => referenceId.FormOrNull is { } reference ? GetWorldspaceOrCellPosition(reference) : null);
 
     /// <inheritdoc/>
-    public ITriggerZone Create(string key, Func<FormId<ObjectReference>?> getCenterId, float radius)
+    public ITriggerZone Create(string key, Func<FormId<ObjectReference>?> getCenterId, float radius, Func<FormId<ObjectReference>?>? getTrackedId = null)
     {
         const string keyPrefix = "SkyrimForge.TriggerZone.";
         ArgumentNullException.ThrowIfNull(key);
@@ -42,7 +42,7 @@ internal sealed class TriggerZoneFactory : ITriggerZoneFactory
         {
             throw new ArgumentException($"This plugin already created a trigger zone with the key \"{key}\".", nameof(key));
         }
-        var zone = new Zone(key, getCenterId, radius, savedState.GetPair<bool>(keyPrefix + key), log);
+        var zone = new Zone(key, getCenterId, radius, getTrackedId, savedState.GetPair<bool>(keyPrefix + key), log);
         zones.Add(zone);
         return zone;
     }
@@ -66,16 +66,16 @@ internal sealed class TriggerZoneFactory : ITriggerZoneFactory
         : reference.ParentCell is { } cell ? new WorldspaceOrCellPosition(cell.FormId, reference.GetPosition())
         : null;
 
-    private sealed class Zone(string key, Func<FormId<ObjectReference>?> getCenterId, float radius, ISavedStatePair<bool> isPlayerInsidePair, ILog log) : ITriggerZone
+    private sealed class Zone(string key, Func<FormId<ObjectReference>?> getCenterId, float radius, Func<FormId<ObjectReference>?>? getTrackedId, ISavedStatePair<bool> isInsidePair, ILog log) : ITriggerZone
     {
         private readonly GameEvent<TriggerZoneEventArgs> onEnter = new(ex => log.Write($"A subscriber to the OnEnter of the trigger zone \"{key}\" threw: {ex}"));
         private readonly GameEvent<TriggerZoneEventArgs> onLeave = new(ex => log.Write($"A subscriber to the OnLeave of the trigger zone \"{key}\" threw: {ex}"));
-        private bool centerThrew;
+        private bool functionThrew;
 
         internal string Key { get; } = key;
 
         /// <inheritdoc/>
-        public bool IsPlayerInside => isPlayerInsidePair.Value == true;
+        public bool IsInside => isInsidePair.Value == true;
 
         /// <inheritdoc/>
         public IGameEvent<TriggerZoneEventArgs> OnEnter => onEnter;
@@ -85,28 +85,31 @@ internal sealed class TriggerZoneFactory : ITriggerZoneFactory
 
         internal void Update(WorldspaceOrCellPosition playerPosition, Func<FormId<ObjectReference>, WorldspaceOrCellPosition?> referencePosition)
         {
-            if (centerThrew)
+            if (functionThrew)
             {
                 return;
             }
-            FormId<ObjectReference>? centerId;
+            FormId<ObjectReference>? centerId, trackedId;
             try
             {
                 centerId = getCenterId();
+                trackedId = getTrackedId?.Invoke();
             }
             catch (Exception ex)
             {
-                centerThrew = true;
-                log.Write($"The center function of the trigger zone \"{Key}\" threw, and the zone is no longer tested: {ex}");
+                functionThrew = true;
+                log.Write($"A function given to the trigger zone \"{Key}\" threw, and the zone is no longer tested: {ex}");
                 return;
             }
-            bool isInside = centerId is { } id && referencePosition(id) is { } centerPosition && centerPosition.WorldspaceOrCellId == playerPosition.WorldspaceOrCellId && centerPosition.Position.GetDistance(playerPosition.Position) <= radius;
-            if (isInside == IsPlayerInside)
+            WorldspaceOrCellPosition? trackedPosition = getTrackedId == null ? playerPosition : trackedId is { } tracked ? referencePosition(tracked) : null;
+            bool isInside = centerId is { } center && referencePosition(center) is { } centerPosition && trackedPosition is { } position
+                && centerPosition.WorldspaceOrCellId == position.WorldspaceOrCellId && centerPosition.Position.GetDistance(position.Position) <= radius;
+            if (isInside == IsInside)
             {
                 return;
             }
-            // Stored as null outside, so a zone the player never entered stores nothing.
-            isPlayerInsidePair.Value = isInside ? true : null;
+            // Stored as null outside, so a zone the tracked reference never entered stores nothing.
+            isInsidePair.Value = isInside ? true : null;
             (isInside ? onEnter : onLeave).Raise(new TriggerZoneEventArgs(centerId));
         }
     }

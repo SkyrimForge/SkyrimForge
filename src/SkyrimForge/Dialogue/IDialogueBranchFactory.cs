@@ -52,9 +52,14 @@ public interface IDialogueBranchFactory
     /// and among equal priorities, of the branch created last by any plugin. Goodbyes are chosen the same way.
     /// The empty greeting a branch gives a conversation that resumes is ranked by the same rule.
     /// </param>
+    /// <param name="greetingIsGoodbye">
+    /// Whether the conversation ends once the speaker has said <paramref name="greeting"/>'s responses,
+    /// as it does after a topic whose <see cref="DialogueTopic.IsGoodbye"/> is true, and the speaker says no goodbye.
+    /// The empty greeting of a conversation that resumes does not end it.
+    /// </param>
     /// <exception cref="ArgumentException">
     /// This plugin created a branch with <paramref name="key"/> already, the branch shows more than 50 goodbye topics or 50 other topics at once,
-    /// or <paramref name="greetingCallback"/> is given with no <paramref name="greeting"/>.
+    /// or <paramref name="greetingCallback"/> is given or <paramref name="greetingIsGoodbye"/> is true with no <paramref name="greeting"/>.
     /// </exception>
     /// <exception cref="System.IO.FileNotFoundException">
     /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
@@ -64,7 +69,7 @@ public interface IDialogueBranchFactory
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="startingTopic"/> is <c>null</c>.</exception>
     IDialogueBranch Create(string key, DialogueTopic startingTopic, Func<Actor, IEnumerable<TopicResponse>?>? greeting = null, Func<Actor, IEnumerable<TopicResponse>?>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null,
-        Func<DialogueGreetingContext, Task>? greetingCallback = null, int priority = 0);
+        Func<DialogueGreetingContext, Task>? greetingCallback = null, int priority = 0, bool greetingIsGoodbye = false);
 
     /// <summary>Creates a hidden branch with starting topics, such as the player's possible replies to a greeting, or with none, which only greets or says goodbye.</summary>
     /// <param name="key">
@@ -107,10 +112,15 @@ public interface IDialogueBranchFactory
     /// and among equal priorities, of the branch created last by any plugin. Goodbyes are chosen the same way.
     /// The empty greeting a branch gives a conversation that resumes is ranked by the same rule.
     /// </param>
+    /// <param name="greetingIsGoodbye">
+    /// Whether the conversation ends once the speaker has said <paramref name="greeting"/>'s responses,
+    /// as it does after a topic whose <see cref="DialogueTopic.IsGoodbye"/> is true, and the speaker says no goodbye.
+    /// The empty greeting of a conversation that resumes does not end it.
+    /// </param>
     /// <exception cref="ArgumentException">
     /// <paramref name="startingTopics"/> is empty and <paramref name="greeting"/> and <paramref name="goodbye"/> are null,
     /// this plugin created a branch with <paramref name="key"/> already, the branch shows more than 50 goodbye topics or 50 other topics at once,
-    /// or <paramref name="greetingCallback"/> is given with no <paramref name="greeting"/>.
+    /// or <paramref name="greetingCallback"/> is given or <paramref name="greetingIsGoodbye"/> is true with no <paramref name="greeting"/>.
     /// </exception>
     /// <exception cref="System.IO.FileNotFoundException">
     /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
@@ -120,5 +130,5 @@ public interface IDialogueBranchFactory
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="startingTopics"/> is <c>null</c>.</exception>
     IDialogueBranch Create(string key, IEnumerable<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>?>? greeting = null, Func<Actor, IEnumerable<TopicResponse>?>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null,
-        Func<DialogueGreetingContext, Task>? greetingCallback = null, int priority = 0);
+        Func<DialogueGreetingContext, Task>? greetingCallback = null, int priority = 0, bool greetingIsGoodbye = false);
 }

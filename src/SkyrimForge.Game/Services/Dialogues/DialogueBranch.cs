@@ -20,6 +20,7 @@ internal sealed class DialogueBranch : IDialogueBranch
     private readonly Func<Actor, IEnumerable<TopicResponse>?>? computeGoodbye;
     private readonly Func<DialogueGreetingContext, Task>? greetingCallback;
     private readonly (int Priority, long Created) rank;
+    private readonly bool greetingIsGoodbye;
     private readonly bool resumes;
     private readonly PlayerTopic[] otherTopics;
     private readonly PlayerTopic[] goodbyeTopics;
@@ -31,7 +32,7 @@ internal sealed class DialogueBranch : IDialogueBranch
     private readonly GameEvent<ConversationEndEventArgs> onConversationEnd;
     private readonly ILog log;
 
-    // The speakers whose greeting the voice silencer has written, from any thread, until Update runs the greeting callback on the game's thread.
+    // The speakers whose greeting the voice silencer has written, from any thread, until Update handles the greeting on the game's thread.
     private readonly ConcurrentQueue<FormId<Actor>> greetedSpeakerIds = new();
 
     // Allocated once, since the greeting is set on each frame with no conversation open.
@@ -64,7 +65,7 @@ internal sealed class DialogueBranch : IDialogueBranch
     private (FormId<Actor> SpeakerId, DialogueTopic Topic)? resumePoint;
 
     internal DialogueBranch(ISavedStateStringSet saidTexts, IReadOnlyList<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>?>? computeGreeting, Func<Actor, IEnumerable<TopicResponse>?>? computeGoodbye,
-        Func<DialogueGreetingContext, Task>? greetingCallback, int priority, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events,
+        Func<DialogueGreetingContext, Task>? greetingCallback, int priority, bool greetingIsGoodbye, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events,
         IGameSession session, GameTarget gameTarget, ILog log)
     {
         this.saidTexts = saidTexts;
@@ -73,6 +74,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         this.computeGoodbye = computeGoodbye;
         this.greetingCallback = greetingCallback;
         rank = (priority, ++createdCount);
+        this.greetingIsGoodbye = greetingIsGoodbye;
         this.resumes = resumes;
         this.otherTopics = otherTopics;
         this.goodbyeTopics = goodbyeTopics;
@@ -181,7 +183,14 @@ internal sealed class DialogueBranch : IDialogueBranch
     {
         while (greetedSpeakerIds.TryDequeue(out FormId<Actor> greetedSpeakerId))
         {
-            if (greetedSpeakerId.FormOrNull is { } greetedSpeaker)
+            // Set on the frame after the greeting begins, ForceGoodbye closes the menu once the greeting's last response ends.
+            // Set as the greeting begins, it closes the menu at once, with no subtitle. The game clears it as each conversation opens.
+            if (greetingIsGoodbye)
+            {
+                MenuTopicManager menu = gameTarget.MenuTopicManager;
+                menu.ForceGoodbye = true;
+            }
+            if (greetingCallback != null && greetedSpeakerId.FormOrNull is { } greetedSpeaker)
             {
                 RunGreetingCallbackAsync(greetedSpeaker).LogFault(log);
             }
@@ -240,7 +249,7 @@ internal sealed class DialogueBranch : IDialogueBranch
             IEnumerable<TopicResponse>? greeting = !shown || actor == null ? null : resumed ? [] : computeGreeting(actor.Value);
             if (greeting != null)
             {
-                Action<FormId<Actor>>? begun = resumed || greetingCallback == null ? null : addGreetedSpeaker;
+                Action<FormId<Actor>>? begun = resumed ? null : addGreetedSpeaker;
                 voiceSilencer.SetGreeting(currentSpeakerId, this, rank, [.. greeting.SelectMany(response => voices.ToReplyResponses(response, actor))], begun);
             }
             else

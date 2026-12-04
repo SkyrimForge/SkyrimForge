@@ -34,6 +34,13 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     private readonly ConcurrentDictionary<(FormId<Actor> Speaker, DIALOGUE_DATA.Subtype Subtype), OwnedResponses> replacedLines = new();
 
+    // In the order made. Only the game's thread writes it, and it never modifies a stored array.
+    // A load does not clear it, since a condition names its form by address, and the game frees no form loaded from a file.
+    private volatile FormReplacedLine[] formReplacedLines = [];
+
+    // Never freed, since another thread can be evaluating a condition as its replacement is restored. Only the game's thread reads or writes the dictionary.
+    private readonly Dictionary<FormId<Form>, TESCondition> formConditions = [];
+
     // Lines written into dialogue items built outside a conversation, until the game raises kTopicBegin for their info.
     private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), (WrittenResponse[] Responses, Action<FormId<Actor>, FormId<TopicInfo>>? Begun)> pendingLines = new();
 
@@ -134,6 +141,25 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
     }
 
+    // function is the condition function that matches an actor to the form, such as kGetIsRace for a race.
+    internal void SetFormReplacedLine(FUNCTION_DATA.FunctionID function, Form form, DIALOGUE_DATA.Subtype subtype, object owner, IReadOnlyList<ReplyResponse> responses,
+        Action<FormId<Actor>, FormId<TopicInfo>>? begun)
+    {
+        subtitleSwitch.FindSettings();
+        if (!formConditions.TryGetValue(form.FormId, out TESCondition condition))
+        {
+            condition = TESCondition.New();
+            condition.Head = RuntimeConditions.Create(function, form.Address);
+            formConditions[form.FormId] = condition;
+        }
+        FormReplacedLine line = new(form.FormId, subtype, condition, new OwnedResponses(owner, ToWrittenResponses(responses), begun));
+        FormReplacedLine[] current = formReplacedLines;
+        formReplacedLines = current.Any(line.Replaces) ? [.. current.Select(entry => line.Replaces(entry) ? line : entry)] : [.. current, line];
+    }
+
+    internal void RemoveFormReplacedLine(FormId<Form> formId, DIALOGUE_DATA.Subtype subtype, object owner) =>
+        formReplacedLines = [.. formReplacedLines.Where(entry => entry.FormId != formId || entry.Subtype != subtype || entry.Line.Owner != owner)];
+
     private static void RemoveOwner(ConcurrentDictionary<FormId<Actor>, HashSet<object>> ownersByActor, FormId<Actor> actorId, object owner)
     {
         if (ownersByActor.TryGetValue(actorId, out HashSet<object>? owners) && owners.Remove(owner) && owners.Count == 0)
@@ -206,7 +232,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             // The game can pass no response.
             if (response.Exists
                 && instance != null
-                && (!instance.topicInfoAddressesToResponses.IsEmpty || !instance.greetings.IsEmpty || !instance.replacedLines.IsEmpty || !instance.pendingLines.IsEmpty)
+                && (!instance.topicInfoAddressesToResponses.IsEmpty || !instance.greetings.IsEmpty || instance.HasReplacedLines || !instance.pendingLines.IsEmpty)
                 && instance.gameTarget.MenuTopicManager is { MenuOpen: true } menu
                 && menu.Speaker?.Address == speaker.Address
                 && menu.LastSelectedDialogue is { ParentTopicInfo: { } info } dialogue
@@ -221,10 +247,8 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                 }
                 else if (info.ParentTopic?.Data.GetSubtype() == DIALOGUE_DATA.Subtype.kHello)
                 {
-                    FormId<Actor> speakerId = speaker.FormId;
                     // A dialogue branch's greeting takes precedence over a replaced greeting.
-                    OwnedResponses? greeting = FindFirst(instance.greetings, speakerId);
-                    if (greeting != null || instance.replacedLines.TryGetValue((speakerId, DIALOGUE_DATA.Subtype.kHello), out greeting))
+                    if ((FindFirst(instance.greetings, speaker.FormId) ?? instance.FindReplacedLine(speaker, DIALOGUE_DATA.Subtype.kHello)) is { } greeting)
                     {
                         instance.Write(speaker, info, responses, dialogue.Responses.Add, greeting.Responses, greeting.Begun, true);
                         Silence(responses.Skip(greeting.Responses.Length));
@@ -273,7 +297,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             }
             // Writes a plugin's replacement into a line said outside a conversation. The game builds a goodbye here once the dialogue menu has closed.
             else if (instance != null
-                && (!instance.goodbyes.IsEmpty || !instance.replacedLines.IsEmpty)
+                && (!instance.goodbyes.IsEmpty || instance.HasReplacedLines)
                 && Topic.OrNull(topic)?.Data.GetSubtype() is { } subtype
                 && ObjectReference.OrNull(speaker)?.AsActor() is { } lineSpeaker
                 && instance.FindReplacement(lineSpeaker, subtype) is { } replacement
@@ -294,9 +318,16 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     // A dialogue branch's goodbye takes precedence over a replaced goodbye.
     private OwnedResponses? FindReplacement(Actor speaker, DIALOGUE_DATA.Subtype subtype) =>
-        subtype == DIALOGUE_DATA.Subtype.kGoodBye && FindFirst(goodbyes, speaker.FormId) is { } goodbye ? goodbye
-        : replacedLines.TryGetValue((speaker.FormId, subtype), out OwnedResponses? replacedLine) ? replacedLine
-        : null;
+        subtype == DIALOGUE_DATA.Subtype.kGoodBye && FindFirst(goodbyes, speaker.FormId) is { } goodbye ? goodbye : FindReplacedLine(speaker, subtype);
+
+    private bool HasReplacedLines => !replacedLines.IsEmpty || formReplacedLines.Length > 0;
+
+    // A replacement for the actor takes precedence over one for a form.
+    // A form's condition is evaluated on the thread the game enters the replacements from,
+    // as the game evaluates the conditions of a topic's infos on the thread that builds a dialogue item for the topic.
+    private OwnedResponses? FindReplacedLine(Actor speaker, DIALOGUE_DATA.Subtype subtype) =>
+        replacedLines.TryGetValue((speaker.FormId, subtype), out OwnedResponses? replacedLine) ? replacedLine
+        : formReplacedLines.FirstOrDefault(entry => entry.Subtype == subtype && entry.Condition.IsTrue(speaker, null))?.Line;
 
     private void Write(Actor speaker, TopicInfo info, IReadOnlyList<DialogueResponse> responses, Action<DialogueResponse> append, WrittenResponse[] writtenResponses,
         Action<FormId<Actor>, FormId<TopicInfo>>? begun, bool inConversation)
@@ -378,4 +409,10 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     // Rank orders dialogue branches' greetings and goodbyes by priority, then by creation. A replaced line leaves it unused.
     // Begun is called from any thread as the speaker begins a line written with these responses.
     private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses, Action<FormId<Actor>, FormId<TopicInfo>>? Begun, (int Priority, long Created) Rank = default);
+
+    // Line replaces the lines of Subtype for every actor Condition is true for, which names the form FormId.
+    private sealed record FormReplacedLine(FormId<Form> FormId, DIALOGUE_DATA.Subtype Subtype, TESCondition Condition, OwnedResponses Line)
+    {
+        internal bool Replaces(FormReplacedLine other) => other.FormId == FormId && other.Subtype == Subtype;
+    }
 }

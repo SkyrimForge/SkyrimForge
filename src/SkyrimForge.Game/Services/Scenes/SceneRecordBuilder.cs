@@ -27,18 +27,19 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
         Scene gameScene = RuntimeForms.Create(FormType.Scene).AsScene()!.Value;
         RuntimeForms.SetTemporary(gameScene, true);
         gameScene.ParentQuest = questRecord;
+        // Despite its name, kStopOnQuestEnd makes the game stop the scene's quest as the scene stops.
         gameScene.Flags = Scene.Flag.kStopOnQuestEnd | (scene.IsInterruptible ? Scene.Flag.kInterruptible : Scene.Flag.kNone);
-        // A record of phases whose actions are all timers lists the scene's first actor, which the timers specify.
-        QuestReferenceAlias[] actors = [.. scene.GetActors(firstPhase).DefaultIfEmpty(scene.GetActors(0).First()).Distinct()];
+        // A record of phases whose actions are all timers lists one actor of the scene, which the timers specify.
+        QuestReferenceAlias[] actors = [.. scene.GetActors(firstPhase).DefaultIfEmpty(GetTimerActor(scene, scene.GetActors(0))).Distinct()];
         foreach (QuestReferenceAlias actor in actors)
         {
-            SceneActorSettings settings = scene.ActorSettings.FirstOrDefault(listedSettings => listedSettings.Actor == actor) ?? new SceneActorSettings(actor);
+            SceneActorSettings settings = scene.GetActorSettings(actor);
             gameScene.Actors.Add(recordAliases.GetId(actor));
             gameScene.ActorFlags.Add(GetActorFlags(settings));
             gameScene.ActorProgressionFlags.Add(GetBehaviourFlags(settings));
         }
         // A timer has no actor of its own, and the game's own timers each specify an actor of their scene.
-        uint timerActorId = recordAliases.GetId(actors[0]);
+        uint timerActorId = recordAliases.GetId(GetTimerActor(scene, actors));
         List<SceneRecordAction> actions = [];
         (QuestReferenceAlias Actor, int Start, int End)[] stayRuns = scene.ActorsStayInPlace ? [.. GetStayRuns(scene, firstPhase)] : [];
         foreach (int phase in Enumerable.Range(firstPhase, scene.Phases.Count - firstPhase))
@@ -81,6 +82,9 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
         questRecord.Scenes.Add(gameScene);
         return new SceneRecord(gameScene, travels, conditions, phaseStarts, actions, lines, sayOnceInfos, conversationPackages);
     }
+
+    // As the scene starts, the game completes each action of an actor still in another scene, as only an optional actor can be, so a timer specifies an actor that is not optional.
+    internal static QuestReferenceAlias GetTimerActor(QuestScene scene, IEnumerable<QuestReferenceAlias> actors) => actors.FirstOrDefault(actor => !scene.GetActorSettings(actor).IsOptional) ?? actors.First();
 
     private BGSScenePhase CreatePhase(int phase, bool endsStayRun)
     {

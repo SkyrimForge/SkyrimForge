@@ -15,6 +15,7 @@ public interface IDialogueBranch
     /// A call during a conversation with the speaker shows the topics after the next reply. A save starting to load or a new game beginning hides the branch.
     /// The branch clears its speaker in its own <see cref="IGameEvents.OnSaveLoaded"/> handler, subscribed when the branch is created,
     /// so subscribe a handler that calls this after creating the branch.
+    /// The branch identifies the speaker by its address, which the game can reuse once the speaker is deleted, so hide the branch before deleting the speaker.
     /// </remarks>
     void Show<TSpeaker>(TSpeaker speaker) where TSpeaker : IActor;
 

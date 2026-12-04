@@ -8,11 +8,10 @@ internal sealed class AliasActorState(IPerPluginSavedState savedState, string ke
 {
     internal void Apply(QuestReferenceAlias alias, FormId<ObjectReference>? referenceId, bool inAlias)
     {
-        if (!(alias.IsEssential || alias.IsProtected || alias.Factions.Count > 0 || alias.ActorValues.Count > 0) || referenceId?.FormOrNull?.AsActor() is not { } actor)
+        if (!(alias.Factions.Count > 0 || alias.ActorValues.Count > 0) || referenceId?.FormOrNull?.AsActor() is not { } actor)
         {
             return;
         }
-        SetFlags(alias, actor, inAlias);
         ISavedStateRecordPair<Dictionary<string, SavedActorAlias>> aliasesPair = savedState.GetFormEntries(actor.FormId).GetRecordPair<Dictionary<string, SavedActorAlias>>(key);
         Dictionary<string, SavedActorAlias> savedActorAliases = aliasesPair.Value ?? [];
         if (inAlias)
@@ -71,25 +70,5 @@ internal sealed class AliasActorState(IPerPluginSavedState savedState, string ke
                 actorValues.SetBaseActorValue(actorValue, value);
             }
         }
-    }
-
-    private static void SetFlags(QuestReferenceAlias alias, Actor actor, bool inAlias)
-    {
-        if (!(alias.IsEssential || alias.IsProtected))
-        {
-            return;
-        }
-        TESActorBaseData? baseData = actor.GetActorBase()?.AsTESActorBaseData();
-        Actor.ACTOR_RUNTIME_DATA runtimeData = actor.ActorRuntimeData;
-        Actor.BOOL_FLAGS flags = runtimeData.BoolFlags & ~(Actor.BOOL_FLAGS.kEssential | Actor.BOOL_FLAGS.kProtected);
-        if ((alias.IsEssential && inAlias) || baseData?.IsEssential() == true)
-        {
-            flags |= Actor.BOOL_FLAGS.kEssential;
-        }
-        if ((alias.IsProtected && inAlias) || baseData?.IsProtected() == true)
-        {
-            flags |= Actor.BOOL_FLAGS.kProtected;
-        }
-        runtimeData.BoolFlags = flags;
     }
 }

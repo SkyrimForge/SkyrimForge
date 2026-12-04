@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 namespace SkyrimForge.Game;
 
 // Call members on the game's thread.
-// The game deletes the topic infos of a quest's dialogue after the quest stops running, and on a start it reads them from the file again,
-// clearing the conditions of an info that still exists. So this class stores no pointer to a game info or condition, and each update finds its conditions by their global.
+// The game deletes a stopped quest's topic infos unless its kStartsEnabled flag is set, and a start rereads them from the file, clearing their conditions.
+// So this class stores no pointer to a game info or condition, and each update finds its conditions by their global.
 internal sealed class TopicHider
 {
     private readonly GameTarget gameTarget;
@@ -29,7 +29,7 @@ internal sealed class TopicHider
     {
         this.gameTarget = gameTarget;
         this.timekeeper = timekeeper;
-        // A load frees the hidden actors' addresses.
+        // A load can delete the hidden actors, and the game can reuse their addresses.
         events.OnNewGameOrSaveLoading.Subscribe(_ => ReleaseAll());
         events.OnQuestStartStop.Subscribe(OnQuestStartStopAsync);
     }

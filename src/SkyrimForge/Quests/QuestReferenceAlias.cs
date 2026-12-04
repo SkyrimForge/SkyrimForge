@@ -119,6 +119,7 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     /// <remarks>
     /// The packages added to one alias form a stack, evaluated on the game's thread while the actor is loaded and alive.
     /// The actor runs the first added whose condition passes, ahead of its own packages, and returns to its own once none passes.
+    /// While that package's schedule excludes the current time, the actor runs its own packages, not a later package of the stack.
     /// A completed package remains the actor's package.
     /// The stack is not evaluated while the actor speaks in an open conversation or is an actor of a scene one of this plugin's quests plays.
     /// A condition that throws is logged and counts as failing.

@@ -44,8 +44,8 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
     private void ReleaseAlias(QuestReferenceAlias alias, FormId<ObjectReference>? nextReferenceId)
     {
         FormId<ObjectReference>? referenceId = GetReference(alias);
-        // A runtime alias object cannot be emptied, so its last reference stays a quest item until its instance is removed.
-        if (alias.IsQuestObject && referenceId != nextReferenceId && referenceId?.FormOrNull is { } reference)
+        // A runtime alias object cannot be emptied, so the alias's flags apply to its last reference until its instance is removed.
+        if ((alias.IsQuestObject || alias.IsEssential || alias.IsProtected) && referenceId != nextReferenceId && referenceId?.FormOrNull is { } reference)
         {
             record.RemoveAliasInstance(alias, reference);
         }
@@ -68,7 +68,17 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
         {
             referenceId.FormOrNull?.SetDisplayName(alias.DisplayName, true);
         }
+        ApplyToActor(alias, referenceId);
+    }
+
+    // The game makes an actor essential or protected while the actor has an instance of an alias with the flag, whether or not the quest is running.
+    private void ApplyToActor(QuestReferenceAlias alias, FormId<ObjectReference>? referenceId)
+    {
         actorState.Apply(alias, referenceId, true);
+        if ((alias.IsEssential || alias.IsProtected) && referenceId?.FormOrNull is { } reference)
+        {
+            record.AddAliasInstance(alias, reference);
+        }
     }
 
     public Actor CreateActor(QuestReferenceAlias alias, FormId<ActorBase> actorBaseId, NiPoint3 position, bool persistent)
@@ -196,12 +206,12 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
 
     public IQuestLocationAliasEvents GetEvents(QuestLocationAlias alias) => new QuestLocationAliasEvents(gameTarget, events, () => GetLocationId(alias));
 
-    // A load restores an actor's flags as its base describes them.
+    // A save does not record the quest, so an actor can be without its instance of the alias after a load.
     internal void ApplyActorStates()
     {
         foreach (QuestReferenceAlias alias in declaration.Aliases)
         {
-            actorState.Apply(alias, GetReference(alias), true);
+            ApplyToActor(alias, GetReference(alias));
         }
     }
 

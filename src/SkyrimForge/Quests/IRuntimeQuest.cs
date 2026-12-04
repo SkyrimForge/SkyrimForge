@@ -32,7 +32,7 @@ public interface IRuntimeQuest
     /// <summary>The quest's stages, ordered by index.</summary>
     IReadOnlyList<QuestStage> Stages { get; }
 
-    /// <summary>The stage set last in the loaded game. Null means no stage is set.</summary>
+    /// <summary>The highest-index stage set in the loaded game, as Papyrus's GetStage returns, or null if none is set.</summary>
     QuestStage? CurrentStage { get; }
 
     /// <summary>Moves the quest to the journal's completed quests, replacing a failure, and clears its active-quest mark.</summary>

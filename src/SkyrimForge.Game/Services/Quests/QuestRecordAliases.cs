@@ -26,24 +26,27 @@ internal sealed class QuestRecordAliases
     {
     }
 
-    // A scene's record sets no quest object flag, since only the quest removes the instance as its alias empties.
+    // A scene's record sets no quest object, essential, or protected flag, since only the quest removes the instance as its alias empties.
     internal QuestRecordAliases(GameTarget gameTarget, Quest record, IEnumerable<QuestReferenceAlias> aliases) : this(gameTarget, record, aliases, [], false)
     {
     }
 
-    private QuestRecordAliases(GameTarget gameTarget, Quest record, IEnumerable<QuestReferenceAlias> aliases, IEnumerable<QuestLocationAlias> locationAliases, bool marksQuestObjects)
+    private QuestRecordAliases(GameTarget gameTarget, Quest record, IEnumerable<QuestReferenceAlias> aliases, IEnumerable<QuestLocationAlias> locationAliases, bool setsAliasFlags)
     {
         this.gameTarget = gameTarget;
         this.record = record;
         foreach (QuestReferenceAlias alias in aliases)
         {
-            referenceAliasIds.Add(alias, Create(alias.Name, marksQuestObjects && alias.IsQuestObject ? Alias.FLAGS.kQuestObject : Alias.FLAGS.kNone));
+            referenceAliasIds.Add(alias, Create(alias.Name, setsAliasFlags ? GetFlags(alias) : Alias.FLAGS.kNone));
         }
         foreach (QuestLocationAlias alias in locationAliases)
         {
             locationAliasIds.Add(alias, Create(alias.Name, Alias.FLAGS.kNone));
         }
     }
+
+    private static Alias.FLAGS GetFlags(QuestReferenceAlias alias) =>
+        (alias.IsQuestObject ? Alias.FLAGS.kQuestObject : Alias.FLAGS.kNone) | (alias.IsEssential ? Alias.FLAGS.kEssential : Alias.FLAGS.kNone) | (alias.IsProtected ? Alias.FLAGS.kProtected : Alias.FLAGS.kNone);
 
     internal uint GetId(QuestReferenceAlias alias) => referenceAliasIds[alias];
 
@@ -86,6 +89,8 @@ internal sealed class QuestRecordAliases
 
     internal void SetPackage(uint id, ObjectReference reference, Package? package) =>
         NativeSupplements.SF_AliasInstance_SetPackage(reference.Address, record.Address, aliasObjects[(int)id].Address, package?.Address ?? 0);
+
+    internal void AddInstance(uint id, ObjectReference reference) => NativeSupplements.SF_AliasInstance_Add(reference.Address, record.Address, aliasObjects[(int)id].Address);
 
     internal void RemoveInstance(uint id, ObjectReference reference)
     {

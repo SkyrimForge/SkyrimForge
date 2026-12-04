@@ -6,7 +6,11 @@ namespace SkyrimForge.Quests;
 
 /// <summary>An objective that a <see cref="QuestStage"/> displays, completes, or fails.</summary>
 /// <remarks>
-/// A token <c>&lt;Alias=Name&gt;</c> in the text is replaced, as the objective is displayed, with the name of the reference or location that fills that alias.
+/// As the objective is displayed, a token <c>&lt;Alias=Name&gt;</c> in the text is replaced with the alias's <see cref="QuestReferenceAlias.DisplayName"/> if it has one,
+/// and otherwise with the name of the location or of the base object of the reference that fills the alias.
+/// A sub-tag, as in <c>&lt;Alias.Pronoun=Name&gt;</c>, selects other text the game gives that location or base object, and a sub-tag ending in Cap capitalizes it.
+/// The name Player means the player, whether or not the quest declares that alias.
+/// A token the game has no text for is replaced with the game setting sInvalidTagString, "[...]" in English.
 /// An alias converts to its token in an interpolated string: <c>$"Bring {friend} a sweetroll"</c>.
 /// Call <see cref="Display"/>, <see cref="Complete"/>, <see cref="Fail"/>, <see cref="SetText"/>, and <see cref="SetTargetReferences"/> on the game's thread with a game loaded.
 /// </remarks>

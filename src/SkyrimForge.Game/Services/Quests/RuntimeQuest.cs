@@ -2,16 +2,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed partial class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStages
+internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStages
 {
-    [GeneratedRegex("<Alias=([^>]+)>")]
-    private static partial Regex AliasToken { get; }
-
     private readonly RuntimeQuestFactory factory;
     private readonly QuestDeclaration declaration;
     private readonly bool activeOnStart;
@@ -109,7 +105,7 @@ internal sealed partial class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQ
 
     public bool IsFailed => store.Read().Failed;
 
-    public QuestStage? CurrentStage => store.Read().Stages.Select(index => declaration.Stages.GetValueOrDefault(index)).LastOrDefault(stage => stage != null);
+    public QuestStage? CurrentStage => store.Read().Stages.Select(index => declaration.Stages.GetValueOrDefault(index)).OfType<QuestStage>().MaxBy(stage => stage.Index);
 
     void IQuestObjectives.Display(QuestObjective objective)
     {
@@ -130,7 +126,7 @@ internal sealed partial class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQ
         {
             if (savedQuest.Objectives.Count == 0)
             {
-                record.ShowBanner(HUD_MESSAGE_TYPE.kQuestStarted, Name);
+                record.ShowQuestBanner(HUD_MESSAGE_TYPE.kQuestStarted);
             }
             record.ShowBanner(HUD_MESSAGE_TYPE.kObjectiveStarted, displayedText);
         }
@@ -319,20 +315,30 @@ internal sealed partial class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQ
         }
         if ((savedQuest.Completed, savedQuest.Failed) != (!failed, failed))
         {
-            record.ShowBanner(failed ? HUD_MESSAGE_TYPE.kQuestFailed : HUD_MESSAGE_TYPE.kQuestComplete, Name);
+            record.ShowQuestBanner(failed ? HUD_MESSAGE_TYPE.kQuestFailed : HUD_MESSAGE_TYPE.kQuestComplete);
         }
     }
 
-    private string ReplaceAliasTokens(string text) => AliasToken.Replace(text, token => GetAliasText(token.Groups[1].Value) is { Length: > 0 } name ? name : token.Value);
+    // Until the game loads its data, which it never does for a factory created without the game, it has no text for a token, so each stays as written.
+    private string ReplaceAliasTokens(string text) => record.Quest == null ? text : AliasTokens.Replace(text, GetAliasText, record.InvalidTokenText);
 
-    private string? GetAliasText(string aliasName)
+    // As the game does, Player is the player whether or not the quest declares it, and a token without a sub-tag gives an alias's display name whether or not the alias is filled.
+    private string? GetAliasText(string aliasName, string? subTag)
     {
-        if (declaration.Aliases.FirstOrDefault(alias => alias.Name == aliasName) is { } alias)
+        if (string.Equals(aliasName, QuestReferenceAlias.Player.Name, StringComparison.OrdinalIgnoreCase))
         {
-            return store.GetReference(alias)?.FormOrNull?.GetDisplayFullName();
+            return KnownForms.PlayerRef.FormOrNull?.GetBaseObject()?.GetTextForParsedSubTag(subTag ?? "");
         }
-        return declaration.LocationAliases.FirstOrDefault(alias => alias.Name == aliasName) is { } locationAlias
-            ? store.GetLocationId(locationAlias)?.FormOrNull?.AsTESFullName().GetFullName()
+        if (declaration.Aliases.FirstOrDefault(alias => string.Equals(alias.Name, aliasName, StringComparison.OrdinalIgnoreCase)) is { } alias)
+        {
+            if (subTag == null && alias.DisplayName != null)
+            {
+                return alias.DisplayName;
+            }
+            return store.GetReference(alias)?.FormOrNull is { } reference ? AliasTokens.GetReferenceText(reference, subTag ?? "") : null;
+        }
+        return declaration.LocationAliases.FirstOrDefault(alias => string.Equals(alias.Name, aliasName, StringComparison.OrdinalIgnoreCase)) is { } locationAlias
+            ? store.GetLocationId(locationAlias)?.FormOrNull?.GetTextForParsedSubTag(subTag ?? "")
             : null;
     }
 }

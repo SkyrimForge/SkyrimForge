@@ -100,13 +100,13 @@ internal sealed class PluginVoices
             return knownReplies;
         }
         TopicInfo info = Form.LookupByID(infoId.Value) != null ? infoId.Form : throw new InvalidOperationException(
-            $"No topic info has the ID {infoId} in the loaded game. The game deletes the topic infos of a quest after it stops running, and reads them from the file again as it starts.");
+            $"No topic info has the ID {infoId} in the loaded game. The game deletes the topic infos of a quest after it stops running, unless the quest's kStartsEnabled flag is set, and reads them from the file again as it starts.");
         DialogueItem item = VoiceSilencer.BuildOriginalDialogueItem(info, speaker);
         ReplyResponse[] replies;
         try
         {
             replies = [.. item.Responses.Get().Select(response => new ReplyResponse(response.Text, HasGameVoiceFile(response.Voice) ? response.Voice : null,
-                new ResponseEmotion(response.AnimFaceArchType, response.Percent, response.UseEmotion), response.SpeakerIdle?.FormId, response.ListenIdle?.FormId))];
+                new ResponseEmotion(response.AnimFaceArchType, response.Percent, response.UseEmotion), response.SpeakerIdle?.FormId, response.ListenIdle?.FormId, SoundId: response.VoiceSound?.FormId))];
         }
         finally
         {

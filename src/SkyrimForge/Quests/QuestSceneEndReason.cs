@@ -10,7 +10,8 @@ public enum QuestSceneEndReason
     Stopped,
 
     /// <summary>
-    /// A non-optional actor of an action still to come had an empty alias or one filled with a reference that is not an actor, or was dead, disabled, deleted, or not loaded.
+    /// A non-optional actor of an action still to come had an empty alias or one filled with a reference that is not an actor, or was disabled, deleted, or not loaded,
+    /// or was dead with <see cref="SceneActorSettings.EndsOnDeath"/> true.
     /// The scene also ends this way if an action still to come is a package whose <see cref="ScenePackage.LinkedRef"/> alias is empty,
     /// or a travel package whose destination is an empty alias, or a location alias that is empty or whose location has no world location marker.
     /// </summary>
@@ -24,7 +25,7 @@ public enum QuestSceneEndReason
 
     /// <summary>
     /// The game ended it as a scene of the game or of another plugin started with one of its actors,
-    /// or it did not start because one of its actors was in a scene that is not interruptible.
+    /// or it did not start because one of its non-optional actors was in a scene that is not interruptible.
     /// </summary>
     ActorInAnotherScene
 }

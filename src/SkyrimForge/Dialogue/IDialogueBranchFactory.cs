@@ -22,18 +22,19 @@ public interface IDialogueBranchFactory
     /// </param>
     /// <param name="startingTopic">The topic the branch starts with.</param>
     /// <param name="greeting">
-    /// The lines of the greeting. The speaker says the line chosen from them, as the remarks of <see cref="DialogueLine"/> describe,
-    /// in place of its greeting as a conversation opens while the branch is shown for the speaker.
-    /// If none passes, the branch gives no greeting, so the speaker says the greeting it would say without the branch.
+    /// The lines said in place of the speaker's greeting as a conversation opens while the branch is shown for the speaker,
+    /// chosen as the remarks of <see cref="DialogueLine"/> describe. If none passes, the speaker says the greeting it would say without the branch.
+    /// A game branch flagged Blocking that has a topic for the speaker opens the conversation with that topic instead,
+    /// unless the branch hides the speaker's other topics as <see cref="DialogueTopic.HidesOtherTopics"/> describes.
+    /// A game branch flagged Exclusive that an earlier conversation with the speaker entered can also open it.
     /// </param>
     /// <param name="goodbye">
-    /// The lines of the goodbye. The speaker says the line chosen from them in place of its own as the player leaves a conversation while the branch is shown for the speaker,
-    /// unless a topic or line whose IsGoodbye is true ended the conversation.
-    /// If none passes, the branch gives no goodbye, so the speaker says the goodbye it would say without the branch.
+    /// The lines said in place of the speaker's goodbye as the player leaves a conversation while the branch is shown for the speaker,
+    /// unless a topic or line whose IsGoodbye is true ended it. If none passes, the speaker says the goodbye it would say without the branch.
     /// </param>
     /// <param name="greetingSaysAllBeforeRepeating">
-    /// Whether a said line of a random group of the greeting's lines is excluded from the choice until every other line of the group has been said, by any speaker,
-    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes for a topic's lines. A line counts as said when the speaker begins it.
+    /// Whether a said line of a random group of the greeting's lines is excluded until every other line of the group has been said, by any speaker,
+    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes. A line counts as said when the speaker begins it.
     /// </param>
     /// <param name="goodbyeSaysAllBeforeRepeating">The same for the goodbye's lines.</param>
     /// <param name="resumes">
@@ -42,8 +43,8 @@ public interface IDialogueBranchFactory
     /// </param>
     /// <param name="questId">
     /// The ID of the quest that lists the topics, from an .esm, .esp, or .esl file.
-    /// The game lists them only for a speaker for whom the quest's Dialogue Conditions, as the Creation Kit labels them, are true.
-    /// DialogueGeneric's, for example, are false for a speaker whose voice type is not in DefaultNPCVoiceTypes.
+    /// The game lists them only for a speaker who passes the quest's Dialogue Conditions, as the Creation Kit labels them.
+    /// DialogueGeneric's, for example, require a voice type in DefaultNPCVoiceTypes.
     /// Null means a quest SkyrimForge creates, which has no Dialogue Conditions.
     /// If no quest has the ID once the game has loaded its data, the topics have no records, and the log states the reason.
     /// To show the branch for an alias of a runtime quest, pass the alias to <see cref="IDialogueBranch.Show(QuestReferenceAlias, Func{bool})"/>.
@@ -79,18 +80,19 @@ public interface IDialogueBranchFactory
     /// and a conversation opens only if the player has a topic for the speaker. Otherwise the speaker says the game's greeting.
     /// </param>
     /// <param name="greeting">
-    /// The lines of the greeting. The speaker says the line chosen from them, as the remarks of <see cref="DialogueLine"/> describe,
-    /// in place of its greeting as a conversation opens while the branch is shown for the speaker.
-    /// If none passes, the branch gives no greeting, so the speaker says the greeting it would say without the branch.
+    /// The lines said in place of the speaker's greeting as a conversation opens while the branch is shown for the speaker,
+    /// chosen as the remarks of <see cref="DialogueLine"/> describe. If none passes, the speaker says the greeting it would say without the branch.
+    /// A game branch flagged Blocking that has a topic for the speaker opens the conversation with that topic instead,
+    /// unless the branch hides the speaker's other topics as <see cref="DialogueTopic.HidesOtherTopics"/> describes.
+    /// A game branch flagged Exclusive that an earlier conversation with the speaker entered can also open it.
     /// </param>
     /// <param name="goodbye">
-    /// The lines of the goodbye. The speaker says the line chosen from them in place of its own as the player leaves a conversation while the branch is shown for the speaker,
-    /// unless a topic or line whose IsGoodbye is true ended the conversation.
-    /// If none passes, the branch gives no goodbye, so the speaker says the goodbye it would say without the branch.
+    /// The lines said in place of the speaker's goodbye as the player leaves a conversation while the branch is shown for the speaker,
+    /// unless a topic or line whose IsGoodbye is true ended it. If none passes, the speaker says the goodbye it would say without the branch.
     /// </param>
     /// <param name="greetingSaysAllBeforeRepeating">
-    /// Whether a said line of a random group of the greeting's lines is excluded from the choice until every other line of the group has been said, by any speaker,
-    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes for a topic's lines. A line counts as said when the speaker begins it.
+    /// Whether a said line of a random group of the greeting's lines is excluded until every other line of the group has been said, by any speaker,
+    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes. A line counts as said when the speaker begins it.
     /// </param>
     /// <param name="goodbyeSaysAllBeforeRepeating">The same for the goodbye's lines.</param>
     /// <param name="resumes">
@@ -99,8 +101,8 @@ public interface IDialogueBranchFactory
     /// </param>
     /// <param name="questId">
     /// The ID of the quest that lists the topics, from an .esm, .esp, or .esl file.
-    /// The game lists them only for a speaker for whom the quest's Dialogue Conditions, as the Creation Kit labels them, are true.
-    /// DialogueGeneric's, for example, are false for a speaker whose voice type is not in DefaultNPCVoiceTypes.
+    /// The game lists them only for a speaker who passes the quest's Dialogue Conditions, as the Creation Kit labels them.
+    /// DialogueGeneric's, for example, require a voice type in DefaultNPCVoiceTypes.
     /// Null means a quest SkyrimForge creates, which has no Dialogue Conditions.
     /// If no quest has the ID once the game has loaded its data, the topics have no records, and the log states the reason.
     /// To show the branch for an alias of a runtime quest, pass the alias to <see cref="IDialogueBranch.Show(QuestReferenceAlias, Func{bool})"/>.

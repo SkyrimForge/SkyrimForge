@@ -46,7 +46,11 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
 
     internal void SetPackage(QuestReferenceAlias alias, ObjectReference reference, Package? package) => recordAliases?.SetPackage(recordAliases.GetId(alias), reference, package);
 
+    internal void AddAliasInstance(QuestReferenceAlias alias, ObjectReference reference) => recordAliases?.AddInstance(recordAliases.GetId(alias), reference);
+
     internal void RemoveAliasInstance(QuestReferenceAlias alias, ObjectReference reference) => recordAliases?.RemoveInstance(recordAliases.GetId(alias), reference);
+
+    internal string InvalidTokenText => gameTarget.GameSettingCollection.GetString("sInvalidTagString") ?? "";
 
     internal void ApplyAfterLoad()
     {
@@ -211,6 +215,15 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
         if (startOrStopTask is { IsCompleted: false } pendingTask)
         {
             await pendingTask;
+        }
+    }
+
+    // The game shows no quest started, completed, or failed banner for a miscellaneous quest.
+    internal void ShowQuestBanner(HUD_MESSAGE_TYPE bannerType)
+    {
+        if (type != QUEST_DATA.Type.kMiscellaneous)
+        {
+            ShowBanner(bannerType, name);
         }
     }
 

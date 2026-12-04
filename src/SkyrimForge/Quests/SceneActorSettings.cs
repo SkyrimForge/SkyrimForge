@@ -34,7 +34,8 @@ public sealed class SceneActorSettings
     /// <remarks>The actor walks off during a phase in which it has no package action.</remarks>
     public bool RunsOnlyScenePackages { get; init; }
 
-    /// <summary>Whether the game ends the scene if the actor dies. True by default.</summary>
+    /// <summary>Whether the scene ends with <see cref="QuestSceneEndReason.ActorUnavailable"/> if the actor dies. True by default.</summary>
+    /// <remarks>While it is false, the scene starts and plays on with the actor dead.</remarks>
     public bool EndsOnDeath { get; init; } = true;
 
     /// <summary>The effect of the actor entering combat. <see cref="SceneInterruption.End"/> by default.</summary>

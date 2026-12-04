@@ -3,9 +3,8 @@ using System.Runtime.InteropServices;
 
 namespace SkyrimForge.Game;
 
-// After a quest stops running, the game deletes the topic infos of each topic in its dialogue, and it reads them from the file again as the quest starts.
-// It cannot reread the infos of a topic created at runtime, which dialogue branches, scene lines, and VoiceSilencer reference by address,
-// so the replacement does not delete them.
+// The game deletes a stopped quest's topic infos unless its kStartsEnabled flag is set, and rereads them from the file as the quest starts.
+// It cannot reread the infos of a topic created at runtime, which dialogue branches, scene lines, and VoiceSilencer reference by address, so the replacement keeps them.
 internal static unsafe class TopicInfoClearHook
 {
     // Deletes the topic infos of a topic whose subtype is not SharedInfo.

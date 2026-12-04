@@ -33,7 +33,7 @@ public abstract class QuestAlias
 
     /// <summary>
     /// Returns the token <c>&lt;Alias=Name&gt;</c>,
-    /// which the quest replaces in an objective's text or a stage's log entry with the name of the reference or location that fills the alias.
+    /// which is replaced in an objective's text or a stage's log entry as the remarks of <see cref="QuestObjective"/> describe.
     /// </summary>
     public override string ToString() => $"<Alias={Name}>";
 }

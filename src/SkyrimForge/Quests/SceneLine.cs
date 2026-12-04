@@ -108,9 +108,10 @@ public sealed record SceneLine : SceneAction
     public Func<QuestScene, bool>? Condition { get; init; }
 
     /// <summary>
-    /// The alias whose actor the speaker looks at while saying the line. The alias is an actor of the scene,
-    /// so a scene whose alias is not filled with a living, loaded actor ends with <see cref="QuestSceneEndReason.ActorUnavailable"/>.
+    /// The alias whose actor the speaker looks at from the start of the line. The alias is an actor of the scene,
+    /// so its actor can end the scene as <see cref="QuestSceneEndReason.ActorUnavailable"/> describes.
     /// </summary>
+    /// <remarks>The look does not end with the line. It ends as the speaker's next line in the scene begins, or as the scene ends.</remarks>
     /// <exception cref="ArgumentException"><see cref="LooksAtPlayer"/> is set as well.</exception>
     public QuestReferenceAlias? LookTarget
     {
@@ -125,7 +126,8 @@ public sealed record SceneLine : SceneAction
         }
     }
 
-    /// <summary>Whether the speaker looks at the player while saying the line.</summary>
+    /// <summary>Whether the speaker looks at the player from the start of the line.</summary>
+    /// <remarks>The look ends as the remarks of <see cref="LookTarget"/> describe.</remarks>
     /// <exception cref="ArgumentException"><see cref="LookTarget"/> is set as well.</exception>
     public bool LooksAtPlayer
     {

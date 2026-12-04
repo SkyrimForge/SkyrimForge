@@ -63,6 +63,8 @@ public sealed class QuestScene
 
     internal IEnumerable<QuestReferenceAlias> GetActors(int fromPhase) => GetActions(fromPhase).SelectMany(entry => entry.Action.Actors);
 
+    internal SceneActorSettings GetActorSettings(QuestReferenceAlias actor) => ActorSettings.FirstOrDefault(settings => settings.Actor == actor) ?? new SceneActorSettings(actor);
+
     /// <summary>The scene's name.</summary>
     public string Name { get; }
 

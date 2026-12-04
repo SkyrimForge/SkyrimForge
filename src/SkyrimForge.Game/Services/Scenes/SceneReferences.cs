@@ -15,9 +15,8 @@ internal sealed class SceneReferences(RuntimeQuest owner)
     internal string? GetUnavailabilityReason(QuestScene scene, int fromPhase, bool loadedRequired = true)
     {
         SceneAction[] actions = [.. scene.GetActions(fromPhase).Select(recordAction => recordAction.Action)];
-        HashSet<QuestReferenceAlias> optionalAliases = [.. scene.ActorSettings.Where(settings => settings.IsOptional).Select(settings => settings.Actor)];
-        if (actions.SelectMany(action => action.Actors).Distinct().Where(alias => !optionalAliases.Contains(alias))
-            .Select(alias => GetActorUnavailabilityReason(alias, loadedRequired)).WhereNotNull().FirstOrDefault() is { } unavailabilityReason)
+        if (actions.SelectMany(action => action.Actors).Distinct().Select(scene.GetActorSettings).Where(settings => !settings.IsOptional)
+            .Select(settings => GetActorUnavailabilityReason(settings, loadedRequired)).WhereNotNull().FirstOrDefault() is { } unavailabilityReason)
         {
             return unavailabilityReason;
         }
@@ -40,9 +39,11 @@ internal sealed class SceneReferences(RuntimeQuest owner)
         _ => Player.FormOrNull
     };
 
-    private string? GetActorUnavailabilityReason(QuestReferenceAlias alias, bool loadedRequired)
+    // The game treats a dead actor without the death end flag as alive.
+    private string? GetActorUnavailabilityReason(SceneActorSettings settings, bool loadedRequired)
     {
-        if (owner.GetReference(alias)?.FormOrNull?.AsActor() is { } actor && !actor.IsDead() && !actor.IsDisabled() && !actor.IsDeleted())
+        QuestReferenceAlias alias = settings.Actor;
+        if (owner.GetReference(alias)?.FormOrNull?.AsActor() is { } actor && (!settings.EndsOnDeath || !actor.IsDead()) && !actor.IsDisabled() && !actor.IsDeleted())
         {
             return !loadedRequired || actor.Is3DLoaded() ? null : $"the actor of the alias \"{alias.Name}\" is not loaded";
         }
@@ -50,6 +51,5 @@ internal sealed class SceneReferences(RuntimeQuest owner)
     }
 
     internal QuestReferenceAlias? GetActorInCombat(QuestScene scene, ScenePlay play) => scene.GetActors(play.FirstPhase).FirstOrDefault(alias =>
-        (scene.ActorSettings.FirstOrDefault(listedSettings => listedSettings.Actor == alias) ?? new SceneActorSettings(alias)).CombatInterruption == SceneInterruption.End
-        && owner.GetReference(alias)?.FormOrNull?.AsActor()?.IsInCombat() == true);
+        scene.GetActorSettings(alias).CombatInterruption == SceneInterruption.End && owner.GetReference(alias)?.FormOrNull?.AsActor()?.IsInCombat() == true);
 }

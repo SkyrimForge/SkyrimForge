@@ -22,7 +22,7 @@ public interface IRuntimeQuestFactory
     /// <param name="key">The name the quest's progress is stored under, unique among this plugin's quests and the same in every version of the plugin.</param>
     /// <param name="name">The name the journal shows.</param>
     /// <param name="stages">The stages <see cref="QuestStage.SetAsync"/> sets.</param>
-    /// <param name="type">The journal's category for the quest.</param>
+    /// <param name="type">The journal's category for the quest. As in the game, a miscellaneous quest shows no banner as it starts, completes, or fails.</param>
     /// <param name="scenes">The scenes <see cref="QuestScene.Start"/> starts. A scene a stage starts is declared without being passed here.</param>
     /// <param name="aliases">
     /// The aliases no objective targets and no scene action uses, such as one that gives an actor a package or one written only as a token into text.

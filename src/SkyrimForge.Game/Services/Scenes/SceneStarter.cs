@@ -50,9 +50,9 @@ internal sealed class SceneStarter(ITimekeeper timekeeper, RuntimeQuest owner, S
             play.EndReason = QuestSceneEndReason.ActorUnavailable;
             return;
         }
-        // A scene without the Interruptible flag does not release an actor to a later scene, which then plays without the actor.
-        if (!play.IsForced && scene.GetActors(play.FirstPhase).FirstOrDefault(alias => owner.GetReference(alias)?.FormOrNull?.GetCurrentScene() is { IsPlaying: true } current
-            && !current.Flags.HasFlag(Scene.Flag.kInterruptible)) is { } occupiedAlias)
+        // The game waits to start a scene while an actor that is not optional plays in a scene without the Interruptible flag, so such a scene is not started.
+        if (!play.IsForced && scene.GetActors(play.FirstPhase).FirstOrDefault(alias => !scene.GetActorSettings(alias).IsOptional
+            && owner.GetReference(alias)?.FormOrNull?.GetCurrentScene() is { IsPlaying: true } current && !current.Flags.HasFlag(Scene.Flag.kInterruptible)) is { } occupiedAlias)
         {
             log.Write($"The scene \"{scene.Name}\" of the quest \"{questName}\" did not start: the actor of the alias \"{occupiedAlias.Name}\" plays in a scene that is not interruptible.");
             play.EndReason = QuestSceneEndReason.ActorInAnotherScene;

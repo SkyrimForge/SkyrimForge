@@ -81,7 +81,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     internal void UpdateResponses(TopicInfo info, IReadOnlyList<ReplyResponse> responses, bool isDefaultRecord)
     {
         subtitleSwitch.FindSettings();
-        WrittenResponse[] writtenResponses = responses.Count > 0 ? ToWrittenResponses(responses) : isDefaultRecord ? [new WrittenResponse("", SilentVoices.BriefSilencePath, false, ResponseEmotion.Default, null, null)] : [];
+        WrittenResponse[] writtenResponses = responses.Count > 0 ? ToWrittenResponses(responses) : isDefaultRecord ? [new WrittenResponse("", SilentVoices.BriefSilencePath, null, false, ResponseEmotion.Default, null, null)] : [];
         if (writtenResponses.Length > 0)
         {
             topicInfoAddressesToResponses[info.Address] = writtenResponses;
@@ -217,9 +217,11 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             int count = TopicResponse.GetSilentResponseCount(silence);
             string voicePath = SilentVoices.GetPathForDuration(silence / count);
             return Enumerable.Range(0, count)
-                .Select(i => new WrittenResponse(response.Text, voicePath, false, response.Emotion, i == 0 ? speakerIdle : null, i == 0 ? listenerIdle : null));
+                .Select(i => new WrittenResponse(response.Text, voicePath, null, false, response.Emotion, i == 0 ? speakerIdle : null, i == 0 ? listenerIdle : null));
         }
-        return [new WrittenResponse(response.Text, response.VoicePath ?? SilentVoices.GetPathForText(response.Text), response.VoicePath == null, response.Emotion, speakerIdle, listenerIdle)];
+        // The game plays a response's sound in place of its voice file.
+        SoundDescriptor? sound = response.SoundId?.FormOrNull;
+        return [new WrittenResponse(response.Text, response.VoicePath ?? SilentVoices.GetPathForText(response.Text), sound, response.VoicePath == null && sound == null, response.Emotion, speakerIdle, listenerIdle)];
     }
 
     // The game calls UpdateInDialogue once for each response an actor begins to say.
@@ -337,6 +339,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             DialogueResponse dialogueResponse = i < responses.Count ? responses[i] : Append(append, responses[0]);
             dialogueResponse.Text = writtenResponse.Text;
             dialogueResponse.Voice = writtenResponse.Voice;
+            dialogueResponse.VoiceSound = writtenResponse.Sound;
             dialogueResponse.AnimFaceArchType = writtenResponse.Emotion.Type;
             dialogueResponse.Percent = (ushort)writtenResponse.Emotion.Value;
             dialogueResponse.UseEmotion = writtenResponse.Emotion.Animated;
@@ -381,6 +384,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             DialogueResponse silencedResponse = response;
             silencedResponse.Text = "";
             silencedResponse.Voice = SilentVoices.BriefSilencePath;
+            silencedResponse.VoiceSound = null;
         }
     }
 
@@ -403,8 +407,8 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         return copy;
     }
 
-    // The idles are resolved when recorded, since the game enters the replacements from any thread and they look up no form.
-    private readonly record struct WrittenResponse(string Text, string Voice, bool Unvoiced, ResponseEmotion Emotion, Idle? SpeakerIdle, Idle? ListenerIdle);
+    // The idles and the sound are resolved when recorded, since the game enters the replacements from any thread and they look up no form.
+    private readonly record struct WrittenResponse(string Text, string Voice, SoundDescriptor? Sound, bool Unvoiced, ResponseEmotion Emotion, Idle? SpeakerIdle, Idle? ListenerIdle);
 
     // Rank orders dialogue branches' greetings and goodbyes by priority, then by creation. A replaced line leaves it unused.
     // Begun is called from any thread as the speaker begins a line written with these responses.

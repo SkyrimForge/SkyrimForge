@@ -78,7 +78,7 @@ internal sealed class PlayerTopic(FormId<Quest>? questId, byte priority, VoiceSi
 
     public void Hide() => SetVisible(false);
 
-    // A load frees the speaker's address.
+    // A load can delete the speaker, and the game can reuse its address.
     internal void ResetForLoad() => speakerAddress = 0;
 
     // The priority is set before the quest lists the topic, in case the game orders a quest's branches as they are added.

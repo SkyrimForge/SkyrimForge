@@ -78,11 +78,11 @@ public sealed record TopicResponse
     /// </param>
     /// <remarks>
     /// When a reply with the response is built for a speaker, the response takes the info's text, emotion, and idles,
-    /// and the voice file the game names for that response and the speaker's voice type. A speaker whose voice type has no such file says the text unvoiced.
+    /// and the voice file or sound the game uses for that response and the speaker's voice type. Without either, the text is unvoiced.
     /// <see cref="Text"/> is empty, and the properties that set an emotion or an idle are not used.
     /// A missing info or response throws <see cref="InvalidOperationException"/> where <see cref="FromVoicePath"/> throws for a missing file.
-    /// The game deletes the topic infos of a quest after it stops running, except those of shared info topics, and reads them from the file again as it starts,
-    /// so an info of a quest that is not running may not exist.
+    /// The game deletes a stopped quest's topic infos, other than those of shared info topics, unless its <see cref="QuestFlag.kStartsEnabled"/> flag is set,
+    /// and reads them again as the quest starts. An info of a quest that is not running may therefore not exist.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="responseNumber"/> is less than 1.</exception>
     public static TopicResponse FromInfo(FormId<TopicInfo> infoId, int responseNumber)

@@ -13,10 +13,8 @@ public static class RuntimeQuestFactoryExtensions
         /// <summary>Creates a factory for a test that runs a plugin without the game.</summary>
         /// <param name="log">Receives the messages the factory's quests write to the plugin's log in game.</param>
         /// <remarks>
-        /// <see cref="IRuntimeQuestFactory.Create"/> runs the checks it runs in game, except the check that a scene's voice files in the plugin's subdirectory exist,
-        /// which reads the game's Data folder. The stages of the factory's quests can be set,
-        /// and starting a scene whose condition is met returns <see cref="QuestSceneStartResult.GameDataNotLoaded"/>.
-        /// Each call creates a separate factory.
+        /// <see cref="IRuntimeQuestFactory.Create"/> runs its in-game checks, except the check that a scene's voice files exist. Stages can be set,
+        /// starting a scene whose condition is met returns <see cref="QuestSceneStartResult.GameDataNotLoaded"/>, and an alias token stays as written.
         /// </remarks>
         /// <exception cref="ArgumentNullException"><paramref name="log"/> is <c>null</c>.</exception>
         public static IRuntimeQuestFactory CreateWithoutGame(ILog log)

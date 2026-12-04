@@ -13,8 +13,8 @@ internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, PluginVo
     {
         ArgumentNullException.ThrowIfNull(responses);
         Actor speaker = actor.GetFormId<Actor>().Form;
-        Action<FormId<Actor>>? begun = beginCallback == null ? null : speakerId => RunBeginCallbackAsync(speakerId, subtype, beginCallback).LogFault(log);
-        voiceSilencer.SetReplacedLine(speaker.FormId, subtype, this, [.. responses.SelectMany(response => voices.ToReplyResponses(response, speaker))], begun);
+        Action<FormId<Actor>, FormId<TopicInfo>>? begun = beginCallback == null ? null : (speakerId, _) => RunBeginCallbackAsync(speakerId, subtype, beginCallback).LogFault(log);
+        voiceSilencer.SetReplacedLine(speaker.FormId, subtype, this, voices.ToReplyResponses(responses, speaker), begun);
     }
 
     public void Restore<TActor>(TActor actor, DIALOGUE_DATA.Subtype subtype) where TActor : IActor => voiceSilencer.RemoveReplacedLine(actor.GetFormId<Actor>(), subtype, this);

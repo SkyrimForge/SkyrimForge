@@ -253,7 +253,7 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
                 TESCondition infoConditions = info.ObjConditions;
                 infoConditions.Head = lineCondition.CreateConditionItem();
             }
-            ReplyResponse[] replies = line.ResolvesAtPhaseBegin ? [] : [.. variant.SelectMany(response => voices.ToReplyResponses(response, null))];
+            ReplyResponse[] replies = line.ResolvesAtPhaseBegin ? [] : voices.ToReplyResponses(variant, null);
             voiceSilencer.UpdateResponses(info, replies, line.ResolvesAtPhaseBegin);
             lines.Add(new SceneRecordLine(info, line, i));
             infos.Add(info);

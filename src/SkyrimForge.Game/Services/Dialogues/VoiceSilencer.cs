@@ -35,7 +35,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     private readonly ConcurrentDictionary<(FormId<Actor> Speaker, DIALOGUE_DATA.Subtype Subtype), OwnedResponses> replacedLines = new();
 
     // Lines written into dialogue items built outside a conversation, until the game raises kTopicBegin for their info.
-    private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), (WrittenResponse[] Responses, Action<FormId<Actor>>? Begun)> pendingLines = new();
+    private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), (WrittenResponse[] Responses, Action<FormId<Actor>, FormId<TopicInfo>>? Begun)> pendingLines = new();
 
     internal void Install()
     {
@@ -48,7 +48,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                 && pendingLines.TryRemove((speaker.FormId, infoId), out var pendingLine))
             {
                 BeginLine(speaker.FormId, infoId, pendingLine.Responses, false);
-                pendingLine.Begun?.Invoke(speaker.FormId);
+                pendingLine.Begun?.Invoke(speaker.FormId, infoId);
             }
         });
         unvoicedLipSync.Install();
@@ -107,19 +107,20 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     internal void RestoreRemarks(FormId<Actor> actorId, object owner) => RemoveOwner(silencedRemarkers, actorId, owner);
 
-    // begun is called, from any thread, with the speaker's ID when the speaker begins a line written with these responses.
-    internal void SetGreeting(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>>? begun) =>
+    internal void SetGreeting(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>, FormId<TopicInfo>>? begun) =>
         SetRankedResponses(greetings, actorId, new OwnedResponses(owner, ToWrittenResponses(responses), begun, rank));
 
     internal void RemoveGreeting(FormId<Actor> actorId, object owner) => RemoveRankedResponses(greetings, actorId, owner);
 
-    internal void SetGoodbye(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses) =>
-        SetRankedResponses(goodbyes, actorId, new OwnedResponses(owner, ToWrittenResponses(responses), null, rank));
+    // The first greeting is the one written.
+    internal bool IsFirstGreeting(FormId<Actor> actorId, object owner) => FindFirst(greetings, actorId)?.Owner == owner;
+
+    internal void SetGoodbye(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>, FormId<TopicInfo>>? begun) =>
+        SetRankedResponses(goodbyes, actorId, new OwnedResponses(owner, ToWrittenResponses(responses), begun, rank));
 
     internal void RemoveGoodbye(FormId<Actor> actorId, object owner) => RemoveRankedResponses(goodbyes, actorId, owner);
 
-    // begun is called, from any thread, with the speaker's ID when the speaker begins a line written with these responses.
-    internal void SetReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>>? begun)
+    internal void SetReplacedLine(FormId<Actor> actorId, DIALOGUE_DATA.Subtype subtype, object owner, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>, FormId<TopicInfo>>? begun)
     {
         subtitleSwitch.FindSettings();
         replacedLines[(actorId, subtype)] = new OwnedResponses(owner, ToWrittenResponses(responses), begun);
@@ -298,7 +299,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         : null;
 
     private void Write(Actor speaker, TopicInfo info, IReadOnlyList<DialogueResponse> responses, Action<DialogueResponse> append, WrittenResponse[] writtenResponses,
-        Action<FormId<Actor>>? begun, bool inConversation)
+        Action<FormId<Actor>, FormId<TopicInfo>>? begun, bool inConversation)
     {
         foreach (var (i, writtenResponse) in writtenResponses.Index())
         {
@@ -314,7 +315,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         if (inConversation)
         {
             BeginLine(speaker.FormId, info.FormId, writtenResponses, true);
-            begun?.Invoke(speaker.FormId);
+            begun?.Invoke(speaker.FormId, info.FormId);
         }
         // A dialogue item built outside a conversation may never be spoken, so its line begins on the game's kTopicBegin event for that info.
         else if (begun != null || writtenResponses.Any(writtenResponse => writtenResponse.Unvoiced))
@@ -374,6 +375,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     // The idles are resolved when recorded, since the game enters the replacements from any thread and they look up no form.
     private readonly record struct WrittenResponse(string Text, string Voice, bool Unvoiced, ResponseEmotion Emotion, Idle? SpeakerIdle, Idle? ListenerIdle);
 
-    // Rank orders a dialogue branch's greetings and goodbyes, by priority and then by the order the branches were created in. A replaced line leaves it unused.
-    private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses, Action<FormId<Actor>>? Begun, (int Priority, long Created) Rank = default);
+    // Rank orders dialogue branches' greetings and goodbyes by priority, then by creation. A replaced line leaves it unused.
+    // Begun is called from any thread as the speaker begins a line written with these responses.
+    private sealed record OwnedResponses(object Owner, WrittenResponse[] Responses, Action<FormId<Actor>, FormId<TopicInfo>>? Begun, (int Priority, long Created) Rank = default);
 }

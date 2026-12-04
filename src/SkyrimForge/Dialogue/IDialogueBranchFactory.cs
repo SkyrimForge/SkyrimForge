@@ -2,7 +2,6 @@
 using SkyrimForge.Quests;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace SkyrimForge.Dialogue;
 
@@ -18,21 +17,27 @@ public interface IDialogueBranchFactory
 {
     /// <summary>Creates a hidden branch with one starting topic.</summary>
     /// <param name="key">
-    /// The name under which the topics the player has chosen are stored. Use a name unique among this plugin's branches and the same in every version of the plugin.
+    /// The name under which the topics the player has chosen, the lines of those topics, and the lines said once are stored.
+    /// Use a name unique among this plugin's branches and the same in every version of the plugin.
     /// </param>
     /// <param name="startingTopic">The topic the branch starts with.</param>
     /// <param name="greeting">
-    /// Returns the responses that replace the speaker's greeting as a conversation opens while the branch shows its starting topic.
-    /// An empty result makes the speaker say nothing. It is called on each frame with no conversation open.
-    /// If the function is null or returns null, the branch gives no greeting, so the speaker says the greeting it would say without the branch.
+    /// The lines of the greeting. The speaker says the line chosen from them, as the remarks of <see cref="DialogueLine"/> describe,
+    /// in place of its greeting as a conversation opens while the branch is shown for the speaker.
+    /// If none passes, the branch gives no greeting, so the speaker says the greeting it would say without the branch.
     /// </param>
     /// <param name="goodbye">
-    /// Returns the responses that replace the speaker's line as the player leaves a conversation without choosing a topic whose <see cref="DialogueTopic.IsGoodbye"/> is true.
-    /// An empty result makes the speaker say nothing. It is called on each frame the branch shows a topic for the speaker.
-    /// If the function is null or returns null, the branch gives no goodbye, so the speaker says the goodbye it would say without the branch.
+    /// The lines of the goodbye. The speaker says the line chosen from them in place of its own as the player leaves a conversation while the branch is shown for the speaker,
+    /// unless a topic or line whose IsGoodbye is true ended the conversation.
+    /// If none passes, the branch gives no goodbye, so the speaker says the goodbye it would say without the branch.
     /// </param>
+    /// <param name="greetingSaysAllBeforeRepeating">
+    /// Whether a said line of a random group of the greeting's lines is excluded from the choice until every other line of the group has been said, by any speaker,
+    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes for a topic's lines. A line counts as said when the speaker begins it.
+    /// </param>
+    /// <param name="goodbyeSaysAllBeforeRepeating">The same for the goodbye's lines.</param>
     /// <param name="resumes">
-    /// Whether a new conversation with the speaker of the last topic chosen shows that topic's choices in place of the starting topic, with no greeting.
+    /// Whether a new conversation with the speaker of the last topic chosen shows the choices that followed it in place of the starting topic, with no greeting.
     /// Choosing a goodbye, starting a new game, and loading a save clear that topic.
     /// </param>
     /// <param name="questId">
@@ -43,23 +48,14 @@ public interface IDialogueBranchFactory
     /// If no quest has the ID once the game has loaded its data, the topics have no records, and the log states the reason.
     /// To show the branch for an alias of a runtime quest, pass the alias to <see cref="IDialogueBranch.Show(QuestReferenceAlias, Func{bool})"/>.
     /// </param>
-    /// <param name="greetingCallback">
-    /// Runs on the game's thread once <paramref name="greeting"/>'s responses replace the speaker's greeting in a conversation.
-    /// A conversation that resumes, which has no greeting, does not run it.
-    /// </param>
     /// <param name="priority">
     /// When multiple branches shown for a speaker give a greeting, the speaker says the greeting of the branch with the highest priority,
     /// and among equal priorities, of the branch created last by any plugin. Goodbyes are chosen the same way.
     /// The empty greeting a branch gives a conversation that resumes is ranked by the same rule.
     /// </param>
-    /// <param name="greetingIsGoodbye">
-    /// Whether the conversation ends once the speaker has said <paramref name="greeting"/>'s responses,
-    /// as it does after a topic whose <see cref="DialogueTopic.IsGoodbye"/> is true, and the speaker says no goodbye.
-    /// The empty greeting of a conversation that resumes does not end it.
-    /// </param>
     /// <exception cref="ArgumentException">
     /// This plugin created a branch with <paramref name="key"/> already, the branch shows more than 50 goodbye topics or 50 other topics at once,
-    /// or <paramref name="greetingCallback"/> is given or <paramref name="greetingIsGoodbye"/> is true with no <paramref name="greeting"/>.
+    /// or a line of <paramref name="goodbye"/> has <see cref="DialogueLine.IsGoodbye"/> true or choices.
     /// </exception>
     /// <exception cref="System.IO.FileNotFoundException">
     /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
@@ -68,31 +64,37 @@ public interface IDialogueBranchFactory
     /// Callable from a plugin's start, before the game has loaded its data. SkyrimForge never frees a branch's records, so create each branch once.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="startingTopic"/> is <c>null</c>.</exception>
-    IDialogueBranch Create(string key, DialogueTopic startingTopic, Func<Actor, IEnumerable<TopicResponse>?>? greeting = null, Func<Actor, IEnumerable<TopicResponse>?>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null,
-        Func<DialogueGreetingContext, Task>? greetingCallback = null, int priority = 0, bool greetingIsGoodbye = false);
+    IDialogueBranch Create(string key, DialogueTopic startingTopic, IEnumerable<DialogueLine>? greeting = null, IEnumerable<DialogueLine>? goodbye = null,
+        bool greetingSaysAllBeforeRepeating = false, bool goodbyeSaysAllBeforeRepeating = false, bool resumes = false, FormId<Quest>? questId = null, int priority = 0);
 
-    /// <summary>Creates a hidden branch with starting topics, such as the player's possible replies to a greeting, or with none, which only greets or says goodbye.</summary>
+    /// <summary>Creates a hidden branch with starting topics, such as the player's possible replies to a greeting, or with none.</summary>
     /// <param name="key">
-    /// The name under which the topics the player has chosen are stored. Use a name unique among this plugin's branches and the same in every version of the plugin.
+    /// The name under which the topics the player has chosen, the lines of those topics, and the lines said once are stored.
+    /// Use a name unique among this plugin's branches and the same in every version of the plugin.
     /// </param>
     /// <param name="startingTopics">
     /// The topics the branch starts with, in the order the menu shows them.
     /// Once the player chooses one, the menu shows that topic's choices that pass in their place. <see cref="DialogueTopic"/> describes when it shows the starting topics again.
-    /// With none, the branch shows no topic, and its greeting and goodbye apply while the branch is shown for the speaker.
-    /// A conversation then opens only if the player has a topic for the speaker. Otherwise the speaker says the game's greeting.
+    /// With none, the branch shows no topic other than the <see cref="DialogueLine.Choices"/> of a greeting's line,
+    /// and a conversation opens only if the player has a topic for the speaker. Otherwise the speaker says the game's greeting.
     /// </param>
     /// <param name="greeting">
-    /// Returns the responses that replace the speaker's greeting as a conversation opens while the branch shows its starting topics, or, with none, while the branch is shown.
-    /// An empty result makes the speaker say nothing. It is called on each frame with no conversation open.
-    /// If the function is null or returns null, the branch gives no greeting, so the speaker says the greeting it would say without the branch.
+    /// The lines of the greeting. The speaker says the line chosen from them, as the remarks of <see cref="DialogueLine"/> describe,
+    /// in place of its greeting as a conversation opens while the branch is shown for the speaker.
+    /// If none passes, the branch gives no greeting, so the speaker says the greeting it would say without the branch.
     /// </param>
     /// <param name="goodbye">
-    /// Returns the responses that replace the speaker's line as the player leaves a conversation without choosing a topic whose <see cref="DialogueTopic.IsGoodbye"/> is true.
-    /// An empty result makes the speaker say nothing. It is called on each frame the branch shows a topic for the speaker, or, with no starting topics, is shown for the speaker.
-    /// If the function is null or returns null, the branch gives no goodbye, so the speaker says the goodbye it would say without the branch.
+    /// The lines of the goodbye. The speaker says the line chosen from them in place of its own as the player leaves a conversation while the branch is shown for the speaker,
+    /// unless a topic or line whose IsGoodbye is true ended the conversation.
+    /// If none passes, the branch gives no goodbye, so the speaker says the goodbye it would say without the branch.
     /// </param>
+    /// <param name="greetingSaysAllBeforeRepeating">
+    /// Whether a said line of a random group of the greeting's lines is excluded from the choice until every other line of the group has been said, by any speaker,
+    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes for a topic's lines. A line counts as said when the speaker begins it.
+    /// </param>
+    /// <param name="goodbyeSaysAllBeforeRepeating">The same for the goodbye's lines.</param>
     /// <param name="resumes">
-    /// Whether a new conversation with the speaker of the last topic chosen shows that topic's choices in place of the starting topics, with no greeting.
+    /// Whether a new conversation with the speaker of the last topic chosen shows the choices that followed it in place of the starting topics, with no greeting.
     /// Choosing a goodbye, starting a new game, and loading a save clear that topic.
     /// </param>
     /// <param name="questId">
@@ -103,24 +105,15 @@ public interface IDialogueBranchFactory
     /// If no quest has the ID once the game has loaded its data, the topics have no records, and the log states the reason.
     /// To show the branch for an alias of a runtime quest, pass the alias to <see cref="IDialogueBranch.Show(QuestReferenceAlias, Func{bool})"/>.
     /// </param>
-    /// <param name="greetingCallback">
-    /// Runs on the game's thread once <paramref name="greeting"/>'s responses replace the speaker's greeting in a conversation.
-    /// A conversation that resumes, which has no greeting, does not run it.
-    /// </param>
     /// <param name="priority">
     /// When multiple branches shown for a speaker give a greeting, the speaker says the greeting of the branch with the highest priority,
     /// and among equal priorities, of the branch created last by any plugin. Goodbyes are chosen the same way.
     /// The empty greeting a branch gives a conversation that resumes is ranked by the same rule.
     /// </param>
-    /// <param name="greetingIsGoodbye">
-    /// Whether the conversation ends once the speaker has said <paramref name="greeting"/>'s responses,
-    /// as it does after a topic whose <see cref="DialogueTopic.IsGoodbye"/> is true, and the speaker says no goodbye.
-    /// The empty greeting of a conversation that resumes does not end it.
-    /// </param>
     /// <exception cref="ArgumentException">
-    /// <paramref name="startingTopics"/> is empty and <paramref name="greeting"/> and <paramref name="goodbye"/> are null,
+    /// <paramref name="startingTopics"/>, <paramref name="greeting"/>, and <paramref name="goodbye"/> are all null or empty,
     /// this plugin created a branch with <paramref name="key"/> already, the branch shows more than 50 goodbye topics or 50 other topics at once,
-    /// or <paramref name="greetingCallback"/> is given or <paramref name="greetingIsGoodbye"/> is true with no <paramref name="greeting"/>.
+    /// or a line of <paramref name="goodbye"/> has <see cref="DialogueLine.IsGoodbye"/> true or choices.
     /// </exception>
     /// <exception cref="System.IO.FileNotFoundException">
     /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
@@ -129,6 +122,6 @@ public interface IDialogueBranchFactory
     /// Callable from a plugin's start, before the game has loaded its data. SkyrimForge never frees a branch's records, so create each branch once.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="startingTopics"/> is <c>null</c>.</exception>
-    IDialogueBranch Create(string key, IEnumerable<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>?>? greeting = null, Func<Actor, IEnumerable<TopicResponse>?>? goodbye = null, bool resumes = false, FormId<Quest>? questId = null,
-        Func<DialogueGreetingContext, Task>? greetingCallback = null, int priority = 0, bool greetingIsGoodbye = false);
+    IDialogueBranch Create(string key, IEnumerable<DialogueTopic> startingTopics, IEnumerable<DialogueLine>? greeting = null, IEnumerable<DialogueLine>? goodbye = null,
+        bool greetingSaysAllBeforeRepeating = false, bool goodbyeSaysAllBeforeRepeating = false, bool resumes = false, FormId<Quest>? questId = null, int priority = 0);
 }

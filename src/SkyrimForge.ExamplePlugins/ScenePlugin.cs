@@ -29,7 +29,7 @@ public sealed class ScenePlugin(GameTarget gameTarget, IGameEvents events, IRunt
         };
 
         IDialogueBranch branch = dialogueBranchFactory.Create("scene",
-            new DialogueTopic("Tell me of your trade.", ["I hunt and sell the pelts in town."]), greeting: _ => ["You wished to speak?"], goodbye: _ => []);
+            new DialogueTopic("Tell me of your trade.", ["I hunt and sell the pelts in town."]), greeting: [new DialogueLine("You wished to speak?")], goodbye: [new DialogueLine()]);
         var meeting = new QuestScene("meeting",
             new ScenePhase(
                 ScenePackage.TravelToPlayer(guest, arrivalRadius, PACKAGE_DATA.PreferredSpeed.kRun),

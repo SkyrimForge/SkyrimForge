@@ -13,7 +13,7 @@ public sealed class DialogueBranchPlugin(GameTarget gameTarget, IGameEvents even
     /// <inheritdoc/>
     public void Start()
     {
-        branch = dialogueBranchFactory.Create("example", CreateStartingTopics(debug), greeting: _ => ["Well met."]);
+        branch = dialogueBranchFactory.Create("example", CreateStartingTopics(debug), greeting: [new DialogueLine("Well met.")]);
         branch.OnConversationEnd.Subscribe(args => log.Write($"Conversation with {args.Speaker?.GetDisplayFullName() ?? "an actor the game no longer has"} ended: {args.Reason}."));
         events.OnKeyDown(BSKeyboardDevice.Keys.Key.kF2, ModifierKeys.None).Subscribe(_ => ShowAsync());
         log.Write("F2 shows the example dialogue branch for actors of the crosshair actor's race.");

@@ -38,6 +38,8 @@ internal sealed class PluginVoices
         }
     }
 
+    internal ReplyResponse[] ToReplyResponses(IEnumerable<TopicResponse> responses, Actor? speaker) => [.. responses.SelectMany(response => ToReplyResponses(response, speaker))];
+
     /// <summary>Returns one response, or every response of the info for a response from TopicResponse.FromInfo with no number.</summary>
     internal IReadOnlyList<ReplyResponse> ToReplyResponses(TopicResponse response, Actor? speaker)
     {

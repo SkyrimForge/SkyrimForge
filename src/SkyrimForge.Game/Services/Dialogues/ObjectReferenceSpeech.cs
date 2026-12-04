@@ -31,7 +31,7 @@ internal sealed class ObjectReferenceSpeech(DefaultTopicQuest defaultQuest, Voic
             throw new ArgumentException(IObjectReferenceSpeech.ActorError, nameof(reference));
         }
         Actor speaker = voiceActor.GetFormId<Actor>().Form;
-        ReplyResponse[] replies = [.. responses.SelectMany(response => voices.ToReplyResponses(response, speaker))];
+        ReplyResponse[] replies = voices.ToReplyResponses(responses, speaker);
         return SayAsync(reference.FormId, speaker, replies);
     }
 

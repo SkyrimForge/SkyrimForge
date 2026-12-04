@@ -51,8 +51,11 @@ public interface IDialogueBranch
     /// <summary>Hides every topic of the branch, after the next reply if a conversation is open.</summary>
     void Hide();
 
-    /// <summary>Forgets every topic of the branch the player has chosen, with every speaker.</summary>
-    /// <remarks>A topic whose <see cref="DialogueTopic.IsSaidOnce"/> is true is shown again once no conversation with the speaker is open.</remarks>
+    /// <summary>Forgets every topic of the branch the player has chosen, with every speaker, and every line of the branch said.</summary>
+    /// <remarks>
+    /// A topic whose <see cref="DialogueTopic.IsSaidOnce"/> is true is shown again once no conversation with the speaker is open,
+    /// and a line whose <see cref="DialogueLine.IsSaidOnce"/> is true can be said again.
+    /// </remarks>
     void ForgetSaidTopics();
 
     /// <summary>The topics of the branch the player chose in the open conversation, or in the last one once it has ended, in the order chosen.</summary>

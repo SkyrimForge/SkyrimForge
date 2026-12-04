@@ -16,11 +16,9 @@ internal sealed class DialogueBranch : IDialogueBranch
 
     private readonly ISavedStateStringSet saidTexts;
     private readonly IReadOnlyList<DialogueTopic> startingTopics;
-    private readonly Func<Actor, IEnumerable<TopicResponse>?>? computeGreeting;
-    private readonly Func<Actor, IEnumerable<TopicResponse>?>? computeGoodbye;
-    private readonly Func<DialogueGreetingContext, Task>? greetingCallback;
+    private readonly LineList greeting;
+    private readonly LineList goodbye;
     private readonly (int Priority, long Created) rank;
-    private readonly bool greetingIsGoodbye;
     private readonly bool resumes;
     private readonly PlayerTopic[] otherTopics;
     private readonly PlayerTopic[] goodbyeTopics;
@@ -32,15 +30,23 @@ internal sealed class DialogueBranch : IDialogueBranch
     private readonly GameEvent<ConversationEndEventArgs> onConversationEnd;
     private readonly ILog log;
 
-    // The speakers whose greeting the voice silencer has written, from any thread, until Update handles the greeting on the game's thread.
-    private readonly ConcurrentQueue<FormId<Actor>> greetedSpeakerIds = new();
+    // Written from any thread, and read by Update on the game's thread.
+    private readonly ConcurrentQueue<(FormId<Actor> SpeakerId, FormId<TopicInfo> InfoId, LineList List, int Index)> begunLines = new();
 
-    // Allocated once, since the greeting is set on each frame with no conversation open.
-    private readonly Action<FormId<Actor>> addGreetedSpeaker;
+    // Written from a worker thread, and read by Update after begunLines.
+    private readonly ConcurrentQueue<FormId<TopicInfo>> endedInfoIds = new();
+
+    // An info alone identifies the line that ended, as for SubtitleSwitch and UnvoicedLipSync.
+    private readonly List<(FormId<TopicInfo> InfoId, LineList List, TaskCompletionSource EndSource)> startedLines = [];
+
+    // -1 for none. Stored so that a line chosen at random is retained until it is said.
+    private readonly Dictionary<DialogueTopic, int> topicLineIndexes = [];
+
+    // For each list that says all before repeating, the indexes of said lines that ChooseLine has not yet removed.
+    private readonly Dictionary<IReadOnlyList<DialogueLine>, HashSet<int>> saidThisRound = [];
 
     private readonly List<(PlayerTopic PlayerTopic, DialogueTopic Topic)> shownTopics = [];
 
-    // Whether shownTopics are a chosen topic's choices, during which the speaker's other topics are hidden.
     private bool showsChoices;
 
     // The text is part of the key, since the player can choose from a menu that the latest change of a created topic's text has not reached.
@@ -62,19 +68,19 @@ internal sealed class DialogueBranch : IDialogueBranch
     private bool shownInConversation;
     private bool goodbyeChosen;
 
-    private (FormId<Actor> SpeakerId, DialogueTopic Topic)? resumePoint;
+    private (FormId<Actor> SpeakerId, IReadOnlyList<DialogueTopic> Choices)? resumePoint;
 
-    internal DialogueBranch(ISavedStateStringSet saidTexts, IReadOnlyList<DialogueTopic> startingTopics, Func<Actor, IEnumerable<TopicResponse>?>? computeGreeting, Func<Actor, IEnumerable<TopicResponse>?>? computeGoodbye,
-        Func<DialogueGreetingContext, Task>? greetingCallback, int priority, bool greetingIsGoodbye, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events,
+    internal DialogueBranch(ISavedStateStringSet saidTexts, IReadOnlyList<DialogueTopic> startingTopics, IReadOnlyList<DialogueLine> greetingLines, IReadOnlyList<DialogueLine> goodbyeLines,
+        bool greetingSaysAllBeforeRepeating, bool goodbyeSaysAllBeforeRepeating, int priority, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events,
         IGameSession session, GameTarget gameTarget, ILog log)
     {
         this.saidTexts = saidTexts;
         this.startingTopics = startingTopics;
-        this.computeGreeting = computeGreeting;
-        this.computeGoodbye = computeGoodbye;
-        this.greetingCallback = greetingCallback;
+        greeting = new LineList(greetingLines, "greeting", greetingSaysAllBeforeRepeating);
+        goodbye = new LineList(goodbyeLines, "goodbye", goodbyeSaysAllBeforeRepeating);
+        greeting.BegunActions = CreateBegunActions(greeting);
+        goodbye.BegunActions = CreateBegunActions(goodbye);
         rank = (priority, ++createdCount);
-        this.greetingIsGoodbye = greetingIsGoodbye;
         this.resumes = resumes;
         this.otherTopics = otherTopics;
         this.goodbyeTopics = goodbyeTopics;
@@ -84,13 +90,22 @@ internal sealed class DialogueBranch : IDialogueBranch
         this.session = session;
         this.gameTarget = gameTarget;
         this.log = log;
-        addGreetedSpeaker = greetedSpeakerIds.Enqueue;
         onConversationEnd = new GameEvent<ConversationEndEventArgs>(ex => log.Write($"A subscriber to a dialogue branch's OnConversationEnd threw: {ex}"));
         foreach (PlayerTopic topic in otherTopics.Concat(goodbyeTopics))
         {
             topic.OnSelected.Subscribe(ChooseAsync);
         }
         events.OnFrame.Subscribe(_ => Update());
+        if (greetingLines.Concat(goodbyeLines).Any(line => line.EndCallback != null))
+        {
+            events.OnTopicInfo.Subscribe(args =>
+            {
+                if (args.Type == TESTopicInfoEvent.TopicInfoEventType.kTopicEnd && (FormId<TopicInfo>?)args.TopicInfoFormID is { } infoId)
+                {
+                    endedInfoIds.Enqueue(infoId);
+                }
+            });
+        }
         events.OnCrosshairReference.Subscribe(OnCrosshairReference);
         // Frames run during a load, and a speaker found then can be a reference the load replaces.
         events.OnNewGameOrSaveLoading.Subscribe(_ => Reset());
@@ -138,6 +153,7 @@ internal sealed class DialogueBranch : IDialogueBranch
         {
             saidTexts.Remove(saidKey);
         }
+        saidThisRound.Clear();
         foreach ((PlayerTopic playerTopic, _) in shownTopics)
         {
             playerTopic.IsSaid = false;
@@ -152,6 +168,9 @@ internal sealed class DialogueBranch : IDialogueBranch
     }
 
     private bool IsConversing => speakerId != null && gameTarget.MenuTopicManager.IsConversationOpenWith(speakerId.Value);
+
+    private Action<FormId<Actor>, FormId<TopicInfo>>[] CreateBegunActions(LineList list) =>
+        [.. Enumerable.Range(0, list.Lines.Count).Select(index => (Action<FormId<Actor>, FormId<TopicInfo>>)((speakerId, infoId) => begunLines.Enqueue((speakerId, infoId, list, index))))];
 
     private void SetSpeaker(FormId<Actor>? id)
     {
@@ -181,19 +200,40 @@ internal sealed class DialogueBranch : IDialogueBranch
 
     private void Update()
     {
-        while (greetedSpeakerIds.TryDequeue(out FormId<Actor> greetedSpeakerId))
+        while (begunLines.TryDequeue(out (FormId<Actor> SpeakerId, FormId<TopicInfo> InfoId, LineList List, int Index) begun))
         {
+            DialogueLine line = begun.List.Lines[begun.Index];
+            if (line.IsSaidOnce)
+            {
+                saidTexts.Add(GetLineSaidKey(begun.List.Name, begun.Index));
+            }
+            GetSaidThisRound(begun.List.Lines, begun.List.SaysAllBeforeRepeating)?.Add(begun.Index);
             // Set on the frame after the greeting begins, ForceGoodbye closes the menu once the greeting's last response ends.
             // Set as the greeting begins, it closes the menu at once, with no subtitle. The game clears it as each conversation opens.
-            if (greetingIsGoodbye)
+            if (line.IsGoodbye)
             {
                 MenuTopicManager menu = gameTarget.MenuTopicManager;
                 menu.ForceGoodbye = true;
             }
-            if (greetingCallback != null && greetedSpeakerId.FormOrNull is { } greetedSpeaker)
+            TaskCompletionSource? endSource = line.EndCallback != null ? new() : null;
+            if (endSource != null)
             {
-                RunGreetingCallbackAsync(greetedSpeaker).LogFault(log);
+                startedLines.Add((begun.InfoId, begun.List, endSource));
             }
+            if ((line.BeginCallback != null || endSource != null) && begun.SpeakerId.FormOrNull is { } speaker)
+            {
+                RunCallbacksAsync(line, speaker, endSource?.Task).LogFault(log);
+            }
+            begun.List.Index = -1;
+        }
+        while (endedInfoIds.TryDequeue(out FormId<TopicInfo> endedInfoId))
+        {
+            EndStartedLines(line => line.InfoId == endedInfoId);
+        }
+        // A greeting's line also ends when the dialogue menu closes, as UnvoicedLipSync ends a line begun in a conversation.
+        if (startedLines.Count > 0 && !gameTarget.MenuTopicManager.MenuOpen)
+        {
+            EndStartedLines(line => line.List == greeting);
         }
         bool ended = conversationSpeakerId != null && !gameTarget.MenuTopicManager.IsConversationOpenWith(conversationSpeakerId.Value);
         if (ended)
@@ -220,11 +260,11 @@ internal sealed class DialogueBranch : IDialogueBranch
                 chosenTopics.Clear();
                 foreach ((PlayerTopic playerTopic, DialogueTopic topic) in shownTopics)
                 {
-                    playerTopic.SetReply(CreateReply(topic, actor.Value));
+                    SetReply(playerTopic, topic, actor.Value);
                 }
             }
             // Recomputed on each frame of the conversation, so the goodbye can depend on a topic chosen in it.
-            SetGoodbye(currentSpeakerId, shownInConversation || startingTopics.Count == 0 ? actor : null);
+            SetGoodbye(currentSpeakerId, actor);
             return;
         }
         if (speakerFilter != null && crosshairActorId != currentSpeakerId && !ended)
@@ -236,42 +276,77 @@ internal sealed class DialogueBranch : IDialogueBranch
             SetSpeaker(null);
             return;
         }
-        (IReadOnlyList<DialogueTopic> topics, bool resumed) = actor != null ? Open(actor.Value) : ([], false);
-        if (!IsShown(topics, actor) || resumed != showsChoices)
+        (IReadOnlyList<DialogueTopic> topics, bool areChoices) = actor != null ? Open(actor.Value) : ([], false);
+        SetGreeting(currentSpeakerId, actor, areChoices);
+        // A greeting line's choices replace the starting topics while it is the greeting the speaker says.
+        if (!areChoices && actor != null && greeting.Index >= 0 && voiceSilencer.IsFirstGreeting(currentSpeakerId, this)
+            && GetShowableTopics(greeting.Lines[greeting.Index].Choices, actor.Value) is { Count: > 0 } greetingChoices)
         {
-            ShowTopics(topics, resumed);
+            (topics, areChoices) = (greetingChoices, true);
         }
-        // A branch with no starting topics greets and says goodbye whenever it is shown.
-        bool shown = shownTopics.Count > 0 || startingTopics.Count == 0;
-        if (computeGreeting != null)
+        if (!IsShown(topics, actor) || areChoices != showsChoices)
         {
-            // A conversation that resumes has no greeting, so the branch gives an empty one.
-            IEnumerable<TopicResponse>? greeting = !shown || actor == null ? null : resumed ? [] : computeGreeting(actor.Value);
-            if (greeting != null)
-            {
-                Action<FormId<Actor>>? begun = resumed ? null : addGreetedSpeaker;
-                voiceSilencer.SetGreeting(currentSpeakerId, this, rank, [.. greeting.SelectMany(response => voices.ToReplyResponses(response, actor))], begun);
-            }
-            else
-            {
-                voiceSilencer.RemoveGreeting(currentSpeakerId, this);
-            }
+            ShowTopics(topics, areChoices);
         }
-        SetGoodbye(currentSpeakerId, shown ? actor : null);
+        SetGoodbye(currentSpeakerId, actor);
     }
 
-    // Awaited in an async method, so that an exception the callback throws before it returns a task is logged as well.
-    private async Task RunGreetingCallbackAsync(Actor speaker) => await greetingCallback!(new DialogueGreetingContext(speaker, session.NewGameOrSaveLoading));
-
-    private void SetGoodbye(FormId<Actor> speakerId, Actor? actor)
+    private void EndStartedLines(Predicate<(FormId<TopicInfo> InfoId, LineList List, TaskCompletionSource EndSource)> ends)
     {
-        if (computeGoodbye == null)
+        var endedLines = startedLines.FindAll(ends);
+        startedLines.RemoveAll(ends);
+        foreach (var endedLine in endedLines)
+        {
+            endedLine.EndSource.TrySetResult();
+        }
+    }
+
+    // Async, so that an exception a callback throws before it returns a task is logged as well.
+    private async Task RunCallbacksAsync(DialogueLine line, Actor speaker, Task? endTask)
+    {
+        var context = new DialogueLineContext(speaker, session.NewGameOrSaveLoading);
+        if (line.BeginCallback != null)
+        {
+            await line.BeginCallback(context);
+        }
+        if (endTask != null)
+        {
+            await endTask;
+            await line.EndCallback!(context);
+        }
+    }
+
+    // A conversation that resumes has no greeting, so the branch gives an empty one.
+    private void SetGreeting(FormId<Actor> speakerId, Actor? actor, bool resumed)
+    {
+        if (greeting.Lines.Count == 0)
         {
             return;
         }
-        if (actor != null && computeGoodbye(actor.Value) is { } goodbye)
+        if (resumed)
         {
-            voiceSilencer.SetGoodbye(speakerId, this, rank, [.. goodbye.SelectMany(response => voices.ToReplyResponses(response, actor))]);
+            greeting.Index = -1;
+            voiceSilencer.SetGreeting(speakerId, this, rank, [], null);
+        }
+        else if (ChooseLine(greeting, actor) is { } line)
+        {
+            voiceSilencer.SetGreeting(speakerId, this, rank, ToReplyResponses(line, actor!.Value), greeting.BegunActions[greeting.Index]);
+        }
+        else
+        {
+            voiceSilencer.RemoveGreeting(speakerId, this);
+        }
+    }
+
+    private void SetGoodbye(FormId<Actor> speakerId, Actor? actor)
+    {
+        if (goodbye.Lines.Count == 0)
+        {
+            return;
+        }
+        if (ChooseLine(goodbye, actor) is { } line)
+        {
+            voiceSilencer.SetGoodbye(speakerId, this, rank, ToReplyResponses(line, actor!.Value), goodbye.BegunActions[goodbye.Index]);
         }
         else
         {
@@ -279,8 +354,19 @@ internal sealed class DialogueBranch : IDialogueBranch
         }
     }
 
+    private DialogueLine? ChooseLine(LineList list, Actor? actor)
+    {
+        list.Index = actor == null ? -1 : DialogueBranchRules.ChooseLine(list.Lines, actor.Value, i => IsLineSaid(list.Name, i), list.Index, Random.Shared.Next,
+            GetSaidThisRound(list.Lines, list.SaysAllBeforeRepeating));
+        return list.Index >= 0 ? list.Lines[list.Index] : null;
+    }
+
     private (IReadOnlyList<DialogueTopic> Topics, bool Resumed) Open(Actor actor) =>
-        DialogueBranchRules.Open(startingTopics, resumePoint is { } point && point.SpeakerId == actor.FormId ? point.Topic : null, actor, topic => IsSaid(topic, actor));
+        DialogueBranchRules.Open(startingTopics, resumePoint is { } point && point.SpeakerId == actor.FormId ? point.Choices : null, actor, topic => IsSaid(topic, actor),
+            (topic, i) => IsTopicLineSaid(topic, i, actor));
+
+    private IReadOnlyList<DialogueTopic> GetShowableTopics(IEnumerable<DialogueTopic> topics, Actor actor) =>
+        DialogueBranchRules.GetShowableTopics(topics, actor, topic => IsSaid(topic, actor), (topic, i) => IsTopicLineSaid(topic, i, actor));
 
     private bool IsShown(IReadOnlyList<DialogueTopic> topics, Actor? actor) =>
         topics.Count == shownTopics.Count && topics.Zip(shownTopics).All(pair => pair.First == pair.Second.Topic && actor != null && pair.First.GetText(actor.Value) == pair.Second.PlayerTopic.Text);
@@ -299,8 +385,7 @@ internal sealed class DialogueBranch : IDialogueBranch
                 int i = topic.IsGoodbye ? goodbyeCount++ : otherCount++;
                 string text = topic.GetText(speakerActor);
                 playerTopics[i].Text = text;
-                playerTopics[i].SetReply(CreateReply(topic, speakerActor));
-                playerTopics[i].IsSaid = saidTexts.Contains(GetSaidKey(speakerActor, text));
+                SetReply(playerTopics[i], topic, speakerActor);
                 playerTopics[i].Show(speakerActor);
                 shownTopics.Add((playerTopics[i], topic));
                 choices[(playerTopics[i], text)] = topic;
@@ -336,7 +421,23 @@ internal sealed class DialogueBranch : IDialogueBranch
         }
     }
 
-    private Reply CreateReply(DialogueTopic topic, Actor speaker) => new([.. topic.GetResponses(speaker).SelectMany(response => voices.ToReplyResponses(response, speaker))], topic.IsGoodbye);
+    // A topic created with lines is dimmed while the line chosen from it has been said, as the game dims a topic info by its own said flag.
+    private void SetReply(PlayerTopic playerTopic, DialogueTopic topic, Actor speaker)
+    {
+        playerTopic.SetReply(CreateReply(topic, speaker));
+        playerTopic.IsSaid = saidTexts.Contains(topic.IsCreatedWithLines ? GetTopicLineSaidKey(playerTopic.Text, topicLineIndexes[topic]) : GetSaidKey(speaker, playerTopic.Text));
+    }
+
+    private Reply CreateReply(DialogueTopic topic, Actor speaker)
+    {
+        int lineIndex = DialogueBranchRules.ChooseLine(topic.Lines, speaker, i => IsTopicLineSaid(topic, i, speaker), topicLineIndexes.GetValueOrDefault(topic, -1), Random.Shared.Next,
+            GetSaidThisRound(topic.Lines, topic.SaysAllBeforeRepeating));
+        topicLineIndexes[topic] = lineIndex;
+        DialogueLine? line = lineIndex >= 0 ? topic.Lines[lineIndex] : null;
+        return new(line != null ? ToReplyResponses(line, speaker) : [], DialogueBranchRules.EndsConversation(topic, line));
+    }
+
+    private ReplyResponse[] ToReplyResponses(DialogueLine line, Actor speaker) => voices.ToReplyResponses(line.GetResponses(speaker), speaker);
 
     private async Task ChooseAsync(PlayerTopicSelectedEventArgs args)
     {
@@ -345,20 +446,37 @@ internal sealed class DialogueBranch : IDialogueBranch
             return;
         }
         Actor actor = speakerId?.FormOrNull ?? throw new InvalidOperationException($"The speaker of the dialogue topic \"{args.Text}\" no longer exists.");
-        goodbyeChosen = chosenTopic.IsGoodbye;
+        DialogueLine? chosenLine = null;
+        // The line is chosen again the next time the branch shows the topic.
+        // A chosen line of a topic created with lines is recorded in the saved state,
+        // which excludes a line whose IsSaidOnce is true from later choices and dims the topic while that line is chosen.
+        if (topicLineIndexes.Remove(chosenTopic, out int lineIndex) && lineIndex >= 0)
+        {
+            chosenLine = chosenTopic.Lines[lineIndex];
+            if (chosenTopic.IsCreatedWithLines)
+            {
+                saidTexts.Add(GetTopicLineSaidKey(args.Text, lineIndex));
+            }
+            GetSaidThisRound(chosenTopic.Lines, chosenTopic.SaysAllBeforeRepeating)?.Add(lineIndex);
+        }
+        goodbyeChosen = DialogueBranchRules.EndsConversation(chosenTopic, chosenLine);
         chosenTopics.Add(chosenTopic);
-        resumePoint = resumes && !chosenTopic.IsGoodbye ? (actor.FormId, chosenTopic) : null;
+        resumePoint = resumes && !goodbyeChosen ? (actor.FormId, DialogueBranchRules.GetChoices(chosenTopic, chosenLine)) : null;
         var context = new DialogueTopicContext(chosenTopic, actor, session.NewGameOrSaveLoading);
         // A topic is recorded by the text it showed, since a computed text can change between showing it and choosing it.
-        (IReadOnlyList<DialogueTopic> next, bool areChoices, Task beginTask) = DialogueBranchRules.Choose(chosenTopic, startingTopics, context, topic => IsSaid(topic, actor), _ => saidTexts.Add(GetSaidKey(actor, args.Text)));
+        (IReadOnlyList<DialogueTopic> next, bool areChoices, Task beginTask) = DialogueBranchRules.Choose(chosenTopic, chosenLine, startingTopics, context, topic => IsSaid(topic, actor),
+            (topic, i) => IsTopicLineSaid(topic, i, actor), _ => saidTexts.Add(GetSaidKey(actor, args.Text)));
         ShowTopics(next, areChoices);
         await beginTask;
-        if (chosenTopic.EndCallback != null)
+        if (chosenTopic.EndCallback != null || chosenLine?.EndCallback != null)
         {
             await args.ReplyEndTask;
-            await chosenTopic.EndCallback(context);
+            await DialogueBranchRules.RunCallbacks(chosenTopic.EndCallback, chosenLine?.EndCallback, context);
         }
     }
+
+    private HashSet<int>? GetSaidThisRound(IReadOnlyList<DialogueLine> lines, bool saysAllBeforeRepeating) =>
+        !saysAllBeforeRepeating ? null : saidThisRound.TryGetValue(lines, out HashSet<int>? said) ? said : saidThisRound[lines] = [];
 
     private void EndConversation(ConversationEndReason reason)
     {
@@ -391,7 +509,13 @@ internal sealed class DialogueBranch : IDialogueBranch
         speakerId = null;
         crosshairActorId = null;
         resumePoint = null;
-        greetedSpeakerIds.Clear();
+        begunLines.Clear();
+        startedLines.Clear();
+        endedInfoIds.Clear();
+        saidThisRound.Clear();
+        greeting.Index = -1;
+        goodbye.Index = -1;
+        topicLineIndexes.Clear();
         chosenTopics.Clear();
         shownTopics.Clear();
         showsChoices = false;
@@ -401,5 +525,29 @@ internal sealed class DialogueBranch : IDialogueBranch
 
     private bool IsSaid(DialogueTopic topic, Actor speaker) => saidTexts.Contains(GetSaidKey(speaker, topic.GetText(speaker)));
 
+    private bool IsLineSaid(string list, int index) => saidTexts.Contains(GetLineSaidKey(list, index));
+
+    private bool IsTopicLineSaid(DialogueTopic topic, int index, Actor speaker) => saidTexts.Contains(GetTopicLineSaidKey(topic.GetText(speaker), index));
+
+    // A topic's key begins with the speaker's eight hexadecimal digits, and a line's with a word whose first letter is not a hexadecimal digit, so no topic's key equals a line's.
     private static string GetSaidKey(Actor speaker, string text) => $"{speaker.FormId.Value:X8} {text}";
+
+    private static string GetLineSaidKey(string list, int index) => $"{list} line {index}";
+
+    private static string GetTopicLineSaidKey(string topicText, int index) => $"topic line {index} {topicText}";
+
+    private sealed class LineList(IReadOnlyList<DialogueLine> lines, string name, bool saysAllBeforeRepeating)
+    {
+        internal IReadOnlyList<DialogueLine> Lines => lines;
+
+        internal string Name => name;
+
+        internal bool SaysAllBeforeRepeating => saysAllBeforeRepeating;
+
+        // -1 for none. Stored so that a line chosen at random is retained until it is said.
+        internal int Index { get; set; } = -1;
+
+        // Allocated once for each line, since the greeting and goodbye are set on each frame.
+        internal Action<FormId<Actor>, FormId<TopicInfo>>[] BegunActions { get; set; } = [];
+    }
 }

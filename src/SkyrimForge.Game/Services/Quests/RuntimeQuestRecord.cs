@@ -239,7 +239,8 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
             log.Write($"The quest \"{name}\" showed no {type} banner because the game created no HUD data.");
             return;
         }
-        banner.Type = type;
+        // HUD_MESSAGE_TYPE has the SE and AE values, which GetHUDMessageType converts to those of Skyrim VR.
+        banner.Type = GlobalFunctions.GetHUDMessageType(type);
         banner.Text = text;
         banner.Quest = record;
         queue.AddMessage(HUDMenu.MenuName, UI_MESSAGE_TYPE.kUpdate, messageData);

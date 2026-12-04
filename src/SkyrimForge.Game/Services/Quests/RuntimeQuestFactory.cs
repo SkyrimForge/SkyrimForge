@@ -65,6 +65,16 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
             ExcludeFromSave();
         });
         events.OnNewGame.Subscribe(_ => ApplyAll());
+        events.OnCellAttachDetach.Subscribe(args =>
+        {
+            if (args.Attached && args.Reference is { } reference)
+            {
+                foreach (RuntimeQuest quest in quests)
+                {
+                    quest.Aliases.ApplyToAttachedReference(reference);
+                }
+            }
+        });
     }
 
     internal IEnumerable<RuntimeQuestScenes> Scenes => quests.Select(quest => quest.Scenes);

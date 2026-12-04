@@ -215,6 +215,18 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
         }
     }
 
+    // The game returns no form for a reference that is not persistent while its cell is unloaded, so the reference's aliases are applied as its cell attaches.
+    internal void ApplyToAttachedReference(ObjectReference reference)
+    {
+        foreach (QuestReferenceAlias alias in declaration.Aliases)
+        {
+            if (GetReference(alias) == reference.FormId)
+            {
+                ApplyToActor(alias, reference.FormId);
+            }
+        }
+    }
+
     public FormId<ObjectReference>? GetReference(QuestReferenceAlias alias) => store.GetReference(alias);
 
     internal void ReleaseAllAliases()

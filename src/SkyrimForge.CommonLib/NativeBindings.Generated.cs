@@ -63605,6 +63605,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_TES__RUNTIME_DATA2_BloodDecalTexture_Get(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_TES__RUNTIME_DATA2_DeadCount(nint self, ref Entry_ActorBase_ushort buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_TES__RUNTIME_DATA2_LoadedAreaBound_Get(nint self);
 
     [LibraryImport(library)]

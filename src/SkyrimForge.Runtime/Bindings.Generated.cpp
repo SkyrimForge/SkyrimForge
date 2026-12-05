@@ -144,6 +144,7 @@ template <class Container, class Slot>
 }
 
 struct SF_Entry_ActorBase_uint { const RE::TESNPC* key; unsigned int value; };
+struct SF_Entry_ActorBase_ushort { RE::TESNPC* key; unsigned short value; };
 struct SF_Entry_Actor_WadingWaterData { RE::Actor* key; RE::WadingWaterData* value; };
 struct SF_Entry_Actor_ulong { RE::Actor* key; unsigned long long value; };
 struct SF_Entry_BGSDialogueBranch_Topic { RE::BGSDialogueBranch* key; RE::TESTopic* value; };
@@ -19010,6 +19011,7 @@ SF_EXPORT void SF_TES__RUNTIME_DATA_GridBufferDistanceY_Set(RE::TES::RUNTIME_DAT
 SF_EXPORT bool SF_TES__RUNTIME_DATA_ShowLANDborders_Get(RE::TES::RUNTIME_DATA* self) { return self->showLANDborders; }
 SF_EXPORT void SF_TES__RUNTIME_DATA_ShowLANDborders_Set(RE::TES::RUNTIME_DATA* self, bool value) { self->showLANDborders = value; }
 SF_EXPORT RE::NiSourceTexture* SF_TES__RUNTIME_DATA2_BloodDecalTexture_Get(RE::TES::RUNTIME_DATA2* self) { return self->bloodDecalTexture.get(); }
+SF_EXPORT std::int32_t SF_TES__RUNTIME_DATA2_DeadCount(RE::TES::RUNTIME_DATA2* self, SF_Entry_ActorBase_ushort* buffer, std::int32_t capacity) { return SF_CopyEntries(self->deadCount, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry->first, entry->second }; }); }
 SF_EXPORT RE::LoadedAreaBound* SF_TES__RUNTIME_DATA2_LoadedAreaBound_Get(RE::TES::RUNTIME_DATA2* self) { return self->loadedAreaBound.get(); }
 SF_EXPORT RE::NavMeshInfoMap* SF_TES__RUNTIME_DATA2_NavMeshInfoMap_Get(RE::TES::RUNTIME_DATA2* self) { return self->navMeshInfoMap; }
 SF_EXPORT void SF_TES__RUNTIME_DATA2_NavMeshInfoMap_Set(RE::TES::RUNTIME_DATA2* self, RE::NavMeshInfoMap* value) { self->navMeshInfoMap = value; }

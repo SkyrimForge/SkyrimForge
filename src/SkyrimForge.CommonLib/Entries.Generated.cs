@@ -16,6 +16,15 @@ internal struct Entry_ActorBase_uint
     public uint Value;
 }
 
+// One entry of the container RE::TESNPC* keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_ActorBase_ushort
+{
+    public nint Key;
+
+    public ushort Value;
+}
+
 // One entry of the container RE::Actor* keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Actor_WadingWaterData

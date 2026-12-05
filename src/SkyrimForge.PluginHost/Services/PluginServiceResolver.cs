@@ -63,7 +63,8 @@ internal sealed class PluginServiceResolver
         serviceCollection.Add<IUnvoicedSpeech, UnvoicedSpeech>();
         serviceCollection.Add<IForceGreet, ForceGreet>();
         serviceCollection.Add<IDialogueLineReplacer, DialogueLineReplacer>();
-        serviceCollection.Add<IObjectReferenceSpeech, ObjectReferenceSpeech>();
+        serviceCollection.Add<ObjectReferenceSpeech>();
+        serviceCollection.Add<IObjectReferenceSpeech>(serviceCollection.GetRequired<ObjectReferenceSpeech>);
         serviceCollection.Add<IFollowers, Followers>();
         serviceCollection.Add<IScaleformFunctionRegistrar, ScaleformFunctionRegistrar>();
         serviceCollection.Add<IDialogueBranchFactory, DialogueBranchFactory>();

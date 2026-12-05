@@ -3,6 +3,7 @@ using SkyrimForge.Game;
 using SkyrimForge.Quests;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace SkyrimForge.Dialogue;
 
@@ -51,6 +52,27 @@ public interface IDialogueBranch
 
     /// <summary>Hides every topic of the branch, after the next reply if a conversation is open.</summary>
     void Hide();
+
+    /// <summary>Says the branch's lines between two actors outside a conversation with the player, beginning with the greeting line <paramref name="speaker"/> says.</summary>
+    /// <remarks>
+    /// After each line, the other actor says the line chosen from the first of that line's choices the menu would show for that actor.
+    /// Lines are chosen as the remarks of <see cref="DialogueLine"/> describe, and the choices after a topic's line are the line's and then the topic's.
+    /// The exchange ends after a line whose <see cref="DialogueLine.IsGoodbye"/>, or whose topic's <see cref="DialogueTopic.IsGoodbye"/>, is true,
+    /// or when no line passes for the actor whose turn it is. It also ends before a line if either actor has no 3D loaded, is dead, is in combat,
+    /// or is in a conversation with the player. While it lasts, <see cref="IDialogueBranchFactory.GetExchangeListener"/> returns each actor for the other.
+    /// Each line is said as <see cref="IObjectReferenceSpeech.SayAsync{TActor}(Actor, TActor, ObjectReference?, IEnumerable{TopicResponse})"/> says it,
+    /// with the speaker looking at the listener. As the speaker begins a line, the line counts as said, and its topic's <see cref="DialogueTopic.BeginCallback"/> runs,
+    /// then its own <see cref="DialogueLine.BeginCallback"/>. The end callbacks run once the responses and the begin callbacks have ended.
+    /// A line with no responses begins at once.
+    /// The game raises the story event ADIA for two actors near each other, naming them "Actor 1" and "Actor 2," and <see cref="IStoryEvents.OnStoryEvent"/> passes it on.
+    /// </remarks>
+    /// <returns>
+    /// A task that completes when the exchange ends. It is canceled when a save starts loading or a new game begins,
+    /// and faults with <see cref="InvalidOperationException"/> if the game does not begin a response within 2 seconds of unpaused time.
+    /// </returns>
+    /// <exception cref="ArgumentException"><paramref name="speaker"/> and <paramref name="listener"/> are the same actor.</exception>
+    /// <exception cref="InvalidOperationException"><paramref name="speaker"/> or <paramref name="listener"/> is in an exchange already.</exception>
+    Task SayExchangeAsync(Actor speaker, Actor listener);
 
     /// <summary>Forgets every topic of the branch the player has chosen, with every speaker, and every line of the branch said.</summary>
     /// <remarks>

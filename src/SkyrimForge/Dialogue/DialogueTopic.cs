@@ -108,7 +108,10 @@ public sealed class DialogueTopic
     public Func<Actor, bool>? Condition { get; init; }
 
     /// <summary>Runs on the game's thread when the player chooses the topic, as the speaker's responses start.</summary>
-    /// <remarks>The conditions of the topics the menu shows next are evaluated when it returns its task, so only state changed before its first await affects them.</remarks>
+    /// <remarks>
+    /// The conditions of the topics the menu shows next are evaluated when it returns its task, so only state changed before its first await affects them.
+    /// In an exchange, it runs as the speaker begins the topic's line, as <see cref="IDialogueBranch.SayExchangeAsync"/> describes.
+    /// </remarks>
     public Func<DialogueTopicContext, Task>? BeginCallback { get; init; }
 
     /// <summary>

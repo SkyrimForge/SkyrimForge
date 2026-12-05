@@ -5,6 +5,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
@@ -25,6 +26,9 @@ internal sealed class DialogueBranch : IDialogueBranch
     private readonly PluginVoices voices;
     private readonly VoiceSilencer voiceSilencer;
     private readonly TopicHider topicHider;
+    private readonly ActorExchanges exchanges;
+    private readonly ObjectReferenceSpeech speech;
+    private readonly ITimekeeper timekeeper;
     private readonly IGameSession session;
     private readonly GameTarget gameTarget;
     private readonly GameEvent<ConversationEndEventArgs> onConversationEnd;
@@ -71,7 +75,7 @@ internal sealed class DialogueBranch : IDialogueBranch
     private (FormId<Actor> SpeakerId, IReadOnlyList<DialogueTopic> Choices)? resumePoint;
 
     internal DialogueBranch(ISavedStateStringSet saidTexts, IReadOnlyList<DialogueTopic> startingTopics, IReadOnlyList<DialogueLine> greetingLines, IReadOnlyList<DialogueLine> goodbyeLines,
-        bool greetingSaysAllBeforeRepeating, bool goodbyeSaysAllBeforeRepeating, int priority, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events,
+        bool greetingSaysAllBeforeRepeating, bool goodbyeSaysAllBeforeRepeating, int priority, bool resumes, PlayerTopic[] otherTopics, PlayerTopic[] goodbyeTopics, PluginVoices voices, VoiceSilencer voiceSilencer, TopicHider topicHider, ActorExchanges exchanges, ObjectReferenceSpeech speech, ITimekeeper timekeeper, IGameEvents events,
         IGameSession session, GameTarget gameTarget, ILog log)
     {
         this.saidTexts = saidTexts;
@@ -87,6 +91,9 @@ internal sealed class DialogueBranch : IDialogueBranch
         this.voices = voices;
         this.voiceSilencer = voiceSilencer;
         this.topicHider = topicHider;
+        this.exchanges = exchanges;
+        this.speech = speech;
+        this.timekeeper = timekeeper;
         this.session = session;
         this.gameTarget = gameTarget;
         this.log = log;
@@ -165,6 +172,57 @@ internal sealed class DialogueBranch : IDialogueBranch
         getSpeaker = null;
         speakerFilter = null;
         SetSpeaker(null);
+    }
+
+    public Task SayExchangeAsync(Actor speaker, Actor listener)
+    {
+        exchanges.Begin(speaker, listener);
+        return Core();
+
+        async Task Core()
+        {
+            CancellationToken newGameOrSaveLoading = session.NewGameOrSaveLoading;
+            (FormId<Actor> speakerId, FormId<Actor> listenerId) = (speaker.FormId, listener.FormId);
+            try
+            {
+                IReadOnlyList<DialogueTopic>? choices = null;
+                while (CanSpeak(speakerId) && CanSpeak(listenerId))
+                {
+                    Actor current = speakerId.Form;
+                    DialogueTopic? topic = choices != null ? GetShowableTopics(choices, current).FirstOrDefault() : null;
+                    if (choices != null && topic == null)
+                    {
+                        break;
+                    }
+                    IReadOnlyList<DialogueLine> lines = topic?.Lines ?? greeting.Lines;
+                    HashSet<int>? saidInRound = GetSaidThisRound(lines, topic?.SaysAllBeforeRepeating ?? greeting.SaysAllBeforeRepeating);
+                    int index = DialogueBranchRules.ChooseLine(lines, current, i => topic != null ? IsTopicLineSaid(topic, i, current) : IsLineSaid(greeting.Name, i), -1,
+                        Random.Shared.Next, saidInRound);
+                    if (index < 0)
+                    {
+                        break;
+                    }
+                    DialogueLine line = lines[index];
+                    await SayExchangeLineAsync(topic, line, index, saidInRound, current, listenerId.Form, newGameOrSaveLoading);
+                    await timekeeper.WaitForGameThreadAsync();
+                    newGameOrSaveLoading.ThrowIfCancellationRequested();
+                    if (topic != null ? DialogueBranchRules.EndsConversation(topic, line) : line.IsGoodbye)
+                    {
+                        break;
+                    }
+                    choices = topic != null ? DialogueBranchRules.GetChoices(topic, line) : [.. line.Choices];
+                    (speakerId, listenerId) = (listenerId, speakerId);
+                }
+            }
+            finally
+            {
+                await timekeeper.WaitForGameThreadAsync();
+                if (!newGameOrSaveLoading.IsCancellationRequested)
+                {
+                    exchanges.End(speakerId, listenerId);
+                }
+            }
+        }
     }
 
     private bool IsConversing => speakerId != null && gameTarget.MenuTopicManager.IsConversationOpenWith(speakerId.Value);
@@ -474,6 +532,54 @@ internal sealed class DialogueBranch : IDialogueBranch
             await DialogueBranchRules.RunCallbacks(chosenTopic.EndCallback, chosenLine?.EndCallback, context);
         }
     }
+
+    // Marks the line said and runs its begin callbacks, and its topic's, as the speaker begins it, and runs the end callbacks once its responses and the begin callbacks end.
+    private async Task SayExchangeLineAsync(DialogueTopic? topic, DialogueLine line, int index, HashSet<int>? saidInRound, Actor speaker, Actor listener, CancellationToken newGameOrSaveLoading)
+    {
+        Task beginTask = Task.CompletedTask;
+        void Begin()
+        {
+            if (topic != null && topic.IsCreatedWithLines)
+            {
+                saidTexts.Add(GetTopicLineSaidKey(topic.GetText(speaker), index));
+            }
+            else if (topic == null && line.IsSaidOnce)
+            {
+                saidTexts.Add(GetLineSaidKey(greeting.Name, index));
+            }
+            saidInRound?.Add(index);
+            beginTask = RunExchangeCallbacksAsync(topic, topic?.BeginCallback, line.BeginCallback, speaker, newGameOrSaveLoading);
+        }
+        ReplyResponse[] replies = ToReplyResponses(line, speaker);
+        if (replies.Length == 0)
+        {
+            Begin();
+        }
+        else
+        {
+            await speech.SayAsync(speaker, listener, replies, Begin);
+        }
+        await beginTask;
+        await RunExchangeCallbacksAsync(topic, topic?.EndCallback, line.EndCallback, speaker, newGameOrSaveLoading);
+    }
+
+    // Runs the topic's callback, for a topic's line, and then the line's.
+    // Async, so that an exception a callback throws before it returns a task faults the task.
+    private static async Task RunExchangeCallbacksAsync(DialogueTopic? topic, Func<DialogueTopicContext, Task>? topicCallback, Func<DialogueLineContext, Task>? lineCallback,
+        Actor speaker, CancellationToken newGameOrSaveLoading)
+    {
+        if (topic != null)
+        {
+            await DialogueBranchRules.RunCallbacks(topicCallback, lineCallback, new DialogueTopicContext(topic, speaker, newGameOrSaveLoading));
+        }
+        else if (lineCallback != null)
+        {
+            await lineCallback(new DialogueLineContext(speaker, newGameOrSaveLoading));
+        }
+    }
+
+    private bool CanSpeak(FormId<Actor> actorId) =>
+        actorId.FormOrNull is { } actor && actor.Is3DLoaded() && !actor.IsDead() && !actor.IsInCombat() && !gameTarget.MenuTopicManager.IsConversationOpenWith(actorId);
 
     private HashSet<int>? GetSaidThisRound(IReadOnlyList<DialogueLine> lines, bool saysAllBeforeRepeating) =>
         !saysAllBeforeRepeating ? null : saidThisRound.TryGetValue(lines, out HashSet<int>? said) ? said : saidThisRound[lines] = [];

@@ -9,7 +9,8 @@ namespace SkyrimForge.Dialogue;
 /// <remarks>
 /// Topics of multiple branches shown for one speaker appear in an unspecified order. To list topics in a fixed order, pass them to one branch as its starting topics.
 /// A branch lists goodbye topics after every other topic.
-/// An exception thrown by a function given to a branch reaches the caller of IDialogueBranch.Show when that call runs the function.
+/// An exception thrown by a function given to a branch reaches the caller of IDialogueBranch.Show when that call runs the function,
+/// and faults the task of <see cref="IDialogueBranch.SayExchangeAsync"/> when an exchange runs the function.
 /// Elsewhere it is logged and ends the handler that ran it, such as the branch's update on each frame or its tracking of the crosshair.
 /// Call members on the game's thread.
 /// </remarks>
@@ -126,4 +127,8 @@ public interface IDialogueBranchFactory
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="startingTopics"/> is <c>null</c>.</exception>
     IDialogueBranch Create(string key, IEnumerable<DialogueTopic> startingTopics, IEnumerable<DialogueLine>? greeting = null, IEnumerable<DialogueLine>? goodbye = null,
         bool greetingSaysAllBeforeRepeating = false, bool goodbyeSaysAllBeforeRepeating = false, bool resumes = false, FormId<Quest>? questId = null, int priority = 0);
+
+    /// <summary>Returns the other actor of the exchange <paramref name="speaker"/> is in, or null if it is in none.</summary>
+    /// <remarks>An exchange lasts from the call to <see cref="IDialogueBranch.SayExchangeAsync"/> until it ends, whichever plugin's branch says it.</remarks>
+    Actor? GetExchangeListener(Actor speaker);
 }

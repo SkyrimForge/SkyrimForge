@@ -26,10 +26,11 @@ public sealed class DialogueLine
         FixedResponses = [.. responses];
     }
 
-    /// <summary>
-    /// Creates a line whose responses are computed each time the branch chooses the line: for a greeting, on each frame with no conversation open,
-    /// for a goodbye, on each frame, and for a topic's line, each time the branch shows the topic.
-    /// </summary>
+    /// <summary>Creates a line whose responses are computed each time the branch chooses the line.</summary>
+    /// <remarks>
+    /// A greeting's line is chosen on each frame with no conversation open, a goodbye's on each frame, a topic's each time the branch shows the topic,
+    /// and an exchange's before the speaker says it.
+    /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="responses"/> is <c>null</c>.</exception>
     public DialogueLine(Func<Actor, IEnumerable<TopicResponse>> responses)
     {
@@ -50,8 +51,8 @@ public sealed class DialogueLine
 
     /// <summary>Whether the line is said only once, by any speaker, in this save and every later one.</summary>
     /// <remarks>
-    /// A topic's line counts as said when the player chooses the topic, and a greeting's or goodbye's line when the speaker begins it.
-    /// The saved state records the line's position in its list, and for a topic's line the text the topic showed, so a line moved to another position is said again.
+    /// A topic's line counts as said when the player chooses the topic, and a greeting's, a goodbye's, or an exchange's line when the speaker begins it.
+    /// The saved state identifies the line by its position, and a topic's line also by the topic's text, so a moved line is said again.
     /// </remarks>
     public bool IsSaidOnce { get; init; }
 
@@ -63,9 +64,8 @@ public sealed class DialogueLine
 
     /// <summary>Runs on the game's thread after the speaker begins the line.</summary>
     /// <remarks>
-    /// For a topic's line, it runs when the player chooses the topic, after the topic's <see cref="DialogueTopic.BeginCallback"/> has returned its task,
-    /// and the conditions of the topics the menu shows next are evaluated when it returns its task.
-    /// A conversation that resumes has no greeting, and does not run it.
+    /// For a topic's line in a conversation, it runs when the player chooses the topic, after the topic's <see cref="DialogueTopic.BeginCallback"/> returns its task.
+    /// The conditions of the topics the menu shows next are evaluated when it returns its task. A resumed conversation has no greeting, so it does not run.
     /// </remarks>
     public Func<DialogueLineContext, Task>? BeginCallback { get; init; }
 

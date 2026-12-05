@@ -6,7 +6,8 @@ using System.Linq;
 
 namespace SkyrimForge.Game;
 
-internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, VoiceSilencer voiceSilencer, TopicHider topicHider, IGameEvents events, IGameSession session, GameTarget gameTarget, IPerPluginSavedState savedState, ILog log, PluginVoices voices) : IDialogueBranchFactory
+internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, VoiceSilencer voiceSilencer, TopicHider topicHider, ActorExchanges exchanges, ObjectReferenceSpeech speech,
+    ITimekeeper timekeeper, IGameEvents events, IGameSession session, GameTarget gameTarget, IPerPluginSavedState savedState, ILog log, PluginVoices voices) : IDialogueBranchFactory
 {
     private const string keyPrefix = "SkyrimForge.DialogueBranch.";
 
@@ -67,6 +68,8 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
         PlayerTopic[] otherTopics = [.. Enumerable.Range(0, otherCount).Select(i => topicFactory.Create((byte)(topPriority - i), questId))];
         PlayerTopic[] goodbyeTopics = [.. Enumerable.Range(0, goodbyeCount).Select(i => topicFactory.Create((byte)(topGoodbyePriority - i), questId))];
         var saidStringSet = savedState.GetStringSet($"{keyPrefix}{key}.said");
-        return new DialogueBranch(saidStringSet, topics, greetingLines, goodbyeLines, greetingSaysAllBeforeRepeating, goodbyeSaysAllBeforeRepeating, priority, resumes, otherTopics, goodbyeTopics, voices, voiceSilencer, topicHider, events, session, gameTarget, log);
+        return new DialogueBranch(saidStringSet, topics, greetingLines, goodbyeLines, greetingSaysAllBeforeRepeating, goodbyeSaysAllBeforeRepeating, priority, resumes, otherTopics, goodbyeTopics, voices, voiceSilencer, topicHider, exchanges, speech, timekeeper, events, session, gameTarget, log);
     }
+
+    public Actor? GetExchangeListener(Actor speaker) => exchanges.GetListener(speaker);
 }

@@ -65,10 +65,14 @@ internal sealed class ObjectReferenceSpeech : IObjectReferenceSpeech
         ArgumentNullException.ThrowIfNull(responses);
         Actor voice = voiceActor.GetFormId<Actor>().Form;
         ReplyResponse[] replies = voices.ToReplyResponses(responses, voice);
-        return SayRepliesAsync(reference.FormId, voice, lookAt, replies);
+        return SayRepliesAsync(reference.FormId, voice, lookAt, replies, null);
     }
 
-    private async Task SayRepliesAsync(FormId<ObjectReference> referenceId, Actor voiceActor, ObjectReference? lookAt, ReplyResponse[] replies)
+    // begun runs on the game's thread as the first reply begins.
+    internal Task SayAsync(Actor speaker, ObjectReference lookAt, ReplyResponse[] replies, Action begun) =>
+        SayRepliesAsync(((ObjectReference)speaker).FormId, speaker, lookAt, replies, begun);
+
+    private async Task SayRepliesAsync(FormId<ObjectReference> referenceId, Actor voiceActor, ObjectReference? lookAt, ReplyResponse[] replies, Action? begun)
     {
         CancellationToken newGameOrSaveLoadingToken = session.NewGameOrSaveLoading;
         TopicInfo info = freeInfos.TryPop(out TopicInfo freeInfo) ? freeInfo : CreateInfo();
@@ -110,6 +114,10 @@ internal sealed class ObjectReferenceSpeech : IObjectReferenceSpeech
                 if (!await timekeeper.WaitUntilAsync(() => HasBegun(i), beginLimit, cancellationToken: newGameOrSaveLoadingToken))
                 {
                     throw new InvalidOperationException($"The game did not begin the line of {referenceId} within {beginLimit.TotalSeconds} seconds.");
+                }
+                if (i == 0)
+                {
+                    begun?.Invoke();
                 }
                 await timekeeper.WaitUntilAsync(HasEnded, Timeout.InfiniteTimeSpan, cancellationToken: newGameOrSaveLoadingToken);
             }

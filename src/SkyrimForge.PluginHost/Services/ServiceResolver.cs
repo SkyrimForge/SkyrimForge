@@ -38,6 +38,7 @@ internal sealed class ServiceResolver
         ServiceCollection.Add<UnvoicedLipSync>();
         ServiceCollection.Add<VoiceSilencer>();
         ServiceCollection.Add<TopicHider>();
+        ServiceCollection.Add<ActorExchanges>();
         ServiceCollection.Add<DefaultTopicQuest>();
         ServiceCollection.Add<RuntimeQuestConsoleCommands>();
         ServiceCollection.Add<ICourier, Courier>();

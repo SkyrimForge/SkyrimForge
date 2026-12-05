@@ -23526,8 +23526,6 @@ SF_EXPORT RE::hkbCharacterStringData* SF_hkbCharacterData_StringData_Get(RE::hkb
 SF_EXPORT RE::hkbAnimationBindingSet* SF_hkbCharacterSetup_AnimationBindingSet_Get(RE::hkbCharacterSetup* self) { return self->animationBindingSet.get(); }
 SF_EXPORT const RE::hkaSkeleton* SF_hkbCharacterSetup_AnimationSkeleton_Get(RE::hkbCharacterSetup* self) { return self->animationSkeleton.get(); }
 SF_EXPORT RE::hkbSymbolIdMap* SF_hkbCharacterSetup_CharacterPropertyIdMap_Get(RE::hkbCharacterSetup* self) { return self->characterPropertyIdMap.get(); }
-SF_EXPORT RE::hkCriticalSection* SF_hkbCharacterSetup_CriticalSection_Get(RE::hkbCharacterSetup* self) { return self->criticalSection; }
-SF_EXPORT void SF_hkbCharacterSetup_CriticalSection_Set(RE::hkbCharacterSetup* self, RE::hkCriticalSection* value) { self->criticalSection = value; }
 SF_EXPORT RE::hkbCharacterData* SF_hkbCharacterSetup_Data_Get(RE::hkbCharacterSetup* self) { return self->data.get(); }
 SF_EXPORT std::int32_t SF_hkbCharacterStringData_AnimationBundleFilenameData(RE::hkbCharacterStringData* self, const RE::hkbAssetBundleStringData** buffer, std::int32_t capacity) { return SF_CopyEntries(self->animationBundleFilenameData, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT std::int32_t SF_hkbCharacterStringData_AnimationNames(RE::hkbCharacterStringData* self, const RE::hkStringPtr** buffer, std::int32_t capacity) { return SF_CopyEntries(self->animationNames, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }

@@ -69726,12 +69726,6 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkbCharacterSetup_CharacterPropertyIdMap_Get(nint self);
 
     [LibraryImport(library)]
-    internal static partial nint SF_hkbCharacterSetup_CriticalSection_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial void SF_hkbCharacterSetup_CriticalSection_Set(nint self, nint value);
-
-    [LibraryImport(library)]
     internal static partial nint SF_hkbCharacterSetup_Data_Get(nint self);
 
     [LibraryImport(library)]

@@ -690,7 +690,7 @@ internal sealed unsafe partial class GameEvents
     private static void OnOpenCloseHook(nint @ref, nint activeRef, int opened) => instance!.onOpenClose.Raise(new OpenCloseEventArgs(ObjectReference.OrNull(@ref), ObjectReference.OrNull(activeRef), opened != 0));
 
     [UnmanagedCallersOnly]
-    private static void OnPackageHook() => instance!.onPackage.Raise(new PackageEventArgs());
+    private static void OnPackageHook(nint actor, uint package, uint type) => instance!.onPackage.Raise(new PackageEventArgs(Actor.OrNull(actor), package != 0 ? new FormId<Form>(package) : null, (TESPackageEvent.PackageEventType)type));
 
     [UnmanagedCallersOnly]
     private static void OnPapyrusLogHook(nint errorMsg, SkyrimForge.Game.BSScript.ErrorLogger.Severity severity) => instance!.onPapyrusLog.Raise(new PapyrusLogEventArgs(Marshal.PtrToStringUTF8(errorMsg), severity));
@@ -771,7 +771,7 @@ internal sealed unsafe partial class GameEvents
     private static void OnTrackedStatsHook(nint stat, int value) => instance!.onTrackedStats.Raise(new TrackedStatsEventArgs(BindingUtility.CopyNonNullString(stat), value));
 
     [UnmanagedCallersOnly]
-    private static void OnTrapHitHook() => instance!.onTrapHit.Raise(new TrapHitEventArgs());
+    private static void OnTrapHitHook(nint trap, nint target, uint type) => instance!.onTrapHit.Raise(new TrapHitEventArgs(ObjectReference.OrNull(trap), ObjectReference.OrNull(target), (TESTrapHitEvent.TrapHitEventType)type));
 
     [UnmanagedCallersOnly]
     private static void OnTriggerHook(nint trigger, nint actionRef) => instance!.onTrigger.Raise(new TriggerEventArgs(ObjectReference.OrNull(trigger), ObjectReference.OrNull(actionRef)));

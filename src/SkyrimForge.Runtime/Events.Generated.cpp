@@ -934,7 +934,7 @@ namespace
         static TESOpenCloseEventSink* GetSingleton() { static TESOpenCloseEventSink singleton; return &singleton; }
     };
 
-    using PackageHandler = void (*)();
+    using PackageHandler = void (*)(void* actor, unsigned int package, unsigned int type);
     PackageHandler g_PackageHandler = nullptr;
 
     class TESPackageEventSink : public RE::BSTEventSink<RE::TESPackageEvent>
@@ -944,7 +944,7 @@ namespace
         {
             if (g_PackageHandler != nullptr && a_event != nullptr)
             {
-                g_PackageHandler();
+                g_PackageHandler(skyrim_cast<RE::Actor*>(a_event->actor.get()), a_event->package, a_event->type.underlying());
             }
             return RE::BSEventNotifyControl::kContinue;
         }
@@ -1420,7 +1420,7 @@ namespace
         static TESTrackedStatsEventSink* GetSingleton() { static TESTrackedStatsEventSink singleton; return &singleton; }
     };
 
-    using TrapHitHandler = void (*)();
+    using TrapHitHandler = void (*)(void* trap, void* target, unsigned int type);
     TrapHitHandler g_TrapHitHandler = nullptr;
 
     class TESTrapHitEventSink : public RE::BSTEventSink<RE::TESTrapHitEvent>
@@ -1430,7 +1430,7 @@ namespace
         {
             if (g_TrapHitHandler != nullptr && a_event != nullptr)
             {
-                g_TrapHitHandler();
+                g_TrapHitHandler(a_event->trap.get(), a_event->target.get(), a_event->type.underlying());
             }
             return RE::BSEventNotifyControl::kContinue;
         }

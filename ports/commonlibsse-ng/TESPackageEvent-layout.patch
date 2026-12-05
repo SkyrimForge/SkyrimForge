@@ -1,0 +1,40 @@
+diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
+--- a/include/RE/Skyrim.h
++++ b/include/RE/Skyrim.h
+@@ -1958,6 +1958,7 @@
+ #include "RE/T/TESOpenCloseEvent.h"
+ #include "RE/T/TESPackage.h"
+ #include "RE/T/TESPackageData.h"
++#include "RE/T/TESPackageEvent.h"
+ #include "RE/T/TESPerkEntryRunEvent.h"
+ #include "RE/T/TESPlayerBowShotEvent.h"
+ #include "RE/T/TESProcessor.h"
+diff --git a/include/RE/T/TESPackageEvent.h b/include/RE/T/TESPackageEvent.h
+new file mode 100644
+--- /dev/null
++++ b/include/RE/T/TESPackageEvent.h
+@@ -0,0 +1,24 @@
++#pragma once
++
++#include "RE/N/NiSmartPointer.h"
++
++namespace RE
++{
++	class TESObjectREFR;
++
++	struct TESPackageEvent
++	{
++	public:
++		enum class PackageEventType
++		{
++			kStart = 0,
++			kEnd = 1,
++			kChange = 2
++		};
++
++		// members
++		NiPointer<TESObjectREFR>                      actor;    // 00
++		FormID                                        package;  // 08
++		REX::EnumSet<PackageEventType, std::uint32_t> type;     // 0C
++	};
++}

@@ -161,7 +161,7 @@ internal static partial class NativeGlobals
     internal static unsafe partial void SF_Events_RegisterOpenClose(delegate* unmanaged<nint, nint, int, void> handler);
 
     [LibraryImport(library)]
-    internal static unsafe partial void SF_Events_RegisterPackage(delegate* unmanaged<void> handler);
+    internal static unsafe partial void SF_Events_RegisterPackage(delegate* unmanaged<nint, uint, uint, void> handler);
 
     [LibraryImport(library)]
     internal static unsafe partial void SF_Events_RegisterPapyrusLog(delegate* unmanaged<nint, SkyrimForge.Game.BSScript.ErrorLogger.Severity, void> handler);
@@ -242,7 +242,7 @@ internal static partial class NativeGlobals
     internal static unsafe partial void SF_Events_RegisterTrackedStats(delegate* unmanaged<nint, int, void> handler);
 
     [LibraryImport(library)]
-    internal static unsafe partial void SF_Events_RegisterTrapHit(delegate* unmanaged<void> handler);
+    internal static unsafe partial void SF_Events_RegisterTrapHit(delegate* unmanaged<nint, nint, uint, void> handler);
 
     [LibraryImport(library)]
     internal static unsafe partial void SF_Events_RegisterTrigger(delegate* unmanaged<nint, nint, void> handler);

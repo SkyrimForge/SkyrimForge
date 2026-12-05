@@ -62,7 +62,7 @@ internal static class GameEventSubscriptions
         events.OnObjectREFRTranslation.Subscribe(a => report("ObjectREFRTranslation", ""));
         events.OnObjectiveState.Subscribe(a => report("ObjectiveState", $"oldState={Describe(a.OldState)}, newState={Describe(a.NewState)}"));
         events.OnOpenClose.Subscribe(a => report("OpenClose", $"reference={Describe(a.Reference)}, activeReference={Describe(a.ActiveReference)}, opened={Describe(a.Opened)}"));
-        events.OnPackage.Subscribe(a => report("Package", ""));
+        events.OnPackage.Subscribe(a => report("Package", $"actor={Describe(a.Actor)}, package={Describe(a.Package)}, type={Describe(a.Type)}"));
         events.OnPapyrusLog.Subscribe(a => report("PapyrusLog", $"errorMessage={Describe(a.ErrorMessage)}, severity={Describe(a.Severity)}"));
         events.OnPapyrusStats.Subscribe(a => report("PapyrusStats", $"runningStacksCount={Describe(a.RunningStacksCount)}, suspendedStacksCount={Describe(a.SuspendedStacksCount)}, functionMessageCount={Describe(a.FunctionMessageCount)}, detachedObjectCount={Describe(a.DetachedObjectCount)}"));
         events.OnPerkEntryRun.Subscribe(a => report("PerkEntryRun", $"targetReference={Describe(a.TargetReference)}, perkOwnerReference={Describe(a.PerkOwnerReference)}, perkFormID={Describe(a.PerkFormID)}, perkEntryID={Describe(a.PerkEntryID)}"));
@@ -89,7 +89,7 @@ internal static class GameEventSubscriptions
         events.OnSwitchRaceComplete.Subscribe(a => report("SwitchRaceComplete", $"subject={Describe(a.Subject)}"));
         events.OnTopicInfo.Subscribe(a => report("TopicInfo", $"speakerReference={Describe(a.SpeakerReference)}, topicInfoFormID={Describe(a.TopicInfoFormID)}, type={Describe(a.Type)}, stage={Describe(a.Stage)}"));
         events.OnTrackedStats.Subscribe(a => report("TrackedStats", $"stat={Describe(a.Stat)}, value={Describe(a.Value)}"));
-        events.OnTrapHit.Subscribe(a => report("TrapHit", ""));
+        events.OnTrapHit.Subscribe(a => report("TrapHit", $"trap={Describe(a.Trap)}, target={Describe(a.Target)}, type={Describe(a.Type)}"));
         events.OnTrigger.Subscribe(a => report("Trigger", $"trigger={Describe(a.Trigger)}, actionReference={Describe(a.ActionReference)}"));
         events.OnTriggerEnter.Subscribe(a => report("TriggerEnter", $"trigger={Describe(a.Trigger)}, actionReference={Describe(a.ActionReference)}"));
         events.OnTriggerLeave.Subscribe(a => report("TriggerLeave", $"trigger={Describe(a.Trigger)}, actionReference={Describe(a.ActionReference)}"));

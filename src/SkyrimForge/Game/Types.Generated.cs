@@ -58779,6 +58779,18 @@ public readonly partial record struct TESPackageData : ITESPackageData
     internal static TESPackageData? OrNull(nint address) => address != 0 ? new TESPackageData(address) : null;
 }
 
+public static class TESPackageEvent
+{
+    /// <summary>Mirrors RE::TESPackageEvent::PackageEventType.</summary>
+    public enum PackageEventType : int
+    {
+        kStart = 0,
+        kEnd = 1,
+        kChange = 2
+    }
+
+}
+
 /// <summary>A view over RE::TESProduceForm. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
 public readonly partial record struct TESProduceForm : IBaseFormComponent
 {
@@ -59504,6 +59516,18 @@ public static class TESTopicInfoEvent
     {
         kTopicBegin = 0,
         kTopicEnd = 1
+    }
+
+}
+
+public static class TESTrapHitEvent
+{
+    /// <summary>Mirrors RE::TESTrapHitEvent::TrapHitEventType.</summary>
+    public enum TrapHitEventType : int
+    {
+        kStart = 0,
+        kStop = 1,
+        kHit = 2
     }
 
 }

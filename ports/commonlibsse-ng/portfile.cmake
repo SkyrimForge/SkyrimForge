@@ -19,7 +19,7 @@ vcpkg_from_github(
                 PlayerCharacter-standingStonePerks-type.patch BSScriptObjectBindPolicy-attachedScripts-type.patch BGSConstructFormsInAllFilesMap-files-type.patch
                 Relocation-zero-ids.patch Setting-SetString-allocator.patch BSTempEffectSimpleDecal-VR-layout.patch TypeInfo-GetTypeInfo-type-code.patch
                 ImageSpaceManager-unk218-type.patch TESQuest-state-flags.patch DialogueItem-destructor.patch QUEST_STAGE_DATA-kDone.patch
-                TESQuest-executedStages-type.patch
+                TESQuest-executedStages-type.patch TESPackageEvent-layout.patch TESTrapHitEvent-layout.patch
 )
 
 # The entries IDDB-VR-supplement.patch includes, in their own file so an entry is added without regenerating the patch.

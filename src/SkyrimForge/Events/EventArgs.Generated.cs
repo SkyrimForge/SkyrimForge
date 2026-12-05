@@ -158,8 +158,14 @@ public readonly record struct ObjectiveStateEventArgs(BGSQuestObjective? Objecti
 /// <summary>Arguments for <see cref="IGameEvents.OnOpenClose"/>, the game's TESOpenCloseEvent.</summary>
 public readonly record struct OpenCloseEventArgs(ObjectReference? Reference, ObjectReference? ActiveReference, bool Opened);
 
-/// <summary>Arguments for <see cref="IGameEvents.OnPackage"/>, the game's TESPackageEvent, for which CommonLib declares no public fields.</summary>
-public readonly record struct PackageEventArgs;
+/// <summary>Arguments for <see cref="IGameEvents.OnPackage"/>, the game's TESPackageEvent.</summary>
+/// <remarks>
+/// When an actor's package changes, the game raises this event with <see cref="TESPackageEvent.PackageEventType.kChange"/> and the package the actor stopped running,
+/// and then raises it again with <see cref="TESPackageEvent.PackageEventType.kStart"/> and the package the actor runs next.
+/// A change raises no <see cref="TESPackageEvent.PackageEventType.kEnd"/>. When an actor completes a package, such as by reaching a travel package's destination,
+/// the game raises the event with <see cref="TESPackageEvent.PackageEventType.kEnd"/> and that package.
+/// </remarks>
+public readonly record struct PackageEventArgs(Actor? Actor, FormId<Form>? Package, TESPackageEvent.PackageEventType Type);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnPapyrusLog"/>, the game's LogEvent.</summary>
 public readonly record struct PapyrusLogEventArgs(string? ErrorMessage, SkyrimForge.Game.BSScript.ErrorLogger.Severity Severity);
@@ -239,8 +245,8 @@ public readonly record struct TopicInfoEventArgs(SkyrimForge.Game.REFREventCallb
 /// <summary>Arguments for <see cref="IGameEvents.OnTrackedStats"/>, the game's TESTrackedStatsEvent.</summary>
 public readonly record struct TrackedStatsEventArgs(string Stat, int Value);
 
-/// <summary>Arguments for <see cref="IGameEvents.OnTrapHit"/>, the game's TESTrapHitEvent, for which CommonLib declares no public fields.</summary>
-public readonly record struct TrapHitEventArgs;
+/// <summary>Arguments for <see cref="IGameEvents.OnTrapHit"/>, the game's TESTrapHitEvent.</summary>
+public readonly record struct TrapHitEventArgs(ObjectReference? Trap, ObjectReference? Target, TESTrapHitEvent.TrapHitEventType Type);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnTrigger"/>, the game's TESTriggerEvent.</summary>
 public readonly record struct TriggerEventArgs(ObjectReference? Trigger, ObjectReference? ActionReference);

@@ -181,6 +181,7 @@ public partial interface IGameEvents
     IGameEvent<OpenCloseEventArgs> OnOpenClose { get; }
 
     /// <summary>Raised on the game's TESPackageEvent.</summary>
+    /// <remarks>Corresponds to Papyrus's OnPackageStart, OnPackageChange, and OnPackageEnd.</remarks>
     IGameEvent<PackageEventArgs> OnPackage { get; }
 
     /// <summary>Raised on the game's LogEvent.</summary>
@@ -271,6 +272,7 @@ public partial interface IGameEvents
     IGameEvent<TrackedStatsEventArgs> OnTrackedStats { get; }
 
     /// <summary>Raised on the game's TESTrapHitEvent.</summary>
+    /// <remarks>Corresponds to Papyrus's OnTrapHitStart, OnTrapHit, and OnTrapHitStop.</remarks>
     IGameEvent<TrapHitEventArgs> OnTrapHit { get; }
 
     /// <summary>Raised on the game's TESTriggerEvent.</summary>

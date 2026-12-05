@@ -1,0 +1,40 @@
+diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
+--- a/include/RE/Skyrim.h
++++ b/include/RE/Skyrim.h
+@@ -1996,6 +1996,7 @@
+ #include "RE/T/TESTopicInfo.h"
+ #include "RE/T/TESTopicInfoEvent.h"
+ #include "RE/T/TESTrackedStatsEvent.h"
++#include "RE/T/TESTrapHitEvent.h"
+ #include "RE/T/TESTriggerEnterEvent.h"
+ #include "RE/T/TESTriggerEvent.h"
+ #include "RE/T/TESTriggerLeaveEvent.h"
+diff --git a/include/RE/T/TESTrapHitEvent.h b/include/RE/T/TESTrapHitEvent.h
+new file mode 100644
+--- /dev/null
++++ b/include/RE/T/TESTrapHitEvent.h
+@@ -0,0 +1,24 @@
++#pragma once
++
++#include "RE/N/NiSmartPointer.h"
++
++namespace RE
++{
++	class TESObjectREFR;
++
++	struct TESTrapHitEvent
++	{
++	public:
++		enum class TrapHitEventType
++		{
++			kStart = 0,
++			kStop = 1,
++			kHit = 2
++		};
++
++		// members
++		NiPointer<TESObjectREFR>                      trap;    // 00
++		NiPointer<TESObjectREFR>                      target;  // 08
++		REX::EnumSet<TrapHitEventType, std::uint32_t> type;    // 10
++	};
++}

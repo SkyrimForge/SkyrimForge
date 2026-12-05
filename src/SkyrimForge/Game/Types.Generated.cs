@@ -8692,6 +8692,57 @@ public readonly partial record struct BSCullingProcess : IBSCullingProcess
         internal static CullingContext FromAddress(nint address) => new CullingContext(address);
 
         internal static CullingContext? OrNull(nint address) => address != 0 ? new CullingContext(address) : null;
+
+        /// <summary>
+        /// A view over RE::BSCullingProcess::CullingContext::RUNTIME_DATA. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial record struct RUNTIME_DATA : IAddressable
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private RUNTIME_DATA(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public RUNTIME_DATA() => address = 0;
+
+            internal static RUNTIME_DATA FromAddress(nint address) => new RUNTIME_DATA(address);
+
+            internal static RUNTIME_DATA? OrNull(nint address) => address != 0 ? new RUNTIME_DATA(address) : null;
+        }
+
+        /// <summary>
+        /// A view over RE::BSCullingProcess::CullingContext::RUNTIME_DATA2. It stores only the address, so it is valid until the game frees the object. Its members are extensions.
+        /// </summary>
+        public readonly partial record struct RUNTIME_DATA2 : IAddressable
+        {
+            private readonly nint address;
+
+            internal nint Address => Addresses.Check(address);
+
+            nint IAddressable.Address => Address;
+
+            /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+            public bool Exists => Addresses.CouldBeAddress(address);
+
+            private RUNTIME_DATA2(nint address) => this.address = address;
+
+            /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+            [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+            public RUNTIME_DATA2() => address = 0;
+
+            internal static RUNTIME_DATA2 FromAddress(nint address) => new RUNTIME_DATA2(address);
+
+            internal static RUNTIME_DATA2? OrNull(nint address) => address != 0 ? new RUNTIME_DATA2(address) : null;
+        }
+
     }
 
 }

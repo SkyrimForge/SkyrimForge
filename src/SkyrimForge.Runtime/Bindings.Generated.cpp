@@ -3426,29 +3426,31 @@ SF_EXPORT bool SF_BSCullingProcess_TestBaseVisibility2(RE::BSCullingProcess* sel
 SF_EXPORT bool SF_BSCullingProcess_TestBaseVisibility3(RE::BSCullingProcess* self, const RE::NiBound& a0) { return self->TestBaseVisibility3(a0); }
 SF_EXPORT RE::NiAccumulator* SF_BSCullingProcess__CullingContext_Accumulator_Get(RE::BSCullingProcess::CullingContext* self) { return self->accumulator.get(); }
 SF_EXPORT RE::NiCamera* SF_BSCullingProcess__CullingContext_Camera_Get(RE::BSCullingProcess::CullingContext* self) { return self->camera.get(); }
-SF_EXPORT bool SF_BSCullingProcess__CullingContext_CameraRelatedUpdates_Get(RE::BSCullingProcess::CullingContext* self) { return self->cameraRelatedUpdates; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_CameraRelatedUpdates_Set(RE::BSCullingProcess::CullingContext* self, bool value) { self->cameraRelatedUpdates = value; }
-SF_EXPORT RE::BSCompoundFrustum* SF_BSCullingProcess__CullingContext_CompoundFrustum_Get(RE::BSCullingProcess::CullingContext* self) { return self->compoundFrustum; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_CompoundFrustum_Set(RE::BSCullingProcess::CullingContext* self, RE::BSCompoundFrustum* value) { self->compoundFrustum = value; }
-SF_EXPORT RE::NiCullingProcess* SF_BSCullingProcess__CullingContext_CullingProcess_Get(RE::BSCullingProcess::CullingContext* self) { return self->cullingProcess; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_CullingProcess_Set(RE::BSCullingProcess::CullingContext* self, RE::NiCullingProcess* value) { self->cullingProcess = value; }
-SF_EXPORT const RE::NiFrustumPlanes* SF_BSCullingProcess__CullingContext_CustomCullPlanes_Get(RE::BSCullingProcess::CullingContext* self) { return self->customCullPlanes; }
 SF_EXPORT void SF_BSCullingProcess__CullingContext_Delete(RE::BSCullingProcess::CullingContext* self) { SF_DeleteOnGameHeap(self); }
-SF_EXPORT bool SF_BSCullingProcess__CullingContext_DoCustomCullPlanes_Get(RE::BSCullingProcess::CullingContext* self) { return self->doCustomCullPlanes; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_DoCustomCullPlanes_Set(RE::BSCullingProcess::CullingContext* self, bool value) { self->doCustomCullPlanes = value; }
-SF_EXPORT const RE::NiFrustum* SF_BSCullingProcess__CullingContext_Frustum_Get(RE::BSCullingProcess::CullingContext* self) { return self->frustum; }
-SF_EXPORT bool SF_BSCullingProcess__CullingContext_IgnorePreprocess_Get(RE::BSCullingProcess::CullingContext* self) { return self->ignorePreprocess; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_IgnorePreprocess_Set(RE::BSCullingProcess::CullingContext* self, bool value) { self->ignorePreprocess = value; }
 SF_EXPORT RE::BSCullingProcess::CullingContext* SF_BSCullingProcess__CullingContext_New() { return SF_NewOnGameHeap<RE::BSCullingProcess::CullingContext>(); }
-SF_EXPORT RE::BSPortalGraphEntry* SF_BSCullingProcess__CullingContext_PortalGraphEntry_Get(RE::BSCullingProcess::CullingContext* self) { return self->portalGraphEntry; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_PortalGraphEntry_Set(RE::BSCullingProcess::CullingContext* self, RE::BSPortalGraphEntry* value) { self->portalGraphEntry = value; }
-SF_EXPORT RE::NiAVObject* SF_BSCullingProcess__CullingContext_Scene_Get(RE::BSCullingProcess::CullingContext* self) { return self->scene.get(); }
-SF_EXPORT bool SF_BSCullingProcess__CullingContext_UpdateAccumulateFlag_Get(RE::BSCullingProcess::CullingContext* self) { return self->updateAccumulateFlag; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_UpdateAccumulateFlag_Set(RE::BSCullingProcess::CullingContext* self, bool value) { self->updateAccumulateFlag = value; }
-SF_EXPORT bool SF_BSCullingProcess__CullingContext_UseParabolicCulling_Get(RE::BSCullingProcess::CullingContext* self) { return self->useParabolicCulling; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_UseParabolicCulling_Set(RE::BSCullingProcess::CullingContext* self, bool value) { self->useParabolicCulling = value; }
-SF_EXPORT RE::NiVisibleArray* SF_BSCullingProcess__CullingContext_VisibleSet_Get(RE::BSCullingProcess::CullingContext* self) { return self->visibleSet; }
-SF_EXPORT void SF_BSCullingProcess__CullingContext_VisibleSet_Set(RE::BSCullingProcess::CullingContext* self, RE::NiVisibleArray* value) { self->visibleSet = value; }
+SF_EXPORT RE::BSCullingProcess::CullingContext::RUNTIME_DATA& SF_BSCullingProcess__CullingContext_GetRuntimeData(RE::BSCullingProcess::CullingContext* self) { return self->GetRuntimeData(); }
+SF_EXPORT RE::BSCullingProcess::CullingContext::RUNTIME_DATA2& SF_BSCullingProcess__CullingContext_GetRuntimeData2(RE::BSCullingProcess::CullingContext* self) { return self->GetRuntimeData2(); }
+SF_EXPORT RE::BSCompoundFrustum* SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CompoundFrustum_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self) { return self->compoundFrustum; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CompoundFrustum_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self, RE::BSCompoundFrustum* value) { self->compoundFrustum = value; }
+SF_EXPORT RE::NiCullingProcess* SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CullingProcess_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self) { return self->cullingProcess; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CullingProcess_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self, RE::NiCullingProcess* value) { self->cullingProcess = value; }
+SF_EXPORT const RE::NiFrustumPlanes* SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CustomCullPlanes_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self) { return self->customCullPlanes; }
+SF_EXPORT const RE::NiFrustum* SF_BSCullingProcess__CullingContext__RUNTIME_DATA_Frustum_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self) { return self->frustum; }
+SF_EXPORT RE::BSPortalGraphEntry* SF_BSCullingProcess__CullingContext__RUNTIME_DATA_PortalGraphEntry_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self) { return self->portalGraphEntry; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA_PortalGraphEntry_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self, RE::BSPortalGraphEntry* value) { self->portalGraphEntry = value; }
+SF_EXPORT RE::NiAVObject* SF_BSCullingProcess__CullingContext__RUNTIME_DATA_Scene_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self) { return self->scene.get(); }
+SF_EXPORT RE::NiVisibleArray* SF_BSCullingProcess__CullingContext__RUNTIME_DATA_VisibleSet_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self) { return self->visibleSet; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA_VisibleSet_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA* self, RE::NiVisibleArray* value) { self->visibleSet = value; }
+SF_EXPORT bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_CameraRelatedUpdates_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self) { return self->cameraRelatedUpdates; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_CameraRelatedUpdates_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self, bool value) { self->cameraRelatedUpdates = value; }
+SF_EXPORT bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_DoCustomCullPlanes_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self) { return self->doCustomCullPlanes; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_DoCustomCullPlanes_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self, bool value) { self->doCustomCullPlanes = value; }
+SF_EXPORT bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_IgnorePreprocess_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self) { return self->ignorePreprocess; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_IgnorePreprocess_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self, bool value) { self->ignorePreprocess = value; }
+SF_EXPORT bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_UpdateAccumulateFlag_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self) { return self->updateAccumulateFlag; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_UpdateAccumulateFlag_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self, bool value) { self->updateAccumulateFlag = value; }
+SF_EXPORT bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_UseParabolicCulling_Get(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self) { return self->useParabolicCulling; }
+SF_EXPORT void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_UseParabolicCulling_Set(RE::BSCullingProcess::CullingContext::RUNTIME_DATA2* self, bool value) { self->useParabolicCulling = value; }
 SF_EXPORT unsigned int SF_BSCurrent__ActionArray_BufferSize_Get(RE::BSCurrent::ActionArray* self) { return self->bufferSize; }
 SF_EXPORT void SF_BSCurrent__ActionArray_BufferSize_Set(RE::BSCurrent::ActionArray* self, unsigned int value) { self->bufferSize = value; }
 SF_EXPORT unsigned int SF_BSCurrent__ActionArray_Count_Get(RE::BSCurrent::ActionArray* self) { return self->count; }

@@ -1,0 +1,106 @@
+diff --git a/include/RE/B/BSCullingProcess.h b/include/RE/B/BSCullingProcess.h
+index 5a07ece..4d86600 100644
+--- a/include/RE/B/BSCullingProcess.h
++++ b/include/RE/B/BSCullingProcess.h
+@@ -12,6 +12,7 @@
+ #include "RE/N/NiRefObject.h"
+ #include "RE/N/NiSmartPointer.h"
+ #include "RE/N/NiVisibleArray.h"
++#include "REL/RuntimeDataAccessors.h"
+ 
+ namespace RE
+ {
+@@ -80,29 +81,65 @@ namespace RE
+ 		{
+ 			CullingContext();
+ 
+-			NiPointer<NiAccumulator>   accumulator;           // 00
+-			NiPointer<NiRefObject>     unk08;                 // 08
+-			NiPointer<NiCamera>        camera;                // 10
+-			BSCompoundFrustum*         compoundFrustum;       // 18
+-			const NiFrustum*           frustum;               // 20
+-			BSPortalGraphEntry*        portalGraphEntry;      // 28
+-			NiCullingProcess*          cullingProcess;        // 30
+-			const NiFrustumPlanes*     customCullPlanes;      // 38
+-			NiPointer<NiAVObject>      scene;                 // 40
+-			NiVisibleArray*            visibleSet;            // 48
+-			REX::Enum<BSCPCullingType> cullMode;              // 50
+-			float                      unk54;                 // 54
+-			std::uint32_t              unk58;                 // 58
+-			bool                       useParabolicCulling;   // 5C
+-			std::uint8_t               unk5D;                 // 5D
+-			bool                       ignorePreprocess;      // 5E
+-			bool                       doCustomCullPlanes;    // 5F
+-			bool                       cameraRelatedUpdates;  // 60
+-			bool                       unk61;                 // 61
+-			bool                       updateAccumulateFlag;  // 62
+-			std::uint8_t               pad63[0x5];            // 63
++			// The members from compoundFrustum to visibleSet, which are at 0x18 on SE and AE and at 0x20 on VR, where 0x8 bytes come before them.
++			struct RUNTIME_DATA
++			{
++#define RUNTIME_DATA_CONTENT                                 \
++	BSCompoundFrustum*     compoundFrustum;  /* 00, SE 18 */ \
++	const NiFrustum*       frustum;          /* 08, SE 20 */ \
++	BSPortalGraphEntry*    portalGraphEntry; /* 10, SE 28 */ \
++	NiCullingProcess*      cullingProcess;   /* 18, SE 30 */ \
++	const NiFrustumPlanes* customCullPlanes; /* 20, SE 38 */ \
++	NiPointer<NiAVObject>  scene;            /* 28, SE 40 */ \
++	NiVisibleArray*        visibleSet;       /* 30, SE 48 */
++
++				RUNTIME_DATA_CONTENT
++			};
++			static_assert(sizeof(RUNTIME_DATA) == 0x38);
++
++			RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x18, 0x20);
++
++			// The members from cullMode onward, which are at 0x50 on SE and AE and at 0x60 on VR, where 0x8 more bytes come before them.
++			struct RUNTIME_DATA2
++			{
++#define RUNTIME_DATA2_CONTENT                                        \
++	REX::Enum<BSCPCullingType> cullMode;             /* 00, SE 50 */ \
++	float                      unk54;                /* 04, SE 54 */ \
++	std::uint32_t              unk58;                /* 08, SE 58 */ \
++	bool                       useParabolicCulling;  /* 0C, SE 5C */ \
++	std::uint8_t               unk5D;                /* 0D, SE 5D */ \
++	bool                       ignorePreprocess;     /* 0E, SE 5E */ \
++	bool                       doCustomCullPlanes;   /* 0F, SE 5F */ \
++	bool                       cameraRelatedUpdates; /* 10, SE 60 */ \
++	bool                       unk61;                /* 11, SE 61 */ \
++	bool                       updateAccumulateFlag; /* 12, SE 62 */ \
++	std::uint8_t               pad63[0x5];           /* 13, SE 63 */
++
++				RUNTIME_DATA2_CONTENT
++			};
++			static_assert(sizeof(RUNTIME_DATA2) == 0x18);
++
++			RUNTIME_DATA_ACCESSOR_EX(RUNTIME_DATA2, GetRuntimeData2, 0x50, 0x60);
++
++			// members
++			NiPointer<NiAccumulator> accumulator;  // 00
++			NiPointer<NiRefObject>   unk08;        // 08
++			NiPointer<NiCamera>      camera;       // 10
++#ifdef SKYRIM_CROSS_VR
++			// VR's CullingContext is 0x78 bytes, and the game's constructor writes past 0x68, so a build for more than one edition declares VR's size.
++			std::uint8_t runtimeData[0x60];  // 18
++#else
++#	ifdef EXCLUSIVE_SKYRIM_VR
++			std::uint64_t unkVr18;  // 18
++#	endif
++			RUNTIME_DATA_CONTENT;  // 18, 20
++#	ifdef EXCLUSIVE_SKYRIM_VR
++			std::uint64_t unkVr58;  // 58
++#	endif
++			RUNTIME_DATA2_CONTENT;  // 50, 60
++#endif
+ 		};
+-		static_assert(sizeof(CullingContext) == 0x68);
++		STATIC_ASSERT_SIZE(CullingContext, 0x68, 0x68, 0x78, 0x78, 0x68);
+ 
+ 		// override (NiCullingProcess)
+ 		const NiRTTI* GetRTTI() const override;  // 00
+@@ -145,3 +182,5 @@ namespace RE
+ 	};
+ 	static_assert(sizeof(BSCullingProcess) == 0x301F8);
+ }
++#undef RUNTIME_DATA_CONTENT
++#undef RUNTIME_DATA2_CONTENT

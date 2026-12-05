@@ -9585,81 +9585,87 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSCullingProcess__CullingContext_Accumulator_Get(nint self);
 
     [LibraryImport(library)]
-    [return: MarshalAs(UnmanagedType.U1)]
-    internal static partial bool SF_BSCullingProcess__CullingContext_CameraRelatedUpdates_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_CameraRelatedUpdates_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
-
-    [LibraryImport(library)]
     internal static partial nint SF_BSCullingProcess__CullingContext_Camera_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_BSCullingProcess__CullingContext_CompoundFrustum_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_CompoundFrustum_Set(nint self, nint value);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_BSCullingProcess__CullingContext_CullingProcess_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_CullingProcess_Set(nint self, nint value);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_BSCullingProcess__CullingContext_CustomCullPlanes_Get(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_BSCullingProcess__CullingContext_Delete(nint self);
 
     [LibraryImport(library)]
-    [return: MarshalAs(UnmanagedType.U1)]
-    internal static partial bool SF_BSCullingProcess__CullingContext_DoCustomCullPlanes_Get(nint self);
+    internal static partial nint SF_BSCullingProcess__CullingContext_GetRuntimeData(nint self);
 
     [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_DoCustomCullPlanes_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_BSCullingProcess__CullingContext_Frustum_Get(nint self);
-
-    [LibraryImport(library)]
-    [return: MarshalAs(UnmanagedType.U1)]
-    internal static partial bool SF_BSCullingProcess__CullingContext_IgnorePreprocess_Get(nint self);
-
-    [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_IgnorePreprocess_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+    internal static partial nint SF_BSCullingProcess__CullingContext_GetRuntimeData2(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSCullingProcess__CullingContext_New();
 
     [LibraryImport(library)]
-    internal static partial nint SF_BSCullingProcess__CullingContext_PortalGraphEntry_Get(nint self);
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_CameraRelatedUpdates_Get(nint self);
 
     [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_PortalGraphEntry_Set(nint self, nint value);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_BSCullingProcess__CullingContext_Scene_Get(nint self);
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_CameraRelatedUpdates_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
-    internal static partial bool SF_BSCullingProcess__CullingContext_UpdateAccumulateFlag_Get(nint self);
+    internal static partial bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_DoCustomCullPlanes_Get(nint self);
 
     [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_UpdateAccumulateFlag_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_DoCustomCullPlanes_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
-    internal static partial bool SF_BSCullingProcess__CullingContext_UseParabolicCulling_Get(nint self);
+    internal static partial bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_IgnorePreprocess_Get(nint self);
 
     [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_UseParabolicCulling_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_IgnorePreprocess_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
 
     [LibraryImport(library)]
-    internal static partial nint SF_BSCullingProcess__CullingContext_VisibleSet_Get(nint self);
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_UpdateAccumulateFlag_Get(nint self);
 
     [LibraryImport(library)]
-    internal static partial void SF_BSCullingProcess__CullingContext_VisibleSet_Set(nint self, nint value);
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_UpdateAccumulateFlag_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_UseParabolicCulling_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA2_UseParabolicCulling_Set(nint self, [MarshalAs(UnmanagedType.U1)] bool value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CompoundFrustum_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CompoundFrustum_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CullingProcess_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CullingProcess_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCullingProcess__CullingContext__RUNTIME_DATA_CustomCullPlanes_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCullingProcess__CullingContext__RUNTIME_DATA_Frustum_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCullingProcess__CullingContext__RUNTIME_DATA_PortalGraphEntry_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA_PortalGraphEntry_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCullingProcess__CullingContext__RUNTIME_DATA_Scene_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSCullingProcess__CullingContext__RUNTIME_DATA_VisibleSet_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BSCullingProcess__CullingContext__RUNTIME_DATA_VisibleSet_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial uint SF_BSCurrent__ActionArray_BufferSize_Get(nint self);

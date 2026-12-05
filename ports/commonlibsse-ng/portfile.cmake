@@ -9,7 +9,7 @@ vcpkg_from_github(
         HEAD_REF ng
         PATCHES BGSSaveLoadManager-lastFileName-type.patch TESTriggerEvent-layouts.patch BSPointerHandle-VR-smart-pointer.patch BGSSaveLoadManager-Save-result.patch
                 TESObjectCELL-waterObjects-type.patch AE-only-accessor-address.patch Main-runtime-data-2.patch bhkCharacterController-GetRigidBody-type.patch
-                BSPortalGraph-portalSharedNode-type.patch hkbCharacterSetup-layout.patch
+                BSPortalGraph-portalSharedNode-type.patch hkbCharacterSetup-layout.patch BSCullingProcess-CullingContext-VR-layout.patch
                 TESBoundObject-virtual-order.patch IDDB-names.patch VariantID-id.patch Menu-base-offsets.patch BGSAcousticSpaceListener-layout.patch
                 BSISoundOutputModel-DoGetSpeakerBias-parameters.patch RelocateVirtual-class-return.patch BGSSceneAction-activeFlags.patch
                 IDDB-VR-supplement.patch TESWorldSpace-fixedPersistentRefMap-type.patch GFxValue-type-checks.patch AlchemyMenu-namespace.patch

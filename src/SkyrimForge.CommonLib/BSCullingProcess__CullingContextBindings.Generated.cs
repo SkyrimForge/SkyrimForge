@@ -11,20 +11,10 @@ public static class BSCullingProcess__CullingContextBindings
     {
         public NiAccumulator? Accumulator => NiAccumulator.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_Accumulator_Get(self.Address));
         public NiCamera? Camera => NiCamera.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_Camera_Get(self.Address));
-        public bool CameraRelatedUpdates { get => NativeBindings.SF_BSCullingProcess__CullingContext_CameraRelatedUpdates_Get(self.Address); set => NativeBindings.SF_BSCullingProcess__CullingContext_CameraRelatedUpdates_Set(self.Address, value); }
-        public BSCompoundFrustum? CompoundFrustum { get => BSCompoundFrustum.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_CompoundFrustum_Get(self.Address)); set => NativeBindings.SF_BSCullingProcess__CullingContext_CompoundFrustum_Set(self.Address, value?.Address ?? 0); }
-        public NiCullingProcess? CullingProcess { get => NiCullingProcess.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_CullingProcess_Get(self.Address)); set => NativeBindings.SF_BSCullingProcess__CullingContext_CullingProcess_Set(self.Address, value?.Address ?? 0); }
-        public NiFrustumPlanes? CustomCullPlanes => NiFrustumPlanes.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_CustomCullPlanes_Get(self.Address));
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSCullingProcess__CullingContext_Delete(self.Address);
-        public bool DoCustomCullPlanes { get => NativeBindings.SF_BSCullingProcess__CullingContext_DoCustomCullPlanes_Get(self.Address); set => NativeBindings.SF_BSCullingProcess__CullingContext_DoCustomCullPlanes_Set(self.Address, value); }
-        public NiFrustum? Frustum => NiFrustum.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_Frustum_Get(self.Address));
-        public bool IgnorePreprocess { get => NativeBindings.SF_BSCullingProcess__CullingContext_IgnorePreprocess_Get(self.Address); set => NativeBindings.SF_BSCullingProcess__CullingContext_IgnorePreprocess_Set(self.Address, value); }
-        public BSPortalGraphEntry? PortalGraphEntry { get => BSPortalGraphEntry.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_PortalGraphEntry_Get(self.Address)); set => NativeBindings.SF_BSCullingProcess__CullingContext_PortalGraphEntry_Set(self.Address, value?.Address ?? 0); }
-        public NiAVObject? Scene => NiAVObject.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_Scene_Get(self.Address));
-        public bool UpdateAccumulateFlag { get => NativeBindings.SF_BSCullingProcess__CullingContext_UpdateAccumulateFlag_Get(self.Address); set => NativeBindings.SF_BSCullingProcess__CullingContext_UpdateAccumulateFlag_Set(self.Address, value); }
-        public bool UseParabolicCulling { get => NativeBindings.SF_BSCullingProcess__CullingContext_UseParabolicCulling_Get(self.Address); set => NativeBindings.SF_BSCullingProcess__CullingContext_UseParabolicCulling_Set(self.Address, value); }
-        public NiVisibleArray? VisibleSet { get => NiVisibleArray.OrNull(NativeBindings.SF_BSCullingProcess__CullingContext_VisibleSet_Get(self.Address)); set => NativeBindings.SF_BSCullingProcess__CullingContext_VisibleSet_Set(self.Address, value?.Address ?? 0); }
+        public BSCullingProcess.CullingContext.RUNTIME_DATA RuntimeData => BSCullingProcess.CullingContext.RUNTIME_DATA.FromAddress(NativeBindings.SF_BSCullingProcess__CullingContext_GetRuntimeData(self.Address));
+        public BSCullingProcess.CullingContext.RUNTIME_DATA2 RuntimeData2 => BSCullingProcess.CullingContext.RUNTIME_DATA2.FromAddress(NativeBindings.SF_BSCullingProcess__CullingContext_GetRuntimeData2(self.Address));
     }
 
     extension(BSCullingProcess.CullingContext)

@@ -1,0 +1,35 @@
+diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
+--- a/include/RE/Skyrim.h
++++ b/include/RE/Skyrim.h
+@@ -1983,6 +1983,7 @@
+ #include "RE/T/TESRegionList.h"
+ #include "RE/T/TESResetEvent.h"
+ #include "RE/T/TESResolveNPCTemplatesEvent.h"
++#include "RE/T/TESSellEvent.h"
+ #include "RE/T/TESShout.h"
+ #include "RE/T/TESSleepStopEvent.h"
+ #include "RE/T/TESSoulGem.h"
+diff --git a/include/RE/T/TESSellEvent.h b/include/RE/T/TESSellEvent.h
+new file mode 100644
+--- /dev/null
++++ b/include/RE/T/TESSellEvent.h
+@@ -0,0 +1,19 @@
++#pragma once
++
++#include "RE/N/NiSmartPointer.h"
++
++namespace RE
++{
++	class TESObjectREFR;
++
++	struct TESSellEvent
++	{
++	public:
++		// members
++		NiPointer<TESObjectREFR> seller;    // 00
++		// The baseID and uniqueID of the sold item's ExtraUniqueID. The game raises the event only for an item whose uniqueID is not zero.
++		FormID                   baseID;    // 08
++		std::uint16_t            uniqueID;  // 0C
++		std::uint16_t            pad0E;     // 0E
++	};
++}

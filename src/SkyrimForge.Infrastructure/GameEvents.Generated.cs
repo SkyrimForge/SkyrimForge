@@ -738,7 +738,7 @@ internal sealed unsafe partial class GameEvents
     private static void OnScenePhaseHook() => instance!.onScenePhase.Raise(new ScenePhaseEventArgs());
 
     [UnmanagedCallersOnly]
-    private static void OnSellHook() => instance!.onSell.Raise(new SellEventArgs());
+    private static void OnSellHook(nint seller, uint baseID, ushort uniqueID) => instance!.onSell.Raise(new SellEventArgs(Actor.OrNull(seller), baseID != 0 ? new FormId<Form>(baseID) : null, uniqueID));
 
     [UnmanagedCallersOnly]
     private static void OnShoutAttackHook(nint shout) => instance!.onShoutAttack.Raise(new ShoutAttackEventArgs(Shout.OrNull(shout)));
@@ -771,7 +771,7 @@ internal sealed unsafe partial class GameEvents
     private static void OnTrackedStatsHook(nint stat, int value) => instance!.onTrackedStats.Raise(new TrackedStatsEventArgs(BindingUtility.CopyNonNullString(stat), value));
 
     [UnmanagedCallersOnly]
-    private static void OnTrapHitHook(nint trap, nint target, uint type) => instance!.onTrapHit.Raise(new TrapHitEventArgs(ObjectReference.OrNull(trap), ObjectReference.OrNull(target), (TESTrapHitEvent.TrapHitEventType)type));
+    private static void OnTrapHitHook(nint trap, nint target, uint type, NiPoint3 velocity, NiPoint3 position, uint material, uint motionType, int initialHit) => instance!.onTrapHit.Raise(new TrapHitEventArgs(ObjectReference.OrNull(trap), ObjectReference.OrNull(target), (TESTrapHitEvent.TrapHitEventType)type, velocity, position, (MATERIAL_ID)material, (hkpMotion.MotionType)motionType, initialHit != 0));
 
     [UnmanagedCallersOnly]
     private static void OnTriggerHook(nint trigger, nint actionRef) => instance!.onTrigger.Raise(new TriggerEventArgs(ObjectReference.OrNull(trigger), ObjectReference.OrNull(actionRef)));

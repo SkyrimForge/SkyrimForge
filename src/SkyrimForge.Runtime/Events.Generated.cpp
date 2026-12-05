@@ -1222,7 +1222,7 @@ namespace
         static TESScenePhaseEventSink* GetSingleton() { static TESScenePhaseEventSink singleton; return &singleton; }
     };
 
-    using SellHandler = void (*)();
+    using SellHandler = void (*)(void* seller, unsigned int baseID, unsigned short uniqueID);
     SellHandler g_SellHandler = nullptr;
 
     class TESSellEventSink : public RE::BSTEventSink<RE::TESSellEvent>
@@ -1232,7 +1232,7 @@ namespace
         {
             if (g_SellHandler != nullptr && a_event != nullptr)
             {
-                g_SellHandler();
+                g_SellHandler(skyrim_cast<RE::Actor*>(a_event->seller.get()), a_event->baseID, a_event->uniqueID);
             }
             return RE::BSEventNotifyControl::kContinue;
         }
@@ -1420,7 +1420,7 @@ namespace
         static TESTrackedStatsEventSink* GetSingleton() { static TESTrackedStatsEventSink singleton; return &singleton; }
     };
 
-    using TrapHitHandler = void (*)(void* trap, void* target, unsigned int type);
+    using TrapHitHandler = void (*)(void* trap, void* target, unsigned int type, RE::NiPoint3 velocity, RE::NiPoint3 position, unsigned int material, unsigned int motionType, int initialHit);
     TrapHitHandler g_TrapHitHandler = nullptr;
 
     class TESTrapHitEventSink : public RE::BSTEventSink<RE::TESTrapHitEvent>
@@ -1430,7 +1430,7 @@ namespace
         {
             if (g_TrapHitHandler != nullptr && a_event != nullptr)
             {
-                g_TrapHitHandler(a_event->trap.get(), a_event->target.get(), a_event->type.underlying());
+                g_TrapHitHandler(a_event->trap.get(), a_event->target.get(), a_event->type.underlying(), a_event->velocity, a_event->position, a_event->material.underlying(), a_event->motionType.underlying(), a_event->initialHit ? 1 : 0);
             }
             return RE::BSEventNotifyControl::kContinue;
         }

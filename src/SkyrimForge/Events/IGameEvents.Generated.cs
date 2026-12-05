@@ -237,6 +237,14 @@ public partial interface IGameEvents
     IGameEvent<ScenePhaseEventArgs> OnScenePhase { get; }
 
     /// <summary>Raised on the game's TESSellEvent.</summary>
+    /// <remarks>
+    /// Corresponds to Papyrus's OnSell. The game raises it only for an item that has a unique ID, a number that distinguishes the item from the other items in its container.
+    /// Papyrus addresses the script of an item in a container by that number and the container's form ID.
+    /// <c>RemoveItem</c> with <c>ITEM_REMOVE_REASON.kSelling</c> raises it only when given a container to move the item to and no extra data list.
+    /// The barter menu sells with <c>RemoveItem</c> and <c>ITEM_REMOVE_REASON.kSelling</c>.
+    /// It passes the first extra data list of the item's inventory entry whenever the count sold is no more than that list's count. So selling one item with a unique ID,
+    /// which an extra data list stores, raises no sell event.
+    /// </remarks>
     IGameEvent<SellEventArgs> OnSell { get; }
 
     /// <summary>Raised on the game's ShoutAttack::Event.</summary>
@@ -272,7 +280,9 @@ public partial interface IGameEvents
     IGameEvent<TrackedStatsEventArgs> OnTrackedStats { get; }
 
     /// <summary>Raised on the game's TESTrapHitEvent.</summary>
-    /// <remarks>Corresponds to Papyrus's OnTrapHitStart, OnTrapHit, and OnTrapHitStop.</remarks>
+    /// <remarks>
+    /// Corresponds to Papyrus's OnTrapHitStart, OnTrapHit, and OnTrapHitStop. This event is raised for a target that is a dead actor, although Papyrus's events are not.
+    /// </remarks>
     IGameEvent<TrapHitEventArgs> OnTrapHit { get; }
 
     /// <summary>Raised on the game's TESTriggerEvent.</summary>

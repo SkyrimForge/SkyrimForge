@@ -78,7 +78,7 @@ internal static class GameEventSubscriptions
         events.OnScene.Subscribe(a => report("Scene", ""));
         events.OnSceneAction.Subscribe(a => report("SceneAction", ""));
         events.OnScenePhase.Subscribe(a => report("ScenePhase", ""));
-        events.OnSell.Subscribe(a => report("Sell", ""));
+        events.OnSell.Subscribe(a => report("Sell", $"seller={Describe(a.Seller)}, baseID={Describe(a.BaseID)}, uniqueID={Describe(a.UniqueID)}"));
         events.OnShoutAttack.Subscribe(a => report("ShoutAttack", ""));
         events.OnSkillIncrease.Subscribe(a => report("SkillIncrease", $"actorValue={Describe(a.ActorValue)}"));
         events.OnSleepStart.Subscribe(a => report("SleepStart", ""));
@@ -89,7 +89,7 @@ internal static class GameEventSubscriptions
         events.OnSwitchRaceComplete.Subscribe(a => report("SwitchRaceComplete", $"subject={Describe(a.Subject)}"));
         events.OnTopicInfo.Subscribe(a => report("TopicInfo", $"speakerReference={Describe(a.SpeakerReference)}, topicInfoFormID={Describe(a.TopicInfoFormID)}, type={Describe(a.Type)}, stage={Describe(a.Stage)}"));
         events.OnTrackedStats.Subscribe(a => report("TrackedStats", $"stat={Describe(a.Stat)}, value={Describe(a.Value)}"));
-        events.OnTrapHit.Subscribe(a => report("TrapHit", $"trap={Describe(a.Trap)}, target={Describe(a.Target)}, type={Describe(a.Type)}"));
+        events.OnTrapHit.Subscribe(a => report("TrapHit", $"trap={Describe(a.Trap)}, target={Describe(a.Target)}, type={Describe(a.Type)}, velocity={Describe(a.Velocity)}, position={Describe(a.Position)}, material={Describe(a.Material)}, motionType={Describe(a.MotionType)}, initialHit={Describe(a.InitialHit)}"));
         events.OnTrigger.Subscribe(a => report("Trigger", $"trigger={Describe(a.Trigger)}, actionReference={Describe(a.ActionReference)}"));
         events.OnTriggerEnter.Subscribe(a => report("TriggerEnter", $"trigger={Describe(a.Trigger)}, actionReference={Describe(a.ActionReference)}"));
         events.OnTriggerLeave.Subscribe(a => report("TriggerLeave", $"trigger={Describe(a.Trigger)}, actionReference={Describe(a.ActionReference)}"));

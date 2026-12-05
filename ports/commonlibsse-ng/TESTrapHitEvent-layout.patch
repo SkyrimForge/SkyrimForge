@@ -13,9 +13,12 @@ diff --git a/include/RE/T/TESTrapHitEvent.h b/include/RE/T/TESTrapHitEvent.h
 new file mode 100644
 --- /dev/null
 +++ b/include/RE/T/TESTrapHitEvent.h
-@@ -0,0 +1,24 @@
+@@ -0,0 +1,38 @@
 +#pragma once
 +
++#include "RE/H/hkpMotion.h"
++#include "RE/M/MaterialIDs.h"
++#include "RE/N/NiPoint3.h"
 +#include "RE/N/NiSmartPointer.h"
 +
 +namespace RE
@@ -33,8 +36,19 @@ new file mode 100644
 +		};
 +
 +		// members
-+		NiPointer<TESObjectREFR>                      trap;    // 00
-+		NiPointer<TESObjectREFR>                      target;  // 08
-+		REX::EnumSet<TrapHitEventType, std::uint32_t> type;    // 10
++		NiPointer<TESObjectREFR>                           trap;        // 00
++		NiPointer<TESObjectREFR>                           target;      // 08
++		REX::EnumSet<TrapHitEventType, std::uint32_t>      type;        // 10
++		std::uint32_t                                      pad14;       // 14
++		std::uint64_t                                      pad18;       // 18
++		// The velocity and position are in Havok units. Multiplying them by bhkWorld::GetWorldScaleInverse() gives game units.
++		NiPoint3                                           velocity;    // 20
++		std::uint32_t                                      pad2C;       // 2C
++		NiPoint3                                           position;    // 30
++		std::uint32_t                                      pad3C;       // 3C
++		REX::EnumSet<MATERIAL_ID, std::uint32_t>           material;    // 40
++		// The motion type of the trap's rigid body.
++		REX::EnumSet<hkpMotion::MotionType, std::uint32_t> motionType;  // 44
++		bool                                               initialHit;  // 48
 +	};
 +}

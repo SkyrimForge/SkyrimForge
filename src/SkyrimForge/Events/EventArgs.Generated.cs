@@ -212,8 +212,17 @@ public readonly record struct SceneActionEventArgs;
 /// <summary>Arguments for <see cref="IGameEvents.OnScenePhase"/>, the game's TESScenePhaseEvent, for which CommonLib declares no public fields.</summary>
 public readonly record struct ScenePhaseEventArgs;
 
-/// <summary>Arguments for <see cref="IGameEvents.OnSell"/>, the game's TESSellEvent, for which CommonLib declares no public fields.</summary>
-public readonly record struct SellEventArgs;
+/// <summary>Arguments for <see cref="IGameEvents.OnSell"/>, the game's TESSellEvent.</summary>
+/// <remarks>
+/// <see cref="UniqueID"/> is the sold item's unique ID, which is not a form ID. When the game gives an item in a container a unique ID,
+/// it picks the lowest number from 1 to 65,535 that no other item in the container's inventory has as its unique ID, so the number is unique only within that container.
+/// <see cref="BaseID"/> is the form ID of that container. The game stores both in an <c>ExtraUniqueID</c>, in the extra data list that describes the item.
+/// That list is one of the extra data lists of the container's inventory entry for the item's base object. The arguments do not identify the item's base object.
+/// When the sold item moves to another container, the game raises <see cref="IGameEvents.OnUniqueIDChange"/> after this event,
+/// with these two values as its OldBaseID and OldUniqueID and the item's base object as its ObjectID, and then <see cref="IGameEvents.OnContainerChanged"/>,
+/// with the item's new unique ID.
+/// </remarks>
+public readonly record struct SellEventArgs(Actor? Seller, FormId<Form>? BaseID, ushort UniqueID);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnShoutAttack"/>, the game's ShoutAttack::Event.</summary>
 public readonly record struct ShoutAttackEventArgs(Shout? Shout);
@@ -246,7 +255,12 @@ public readonly record struct TopicInfoEventArgs(SkyrimForge.Game.REFREventCallb
 public readonly record struct TrackedStatsEventArgs(string Stat, int Value);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnTrapHit"/>, the game's TESTrapHitEvent.</summary>
-public readonly record struct TrapHitEventArgs(ObjectReference? Trap, ObjectReference? Target, TESTrapHitEvent.TrapHitEventType Type);
+/// <remarks>
+/// <see cref="Velocity"/> and <see cref="Position"/> are in Havok units, as Papyrus passes them. Multiplying them by <c>bhkWorld.GetWorldScaleInverse()</c> gives game units.
+/// <see cref="MotionType"/> is that of the trap's rigid body. On a <see cref="TESTrapHitEvent.TrapHitEventType.kStop"/> event, Velocity and Position are not meaningful,
+/// and Material, MotionType, and InitialHit are zero.
+/// </remarks>
+public readonly record struct TrapHitEventArgs(ObjectReference? Trap, ObjectReference? Target, TESTrapHitEvent.TrapHitEventType Type, NiPoint3 Velocity, NiPoint3 Position, MATERIAL_ID Material, hkpMotion.MotionType MotionType, bool InitialHit);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnTrigger"/>, the game's TESTriggerEvent.</summary>
 public readonly record struct TriggerEventArgs(ObjectReference? Trigger, ObjectReference? ActionReference);

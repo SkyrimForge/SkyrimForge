@@ -75,3 +75,9 @@ SF_EXPORT bool SF_Repair_TESQuest_BranchedDialogue_Emplace(
 	table.emplace(branch, topics);
 	return table.find(branch) != table.end();
 }
+
+// The caller checks that type is from kSceneDialogue, which equals kBranchedTotal, to kMiscellaneous.
+SF_EXPORT void SF_Repair_TESQuest_Topics_PushBack(RE::TESQuest* quest, std::int32_t type, RE::TESTopic* topic)
+{
+	quest->topics[type - static_cast<std::int32_t>(RE::DIALOGUE_TYPE::kBranchedTotal)].push_back(topic);
+}

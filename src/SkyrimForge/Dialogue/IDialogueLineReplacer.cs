@@ -1,4 +1,5 @@
-﻿using SkyrimForge.Game;
+﻿using SkyrimForge.Events;
+using SkyrimForge.Game;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -6,8 +7,9 @@ using System.Threading.Tasks;
 namespace SkyrimForge.Dialogue;
 
 /// <summary>
-/// Replaces or silences, by topic subtype, the lines the game chooses on its own for an actor, or for every actor of a base, race, faction, or voice type,
-/// such as greetings, combat lines, and idle chatter.
+/// Replaces or silences, by the subtype of a line's topic, the lines the game chooses on its own for an actor, or for every actor of a base, race, faction, or voice type:
+/// the greeting said as a conversation with the player opens, and the lines said outside a conversation, such as in combat, on detecting an enemy, to the player passing by,
+/// as idle chatter, or on noticing a corpse. Also adds lines of a subtype that the game can choose for any actor.
 /// </summary>
 /// <remarks>
 /// A replacement is said only when the game, by its own timing, chance, and line conditions, chooses a line of the subtype for the actor.
@@ -18,7 +20,7 @@ namespace SkyrimForge.Dialogue;
 /// A later call for the same form and subtype does not change that order.
 /// An actor for whom a playing <see cref="Quests.QuestScene"/> sets <see cref="Quests.SceneActorSettings.SilencesRemarks"/> says no kIdle or kNoticeCorpse line, replaced or not.
 /// A replacement for an actor ends when a save starts loading or a new game begins. A replacement for a form applies across loads and new games until it is restored.
-/// Call members on the game's thread.
+/// Call members other than <see cref="GetTarget"/> on the game's thread.
 /// </remarks>
 public interface IDialogueLineReplacer
 {
@@ -117,4 +119,59 @@ public interface IDialogueLineReplacer
     /// Ends this plugin's replacement of the lines of <paramref name="subtype"/> for <paramref name="voiceType"/>. A replacement another plugin has made since remains.
     /// </summary>
     void Restore(VoiceType voiceType, DIALOGUE_DATA.Subtype subtype);
+
+    /// <summary>
+    /// Adds <paramref name="lines"/> to those the game chooses from as it chooses a line of <paramref name="subtype"/> for any actor, until the returned subscription ends.
+    /// </summary>
+    /// <param name="key">
+    /// The name under which the lines said once are stored. Use a name unique among those this plugin passes to Add, even for lines since removed,
+    /// and the same in every version of the plugin.
+    /// </param>
+    /// <param name="subtype">
+    /// The subtype of the lines' topic, from <see cref="DIALOGUE_DATA.Subtype.kShow"/> to <see cref="DIALOGUE_DATA.Subtype.kLeaveWaterBreath"/>:
+    /// a subtype of favor, combat, detection, service, or miscellaneous dialogue.
+    /// </param>
+    /// <param name="lines">The lines. The speaker says the line chosen from them, as the remarks of <see cref="DialogueLine"/> describe.</param>
+    /// <param name="saysAllBeforeRepeating">
+    /// Whether a said line of a random group is excluded from the choice until every other line of the group has been said, by any speaker,
+    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes for a topic's lines. A line counts as said when the speaker begins it.
+    /// </param>
+    /// <returns>The subscription, whose end removes the lines.</returns>
+    /// <remarks>
+    /// The game still decides when an actor says a line of the subtype, by its own timing and chance.
+    /// It then checks these lines before the lines of every quest whose priority is below the highest, 255, which the Priority of <see cref="QUEST_DATA"/> reads as -1.
+    /// A passing line is said in place of the game's own, and a line with no responses makes the actor say nothing.
+    /// Lines added earlier, by any plugin, are checked before lines added later. If no added line passes, the game chooses among its own lines.
+    /// No added line is chosen for an actor while a replacement of the subtype applies to it, while a dialogue branch gives it a goodbye, for kGoodBye,
+    /// or while a playing scene silences its remarks, for kIdle and kNoticeCorpse. A dialogue branch's greeting is said in place of an added kHello line in a conversation.
+    /// The game evaluates the lines' conditions, and computes the responses of a line created with a function, on its worker threads, concurrently for multiple actors.
+    /// A condition or such a function must not change the game or call a member documented as called on the game's thread.
+    /// An exception either throws is logged, and the lines added with the key are removed,
+    /// as they are if such a function returns a response from either FromInfo method or one whose voice file does not exist.
+    /// A line counts as said when its speaker begins it, so two actors for whom the game chooses lines concurrently can both be given a line said once,
+    /// or the same line of a random group.
+    /// The lines apply across loads and new games. Callable from a plugin's start, before the game has loaded its data.
+    /// For lines added before <see cref="IGameEvents.OnDataLoaded"/> is raised, the voice files of fixed responses from <see cref="TopicResponse.FromVoicePath"/>
+    /// are searched for as it is raised, and a missing file is logged and the lines are removed.
+    /// </remarks>
+    /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="lines"/> is <c>null</c>.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="subtype"/> is outside the subtypes lines can be added for.</exception>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="lines"/> is empty, a line's <see cref="DialogueLine.IsGoodbye"/> is true, it has choices,
+    /// or one of its fixed responses is from <see cref="TopicResponse.FromInfo(FormId{TopicInfo})"/> or <see cref="TopicResponse.FromInfo(FormId{TopicInfo}, int)"/>,
+    /// or this plugin has already added lines with <paramref name="key"/>.
+    /// </exception>
+    /// <exception cref="System.IO.FileNotFoundException">
+    /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist,
+    /// or, once <see cref="IGameEvents.OnDataLoaded"/> has been raised, the game finds no voice file for a fixed response from <see cref="TopicResponse.FromVoicePath"/>.
+    /// </exception>
+    ISubscription Add(string key, DIALOGUE_DATA.Subtype subtype, IEnumerable<DialogueLine> lines, bool saysAllBeforeRepeating = false);
+
+    /// <summary>
+    /// Returns the target of the line the game is choosing for <paramref name="speaker"/>, such as its combat target, the actor it greets, or, for kAllyKilled, the ally killed,
+    /// while the game evaluates a condition of a line added with <see cref="Add"/>, or computes the line's responses, for the speaker.
+    /// Returns null at other times, and for a line with no target, such as a kIdle line.
+    /// </summary>
+    /// <remarks>Call it from the condition or the function that computes the responses, on the worker thread the game runs it on.</remarks>
+    ObjectReference? GetTarget(Actor speaker);
 }

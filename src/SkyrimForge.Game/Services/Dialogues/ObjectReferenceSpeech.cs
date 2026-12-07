@@ -13,9 +13,6 @@ namespace SkyrimForge.Game;
 
 internal sealed class ObjectReferenceSpeech : IObjectReferenceSpeech
 {
-    // A Skyrim.esm info whose single response each line's info reuses, as a scene line's does.
-    private static readonly FormId<TopicInfo> sharedResponsesInfoId = new(0x0007F6BC);
-
     // The unpaused time the game is given to begin a line after Say returns.
     private static readonly TimeSpan beginLimit = TimeSpan.FromSeconds(2);
 
@@ -151,19 +148,5 @@ internal sealed class ObjectReferenceSpeech : IObjectReferenceSpeech
     }
 
     // Say does nothing unless the topic's quest is running, so the topic belongs to DefaultTopicQuest, which runs in every game.
-    private TopicInfo CreateInfo()
-    {
-        Topic topic = RuntimeForms.Create(FormType.Dialogue).AsTopic()!.Value;
-        RuntimeForms.SetTemporary(topic, true);
-        DIALOGUE_DATA data = topic.Data;
-        data.Type = DIALOGUE_TYPES.DIALOGUE_TYPE.kSceneDialogue;
-        data.SetSubtype(DIALOGUE_DATA.Subtype.kScene);
-        topic.OwnerQuest = defaultQuest.Quest;
-        TopicInfo info = RuntimeForms.Create(FormType.Info).AsTopicInfo()!.Value;
-        RuntimeForms.SetTemporary(info, true);
-        info.ParentTopic = topic;
-        info.DataInfo = sharedResponsesInfoId.Form;
-        topic.TopicInfos.Replace([info]);
-        return info;
-    }
+    private TopicInfo CreateInfo() => CreatedTopicInfos.Create(defaultQuest.Quest, DIALOGUE_TYPES.DIALOGUE_TYPE.kSceneDialogue, DIALOGUE_DATA.Subtype.kScene);
 }

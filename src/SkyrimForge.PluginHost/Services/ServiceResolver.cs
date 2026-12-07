@@ -40,6 +40,7 @@ internal sealed class ServiceResolver
         ServiceCollection.Add<TopicHider>();
         ServiceCollection.Add<ActorExchanges>();
         ServiceCollection.Add<DefaultTopicQuest>();
+        ServiceCollection.Add<AddedDialogueLines>();
         ServiceCollection.Add<RuntimeQuestConsoleCommands>();
         ServiceCollection.Add<ICourier, Courier>();
         ServiceCollection.Add<IPapyrusScriptBlocker, PapyrusScriptBlocker>();
@@ -52,6 +53,8 @@ internal sealed class ServiceResolver
     public CoSave? CoSaveIfPreviouslyRequested => ServiceCollection.GetConstructedInstance<CoSave>();
 
     public VoiceSilencer? VoiceSilencerIfPreviouslyRequested => ServiceCollection.GetConstructedInstance<VoiceSilencer>();
+
+    public AddedDialogueLines? AddedDialogueLinesIfPreviouslyRequested => ServiceCollection.GetConstructedInstance<AddedDialogueLines>();
 
     public RuntimeQuestConsoleCommands? RuntimeQuestConsoleCommandsIfPreviouslyRequested => ServiceCollection.GetConstructedInstance<RuntimeQuestConsoleCommands>();
 }

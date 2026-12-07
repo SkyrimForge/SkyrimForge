@@ -11,9 +11,6 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
     // The size CommonLib asserts for BGSSceneActionPackage.
     private const int packageActionSize = 0x40;
 
-    // Skyrim.esm's "Take a look." vendor line. A line's info shares its responses, which VoiceSilencer replaces with the line's own.
-    private static readonly FormId<TopicInfo> sharedResponsesInfoId = new(0x0007F6BC);
-
     private static readonly TimeSpan conversationTimer = TimeSpan.FromDays(1);
 
     private readonly List<SceneRecordTravel> travels = [];
@@ -238,7 +235,7 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
             TopicInfo info = RuntimeForms.Create(FormType.Info).AsTopicInfo()!.Value;
             RuntimeForms.SetTemporary(info, true);
             info.ParentTopic = topic;
-            info.DataInfo = sharedResponsesInfoId.Form;
+            info.DataInfo = CreatedTopicInfos.SharedResponsesInfoId.Form;
             info.InfoIndex = (ushort)i;
             TOPIC_INFO_DATA.TOPIC_INFO_FLAGS infoFlags = TOPIC_INFO_DATA.TOPIC_INFO_FLAGS.kNone;
             if (line.Variants.Count > 1)

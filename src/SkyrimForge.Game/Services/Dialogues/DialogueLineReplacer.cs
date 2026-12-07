@@ -1,4 +1,5 @@
 ﻿using SkyrimForge.Dialogue;
+using SkyrimForge.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,8 +7,13 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, PluginVoices voices, ITimekeeper timekeeper, IGameSession session, ILog log) : IDialogueLineReplacer
+internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDialogueLines addedDialogueLines, PluginVoices voices, IPerPluginSavedState savedState, ITimekeeper timekeeper, IGameSession session, ILog log) : IDialogueLineReplacer
 {
+    private const string keyPrefix = "SkyrimForge.DialogueLineReplacer.";
+
+    // The keys of the lines this plugin has added, including lines since removed.
+    private readonly HashSet<string> keys = new(StringComparer.Ordinal);
+
     public void Replace<TActor>(TActor actor, DIALOGUE_DATA.Subtype subtype, IEnumerable<TopicResponse> responses, Func<ReplacedLineContext, Task>? beginCallback = null)
         where TActor : IActor
     {
@@ -37,6 +43,45 @@ internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, PluginVo
     public void Restore(Faction faction, DIALOGUE_DATA.Subtype subtype) => voiceSilencer.RemoveFormReplacedLine(faction.FormId, subtype, this);
 
     public void Restore(VoiceType voiceType, DIALOGUE_DATA.Subtype subtype) => voiceSilencer.RemoveFormReplacedLine(voiceType.FormId, subtype, this);
+
+    public ISubscription Add(string key, DIALOGUE_DATA.Subtype subtype, IEnumerable<DialogueLine> lines, bool saysAllBeforeRepeating = false)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+        ArgumentNullException.ThrowIfNull(lines);
+        if (subtype is < AddedDialogueLines.FirstSubtype or > AddedDialogueLines.LastSubtype)
+        {
+            throw new ArgumentOutOfRangeException(nameof(subtype), subtype, $"Lines can be added only for the subtypes from {AddedDialogueLines.FirstSubtype} to {AddedDialogueLines.LastSubtype}.");
+        }
+        DialogueLine[] addedLines = [.. lines];
+        if (addedLines.Length == 0)
+        {
+            throw new ArgumentException($"No lines are given with the key \"{key}\".", nameof(lines));
+        }
+        if (addedLines.Any(line => line.IsGoodbye || line.Choices.Count > 0 || line.FixedResponses.Any(response => response.InfoId != null)))
+        {
+            throw new ArgumentException($"A line given with the key \"{key}\" has IsGoodbye, choices, or a response from TopicResponse.FromInfo, which an added line cannot have.", nameof(lines));
+        }
+        // Fixed voice files in the plugin's subdirectory are checked now, so a missing one throws as the lines are added.
+        foreach (TopicResponse response in addedLines.SelectMany(line => line.FixedResponses))
+        {
+            voices.CheckPluginVoiceFile(response);
+        }
+        if (keys.Contains(key))
+        {
+            throw new ArgumentException($"This plugin has already added lines with the key \"{key}\".", nameof(key));
+        }
+        AddedLineList list = new(key, subtype, addedLines, saysAllBeforeRepeating, savedState.GetStringSet($"{keyPrefix}{key}.said"), voices, addedDialogueLines.WaitForEnd, addedDialogueLines.Remove, timekeeper, session, log);
+        // Throws for a missing voice file from FromVoicePath once the game's data has loaded, so the lines and the key are changed only after it.
+        addedDialogueLines.Add(list);
+        keys.Add(key);
+        foreach (DialogueLine line in addedLines)
+        {
+            line.MakeChoicesReadOnly();
+        }
+        return list;
+    }
+
+    public ObjectReference? GetTarget(Actor speaker) => addedDialogueLines.GetTarget(speaker);
 
     private void ReplaceForForm(FUNCTION_DATA.FunctionID function, Form form, DIALOGUE_DATA.Subtype subtype, IEnumerable<TopicResponse> responses,
         Func<ReplacedLineContext, Task>? beginCallback)

@@ -5,12 +5,19 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Dialogue;
 
-/// <summary>A line of a <see cref="DialogueTopic"/> or of a dialogue branch's greeting or goodbye, like a topic info in the Creation Kit.</summary>
+/// <summary>
+/// A line of a <see cref="DialogueTopic"/>, of a dialogue branch's greeting or goodbye, or of the lines added with <see cref="IDialogueLineReplacer.Add"/>,
+/// as a topic info is in the Creation Kit.
+/// </summary>
 /// <remarks>
-/// Of a list of lines, the speaker says the first whose <see cref="Condition"/> passes. If its <see cref="IsRandom"/> is true, the speaker says a random line of its group:
-/// it and the passing random lines after it, ending before the first passing line that is not random or with the first whose <see cref="IsRandomEnd"/> is true.
-/// The choice is kept until it is said. <see cref="DialogueTopic.SaysAllBeforeRepeating"/> and the matching parameters of <see cref="IDialogueBranchFactory"/>'s Create methods
-/// exclude a said line of the group until the group's other lines are said.
+/// Of a list of lines, the speaker says the first whose <see cref="Condition"/> passes.
+/// If its <see cref="IsRandom"/> is true, it and the passing lines after it whose <see cref="IsRandom"/> is true form a random group,
+/// and the speaker says a line of the group chosen at random.
+/// The group ends before the first passing line whose <see cref="IsRandom"/> is false, or with the first passing line whose <see cref="IsRandomEnd"/> is also true.
+/// A dialogue branch retains the line chosen while it is in the group, and makes a new choice once it is said.
+/// Of added lines, a new choice is made each time the game chooses a line of their subtype.
+/// <see cref="DialogueTopic.SaysAllBeforeRepeating"/> excludes a said line of the group until the group's other lines are said,
+/// as do the matching parameters of <see cref="IDialogueBranchFactory"/>'s Create methods and of <see cref="IDialogueLineReplacer.Add"/>.
 /// </remarks>
 public sealed class DialogueLine
 {
@@ -26,11 +33,11 @@ public sealed class DialogueLine
         FixedResponses = [.. responses];
     }
 
-    /// <summary>Creates a line whose responses are computed each time the branch chooses the line.</summary>
-    /// <remarks>
-    /// A greeting's line is chosen on each frame with no conversation open, a goodbye's on each frame, a topic's each time the branch shows the topic,
-    /// and an exchange's before the speaker says it.
-    /// </remarks>
+    /// <summary>
+    /// Creates a line whose responses are computed each time the branch chooses the line: for a greeting, on each frame with no conversation open,
+    /// for a goodbye, on each frame, for a topic's line, each time the branch shows the topic, and in an exchange, before the speaker says the line.
+    /// The responses of an added line are computed each time the game chooses the line, on the worker thread it chooses the line on.
+    /// </summary>
     /// <exception cref="ArgumentNullException"><paramref name="responses"/> is <c>null</c>.</exception>
     public DialogueLine(Func<Actor, IEnumerable<TopicResponse>> responses)
     {
@@ -40,19 +47,23 @@ public sealed class DialogueLine
     }
 
     /// <summary>Returns whether the speaker can say the line. A null value always passes.</summary>
-    /// <remarks>It is called each time the branch chooses a line, which can be on each frame.</remarks>
+    /// <remarks>
+    /// It is called each time the branch chooses a line, which can be on each frame.
+    /// The condition of an added line is called on the game's worker threads, each time the game chooses a line of the subtype.
+    /// </remarks>
     public Func<Actor, bool>? Condition { get; init; }
 
-    /// <summary>Whether the conversation ends after the line's responses, with no goodbye line from the game.</summary>
-    /// <remarks>
-    /// A goodbye's line cannot have it. The menu lists a topic with such a line among the topics whose <see cref="DialogueTopic.IsGoodbye"/> is false.
-    /// </remarks>
+    /// <summary>
+    /// Whether the conversation ends after the line's responses, with no goodbye line from the game, as after a topic whose <see cref="DialogueTopic.IsGoodbye"/> is true.
+    /// A goodbye's line and an added line cannot have it.
+    /// </summary>
+    /// <remarks>The menu lists a topic with such a line among the topics whose <see cref="DialogueTopic.IsGoodbye"/> is false.</remarks>
     public bool IsGoodbye { get; init; }
 
     /// <summary>Whether the line is said only once, by any speaker, in this save and every later one.</summary>
     /// <remarks>
-    /// A topic's line counts as said when the player chooses the topic, and a greeting's, a goodbye's, or an exchange's line when the speaker begins it.
-    /// The saved state identifies the line by its position, and a topic's line also by the topic's text, so a moved line is said again.
+    /// A topic's line counts as said when the player chooses the topic, and a greeting's or goodbye's line, a line of an exchange, or an added line, when the speaker begins it.
+    /// The saved state records the line's position in its list, and for a topic's line the topic's text, so a line moved to another position is said again.
     /// </remarks>
     public bool IsSaidOnce { get; init; }
 
@@ -73,16 +84,18 @@ public sealed class DialogueLine
     /// Runs once <see cref="BeginCallback"/> has completed and the responses have ended or the conversation has closed, on the thread that completed the later.
     /// </summary>
     /// <remarks>
-    /// For a topic's line, it runs after the topic's <see cref="DialogueTopic.EndCallback"/> returns its task. For a goodbye's line, it runs once the responses end.
-    /// A greeting's or goodbye's line still running when a new game starts or a save loads does not run it.
+    /// For a topic's line, it runs after the topic's <see cref="DialogueTopic.EndCallback"/> has returned its task.
+    /// For a goodbye's line, the conversation has closed already, so it runs once the responses have ended. For an added line, it runs on the game's thread.
+    /// A greeting's or goodbye's line, or an added line, that has not ended when a new game starts or a save loads does not run it.
     /// </remarks>
     public Func<DialogueLineContext, Task>? EndCallback { get; init; }
 
     /// <summary>The topics shown once the speaker says the line, in menu order, as the remarks of <see cref="IDialogueBranchFactory"/> describe.</summary>
     /// <remarks>
-    /// For a topic's line, they precede the topic's own <see cref="DialogueTopic.Choices"/>. For a greeting's line, they replace the branch's starting topics
-    /// while the line is the speaker's greeting, and hide the speaker's other topics. A goodbye's line cannot have choices.
-    /// A change after <see cref="IDialogueBranchFactory"/> creates a branch that reaches the line throws <see cref="InvalidOperationException"/>.
+    /// For a topic's line, they are shown before the topic's own <see cref="DialogueTopic.Choices"/>.
+    /// For a greeting's line, they are shown in place of the branch's starting topics while the line is the greeting the speaker says,
+    /// and the speaker's other topics are hidden while they are shown. A goodbye's line and an added line cannot have choices.
+    /// Add choices before <see cref="IDialogueBranchFactory"/> creates a branch that reaches the line. A change after it throws <see cref="InvalidOperationException"/>.
     /// </remarks>
     public IList<DialogueTopic> Choices => choices;
 

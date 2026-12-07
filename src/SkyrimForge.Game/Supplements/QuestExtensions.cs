@@ -34,6 +34,22 @@ public static class QuestExtensions
         public bool AddPlayerTopic(Topic topic) =>
             NativeSupplements.SF_Repair_TESQuest_BranchedDialogue_Emplace(quest.Address, (int)DIALOGUE_TYPES.DIALOGUE_TYPE.kPlayerDialogue, FindBranch(quest, topic).Address, topic.Address);
 
+        /// <summary>Adds <paramref name="topic"/> to the end of this quest's topics of the topic's type, such as combat or miscellaneous dialogue.</summary>
+        /// <remarks>
+        /// The game checks the topics of a type in order, so the topic is checked after those already listed.
+        /// The game's worker threads read a started quest's topics as actors choose lines, so call this on the game's thread before the quest first starts.
+        /// </remarks>
+        /// <exception cref="ArgumentException">The topic's type is not one from scene to miscellaneous dialogue. A quest lists player and command dialogue by branch.</exception>
+        public void AddTopic(Topic topic)
+        {
+            DIALOGUE_TYPES.DIALOGUE_TYPE type = topic.Data.Type;
+            if (type is < DIALOGUE_TYPES.DIALOGUE_TYPE.kBranchedTotal or >= DIALOGUE_TYPES.DIALOGUE_TYPE.kTotal)
+            {
+                throw new ArgumentException($"The topic's type is {type}, and only a type from kSceneDialogue to kMiscellaneous can be added.", nameof(topic));
+            }
+            NativeSupplements.SF_Repair_TESQuest_Topics_PushBack(quest.Address, (int)type, topic.Address);
+        }
+
         /// <summary>Returns whether the quest's stage <paramref name="stage"/> is done, as Papyrus's IsStageDone does.</summary>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="stage"/> is outside 0 to 65535.</exception>
         /// <remarks>Returns <c>false</c> if the quest has no such stage. Call on the game's thread.</remarks>
@@ -75,4 +91,7 @@ internal static partial class NativeSupplements
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_Repair_TESQuest_BranchedDialogue_Emplace(nint quest, int type, nint branch, nint topic);
+
+    [LibraryImport(library)]
+    internal static partial void SF_Repair_TESQuest_Topics_PushBack(nint quest, int type, nint topic);
 }

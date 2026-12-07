@@ -1,13 +1,14 @@
 ﻿using SkyrimForge.Dialogue;
 using SkyrimForge.Events;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
 namespace SkyrimForge.Game;
 
-/// <remarks>Call members on the game's thread.</remarks>
+/// <remarks>Call members on the game's thread, or call ToReplyResponses with no speaker on the worker thread the game chooses an added line on.</remarks>
 internal sealed class PluginVoices
 {
     private const string dataDirectory = "Data";
@@ -17,7 +18,7 @@ internal sealed class PluginVoices
     private readonly IGameFileSystem gameFileSystem;
 
     // Relative to the game's executable. Each path is checked once, since the game reads only the files present when it starts.
-    private readonly HashSet<string> foundVoicePaths = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, bool> foundVoicePaths = new(StringComparer.OrdinalIgnoreCase);
 
     // Keyed by speaker, whose voice type selects the voice file.
     private readonly Dictionary<(FormId<TopicInfo> InfoId, FormId<Actor> SpeakerId), ReplyResponse[]> infoReplies = [];
@@ -35,6 +36,14 @@ internal sealed class PluginVoices
         if (response.VoiceRelativePath != null)
         {
             _ = GetPluginVoicePath(response.VoiceRelativePath);
+        }
+    }
+
+    internal void CheckGameVoiceFile(TopicResponse response)
+    {
+        if (response.GameVoicePath != null)
+        {
+            _ = GetGameVoicePath(response.GameVoicePath);
         }
     }
 
@@ -65,14 +74,14 @@ internal sealed class PluginVoices
     private string GetPluginVoicePath(string voiceRelativePath)
     {
         string voiceDirectoryPath = Path.Combine(directory, voiceRelativePath);
-        if (!foundVoicePaths.Contains(voiceDirectoryPath))
+        if (!foundVoicePaths.ContainsKey(voiceDirectoryPath))
         {
             string fullPath = Path.Combine(Path.GetDirectoryName(Environment.ProcessPath)!, voiceDirectoryPath);
             if (!File.Exists(fullPath))
             {
                 throw new FileNotFoundException($"The voice file {fullPath} does not exist.", fullPath);
             }
-            foundVoicePaths.Add(voiceDirectoryPath);
+            foundVoicePaths[voiceDirectoryPath] = true;
         }
         return voiceDirectoryPath;
     }
@@ -81,13 +90,13 @@ internal sealed class PluginVoices
     {
         string dataPath = Path.Combine(soundVoiceDirectory, gameVoicePath);
         string voicePath = Path.Combine(dataDirectory, dataPath);
-        if (!foundVoicePaths.Contains(voicePath))
+        if (!foundVoicePaths.ContainsKey(voicePath))
         {
             if (!gameFileSystem.Exists(dataPath))
             {
                 throw new FileNotFoundException($"The game finds no voice file at {dataPath} in its Data folder, loose or in an archive.", dataPath);
             }
-            foundVoicePaths.Add(voicePath);
+            foundVoicePaths[voicePath] = true;
         }
         return voicePath;
     }

@@ -44,6 +44,10 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
     // Lines written into dialogue items built outside a conversation, until the game raises kTopicBegin for their info.
     private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), (WrittenResponse[] Responses, Action<FormId<Actor>, FormId<TopicInfo>>? Begun)> pendingLines = new();
 
+    // The responses of the added line the game chose for a speaker and a topic info of AddedDialogueLines,
+    // written into each dialogue item built for them until the next choice for them replaces them.
+    private readonly ConcurrentDictionary<(FormId<Actor> Speaker, FormId<TopicInfo> Info), (WrittenResponse[] Responses, Action<FormId<Actor>, FormId<TopicInfo>>? Begun)> chosenLines = new();
+
     internal void Install()
     {
         events.OnNewGameOrSaveLoading.Subscribe(_ => ClearSessionState());
@@ -119,7 +123,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     internal void RemoveGreeting(FormId<Actor> actorId, object owner) => RemoveRankedResponses(greetings, actorId, owner);
 
-    // The first greeting is the one written.
+    // Only the first greeting is written.
     internal bool IsFirstGreeting(FormId<Actor> actorId, object owner) => FindFirst(greetings, actorId)?.Owner == owner;
 
     internal void SetGoodbye(FormId<Actor> actorId, object owner, (int Priority, long Created) rank, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>, FormId<TopicInfo>>? begun) =>
@@ -159,6 +163,15 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
 
     internal void RemoveFormReplacedLine(FormId<Form> formId, DIALOGUE_DATA.Subtype subtype, object owner) =>
         formReplacedLines = [.. formReplacedLines.Where(entry => entry.FormId != formId || entry.Subtype != subtype || entry.Line.Owner != owner)];
+
+    internal void SetChosenLine(FormId<Actor> speakerId, FormId<TopicInfo> infoId, IReadOnlyList<ReplyResponse> responses, Action<FormId<Actor>, FormId<TopicInfo>>? begun) =>
+        chosenLines[(speakerId, infoId)] = (ToWrittenResponses(responses), begun);
+
+    // Whether a dialogue branch's goodbye, a replaced line, or a playing scene's silence applies to the speaker's lines of the subtype,
+    // each of which takes precedence over an added line. A branch's greeting is said only in a conversation, where OnUpdateInDialogue writes it over an added line.
+    internal bool PrecedesAddedLines(Actor speaker, DIALOGUE_DATA.Subtype subtype) =>
+        (subtype is DIALOGUE_DATA.Subtype.kIdle or DIALOGUE_DATA.Subtype.kNoticeCorpse && silencedRemarkers.ContainsKey(speaker.FormId))
+        || FindReplacement(speaker, subtype) != null;
 
     private static void RemoveOwner(ConcurrentDictionary<FormId<Actor>, HashSet<object>> ownersByActor, FormId<Actor> actorId, object owner)
     {
@@ -203,6 +216,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         greetings.Clear();
         replacedLines.Clear();
         pendingLines.Clear();
+        chosenLines.Clear();
     }
 
     private static WrittenResponse[] ToWrittenResponses(IReadOnlyList<ReplyResponse> responses) => [.. responses.SelectMany(ToWrittenResponses)];
@@ -234,7 +248,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             // The game can pass no response.
             if (response.Exists
                 && instance != null
-                && (!instance.topicInfoAddressesToResponses.IsEmpty || !instance.greetings.IsEmpty || instance.HasReplacedLines || !instance.pendingLines.IsEmpty)
+                && (!instance.topicInfoAddressesToResponses.IsEmpty || !instance.greetings.IsEmpty || instance.HasReplacedLines || !instance.pendingLines.IsEmpty || !instance.chosenLines.IsEmpty)
                 && instance.gameTarget.MenuTopicManager is { MenuOpen: true } menu
                 && menu.Speaker?.Address == speaker.Address
                 && menu.LastSelectedDialogue is { ParentTopicInfo: { } info } dialogue
@@ -243,18 +257,27 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             {
                 // An item built for this speaker and info outside a conversation, and never said, can leave an entry, which this line's kTopicBegin event would take as its own.
                 instance.pendingLines.TryRemove((speaker.FormId, info.FormId), out _);
-                if (instance.topicInfoAddressesToResponses.TryGetValue(info.Address, out WrittenResponse[]? writtenResponses))
+                bool isGreeting = info.ParentTopic?.Data.GetSubtype() == DIALOGUE_DATA.Subtype.kHello;
+                // A dialogue branch's greeting takes precedence over an added or a replaced greeting,
+                // so it is checked before the silent responses registered for an added greeting's info.
+                if (isGreeting && FindFirst(instance.greetings, speaker.FormId) is { } branchGreeting)
+                {
+                    instance.Write(speaker, info, responses, dialogue.Responses.Add, branchGreeting.Responses, branchGreeting.Begun, true);
+                    Silence(responses.Skip(branchGreeting.Responses.Length));
+                }
+                else if (instance.chosenLines.TryGetValue((speaker.FormId, info.FormId), out var chosenLine))
+                {
+                    instance.Write(speaker, info, responses, dialogue.Responses.Add, chosenLine.Responses, chosenLine.Begun, true);
+                    Silence(responses.Skip(chosenLine.Responses.Length));
+                }
+                else if (instance.topicInfoAddressesToResponses.TryGetValue(info.Address, out WrittenResponse[]? writtenResponses))
                 {
                     instance.Write(speaker, info, responses, dialogue.Responses.Add, writtenResponses, null, true);
                 }
-                else if (info.ParentTopic?.Data.GetSubtype() == DIALOGUE_DATA.Subtype.kHello)
+                else if (isGreeting && instance.FindReplacedLine(speaker, DIALOGUE_DATA.Subtype.kHello) is { } replacedGreeting)
                 {
-                    // A dialogue branch's greeting takes precedence over a replaced greeting.
-                    if ((FindFirst(instance.greetings, speaker.FormId) ?? instance.FindReplacedLine(speaker, DIALOGUE_DATA.Subtype.kHello)) is { } greeting)
-                    {
-                        instance.Write(speaker, info, responses, dialogue.Responses.Add, greeting.Responses, greeting.Begun, true);
-                        Silence(responses.Skip(greeting.Responses.Length));
-                    }
+                    instance.Write(speaker, info, responses, dialogue.Responses.Add, replacedGreeting.Responses, replacedGreeting.Begun, true);
+                    Silence(responses.Skip(replacedGreeting.Responses.Length));
                 }
             }
         }
@@ -279,6 +302,17 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
                 instance.pendingLines.TryRemove((builtSpeaker.FormId, builtInfo.FormId), out _);
             }
             if (instance != null
+                && !instance.chosenLines.IsEmpty
+                && ObjectReference.OrNull(speaker)?.AsActor() is { } chosenSpeaker
+                && TopicInfo.OrNull(info) is { } chosenInfo
+                && instance.chosenLines.TryGetValue((chosenSpeaker.FormId, chosenInfo.FormId), out var chosenLine)
+                && DialogueItem.OrNull(item) is { } chosenItem
+                && chosenItem.Responses.Get() is { Count: > 0 } chosenResponses)
+            {
+                instance.Write(chosenSpeaker, chosenInfo, chosenResponses, chosenItem.Responses.Add, chosenLine.Responses, chosenLine.Begun, false);
+                Silence(chosenResponses.Skip(chosenLine.Responses.Length));
+            }
+            else if (instance != null
                 && instance.topicInfoAddressesToResponses.TryGetValue(info, out WrittenResponse[]? writtenResponses)
                 && DialogueItem.OrNull(item) is { } dialogueItem
                 && dialogueItem.Responses.Get() is { Count: > 0 } responses

@@ -13,7 +13,7 @@ namespace SkyrimForge.PapyrusScripts;
 /// </summary>
 internal static class PapyrusWrapperRenderer
 {
-    private static readonly HashSet<string> keywords = [.. ("abstract as base bool break byte case catch char "
+    private static readonly HashSet<string> keywords = [.. ("__arglist __makeref __reftype __refvalue abstract as base bool break byte case catch char "
         + "checked class const continue decimal default delegate do double else enum event explicit extern "
         + "false finally fixed float for foreach goto if implicit in int interface internal is lock long "
         + "namespace new null object operator out override params private protected public readonly ref return "
@@ -49,9 +49,9 @@ internal static class PapyrusWrapperRenderer
 
     internal static string GetClassName(string scriptName) => scriptName + "Script";
 
-    internal static string GetParameterName(PapyrusParameter parameter)
+    internal static string GetIdentifier(string name)
     {
-        return keywords.Contains(parameter.Name) ? "@" + parameter.Name : parameter.Name;
+        return keywords.Contains(name) ? "@" + name : name;
     }
 
     internal static string GetMethodName(PapyrusFunction function)
@@ -132,7 +132,7 @@ internal static class PapyrusWrapperRenderer
                 omittedMembers.Add(new OmittedMember(script.Name, property.Name, PapyrusPropertyRenderer.GetClaimedReason(property.Name), property.Line));
                 continue;
             }
-            constants.Add(RenderHeading(property.Comment, "    ") + $"    public {instanceClass?.Declare(property.Name)}const {types.GetValueType(property.Type)} {property.Name} = {RenderLiteral(property.Type, property.Value, types)};");
+            constants.Add(RenderHeading(property.Comment, "    ") + $"    public {instanceClass?.Declare(property.Name)}const {types.GetValueType(property.Type)} {GetIdentifier(property.Name)} = {RenderLiteral(property.Type, property.Value, types)};");
         }
         var propertyRenderer = new PapyrusPropertyRenderer(script.Name, types, receiver, annotations, methods, omittedMembers, generatedNames, instanceClass);
         foreach (PapyrusProperty property in script.Properties.Where(property => !IsConstant(property, types)))
@@ -290,7 +290,7 @@ internal static class PapyrusWrapperRenderer
     /// <summary>An instance of a plugin's script is passed as the object it is bound to.</summary>
     private static string RenderArgument(PapyrusScript script, PapyrusFunction function, PapyrusParameter parameter, PapyrusTypes types, PapyrusAnnotations annotations)
     {
-        string name = GetParameterName(parameter);
+        string name = GetIdentifier(parameter.Name);
         if (types.GetScriptType(parameter.Type) == null)
         {
             return name;
@@ -310,7 +310,7 @@ internal static class PapyrusWrapperRenderer
         (Dictionary<int, string> typeParametersByIndex, string constraints) = GetTypeParameters(function, types);
         int requiredCount = function.Parameters.Count - CountDefaulted(function, types);
         IEnumerable<string> parameterList = function.Parameters.Select((parameter, i) =>
-            $"{RenderParameterType(function, parameter, types, typeParametersByIndex.TryGetValue(i, out string? typeParameter) ? typeParameter : null, AcceptsNone(script, function, parameter, types, annotations))} {GetParameterName(parameter)}"
+            $"{RenderParameterType(function, parameter, types, typeParametersByIndex.TryGetValue(i, out string? typeParameter) ? typeParameter : null, AcceptsNone(script, function, parameter, types, annotations))} {GetIdentifier(parameter.Name)}"
             + (i < requiredCount ? "" : $" = {GetParameterDefault(parameter, types)}"));
         string parameters = string.Join(", ", onClass && !function.IsGlobal ? parameterList.Prepend($"{receiver} self") : parameterList);
         string typeParameters = typeParametersByIndex.Count == 0 ? "" : $"<{string.Join(", ", typeParametersByIndex.Values)}>";
@@ -333,7 +333,7 @@ internal static class PapyrusWrapperRenderer
         // An extension block nests its members one level deeper than a class's.
         string indent = onClass || instanceClass != null ? "    " : "        ";
         // PapyrusArguments records the arguments and the call allocates them, so building the arguments throws only usage errors, and the task is returned directly.
-        List<string> arrayNames = [.. function.Parameters.Where(parameter => PapyrusTypes.IsArray(parameter.Type)).Select(GetParameterName)];
+        List<string> arrayNames = [.. function.Parameters.Where(parameter => PapyrusTypes.IsArray(parameter.Type)).Select(parameter => GetIdentifier(parameter.Name))];
         string call = $"Dispatcher.CallAsync{typeArgument}({string.Join(", ", arguments)})";
         string body = returnedScript != null ? returnedScript.ConvertResult(call, PapyrusTypes.IsArray(function.ReturnType)) : call + types.GetNullForgivingOperator(function.ReturnType);
         return (repeated ? "" : RenderSummary(function, headings, indent))

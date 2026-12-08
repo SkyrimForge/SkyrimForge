@@ -85,7 +85,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
             return;
         }
         string declaration = CSharpFormatting.RenderSummary(property.Comment, indent) + annotations.RenderPropertyObsolete(scriptName, property, types, receiver)
-            + $"{indent}public {Declare(property.Name)}{surfaceType} {property.Name}";
+            + $"{indent}public {Declare(property.Name)}{surfaceType} {PapyrusWrapperRenderer.GetIdentifier(property.Name)}";
         methods.Add(writeCall != null ? $$"""
             {{declaration}}
             {{indent}}{
@@ -130,7 +130,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
             return;
         }
         methods.Add($"{CSharpFormatting.RenderSummary(property.Comment, indent)}{annotations.RenderPropertyObsolete(scriptName, property, types, receiver)}"
-            + $"{indent}public {Declare(property.Name)}Task<{resultType}> {property.Name} => {getterCall};");
+            + $"{indent}public {Declare(property.Name)}Task<{resultType}> {PapyrusWrapperRenderer.GetIdentifier(property.Name)} => {getterCall};");
     }
 
     private void AddObjectOrArraySetter(PapyrusProperty property, string writeCall)

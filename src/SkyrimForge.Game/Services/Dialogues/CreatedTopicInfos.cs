@@ -10,13 +10,11 @@ internal static class CreatedTopicInfos
     internal static TopicInfo Create(Quest quest, DIALOGUE_TYPES.DIALOGUE_TYPE type, DIALOGUE_DATA.Subtype subtype)
     {
         Topic topic = RuntimeForms.Create(FormType.Dialogue).AsTopic()!.Value;
-        RuntimeForms.SetTemporary(topic, true);
         DIALOGUE_DATA data = topic.Data;
         data.Type = type;
         data.SetSubtype(subtype);
         topic.OwnerQuest = quest;
         TopicInfo info = RuntimeForms.Create(FormType.Info).AsTopicInfo()!.Value;
-        RuntimeForms.SetTemporary(info, true);
         info.ParentTopic = topic;
         info.DataInfo = SharedResponsesInfoId.Form;
         topic.TopicInfos.Replace([info]);

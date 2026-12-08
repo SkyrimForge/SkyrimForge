@@ -41,8 +41,6 @@ internal sealed class CreatedDialogueQuest
                 // A created quest has kRunOnce, and a quest that runs once does not start again after it stops.
                 QUEST_DATA data = createdQuest.Data;
                 data.Flags &= ~QuestFlag.kRunOnce;
-                // Excluded from saves. A runtime quest clears the flag between saves only because the journal hides a temporary quest's objectives, and this one has none.
-                RuntimeForms.SetTemporary(createdQuest, true);
                 gameTarget.DataHandler.AddFormToDataHandler(createdQuest);
                 setUp(createdQuest);
                 quest = createdQuest;

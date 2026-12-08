@@ -22,7 +22,6 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
     internal SceneRecord Build()
     {
         Scene gameScene = RuntimeForms.Create(FormType.Scene).AsScene()!.Value;
-        RuntimeForms.SetTemporary(gameScene, true);
         gameScene.ParentQuest = questRecord;
         // Despite its name, kStopOnQuestEnd makes the game stop the scene's quest as the scene stops.
         gameScene.Flags = Scene.Flag.kStopOnQuestEnd | (scene.IsInterruptible ? Scene.Flag.kInterruptible : Scene.Flag.kNone);
@@ -206,7 +205,6 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
         if (package.Travels)
         {
             Package travel = TravelPackages.Create(package.Speed) ?? throw new InvalidOperationException("The game created no travel package with a location.");
-            RuntimeForms.SetTemporary(travel, true);
             travels.Add(new SceneRecordTravel(travel, package, packages));
         }
         else
@@ -224,7 +222,6 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
         const int dialogueActionSize = 0x40;
         ConditionGlobal? lineCondition = line.Condition is { } condition ? CreateCondition(() => condition(scene)) : null;
         Topic topic = RuntimeForms.Create(FormType.Dialogue).AsTopic()!.Value;
-        RuntimeForms.SetTemporary(topic, true);
         DIALOGUE_DATA data = topic.Data;
         data.Type = DIALOGUE_TYPES.DIALOGUE_TYPE.kSceneDialogue;
         data.SetSubtype(DIALOGUE_DATA.Subtype.kScene);
@@ -233,7 +230,6 @@ internal sealed class SceneRecordBuilder(GameTarget gameTarget, VoiceSilencer vo
         foreach (var (i, variant) in line.Variants.Index())
         {
             TopicInfo info = RuntimeForms.Create(FormType.Info).AsTopicInfo()!.Value;
-            RuntimeForms.SetTemporary(info, true);
             info.ParentTopic = topic;
             info.DataInfo = CreatedTopicInfos.SharedResponsesInfoId.Form;
             info.InfoIndex = (ushort)i;

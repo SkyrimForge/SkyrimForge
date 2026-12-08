@@ -32,6 +32,8 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
     internal Quest CreateForm(string formName)
     {
         Quest record = RuntimeForms.Create(FormType.Quest).AsQuest()!.Value;
+        // The journal shows no objectives of a quest that states kTemporary, so the quest states it only while a save is written.
+        RuntimeForms.SetTemporary(record, false);
         record.AsTESFullName().SetFullName(formName);
         QUEST_DATA data = record.Data;
         data.QuestType = type;

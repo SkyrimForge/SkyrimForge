@@ -12,7 +12,6 @@ internal sealed class ConditionGlobal
     internal ConditionGlobal(Func<bool> condition)
     {
         global = RuntimeConditions.CreateGlobal();
-        RuntimeForms.SetTemporary(global, true);
         this.condition = condition;
     }
 

@@ -190,5 +190,5 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
 
     private string Declare(string name) => instanceClass?.Declare(name) ?? "";
 
-    internal static string GetClaimedReason(string name) => $"the script also declares a function named {name}, which is generated instead";
+    internal static string GetClaimedReason(string name) => $"the script also declares a function or event named {name}, which is generated instead";
 }

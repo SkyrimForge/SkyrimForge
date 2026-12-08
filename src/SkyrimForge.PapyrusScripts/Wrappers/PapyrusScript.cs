@@ -20,7 +20,7 @@ internal sealed class PapyrusScript(string name, string? parent, IReadOnlyList<s
 
     internal bool DeclaresNative => Functions.Any(function => function.IsNative);
 
-    private static readonly Regex declarationPattern = new(@"^\s*(?:([A-Za-z_]\w*(?:\s*\[\s*\])?)\s+)?Function\s+([A-Za-z_]\w*)\s*\(([^)]*)\)(.*)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    private static readonly Regex declarationPattern = new(@"^\s*(?:([A-Za-z_]\w*(?:\s*\[\s*\])?)\s+)?(?:Function|(Event))\s+([A-Za-z_]\w*)\s*\(([^)]*)\)(.*)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly Regex scriptnamePattern = new(@"^\s*Scriptname\s+([A-Za-z_]\w*)(?:\s+extends\s+([A-Za-z_]\w*))?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
@@ -37,13 +37,17 @@ internal sealed class PapyrusScript(string name, string? parent, IReadOnlyList<s
 
     private static readonly Regex readOnlyPropertyPattern = new(@"\bAutoReadOnly\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-    private static readonly Regex endFunctionPattern = new(@"^\s*EndFunction\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    private static readonly Regex endFunctionPattern = new(@"^\s*End(?:Function|Event)\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly Regex statePattern = new(@"^\s*(?:Auto\s+)?State\s+[A-Za-z_]\w*\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly Regex endStatePattern = new(@"^\s*EndState\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-    internal static PapyrusScript Read(string path, IEnumerable<string> lines)
+    /// <summary>
+    /// Reads a script's functions and properties, and its events if <paramref name="readsEvents"/> is true, as it is for a plugin's scripts.
+    /// A game class is read without events, since it declares each event with an empty body, which a script that extends the class replaces.
+    /// </summary>
+    internal static PapyrusScript Read(string path, IEnumerable<string> lines, bool readsEvents = false)
     {
         string? name = null;
         string? parent = null;
@@ -181,15 +185,17 @@ internal sealed class PapyrusScript(string name, string? parent, IReadOnlyList<s
                 name = scriptnameMatch.Groups[1].Value;
                 parent = scriptnameMatch.Groups[2].Success ? scriptnameMatch.Groups[2].Value : null;
             }
-            if (declarationPattern.Match(code) is { Success: true } declarationMatch)
+            if (declarationPattern.Match(code) is { Success: true } declarationMatch
+                && (readsEvents || !declarationMatch.Groups[2].Success))
             {
-                string flags = declarationMatch.Groups[4].Value;
+                string flags = declarationMatch.Groups[5].Value;
                 bool isNative = Regex.IsMatch(flags, @"\bnative\b", RegexOptions.IgnoreCase);
-                functions.Add(new PapyrusFunction(declarationMatch.Groups[2].Value, declarationMatch.Groups[1].Success ? declarationMatch.Groups[1].Value.Replace(" ", "") : null, Regex.IsMatch(flags, @"\bglobal\b", RegexOptions.IgnoreCase),
+                functions.Add(new PapyrusFunction(declarationMatch.Groups[3].Value, declarationMatch.Groups[1].Success ? declarationMatch.Groups[1].Value.Replace(" ", "") : null, Regex.IsMatch(flags, @"\bglobal\b", RegexOptions.IgnoreCase),
                     isNative,
-                    ReadParameters(declarationMatch.Groups[3].Value),
+                    ReadParameters(declarationMatch.Groups[4].Value),
                     comment.Length > 0 ? [comment] : [.. documentation],
-                    lineNumber));
+                    lineNumber)
+                { IsEvent = declarationMatch.Groups[2].Success });
                 afterDeclaration = true;
                 inBody = !isNative;
 
@@ -202,7 +208,10 @@ internal sealed class PapyrusScript(string name, string? parent, IReadOnlyList<s
 
         // The compiler requires a function declared in a state to be declared outside every state too, in this script or one it extends, so the state's declaration is left out.
         // It is removed after reading, not skipped, so its body and brace documentation do not attach to the function before it.
-        List<PapyrusFunction> declaredFunctions = [.. functions.Where((function, i) => !stateFunctionIndexes.Contains(i))];
+        // For an event, the declaration outside every state can be a game class's, which generates no member.
+        // So the first declaration of an event this script declares only in states is retained, without its documentation, which describes the version of one state.
+        HashSet<string> namesOutsideStates = new(functions.Where((function, i) => !stateFunctionIndexes.Contains(i)).Select(function => function.Name), StringComparer.OrdinalIgnoreCase);
+        List<PapyrusFunction> declaredFunctions = [.. functions.Select((function, i) => stateFunctionIndexes.Contains(i) ? function with { Comment = [] } : function).Where((function, i) => !stateFunctionIndexes.Contains(i) || (function.IsEvent && namesOutsideStates.Add(function.Name)))];
         return name != null ? new PapyrusScript(name, parent, header, declaredFunctions, properties) : throw new InvalidDataException($"{path} declares no Scriptname.");
     }
 

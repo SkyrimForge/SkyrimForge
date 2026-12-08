@@ -20,7 +20,7 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
     private static readonly DiagnosticDescriptor missingScriptname = new("SF1004", "The .psc declares no Scriptname", "{0} declares no Scriptname, so no C# is generated from it",
         category, DiagnosticSeverity.Error, isEnabledByDefault: true);
 
-    private static readonly DiagnosticDescriptor omittedMember = new("SF1005", "No C# member is generated for a Papyrus function or property",
+    private static readonly DiagnosticDescriptor omittedMember = new("SF1005", "No C# member is generated for a Papyrus function, event, or property",
         "No C# member is generated for {0}.{1} because {2}", category, DiagnosticSeverity.Warning, isEnabledByDefault: true);
 
     private static readonly Dictionary<string, string> views =
@@ -49,7 +49,7 @@ public sealed class PapyrusWrapperGenerator : IIncrementalGenerator
         bool isGenerated = lines.Any(line => line.StartsWith(PapyrusScriptDeclaration.GeneratedCommentPrefix, StringComparison.Ordinal));
         try
         {
-            return new PscFile(file.Path, text, PapyrusScript.Read(file.Path, lines), isGenerated);
+            return new PscFile(file.Path, text, PapyrusScript.Read(file.Path, lines, readsEvents: true), isGenerated);
         }
         catch (InvalidDataException)
         {

@@ -295,15 +295,22 @@ internal static class PapyrusWrapperRenderer
         {
             return name;
         }
-        return ScriptType.GetReceivers(name, PapyrusTypes.IsArray(parameter.Type), IsDeclaredOptional(parameter, types) || annotations.AcceptsNone(script.Name, function, parameter));
+        return ScriptType.GetReceivers(name, PapyrusTypes.IsArray(parameter.Type), IsDeclaredOptional(parameter, types) || AcceptsNone(script, function, parameter, types, annotations));
     }
+
+    /// <summary>
+    /// An event's object parameter accepts None, which the game passes to some event parameters, such as akItemReference of OnItemAdded for an item that is not persistent.
+    /// No event of the game's or SKSE's scripts declares an array parameter, so an array parameter follows the rule for a function's.
+    /// </summary>
+    private static bool AcceptsNone(PapyrusScript script, PapyrusFunction function, PapyrusParameter parameter, PapyrusTypes types, PapyrusAnnotations annotations) =>
+        (function.IsEvent && !PapyrusTypes.IsArray(parameter.Type) && types.CanBeNone(parameter.Type)) || annotations.AcceptsNone(script.Name, function, parameter);
 
     private static string RenderMember(PapyrusScript script, PapyrusFunction function, PapyrusTypes types, string? receiver, ICollection<string> headings, bool onClass, bool repeated, PapyrusAnnotations annotations, ScriptClass? instanceClass)
     {
         (Dictionary<int, string> typeParametersByIndex, string constraints) = GetTypeParameters(function, types);
         int requiredCount = function.Parameters.Count - CountDefaulted(function, types);
         IEnumerable<string> parameterList = function.Parameters.Select((parameter, i) =>
-            $"{RenderParameterType(function, parameter, types, typeParametersByIndex.TryGetValue(i, out string? typeParameter) ? typeParameter : null, annotations.AcceptsNone(script.Name, function, parameter))} {GetParameterName(parameter)}"
+            $"{RenderParameterType(function, parameter, types, typeParametersByIndex.TryGetValue(i, out string? typeParameter) ? typeParameter : null, AcceptsNone(script, function, parameter, types, annotations))} {GetParameterName(parameter)}"
             + (i < requiredCount ? "" : $" = {GetParameterDefault(parameter, types)}"));
         string parameters = string.Join(", ", onClass && !function.IsGlobal ? parameterList.Prepend($"{receiver} self") : parameterList);
         string typeParameters = typeParametersByIndex.Count == 0 ? "" : $"<{string.Join(", ", typeParametersByIndex.Values)}>";
@@ -330,6 +337,8 @@ internal static class PapyrusWrapperRenderer
         string call = $"Dispatcher.CallAsync{typeArgument}({string.Join(", ", arguments)})";
         string body = returnedScript != null ? returnedScript.ConvertResult(call, PapyrusTypes.IsArray(function.ReturnType)) : call + types.GetNullForgivingOperator(function.ReturnType);
         return (repeated ? "" : RenderSummary(function, headings, indent))
+            + (function.IsEvent ? CSharpFormatting.RenderDocElement("remarks",
+                "Calls the event as a function, as Papyrus code can, which runs it in this script alone and not in the other scripts bound to the object.", $"{indent}/// ") + "\n" : "")
             + annotations.RenderNote(script.Name, function, indent)
             + RenderArrayLengthException(arrayNames, indent)
             + (IsDeprecated(function) ? RenderPapyrusDeprecation(script, function, types, indent)

@@ -93,16 +93,23 @@ namespace
 		}
 	}
 	// For an object with no handle, such as an active magic effect with a UsUniqueID of 0, PackHandle binds a new script object that is not None, so None is written.
+	// SetNone writes the type kNone, and Papyrus then stores None in place of any object later assigned to the variable, so None is written with the class's type.
 	void PackObject(RE::BSScript::Variable* variable, const void* object, std::int32_t typeId)
 	{
 		RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
 		RE::BSScript::IObjectHandlePolicy* policy = machine != nullptr ? machine->GetObjectHandlePolicy() : nullptr;
-		if (object != nullptr && policy != nullptr && policy->GetHandleForObject(static_cast<RE::VMTypeID>(typeId), object) == policy->EmptyHandle())
+		if (object != nullptr && (policy == nullptr || policy->GetHandleForObject(static_cast<RE::VMTypeID>(typeId), object) != policy->EmptyHandle()))
 		{
-			variable->SetNone();
+			RE::BSScript::PackHandle(variable, object, static_cast<RE::VMTypeID>(typeId));
 			return;
 		}
-		RE::BSScript::PackHandle(variable, object, static_cast<RE::VMTypeID>(typeId));
+		RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo> type;
+		if (machine != nullptr && machine->GetScriptObjectType(static_cast<RE::VMTypeID>(typeId), type) && type)
+		{
+			*variable = RE::BSScript::Variable(RE::BSScript::TypeInfo(type->GetRawType()));
+			return;
+		}
+		variable->SetNone();
 	}
 	// An unlinked type is skipped, since its function tables are not yet valid.
 	RE::BSScript::IFunction* FindFunction(RE::BSScript::ObjectTypeInfo* objectType, const char* name)
@@ -246,47 +253,72 @@ SF_EXPORT std::int32_t SF_Papyrus_BindArgumentsFor(
 		{
 			return 8;
 		}
-		if (argument.pendingBinding == PendingBinding::Object)
+		const bool array = argument.pendingBinding == PendingBinding::ObjectArray;
+		if (array ? !declaredType.IsObjectArray() : !declaredType.IsObject())
 		{
-			if (!declaredType.IsObject())
-			{
-				return 6;
-			}
-			if (!resolved)
-			{
-				return 5;
-			}
-			if (argument.objects.front() != nullptr && !SF_Papyrus_FitsClass(argument.typeIds.front(), id))
-			{
-				return 11;
-			}
-			PackObject(&argument.value, argument.objects.front(), id);
-			continue;
+			return array ? 9 : 6;
 		}
-		if (!declaredType.IsObjectArray())
+		std::uint32_t failedIndex = 0;
+		if (const std::int32_t status = SF_Papyrus_WriteObjects(argument.value, declaredType, id, resolved, argument.objects.data(), argument.typeIds.data(),
+			static_cast<std::uint32_t>(argument.objects.size()), &failedIndex); status != 0)
 		{
-			return 9;
+			return status;
 		}
-		if (!resolved)
-		{
-			return 5;
-		}
-		RE::BSTSmartPointer<RE::BSScript::Array> array;
-		std::uint32_t objectCount = static_cast<std::uint32_t>(argument.objects.size());
-		if (!machine->CreateArray(declaredType, objectCount, array) || !array || array->size() != objectCount)
-		{
-			return 10;
-		}
-		for (std::uint32_t i = 0; i < objectCount; ++i)
-		{
-			if (argument.objects[i] != nullptr && !SF_Papyrus_FitsClass(argument.typeIds[i], id))
-			{
-				return 11;
-			}
-			PackObject(&(*array)[i], argument.objects[i], id);
-		}
-		argument.value.SetArray(array);
 	}
+	return 0;
+}
+std::int32_t SF_Papyrus_WriteObjects(RE::BSScript::Variable& variable, const RE::BSScript::TypeInfo& declaredType, std::int32_t classId, bool gameClass,
+	const void* const* objects, const std::int32_t* typeIds, std::uint32_t count, std::uint32_t* failedIndex)
+{
+	*failedIndex = 0;
+	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+	RE::BSScript::ObjectTypeInfo* scriptClass = declaredType.GetTypeInfo();
+	if (!gameClass && scriptClass == nullptr)
+	{
+		return 5;
+	}
+	std::vector<RE::BSTSmartPointer<RE::BSScript::Object>> instances(count);
+	for (std::uint32_t i = 0; i < count; ++i)
+	{
+		const bool fits = objects[i] == nullptr || (gameClass ? SF_Papyrus_FitsClass(typeIds[i], classId)
+			: SF_Papyrus_FindBoundObject(machine, objects[i], typeIds[i], scriptClass->GetName(), instances[i]) && instances[i]);
+		if (!fits)
+		{
+			*failedIndex = i;
+			return gameClass ? 11 : 12;
+		}
+	}
+	// A null object of a script's class is written as a None of that class, as PackObject writes it for a game class.
+	const auto write = [&](RE::BSScript::Variable& destination, std::uint32_t i)
+	{
+		if (gameClass)
+		{
+			PackObject(&destination, objects[i], classId);
+		}
+		else if (instances[i])
+		{
+			destination.SetObject(instances[i], scriptClass->GetRawType());
+		}
+		else
+		{
+			destination = RE::BSScript::Variable(RE::BSScript::TypeInfo(scriptClass->GetRawType()));
+		}
+	};
+	if (!declaredType.IsObjectArray())
+	{
+		write(variable, 0);
+		return 0;
+	}
+	RE::BSTSmartPointer<RE::BSScript::Array> array;
+	if (!machine->CreateArray(declaredType, count, array) || !array || array->size() != count)
+	{
+		return 10;
+	}
+	for (std::uint32_t i = 0; i < count; ++i)
+	{
+		write((*array)[i], i);
+	}
+	variable.SetArray(array);
 	return 0;
 }
 SF_EXPORT void SF_Papyrus_SetVariableObject(RE::BSScript::Variable* variable,

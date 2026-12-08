@@ -112,24 +112,24 @@ public sealed class PapyrusScriptDispatcher
     /// <summary>Writes an int into an Auto property of this script on a receiver.</summary>
     /// <remarks>Write a full property through <see cref="CallSetter(IPapyrusObject, string, int)"/>. Call on the game's thread.</remarks>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
-    /// <exception cref="InvalidOperationException">The property could not be written.</exception>
+    /// <exception cref="InvalidOperationException">The property could not be written, or it is declared as another type.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public void SetProperty(IPapyrusObject receiver, string propertyName, int value) => SetProperty(receiver, propertyName, variable => variable.SetSInt(value));
+    public void SetProperty(IPapyrusObject receiver, string propertyName, int value) => SetProperty(receiver, propertyName, TypeInfo.RawType.kInt, variable => variable.SetSInt(value));
 
     /// <summary>Writes a float into an Auto property of this script on a receiver.</summary>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/exception"/>
-    public void SetProperty(IPapyrusObject receiver, string propertyName, float value) => SetProperty(receiver, propertyName, variable => variable.SetFloat(value));
+    public void SetProperty(IPapyrusObject receiver, string propertyName, float value) => SetProperty(receiver, propertyName, TypeInfo.RawType.kFloat, variable => variable.SetFloat(value));
 
     /// <summary>Writes a bool into an Auto property of this script on a receiver.</summary>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/exception"/>
-    public void SetProperty(IPapyrusObject receiver, string propertyName, bool value) => SetProperty(receiver, propertyName, variable => variable.SetBool(value));
+    public void SetProperty(IPapyrusObject receiver, string propertyName, bool value) => SetProperty(receiver, propertyName, TypeInfo.RawType.kBool, variable => variable.SetBool(value));
 
     /// <summary>Writes a string into an Auto property of this script on a receiver. Null is written as the empty string.</summary>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/exception"/>
-    public void SetProperty(IPapyrusObject receiver, string propertyName, string? value) => SetProperty(receiver, propertyName, variable => variable.SetString(value ?? ""));
+    public void SetProperty(IPapyrusObject receiver, string propertyName, string? value) => SetProperty(receiver, propertyName, TypeInfo.RawType.kString, variable => variable.SetString(value ?? ""));
 
     /// <summary>
     /// Writes a Papyrus object, or None for null, into an Auto object property of this script on a receiver.
@@ -151,22 +151,22 @@ public sealed class PapyrusScriptDispatcher
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="values"/> has more than 128 entries.</exception>
-    /// <exception cref="InvalidOperationException">The property could not be written.</exception>
+    /// <exception cref="InvalidOperationException">The property could not be written, or it is declared as another type.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
     public void SetProperty(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<int>? values) =>
-        SetPropertyArray(receiver, propertyName, values, (entry, value) => entry.SetSInt(value));
+        SetPropertyArray(receiver, propertyName, values, TypeInfo.RawType.kIntArray, (entry, value) => entry.SetSInt(value));
 
     /// <summary>Writes an array of floats into an Auto array property of this script on a receiver. Null writes None, not an empty array.</summary>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
     public void SetProperty(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<float>? values) =>
-        SetPropertyArray(receiver, propertyName, values, (entry, value) => entry.SetFloat(value));
+        SetPropertyArray(receiver, propertyName, values, TypeInfo.RawType.kFloatArray, (entry, value) => entry.SetFloat(value));
 
     /// <summary>Writes an array of bools into an Auto array property of this script on a receiver. Null writes None, not an empty array.</summary>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
     public void SetProperty(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<bool>? values) =>
-        SetPropertyArray(receiver, propertyName, values, (entry, value) => entry.SetBool(value));
+        SetPropertyArray(receiver, propertyName, values, TypeInfo.RawType.kBoolArray, (entry, value) => entry.SetBool(value));
 
     /// <summary>
     /// Writes an array of strings into an Auto array property of this script on a receiver.
@@ -175,12 +175,17 @@ public sealed class PapyrusScriptDispatcher
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
     public void SetProperty(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<string?>? values) =>
-        SetPropertyArray(receiver, propertyName, values, (entry, value) => entry.SetString(value ?? ""));
+        SetPropertyArray(receiver, propertyName, values, TypeInfo.RawType.kStringArray, (entry, value) => entry.SetString(value ?? ""));
 
     /// <summary>Writes an array of Papyrus objects into an Auto array property of this script on a receiver. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="SetProperty(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <remarks>
+    /// A null entry is written as None.
+    /// A property declaring an array of a script's class stores that script's instance bound to each object, and the write fails if any object has none bound.
+    /// It also fails if an object does not fit the game class the entries declare. Every object is checked first, so a failed write writes nothing.
+    /// Write a full property through <see cref="CallSetter(IPapyrusObject, string, int)"/>. Call on the game's thread.
+    /// </remarks>
     /// <inheritdoc cref="SetProperty(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void SetProperty<TObject>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<TObject>? values) where TObject : IPapyrusObject
+    public void SetProperty<TObject>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<TObject?>? values) where TObject : IPapyrusObject
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
@@ -188,19 +193,19 @@ public sealed class PapyrusScriptDispatcher
         PapyrusPropertyAccessor.SetObjectArray(receiver, ScriptName, propertyName, values);
     }
 
-    internal void SetProperty(IPapyrusObject receiver, string propertyName, Action<Variable> setPropertyValue)
+    internal void SetProperty(IPapyrusObject receiver, string propertyName, TypeInfo.RawType writtenType, Action<Variable> setPropertyValue)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
-        PapyrusPropertyAccessor.Set(receiver, ScriptName, propertyName, setPropertyValue);
+        PapyrusPropertyAccessor.Set(receiver, ScriptName, propertyName, writtenType, setPropertyValue);
     }
 
-    private void SetPropertyArray<T>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<T>? values, Action<Variable, T> setEntry)
+    private void SetPropertyArray<T>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<T>? values, TypeInfo.RawType arrayType, Action<Variable, T> setEntry)
     {
         ArgumentNullException.ThrowIfNull(receiver);
         ArgumentException.ThrowIfNullOrEmpty(propertyName);
         PapyrusArguments.ThrowIfArrayTooLong(values);
-        PapyrusPropertyAccessor.SetArray(receiver, ScriptName, propertyName, values, setEntry);
+        PapyrusPropertyAccessor.SetArray(receiver, ScriptName, propertyName, values, arrayType, setEntry);
     }
 
     /// <summary>Runs the getter of a full property, which is a Papyrus function and not a stored variable.</summary>
@@ -237,40 +242,39 @@ public sealed class PapyrusScriptDispatcher
     public void CallSetter(IPapyrusObject receiver, string propertyName, string? value) => CallSetter(receiver, propertyName, variable => variable.SetString(value ?? ""));
 
     /// <summary>Runs a full object property's setter with a Papyrus object. Null writes None.</summary>
-    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/remarks"/>
+    /// <remarks>
+    /// A property declaring a script's class receives that script's instance bound to the object.
+    /// Returns once the write is accepted. The setter runs a frame or two later.
+    /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">
-    /// The setter could not be called, the property is not declared as an object, or the class of <paramref name="value"/> does not fit the class the property declares.
+    /// The setter could not be called, the property is not declared as an object, the class of <paramref name="value"/> does not fit the class the property declares,
+    /// or the property declares a script's class and no instance of it is bound to <paramref name="value"/>.
     /// </exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
-    public void CallSetter(IPapyrusObject receiver, string propertyName, IPapyrusObject? value)
-    {
-        ArgumentNullException.ThrowIfNull(receiver);
-        ArgumentException.ThrowIfNullOrEmpty(propertyName);
-        int classId = PapyrusPropertyAccessor.GetDeclaredClassId(ScriptName, propertyName, "write");
-        PapyrusDispatcher.Instance.SetProperty(receiver, ScriptName, propertyName, variable => PapyrusObjectType.Write(variable.Address, value, classId));
-    }
+    public void CallSetter(IPapyrusObject receiver, string propertyName, IPapyrusObject? value) =>
+        CallSetter(receiver, propertyName, argument => PapyrusPropertyAccessor.WriteObjects<IPapyrusObject>(ScriptName, propertyName, argument, [value], false));
 
     /// <summary>Runs a full array property's setter with an array of ints. Null writes None, not an empty array.</summary>
     /// <inheritdoc cref="CallSetter(IPapyrusObject, string, int)" path="/remarks"/>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="propertyName"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="values"/> has more than 128 entries.</exception>
-    /// <exception cref="InvalidOperationException">The setter could not be called, or the property is not declared as an array.</exception>
+    /// <exception cref="InvalidOperationException">The setter could not be called, or the property is declared as another type.</exception>
     /// <exception cref="ArgumentException"><paramref name="propertyName"/> is empty.</exception>
     public void CallSetter(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<int>? values) =>
-        CallSetterArray(receiver, propertyName, values, (entry, value) => entry.SetSInt(value));
+        CallSetterArray(receiver, propertyName, values, TypeInfo.RawType.kIntArray, (entry, value) => entry.SetSInt(value));
 
     /// <summary>Runs a full array property's setter with an array of floats. Null writes None, not an empty array.</summary>
     /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/remarks"/>
     /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
     public void CallSetter(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<float>? values) =>
-        CallSetterArray(receiver, propertyName, values, (entry, value) => entry.SetFloat(value));
+        CallSetterArray(receiver, propertyName, values, TypeInfo.RawType.kFloatArray, (entry, value) => entry.SetFloat(value));
 
     /// <summary>Runs a full array property's setter with an array of bools. Null writes None, not an empty array.</summary>
     /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/remarks"/>
     /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
     public void CallSetter(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<bool>? values) =>
-        CallSetterArray(receiver, propertyName, values, (entry, value) => entry.SetBool(value));
+        CallSetterArray(receiver, propertyName, values, TypeInfo.RawType.kBoolArray, (entry, value) => entry.SetBool(value));
 
     /// <summary>
     /// Runs a full array property's setter with an array of strings.
@@ -279,19 +283,23 @@ public sealed class PapyrusScriptDispatcher
     /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/remarks"/>
     /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
     public void CallSetter(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<string?>? values) =>
-        CallSetterArray(receiver, propertyName, values, (entry, value) => entry.SetString(value ?? ""));
+        CallSetterArray(receiver, propertyName, values, TypeInfo.RawType.kStringArray, (entry, value) => entry.SetString(value ?? ""));
 
-    /// <summary>Runs a full array property's setter with an array of Papyrus objects. Null writes None, not an empty array.</summary>
-    /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/remarks"/>
+    /// <summary>Runs a full array property's setter with an array of Papyrus objects. Null writes None, not an empty array, and a null entry writes None.</summary>
+    /// <remarks>
+    /// An array of a script's class receives that script's instance bound to each object.
+    /// Nothing is called if any object has none bound, or does not fit the game class the entries declare.
+    /// Returns once the write is accepted. The setter runs a frame or two later.
+    /// </remarks>
     /// <inheritdoc cref="CallSetter(IPapyrusObject, string, IReadOnlyCollection{int})" path="/exception"/>
-    public void CallSetter<TObject>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<TObject>? values) where TObject : IPapyrusObject
+    public void CallSetter<TObject>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<TObject?>? values) where TObject : IPapyrusObject
     {
         PapyrusArguments.ThrowIfArrayTooLong(values);
         CallSetter(receiver, propertyName, argument =>
         {
             if (values != null)
             {
-                PapyrusPropertyAccessor.WriteObjectArray(ScriptName, propertyName, argument, values);
+                PapyrusPropertyAccessor.WriteObjects(ScriptName, propertyName, argument, values, true);
             }
         });
     }
@@ -303,7 +311,7 @@ public sealed class PapyrusScriptDispatcher
         PapyrusDispatcher.Instance.SetProperty(receiver, ScriptName, propertyName, setPropertyValue);
     }
 
-    private void CallSetterArray<T>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<T>? values, Action<Variable, T> setEntry)
+    private void CallSetterArray<T>(IPapyrusObject receiver, string propertyName, IReadOnlyCollection<T>? values, TypeInfo.RawType arrayType, Action<Variable, T> setEntry)
     {
         PapyrusArguments.ThrowIfArrayTooLong(values);
         CallSetter(receiver, propertyName, argument =>
@@ -311,7 +319,7 @@ public sealed class PapyrusScriptDispatcher
             // Left unset for None. An empty array is a different value and is allocated.
             if (values != null)
             {
-                PapyrusPropertyAccessor.WriteArray(ScriptName, propertyName, argument, values, setEntry);
+                PapyrusPropertyAccessor.WriteArray(ScriptName, propertyName, argument, values, arrayType, setEntry);
             }
         });
     }

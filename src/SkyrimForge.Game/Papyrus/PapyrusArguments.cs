@@ -86,7 +86,10 @@ public sealed class PapyrusArguments
     /// <summary>Appends a string. Null is appended as the empty string.</summary>
     public PapyrusArguments Add(string? value) => Record(virtualMachineArgumentList => virtualMachineArgumentList.Append().SetString(value ?? ""));
 
-    /// <summary>Appends a Papyrus object, bound to the class the parameter declares.</summary>
+    /// <summary>
+    /// Appends a Papyrus object, bound to the class the parameter declares. A parameter declaring a script's class receives that script's instance bound to the object,
+    /// and the call fails if none is bound.
+    /// </summary>
     public PapyrusArguments Add(IPapyrusObject? papyrusObject)
     {
         nint objectAddress = papyrusObject?.Address ?? 0;
@@ -94,18 +97,22 @@ public sealed class PapyrusArguments
         return Record(virtualMachineArgumentList => virtualMachineArgumentList.AppendObject(objectAddress, typeId));
     }
 
-    /// <summary>Appends an array of Papyrus objects, bound to the class the parameter declares. Null or an empty sequence arrives in Papyrus as None.</summary>
+    /// <summary>
+    /// Appends an array of Papyrus objects, bound to the class the parameter declares.
+    /// Null and a null entry arrive in Papyrus as None, and an empty sequence as an empty array.
+    /// A parameter declaring an array of a script's class receives that script's instance bound to each object, and the call fails if any object has none bound.
+    /// </summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="objects"/> has more than 128 entries.</exception>
-    public PapyrusArguments Add<TObject>(IEnumerable<TObject>? objects) where TObject : IPapyrusObject
+    public PapyrusArguments Add<TObject>(IEnumerable<TObject?>? objects) where TObject : IPapyrusObject
     {
         if (objects == null)
         {
             return AddNone();
         }
-        TObject[] entries = [.. objects];
+        TObject?[] entries = [.. objects];
         ThrowIfArrayTooLong(entries, nameof(objects));
-        nint[] objectAddresses = [.. entries.Select(papyrusObject => papyrusObject.Address)];
-        int[] typeIds = [.. entries.Select(papyrusObject => PapyrusObjectType.GetTypeId(papyrusObject))];
+        nint[] objectAddresses = [.. entries.Select(papyrusObject => papyrusObject is null ? 0 : papyrusObject.Address)];
+        int[] typeIds = [.. entries.Select(papyrusObject => papyrusObject is null ? 0 : PapyrusObjectType.GetTypeId(papyrusObject))];
         return Record(virtualMachineArgumentList => virtualMachineArgumentList.AppendObjectArray(objectAddresses, typeIds));
     }
 

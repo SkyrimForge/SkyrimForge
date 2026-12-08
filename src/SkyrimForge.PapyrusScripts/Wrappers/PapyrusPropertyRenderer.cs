@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SkyrimForge.PapyrusScripts;
 
@@ -7,7 +8,8 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     ICollection<OmittedMember> omittedMembers, IEnumerable<string> generatedNames, ScriptClass? instanceClass = null)
 {
     // GlobalVariable declares a property Value, whose setter would be SetValue, and a function SetValue.
-    private readonly HashSet<string> claimedNames = new(generatedNames, StringComparer.OrdinalIgnoreCase);
+    // Each name maps to the reason a later member of that name is omitted.
+    private readonly Dictionary<string, string> claimedNames = generatedNames.Distinct(StringComparer.OrdinalIgnoreCase).ToDictionary(name => name, GetClaimedReason, StringComparer.OrdinalIgnoreCase);
 
     // An extension block nests its members one level deeper than a class's.
     private readonly string indent = instanceClass == null ? "        " : "    ";
@@ -21,17 +23,17 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         {
             omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"no C# type corresponds to the Papyrus type {property.Type}", property.Line));
         }
-        else if (scriptType != null && !property.IsAuto)
-        {
-            omittedMembers.Add(new OmittedMember(scriptName, property.Name, $"its type is the script {property.Type}, and only an Auto property of a script's type is generated", property.Line));
-        }
         else if (PapyrusWrapperRenderer.GetUnavailableReason(instanceClass, scriptName, property.Name) is { } unavailableReason)
         {
             omittedMembers.Add(new OmittedMember(scriptName, property.Name, unavailableReason, property.Line));
         }
+        else if (scriptType != null && property.IsAuto)
+        {
+            AddAutoScriptProperty(property, scriptType);
+        }
         else if (scriptType != null)
         {
-            AddScriptProperty(property, scriptType);
+            AddFullScriptProperty(property, scriptType);
         }
         else if (property.IsAuto)
         {
@@ -60,18 +62,26 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         AddProperty(property, surfaceType, readExpression, property.IsWritable ? writeCall : null);
     }
 
-    /// <summary>The variable stores an instance of the script, which is read and written as the object the instance is bound to.</summary>
-    private void AddScriptProperty(PapyrusProperty property, ScriptType scriptType)
+    /// <summary>The variable stores an instance of the script, or an array of them, which is read and written as the objects the instances are bound to.</summary>
+    private void AddAutoScriptProperty(PapyrusProperty property, ScriptType scriptType)
     {
-        string readExpression = $"Dispatcher.GetProperty<{scriptType.View}?>({receiverArgument}, \"{property.Name}\") is {{ }} receiver ? {scriptType.ClassName}.GetIfBound(receiver) : null";
-        AddProperty(property, scriptType.ClassName + "?", readExpression, property.IsWritable ? $"Dispatcher.SetProperty({receiverArgument}, \"{property.Name}\", value?.Receiver)" : null);
+        bool array = PapyrusTypes.IsArray(property.Type);
+        string readExpression = array
+            ? $"[.. Dispatcher.GetProperty<{scriptType.View}[]>({receiverArgument}, \"{property.Name}\")!.Select(receiver => {scriptType.ClassName}.GetBound(receiver))]"
+            : $"Dispatcher.GetProperty<{scriptType.View}?>({receiverArgument}, \"{property.Name}\") is {{ }} receiver ? {scriptType.ClassName}.GetIfBound(receiver) : null";
+        string writeCall = $"Dispatcher.SetProperty({receiverArgument}, \"{property.Name}\", {ScriptType.GetSetterReceivers(array)})";
+        // An array's setter is a method, as for any Auto array property.
+        AddProperty(property, scriptType.GetResultType(array), readExpression, property.IsWritable && !array ? writeCall : null);
+        if (property.IsWritable && array)
+        {
+            AddSetterMethod(property, $"{scriptType.GetParameterType(true)}? value", writeCall);
+        }
     }
 
     private void AddProperty(PapyrusProperty property, string surfaceType, string readExpression, string? writeCall)
     {
-        if (claimedNames.Contains(property.Name))
+        if (!TryClaim(property))
         {
-            omittedMembers.Add(new OmittedMember(scriptName, property.Name, GetClaimedReason(property.Name), property.Line));
             return;
         }
         string declaration = CSharpFormatting.RenderSummary(property.Comment, indent) + annotations.RenderPropertyObsolete(scriptName, property, types, receiver)
@@ -88,18 +98,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     private void AddFullProperty(PapyrusProperty property)
     {
         string surfaceType = types.GetDispatchResultType(property.Type);
-        bool claimed = claimedNames.Contains(property.Name);
-        if (property.IsReadable && !claimed)
-        {
-            claimedNames.Add(property.Name);
-            methods.Add($"{CSharpFormatting.RenderSummary(property.Comment, indent)}{annotations.RenderPropertyObsolete(scriptName, property, types, receiver)}"
-                + $"{indent}public {Declare(property.Name)}Task<{surfaceType}> {property.Name} => Dispatcher.CallGetterAsync<{surfaceType}>({receiverArgument}, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)};");
-        }
-        else if (property.IsReadable)
-        {
-            omittedMembers.Add(new OmittedMember(scriptName, property.Name, GetClaimedReason(property.Name), property.Line));
-        }
-
+        AddFullGetter(property, surfaceType, $"Dispatcher.CallGetterAsync<{surfaceType}>({receiverArgument}, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)}");
         if (!property.IsWritable)
         {
             return;
@@ -111,6 +110,27 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
             return;
         }
         AddObjectOrArraySetter(property, writeCall);
+    }
+
+    /// <summary>The getter and setter are Papyrus functions, which take and return the objects the instances are bound to.</summary>
+    private void AddFullScriptProperty(PapyrusProperty property, ScriptType scriptType)
+    {
+        bool array = PapyrusTypes.IsArray(property.Type);
+        AddFullGetter(property, scriptType.GetResultType(array), scriptType.ConvertResult($"Dispatcher.CallGetterAsync<{scriptType.GetDispatchType(array)}>({receiverArgument}, \"{property.Name}\")", array));
+        if (property.IsWritable)
+        {
+            AddSetterMethod(property, $"{scriptType.GetParameterType(array)}? value", $"Dispatcher.CallSetter({receiverArgument}, \"{property.Name}\", {ScriptType.GetSetterReceivers(array)})");
+        }
+    }
+
+    private void AddFullGetter(PapyrusProperty property, string resultType, string getterCall)
+    {
+        if (!property.IsReadable || !TryClaim(property))
+        {
+            return;
+        }
+        methods.Add($"{CSharpFormatting.RenderSummary(property.Comment, indent)}{annotations.RenderPropertyObsolete(scriptName, property, types, receiver)}"
+            + $"{indent}public {Declare(property.Name)}Task<{resultType}> {property.Name} => {getterCall};");
     }
 
     private void AddObjectOrArraySetter(PapyrusProperty property, string writeCall)
@@ -129,7 +149,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         }
 
         string? constraint = types.GetInterfaceType(element);
-        string entry = constraint == null ? types.GetValueType(element)! : "TObject";
+        string entry = constraint == null ? types.GetValueType(element)! : "TObject?";
         AddSetterMethod(property, $"IReadOnlyCollection<{entry}>? value", writeCall, constraint == null ? "" : "<TObject>",
             constraint == null ? "" : $" where TObject : {constraint}");
     }
@@ -137,9 +157,9 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     private void AddSetterMethod(PapyrusProperty property, string parameter, string writeCall, string typeParameters = "", string constraints = "")
     {
         string setterName = "Set" + property.Name;
-        if (claimedNames.Contains(setterName))
+        if (claimedNames.TryGetValue(setterName, out string? claimedReason))
         {
-            omittedMembers.Add(new OmittedMember(scriptName, setterName, GetClaimedReason(setterName), property.Line));
+            omittedMembers.Add(new OmittedMember(scriptName, setterName, claimedReason, property.Line));
             return;
         }
         if (PapyrusWrapperRenderer.GetUnavailableReason(instanceClass, scriptName, setterName) is { } unavailableReason)
@@ -147,13 +167,25 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
             omittedMembers.Add(new OmittedMember(scriptName, setterName, unavailableReason, property.Line));
             return;
         }
-        claimedNames.Add(setterName);
+        claimedNames.Add(setterName, $"the generated method {setterName} writes the property {property.Name}");
         string timingRemark = property.IsAuto ? "The value is in the object's variable when this returns." : "This returns once the Papyrus virtual machine has accepted the write, which runs a frame or two later and reports nothing.";
         string summary = CSharpFormatting.RenderDocElement("summary", $"Sets {scriptName}.{property.Name}. {timingRemark}", $"{indent}/// ");
         methods.Add($"""
             {summary}
             {indent}public {Declare(setterName)}void {setterName}{typeParameters}({parameter}){constraints} => {writeCall};
             """);
+    }
+
+    /// <summary>Claims the property's name, or reports the property omitted when an earlier member claimed it.</summary>
+    private bool TryClaim(PapyrusProperty property)
+    {
+        if (claimedNames.TryGetValue(property.Name, out string? claimedReason))
+        {
+            omittedMembers.Add(new OmittedMember(scriptName, property.Name, claimedReason, property.Line));
+            return false;
+        }
+        claimedNames.Add(property.Name, $"the script also declares a property named {property.Name}, which is generated instead");
+        return true;
     }
 
     private string Declare(string name) => instanceClass?.Declare(name) ?? "";

@@ -11,7 +11,7 @@ internal static class PapyrusPropertyAccessor
 {
     public static TValue? Get<TValue>(IPapyrusObject receiver, string className, string propertyName)
     {
-        Variable variable = GetPropertyVariable(receiver, className, propertyName, "read");
+        Variable variable = GetPropertyVariable(receiver, className, propertyName, "read", out _);
         return new PapyrusValue(variable, GetReadTypeId(className, propertyName)).As<TValue>();
     }
 
@@ -24,56 +24,40 @@ internal static class PapyrusPropertyAccessor
         return status is 0 or 5 && !PapyrusObjectType.IsForm(declaredClass) ? declaredClass : 0;
     }
 
-    public static void Set(IPapyrusObject receiver, string className, string propertyName, Action<Variable> setPropertyValue)
+    /// <summary>Runs <paramref name="setPropertyValue"/> on the property's variable, which must be declared as <paramref name="writtenType"/>.</summary>
+    public static void Set(IPapyrusObject receiver, string className, string propertyName, TypeInfo.RawType writtenType, Action<Variable> setPropertyValue)
     {
-        setPropertyValue(GetPropertyVariable(receiver, className, propertyName, "write"));
+        Variable variable = GetPropertyVariable(receiver, className, propertyName, "write", out TypeInfo.RawType declaredType);
+        if (declaredType != writtenType)
+        {
+            throw new InvalidOperationException($"{className}.{propertyName} is declared as {Name(declaredType)}, so {Name(writtenType)} cannot be written to it. Nothing was written.");
+        }
+        setPropertyValue(variable);
     }
 
     public static void SetObject(IPapyrusObject receiver, string className, string propertyName, IPapyrusObject? value)
     {
-        // The class is read first. The other order writes a handle into a variable declared as something else, without a report.
-        int status = ReadDeclaredClass(className, propertyName, out int classId);
-        if (status is not (0 or 5))
-        {
-            throw CreateClassException(status, className, propertyName, "write");
-        }
-        nint variable = GetPropertyVariable(receiver, className, propertyName, "write").Address;
-        if (status == 0)
-        {
-            PapyrusObjectType.Write(variable, value, classId);
-            return;
-        }
-        // Status 5 marks a script's class, whose variable stores the script instance bound to the value.
-        int writeStatus = NativePapyrus.SF_Papyrus_SetVariableScriptObject(variable, className, propertyName, value?.Address ?? 0, value == null ? 0 : PapyrusObjectType.GetTypeId(value));
-        if (writeStatus != 0)
-        {
-            throw new InvalidOperationException(writeStatus switch
-            {
-                1 => $"{className}.{propertyName} does not declare a script's class.",
-                2 => $"No instance of the script class {className}.{propertyName} declares is bound to the {value!.GetType().Name}, so the property cannot store it.",
-                _ => $"Writing {className}.{propertyName} returned the unrecognized status {writeStatus}."
-            });
-        }
+        WriteObjects<IPapyrusObject>(className, propertyName, GetPropertyVariable(receiver, className, propertyName, "write", out _), [value], false);
     }
 
-    public static void SetArray<T>(IPapyrusObject receiver, string className, string propertyName, IReadOnlyCollection<T>? values, Action<Variable, T> setEntry)
+    public static void SetArray<T>(IPapyrusObject receiver, string className, string propertyName, IReadOnlyCollection<T>? values, TypeInfo.RawType arrayType, Action<Variable, T> setEntry)
     {
         if (values == null)
         {
             ClearArray(receiver, className, propertyName);
             return;
         }
-        WriteArray(className, propertyName, GetPropertyVariable(receiver, className, propertyName, "write"), values, setEntry);
+        WriteArray(className, propertyName, GetPropertyVariable(receiver, className, propertyName, "write", out _), values, arrayType, setEntry);
     }
 
-    public static void SetObjectArray<TObject>(IPapyrusObject receiver, string className, string propertyName, IReadOnlyCollection<TObject>? objects) where TObject : IPapyrusObject
+    public static void SetObjectArray<TObject>(IPapyrusObject receiver, string className, string propertyName, IReadOnlyCollection<TObject?>? objects) where TObject : IPapyrusObject
     {
         if (objects == null)
         {
             ClearArray(receiver, className, propertyName);
             return;
         }
-        WriteObjectArray(className, propertyName, GetPropertyVariable(receiver, className, propertyName, "write"), objects);
+        WriteObjects(className, propertyName, GetPropertyVariable(receiver, className, propertyName, "write", out _), objects, true);
     }
 
     public static void ClearArray(IPapyrusObject receiver, string className, string propertyName)
@@ -94,49 +78,42 @@ internal static class PapyrusPropertyAccessor
         }
     }
 
-    internal static void WriteArray<T>(string className, string propertyName, Variable destination, IReadOnlyCollection<T> values, Action<Variable, T> setEntry)
+    internal static void WriteArray<T>(string className, string propertyName, Variable destination, IReadOnlyCollection<T> values, TypeInfo.RawType arrayType, Action<Variable, T> setEntry)
     {
-        foreach ((Variable entry, T value) in Allocate(className, propertyName, destination, values.Count).Entries.Zip(values))
+        int status = NativePapyrus.SF_Papyrus_PropertyArray(className, propertyName, destination.Address, arrayType, (uint)values.Count, out nint array);
+        if (status != 0)
+        {
+            throw CreateWriteException(status, className, propertyName, arrayType);
+        }
+        foreach ((Variable entry, T value) in Array_.FromAddress(array).GetEntries().Zip(values))
         {
             setEntry(entry, value);
         }
     }
 
-    internal static void WriteObjectArray<TObject>(string className, string propertyName, Variable destination, IReadOnlyCollection<TObject> objects) where TObject : IPapyrusObject
+    /// <summary>
+    /// Writes one object, or an array when <paramref name="array"/> is true, to a property declaring an object or an array of objects:
+    /// for a game class, each object bound to that class, and for a script's class, that script's instance bound to each object. A null object is written as None.
+    /// Every object is checked first, so a failed write writes nothing.
+    /// </summary>
+    internal static void WriteObjects<TObject>(string className, string propertyName, Variable destination, IReadOnlyCollection<TObject?> objects, bool array) where TObject : IPapyrusObject
     {
-        (IReadOnlyList<Variable> entries, int elementTypeId) =
-            Allocate(className, propertyName, destination, objects.Count);
-        foreach ((Variable entry, TObject papyrusObject) in entries.Zip(objects))
+        TObject?[] entries = [.. objects];
+        nint[] objectAddresses = [.. entries.Select(papyrusObject => papyrusObject is null ? 0 : papyrusObject.Address)];
+        int[] typeIds = [.. entries.Select(papyrusObject => papyrusObject is null ? 0 : PapyrusObjectType.GetTypeId(papyrusObject))];
+        int status = NativePapyrus.SF_Papyrus_SetVariableObjects(destination.Address, className, propertyName, array, objectAddresses, typeIds, (uint)entries.Length, out uint failedIndex);
+        string entry = array ? $" at entry {failedIndex}" : "";
+        switch (status)
         {
-            PapyrusObjectType.Write(entry.Address, papyrusObject, elementTypeId);
+            case 0:
+                return;
+            case 11:
+                throw new InvalidOperationException($"{className}.{propertyName} cannot store the {entries[failedIndex]!.GetType().Name}{entry}, because Papyrus would read it as the class the property declares. Nothing was written.");
+            case 12:
+                throw new InvalidOperationException($"No instance of the script class {className}.{propertyName} declares is bound to the object{entry}, so the property cannot store it. Nothing was written.");
+            default:
+                throw CreateWriteException(status, className, propertyName, array ? TypeInfo.RawType.kObjectArray : TypeInfo.RawType.kObject);
         }
-    }
-
-    private static (IReadOnlyList<Variable> Entries, int ElementTypeId) Allocate(string className, string propertyName, Variable destination, int count)
-    {
-        int status = NativePapyrus.SF_Papyrus_PropertyArray(className, propertyName, destination.Address, (uint)count, out nint array, out int elementTypeId);
-        if (status == 0)
-        {
-            return (Array_.FromAddress(array).GetEntries(), elementTypeId);
-        }
-        throw CreateArrayException(status, className, propertyName);
-    }
-
-    internal static int GetDeclaredClassId(string className, string propertyName, string operation)
-    {
-        int status = ReadDeclaredClass(className, propertyName, out int classId);
-        return status == 0 ? classId : throw CreateClassException(status, className, propertyName, operation);
-    }
-
-    private static int ReadDeclaredClass(string className, string propertyName, out int classId)
-    {
-        int status = NativePapyrus.SF_Papyrus_PropertyType(className, propertyName, out TypeInfo.RawType rawType, out classId);
-        // The type is kNone only for a property not found.
-        if (rawType is not (TypeInfo.RawType.kObject or TypeInfo.RawType.kNone))
-        {
-            throw new InvalidOperationException($"{className}.{propertyName} is not declared as an object, so no form, quest alias, or active magic effect can be written to it.");
-        }
-        return status;
     }
 
     public static PapyrusType? GetPropertyType(string className, string propertyName)
@@ -146,13 +123,13 @@ internal static class PapyrusPropertyAccessor
         {
             0 or 5 => new PapyrusType(rawType, declaredClass),
             3 => null,
-            _ => throw CreateClassException(status, className, propertyName, "lookup")
+            _ => throw CreateClassException(status, className, propertyName)
         };
     }
 
-    private static Variable GetPropertyVariable(IPapyrusObject receiver, string className, string propertyName, string operation)
+    private static Variable GetPropertyVariable(IPapyrusObject receiver, string className, string propertyName, string operation, out TypeInfo.RawType declaredType)
     {
-        int status = NativePapyrus.SF_Papyrus_PropertySlot(receiver.Address, PapyrusObjectType.GetTypeId(receiver), className, propertyName, out nint variableAddress);
+        int status = NativePapyrus.SF_Papyrus_PropertySlot(receiver.Address, PapyrusObjectType.GetTypeId(receiver), className, propertyName, out nint variableAddress, out declaredType);
         if (status == 0)
         {
             return Variable.FromAddress(variableAddress);
@@ -174,29 +151,43 @@ internal static class PapyrusPropertyAccessor
         });
     }
 
-    private static InvalidOperationException CreateClassException(int status, string className, string propertyName, string operation)
+    private static InvalidOperationException CreateClassException(int status, string className, string propertyName)
     {
         return new InvalidOperationException(status switch
         {
-            1 => $"There is no Papyrus virtual machine, so the {operation} of {className}.{propertyName} did not happen.",
+            1 => $"There is no Papyrus virtual machine, so the lookup of {className}.{propertyName} did not happen.",
             2 => $"The Papyrus virtual machine has no script class {className}, or the class did not link.",
             3 => $"{className} declares no property called {propertyName}.",
-            5 => $"{className}.{propertyName} declares a script's class rather than one of the game's classes, and C# writes an object to such a property only when it is Auto.",
             6 => $"Reading the class {className}.{propertyName} declares faulted.",
             _ => $"Reading the class {className}.{propertyName} declares returned the unrecognized status {status}."
         });
     }
 
-    private static InvalidOperationException CreateArrayException(int status, string className, string propertyName) => new(status switch
+    private static string Name(TypeInfo.RawType rawType) => rawType switch
+    {
+        TypeInfo.RawType.kInt => "an int",
+        TypeInfo.RawType.kFloat => "a float",
+        TypeInfo.RawType.kBool => "a bool",
+        TypeInfo.RawType.kString => "a string",
+        TypeInfo.RawType.kObject => "an object",
+        TypeInfo.RawType.kIntArray => "an int array",
+        TypeInfo.RawType.kFloatArray => "a float array",
+        TypeInfo.RawType.kBoolArray => "a bool array",
+        TypeInfo.RawType.kStringArray => "a string array",
+        TypeInfo.RawType.kObjectArray => "an object array",
+        _ => $"the type {rawType}"
+    };
+
+    private static InvalidOperationException CreateWriteException(int status, string className, string propertyName, TypeInfo.RawType writtenType) => new(status switch
         {
             1 => $"There is no Papyrus virtual machine, so {className}.{propertyName} was not written.",
             2 => $"The Papyrus virtual machine has no script class {className}, or the class did not link.",
             3 => $"{className} declares no property called {propertyName}.",
-            4 => $"{className}.{propertyName} is not declared as an array, so no array can be written to it.",
-            5 => $"{className}.{propertyName} declares entries of a script's class rather than one of the game's classes, so no array can be written to it from C#.",
-            6 => $"Reading the class the entries of {className}.{propertyName} declare faulted.",
-            7 => $"The Papyrus virtual machine did not allocate the array {className}.{propertyName} declares, or allocated one of another length.",
-            _ => $"Allocating the array for {className}.{propertyName} returned the unrecognized status {status}."
+            4 => $"{className}.{propertyName} is not declared as {Name(writtenType)}, so nothing was written to it.",
+            5 => $"{className}.{propertyName} declares an object type with no class, so nothing was written to it.",
+            6 => $"Reading the class {className}.{propertyName} declares faulted.",
+            10 => $"The Papyrus virtual machine did not allocate the array {className}.{propertyName} declares, or allocated one of another length.",
+            _ => $"Writing {className}.{propertyName} returned the unrecognized status {status}."
         });
 }
 
@@ -204,16 +195,16 @@ internal static partial class NativePapyrus
 {
     // The Papyrus VM's own GetPropertyValue and SetPropertyValue each return true and do nothing.
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_PropertySlot(nint receiver, int receiverTypeId, string className, string propertyName, out nint variableAddress);
+    internal static partial int SF_Papyrus_PropertySlot(nint receiver, int receiverTypeId, string className, string propertyName, out nint variableAddress, out TypeInfo.RawType rawType);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_PropertyType(string className, string propertyName, out TypeInfo.RawType rawType, out int typeId);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_SetVariableScriptObject(nint variable, string className, string propertyName, nint papyrusObject, int typeId);
+    internal static partial int SF_Papyrus_SetVariableObjects(nint variable, string className, string propertyName, [MarshalAs(UnmanagedType.U1)] bool array, [In] nint[] objects, [In] int[] typeIds, uint count, out uint failedIndex);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_PropertyArray(string className, string propertyName, nint variable, uint size, out nint array, out int elementTypeId);
+    internal static partial int SF_Papyrus_PropertyArray(string className, string propertyName, nint variable, TypeInfo.RawType arrayType, uint size, out nint array);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_ClearPropertyArray(nint receiver, int receiverTypeId, string className, string propertyName);

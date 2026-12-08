@@ -73,13 +73,14 @@ internal sealed class VirtualMachineArgumentList
             2 => $"The Papyrus virtual machine has no script class {className}, or the class did not link.",
             3 => $"Neither {className} nor any class it inherits from has a function {functionName}.",
             4 => $"{className}.{functionName} declares {declaredCount} parameter(s), but {count} argument(s) were passed.",
-            5 => $"{className}.{functionName} declares an object parameter of a script's class rather than one of the game's classes, so no object can be passed to it from C#.",
+            5 => $"{className}.{functionName} declares an object parameter with no class.",
             6 => $"{className}.{functionName} received a form, a quest alias, or an active magic effect for a parameter that is not an object.",
             7 => $"{className}.{functionName} received a scalar for a parameter that is an object.",
             8 => $"Reading a declared parameter type of {className}.{functionName} faulted.",
             9 => $"{className}.{functionName} received an array of objects for a parameter that is not an array of objects.",
             10 => $"The Papyrus virtual machine did not allocate the array {className}.{functionName} declares, or allocated one of another length.",
             11 => $"{className}.{functionName} received an object of a class its parameter does not accept, such as a quest alias where a form is declared.",
+            12 => $"{className}.{functionName} received an object to which no instance of the script class its parameter declares is bound.",
             _ => $"Binding the arguments for {className}.{functionName} returned the unrecognized status {status}."
         });
     }

@@ -159,6 +159,10 @@ internal static class PapyrusWrapperRenderer
         {
             usings.Add("System.Collections.Generic");
         }
+        if (methods.Concat(staticMethods).Any(member => member.IndexOf(".Select(", StringComparison.Ordinal) >= 0))
+        {
+            usings.Add("System.Linq");
+        }
         if (methods.Concat(staticMethods).Any(member => member.IndexOf("[Obsolete(", StringComparison.Ordinal) >= 0
             || member.IndexOf("ArgumentOutOfRangeException", StringComparison.Ordinal) >= 0))
         {
@@ -274,11 +278,24 @@ internal static class PapyrusWrapperRenderer
 
     private static string? FindUnmappedType(PapyrusFunction function, PapyrusTypes types)
     {
-        if (function.ReturnType != null && types.GetValueType(function.ReturnType) == null)
+        if (function.ReturnType != null && !IsMapped(function.ReturnType, types))
         {
             return function.ReturnType;
         }
-        return function.Parameters.FirstOrDefault(parameter => types.GetValueType(parameter.Type) == null)?.Type;
+        return function.Parameters.FirstOrDefault(parameter => !IsMapped(parameter.Type, types))?.Type;
+    }
+
+    private static bool IsMapped(string papyrusType, PapyrusTypes types) => types.GetValueType(papyrusType) != null || types.GetScriptType(papyrusType) != null;
+
+    /// <summary>An instance of a plugin's script is passed as the object it is bound to.</summary>
+    private static string RenderArgument(PapyrusScript script, PapyrusFunction function, PapyrusParameter parameter, PapyrusTypes types, PapyrusAnnotations annotations)
+    {
+        string name = GetParameterName(parameter);
+        if (types.GetScriptType(parameter.Type) == null)
+        {
+            return name;
+        }
+        return ScriptType.GetReceivers(name, PapyrusTypes.IsArray(parameter.Type), IsDeclaredOptional(parameter, types) || annotations.AcceptsNone(script.Name, function, parameter));
     }
 
     private static string RenderMember(PapyrusScript script, PapyrusFunction function, PapyrusTypes types, string? receiver, ICollection<string> headings, bool onClass, bool repeated, PapyrusAnnotations annotations, ScriptClass? instanceClass)
@@ -286,12 +303,13 @@ internal static class PapyrusWrapperRenderer
         (Dictionary<int, string> typeParametersByIndex, string constraints) = GetTypeParameters(function, types);
         int requiredCount = function.Parameters.Count - CountDefaulted(function, types);
         IEnumerable<string> parameterList = function.Parameters.Select((parameter, i) =>
-            $"{RenderParameterType(parameter, types, typeParametersByIndex.TryGetValue(i, out string? typeParameter) ? typeParameter : null, annotations.AcceptsNone(script.Name, function, parameter))} {GetParameterName(parameter)}"
+            $"{RenderParameterType(function, parameter, types, typeParametersByIndex.TryGetValue(i, out string? typeParameter) ? typeParameter : null, annotations.AcceptsNone(script.Name, function, parameter))} {GetParameterName(parameter)}"
             + (i < requiredCount ? "" : $" = {GetParameterDefault(parameter, types)}"));
         string parameters = string.Join(", ", onClass && !function.IsGlobal ? parameterList.Prepend($"{receiver} self") : parameterList);
         string typeParameters = typeParametersByIndex.Count == 0 ? "" : $"<{string.Join(", ", typeParametersByIndex.Values)}>";
         string? resultType = function.ReturnType == null ? null : GetResultType(script, function, types, annotations);
-        string typeArgument = resultType == null ? "" : $"<{resultType}>";
+        ScriptType? returnedScript = function.ReturnType == null ? null : types.GetScriptType(function.ReturnType);
+        string typeArgument = resultType == null ? "" : $"<{returnedScript?.GetDispatchType(PapyrusTypes.IsArray(function.ReturnType)) ?? resultType}>";
         string hidingModifier = instanceClass?.Declare(GetMethodName(function)) ?? "";
 
         List<string> arguments = [];
@@ -302,20 +320,22 @@ internal static class PapyrusWrapperRenderer
         arguments.Add($"\"{function.Name}\"");
         if (function.Parameters.Count > 0)
         {
-            arguments.Add("new PapyrusArguments()" + string.Concat(function.Parameters.Select(parameter => $".Add({GetParameterName(parameter)})")));
+            arguments.Add("new PapyrusArguments()" + string.Concat(function.Parameters.Select(parameter => $".Add({RenderArgument(script, function, parameter, types, annotations)})")));
         }
 
         // An extension block nests its members one level deeper than a class's.
         string indent = onClass || instanceClass != null ? "    " : "        ";
         // PapyrusArguments records the arguments and the call allocates them, so building the arguments throws only usage errors, and the task is returned directly.
         List<string> arrayNames = [.. function.Parameters.Where(parameter => PapyrusTypes.IsArray(parameter.Type)).Select(GetParameterName)];
+        string call = $"Dispatcher.CallAsync{typeArgument}({string.Join(", ", arguments)})";
+        string body = returnedScript != null ? returnedScript.ConvertResult(call, PapyrusTypes.IsArray(function.ReturnType)) : call + types.GetNullForgivingOperator(function.ReturnType);
         return (repeated ? "" : RenderSummary(function, headings, indent))
             + annotations.RenderNote(script.Name, function, indent)
             + RenderArrayLengthException(arrayNames, indent)
             + (IsDeprecated(function) ? RenderPapyrusDeprecation(script, function, types, indent)
                 : annotations.RenderFunctionObsolete(script, function, types, receiver, onClass, typeParametersByIndex, constraints, indent))
             + $"{indent}public {(onClass ? "static " : "")}{hidingModifier}{(resultType == null ? "Task" : $"Task<{resultType}>")} "
-            + $"{GetMethodName(function)}{typeParameters}({parameters}){constraints} => Dispatcher.CallAsync{typeArgument}({string.Join(", ", arguments)}){types.GetNullForgivingOperator(function.ReturnType)};";
+            + $"{GetMethodName(function)}{typeParameters}({parameters}){constraints} => {body};";
     }
 
     private static string RenderArrayLengthException(IReadOnlyList<string> arrayNames, string indent)
@@ -456,6 +476,10 @@ internal static class PapyrusWrapperRenderer
 
     private static string GetResultType(PapyrusScript script, PapyrusFunction function, PapyrusTypes types, PapyrusAnnotations annotations)
     {
+        if (types.GetScriptType(function.ReturnType!) is { } scriptType)
+        {
+            return scriptType.GetResultType(PapyrusTypes.IsArray(function.ReturnType));
+        }
         string resultType = types.GetDispatchResultType(function.ReturnType!);
         return PapyrusTypes.IsArray(function.ReturnType) && annotations.ReturnsNoneEntries(script.Name, function) ? resultType.Substring(0, resultType.Length - 2) + "?[]" : resultType;
     }
@@ -463,14 +487,22 @@ internal static class PapyrusWrapperRenderer
     /// <summary>
     /// Papyrus accepts None for any object or array, but an unmarked null is likelier a caller's mistake,
     /// so a parameter is nullable only if the script defaults it to None or <paramref name="acceptsNone"/> is true.
+    /// An entry typed as a game class's interface is nullable for a function written in Papyrus,
+    /// since a view is a struct and None can be written to such an array only as a <c>null</c> entry.
+    /// A native function's entries are not, since its code may not check an entry for None.
     /// </summary>
-    internal static string RenderParameterType(PapyrusParameter parameter, PapyrusTypes types, string? typeParameter, bool acceptsNone = false)
+    internal static string RenderParameterType(PapyrusFunction function, PapyrusParameter parameter, PapyrusTypes types, string? typeParameter, bool acceptsNone)
     {
         string declaration;
-        if (PapyrusTypes.IsArray(parameter.Type))
+        if (types.GetScriptType(parameter.Type) is { } scriptType)
+        {
+            declaration = scriptType.GetParameterType(PapyrusTypes.IsArray(parameter.Type));
+        }
+        else if (PapyrusTypes.IsArray(parameter.Type))
         {
             string element = PapyrusTypes.GetElementTypeName(parameter.Type);
-            declaration = $"IReadOnlyCollection<{typeParameter ?? types.GetInterfaceType(element) ?? PapyrusTypes.GetElementType(types.GetValueType(element)!)}>";
+            string? interfaceEntry = typeParameter ?? types.GetInterfaceType(element);
+            declaration = $"IReadOnlyCollection<{(interfaceEntry == null ? PapyrusTypes.GetElementType(types.GetValueType(element)!) : function.IsNative ? interfaceEntry : interfaceEntry + "?")}>";
         }
         else
         {

@@ -34,10 +34,14 @@ internal sealed class PapyrusTypes(IReadOnlyDictionary<string, string> views, IR
         return mappedType == null ? null : array ? mappedType + "[]" : mappedType;
     }
 
-    /// <summary>Returns the class of a plugin's script, or null for any other type. A game class whose source the plugin includes is a view, not a script's class.</summary>
+    /// <summary>
+    /// Returns the class of a plugin's script for that script's type or an array of it, or null for any other type.
+    /// A game class whose source the plugin includes is a view, not a script's class.
+    /// </summary>
     internal ScriptType? GetScriptType(string papyrusType)
     {
-        return !views.ContainsKey(papyrusType) && scriptTypes != null && scriptTypes.TryGetValue(papyrusType, out ScriptType? scriptType) ? scriptType : null;
+        string element = IsArray(papyrusType) ? GetElementTypeName(papyrusType) : papyrusType;
+        return !views.ContainsKey(element) && scriptTypes != null && scriptTypes.TryGetValue(element, out ScriptType? scriptType) ? scriptType : null;
     }
 
     internal string? GetInterfaceType(string papyrusType)
@@ -57,7 +61,7 @@ internal sealed class PapyrusTypes(IReadOnlyDictionary<string, string> views, IR
 
     internal bool CanBeNone(string papyrusType)
     {
-        return GetValueType(papyrusType) != null && (IsArray(papyrusType) || !IsScalar(papyrusType));
+        return (GetValueType(papyrusType) != null && (IsArray(papyrusType) || !IsScalar(papyrusType))) || GetScriptType(papyrusType) != null;
     }
 
     /// <summary>An object is nullable, since Papyrus can return None for one. A scalar has no None, and an array that is None reads as empty.</summary>

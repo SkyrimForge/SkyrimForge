@@ -78,6 +78,16 @@ bool SF_Papyrus_DeclaredClassSafely(RE::BSScript::Internal::VirtualMachine* mach
 
 bool SF_Papyrus_FindScriptType(RE::BSScript::Internal::VirtualMachine* machine, const char* className, RE::BSTSmartPointer<RE::BSScript::ObjectTypeInfo>& type);
 
+bool SF_Papyrus_FindBoundObject(RE::BSScript::Internal::VirtualMachine* machine, const void* receiver, std::int32_t receiverTypeId,
+	const char* className, RE::BSTSmartPointer<RE::BSScript::Object>& out);
+// Writes the single object, for which count is 1, or an array of the objects when declaredType is an array. For a game class, gameClass is true and classId names it,
+// and each object is written bound to that class. Otherwise each object's instance of the script class declaredType names is written.
+// A null object is written as a None of the class. Every object is checked first, so a failure writes nothing.
+// Returns 0, 5 for a declared object type with no class, 11 for an object that does not fit the game class, 12 for an object with no instance of the script class bound to it,
+// whose index is written to failedIndex for 11 and 12, and 10 for an array the VM did not allocate.
+std::int32_t SF_Papyrus_WriteObjects(RE::BSScript::Variable& variable, const RE::BSScript::TypeInfo& declaredType, std::int32_t classId, bool gameClass,
+	const void* const* objects, const std::int32_t* typeIds, std::uint32_t count, std::uint32_t* failedIndex);
+
 void SF_AttachGeneratedEventSinks(bool dataLoaded);
 
 std::uintptr_t SF_VTable_Lookup(const char* name, std::uint32_t table);

@@ -17042,9 +17042,6 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSScript__IVMSaveLoadInterface_GetReadableStringTable(nint self);
 
     [LibraryImport(library)]
-    internal static partial int SF_BSScript__IVMSaveLoadInterface_GetReadableTypeTable(nint self, ref Entry_string_BSScript_ObjectTypeInfo buffer, int capacity);
-
-    [LibraryImport(library)]
     internal static partial byte SF_BSScript__IVMSaveLoadInterface_GetSaveGameVersion(nint self);
 
     [LibraryImport(library)]
@@ -17053,9 +17050,6 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__IVMSaveLoadInterface_GetWritableStringTable(nint self);
-
-    [LibraryImport(library)]
-    internal static partial int SF_BSScript__IVMSaveLoadInterface_GetWritableTypeTable(nint self, ref Entry_string_BSScript_ObjectTypeInfo buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__IVMSaveLoadInterface_LoadGame(nint self, nint wrapper, nint handle);
@@ -17607,9 +17601,6 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSScript__Internal__VirtualMachine_GetReadableStringTable(nint self);
 
     [LibraryImport(library)]
-    internal static partial int SF_BSScript__Internal__VirtualMachine_GetReadableTypeTable(nint self, ref Entry_string_BSScript_ObjectTypeInfo buffer, int capacity);
-
-    [LibraryImport(library)]
     internal static partial byte SF_BSScript__Internal__VirtualMachine_GetSaveGameVersion(nint self);
 
     [LibraryImport(library)]
@@ -17618,9 +17609,6 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__Internal__VirtualMachine_GetWritableStringTable(nint self);
-
-    [LibraryImport(library)]
-    internal static partial int SF_BSScript__Internal__VirtualMachine_GetWritableTypeTable(nint self, ref Entry_string_BSScript_ObjectTypeInfo buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__Internal__VirtualMachine_HandleCObjectDeletion(nint self, ulong handle);

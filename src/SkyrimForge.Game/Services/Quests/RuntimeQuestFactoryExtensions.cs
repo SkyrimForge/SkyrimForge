@@ -20,9 +20,12 @@ public static class RuntimeQuestFactoryExtensions
         public static IRuntimeQuestFactory CreateWithoutGame(ILog log)
         {
             ArgumentNullException.ThrowIfNull(log);
-            return RuntimeQuestFactory.CreateWithoutGame(EmptyGameEvents.Create(), new SessionWithoutGame(), IPerPluginSavedState.CreateWithoutGame(),
-                // Null since only the host installs the console's hook.
-                consoleCommands: null, log);
+            return RuntimeQuestFactory.CreateWithoutGame(
+                EmptyGameEvents.Create(),
+                new SessionWithoutGame(),
+                IPerPluginSavedState.CreateWithoutGame(),
+                consoleCommands: null, // Null since only the host installs the console's hook.
+                log);
         }
     }
 

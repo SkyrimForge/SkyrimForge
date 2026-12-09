@@ -79,18 +79,20 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
 
     internal IEnumerable<RuntimeQuestScenes> Scenes => quests.Select(quest => quest.Scenes);
 
-    internal static RuntimeQuestFactory CreateWithoutGame(IGameEvents events, IGameSession session, IPerPluginSavedState savedState, RuntimeQuestConsoleCommands? consoleCommands, ILog log) =>
-        new(GameTarget.CreateWithoutGame(), events, session,
-            // Read only after the game has loaded its data, begun writing a save, or returned one of its references, none of which happens without the game.
-            timekeeper: null!,
-            // Read only as the game loads its data.
-            functionHooks: null!,
+    internal static RuntimeQuestFactory CreateWithoutGame(IGameEvents events, IGameSession session, IPerPluginSavedState savedState, RuntimeQuestConsoleCommands? consoleCommands, ILog log)
+    {
+        return new RuntimeQuestFactory(
+            GameTarget.CreateWithoutGame(),
+            events,
+            session,
+            timekeeper: null!, // Read only after the game has loaded its data, begun writing a save, or returned one of its references, none of which happens without the game.
+            functionHooks: null!, // Read only as the game loads its data.
             savedState,
-            // Read only by a scene that has started, and a scene starts only after the game has loaded its data.
-            voiceSilencer: null!,
-            // Null since PluginVoices reads the game's Data folder.
-            voices: null,
-            consoleCommands, log);
+            voiceSilencer: null!, // Read only by a scene that has started, and a scene starts only after the game has loaded its data.
+            voices: null, // Null since PluginVoices reads the game's Data folder.
+            consoleCommands,
+            log);
+    }
 
     public IReadOnlyList<IRuntimeQuest> Quests => quests;
 

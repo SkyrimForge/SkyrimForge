@@ -7,19 +7,34 @@ using System.Threading.Tasks;
 
 namespace SkyrimForge.Game;
 
-internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDialogueLines addedDialogueLines, PluginVoices voices, IPerPluginSavedState savedState, ITimekeeper timekeeper, IGameSession session, ILog log) : IDialogueLineReplacer
+internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDialogueLines addedDialogueLines, PluginVoices? voices, IPerPluginSavedState savedState, ITimekeeper timekeeper, IGameSession session, ILog log) : IDialogueLineReplacer
 {
     private const string keyPrefix = "SkyrimForge.DialogueLineReplacer.";
 
     // The keys of the lines this plugin has added, including lines since removed.
     private readonly HashSet<string> keys = new(StringComparer.Ordinal);
 
+    // Each null but voices is read only by a handler of a game event, by AddedDialogueLines.Install, which only the host calls, by the detour Install adds,
+    // or by a call that takes an actor or a form. Without the game no event is raised and no actor or form exists.
+    internal static DialogueLineReplacer CreateWithoutGame()
+    {
+        var addedDialogueLines = new AddedDialogueLines(voiceSilencer: null!, functionHooks: null!, gameTarget: null!, EmptyGameEvents.Create(), timekeeper: null!, session: null!, log: null!);
+        return new DialogueLineReplacer(
+            voiceSilencer: null!,
+            addedDialogueLines,
+            voices: null, // Null since PluginVoices reads the game's Data folder.
+            IPerPluginSavedState.CreateWithoutGame(),
+            timekeeper: null!,
+            session: null!,
+            log: null!);
+    }
+
     public void Replace<TActor>(TActor actor, DIALOGUE_DATA.Subtype subtype, IEnumerable<TopicResponse> responses, Func<ReplacedLineContext, Task>? beginCallback = null)
         where TActor : IActor
     {
         ArgumentNullException.ThrowIfNull(responses);
         Actor speaker = actor.GetFormId<Actor>().Form;
-        voiceSilencer.SetReplacedLine(speaker.FormId, subtype, this, voices.ToReplyResponses(responses, speaker), CreateBegun(subtype, beginCallback));
+        voiceSilencer.SetReplacedLine(speaker.FormId, subtype, this, voices!.ToReplyResponses(responses, speaker), CreateBegun(subtype, beginCallback));
     }
 
     public void Replace(ActorBase actorBase, DIALOGUE_DATA.Subtype subtype, IEnumerable<TopicResponse> responses, Func<ReplacedLineContext, Task>? beginCallback = null) =>
@@ -64,13 +79,13 @@ internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDia
         // Fixed voice files in the plugin's subdirectory are checked now, so a missing one throws as the lines are added.
         foreach (TopicResponse response in addedLines.SelectMany(line => line.FixedResponses))
         {
-            voices.CheckPluginVoiceFile(response);
+            voices?.CheckPluginVoiceFile(response);
         }
         if (keys.Contains(key))
         {
             throw new ArgumentException($"This plugin has already added lines with the key \"{key}\".", nameof(key));
         }
-        AddedLineList list = new(key, subtype, addedLines, saysAllBeforeRepeating, savedState.GetStringSet($"{keyPrefix}{key}.said"), voices, addedDialogueLines.WaitForEnd, addedDialogueLines.Remove, timekeeper, session, log);
+        AddedLineList list = new(key, subtype, addedLines, saysAllBeforeRepeating, savedState.GetStringSet($"{keyPrefix}{key}.said"), voices!, addedDialogueLines.WaitForEnd, addedDialogueLines.Remove, timekeeper, session, log);
         // Throws for a missing voice file from FromVoicePath once the game's data has loaded, so the lines and the key are changed only after it.
         addedDialogueLines.Add(list);
         keys.Add(key);
@@ -87,7 +102,7 @@ internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDia
         Func<ReplacedLineContext, Task>? beginCallback)
     {
         ArgumentNullException.ThrowIfNull(responses);
-        voiceSilencer.SetFormReplacedLine(function, form, subtype, this, voices.ToReplyResponses(responses, null), CreateBegun(subtype, beginCallback));
+        voiceSilencer.SetFormReplacedLine(function, form, subtype, this, voices!.ToReplyResponses(responses, null), CreateBegun(subtype, beginCallback));
     }
 
     private Action<FormId<Actor>, FormId<TopicInfo>>? CreateBegun(DIALOGUE_DATA.Subtype subtype, Func<ReplacedLineContext, Task>? beginCallback) =>

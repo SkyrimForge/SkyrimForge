@@ -34,7 +34,8 @@ internal sealed class PluginServiceResolver
         return identityAttribute.Identity;
     }
 
-    public PluginServiceResolver(Type pluginType, string identity, ServiceResolver serviceResolver, string directory, IReadOnlyList<IPluginServiceSource> serviceSources)
+    public PluginServiceResolver(Type pluginType, string identity, ServiceResolver serviceResolver, string directory, IReadOnlyList<IPluginServiceSource> serviceSources,
+        List<string> voiceFileFailures)
     {
         this.pluginType = pluginType;
         serviceCollection = new ServiceCollection(serviceResolver.ServiceCollection);
@@ -58,7 +59,12 @@ internal sealed class PluginServiceResolver
         serviceCollection.Add<IWorldMapMarkers, WorldMapMarkers>();
         serviceCollection.Add<ISksePluginMessenger, SksePluginMessenger>();
         serviceCollection.Add<PlayerTopicFactory>();
-        serviceCollection.Add(() => new PluginVoices(pluginType.Assembly.GetName().Name!, serviceCollection.GetRequired<IGameFileSystem>(), serviceCollection.GetRequired<IGameEvents>()));
+        serviceCollection.Add(() => new PluginVoices(pluginType.Assembly.GetName().Name!, serviceCollection.GetRequired<IGameFileSystem>(), serviceCollection.GetRequired<IGameEvents>(), ex =>
+        {
+            serviceResolver.ServiceCollection.GetRequired<ILog>().Write($"Plugin failed: {pluginType.FullName}: {ex}");
+            serviceCollection.GetRequired<ILog>().Write($"Voice file check failed: {ex}");
+            voiceFileFailures.Add($"{pluginType.FullName}: {PluginLoader.Describe(ex)}");
+        }));
         serviceCollection.Add<IRuntimeQuestFactory, RuntimeQuestFactory>();
         serviceCollection.Add<IUnvoicedSpeech, UnvoicedSpeech>();
         serviceCollection.Add<IForceGreet, ForceGreet>();

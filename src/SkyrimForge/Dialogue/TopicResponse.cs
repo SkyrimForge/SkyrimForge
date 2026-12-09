@@ -47,10 +47,15 @@ public sealed record TopicResponse
     /// <param name="text">The subtitle.</param>
     /// <param name="voicePath">The .fuz voice file, relative to Data\Sound\Voice, as in <c>Skyrim.esm\MaleNord\dialoguege_offerservicesto_0007f6bc_1.fuz</c>.</param>
     /// <remarks>
-    /// The file is looked up when a reply with the response is first built. A missing file throws <see cref="FileNotFoundException"/> from IDialogueBranch.Show.
+    /// The file of a fixed response, given to the methods of <see cref="IDialogueBranchFactory"/>, to <see cref="IDialogueLineReplacer.Add"/>,
+    /// or in a scene line to <see cref="IRuntimeQuestFactory.Create"/>, is looked up by that method if the game's data has loaded,
+    /// and a missing file throws <see cref="FileNotFoundException"/> from it. Otherwise the file is looked up as the data loads,
+    /// and SkyrimForge logs a missing file as a failure of the plugin and names it in the message the main menu shows.
+    /// Every file is also looked up when a reply with the response is first built. A missing file throws <see cref="FileNotFoundException"/> from IDialogueBranch.Show.
     /// Found by the branch's update on each frame, it is logged and stops that update for the rest of the session.
     /// Found as the player chooses a topic, it is logged, and the branch no longer handles a choice of that topic.
     /// In a scene line, it is logged as the line's phase begins and leaves the line silent.
+    /// In a line added through <see cref="IDialogueLineReplacer.Add"/>, it is logged as the game chooses the line, and the lines added with the key are removed.
     /// </remarks>
     /// <exception cref="ArgumentException"><paramref name="voicePath"/> does not end in .fuz, is rooted, or contains a ".." segment.</exception>
     /// <exception cref="ArgumentNullException"><paramref name="text"/> or <paramref name="voicePath"/> is <c>null</c>.</exception>

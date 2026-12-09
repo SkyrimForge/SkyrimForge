@@ -60,7 +60,8 @@ public interface IDialogueBranchFactory
     /// or a line of <paramref name="goodbye"/> has <see cref="DialogueLine.IsGoodbye"/> true or choices.
     /// </exception>
     /// <exception cref="System.IO.FileNotFoundException">
-    /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
+    /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist,
+    /// or, once the game's data has loaded, the game finds no voice file for a fixed response from <see cref="TopicResponse.FromVoicePath"/>.
     /// </exception>
     /// <remarks>
     /// Callable from a plugin's start, before the game has loaded its data. SkyrimForge never frees a branch's records, so create each branch once.
@@ -119,7 +120,8 @@ public interface IDialogueBranchFactory
     /// or a line of <paramref name="goodbye"/> has <see cref="DialogueLine.IsGoodbye"/> true or choices.
     /// </exception>
     /// <exception cref="System.IO.FileNotFoundException">
-    /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist.
+    /// A fixed response's voice file in the plugin's subdirectory of <see cref="TopicResponse.VoiceDirectory"/> does not exist,
+    /// or, once the game's data has loaded, the game finds no voice file for a fixed response from <see cref="TopicResponse.FromVoicePath"/>.
     /// </exception>
     /// <remarks>
     /// Callable from a plugin's start, before the game has loaded its data. SkyrimForge never frees a branch's records, so create each branch once.

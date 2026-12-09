@@ -118,13 +118,8 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
 
     internal IEnumerable<Quest> QuestRecords => hostQuests.Values.Select(hostQuest => hostQuest.Quest);
 
-    internal static void CheckPluginVoiceFiles(PluginVoices voices, IEnumerable<QuestScene> scenes)
-    {
-        foreach (TopicResponse response in scenes.SelectMany(scene => scene.Phases).SelectMany(phase => phase.Actions).OfType<SceneLine>().SelectMany(line => line.Variants).SelectMany(variant => variant))
-        {
-            voices.CheckPluginVoiceFile(response);
-        }
-    }
+    internal static void CheckFixedVoiceFiles(PluginVoices voices, IEnumerable<QuestScene> scenes) =>
+        voices.CheckFixedVoiceFiles(scenes.SelectMany(scene => scene.Phases).SelectMany(phase => phase.Actions).OfType<SceneLine>().SelectMany(line => line.Variants).SelectMany(variant => variant));
 
     internal void Build()
     {

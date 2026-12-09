@@ -33,7 +33,8 @@ public interface IRuntimeQuestFactory
     /// </param>
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="name"/> is <c>null</c>.</exception>
     /// <exception cref="System.IO.FileNotFoundException">
-    /// A scene line's fixed response specifies a voice file in the plugin's subdirectory of <see cref="Dialogue.TopicResponse.VoiceDirectory"/> that does not exist.
+    /// A scene line's fixed response specifies a voice file in the plugin's subdirectory of <see cref="Dialogue.TopicResponse.VoiceDirectory"/> that does not exist,
+    /// or, once the game's data has loaded, the game finds no voice file for a scene line's fixed response from <see cref="Dialogue.TopicResponse.FromVoicePath"/>.
     /// </exception>
     /// <exception cref="ArgumentException">
     /// This plugin created a quest with <paramref name="key"/> already, or two of the quest's stages or objectives share an index, or two of its aliases or scenes share a name,

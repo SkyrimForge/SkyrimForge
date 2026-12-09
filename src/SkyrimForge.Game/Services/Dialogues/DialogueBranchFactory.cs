@@ -68,15 +68,12 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
                 nameof(startingTopics));
         }
         DialogueLine[] lines = [.. greetingLines, .. goodbyeLines, .. reachableTopics.SelectMany(topic => topic.Lines)];
-        // Checked now, so a missing voice file throws as the plugin starts.
-        foreach (TopicResponse response in lines.SelectMany(line => line.FixedResponses))
-        {
-            voices?.CheckPluginVoiceFile(response);
-        }
-        if (!keys.Add(key))
+        if (keys.Contains(key))
         {
             throw new ArgumentException($"This plugin already created a dialogue branch with the key \"{key}\".", nameof(key));
         }
+        voices?.CheckFixedVoiceFiles(lines.SelectMany(line => line.FixedResponses));
+        keys.Add(key);
         foreach (DialogueTopic topic in reachableTopics)
         {
             topic.MakeChoicesReadOnly();

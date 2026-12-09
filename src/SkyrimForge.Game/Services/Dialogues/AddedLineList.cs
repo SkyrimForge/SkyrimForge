@@ -2,7 +2,6 @@
 using SkyrimForge.Events;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -103,30 +102,6 @@ internal sealed class AddedLineList : ISubscription
             log.Write($"A line added with the key \"{key}\" threw as the game chose a line of {Subtype}, so the lines added with the key are removed: {ex}");
             Unsubscribe();
             return null;
-        }
-    }
-
-    // Searches the game's file system, documented as called on the game's thread, for the voice files of the fixed responses from FromVoicePath,
-    // so the worker threads find each among the files already found. The file of a response that a function returns is searched for on the worker thread.
-    internal void FindGameVoiceFiles()
-    {
-        foreach (TopicResponse response in lines.SelectMany(line => line.FixedResponses))
-        {
-            voices.CheckGameVoiceFile(response);
-        }
-    }
-
-    // For lines added before the game's data loaded, when the game's file system could not yet be searched.
-    internal void FindGameVoiceFilesOrRemove()
-    {
-        try
-        {
-            FindGameVoiceFiles();
-        }
-        catch (FileNotFoundException ex)
-        {
-            log.Write($"A voice file of a line added with the key \"{key}\" was not found, so the lines added with the key are removed: {ex.Message}");
-            Unsubscribe();
         }
     }
 

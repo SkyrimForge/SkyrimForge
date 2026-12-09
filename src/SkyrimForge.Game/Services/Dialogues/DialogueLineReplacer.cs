@@ -76,17 +76,12 @@ internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDia
         {
             throw new ArgumentException($"A line given with the key \"{key}\" has IsGoodbye, choices, or a response from TopicResponse.FromInfo, which an added line cannot have.", nameof(lines));
         }
-        // Fixed voice files in the plugin's subdirectory are checked now, so a missing one throws as the lines are added.
-        foreach (TopicResponse response in addedLines.SelectMany(line => line.FixedResponses))
-        {
-            voices?.CheckPluginVoiceFile(response);
-        }
         if (keys.Contains(key))
         {
             throw new ArgumentException($"This plugin has already added lines with the key \"{key}\".", nameof(key));
         }
+        voices?.CheckFixedVoiceFiles(addedLines.SelectMany(line => line.FixedResponses));
         AddedLineList list = new(key, subtype, addedLines, saysAllBeforeRepeating, savedState.GetStringSet($"{keyPrefix}{key}.said"), voices!, addedDialogueLines.WaitForEnd, addedDialogueLines.Remove, timekeeper, session, log);
-        // Throws for a missing voice file from FromVoicePath once the game's data has loaded, so the lines and the key are changed only after it.
         addedDialogueLines.Add(list);
         keys.Add(key);
         foreach (DialogueLine line in addedLines)

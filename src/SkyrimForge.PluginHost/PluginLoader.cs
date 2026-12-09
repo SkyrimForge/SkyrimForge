@@ -18,6 +18,7 @@ internal sealed class PluginLoader(
 {
     private readonly HashSet<string> identities = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<string> failures = [];
+    private readonly List<string> voiceFileFailures = [];
     private readonly Dictionary<IPlugin, PluginServiceResolver> resolversByPlugin = new(ReferenceEqualityComparer.Instance);
 
     private static readonly Version frameworkVersion = typeof(IPlugin).Assembly.GetName().Version!;
@@ -25,6 +26,9 @@ internal sealed class PluginLoader(
     private static readonly string noPluginClass = $"declares neither (1) a class that implements {typeof(IPlugin).FullName} and is not abstract nor (2) a class marked [PapyrusScript].";
 
     public IReadOnlyList<string> Failures => failures;
+
+    // Each plugin with voice files the game found missing as its data loaded, with the exception that names them.
+    public IReadOnlyList<string> VoiceFileFailures => voiceFileFailures;
 
     public IReadOnlyList<IPlugin> Load()
     {
@@ -168,7 +172,7 @@ internal sealed class PluginLoader(
         {
             throw new InvalidOperationException($"Another plugin already uses the identity \"{identity}\". Two plugins with one identity would share saved state and a log file.");
         }
-        return new PluginServiceResolver(pluginType, identity, serviceResolver, directory, serviceSources);
+        return new PluginServiceResolver(pluginType, identity, serviceResolver, directory, serviceSources, voiceFileFailures);
     }
 
     /// <summary>Registers native functions on data load, after the Papyrus VM exists.</summary>

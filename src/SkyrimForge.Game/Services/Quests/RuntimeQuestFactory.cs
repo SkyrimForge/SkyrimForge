@@ -128,7 +128,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         // Checked before the quest is built, because its scenes subscribe to game events, and nothing ends those subscriptions for a quest whose creation throws.
         if (voices != null)
         {
-            RuntimeQuestScenes.CheckPluginVoiceFiles(voices, declaration.Scenes);
+            RuntimeQuestScenes.CheckFixedVoiceFiles(voices, declaration.Scenes);
         }
         var store = new SavedQuestStore(savedState, savedState.GetRecordPair<SavedQuest>(keyPrefix + key));
         var record = new RuntimeQuestRecord(gameTarget, timekeeper, session, log, store, declaration, name, type);

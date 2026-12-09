@@ -23,27 +23,43 @@ internal sealed class PluginVoices
     // Keyed by speaker, whose voice type selects the voice file.
     private readonly Dictionary<(FormId<TopicInfo> InfoId, FormId<Actor> SpeakerId), ReplyResponse[]> infoReplies = [];
 
-    public PluginVoices(string pluginAssemblyName, IGameFileSystem gameFileSystem, IGameEvents events)
+    // The FromVoicePath files of fixed responses given before the game's data loaded, relative to Data\Sound\Voice.
+    // Set to null on the thread that raises OnDataLoaded, while the game's thread waits for it.
+    private List<string>? pendingGameVoicePaths = [];
+
+    public PluginVoices(string pluginAssemblyName, IGameFileSystem gameFileSystem, IGameEvents events, Action<FileNotFoundException> failPlugin)
     {
         directory = Path.Combine(TopicResponse.VoiceDirectory, pluginAssemblyName);
         this.gameFileSystem = gameFileSystem;
         // Frames run during a load, and a speaker found then can be a reference the load replaces.
         events.OnNewGameOrSaveLoaded.Subscribe(_ => infoReplies.Clear());
+        events.OnDataLoaded.Subscribe(_ =>
+        {
+            if (FindMissingGameVoiceFiles(pendingGameVoicePaths!) is { } ex)
+            {
+                failPlugin(ex);
+            }
+            pendingGameVoicePaths = null;
+        });
     }
 
-    internal void CheckPluginVoiceFile(TopicResponse response)
+    // A voice file in the plugin's subdirectory is checked now. One from FromVoicePath is checked now if the game's data has loaded,
+    // and otherwise as it loads, when failPlugin reports a missing one. Either search records the files found,
+    // so a worker thread choosing an added line finds each among them without searching the game's file system.
+    internal void CheckFixedVoiceFiles(IEnumerable<TopicResponse> responses)
     {
-        if (response.VoiceRelativePath != null)
+        foreach (string voiceRelativePath in responses.Select(response => response.VoiceRelativePath).WhereNotNull())
         {
-            _ = GetPluginVoicePath(response.VoiceRelativePath);
+            _ = GetPluginVoicePath(voiceRelativePath);
         }
-    }
-
-    internal void CheckGameVoiceFile(TopicResponse response)
-    {
-        if (response.GameVoicePath != null)
+        IEnumerable<string> gameVoicePaths = responses.Select(response => response.GameVoicePath).WhereNotNull();
+        if (pendingGameVoicePaths != null)
         {
-            _ = GetGameVoicePath(response.GameVoicePath);
+            pendingGameVoicePaths.AddRange(gameVoicePaths);
+        }
+        else if (FindMissingGameVoiceFiles(gameVoicePaths) is { } ex)
+        {
+            throw ex;
         }
     }
 
@@ -89,17 +105,33 @@ internal sealed class PluginVoices
     private string GetGameVoicePath(string gameVoicePath)
     {
         string dataPath = Path.Combine(soundVoiceDirectory, gameVoicePath);
+        return FindGameVoiceFile(dataPath) ?? throw CreateMissingGameVoiceFilesException([dataPath]);
+    }
+
+    // Returns an exception naming the missing files, or null if the game finds each.
+    private FileNotFoundException? FindMissingGameVoiceFiles(IEnumerable<string> gameVoicePaths)
+    {
+        string[] missingPaths = [.. gameVoicePaths.Select(path => Path.Combine(soundVoiceDirectory, path)).Distinct(StringComparer.OrdinalIgnoreCase).Where(dataPath => FindGameVoiceFile(dataPath) == null)];
+        return missingPaths.Length > 0 ? CreateMissingGameVoiceFilesException(missingPaths) : null;
+    }
+
+    // Returns the file relative to the game's executable, or null if the game finds no file at dataPath.
+    private string? FindGameVoiceFile(string dataPath)
+    {
         string voicePath = Path.Combine(dataDirectory, dataPath);
         if (!foundVoicePaths.ContainsKey(voicePath))
         {
             if (!gameFileSystem.Exists(dataPath))
             {
-                throw new FileNotFoundException($"The game finds no voice file at {dataPath} in its Data folder, loose or in an archive.", dataPath);
+                return null;
             }
             foundVoicePaths[voicePath] = true;
         }
         return voicePath;
     }
+
+    private static FileNotFoundException CreateMissingGameVoiceFilesException(string[] dataPaths) =>
+        new($"The game finds no voice file at {string.Join(", ", dataPaths)} in its Data folder, loose or in an archive.", dataPaths.Length == 1 ? dataPaths[0] : null);
 
     private ReplyResponse[] GetInfoReplies(FormId<TopicInfo> infoId, Actor speaker)
     {

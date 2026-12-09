@@ -152,7 +152,7 @@ public interface IDialogueLineReplacer
     /// or the same line of a random group.
     /// The lines apply across loads and new games. Callable from a plugin's start, before the game has loaded its data.
     /// For lines added before <see cref="IGameEvents.OnDataLoaded"/> is raised, the voice files of fixed responses from <see cref="TopicResponse.FromVoicePath"/>
-    /// are searched for as it is raised, and a missing file is logged and the lines are removed.
+    /// are searched for as it is raised, and a missing file is logged as a failure of the plugin, as <see cref="TopicResponse.FromVoicePath"/> describes.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="key"/> or <paramref name="lines"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="subtype"/> is outside the subtypes lines can be added for.</exception>

@@ -101,21 +101,23 @@ public static class Bootstrap
             [
                 ("load these service sources", serviceSourceFailures),
                 ("load these plugins", pluginLoader.Failures),
-                ("start these plugins", startFailures)
+                ("start these plugins", startFailures),
+                ("find voice files of these plugins", pluginLoader.VoiceFileFailures)
             ];
+        ShowFailuresAtMainMenuAsync(events, failureGroups).LogFault(log);
+    }
+
+    // The message is built as the main menu opens, after the game's data has loaded, so it includes the voice files found missing as the data loaded.
+    private static async Task ShowFailuresAtMainMenuAsync(IGameEvents events, (string Action, IReadOnlyList<string> Failures)[] failureGroups)
+    {
+        await events.OnMenuOpenClose.WaitForNextAsync(args => args.MenuName == MainMenu.MenuName && args.Opening);
         string failureMessage = string.Join("\n\n", failureGroups
             .Where(group => group.Failures.Count > 0)
             .Select(group => $"{Product.Name} could not {group.Action}:\n\n{string.Join("\n\n", group.Failures)}"));
         if (failureMessage.Length > 0)
         {
-            ShowAtMainMenuAsync(events, failureMessage).LogFault(log);
+            GlobalFunctions.DebugMessageBox(failureMessage);
         }
-    }
-
-    private static async Task ShowAtMainMenuAsync(IGameEvents events, string message)
-    {
-        await events.OnMenuOpenClose.WaitForNextAsync(args => args.MenuName == MainMenu.MenuName && args.Opening);
-        GlobalFunctions.DebugMessageBox(message);
     }
 
     internal static string GetLogPath(string logDirectory)

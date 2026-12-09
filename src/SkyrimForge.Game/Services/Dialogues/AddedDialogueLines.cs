@@ -32,9 +32,6 @@ internal sealed unsafe class AddedDialogueLines
     // The lists the game chooses among, in the order added. Replaced and never modified, so the game's worker threads read it without the lock.
     private volatile AddedLineList[] lists;
 
-    // Set once the game's data has loaded, after which the game's file system can be searched.
-    private volatile bool dataLoaded;
-
     // The subtype of each created topic info, by address, assigned before the quest first starts.
     private volatile Dictionary<nint, DIALOGUE_DATA.Subtype>? infoSubtypes;
 
@@ -53,11 +50,6 @@ internal sealed unsafe class AddedDialogueLines
         checks = new();
         events.OnDataLoaded.Subscribe(args =>
         {
-            dataLoaded = true;
-            foreach (AddedLineList list in lists)
-            {
-                list.FindGameVoiceFilesOrRemove();
-            }
             // The unchanged check passes a created info, which has no conditions, so the topics are created only with the detour installed.
             // Getting the quest creates it, and AddTopics lists the topics before it starts.
             if (instance == this)
@@ -104,13 +96,8 @@ internal sealed unsafe class AddedDialogueLines
         }
     }
 
-    // Throws if a fixed response's voice file from FromVoicePath is missing. Before the game's data has loaded, the OnDataLoaded handler searches for the files.
     internal void Add(AddedLineList list)
     {
-        if (dataLoaded)
-        {
-            list.FindGameVoiceFiles();
-        }
         lock (listsLock)
         {
             lists = [.. lists, list];

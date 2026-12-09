@@ -1,5 +1,4 @@
-﻿using SkyrimForge.Game;
-using SkyrimForge.Hooks;
+﻿using SkyrimForge.Hooks;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;

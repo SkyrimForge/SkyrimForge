@@ -1,5 +1,4 @@
-﻿using SkyrimForge.Game;
-using SkyrimForge.Game.BSScript;
+﻿using SkyrimForge.Game.BSScript;
 using System;
 using System.Collections.Generic;
 

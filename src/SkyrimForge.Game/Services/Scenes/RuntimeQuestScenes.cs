@@ -196,7 +196,7 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
         if (plays.TryGetValue(scene, out ScenePlay? play) && play.EndReason == null)
         {
             play.EndReason = QuestSceneEndReason.Stopped;
-            // Dispatching to a record before it is bound ends the process.
+            // A play that ended before the bind never started its scene.
             if (play.IsBound)
             {
                 play.Scene.Papyrus.Stop().LogFault(log);

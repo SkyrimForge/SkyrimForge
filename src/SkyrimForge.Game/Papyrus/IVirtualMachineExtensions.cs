@@ -14,14 +14,21 @@ internal static class IVirtualMachineExtensions
         }
     }
 
-    // A dispatch with no bound object ends the process. Binding here would make a function call create an instance of the script.
-    private static void ThrowIfNotBound(IPapyrusObject receiver, string className, string functionName)
+    // A dispatch with no bound object ends the process. An instance of a game class is bound first, as PackHandle binds one to a form passed as an argument.
+    // The Papyrus VM registers a type ID for each game class and none for a script's class, even one that extends a game class.
+    // A script's class is not bound, since a new instance would start at the defaults its script declares.
+    private static void Bind<T>(T virtualMachine, IPapyrusObject receiver, string className, string functionName) where T : IVirtualMachine_
     {
-        if (!PapyrusScriptDispatcher.IsBound(receiver, className))
+        if (PapyrusScriptDispatcher.IsBound(receiver, className))
+        {
+            return;
+        }
+        if (!virtualMachine.GetTypeIDForScriptObject(className, out _))
         {
             throw new InvalidOperationException($"That receiver has no instance of {className} bound to it, and dispatching "
                 + $"{className}.{functionName} on it would end the process. Bind one first with {nameof(PapyrusScriptDispatcher)}.{nameof(PapyrusScriptDispatcher.Bind)}.");
         }
+        new PapyrusScriptDispatcher(className).Bind(receiver);
     }
 
     private static ulong GetHandle<T>(T virtualMachine, IPapyrusObject receiver) where T : IVirtualMachine_
@@ -65,7 +72,7 @@ internal static class IVirtualMachineExtensions
             {
                 receiverHandle = GetHandle(self, receiver);
                 callback.BindArguments(className, functionName);
-                ThrowIfNotBound(receiver, className, functionName);
+                Bind(self, receiver, className, functionName);
             }
             catch (Exception)
             {

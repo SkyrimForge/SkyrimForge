@@ -1,5 +1,4 @@
 ﻿using SkyrimForge.Events;
-using SkyrimForge.Papyrus;
 using SkyrimForge.World;
 using System;
 using System.Collections.Generic;
@@ -42,8 +41,6 @@ internal sealed class WorldMapMarkers : IWorldMapMarkers
         // With no target cell, the reference belongs to the worldspace's cell containing the position, wherever the player is.
         ObjectReference reference = gameTarget.DataHandler.CreateReferenceAtLocation(mapMarker.Form, position, new NiPoint3(0f, 0f, 0f), null, worldspace, null, null, null, true, true)
             ?? throw new InvalidOperationException($"The game created no map marker in {worldspaceId}.");
-        // Bound as Papyrus's PlaceAtMe binds the reference it returns, which a Papyrus call on it requires.
-        ObjectReferenceScript.Dispatcher.Bind(reference);
         var marker = new SavedMapMarker(reference.FormId, name, kind);
         try
         {

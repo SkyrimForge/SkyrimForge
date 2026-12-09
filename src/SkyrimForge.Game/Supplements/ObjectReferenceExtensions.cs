@@ -1,5 +1,4 @@
 ﻿using SkyrimForge.Events;
-using SkyrimForge.Papyrus;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -302,7 +301,7 @@ public static class ObjectReferenceExtensions
         /// <summary>
         /// Creates a persistent reference of <paramref name="baseObject"/> at <paramref name="position"/>, rotated <paramref name="yawDegrees"/> degrees about Z.
         /// </summary>
-        /// <returns>The reference, with ObjectReference's script bound. Its 3D loads afterwards if its cell is loaded, and <c>WaitFor3DLoadAsync</c> waits for it.</returns>
+        /// <returns>The reference. Its 3D loads afterwards if its cell is loaded, and <c>WaitFor3DLoadAsync</c> waits for it.</returns>
         /// <exception cref="ArgumentException"><paramref name="baseObject"/> is a leveled list, which Papyrus's PlaceAtMe resolves first.</exception>
         /// <exception cref="InvalidOperationException">The game created no reference.</exception>
         /// <remarks><paramref name="position"/> is in this reference's worldspace or, in an interior, its cell. Call on the game's thread.</remarks>
@@ -314,8 +313,6 @@ public static class ObjectReferenceExtensions
             ObjectReference placedReference = dataHandler.CreateReferenceAtLocation(baseObject, position, new NiPoint3(0f, 0f, float.DegreesToRadians(yawDegrees)),
                 reference.ParentCell, reference.GetWorldspace(), null, null, null, true, true)
                 ?? throw new InvalidOperationException(CreateNoReferenceMessage(baseObject));
-            // A reference Papyrus's PlaceAtMe returns has ObjectReference's script bound, which a Papyrus call on it requires.
-            ObjectReferenceScript.Dispatcher.Bind(placedReference);
             return placedReference;
         }
 
@@ -337,7 +334,7 @@ public static class ObjectReferenceExtensions
         /// <param name="actorBaseId">The actor base, which may be built on a template.</param>
         /// <param name="position">The position, in this reference's worldspace or, in an interior, its cell.</param>
         /// <param name="persistent">Whether the actor is persistent. The one Papyrus's PlaceActorAtMe creates is not.</param>
-        /// <returns>The actor, with Actor's script bound. Its 3D loads afterwards if its cell is loaded, and <c>WaitFor3DLoadAsync</c> waits for it.</returns>
+        /// <returns>The actor. Its 3D loads afterwards if its cell is loaded, and <c>WaitFor3DLoadAsync</c> waits for it.</returns>
         /// <exception cref="InvalidOperationException">
         /// No form has <paramref name="actorBaseId"/>, the form is not an actor base, or the game created no marker or no actor.
         /// </exception>
@@ -350,10 +347,7 @@ public static class ObjectReferenceExtensions
             ObjectReference marker = reference.Place(dataHandler, KnownForms.XMarker, position);
             try
             {
-                Actor actor = marker.PlaceObjectAtMe(actorBaseId.Form, persistent)?.AsActor() ?? throw new InvalidOperationException($"The game created no actor of {actorBaseId}.");
-                // A reference Papyrus's PlaceActorAtMe returns has Actor's script bound, which a Papyrus call on it requires.
-                ActorScript.Dispatcher.Bind(actor);
-                return actor;
+                return marker.PlaceObjectAtMe(actorBaseId.Form, persistent)?.AsActor() ?? throw new InvalidOperationException($"The game created no actor of {actorBaseId}.");
             }
             finally
             {
@@ -400,7 +394,7 @@ public static class ObjectReferenceExtensions
         public ObjectReference PlaceNamed<TBase>(FormId<TBase> baseObjectId, string name) where TBase : struct, ITESBoundObject => reference.PlaceNamed(baseObjectId.Form, name);
 
         /// <summary>Creates a reference of <paramref name="baseObject"/> at this reference and names it <paramref name="name"/>, as Papyrus's PlaceAtMe creates one.</summary>
-        /// <returns>The reference, with ObjectReference's script bound. It is not persistent, whereas the one <c>Place</c> creates is.</returns>
+        /// <returns>The reference. It is not persistent, whereas the one <c>Place</c> creates is.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="name"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentException"><paramref name="baseObject"/> is a leveled list, which Papyrus's PlaceAtMe resolves first.</exception>
         /// <exception cref="InvalidOperationException">The game created no reference or did not name it.</exception>
@@ -416,8 +410,6 @@ public static class ObjectReferenceExtensions
                 {
                     throw new InvalidOperationException($"The game did not name the reference of {baseObject.FormID:X8}.");
                 }
-                // A reference Papyrus's PlaceAtMe returns has ObjectReference's script bound, which a Papyrus call on it requires.
-                ObjectReferenceScript.Dispatcher.Bind(placedReference);
                 return placedReference;
             }
             catch

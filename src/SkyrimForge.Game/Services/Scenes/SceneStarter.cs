@@ -59,7 +59,7 @@ internal sealed class SceneStarter(ITimekeeper timekeeper, RuntimeQuest owner, S
             return;
         }
         SetUpPackages(scene, play);
-        // A form created at runtime has no Papyrus instance, and dispatching to a form without one ends the process.
+        // Bound before the host quest starts, so a failed bind ends the play before the quest or the scene starts.
         try
         {
             SceneScript.Dispatcher.Bind(play.Scene);

@@ -10,6 +10,8 @@ namespace SkyrimForge.Papyrus;
 /// <summary>Calls the functions and accesses the properties of one Papyrus script, for a script with no generated binding.</summary>
 /// <remarks>
 /// An active magic effect can be a receiver only if it has a target and a nonzero <c>UsUniqueID</c>, without which the game gives it no handle.
+/// A call of a function of one of the game's classes, such as Actor, first binds an instance of the class to a receiver that has none,
+/// as passing a form to a parameter of that class does.
 /// A string or an array read as a result or a property is never <c>null</c>. Papyrus has no None string, and a None array reads as one with no entries.
 /// Every task here completes from work queued on <see cref="ITaskQueue"/>, under the terms that interface documents.
 /// </remarks>
@@ -35,7 +37,8 @@ public sealed class PapyrusScriptDispatcher
     /// <exception cref="InvalidOperationException">
     /// <paramref name="arguments"/> was passed to a call already. The exception is stored in the returned task instead if no Papyrus virtual machine exists,
     /// the script or the function does not exist, the arguments do not match the parameters the function declares,
-    /// or the receiver has no instance of the script bound, which <see cref="Bind"/> makes.
+    /// the script is one of the game's classes and an instance of it could not be bound to the receiver,
+    /// or the script is not and the receiver has no instance of it bound, which <see cref="Bind"/> makes.
     /// </exception>
     /// <exception cref="ArgumentNullException"><paramref name="receiver"/> or <paramref name="functionName"/> is <c>null</c>.</exception>
     /// <exception cref="ArgumentException"><paramref name="functionName"/> is empty.</exception>

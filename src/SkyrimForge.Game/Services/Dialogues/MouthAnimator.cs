@@ -23,7 +23,8 @@ internal sealed class MouthAnimator(ITimekeeper timekeeper)
                 {
                     usePapyrus = await SetPhonemeAsync(speaker, weight);
                 }
-                if (!usePapyrus && speaker.GetFaceGenAnimationData() is { } animationData)
+                // Looked up again, since the game can free the speaker during the await above.
+                if (!usePapyrus && speakerId.FormOrNull?.GetFaceGenAnimationData() is { } animationData)
                 {
                     BSFaceGenKeyframeMultiple phonemes = animationData.PhenomeKeyFrame;
                     phonemes.SetValue(bigAah, weight);

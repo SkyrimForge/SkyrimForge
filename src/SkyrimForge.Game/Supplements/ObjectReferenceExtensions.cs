@@ -372,6 +372,8 @@ public static class ObjectReferenceExtensions
         public Task WaitFor3DLoadAsync(ITimekeeper timekeeper, TimeSpan timeout, CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(timekeeper);
+            // Read before the wait, during which the game can free the reference.
+            FormId<ObjectReference> referenceId = new(reference.FormID);
             Task<bool> loading = timekeeper.WaitUntilAsync(() => reference.Is3DLoaded(), timeout, cancellationToken: cancellationToken);
             return Core();
 
@@ -379,7 +381,7 @@ public static class ObjectReferenceExtensions
             {
                 if (!await loading)
                 {
-                    throw new TimeoutException($"The 3D of {reference.FormID:X8} did not load within {timeout.TotalSeconds:0.##} seconds.");
+                    throw new TimeoutException($"The 3D of {referenceId} did not load within {timeout.TotalSeconds:0.##} seconds.");
                 }
             }
         }

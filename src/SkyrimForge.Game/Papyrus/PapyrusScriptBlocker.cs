@@ -7,7 +7,8 @@ using System.Text;
 
 namespace SkyrimForge.Papyrus;
 
-// The virtual machine runs OnInit on an instance it created even if it is never bound, so the replacements of its three creation functions refuse a blocked script.
+// The virtual machine runs OnInit on an instance it created even if it is never bound,
+// so the replacements of its three creation functions return false for a blocked script without calling the originals.
 // The game creates instances for records, plugin binds, and save loads only through these three, and calls them only through the table.
 internal sealed unsafe class PapyrusScriptBlocker(GameTarget gameTarget, IFrameworkFunctionHooks functionHooks) : IPapyrusScriptBlocker
 {

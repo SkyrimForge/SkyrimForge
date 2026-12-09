@@ -14,7 +14,7 @@ internal sealed unsafe class PapyrusScriptBlocker(GameTarget gameTarget, IFramew
     private const string virtualMachineType = "BSScript__Internal__VirtualMachine";
 
     // Written only during IPlugin.Start, before the virtual machine exists, so the replacements read them on any thread without a lock.
-    private static readonly HashSet<string> blockedNames = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly HashSet<string> blockedNames = [with(StringComparer.OrdinalIgnoreCase)];
     private static readonly HashSet<string>.AlternateLookup<ReadOnlySpan<char>> blockedNameLookup = blockedNames.GetAlternateLookup<ReadOnlySpan<char>>();
     private static int longestNameLength;
     private static bool installAttempted;

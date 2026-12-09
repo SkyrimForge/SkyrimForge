@@ -11,7 +11,7 @@ internal sealed class DialogueBranchFactory(PlayerTopicFactory topicFactory, Voi
 {
     private const string keyPrefix = "SkyrimForge.DialogueBranch.";
 
-    private readonly HashSet<string> keys = new(StringComparer.Ordinal);
+    private readonly HashSet<string> keys = [with(StringComparer.Ordinal)];
 
     // Each null but voices is read only by a handler of a game event or by a call that takes an actor. Without the game no event is raised and no actor exists.
     internal static DialogueBranchFactory CreateWithoutGame()

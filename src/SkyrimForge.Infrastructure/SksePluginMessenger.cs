@@ -8,7 +8,7 @@ namespace SkyrimForge.Infrastructure;
 internal sealed unsafe class SksePluginMessenger(ILog log) : ISksePluginMessenger
 {
     // SKSE accepts one registration per sender.
-    private static readonly Dictionary<string, List<HandlerRegistration<Action<SksePluginMessage>>>> registrationsBySender = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, List<HandlerRegistration<Action<SksePluginMessage>>>> registrationsBySender = [with(StringComparer.OrdinalIgnoreCase)];
 
     // Installed on the first subscription, so a test that constructs a plugin needs no native runtime.
     private static bool handlerInstalled;

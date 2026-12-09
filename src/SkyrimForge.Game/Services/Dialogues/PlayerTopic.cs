@@ -14,11 +14,11 @@ internal sealed class PlayerTopic(FormId<Quest>? questId, byte priority, VoiceSi
     private readonly GameEvent<PlayerTopicSelectedEventArgs> onSelected = new(reportFailure);
 
     // One info per text, so the game marks each text said separately.
-    private readonly Dictionary<string, TopicInfo> textsToInfos = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, TopicInfo> textsToInfos = [with(StringComparer.Ordinal)];
 
     // Tracked, since TopicHider adds conditions of the same function to the same list.
-    private readonly Dictionary<string, TESConditionItem> textsToSpeakerConditions = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, Reply> textsToReplies = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, TESConditionItem> textsToSpeakerConditions = [with(StringComparer.Ordinal)];
+    private readonly Dictionary<string, Reply> textsToReplies = [with(StringComparer.Ordinal)];
     private string text = "";
 
     private nint speakerAddress;

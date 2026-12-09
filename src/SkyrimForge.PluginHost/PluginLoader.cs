@@ -16,10 +16,10 @@ namespace SkyrimForge.PluginHost;
 internal sealed class PluginLoader(
     string directory, ILog log, ServiceResolver serviceResolver, IReadOnlyList<IPluginServiceSource> serviceSources, IReadOnlyDictionary<string, string> sharedLibraryPaths)
 {
-    private readonly HashSet<string> identities = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> identities = [with(StringComparer.OrdinalIgnoreCase)];
     private readonly List<string> failures = [];
     private readonly List<string> voiceFileFailures = [];
-    private readonly Dictionary<IPlugin, PluginServiceResolver> resolversByPlugin = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<IPlugin, PluginServiceResolver> resolversByPlugin = [with(ReferenceEqualityComparer.Instance)];
 
     private static readonly Version frameworkVersion = typeof(IPlugin).Assembly.GetName().Version!;
 

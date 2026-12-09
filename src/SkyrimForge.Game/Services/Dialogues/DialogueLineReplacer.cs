@@ -12,7 +12,7 @@ internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDia
     private const string keyPrefix = "SkyrimForge.DialogueLineReplacer.";
 
     // The keys of the lines this plugin has added, including lines since removed.
-    private readonly HashSet<string> keys = new(StringComparer.Ordinal);
+    private readonly HashSet<string> keys = [with(StringComparer.Ordinal)];
 
     // Each null but voices is read only by a handler of a game event, by AddedDialogueLines.Install, which only the host calls, by the detour Install adds,
     // or by a call that takes an actor or a form. Without the game no event is raised and no actor or form exists.

@@ -21,7 +21,7 @@ public static class ObjectReferenceExtensions
     private const uint cellFlagsChange = 2;
 
     // The game frees no BSResource.ID.
-    private static readonly Dictionary<string, BSResource.ID> soundFiles = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, BSResource.ID> soundFiles = [with(StringComparer.OrdinalIgnoreCase)];
 
     private static (FormId<BGSSoundOutput> SoundOutputId, float Range)[]? fadingOutputs;
 

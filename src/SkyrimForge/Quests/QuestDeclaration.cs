@@ -19,7 +19,7 @@ internal sealed class QuestDeclaration
                 objectiveIndexes.TryAdd(objective, objective.Index ?? stage.Index);
             }
         }
-        Dictionary<string, object> aliasesByName = new(StringComparer.Ordinal);
+        Dictionary<string, object> aliasesByName = [with(StringComparer.Ordinal)];
         void Declare(string name, object alias, string parameterName)
         {
             if (!aliasesByName.TryAdd(name, alias) && aliasesByName[name] != alias)
@@ -58,7 +58,7 @@ internal sealed class QuestDeclaration
                 throw new ArgumentException($"Stage {stage.Index} both completes and fails objective {objectiveIndexes[conflictingObjective]}.", nameof(stages));
             }
         }
-        Dictionary<string, QuestScene> scenesByName = new(StringComparer.Ordinal);
+        Dictionary<string, QuestScene> scenesByName = [with(StringComparer.Ordinal)];
         foreach (QuestScene scene in (scenes ?? []).Concat(stagesByIndex.Values.SelectMany(stage => stage.ScenesToStart)))
         {
             if (!scenesByName.TryAdd(scene.Name, scene) && scenesByName[scene.Name] != scene)

@@ -12,9 +12,9 @@ internal sealed class CoSaveStore
 
     internal Lock EntriesLock => entriesLock;
 
-    private readonly Dictionary<string, CoSaveEntries> entriesByPlugin = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, CoSaveEntries> entriesByPlugin = [with(StringComparer.Ordinal)];
 
-    private readonly Dictionary<string, Dictionary<uint, CoSaveEntries>> entriesByPluginAndForm = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Dictionary<uint, CoSaveEntries>> entriesByPluginAndForm = [with(StringComparer.Ordinal)];
 
     internal byte[] Encode()
     {

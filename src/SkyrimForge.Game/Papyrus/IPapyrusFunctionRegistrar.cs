@@ -13,6 +13,8 @@ namespace SkyrimForge.Papyrus;
 /// The body runs on a Papyrus thread while the game's thread waits, never during an <see cref="IGameEvents.OnFrame"/> handler.
 /// Natives with <c>callableFromTasklets</c> set to <c>true</c> can run concurrently on different threads, so state their bodies share needs a lock.
 /// An active magic effect a script passes after it is dispelled arrives as <c>null</c>, although the script's variable still compares unequal to None.
+/// The game unbinds an effect's scripts after it queues their <c>OnEffectFinish</c>, so a native called from that event receives the effect as <c>null</c>,
+/// as the receiver or as an argument. The event's code still reads the script's properties and can pass their values as arguments.
 /// </remarks>
 public interface IPapyrusFunctionRegistrar
 {

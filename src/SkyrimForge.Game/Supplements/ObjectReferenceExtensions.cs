@@ -364,6 +364,7 @@ public static class ObjectReferenceExtensions
         /// <exception cref="ArgumentNullException"><paramref name="timekeeper"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="timeout"/> is negative and not <see cref="Timeout.InfiniteTimeSpan"/>.</exception>
         /// <exception cref="TimeoutException">The 3D did not load within <paramref name="timeout"/>. The exception is stored in the returned task.</exception>
+        /// <exception cref="ReferenceFreedException">The game freed the reference before its 3D loaded. The exception is stored in the returned task.</exception>
         /// <remarks>
         /// The game loads a model on another thread, so the wait depends on the disk and on the models queued before it, not on the frame rate.
         /// A model can take over a second when many others are queued before it.
@@ -373,8 +374,9 @@ public static class ObjectReferenceExtensions
         {
             ArgumentNullException.ThrowIfNull(timekeeper);
             // Read before the wait, during which the game can free the reference.
+            ReferenceHandle<ObjectReference> handle = new(reference.GetHandle());
             FormId<ObjectReference> referenceId = new(reference.FormID);
-            Task<bool> loading = timekeeper.WaitUntilAsync(() => reference.Is3DLoaded(), timeout, cancellationToken: cancellationToken);
+            Task<bool> loading = timekeeper.WaitUntilAsync(() => handle.Reference.Is3DLoaded(), timeout, cancellationToken: cancellationToken);
             return Core();
 
             async Task Core()
@@ -420,6 +422,12 @@ public static class ObjectReferenceExtensions
                 throw;
             }
         }
+    }
+
+    extension<TReference>(TReference reference) where TReference : struct, IObjectReference
+    {
+        /// <summary>The game's handle to the reference, through which code after an await looks the reference up, since the game can free it during the await.</summary>
+        public ReferenceHandle<TReference> Handle => new(reference.GetHandle());
     }
 
     // Papyrus's PlaceAtMe resolves a leveled list to one of its entries before it calls the game function PlaceNamed calls.

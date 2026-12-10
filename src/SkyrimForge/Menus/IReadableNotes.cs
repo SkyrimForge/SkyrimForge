@@ -26,6 +26,7 @@ public interface IReadableNotes
     /// <returns>The letter, a reference whose base object is <see cref="KnownForms.dunLabyrinthianMazeClue"/> and which the player can take, once the courier has it.</returns>
     /// <exception cref="System.ArgumentNullException"><paramref name="name"/> or <paramref name="htmlPages"/> is <c>null</c>.</exception>
     /// <exception cref="System.InvalidOperationException">The game created no letter. The exception is stored in the returned task.</exception>
+    /// <exception cref="ReferenceFreedException">The game freed the letter before the courier had it. The exception is stored in the returned task.</exception>
     Task<ObjectReference> SendByCourierAsync(string name, IEnumerable<string> htmlPages);
 
     /// <summary>Raised on the game's thread when the book menu opens on the pages of a note this plugin wrote.</summary>

@@ -62,19 +62,21 @@ internal sealed class ObjectReferenceSpeech : IObjectReferenceSpeech
         ArgumentNullException.ThrowIfNull(responses);
         Actor voice = voiceActor.GetFormId<Actor>().Form;
         ReplyResponse[] replies = voices.ToReplyResponses(responses, voice);
-        return SayRepliesAsync(reference.FormId, voice, lookAt, replies, null);
+        return SayRepliesAsync(reference, voice, lookAt, replies, null);
     }
 
     // begun runs on the game's thread as the first reply begins.
-    internal Task SayAsync(Actor speaker, ObjectReference lookAt, ReplyResponse[] replies, Action begun) =>
-        SayRepliesAsync(((ObjectReference)speaker).FormId, speaker, lookAt, replies, begun);
+    internal Task SayAsync(Actor speaker, ObjectReference lookAt, ReplyResponse[] replies, Action begun) => SayRepliesAsync(speaker, speaker, lookAt, replies, begun);
 
-    private async Task SayRepliesAsync(FormId<ObjectReference> referenceId, Actor voiceActor, ObjectReference? lookAt, ReplyResponse[] replies, Action? begun)
+    private async Task SayRepliesAsync(ObjectReference reference, Actor voiceActor, ObjectReference? lookAt, ReplyResponse[] replies, Action? begun)
     {
         CancellationToken newGameOrSaveLoadingToken = session.NewGameOrSaveLoading;
+        // The game can free the reference and the voice actor during the awaits, so each is looked up by its handle after them.
+        (ReferenceHandle<ObjectReference> referenceHandle, ReferenceHandle<Actor> voiceHandle) = (reference.Handle, voiceActor.Handle);
+        FormId<ObjectReference> referenceId = reference.FormId;
         TopicInfo info = freeInfos.TryPop(out TopicInfo freeInfo) ? freeInfo : CreateInfo();
         Topic topic = info.ParentTopic!.Value;
-        StrongBox<int>? actorBegins = referenceId.Form.AsActor() != null ? actorLineBegins[info.FormId] = new StrongBox<int>() : null;
+        StrongBox<int>? actorBegins = reference.AsActor() != null ? actorLineBegins[info.FormId] = new StrongBox<int>() : null;
         // The game raises no topic event as a reference's line ends, so the General Subtitles an unvoiced response needs are switched on and off here.
         // For an actor's line, VoiceSilencer switches them on the line's topic events.
         if (actorBegins == null && replies.Any(reply => reply.VoicePath == null))
@@ -86,27 +88,27 @@ internal sealed class ObjectReferenceSpeech : IObjectReferenceSpeech
         {
             if (lookAt is { } target)
             {
-                await referenceId.Form.AsActor()!.Value.Papyrus.SetLookAt(target);
+                await reference.AsActor()!.Value.Papyrus.SetLookAt(target);
                 await timekeeper.WaitForGameThreadAsync();
             }
             // The say data remains on the reference after a line ends, and its sound handle is valid only while the line plays.
-            bool IsSaying() => referenceId.FormOrNull?.ExtraList.GetByType(ExtraDataType.kSayTopicInfo)?.AsExtraSayToTopicInfo() is { } sayInfo
+            bool IsSaying() => referenceHandle.ReferenceOrNull?.ExtraList.GetByType(ExtraDataType.kSayTopicInfo)?.AsExtraSayToTopicInfo() is { } sayInfo
                 && sayInfo.Topic == topic && sayInfo.Sound.IsValid();
             // The game plays only the first response of a line a reference says, so each response is said as a line of its own.
             // An actor's line of one response raises one kTopicBegin, which distinguishes it from a line the game gives the actor.
             // In game, the actor's IsTalking condition turned true within a frame of kTopicBegin and false within a frame of kTopicEnd.
             // It also turned false as the voice ended of a line whose kTopicEnd a later Say had suppressed.
-            bool HasBegun(int i) => actorBegins != null ? Volatile.Read(ref actorBegins.Value) > i && IsTalking(referenceId) : IsSaying();
-            bool HasEnded() => actorBegins != null ? !IsTalking(referenceId) : !IsSaying();
+            bool HasBegun(int i) => actorBegins != null ? Volatile.Read(ref actorBegins.Value) > i && IsTalking(referenceHandle) : IsSaying();
+            bool HasEnded() => actorBegins != null ? !IsTalking(referenceHandle) : !IsSaying();
             foreach ((int i, ReplyResponse reply) in replies.Index())
             {
                 // The game ignores Say for an actor already talking.
                 if (actorBegins != null)
                 {
-                    await timekeeper.WaitUntilAsync(() => !IsTalking(referenceId), Timeout.InfiniteTimeSpan, cancellationToken: newGameOrSaveLoadingToken);
+                    await timekeeper.WaitUntilAsync(() => !IsTalking(referenceHandle), Timeout.InfiniteTimeSpan, cancellationToken: newGameOrSaveLoadingToken);
                 }
                 voiceSilencer.UpdateResponses(info, [reply], false);
-                await referenceId.Form.Papyrus.Say(topic, actorBegins == null ? voiceActor : null);
+                await referenceHandle.Reference.Papyrus.Say(topic, actorBegins == null ? voiceHandle.Reference : null);
                 await timekeeper.WaitForGameThreadAsync();
                 if (!await timekeeper.WaitUntilAsync(() => HasBegun(i), beginLimit, cancellationToken: newGameOrSaveLoadingToken))
                 {
@@ -125,16 +127,16 @@ internal sealed class ObjectReferenceSpeech : IObjectReferenceSpeech
             subtitleSwitch.EndLine(info.FormId);
             actorLineBegins.TryRemove(info.FormId, out _);
             freeInfos.Push(info);
-            if (lookAt != null && !newGameOrSaveLoadingToken.IsCancellationRequested && referenceId.FormOrNull?.AsActor() is { } speaker)
+            if (lookAt != null && !newGameOrSaveLoadingToken.IsCancellationRequested && referenceHandle.ReferenceOrNull?.AsActor() is { } speaker)
             {
                 await speaker.Papyrus.ClearLookAt();
             }
         }
     }
 
-    private bool IsTalking(FormId<ObjectReference> speakerId)
+    private bool IsTalking(ReferenceHandle<ObjectReference> speakerHandle)
     {
-        if (speakerId.FormOrNull is not { } speaker)
+        if (speakerHandle.ReferenceOrNull is not { } speaker)
         {
             return false;
         }

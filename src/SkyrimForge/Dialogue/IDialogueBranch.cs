@@ -67,8 +67,9 @@ public interface IDialogueBranch
     /// The game raises the story event ADIA for two actors near each other, naming them "Actor 1" and "Actor 2," and <see cref="IStoryEvents.OnStoryEvent"/> passes it on.
     /// </remarks>
     /// <returns>
-    /// A task that completes when the exchange ends. It is canceled when a save starts loading or a new game begins,
-    /// and faults with <see cref="InvalidOperationException"/> if the game does not begin a response within 2 seconds of unpaused time.
+    /// A task that completes when the exchange ends. It is canceled when a save starts loading or a new game begins.
+    /// It faults with <see cref="ReferenceFreedException"/> if the game frees a line's speaker before the line's end callbacks run,
+    /// and with <see cref="InvalidOperationException"/> if the game does not begin a response within 2 seconds of unpaused time.
     /// </returns>
     /// <exception cref="ArgumentException"><paramref name="speaker"/> and <paramref name="listener"/> are the same actor.</exception>
     /// <exception cref="InvalidOperationException"><paramref name="speaker"/> or <paramref name="listener"/> is in an exchange already.</exception>

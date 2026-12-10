@@ -16,6 +16,8 @@ internal sealed class ForceGreet(GameTarget gameTarget, ITimekeeper timekeeper, 
         const int checksBetweenAssignments = 8;
         Package package = PackageId.Form;
         FormId<Actor> actorId = actor.GetFormId<Actor>();
+        // Looked up by its handle after each wait, during which the game can free the actor.
+        ReferenceHandle<Actor> actorHandle = new(actor.GetHandle());
         using (CancellationTokenSource stopSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, session.NewGameOrSaveLoading))
         {
             stopSource.Token.ThrowIfCancellationRequested();
@@ -23,7 +25,7 @@ internal sealed class ForceGreet(GameTarget gameTarget, ITimekeeper timekeeper, 
             while (!gameTarget.MenuTopicManager.IsConversationOpenWith(actorId))
             {
                 // An actor's own greeting to the player replaces the package with the game's dialogue package, so it is assigned again.
-                if (checksSinceAssigned >= checksBetweenAssignments && actorId.FormOrNull is { } currentActor && currentActor.Is3DLoaded() && currentActor.GetCurrentPackage()?.FormId != PackageId)
+                if (checksSinceAssigned >= checksBetweenAssignments && actorHandle.ReferenceOrNull is { } currentActor && currentActor.Is3DLoaded() && currentActor.GetCurrentPackage()?.FormId != PackageId)
                 {
                     currentActor.PutCreatedPackage(package, true, false, true);
                     checksSinceAssigned = 0;

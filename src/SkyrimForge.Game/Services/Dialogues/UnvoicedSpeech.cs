@@ -86,12 +86,12 @@ internal sealed class UnvoicedSpeech(GameTarget gameTarget, ITimekeeper timekeep
         }
     }
 
-    // The speaker is looked up after each wait, since the game can free the reference.
+    // The speaker is looked up by its handle after each wait, since the game can free the reference.
     private async Task SayAllAsync<TSpeaker>(TSpeaker speaker, string[] lines, CancellationToken interruptionToken, CancellationToken newGameOrSaveLoadingToken) where TSpeaker : IActor
     {
-        FormId<Actor> speakerId = speaker.GetFormId<Actor>();
+        ReferenceHandle<Actor> speakerHandle = new(speaker.GetHandle());
         bool waiting = false;
-        if (!speaker.IsPlayerRef() && speaker.Is3DLoaded() && !gameTarget.MenuTopicManager.IsConversationOpenWith(speakerId))
+        if (!speaker.IsPlayerRef() && speaker.Is3DLoaded() && !gameTarget.MenuTopicManager.IsConversationOpenWith(speaker.GetFormId<Actor>()))
         {
             speaker.PutCreatedPackage(KnownForms.zzzDEFAULTzzzWaitForDialogue.Form, true, false, true);
             waiting = true;
@@ -106,7 +106,7 @@ internal sealed class UnvoicedSpeech(GameTarget gameTarget, ITimekeeper timekeep
                 {
                     await timekeeper.WaitAsync(timeBetweenLines, cancellationToken: interruptionToken);
                 }
-                await SayLineAsync(speakerId, line, interruptionToken, newGameOrSaveLoadingToken);
+                await SayLineAsync(speakerHandle, line, interruptionToken, newGameOrSaveLoadingToken);
             }
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
@@ -119,7 +119,7 @@ internal sealed class UnvoicedSpeech(GameTarget gameTarget, ITimekeeper timekeep
             subtitleSwitch.EndLine(lines);
             if (waiting && !newGameOrSaveLoadingToken.IsCancellationRequested && IsCurrentInterruption(speaker.Address, interruptionToken))
             {
-                speakerId.FormOrNull?.EvaluatePackage(true, false);
+                speakerHandle.ReferenceOrNull?.EvaluatePackage(true, false);
             }
         }
     }
@@ -133,10 +133,10 @@ internal sealed class UnvoicedSpeech(GameTarget gameTarget, ITimekeeper timekeep
         }
     }
 
-    private async Task SayLineAsync(FormId<Actor> speakerId, string line, CancellationToken interruptionToken, CancellationToken newGameOrSaveLoadingToken)
+    private async Task SayLineAsync(ReferenceHandle<Actor> speakerHandle, string line, CancellationToken interruptionToken, CancellationToken newGameOrSaveLoadingToken)
     {
         interruptionToken.ThrowIfCancellationRequested();
-        if (speakerId.FormOrNull is not { } speaker)
+        if (speakerHandle.ReferenceOrNull is not { } speaker)
         {
             return;
         }
@@ -147,19 +147,16 @@ internal sealed class UnvoicedSpeech(GameTarget gameTarget, ITimekeeper timekeep
         using (interruptionToken.Register(() => subtitles.RemoveSubtitle(speaker, line, gameTarget.MenuTopicManager)))
         {
             Task lineWait = timekeeper.WaitAsync(GetLineDuration(line), cancellationToken: interruptionToken);
-            Task mouthAnimation = mouthAnimator.AnimateAsync(speakerId, lineWait, newGameOrSaveLoadingToken);
+            Task mouthAnimation = mouthAnimator.AnimateAsync(speakerHandle, lineWait, newGameOrSaveLoadingToken);
             while (!mouthAnimation.IsCompleted)
             {
                 await Task.WhenAny(mouthAnimation, timekeeper.WaitAsync(TimeSpan.Zero, cancellationToken: interruptionToken));
                 interruptionToken.ThrowIfCancellationRequested();
                 // The game removes all of a speaker's subtitles when one of the speaker's own lines ends, so a removed line is added again.
                 if (!mouthAnimation.IsCompleted && !subtitles.Subtitles.Get().Any(entry => entry.Speaker?.Address == speakerAddress && entry.Subtitle == line)
-                    && speakerId.FormOrNull is { } reloadedSpeaker)
+                    && speakerHandle.ReferenceOrNull is { } liveSpeaker)
                 {
-                    // A reloaded reference has a new address.
-                    speaker = reloadedSpeaker;
-                    speakerAddress = speaker.Address;
-                    subtitles.AddSubtitle(speaker, line);
+                    subtitles.AddSubtitle(liveSpeaker, line);
                 }
             }
             await mouthAnimation;

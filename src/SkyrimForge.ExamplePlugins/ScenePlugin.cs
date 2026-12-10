@@ -69,15 +69,17 @@ public sealed class ScenePlugin(GameTarget gameTarget, IGameEvents events, IRunt
         async Task PlayAsync(Actor actor)
         {
             host.Fill(actor);
-            // Resumes on the game's thread when the scene ends.
-            if (await invitation.PlayAsync() != QuestSceneEndReason.Completed)
+            // Read before the scene, during which the game can free the actor.
+            ReferenceHandle<Actor> actorHandle = actor.Handle;
+            // Resumes on the game's thread when the scene ends. ReferenceOrNull returns null if the game freed the actor during the scene.
+            if (await invitation.PlayAsync() != QuestSceneEndReason.Completed || actorHandle.ReferenceOrNull is not { } hostActor)
             {
                 return;
             }
             // A scene that shares an actor with the previous scene starts after two seconds, so the fade covers the gap.
             GameScript.FadeOutGame(false, true, 2, 1).LogFault(log);
-            ExampleForms.QSTDwemerGong01.FormOrNull?.Play(gameTarget.AudioManager, actor);
-            guest.CreateActor(ExampleForms.EncHunterNordF, actor.GetPosition());
+            ExampleForms.QSTDwemerGong01.FormOrNull?.Play(gameTarget.AudioManager, hostActor);
+            guest.CreateActor(ExampleForms.EncHunterNordF, hostActor.GetPosition());
             wasFirstPerson = gameTarget.PlayerCamera.IsInFirstPerson();
             GameScript.ForceThirdPerson().LogFault(log);
             meeting.Start();

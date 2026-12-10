@@ -92,11 +92,14 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
         bool persistent, CancellationToken cancellationToken)
     {
         Actor actor = CreateActor(alias, actorBaseId, position, persistent);
+        // Looked up again after each await, during which the game can free the actor.
+        ReferenceHandle<Actor> handle = actor.Handle;
         TimeSpan loadTimeout = TimeSpan.FromSeconds(10);
         TimeSpan equipTime = TimeSpan.FromSeconds(2);
         using (CancellationTokenSource stopSource = LinkToGame(cancellationToken))
         {
             await actor.WaitFor3DLoadAsync(timekeeper, loadTimeout, stopSource.Token);
+            actor = handle.Reference;
             if (outfitId is { } outfit)
             {
                 actor.SetOutfit(outfit.Form);
@@ -106,6 +109,7 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
                 return actor;
             }
             await timekeeper.WaitAsync(equipTime, cancellationToken: stopSource.Token);
+            actor = handle.Reference;
             List<(TESBoundObject Weapon, int Count)> heldWeapons;
             using (DisposableGameList<KeyValuePair<TESBoundObject, (int First, InventoryEntryData Second)>> inventory = actor.GetInventory())
             {
@@ -143,11 +147,13 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
             {
                 return;
             }
-            for (TimeSpan elapsed = TimeSpan.Zero; elapsed < timeout && referenceId.FormOrNull?.GetDistance(gameTarget.Player) < distance; elapsed += distanceCheckInterval)
+            // Looked up by its handle after each wait, since the game can free the reference and give its form ID to another.
+            ReferenceHandle<ObjectReference>? handle = referenceId.FormOrNull?.Handle;
+            for (TimeSpan elapsed = TimeSpan.Zero; elapsed < timeout && handle?.ReferenceOrNull?.GetDistance(gameTarget.Player) < distance; elapsed += distanceCheckInterval)
             {
                 await timekeeper.WaitAsync(distanceCheckInterval, cancellationToken: stopSource.Token);
             }
-            if (referenceId.FormOrNull is { } reference)
+            if (handle?.ReferenceOrNull is { } reference)
             {
                 await reference.Papyrus.Disable(true);
             }

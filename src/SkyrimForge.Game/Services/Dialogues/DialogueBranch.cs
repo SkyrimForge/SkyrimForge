@@ -183,12 +183,13 @@ internal sealed class DialogueBranch : IDialogueBranch
         {
             CancellationToken newGameOrSaveLoading = session.NewGameOrSaveLoading;
             (FormId<Actor> speakerId, FormId<Actor> listenerId) = (speaker.FormId, listener.FormId);
+            (ReferenceHandle<Actor> speakerHandle, ReferenceHandle<Actor> listenerHandle) = (speaker.Handle, listener.Handle);
             try
             {
                 IReadOnlyList<DialogueTopic>? choices = null;
-                while (CanSpeak(speakerId) && CanSpeak(listenerId))
+                while (CanSpeak(speakerHandle) && CanSpeak(listenerHandle))
                 {
-                    Actor current = speakerId.Form;
+                    Actor current = speakerHandle.Reference;
                     DialogueTopic? topic = choices != null ? GetShowableTopics(choices, current).FirstOrDefault() : null;
                     if (choices != null && topic == null)
                     {
@@ -203,7 +204,7 @@ internal sealed class DialogueBranch : IDialogueBranch
                         break;
                     }
                     DialogueLine line = lines[index];
-                    await SayExchangeLineAsync(topic, line, index, saidInRound, current, listenerId.Form, newGameOrSaveLoading);
+                    await SayExchangeLineAsync(topic, line, index, saidInRound, current, listenerHandle.Reference, newGameOrSaveLoading);
                     await timekeeper.WaitForGameThreadAsync();
                     newGameOrSaveLoading.ThrowIfCancellationRequested();
                     if (topic != null ? DialogueBranchRules.EndsConversation(topic, line) : line.IsGoodbye)
@@ -211,7 +212,7 @@ internal sealed class DialogueBranch : IDialogueBranch
                         break;
                     }
                     choices = topic != null ? DialogueBranchRules.GetChoices(topic, line) : [.. line.Choices];
-                    (speakerId, listenerId) = (listenerId, speakerId);
+                    (speakerHandle, listenerHandle) = (listenerHandle, speakerHandle);
                 }
             }
             finally
@@ -536,6 +537,8 @@ internal sealed class DialogueBranch : IDialogueBranch
     // Marks the line said and runs its begin callbacks, and its topic's, as the speaker begins it, and runs the end callbacks once its responses and the begin callbacks end.
     private async Task SayExchangeLineAsync(DialogueTopic? topic, DialogueLine line, int index, HashSet<int>? saidInRound, Actor speaker, Actor listener, CancellationToken newGameOrSaveLoading)
     {
+        // Read before the awaits below, during which the game can free the speaker.
+        ReferenceHandle<Actor> speakerHandle = speaker.Handle;
         Task beginTask = Task.CompletedTask;
         void Begin()
         {
@@ -560,7 +563,7 @@ internal sealed class DialogueBranch : IDialogueBranch
             await speech.SayAsync(speaker, listener, replies, Begin);
         }
         await beginTask;
-        await RunExchangeCallbacksAsync(topic, topic?.EndCallback, line.EndCallback, speaker, newGameOrSaveLoading);
+        await RunExchangeCallbacksAsync(topic, topic?.EndCallback, line.EndCallback, speakerHandle.Reference, newGameOrSaveLoading);
     }
 
     // Runs the topic's callback, for a topic's line, and then the line's.
@@ -578,8 +581,8 @@ internal sealed class DialogueBranch : IDialogueBranch
         }
     }
 
-    private bool CanSpeak(FormId<Actor> actorId) =>
-        actorId.FormOrNull is { } actor && actor.Is3DLoaded() && !actor.IsDead() && !actor.IsInCombat() && !gameTarget.MenuTopicManager.IsConversationOpenWith(actorId);
+    private bool CanSpeak(ReferenceHandle<Actor> actorHandle) =>
+        actorHandle.ReferenceOrNull is { } actor && actor.Is3DLoaded() && !actor.IsDead() && !actor.IsInCombat() && !gameTarget.MenuTopicManager.IsConversationOpenWith(actor.FormId);
 
     private HashSet<int>? GetSaidThisRound(IReadOnlyList<DialogueLine> lines, bool saysAllBeforeRepeating) =>
         !saysAllBeforeRepeating ? null : saidThisRound.TryGetValue(lines, out HashSet<int>? said) ? said : saidThisRound[lines] = [];

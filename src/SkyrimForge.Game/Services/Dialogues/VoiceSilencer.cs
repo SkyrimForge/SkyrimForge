@@ -58,7 +58,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
             if (args.Type == TESTopicInfoEvent.TopicInfoEventType.kTopicBegin && (FormId<TopicInfo>?)args.TopicInfoFormID is { } infoId && args.SpeakerReference?.AsActor() is { } speaker
                 && pendingLines.TryRemove((speaker.FormId, infoId), out var pendingLine))
             {
-                BeginLine(speaker.FormId, infoId, pendingLine.Responses, false);
+                BeginLine(speaker, infoId, pendingLine.Responses, false);
                 pendingLine.Begun?.Invoke(speaker.FormId, infoId);
             }
         });
@@ -382,7 +382,7 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
         if (inConversation)
         {
-            BeginLine(speaker.FormId, info.FormId, writtenResponses, true);
+            BeginLine(speaker, info.FormId, writtenResponses, true);
             begun?.Invoke(speaker.FormId, info.FormId);
         }
         // A dialogue item built outside a conversation may never be spoken, so its line begins on the game's kTopicBegin event for that info.
@@ -392,11 +392,11 @@ internal sealed unsafe class VoiceSilencer(GameTarget gameTarget, IFrameworkFunc
         }
     }
 
-    private void BeginLine(FormId<Actor> speakerId, FormId<TopicInfo> infoId, WrittenResponse[] writtenResponses, bool inConversation)
+    private void BeginLine(Actor speaker, FormId<TopicInfo> infoId, WrittenResponse[] writtenResponses, bool inConversation)
     {
         if (writtenResponses.Length > 0 && writtenResponses.All(writtenResponse => writtenResponse.Unvoiced))
         {
-            unvoicedLipSync.Begin(speakerId, infoId, inConversation);
+            unvoicedLipSync.Begin(speaker, infoId, inConversation);
         }
         if (writtenResponses.Any(writtenResponse => writtenResponse.Unvoiced))
         {

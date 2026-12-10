@@ -33,15 +33,16 @@ internal sealed class UnvoicedLipSync(MouthAnimator mouthAnimator, ITimekeeper t
         events.OnNewGameOrSaveLoading.Subscribe(_ => StopWhere(_ => true));
     }
 
-    internal void Begin(FormId<Actor> speakerId, FormId<TopicInfo> infoId, bool inConversation) => BeginAsync(speakerId, infoId, inConversation).LogFault(log);
+    // The speaker is read before the wait, during which the game can free it.
+    internal void Begin(Actor speaker, FormId<TopicInfo> infoId, bool inConversation) => BeginAsync(speaker.FormId, speaker.Handle, infoId, inConversation).LogFault(log);
 
-    private async Task BeginAsync(FormId<Actor> speakerId, FormId<TopicInfo> infoId, bool inConversation)
+    private async Task BeginAsync(FormId<Actor> speakerId, ReferenceHandle<Actor> speakerHandle, FormId<TopicInfo> infoId, bool inConversation)
     {
         await timekeeper.WaitForGameThreadAsync();
         Stop(speakerId);
         TaskCompletionSource endSource = new();
         linesBySpeaker.Add(speakerId, new Line(infoId, inConversation, endSource));
-        mouthAnimator.AnimateAsync(speakerId, endSource.Task, session.NewGameOrSaveLoading).LogFault(log);
+        mouthAnimator.AnimateAsync(speakerHandle, endSource.Task, session.NewGameOrSaveLoading).LogFault(log);
     }
 
     private void StopWhere(Func<Line, bool> test)

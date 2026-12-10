@@ -80,7 +80,8 @@ internal sealed class PlayerTopicFactory
             return;
         }
         FormId<TopicInfo> id = (FormId<TopicInfo>)topicInfoId;
-        ObjectReference? speaker = args.SpeakerReference;
+        // Read before the wait, during which the game can free the speaker.
+        ReferenceHandle<ObjectReference>? speakerHandle = args.SpeakerReference?.Handle;
         await timekeeper.WaitForGameThreadAsync();
         // Copied, since a handler of the selection can create topics.
         foreach (PlayerTopic topic in allTopics.ToArray())
@@ -89,7 +90,7 @@ internal sealed class PlayerTopicFactory
             {
                 if (begins)
                 {
-                    topic.RaiseSelected(chosenText, Begin(speaker));
+                    topic.RaiseSelected(chosenText, Begin(speakerHandle?.ReferenceOrNull));
                 }
                 else
                 {

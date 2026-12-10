@@ -36,12 +36,18 @@ public sealed class PlaceObjectPlugin(GameTarget gameTarget, IGameEvents events,
         float heading = player.GetAngleZ();
         NiPoint3 swordPosition = new(position.X + ahead * MathF.Sin(heading), position.Y + ahead * MathF.Cos(heading), position.Z + above);
         ObjectReference sword = player.Place(gameTarget.DataHandler, ExampleForms.IronSword, swordPosition);
+        // Read before the waits, during which the game can free the sword. The handle looks it up after them.
+        FormId<ObjectReference> swordId = sword.FormId;
+        ReferenceHandle<ObjectReference> swordHandle = sword.Handle;
         await sword.WaitFor3DLoadAsync(timekeeper, TimeSpan.FromSeconds(5));
-        log.Write($"Placed 0x{sword.FormId}. Its 3D is loaded.");
+        log.Write($"Placed 0x{swordId}. Its 3D is loaded.");
         debug.Notification("SkyrimForge: placed an Iron Sword for ten seconds.");
 
         await timekeeper.WaitAsync(TimeSpan.FromSeconds(10));
-        sword.DisableAndDelete();
-        log.Write($"Deleted 0x{sword.FormId}.");
+        if (swordHandle.ReferenceOrNull is { } placedSword)
+        {
+            placedSword.DisableAndDelete();
+            log.Write($"Deleted 0x{swordId}.");
+        }
     }
 }

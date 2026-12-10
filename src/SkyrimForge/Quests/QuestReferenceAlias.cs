@@ -77,6 +77,7 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     /// <exception cref="TimeoutException">
     /// The actor's 3D did not load within ten seconds, which happens when its cell is not loaded. The actor remains in the alias. The exception is stored in the returned task.
     /// </exception>
+    /// <exception cref="ReferenceFreedException">The game freed the actor before its outfit and weapons were set. The exception is stored in the returned task.</exception>
     public Task<Actor> CreateActorAsync(FormId<ActorBase> actorBaseId, NiPoint3 position, FormId<Outfit>? outfitId = null, IEnumerable<FormId<Weapon>>? weaponIds = null,
         bool persistent = false, CancellationToken cancellationToken = default) =>
         QuestAliases.CreateActorAsync(this, actorBaseId, position, outfitId, weaponIds is null ? null : [.. weaponIds], persistent, cancellationToken);

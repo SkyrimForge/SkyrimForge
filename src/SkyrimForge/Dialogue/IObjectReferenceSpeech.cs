@@ -22,8 +22,10 @@ public interface IObjectReferenceSpeech
     /// </param>
     /// <param name="responses">The responses said.</param>
     /// <returns>
-    /// A task that completes when the last response ends. It is canceled when a save starts loading or a new game begins,
-    /// and faults with <see cref="InvalidOperationException"/> if the game does not begin a response within 2 seconds of unpaused time.
+    /// A task that completes when the last response ends. It is canceled when a save starts loading or a new game begins.
+    /// It faults with <see cref="ReferenceFreedException"/> if, before a response is said, the game has freed <paramref name="reference"/>,
+    /// or <paramref name="voiceActor"/> where <paramref name="reference"/> is not an actor,
+    /// and with <see cref="InvalidOperationException"/> if the game does not begin a response within 2 seconds of unpaused time.
     /// </returns>
     /// <exception cref="ArgumentNullException"><paramref name="responses"/> is <c>null</c>.</exception>
     /// <exception cref="System.IO.FileNotFoundException">A response's voice file does not exist.</exception>
@@ -43,8 +45,9 @@ public interface IObjectReferenceSpeech
     /// </param>
     /// <param name="responses">The responses said.</param>
     /// <returns>
-    /// A task that completes when the last response ends. It is canceled when a save starts loading or a new game begins,
-    /// and faults with <see cref="InvalidOperationException"/> if the game does not begin a response within 2 seconds of unpaused time.
+    /// A task that completes when the last response ends. It is canceled when a save starts loading or a new game begins.
+    /// It faults with <see cref="ReferenceFreedException"/> if, before a response is said, the game has freed <paramref name="speaker"/>,
+    /// and with <see cref="InvalidOperationException"/> if the game does not begin a response within 2 seconds of unpaused time.
     /// </returns>
     /// <exception cref="ArgumentNullException"><paramref name="responses"/> is <c>null</c>.</exception>
     /// <exception cref="System.IO.FileNotFoundException">A response's voice file does not exist.</exception>

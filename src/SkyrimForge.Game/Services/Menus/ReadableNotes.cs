@@ -71,8 +71,10 @@ internal sealed class ReadableNotes : IReadableNotes
         {
             ObjectReference letter = KnownForms.WICourierContainerRef.Form.PlaceObjectAtMe(KnownForms.dunLabyrinthianMazeClue.Form, true) ?? throw new InvalidOperationException("The game created no letter.");
             Write(letter, name, htmlPages, true);
+            // Read before the await, during which the game can free the letter.
+            ReferenceHandle<ObjectReference> letterHandle = letter.Handle;
             await courier.SendAsync(letter);
-            return letter;
+            return letterHandle.Reference;
         }
     }
 
@@ -85,18 +87,24 @@ internal sealed class ReadableNotes : IReadableNotes
     // The game opens no menu on a note that cannot be taken, because its activation is blocked.
     private async Task OnActivateAsync(ActivateEventArgs args)
     {
+        // Read before the wait, during which the game can free the note.
+        ReferenceHandle<ObjectReference>? noteHandle = args.ObjectActivated?.Handle;
         await timekeeper.WaitForGameThreadAsync();
-        if (args.ObjectActivated is { } note && ReadPages(note.FormId, false) is { } pages)
+        if (noteHandle?.ReferenceOrNull is { } note && ReadPages(note.FormId, false) is { } pages)
         {
             ShowAsync(pages).LogFault(log);
             onRead.Raise(new NoteReadEventArgs(note));
         }
     }
 
-    private async Task RaiseReadAsync(ObjectReference note)
+    // Raised only if the note remains after the wait, during which the game can free it.
+    private async Task RaiseReadAsync(ReferenceHandle<ObjectReference> noteHandle)
     {
         await timekeeper.WaitForGameThreadAsync();
-        onRead.Raise(new NoteReadEventArgs(note));
+        if (noteHandle.ReferenceOrNull is { } note)
+        {
+            onRead.Raise(new NoteReadEventArgs(note));
+        }
     }
 
     private static unsafe void DetourOpenBookMenu(IFunctionHooks functionHooks)
@@ -124,7 +132,7 @@ internal sealed class ReadableNotes : IReadableNotes
                 GameString replacement = new() { Data = (nint)text, Length = ushort.MaxValue, Capacity = ushort.MaxValue };
                 originalOpenBookMenu((nint)(&replacement), extraList, reference, book, position, rotation, scale, useDefaultPosition, placement);
             }
-            match.Notes.RaiseReadAsync(note.Value).LogFault(match.Notes.log);
+            match.Notes.RaiseReadAsync(note.Value.Handle).LogFault(match.Notes.log);
         }
         else
         {

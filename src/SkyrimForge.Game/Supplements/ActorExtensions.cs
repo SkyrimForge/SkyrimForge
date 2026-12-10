@@ -194,6 +194,14 @@ public static class ActorExtensions
         }
     }
 
+    extension(IActor actor)
+    {
+        /// <summary>
+        /// The game's handle to an actor whose static type is <see cref="IActor"/>, such as the <c>Receiver</c> of a script instance, as a handle typed <see cref="Actor"/>.
+        /// </summary>
+        public ReferenceHandle<Actor> Handle => new(actor.GetHandle());
+    }
+
     private static ActorValueInfo GetInfo(ActorValue actorValue) =>
         ActorValueList.GetActorValueInfo(actorValue) ?? throw new ArgumentOutOfRangeException(nameof(actorValue), actorValue, $"The game describes no actor value {actorValue}.");
 

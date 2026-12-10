@@ -430,6 +430,15 @@ public static class ObjectReferenceExtensions
         public ReferenceHandle<TReference> Handle => new(reference.GetHandle());
     }
 
+    extension(IObjectReference reference)
+    {
+        /// <summary>
+        /// The game's handle to a reference whose static type is <see cref="IObjectReference"/>, such as the <c>Receiver</c> of a script instance,
+        /// as a handle typed <see cref="ObjectReference"/>.
+        /// </summary>
+        public ReferenceHandle<ObjectReference> Handle => new(reference.GetHandle());
+    }
+
     // Papyrus's PlaceAtMe resolves a leveled list to one of its entries before it calls the game function PlaceNamed calls.
     private static void ThrowIfLeveledList<TBase>(TBase baseObject) where TBase : ITESBoundObject
     {

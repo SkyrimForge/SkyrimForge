@@ -4,7 +4,7 @@
 /// <remarks>
 /// A value of the script's class is passed to and from Papyrus as the object its instance is bound to,
 /// so C# passes an instance's Receiver and converts a returned object with GetIfBound or GetBound.
-/// A None entry in a returned array fails the read, as it does in an array of forms.
+/// Reading an array that has a None entry throws, whether a property stores it or a function returns it.
 /// </remarks>
 internal sealed record ScriptType(string ClassName, string View)
 {

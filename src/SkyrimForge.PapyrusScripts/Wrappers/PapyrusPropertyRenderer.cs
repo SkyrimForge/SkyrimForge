@@ -47,7 +47,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
 
     private void AddAutoProperty(PapyrusProperty property)
     {
-        string surfaceType = types.GetDispatchResultType(property.Type);
+        string surfaceType = types.GetDispatchResultType(property.Type, entriesCanBeNone: true);
         string readExpression = $"Dispatcher.GetProperty<{surfaceType}>({receiverArgument}, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)}";
 
         // A scalar or object property is one C# property, since the view of each derived class converts implicitly to an object property's type.
@@ -97,7 +97,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
 
     private void AddFullProperty(PapyrusProperty property)
     {
-        string surfaceType = types.GetDispatchResultType(property.Type);
+        string surfaceType = types.GetDispatchResultType(property.Type, entriesCanBeNone: true);
         AddFullGetter(property, surfaceType, $"Dispatcher.CallGetterAsync<{surfaceType}>({receiverArgument}, \"{property.Name}\"){types.GetNullForgivingOperator(property.Type)}");
         if (!property.IsWritable)
         {

@@ -64,11 +64,19 @@ internal sealed class PapyrusTypes(IReadOnlyDictionary<string, string> views, IR
         return (GetValueType(papyrusType) != null && (IsArray(papyrusType) || !IsScalar(papyrusType))) || GetScriptType(papyrusType) != null;
     }
 
-    /// <summary>An object is nullable, since Papyrus can return None for one. A scalar has no None, and an array that is None reads as empty.</summary>
-    internal string GetDispatchResultType(string papyrusType)
+    /// <summary>
+    /// An object is nullable, since Papyrus can return None for one. A scalar has no None, and an array that is None reads as empty.
+    /// An object array's entries are nullable if <paramref name="entriesCanBeNone"/> is true, since a view is a struct, which cannot be null.
+    /// </summary>
+    internal string GetDispatchResultType(string papyrusType, bool entriesCanBeNone = false)
     {
         string mappedType = GetValueType(papyrusType)!;
-        return IsScalar(papyrusType) || IsArray(papyrusType) ? mappedType : mappedType + "?";
+        if (!IsArray(papyrusType))
+        {
+            return IsScalar(papyrusType) ? mappedType : mappedType + "?";
+        }
+        string element = GetElementTypeName(papyrusType);
+        return entriesCanBeNone && !IsScalar(element) ? GetValueType(element) + "?[]" : mappedType;
     }
 
     /// <summary>An unwritten string variable is empty, and PapyrusValue.Array returns no entries for None, so neither read returns null.</summary>

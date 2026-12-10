@@ -512,8 +512,8 @@ internal static class PapyrusWrapperRenderer
         {
             return scriptType.GetResultType(PapyrusTypes.IsArray(function.ReturnType));
         }
-        string resultType = types.GetDispatchResultType(function.ReturnType!);
-        return PapyrusTypes.IsArray(function.ReturnType) && annotations.ReturnsNoneEntries(script.Name, function) ? resultType.Substring(0, resultType.Length - 2) + "?[]" : resultType;
+        // An array that a function written in Papyrus returns can have None entries. A native function's entries are nullable only if annotated.
+        return types.GetDispatchResultType(function.ReturnType!, PapyrusTypes.IsArray(function.ReturnType) && (!function.IsNative || annotations.ReturnsNoneEntries(script.Name, function)));
     }
 
     /// <summary>

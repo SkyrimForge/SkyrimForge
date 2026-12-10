@@ -76,14 +76,17 @@ public readonly ref struct PapyrusValue
         return (T?)argumentValue;
     }
 
-    internal nint GetObjectAddress()
-    {
-        if (!(Variable.IsObject() || Variable.IsNoneObject()))
-        {
-            throw GetTypeMismatchException("an object");
-        }
-        return Variable.GetObject()?.Resolve((uint)objectTypeId) ?? 0;
-    }
+    /// <summary>Retains the script object the value stores and returns it, or returns <c>null</c> if the value is None.</summary>
+    /// <remarks>
+    /// Unlike the value, the returned object remains valid after the call that provided the value returns, until it is disposed or the game ends.
+    /// Each call retains the script object again and returns a new instance, which is disposed separately.
+    /// A native's <see cref="PapyrusCall.Self"/> stores the script object the native was called on even once the game has unbound it from its receiver,
+    /// as the game unbinds an active magic effect's scripts before their OnEffectFinish runs. Self then reads as None through <see cref="As{T}"/>.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">It stores a type other than an object.</exception>
+    public PapyrusScriptObject? GetScriptObject() => GetStoredObject() is { } scriptObject ? PapyrusScriptObject.Retain(scriptObject) : null;
+
+    internal nint GetObjectAddress() => GetStoredObject()?.Resolve((uint)objectTypeId) ?? 0;
 
     /// <summary>Returns the stored object's address, or zero for None, after checking that its class fits <paramref name="view"/>.</summary>
     internal nint GetObjectAddress(PapyrusObjectType view)
@@ -97,6 +100,15 @@ public readonly ref struct PapyrusValue
         int ownTypeId = NativePapyrus.SF_Papyrus_FitsClass(objectTypeId, PapyrusObjectType.FromView(typeof(Alias)).TypeId) ? (int)Alias.FromAddress(address).GetVMTypeID() : objectTypeId;
         return NativePapyrus.SF_Papyrus_FitsClass(ownTypeId, view.TypeId)
             ? address : throw new InvalidOperationException($"A Papyrus value storing an object of the class with type ID {ownTypeId} was read as {view.View.Name}, which that object is not.");
+    }
+
+    private Object_? GetStoredObject()
+    {
+        if (!(Variable.IsObject() || Variable.IsNoneObject()))
+        {
+            throw GetTypeMismatchException("an object");
+        }
+        return Variable.GetObject();
     }
 
     private InvalidOperationException GetTypeMismatchException(string readAs)

@@ -12,10 +12,12 @@ namespace SkyrimForge.PapyrusScripts;
 /// Reports a game object that an async method, lambda, or local function obtains and then reads after an await, by which time the game can have freed it.
 /// </summary>
 /// <remarks>
-/// A game object is a value of a type that implements IAddressable, or a nullable one, with four exceptions.
+/// A game object is a value of a type that implements IAddressable, or a nullable one, or of IPapyrusReceiver, which can be a view, with four exceptions.
 /// An instance of a script class counts as the object it is bound to, its Receiver, since using its members reads that object.
 /// PlayerCharacter is one exception: the game does not free the player. For the same reason, the Actor that GameScript.GetPlayer returns is not reported,
 /// nor an instance that a script class's Bind, GetBound, or GetIfBound returns for an object that is not reported, such as the player.
+/// An instance that its FromScriptObject returns is not reported either, since its members call a script object, which only a release frees.
+/// Once it is released, its members throw rather than read freed memory.
 /// A form type whose values cannot be references is another: the game does not free a form a plugin file declares.
 /// A value of a reference type, of a type a reference converts to, such as Form, or of an interface a reference implements, such as IForm, can be a reference.
 /// An alias is the third, since it exists as long as its quest.
@@ -63,6 +65,7 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
             ISymbol? getPlayer = compilation.GetTypeByMetadataName("SkyrimForge.Papyrus.GameScript")?.GetMembers("GetPlayer").FirstOrDefault();
             INamedTypeSymbol? referenceType = compilation.GetTypeByMetadataName("SkyrimForge.Game.ObjectReference");
             INamedTypeSymbol? dispatcherType = compilation.GetTypeByMetadataName("SkyrimForge.Papyrus.PapyrusScriptDispatcher");
+            INamedTypeSymbol? receiverInterface = compilation.GetTypeByMetadataName("SkyrimForge.Game.IPapyrusReceiver");
             // A value of a type a reference converts to, such as Form, or of an interface a reference implements, such as IForm, can be a reference.
             ImmutableArray<ITypeSymbol> referenceBases = [.. referenceType?.GetMembers("op_Implicit").OfType<IMethodSymbol>().Select(conversion => conversion.ReturnType) ?? []];
             bool Implements(ITypeSymbol type, INamedTypeSymbol interfaceType) =>
@@ -99,7 +102,7 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
                 };
                 if (isAsync && body != null)
                 {
-                    new FunctionAnalysis(body, addressableType, IsExempt, GetScriptReceiverType, getPlayer).Report(operationContext.ReportDiagnostic);
+                    new FunctionAnalysis(body, addressableType, receiverInterface, IsExempt, GetScriptReceiverType, getPlayer).Report(operationContext.ReportDiagnostic);
                 }
             }, OperationKind.MethodBody, OperationKind.AnonymousFunction, OperationKind.LocalFunction);
         });
@@ -108,6 +111,7 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
     private sealed class FunctionAnalysis
     {
         private readonly INamedTypeSymbol addressableType;
+        private readonly INamedTypeSymbol? receiverInterface;
         private readonly System.Func<ITypeSymbol, bool> isExempt;
         private readonly System.Func<ITypeSymbol, ITypeSymbol?> getScriptReceiverType;
         private readonly ISymbol? getPlayer;
@@ -117,10 +121,11 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
         // Each local's and parameter's assignments in source order, with the origin of the assigned game object, or null for any other value.
         private readonly Dictionary<ISymbol, List<(int Position, int? Origin)>> assignments = [with(SymbolEqualityComparer.Default)];
 
-        internal FunctionAnalysis(IOperation body, INamedTypeSymbol addressableType, System.Func<ITypeSymbol, bool> isExempt,
+        internal FunctionAnalysis(IOperation body, INamedTypeSymbol addressableType, INamedTypeSymbol? receiverInterface, System.Func<ITypeSymbol, bool> isExempt,
             System.Func<ITypeSymbol, ITypeSymbol?> getScriptReceiverType, ISymbol? getPlayer)
         {
             this.addressableType = addressableType;
+            this.receiverInterface = receiverInterface;
             this.isExempt = isExempt;
             this.getScriptReceiverType = getScriptReceiverType;
             this.getPlayer = getPlayer;
@@ -218,7 +223,9 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
             {
                 null => false,
                 ITypeParameterSymbol typeParameter => typeParameter.ConstraintTypes.Any(IsAddressable),
+                // A value typed IPapyrusReceiver can be a view, which an await can free, or a script object.
                 _ => SymbolEqualityComparer.Default.Equals(type, addressableType) || type.AllInterfaces.Contains(addressableType, SymbolEqualityComparer.Default)
+                    || SymbolEqualityComparer.Default.Equals(type, receiverInterface)
             };
         }
 
@@ -284,7 +291,7 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
 
         // A game object's origin is the position after which an await can free it: -1 for one obtained before the function begins,
         // the end of the expression that reads it from the game for any other, since an await within that expression precedes the read,
-        // or null for the player, for a script instance bound to it, and for a value that is not a game object.
+        // or null for the player, for a script instance bound to it or calling a script object, and for a value that is not a game object.
         private int? GetOrigin(IOperation? operation)
         {
             if (operation == null || !IsGameObject(operation.Type))
@@ -310,8 +317,8 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
             };
         }
 
-        // A script class's Bind, GetBound, and GetIfBound return an instance bound to their one argument.
-        private bool IsBinding(IMethodSymbol method) => method is { IsStatic: true, Name: "Bind" or "GetBound" or "GetIfBound", Parameters.Length: 1 }
+        // A script class's Bind, GetBound, and GetIfBound return an instance bound to their one argument, and FromScriptObject one that calls its argument, a script object.
+        private bool IsBinding(IMethodSymbol method) => method is { IsStatic: true, Name: "Bind" or "GetBound" or "GetIfBound" or "FromScriptObject", Parameters.Length: 1 }
             && getScriptReceiverType(method.ContainingType) != null;
 
         // A local a pattern declares is the matched value itself if the pattern is the outermost one, and otherwise a member read from it where the pattern matches.

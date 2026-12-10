@@ -66,7 +66,10 @@ public static class Bootstrap
         string directory = Path.Combine(hostDirectory, PluginDirectoryName);
         TaskQueueSource.Install(log);
         NativeCallbacks.Install(log);
-        PapyrusDispatcher.Install(new PapyrusDispatcher(gameTarget, TaskQueueSource.CreateLogTaskQueue(log), log));
+        ITaskQueue taskQueue = TaskQueueSource.CreateLogTaskQueue(log);
+        PapyrusDispatcher.Install(new PapyrusDispatcher(gameTarget, taskQueue, log));
+        PapyrusScriptObject.Install(taskQueue);
+        events.OnGameEnd.Subscribe(_ => PapyrusScriptObject.ReleaseAll());
 
         var plugins = new PluginCollection();
         IReadOnlyDictionary<string, string> sharedLibraryPaths = SharedLibraryPaths.Find(Path.Combine(hostDirectory, SharedLibraryDirectoryName), log);

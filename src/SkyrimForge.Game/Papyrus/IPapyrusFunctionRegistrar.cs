@@ -15,6 +15,8 @@ namespace SkyrimForge.Papyrus;
 /// An active magic effect a script passes after it is dispelled arrives as <c>null</c>, although the script's variable still compares unequal to None.
 /// The game unbinds an effect's scripts after it queues their <c>OnEffectFinish</c>, so a native called from that event receives the effect as <c>null</c>,
 /// as the receiver or as an argument. The event's code still reads the script's properties and can pass their values as arguments.
+/// The native can also retain the script object from <see cref="PapyrusCall.Self"/> with <see cref="PapyrusValue.GetScriptObject"/>,
+/// and call the script's functions and access its properties on that object.
 /// </remarks>
 public interface IPapyrusFunctionRegistrar
 {

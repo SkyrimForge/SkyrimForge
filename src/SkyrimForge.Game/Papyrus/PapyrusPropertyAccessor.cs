@@ -9,7 +9,7 @@ namespace SkyrimForge.Papyrus;
 
 internal static class PapyrusPropertyAccessor
 {
-    public static TValue? Get<TValue>(IPapyrusObject receiver, string className, string propertyName)
+    public static TValue? Get<TValue>(IPapyrusReceiver receiver, string className, string propertyName)
     {
         Variable variable = GetPropertyVariable(receiver, className, propertyName, "read", out _);
         return new PapyrusValue(variable, GetReadTypeId(className, propertyName)).As<TValue>();
@@ -25,7 +25,7 @@ internal static class PapyrusPropertyAccessor
     }
 
     /// <summary>Runs <paramref name="setPropertyValue"/> on the property's variable, which must be declared as <paramref name="writtenType"/>.</summary>
-    public static void Set(IPapyrusObject receiver, string className, string propertyName, TypeInfo.RawType writtenType, Action<Variable> setPropertyValue)
+    public static void Set(IPapyrusReceiver receiver, string className, string propertyName, TypeInfo.RawType writtenType, Action<Variable> setPropertyValue)
     {
         Variable variable = GetPropertyVariable(receiver, className, propertyName, "write", out TypeInfo.RawType declaredType);
         if (declaredType != writtenType)
@@ -35,12 +35,12 @@ internal static class PapyrusPropertyAccessor
         setPropertyValue(variable);
     }
 
-    public static void SetObject(IPapyrusObject receiver, string className, string propertyName, IPapyrusObject? value)
+    public static void SetObject(IPapyrusReceiver receiver, string className, string propertyName, IPapyrusObject? value)
     {
         WriteObjects<IPapyrusObject>(className, propertyName, GetPropertyVariable(receiver, className, propertyName, "write", out _), [value], false);
     }
 
-    public static void SetArray<T>(IPapyrusObject receiver, string className, string propertyName, IReadOnlyCollection<T>? values, TypeInfo.RawType arrayType, Action<Variable, T> setEntry)
+    public static void SetArray<T>(IPapyrusReceiver receiver, string className, string propertyName, IReadOnlyCollection<T>? values, TypeInfo.RawType arrayType, Action<Variable, T> setEntry)
     {
         if (values == null)
         {
@@ -50,7 +50,7 @@ internal static class PapyrusPropertyAccessor
         WriteArray(className, propertyName, GetPropertyVariable(receiver, className, propertyName, "write", out _), values, arrayType, setEntry);
     }
 
-    public static void SetObjectArray<TObject>(IPapyrusObject receiver, string className, string propertyName, IReadOnlyCollection<TObject?>? objects) where TObject : IPapyrusObject
+    public static void SetObjectArray<TObject>(IPapyrusReceiver receiver, string className, string propertyName, IReadOnlyCollection<TObject?>? objects) where TObject : IPapyrusObject
     {
         if (objects == null)
         {
@@ -60,15 +60,16 @@ internal static class PapyrusPropertyAccessor
         WriteObjects(className, propertyName, GetPropertyVariable(receiver, className, propertyName, "write", out _), objects, true);
     }
 
-    public static void ClearArray(IPapyrusObject receiver, string className, string propertyName)
+    public static void ClearArray(IPapyrusReceiver receiver, string className, string propertyName)
     {
-        int status = NativePapyrus.SF_Papyrus_ClearPropertyArray(receiver.Address, PapyrusObjectType.GetTypeId(receiver), className, propertyName);
+        (nint receiverAddress, int receiverTypeId, nint scriptObject) = GetNativeReceiver(receiver);
+        int status = NativePapyrus.SF_Papyrus_ClearPropertyArray(receiverAddress, receiverTypeId, scriptObject, className, propertyName);
         if (status != 0)
         {
             throw new InvalidOperationException(status switch
             {
                 1 => $"There is no Papyrus virtual machine, so {className}.{propertyName} was not cleared.",
-                2 => $"That receiver has no instance of {className} bound to it, so it has no {className}.{propertyName} to clear.",
+                2 => $"That receiver has no instance of {className}, so it has no {className}.{propertyName} to clear.",
                 3 => $"{className} declares no property called {propertyName}.",
                 4 => $"{className}.{propertyName} is a full property and has no storage to clear. Run its accessors through {nameof(PapyrusScriptDispatcher)}.",
                 5 => $"{className}.{propertyName} refers to a variable past the ones its object has, so the compiled script is older than the code reading it. Recompile it.",
@@ -127,9 +128,20 @@ internal static class PapyrusPropertyAccessor
         };
     }
 
-    private static Variable GetPropertyVariable(IPapyrusObject receiver, string className, string propertyName, string operation, out TypeInfo.RawType declaredType)
+    /// <summary>The arguments that pass a receiver to the shims: a view's address and its class's type ID, or else a script object's address.</summary>
+    /// <exception cref="ObjectDisposedException"><paramref name="receiver"/> is a <see cref="PapyrusScriptObject"/> that was released.</exception>
+    internal static (nint Receiver, int ReceiverTypeId, nint ScriptObject) GetNativeReceiver(IPapyrusReceiver receiver) => receiver switch
     {
-        int status = NativePapyrus.SF_Papyrus_PropertySlot(receiver.Address, PapyrusObjectType.GetTypeId(receiver), className, propertyName, out nint variableAddress, out declaredType);
+        PapyrusScriptObject scriptObject => (0, 0, scriptObject.Address),
+        IPapyrusObject papyrusObject => (papyrusObject.Address, PapyrusObjectType.GetTypeId(papyrusObject), 0),
+        _ => throw new ArgumentException($"{receiver.GetType()} is neither an {nameof(IPapyrusObject)} nor a {nameof(PapyrusScriptObject)}.", nameof(receiver))
+    };
+
+
+    private static Variable GetPropertyVariable(IPapyrusReceiver receiver, string className, string propertyName, string operation, out TypeInfo.RawType declaredType)
+    {
+        (nint receiverAddress, int receiverTypeId, nint scriptObject) = GetNativeReceiver(receiver);
+        int status = NativePapyrus.SF_Papyrus_PropertySlot(receiverAddress, receiverTypeId, scriptObject, className, propertyName, out nint variableAddress, out declaredType);
         if (status == 0)
         {
             return Variable.FromAddress(variableAddress);
@@ -142,7 +154,7 @@ internal static class PapyrusPropertyAccessor
         return new InvalidOperationException(status switch
         {
             1 => $"There is no Papyrus virtual machine, so the {operation} of {className}.{propertyName} did not happen.",
-            2 => $"That receiver has no instance of {className} bound to it, so it has no {className}.{propertyName} to {operation}.",
+            2 => $"That receiver has no instance of {className}, so it has no {className}.{propertyName} to {operation}.",
             3 => $"{className} declares no property called {propertyName}.",
             4 => $"{className}.{propertyName} is a full property and has no stored variable to {operation}. "
                 + "Run its accessors through " + nameof(PapyrusScriptDispatcher) + ".",
@@ -195,7 +207,7 @@ internal static partial class NativePapyrus
 {
     // The Papyrus VM's own GetPropertyValue and SetPropertyValue each return true and do nothing.
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_PropertySlot(nint receiver, int receiverTypeId, string className, string propertyName, out nint variableAddress, out TypeInfo.RawType rawType);
+    internal static partial int SF_Papyrus_PropertySlot(nint receiver, int receiverTypeId, nint scriptObject, string className, string propertyName, out nint variableAddress, out TypeInfo.RawType rawType);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_PropertyType(string className, string propertyName, out TypeInfo.RawType rawType, out int typeId);
@@ -207,5 +219,5 @@ internal static partial class NativePapyrus
     internal static partial int SF_Papyrus_PropertyArray(string className, string propertyName, nint variable, TypeInfo.RawType arrayType, uint size, out nint array);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
-    internal static partial int SF_Papyrus_ClearPropertyArray(nint receiver, int receiverTypeId, string className, string propertyName);
+    internal static partial int SF_Papyrus_ClearPropertyArray(nint receiver, int receiverTypeId, nint scriptObject, string className, string propertyName);
 }

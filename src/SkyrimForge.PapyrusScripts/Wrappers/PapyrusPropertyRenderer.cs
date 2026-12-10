@@ -14,7 +14,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
     // An extension block nests its members one level deeper than a class's.
     private readonly string indent = instanceClass == null ? "        " : "    ";
 
-    private readonly string receiverArgument = instanceClass == null ? "self.Receiver" : "Receiver";
+    private readonly string receiverArgument = instanceClass == null ? "self.Receiver" : "PapyrusReceiver";
 
     internal void Add(PapyrusProperty property)
     {

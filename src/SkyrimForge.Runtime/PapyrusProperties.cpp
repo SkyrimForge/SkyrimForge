@@ -12,8 +12,35 @@ bool SF_Papyrus_FindBoundObject(RE::BSScript::Internal::VirtualMachine* machine,
 	RE::VMHandle handle = policy->GetHandleForObject(static_cast<RE::VMTypeID>(receiverTypeId), receiver);
 	return handle != policy->EmptyHandle() && machine->FindBoundObject(handle, className, out);
 }
+// Whether the object's class is className or extends it. Papyrus compares class names without case.
+SF_EXPORT bool SF_Papyrus_IsInstance(const RE::BSScript::Object* object, const char* className)
+{
+	for (const RE::BSScript::ObjectTypeInfo* type = object->GetTypeInfo(); type != nullptr; type = type->GetParent())
+	{
+		if (_stricmp(type->GetName(), className) == 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
 namespace
 {
+	// Finds the instance of className, or of a class that extends it: scriptObject if it is one, or the instance bound to the receiver if scriptObject is null.
+	bool FindInstance(RE::BSScript::Internal::VirtualMachine* machine, const void* receiver, std::int32_t receiverTypeId, RE::BSScript::Object* scriptObject,
+		const char* className, RE::BSTSmartPointer<RE::BSScript::Object>& out)
+	{
+		if (scriptObject == nullptr)
+		{
+			return SF_Papyrus_FindBoundObject(machine, receiver, receiverTypeId, className, out) && out;
+		}
+		if (!SF_Papyrus_IsInstance(scriptObject, className))
+		{
+			return false;
+		}
+		out.reset(scriptObject);
+		return true;
+	}
 	// autoVarIndex indexes the object's entire variable array, although Object::GetVariable adds a base class's count.
 	const RE::BSScript::PropertyTypeInfo* FindProperty(RE::BSScript::ObjectTypeInfo* objectType, const char* name)
 	{
@@ -61,8 +88,8 @@ namespace
 		}
 		return (property->type.IsObject() || property->type.IsObjectArray()) && !resolved ? 5 : 0;
 	}
-	// Returns 0 for an auto property of the bound object, 1 for a null name or no VM, 2 for no bound object, 3 for no such property, and 4 for a property that is not auto.
-	std::int32_t FindAutoProperty(const void* receiver, std::int32_t receiverTypeId, const char* className, const char* propertyName,
+	// Returns 0 for an auto property of the instance, 1 for a null name or no VM, 2 for no instance, 3 for no such property, and 4 for a property that is not auto.
+	std::int32_t FindAutoProperty(const void* receiver, std::int32_t receiverTypeId, RE::BSScript::Object* scriptObject, const char* className, const char* propertyName,
 		RE::BSTSmartPointer<RE::BSScript::Object>& object, const RE::BSScript::PropertyTypeInfo*& property)
 	{
 		RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
@@ -70,7 +97,7 @@ namespace
 		{
 			return 1;
 		}
-		if (!SF_Papyrus_FindBoundObject(machine, receiver, receiverTypeId, className, object) || !object)
+		if (!FindInstance(machine, receiver, receiverTypeId, scriptObject, className, object))
 		{
 			return 2;
 		}
@@ -139,15 +166,16 @@ SF_EXPORT std::int32_t SF_Papyrus_HasBoundObject(const void* receiver, std::int3
 	RE::BSTSmartPointer<RE::BSScript::Object> object;
 	return SF_Papyrus_FindBoundObject(machine, receiver, receiverTypeId, className, object) && object ? 0 : 2;
 }
-// The returned pointer is valid while the object is bound. rawType receives the declared type unmangled, so any object class is kObject and any object array kObjectArray.
-SF_EXPORT std::int32_t SF_Papyrus_PropertySlot(const void* receiver, std::int32_t receiverTypeId,
+// The returned pointer is valid while the script object is bound or retained.
+// rawType receives the declared type unmangled, so any object class is kObject and any object array kObjectArray.
+SF_EXPORT std::int32_t SF_Papyrus_PropertySlot(const void* receiver, std::int32_t receiverTypeId, RE::BSScript::Object* scriptObject,
 	const char* className, const char* propertyName, RE::BSScript::Variable** variable, RE::BSScript::TypeInfo::RawType* rawType)
 {
 	*variable = nullptr;
 	*rawType = RE::BSScript::TypeInfo::RawType::kNone;
 	RE::BSTSmartPointer<RE::BSScript::Object> object;
 	const RE::BSScript::PropertyTypeInfo* property = nullptr;
-	if (const std::int32_t error = FindAutoProperty(receiver, receiverTypeId, className, propertyName, object, property); error != 0)
+	if (const std::int32_t error = FindAutoProperty(receiver, receiverTypeId, scriptObject, className, propertyName, object, property); error != 0)
 	{
 		return error;
 	}
@@ -161,12 +189,12 @@ SF_EXPORT std::int32_t SF_Papyrus_PropertySlot(const void* receiver, std::int32_
 	return 0;
 }
 // Writes a None array of the declared type, as the VM does for an assignment of None. SetNone would write the plain None type.
-SF_EXPORT std::int32_t SF_Papyrus_ClearPropertyArray(const void* receiver, std::int32_t receiverTypeId,
+SF_EXPORT std::int32_t SF_Papyrus_ClearPropertyArray(const void* receiver, std::int32_t receiverTypeId, RE::BSScript::Object* scriptObject,
 	const char* className, const char* propertyName)
 {
 	RE::BSTSmartPointer<RE::BSScript::Object> object;
 	const RE::BSScript::PropertyTypeInfo* property = nullptr;
-	if (const std::int32_t error = FindAutoProperty(receiver, receiverTypeId, className, propertyName, object, property); error != 0)
+	if (const std::int32_t error = FindAutoProperty(receiver, receiverTypeId, scriptObject, className, propertyName, object, property); error != 0)
 	{
 		return error;
 	}
@@ -242,7 +270,7 @@ SF_EXPORT std::int32_t SF_Papyrus_PropertyArray(const char* className,
 	*array = allocatedArray.get();
 	return 0;
 }
-SF_EXPORT std::int32_t SF_Papyrus_GetPropertyIntoCallback(const void* receiver, std::int32_t receiverTypeId,
+SF_EXPORT std::int32_t SF_Papyrus_GetPropertyIntoCallback(const void* receiver, std::int32_t receiverTypeId, RE::BSScript::Object* scriptObject,
 	const char* className, const char* propertyName, RE::BSScript::IStackCallbackFunctor* callback)
 {
 	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
@@ -251,14 +279,14 @@ SF_EXPORT std::int32_t SF_Papyrus_GetPropertyIntoCallback(const void* receiver, 
 		return 1;
 	}
 	RE::BSTSmartPointer<RE::BSScript::Object> object;
-	if (!SF_Papyrus_FindBoundObject(machine, receiver, receiverTypeId, className, object) || !object)
+	if (!FindInstance(machine, receiver, receiverTypeId, scriptObject, className, object))
 	{
 		return 2;
 	}
 	return SF_Repair_BSScript__IVirtualMachine_GetPropertyValue(machine, object.get(), propertyName, callback) ? 0 : 3;
 }
 // The VM copies the value during this call and releases the callback as it returns, before the setter runs.
-SF_EXPORT std::int32_t SF_Papyrus_SetPropertyIntoCallback(const void* receiver, std::int32_t receiverTypeId,
+SF_EXPORT std::int32_t SF_Papyrus_SetPropertyIntoCallback(const void* receiver, std::int32_t receiverTypeId, RE::BSScript::Object* scriptObject,
 	const char* className, const char* propertyName, RE::BSScript::Variable* value,
 	RE::BSScript::IStackCallbackFunctor* callback)
 {
@@ -268,7 +296,7 @@ SF_EXPORT std::int32_t SF_Papyrus_SetPropertyIntoCallback(const void* receiver, 
 		return 1;
 	}
 	RE::BSTSmartPointer<RE::BSScript::Object> object;
-	if (!SF_Papyrus_FindBoundObject(machine, receiver, receiverTypeId, className, object) || !object)
+	if (!FindInstance(machine, receiver, receiverTypeId, scriptObject, className, object))
 	{
 		return 2;
 	}

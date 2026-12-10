@@ -65,14 +65,21 @@ internal static class IVirtualMachineExtensions
             ThrowIfNotDispatched(dispatched, className, functionName);
         }
 
-        public void DispatchFunctionCall(IPapyrusObject receiver, string className, string functionName, PapyrusCallback callback)
+        public void DispatchFunctionCall(IPapyrusReceiver receiver, string className, string functionName, PapyrusCallback callback)
         {
+            if (receiver is PapyrusScriptObject scriptObject)
+            {
+                DispatchFunctionCall(self, scriptObject, className, functionName, callback);
+                return;
+            }
             ulong receiverHandle;
             try
             {
-                receiverHandle = GetHandle(self, receiver);
+                IPapyrusObject papyrusObject = receiver as IPapyrusObject
+                    ?? throw new ArgumentException($"{receiver.GetType()} is neither an {nameof(IPapyrusObject)} nor a {nameof(PapyrusScriptObject)}.", nameof(receiver));
+                receiverHandle = GetHandle(self, papyrusObject);
                 callback.BindArguments(className, functionName);
-                Bind(self, receiver, className, functionName);
+                Bind(self, papyrusObject, className, functionName);
             }
             catch (Exception)
             {
@@ -83,5 +90,29 @@ internal static class IVirtualMachineExtensions
             bool dispatched = self.DispatchMethodCall(receiverHandle, className, functionName, callback.Arguments, callback.Functor);
             ThrowIfNotDispatched(dispatched, className, functionName);
         }
+    }
+
+    // The Papyrus VM resolves the function on the object's own class, so the object must be an instance of className, which declares the function.
+    private static void DispatchFunctionCall<T>(T virtualMachine, PapyrusScriptObject scriptObject, string className, string functionName, PapyrusCallback callback)
+        where T : IVirtualMachine_
+    {
+        Object_ target;
+        try
+        {
+            target = Object_.FromAddress(scriptObject.Address);
+            if (!scriptObject.IsInstance(className))
+            {
+                throw new InvalidOperationException($"The script object is an instance of neither {className} nor a script that extends it, so {className}.{functionName} cannot be called on it.");
+            }
+            callback.BindArguments(className, functionName);
+        }
+        catch (Exception)
+        {
+            callback.DeleteCallback();
+            throw;
+        }
+        // Outside the try. The shim's smart pointer releases the callback if the Papyrus VM returns false, so deleting it here would free it twice.
+        bool dispatched = virtualMachine.DispatchMethodCall(target, functionName, callback.Arguments, callback.Functor);
+        ThrowIfNotDispatched(dispatched, className, functionName);
     }
 }

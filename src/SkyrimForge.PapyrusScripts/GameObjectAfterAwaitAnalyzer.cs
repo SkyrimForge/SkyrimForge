@@ -195,7 +195,10 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
         private static bool IsAssignedHere(IOperation reference) => reference.Parent switch
         {
             ISimpleAssignmentOperation assignment => assignment.Target == reference,
-            ITupleOperation tuple => tuple.Parent is IDeclarationExpressionOperation || tuple.Parent is IDeconstructionAssignmentOperation deconstruction && deconstruction.Target == tuple,
+            // A tuple nested in a deconstruction's target is assigned as the outer tuple is.
+            ITupleOperation tuple => tuple.Parent is IDeclarationExpressionOperation
+                || tuple.Parent is IDeconstructionAssignmentOperation deconstruction && deconstruction.Target == tuple
+                || tuple.Parent is ITupleOperation && IsAssignedHere(tuple),
             IDeclarationExpressionOperation or IArgumentOperation { Parameter.RefKind: RefKind.Out } => true,
             _ => false
         };
@@ -254,9 +257,11 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
                     break;
                 case IDeconstructionAssignmentOperation { Target: var target, Value: var value }:
                     int origin = IsStructParameter(value) ? -1 : value.Syntax.Span.End;
-                    foreach (ILocalReferenceOperation local in target.DescendantsAndSelf().OfType<ILocalReferenceOperation>())
+                    // A variable whose member is assigned, such as script in script.Count, is read rather than assigned.
+                    foreach (IOperation variable in target.DescendantsAndSelf()
+                        .Where(element => element is ILocalReferenceOperation or IParameterReferenceOperation && IsAssignedHere(element)))
                     {
-                        AddAssignment(local.Local, operation.Syntax.Span.End, origin);
+                        AddAssignment(GetReadSymbol(variable), operation.Syntax.Span.End, origin);
                     }
                     break;
                 // The called function assigns an out argument after the other arguments are evaluated.

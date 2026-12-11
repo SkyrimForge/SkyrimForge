@@ -29,6 +29,7 @@ public static class SceneScript
         public Task<bool> IsPlaying() => Dispatcher.CallAsync<bool>(self.Receiver, "IsPlaying");
 
         /// <summary>Returns the quest that owns this scene</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer Scene.ParentQuest.", DiagnosticId = "SF0004")]
         public Task<Quest?> GetOwningQuest() => Dispatcher.CallAsync<Quest?>(self.Receiver, "GetOwningQuest");
 
         /// <summary>Returns whether the specified action is complete or not</summary>

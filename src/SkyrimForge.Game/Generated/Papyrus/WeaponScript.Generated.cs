@@ -82,6 +82,7 @@ public static class WeaponScript
         public Task SetEnchantmentValue(int value) => Dispatcher.CallAsync(self.Receiver, "SetEnchantmentValue", new PapyrusArguments().Add(value));
 
         // works on the weapon model when equipped of the associated weapon
+        [Obsolete("Uses the Papyrus virtual machine. Prefer Weapon.FirstPersonModelObject.", DiagnosticId = "SF0004")]
         public Task<Static?> GetEquippedModel() => Dispatcher.CallAsync<Static?>(self.Receiver, "GetEquippedModel");
 
         public Task SetEquippedModel(Static model) => Dispatcher.CallAsync(self.Receiver, "SetEquippedModel", new PapyrusArguments().Add(model));
@@ -121,6 +122,7 @@ public static class WeaponScript
         public Task SetCritMultiplier(float crit) => Dispatcher.CallAsync(self.Receiver, "SetCritMultiplier", new PapyrusArguments().Add(crit));
 
         /// <summary>returns the weapon template of this weapon</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer Weapon.TemplateWeapon.", DiagnosticId = "SF0004")]
         public Task<Weapon?> GetTemplate() => Dispatcher.CallAsync<Weapon?>(self.Receiver, "GetTemplate");
 
         public Task<bool> IsBattleaxe() => Dispatcher.CallAsync<bool>(self.Receiver, "IsBattleaxe");

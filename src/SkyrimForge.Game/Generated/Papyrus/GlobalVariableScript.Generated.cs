@@ -17,6 +17,7 @@ public static class GlobalVariableScript
     extension(PapyrusScript<GlobalVariable> self)
     {
         /// <summary>Obtains the global's current value</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer GlobalVariable.Value.", DiagnosticId = "SF0004")]
         public Task<float> GetValue() => Dispatcher.CallAsync<float>(self.Receiver, "GetValue");
 
         /// <summary>Sets the global's current value</summary>

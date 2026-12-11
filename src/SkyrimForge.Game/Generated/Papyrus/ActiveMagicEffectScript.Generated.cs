@@ -131,8 +131,10 @@ public static class ActiveMagicEffectScript
 
         // SKSE64 additions built 2024-01-17 20:01:40.731000 UTC
         // Additional useful effect information
+        [Obsolete("Uses the Papyrus virtual machine. Prefer ActiveMagicEffect.Duration.", DiagnosticId = "SF0004")]
         public Task<float> GetDuration() => Dispatcher.CallAsync<float>(self.Receiver, "GetDuration");
 
+        [Obsolete("Uses the Papyrus virtual machine. Prefer ActiveMagicEffect.ElapsedSeconds.", DiagnosticId = "SF0004")]
         public Task<float> GetTimeElapsed() => Dispatcher.CallAsync<float>(self.Receiver, "GetTimeElapsed");
 
         // Registers for OnKeyDown and OnKeyUp events for the given keycode.

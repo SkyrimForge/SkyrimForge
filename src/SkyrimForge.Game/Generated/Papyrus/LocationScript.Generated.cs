@@ -55,6 +55,7 @@ public static class LocationScript
         public Task SetCleared(bool abCleared = true) => Dispatcher.CallAsync(self.Receiver, "SetCleared", new PapyrusArguments().Add(abCleared));
 
         /// <summary>SKSE64 additions built 2024-01-17 20:01:40.731000 UTC</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer Location.ParentLoc.", DiagnosticId = "SF0004")]
         public Task<Location?> GetParent() => Dispatcher.CallAsync<Location?>(self.Receiver, "GetParent");
     }
 }

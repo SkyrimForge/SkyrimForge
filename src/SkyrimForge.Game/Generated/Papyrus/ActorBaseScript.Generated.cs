@@ -17,12 +17,14 @@ public static class ActorBaseScript
     extension(PapyrusScript<ActorBase> self)
     {
         /// <summary>Returns this actor's class</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer ActorBase.NpcClass.", DiagnosticId = "SF0004")]
         public Task<Class?> GetClass() => Dispatcher.CallAsync<Class?>(self.Receiver, "GetClass");
 
         /// <summary>Gets the number of actors of this type that have been killed</summary>
         public Task<int> GetDeadCount() => Dispatcher.CallAsync<int>(self.Receiver, "GetDeadCount");
 
         /// <summary>Returns this actor's gift filter formlist</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer ActorBase.GiftFilter.", DiagnosticId = "SF0004")]
         public Task<FormList?> GetGiftFilter() => Dispatcher.CallAsync<FormList?>(self.Receiver, "GetGiftFilter");
 
         /// <summary>Returns this actor's race</summary>
@@ -142,6 +144,7 @@ public static class ActorBaseScript
         public Task SetSkin(Armor skin) => Dispatcher.CallAsync(self.Receiver, "SetSkin", new PapyrusArguments().Add(skin));
 
         // Gets/sets the far away skin of the actorbase
+        [Obsolete("Uses the Papyrus virtual machine. Prefer ActorBase.FarSkin.", DiagnosticId = "SF0004")]
         public Task<Armor?> GetSkinFar() => Dispatcher.CallAsync<Armor?>(self.Receiver, "GetSkinFar");
 
         public Task SetSkinFar(Armor skin) => Dispatcher.CallAsync(self.Receiver, "SetSkinFar", new PapyrusArguments().Add(skin));

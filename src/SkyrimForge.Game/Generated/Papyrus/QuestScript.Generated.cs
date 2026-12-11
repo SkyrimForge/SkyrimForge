@@ -132,6 +132,7 @@ public static class QuestScript
         public Task<bool> UpdateCurrentInstanceGlobal(GlobalVariable aUpdateGlobal) => Dispatcher.CallAsync<bool>(self.Receiver, "UpdateCurrentInstanceGlobal", new PapyrusArguments().Add(aUpdateGlobal));
 
         /// <summary>returns the editor ID of the quest</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer Quest.FormEditorID.", DiagnosticId = "SF0004")]
         public Task<string> GetID() => Dispatcher.CallAsync<string>(self.Receiver, "GetID")!;
 
         /// <summary>returns the priority of the quest</summary>

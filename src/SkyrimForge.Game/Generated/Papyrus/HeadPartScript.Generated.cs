@@ -39,6 +39,7 @@ public static class HeadPartScript
         public Task<int> GetIndexOfExtraPart(HeadPart p) => Dispatcher.CallAsync<int>(self.Receiver, "GetIndexOfExtraPart", new PapyrusArguments().Add(p));
 
         // Returns a formlist of the valid races for this head part
+        [Obsolete("Uses the Papyrus virtual machine. Prefer HeadPart.ValidRaces.", DiagnosticId = "SF0004")]
         public Task<FormList?> GetValidRaces() => Dispatcher.CallAsync<FormList?>(self.Receiver, "GetValidRaces");
 
         public Task SetValidRaces(FormList vRaces) => Dispatcher.CallAsync(self.Receiver, "SetValidRaces", new PapyrusArguments().Add(vRaces));
@@ -48,6 +49,7 @@ public static class HeadPartScript
         public Task<bool> IsExtraPart() => Dispatcher.CallAsync<bool>(self.Receiver, "IsExtraPart");
 
         /// <summary>Returns the EditorID of the HeadPart</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer HeadPart.FormEditorID.", DiagnosticId = "SF0004")]
         public Task<string> GetPartName() => Dispatcher.CallAsync<string>(self.Receiver, "GetPartName")!;
     }
 

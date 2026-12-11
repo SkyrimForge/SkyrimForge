@@ -49,12 +49,13 @@ public readonly ref struct PapyrusValue
     /// <exception cref="InvalidOperationException">It stores a type other than an array.</exception>
     public PapyrusArray Array()
     {
-        if (!Variable.IsArray() && !Variable.IsNoneArray())
+        // A native can return a None value that has no array type, as SKSE's FormList.ToArray does for an empty list.
+        if (!Variable.IsArray() && !Variable.IsNoneArray() && !Variable.IsNoneObject())
         {
             throw GetTypeMismatchException("an array");
         }
 
-        return new PapyrusArray(Variable.GetArray() is { } array ? array.GetEntries() : [], objectTypeId);
+        return new PapyrusArray(Variable.IsArray() && Variable.GetArray() is { } array ? array.GetEntries() : [], objectTypeId);
     }
 
     /// <summary>

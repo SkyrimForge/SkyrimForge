@@ -60,7 +60,7 @@ internal static class PapyrusWrapperRenderer
     }
 
     // Members every class of a plugin's script declares, and members every C# object inherits.
-    private static readonly HashSet<string> classMemberNames = ["Bind", "GetBound", "GetIfBound", "FromScriptObject", "Dispatcher", "Receiver", "PapyrusReceiver", "Equals", "GetHashCode", "GetType", "ToString", "MemberwiseClone", "ReferenceEquals", "Finalize"];
+    private static readonly HashSet<string> classMemberNames = ["Bind", "GetBound", "GetIfBound", "FromScriptObject", "Dispatcher", "Receiver", "ReceiverOrNull", "PapyrusReceiver", "Equals", "GetHashCode", "GetType", "ToString", "MemberwiseClone", "ReferenceEquals", "Finalize"];
 
     internal static string? GetUnavailableReason(ScriptClass? instanceClass, string scriptName, string memberName)
     {
@@ -233,15 +233,22 @@ internal static class PapyrusWrapperRenderer
         if (instanceClass.BaseClassName == null)
         {
             parts.Add($$"""
-                    // The object this instance is bound to, or the script object passed to FromScriptObject.
+                    // The object to which this instance is bound, or the script object passed to FromScriptObject.
                     private protected IPapyrusReceiver PapyrusReceiver { get; }
 
-                    /// <summary>The object this instance of {{scriptName}} is bound to.</summary>
-                    /// <exception cref="System.InvalidOperationException">The instance was returned by FromScriptObject, and the game has unbound its script object.</exception>
+                    /// <summary>The object to which this instance of {{scriptName}} is bound.</summary>
+                    /// <exception cref="System.InvalidOperationException"><see cref="ReceiverOrNull"/> is <c>null</c>.</exception>
                     /// <exception cref="System.ObjectDisposedException">The instance was returned by FromScriptObject, and its script object was released.</exception>
-                    public {{receiverType}} Receiver => PapyrusReceiver is {{receiverType}} receiver ? receiver
-                        : ((PapyrusScriptObject)PapyrusReceiver).GetBoundObject<{{receiverView}}>()
-                            ?? throw new System.InvalidOperationException("The game has unbound the script object this instance calls, so it has no Receiver.");
+                    public {{receiverType}} Receiver => ReceiverOrNull
+                        ?? throw new System.InvalidOperationException("The script object this instance calls is bound to no {{receiverView}}, so it has no Receiver. This is the case once the game has unbound it, and for an item in a container that has no reference.");
+
+                    /// <summary>
+                    /// The object to which this instance of {{scriptName}} is bound,
+                    /// or <c>null</c> if FromScriptObject returned the instance and <see cref="PapyrusScriptObject.GetBoundObject{T}"/> returns <c>null</c> for its script object.
+                    /// </summary>
+                    /// <exception cref="System.ObjectDisposedException">The instance was returned by FromScriptObject, and its script object was released.</exception>
+                    public {{receiverType}}? ReceiverOrNull => PapyrusReceiver is {{receiverType}} receiver ? receiver
+                        : ((PapyrusScriptObject)PapyrusReceiver).GetBoundObject<{{receiverView}}>();
 
                     private protected {{className}}(IPapyrusReceiver receiver) => PapyrusReceiver = receiver;
                 """);
@@ -310,7 +317,7 @@ internal static class PapyrusWrapperRenderer
 
     private static bool IsMapped(string papyrusType, PapyrusTypes types) => types.GetValueType(papyrusType) != null || types.GetScriptType(papyrusType) != null;
 
-    /// <summary>An instance of a plugin's script is passed as the object it is bound to.</summary>
+    /// <summary>An instance of a plugin's script is passed as the object to which it is bound.</summary>
     private static string RenderArgument(PapyrusScript script, PapyrusFunction function, PapyrusParameter parameter, PapyrusTypes types, PapyrusAnnotations annotations)
     {
         string name = GetIdentifier(parameter.Name);

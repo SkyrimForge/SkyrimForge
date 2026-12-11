@@ -11,7 +11,7 @@ namespace SkyrimForge.Papyrus;
 /// <summary>
 /// A Papyrus script object, the instance of a script that Papyrus code runs on, retained until it is disposed.
 /// An instance that a generated script class's <c>FromScriptObject</c> returns calls the script's functions and properties on this object,
-/// not through the object the script is bound to.
+/// not through the object to which the script is bound.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -67,8 +67,12 @@ public sealed class PapyrusScriptObject : IPapyrusReceiver, IDisposable
         }
     }
 
-    /// <summary>Returns the object this script object is bound to, or <c>null</c> once the game has unbound it or if that object is not a <typeparamref name="T"/>.</summary>
-    /// <remarks>Each call looks the object up through the handle this script object stores.</remarks>
+    /// <summary>Returns the object to which this script object is bound, or <c>null</c> once the game has unbound it or if that object is not a <typeparamref name="T"/>.</summary>
+    /// <remarks>
+    /// Each call looks the object up through the handle this script object stores.
+    /// The script object of an item in a container that has no reference, such as an item added from its base object, is bound to the item,
+    /// so this returns <c>null</c> for it with <see cref="ObjectReference"/> as <typeparamref name="T"/>.
+    /// </remarks>
     /// <typeparam name="T">The view of the bound object, such as <see cref="ObjectReference"/>, <see cref="ReferenceAlias"/>, or <see cref="ActiveMagicEffect"/>.</typeparam>
     /// <exception cref="ObjectDisposedException">The object was released.</exception>
     /// <exception cref="NotSupportedException">Papyrus has no class for <typeparamref name="T"/>.</exception>

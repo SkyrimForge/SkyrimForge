@@ -166,6 +166,26 @@ SF_EXPORT std::int32_t SF_Papyrus_HasBoundObject(const void* receiver, std::int3
 	RE::BSTSmartPointer<RE::BSScript::Object> object;
 	return SF_Papyrus_FindBoundObject(machine, receiver, receiverTypeId, className, object) && object ? 0 : 2;
 }
+// Returns the statuses of SF_Papyrus_HasBoundObject. On 0, retained receives the bound object with a reference taken for the caller, who releases it.
+SF_EXPORT std::int32_t SF_Papyrus_RetainBoundObject(const void* receiver, std::int32_t receiverTypeId, const char* className,
+	RE::BSScript::Object** retained)
+{
+	*retained = nullptr;
+	RE::BSScript::Internal::VirtualMachine* machine = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+	if (machine == nullptr || className == nullptr)
+	{
+		return 1;
+	}
+	RE::BSTSmartPointer<RE::BSScript::Object> object;
+	if (!SF_Papyrus_FindBoundObject(machine, receiver, receiverTypeId, className, object) || !object)
+	{
+		return 2;
+	}
+	// Taken before the smart pointer releases its reference, so an unbind on another thread cannot delete the object first.
+	object->IncRef();
+	*retained = object.get();
+	return 0;
+}
 // The returned pointer is valid while the script object is bound or retained.
 // rawType receives the declared type unmangled, so any object class is kObject and any object array kObjectArray.
 SF_EXPORT std::int32_t SF_Papyrus_PropertySlot(const void* receiver, std::int32_t receiverTypeId, RE::BSScript::Object* scriptObject,

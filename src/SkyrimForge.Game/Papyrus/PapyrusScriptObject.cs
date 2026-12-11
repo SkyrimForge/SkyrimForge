@@ -15,7 +15,8 @@ namespace SkyrimForge.Papyrus;
 /// </summary>
 /// <remarks>
 /// <para>
-/// <see cref="PapyrusValue.GetScriptObject"/> retains one from a native's receiver or argument.
+/// <see cref="PapyrusValue.GetScriptObject"/> retains one from a native's receiver or argument,
+/// and <see cref="PapyrusScriptDispatcher.GetScriptObject"/> retains the one bound to an object.
 /// The object remains usable after the game unbinds it from its receiver, as the game unbinds an active magic effect's scripts before their OnEffectFinish runs.
 /// Its properties can still be read and written, and its functions called.
 /// </para>
@@ -53,7 +54,13 @@ public sealed class PapyrusScriptObject : IPapyrusReceiver, IDisposable
     internal static PapyrusScriptObject Retain(Object_ scriptObject)
     {
         scriptObject.IncRef();
-        var retained = new PapyrusScriptObject(scriptObject.Address);
+        return Adopt(scriptObject.Address);
+    }
+
+    /// <summary>Returns an instance that releases the reference the caller has taken to the script object at <paramref name="address"/>.</summary>
+    internal static PapyrusScriptObject Adopt(nint address)
+    {
+        var retained = new PapyrusScriptObject(address);
         unreleased.TryAdd(retained, 0);
         return retained;
     }

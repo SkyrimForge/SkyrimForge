@@ -40,9 +40,10 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
         "{0} addresses the game's memory, which the game can free during an await before this read. "
         + "Read the values needed from it before the await. For a reference, read its Handle before the await and the Handle's Reference after it; "
         + "for a script bound to a reference, call GetBound with that Reference after the await. "
-        + "For an active magic effect or a script bound to one, a native called on a script bound to the effect can pass call.Self.GetScriptObject() "
-        + "to the script class's FromScriptObject before the await and use the instance it returns after the await. "
-        + "The instance's Receiver is the effect until the game unbinds the script, after which it throws. Dispose the script object once no code uses it. "
+        + "For a script, or an active magic effect to which a script is bound, pass the script class's GetScriptObject(receiver), "
+        + "or call.Self.GetScriptObject() in a native called on the script, to the class's FromScriptObject before the await and use the instance it returns after the await. "
+        + "The instance's Receiver is the object to which the script is bound until the game unbinds the script, after which it throws. "
+        + "Dispose the script object once no code uses it. "
         + "For a form typed Form that is not a reference, cast it before the await to its own type, such as Weapon, or with AsTESBoundObject() for any base object.",
         "SkyrimForge.Game", DiagnosticSeverity.Warning, isEnabledByDefault: true);
 

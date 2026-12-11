@@ -60,7 +60,7 @@ internal static class PapyrusWrapperRenderer
     }
 
     // Members every class of a plugin's script declares, and members every C# object inherits.
-    private static readonly HashSet<string> classMemberNames = ["Bind", "GetBound", "GetIfBound", "FromScriptObject", "Dispatcher", "Receiver", "ReceiverOrNull", "PapyrusReceiver", "Equals", "GetHashCode", "GetType", "ToString", "MemberwiseClone", "ReferenceEquals", "Finalize"];
+    private static readonly HashSet<string> classMemberNames = ["Bind", "GetBound", "GetIfBound", "GetScriptObject", "FromScriptObject", "Dispatcher", "Receiver", "ReceiverOrNull", "PapyrusReceiver", "Equals", "GetHashCode", "GetType", "ToString", "MemberwiseClone", "ReferenceEquals", "Finalize"];
 
     internal static string? GetUnavailableReason(ScriptClass? instanceClass, string scriptName, string memberName)
     {
@@ -291,6 +291,14 @@ internal static class PapyrusWrapperRenderer
             /// <inheritdoc cref="PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)" path="/remarks"/>
             /// <inheritdoc cref="PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)" path="/exception"/>
             public static {{instanceClass.Declare("GetIfBound")}}{{className}}? GetIfBound({{receiverType}} receiver) => Dispatcher.IsBoundTo(receiver) ? new {{className}}(receiver) : null;
+
+            /// <summary>
+            /// Retains the script object of {{scriptName}}, or of a script that extends it, bound to <paramref name="receiver"/>,
+            /// or returns <c>null</c> if none is bound.
+            /// </summary>
+            /// <inheritdoc cref="PapyrusScriptDispatcher.GetScriptObject(IPapyrusObject)" path="/remarks"/>
+            /// <inheritdoc cref="PapyrusScriptDispatcher.IsBoundTo(IPapyrusObject)" path="/exception"/>
+            public static {{instanceClass.Declare("GetScriptObject")}}PapyrusScriptObject? GetScriptObject({{receiverType}} receiver) => Dispatcher.GetScriptObject(receiver);
 
             /// <summary>
             /// Returns an instance of {{scriptName}} whose functions and properties are called on <paramref name="scriptObject"/>,

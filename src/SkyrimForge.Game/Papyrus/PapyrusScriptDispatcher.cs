@@ -393,6 +393,23 @@ public sealed class PapyrusScriptDispatcher
         }
     }
 
+    /// <summary>
+    /// Retains the script object of this script, or of a script that extends it, bound to <paramref name="receiver"/>, or returns <c>null</c> if none is bound.
+    /// </summary>
+    /// <remarks>
+    /// A script that is not installed is bound to nothing. Call on the game's thread.
+    /// The returned object stays valid across an await until it is disposed or the game ends,
+    /// and the script class's FromScriptObject returns an instance that calls the script on it.
+    /// Dispose the returned object once no code uses it.
+    /// </remarks>
+    /// <inheritdoc cref="IsBoundTo(IPapyrusObject)" path="/exception"/>
+    public PapyrusScriptObject? GetScriptObject(IPapyrusObject receiver)
+    {
+        ArgumentNullException.ThrowIfNull(receiver);
+        int status = NativePapyrus.SF_Papyrus_RetainBoundObject(receiver.Address, PapyrusObjectType.GetTypeId(receiver), ScriptName, out nint retained);
+        return IsBound(status, ScriptName) ? PapyrusScriptObject.Adopt(retained) : null;
+    }
+
     /// <summary>Throws unless <paramref name="scriptObject"/> is an instance of this script or of a script that extends it.</summary>
     /// <exception cref="ArgumentNullException"><paramref name="scriptObject"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException"><paramref name="scriptObject"/> is an instance of neither this script nor a script that extends it.</exception>
@@ -417,7 +434,12 @@ public sealed class PapyrusScriptDispatcher
 
     internal static bool IsBound(IPapyrusObject receiver, string className)
     {
-        int status = NativePapyrus.SF_Papyrus_HasBoundObject(receiver.Address, PapyrusObjectType.GetTypeId(receiver), className);
+        return IsBound(NativePapyrus.SF_Papyrus_HasBoundObject(receiver.Address, PapyrusObjectType.GetTypeId(receiver), className), className);
+    }
+
+    // Reads a status that SF_Papyrus_HasBoundObject or SF_Papyrus_RetainBoundObject returns.
+    private static bool IsBound(int status, string className)
+    {
         return status switch
         {
             0 => true,
@@ -435,4 +457,7 @@ internal static partial class NativePapyrus
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_HasBoundObject(nint receiver, int receiverTypeId, string className);
+
+    [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial int SF_Papyrus_RetainBoundObject(nint receiver, int receiverTypeId, string className, out nint retained);
 }

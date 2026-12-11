@@ -1,0 +1,56 @@
+diff --git a/include/RE/M/MessageBoxMenu.h b/include/RE/M/MessageBoxMenu.h
+index 6c4bbc9..266e203 100644
+--- a/include/RE/M/MessageBoxMenu.h
++++ b/include/RE/M/MessageBoxMenu.h
+@@ -58,14 +58,15 @@ namespace RE
+ 		static std::uint32_t              GetQueueSize();
+ 		static void                       QueueMessage(MessageBoxData* a_data);
+ 
+-		// The currently-displayed message (the most recently queued; the queue is LIFO), or nullptr if
+-		// no message box is active. Read bodyText/buttonText/warningType/buttonPressOffset from it.
++		// The message at the back of the queue, which the menu displays, or nullptr if the queue is empty.
++		// Of two messages queued with the same warningType, the one queued first is at the back.
++		// Read bodyText/buttonText/warningType/buttonPressOffset from it.
+ 		static MessageBoxData* GetCurrentMessageBoxData();
+ 		// Removes a_data from the message-box queue and destroys it.
+ 		static void RemoveMessageFromQueue(MessageBoxData* a_data);
+-		// Programmatically answer the active message box as if button a_buttonIndex (0-based into
+-		// buttonText) was clicked: pops the message, hides the menu if the queue empties, then invokes
+-		// the data's IMessageBoxCallback with (buttonPressOffset + a_buttonIndex).
++		// Answers the current message with button a_buttonIndex (0-based into buttonText): removes the message from the queue,
++		// displays the next queued message or hides the menu when none is queued, then invokes the message's IMessageBoxCallback
++		// with (buttonPressOffset + a_buttonIndex). Unlike a click, it plays no sound.
+ 		static void SelectOption(std::int32_t a_buttonIndex);
+ 
+ 		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x30, 0x40);
+diff --git a/src/RE/M/MessageBoxMenu.cpp b/src/RE/M/MessageBoxMenu.cpp
+index 2296aa5..8674a39 100644
+--- a/src/RE/M/MessageBoxMenu.cpp
++++ b/src/RE/M/MessageBoxMenu.cpp
+@@ -6,6 +6,7 @@
+ #include "RE/B/BSTSmartPointer.h"
+ #include "RE/I/IMessageBoxCallback.h"
+ #include "RE/M/MessageBoxData.h"
++#include "RE/U/UI.h"
+ #include "RE/U/UIMessage.h"
+ #include "RE/U/UIMessageQueue.h"
+ #include "SKSE/Version.h"
+@@ -85,8 +86,16 @@ namespace RE
+ 
+ 		RemoveMessageFromQueue(data);
+ 
+-		// No SWF is driving the close, so hide the menu ourselves once nothing else is queued.
+-		if (!GetCurrentMessageBoxData()) {
++		// A click's handler clears isPopulated and then calls the function that displays the message at the back of the queue,
++		// which sends kHide when the queue is empty. Without that call, the menu continues to display the removed message.
++		auto* ui = UI::GetSingleton();
++		if (auto menu = ui ? ui->GetMenu<MessageBoxMenu>() : nullptr) {
++			menu->GetRuntimeData().isPopulated = false;
++			using func_t = void (*)(MessageBoxMenu*);
++			static REL::Relocation<func_t> displayCurrentMessage{ RELOCATION_ID(51427, 52285) };
++			displayCurrentMessage(menu.get());
++		} else if (!GetCurrentMessageBoxData()) {
++			// No menu object exists yet, so the menu is hidden through the UI message queue when no message is queued.
+ 			if (auto* uiQueue = UIMessageQueue::GetSingleton()) {
+ 				uiQueue->AddMessage(MENU_NAME.data(), UI_MESSAGE_TYPE::kHide, nullptr);
+ 			}

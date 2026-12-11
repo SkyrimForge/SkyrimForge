@@ -9,6 +9,16 @@ public static class SetEventDataBindings
 {
     extension(SetEventData self)
     {
+        public ReadableGameList<string> ClipNames => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_SetEventData_ClipNames(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_SetEventData_ClipNames));
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_SetEventData_Delete(self.Address);
         public string EventName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_SetEventData_EventName_Get(self.Address)); set => NativeBindings.SF_SetEventData_EventName_Set(self.Address, value); }
+    }
+
+    extension(SetEventData)
+    {
+        /// <summary>Allocates RE::SetEventData on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static SetEventData New() => SetEventData.FromAddress(NativeBindings.SF_SetEventData_New());
     }
 }

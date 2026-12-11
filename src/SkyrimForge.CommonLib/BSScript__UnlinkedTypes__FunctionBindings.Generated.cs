@@ -9,12 +9,25 @@ public static class BSScript__UnlinkedTypes__FunctionBindings
 {
     extension(BSScript.UnlinkedTypes.Function self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSScript__UnlinkedTypes__Function_Delete(self.Address);
         public string DocString { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__Function_DocString_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__Function_DocString_Set(self.Address, value); }
         public BSScript.UnlinkedTypes.InstructionStream InstructionStream => BSScript.UnlinkedTypes.InstructionStream.FromAddress(NativeBindings.SF_BSScript__UnlinkedTypes__Function_InstructionStream_Get(self.Address));
         public bool IsGlobal { get => NativeBindings.SF_BSScript__UnlinkedTypes__Function_IsGlobal_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__Function_IsGlobal_Set(self.Address, value); }
         public bool IsNative { get => NativeBindings.SF_BSScript__UnlinkedTypes__Function_IsNative_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__Function_IsNative_Set(self.Address, value); }
         public uint IsPropertyFunction { get => NativeBindings.SF_BSScript__UnlinkedTypes__Function_IsPropertyFunction_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__Function_IsPropertyFunction_Set(self.Address, value); }
+        public ReadableGameList<string> LocalNameArray => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSScript__UnlinkedTypes__Function_LocalNameArray(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSScript__UnlinkedTypes__Function_LocalNameArray));
+        public ReadableGameList<string> LocalTypeArray => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSScript__UnlinkedTypes__Function_LocalTypeArray(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSScript__UnlinkedTypes__Function_LocalTypeArray));
+        public ReadableGameList<string> ParamNameArray => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSScript__UnlinkedTypes__Function_ParamNameArray(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSScript__UnlinkedTypes__Function_ParamNameArray));
+        public ReadableGameList<string> ParamTypeArray => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSScript__UnlinkedTypes__Function_ParamTypeArray(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSScript__UnlinkedTypes__Function_ParamTypeArray));
         public string ReturnTypeName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__UnlinkedTypes__Function_ReturnTypeName_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__Function_ReturnTypeName_Set(self.Address, value); }
         public uint UserFlags { get => NativeBindings.SF_BSScript__UnlinkedTypes__Function_UserFlags_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__Function_UserFlags_Set(self.Address, value); }
+    }
+
+    extension(BSScript.UnlinkedTypes.Function)
+    {
+        /// <summary>Allocates RE::BSScript::UnlinkedTypes::Function on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static BSScript.UnlinkedTypes.Function New() => BSScript.UnlinkedTypes.Function.FromAddress(NativeBindings.SF_BSScript__UnlinkedTypes__Function_New());
     }
 }

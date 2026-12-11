@@ -9,6 +9,9 @@ public static class HUDNotifications__NotificationBindings
 {
     extension(HUDNotifications.Notification self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_HUDNotifications__Notification_Delete(self.Address);
+        public ReadableGameList<string> Objectives => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_HUDNotifications__Notification_Objectives(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_HUDNotifications__Notification_Objectives));
         public Quest? Quest { get => Quest.OrNull(NativeBindings.SF_HUDNotifications__Notification_Quest_Get(self.Address)); set => NativeBindings.SF_HUDNotifications__Notification_Quest_Set(self.Address, value?.Address ?? 0); }
         public string Sound { get => BindingUtility.CopyNonNullString(NativeBindings.SF_HUDNotifications__Notification_Sound_Get(self.Address)); set => NativeBindings.SF_HUDNotifications__Notification_Sound_Set(self.Address, value); }
         public string Status { get => BindingUtility.CopyNonNullString(NativeBindings.SF_HUDNotifications__Notification_Status_Get(self.Address)); set => NativeBindings.SF_HUDNotifications__Notification_Status_Set(self.Address, value); }
@@ -16,5 +19,12 @@ public static class HUDNotifications__NotificationBindings
         public uint Time { get => NativeBindings.SF_HUDNotifications__Notification_Time_Get(self.Address); set => NativeBindings.SF_HUDNotifications__Notification_Time_Set(self.Address, value); }
         public HUD_MESSAGE_TYPE Type { get => (HUD_MESSAGE_TYPE)NativeBindings.SF_HUDNotifications__Notification_Type_Get(self.Address); set => NativeBindings.SF_HUDNotifications__Notification_Type_Set(self.Address, (uint)value); }
         public WordOfPower? Word { get => WordOfPower.OrNull(NativeBindings.SF_HUDNotifications__Notification_Word_Get(self.Address)); set => NativeBindings.SF_HUDNotifications__Notification_Word_Set(self.Address, value?.Address ?? 0); }
+    }
+
+    extension(HUDNotifications.Notification)
+    {
+        /// <summary>Allocates RE::HUDNotifications::Notification on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static HUDNotifications.Notification New() => HUDNotifications.Notification.FromAddress(NativeBindings.SF_HUDNotifications__Notification_New());
     }
 }

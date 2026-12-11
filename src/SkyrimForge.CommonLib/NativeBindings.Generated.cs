@@ -12319,6 +12319,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSImagespaceShader_PreRender(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_BSImagespaceShader_PsConstantNames(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial RENDER_TARGETS.RENDER_TARGET SF_BSImagespaceShader_RenderSSAO(nint self, RENDER_TARGETS.RENDER_TARGET inputRenderTarget, RENDER_TARGETS.RENDER_TARGET outputRenderTarget);
 
     [LibraryImport(library)]
@@ -12329,14 +12332,23 @@ internal static partial class NativeBindings
     internal static partial bool SF_BSImagespaceShader_RestoreRenderStates(nint self, nint param);
 
     [LibraryImport(library)]
+    internal static partial int SF_BSImagespaceShader_SamplerNames(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial void SF_BSImagespaceShader_Setup(nint self, nint manager, nint param);
 
     [LibraryImport(library)]
     internal static partial void SF_BSImagespaceShader_ShutDown(nint self);
 
     [LibraryImport(library)]
+    internal static partial int SF_BSImagespaceShader_UavNames(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]
     internal static partial bool SF_BSImagespaceShader_UpdateParams(nint self, nint param);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSImagespaceShader_VsConstantNames(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSImagespaceShader__ShaderMacro_Definition_Get(nint self);
@@ -16090,6 +16102,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSResource__GlobalLocations__Entry_Priority_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial int SF_BSResource__GlobalPaths_Names(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSResource__GlobalPaths_RootLocation_Get(nint self);
 
     [LibraryImport(library)]
@@ -17900,7 +17915,16 @@ internal static partial class NativeBindings
     internal static partial void SF_BSScript__LinkerProcessor_ErrorHandler_Set(nint self, nint value);
 
     [LibraryImport(library)]
+    internal static partial int SF_BSScript__LinkerProcessor_LoadedParents(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSScript__LinkerProcessor_Loader_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSScript__LinkerProcessor_ObjectsToTypecheck(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSScript__LinkerProcessor_ProcessQueue(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__LinkerProcessor_Vm_Get(nint self);
@@ -18627,6 +18651,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSScript__UnlinkedTypes__FunctionDebugInfo_StateName_Set(nint self, string? value);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSScript__UnlinkedTypes__Function_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSScript__UnlinkedTypes__Function_DocString_Get(nint self);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
@@ -18654,6 +18681,21 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BSScript__UnlinkedTypes__Function_IsPropertyFunction_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSScript__UnlinkedTypes__Function_LocalNameArray(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSScript__UnlinkedTypes__Function_LocalTypeArray(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSScript__UnlinkedTypes__Function_New();
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSScript__UnlinkedTypes__Function_ParamNameArray(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BSScript__UnlinkedTypes__Function_ParamTypeArray(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_BSScript__UnlinkedTypes__Function_ReturnTypeName_Get(nint self);
@@ -35976,6 +36018,15 @@ internal static partial class NativeBindings
     internal static partial void SF_HUDNotifications_Time_Set(nint self, uint value);
 
     [LibraryImport(library)]
+    internal static partial void SF_HUDNotifications__Notification_Delete(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_HUDNotifications__Notification_New();
+
+    [LibraryImport(library)]
+    internal static partial int SF_HUDNotifications__Notification_Objectives(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial nint SF_HUDNotifications__Notification_Quest_Get(nint self);
 
     [LibraryImport(library)]
@@ -43821,6 +43872,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_MessageBoxData_ButtonPressOffset_Set(nint self, byte value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_MessageBoxData_ButtonText(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial nint SF_MessageBoxData_Callback_Get(nint self);
@@ -54639,10 +54693,19 @@ internal static partial class NativeBindings
     internal static partial void SF_SendHUDMessage_ShowHUDMessage(string notification, string? soundToPlay, [MarshalAs(UnmanagedType.U1)] bool cancelIfAlreadyQueued);
 
     [LibraryImport(library)]
+    internal static partial int SF_SetEventData_ClipNames(nint self, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
+    internal static partial void SF_SetEventData_Delete(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_SetEventData_EventName_Get(nint self);
 
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void SF_SetEventData_EventName_Set(nint self, string? value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_SetEventData_New();
 
     [LibraryImport(library)]
     internal static partial void SF_SetVolumetricLightingQuality(nint descriptor, uint quality);
@@ -61632,6 +61695,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_TESRace_MorphRace_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial int SF_TESRace_PhonemeTargets(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
     internal static partial int SF_TESRace_RootBehaviorGraphNames(nint self, ref nint buffer, int capacity);

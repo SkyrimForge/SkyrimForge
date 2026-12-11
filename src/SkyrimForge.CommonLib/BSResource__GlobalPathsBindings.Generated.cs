@@ -9,6 +9,7 @@ public static class BSResource__GlobalPathsBindings
 {
     extension(BSResource.GlobalPaths self)
     {
+        public ReadableGameList<string> Names => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSResource__GlobalPaths_Names(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSResource__GlobalPaths_Names));
         public BSResource.Location? RootLocation { get => BSResource.Location.OrNull(NativeBindings.SF_BSResource__GlobalPaths_RootLocation_Get(self.Address)); set => NativeBindings.SF_BSResource__GlobalPaths_RootLocation_Set(self.Address, value?.Address ?? 0); }
     }
 }

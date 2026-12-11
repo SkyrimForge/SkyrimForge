@@ -11,6 +11,7 @@ public static class MessageBoxDataBindings
     {
         public string BodyText { get => BindingUtility.CopyNonNullString(NativeBindings.SF_MessageBoxData_BodyText_Get(self.Address)); set => NativeBindings.SF_MessageBoxData_BodyText_Set(self.Address, value); }
         public byte ButtonPressOffset { get => NativeBindings.SF_MessageBoxData_ButtonPressOffset_Get(self.Address); set => NativeBindings.SF_MessageBoxData_ButtonPressOffset_Set(self.Address, value); }
+        public ReadableGameList<string> ButtonText => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_MessageBoxData_ButtonText(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_MessageBoxData_ButtonText));
         public IMessageBoxCallback? Callback => IMessageBoxCallback.OrNull(NativeBindings.SF_MessageBoxData_Callback_Get(self.Address));
         public int CancelButtonIndex { get => NativeBindings.SF_MessageBoxData_CancelButtonIndex_Get(self.Address); set => NativeBindings.SF_MessageBoxData_CancelButtonIndex_Set(self.Address, value); }
         public bool IsCancellable { get => NativeBindings.SF_MessageBoxData_IsCancellable_Get(self.Address); set => NativeBindings.SF_MessageBoxData_IsCancellable_Set(self.Address, value); }

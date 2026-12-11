@@ -3854,7 +3854,7 @@ namespace SkyrimForge.Game.BSScript.UnlinkedTypes
         private Function(nint address) => this.address = address;
 
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        [Obsolete("Creates a view with no address. Use BSScript.UnlinkedTypes.Function.New(), which allocates one on the game's heap.", error: true)]
         public Function() => address = 0;
 
         internal static Function FromAddress(nint address) => new Function(address);

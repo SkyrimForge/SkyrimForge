@@ -35470,7 +35470,7 @@ public readonly partial record struct HUDNotifications : IHUDObject
         private Notification(nint address) => this.address = address;
 
         /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-        [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+        [Obsolete("Creates a view with no address. Use HUDNotifications.Notification.New(), which allocates one on the game's heap.", error: true)]
         public Notification() => address = 0;
 
         internal static Notification FromAddress(nint address) => new Notification(address);
@@ -54998,7 +54998,7 @@ public readonly partial record struct SetEventData : IAddressable
     private SetEventData(nint address) => this.address = address;
 
     /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
-    [Obsolete("Creates a view with no address. SkyrimForge cannot allocate this type, so a view of it is obtained only from a member that returns one.", error: true)]
+    [Obsolete("Creates a view with no address. Use SetEventData.New(), which allocates one on the game's heap.", error: true)]
     public SetEventData() => address = 0;
 
     internal static SetEventData FromAddress(nint address) => new SetEventData(address);

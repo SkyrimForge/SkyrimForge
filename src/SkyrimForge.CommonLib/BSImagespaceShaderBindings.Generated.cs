@@ -21,12 +21,16 @@ public static class BSImagespaceShaderBindings
         public string? OriginalShaderName => Marshal.PtrToStringUTF8(NativeBindings.SF_BSImagespaceShader_OriginalShaderName_Get(self.Address));
         public void PostRender() => NativeBindings.SF_BSImagespaceShader_PostRender(self.Address);
         public void PreRender() => NativeBindings.SF_BSImagespaceShader_PreRender(self.Address);
+        public ReadableGameList<string> PsConstantNames => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSImagespaceShader_PsConstantNames(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSImagespaceShader_PsConstantNames));
         public RENDER_TARGETS.RENDER_TARGET RenderSSAO(RENDER_TARGETS.RENDER_TARGET inputRenderTarget, RENDER_TARGETS.RENDER_TARGET outputRenderTarget) => NativeBindings.SF_BSImagespaceShader_RenderSSAO(self.Address, inputRenderTarget, outputRenderTarget);
         public RENDER_TARGETS.RENDER_TARGET RenderSnowSSS(RENDER_TARGETS.RENDER_TARGET inputRenderTarget, RENDER_TARGETS.RENDER_TARGET outputRenderTarget) => NativeBindings.SF_BSImagespaceShader_RenderSnowSSS(self.Address, inputRenderTarget, outputRenderTarget);
         public bool RestoreRenderStates<TImageSpaceEffectParam>(TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_BSImagespaceShader_RestoreRenderStates(self.Address, param.Address);
+        public ReadableGameList<string> SamplerNames => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSImagespaceShader_SamplerNames(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSImagespaceShader_SamplerNames));
         public void Setup<TImageSpaceEffectParam>(ImageSpaceManager manager, TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_BSImagespaceShader_Setup(self.Address, manager.Address, param.Address);
         public void ShutDown() => NativeBindings.SF_BSImagespaceShader_ShutDown(self.Address);
+        public ReadableGameList<string> UavNames => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSImagespaceShader_UavNames(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSImagespaceShader_UavNames));
         public bool UpdateParams<TImageSpaceEffectParam>(TImageSpaceEffectParam param) where TImageSpaceEffectParam : IImageSpaceEffectParam => NativeBindings.SF_BSImagespaceShader_UpdateParams(self.Address, param.Address);
+        public ReadableGameList<string> VsConstantNames => new(self.Address, static address => Sequences.ReadStrings((ref nint first, int capacity) => NativeBindings.SF_BSImagespaceShader_VsConstantNames(address, ref first, capacity)), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSImagespaceShader_VsConstantNames));
     }
 
     extension(BSImagespaceShader)

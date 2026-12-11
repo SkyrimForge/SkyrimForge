@@ -4317,12 +4317,16 @@ SF_EXPORT const char* SF_BSImagespaceShader_Name_Get(RE::BSImagespaceShader* sel
 SF_EXPORT const char* SF_BSImagespaceShader_OriginalShaderName_Get(RE::BSImagespaceShader* self) { return self->originalShaderName; }
 SF_EXPORT void SF_BSImagespaceShader_PostRender(RE::BSImagespaceShader* self) { self->PostRender(); }
 SF_EXPORT void SF_BSImagespaceShader_PreRender(RE::BSImagespaceShader* self) { self->PreRender(); }
+SF_EXPORT std::int32_t SF_BSImagespaceShader_PsConstantNames(RE::BSImagespaceShader* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->psConstantNames, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT RE::RENDER_TARGETS::RENDER_TARGET SF_BSImagespaceShader_RenderSSAO(RE::BSImagespaceShader* self, RE::RENDER_TARGETS::RENDER_TARGET a0, RE::RENDER_TARGETS::RENDER_TARGET a1) { return self->RenderSSAO(a0, a1); }
 SF_EXPORT RE::RENDER_TARGETS::RENDER_TARGET SF_BSImagespaceShader_RenderSnowSSS(RE::BSImagespaceShader* self, RE::RENDER_TARGETS::RENDER_TARGET a0, RE::RENDER_TARGETS::RENDER_TARGET a1) { return self->RenderSnowSSS(a0, a1); }
 SF_EXPORT bool SF_BSImagespaceShader_RestoreRenderStates(RE::BSImagespaceShader* self, RE::ImageSpaceEffectParam* a0) { return self->RestoreRenderStates(a0); }
+SF_EXPORT std::int32_t SF_BSImagespaceShader_SamplerNames(RE::BSImagespaceShader* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->samplerNames, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT void SF_BSImagespaceShader_Setup(RE::BSImagespaceShader* self, RE::ImageSpaceManager* a0, RE::ImageSpaceEffectParam* a1) { self->Setup(a0, a1); }
 SF_EXPORT void SF_BSImagespaceShader_ShutDown(RE::BSImagespaceShader* self) { self->ShutDown(); }
+SF_EXPORT std::int32_t SF_BSImagespaceShader_UavNames(RE::BSImagespaceShader* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->uavNames, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT bool SF_BSImagespaceShader_UpdateParams(RE::BSImagespaceShader* self, RE::ImageSpaceEffectParam* a0) { return self->UpdateParams(a0); }
+SF_EXPORT std::int32_t SF_BSImagespaceShader_VsConstantNames(RE::BSImagespaceShader* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->vsConstantNames, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT const char* SF_BSImagespaceShader__ShaderMacro_Definition_Get(RE::BSImagespaceShader::ShaderMacro* self) { return self->definition; }
 SF_EXPORT void SF_BSImagespaceShader__ShaderMacro_Delete(RE::BSImagespaceShader::ShaderMacro* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT const char* SF_BSImagespaceShader__ShaderMacro_Name_Get(RE::BSImagespaceShader::ShaderMacro* self) { return self->name; }
@@ -5546,6 +5550,7 @@ SF_EXPORT RE::BSResource::GlobalLocations::Entry* SF_BSResource__GlobalLocations
 SF_EXPORT void SF_BSResource__GlobalLocations__Entry_Next_Set(RE::BSResource::GlobalLocations::Entry* self, RE::BSResource::GlobalLocations::Entry* value) { self->next = value; }
 SF_EXPORT unsigned int SF_BSResource__GlobalLocations__Entry_Priority_Get(RE::BSResource::GlobalLocations::Entry* self) { return self->priority; }
 SF_EXPORT void SF_BSResource__GlobalLocations__Entry_Priority_Set(RE::BSResource::GlobalLocations::Entry* self, unsigned int value) { self->priority = value; }
+SF_EXPORT std::int32_t SF_BSResource__GlobalPaths_Names(RE::BSResource::GlobalPaths* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->names, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT RE::BSResource::Location* SF_BSResource__GlobalPaths_RootLocation_Get(RE::BSResource::GlobalPaths* self) { return self->rootLocation; }
 SF_EXPORT void SF_BSResource__GlobalPaths_RootLocation_Set(RE::BSResource::GlobalPaths* self, RE::BSResource::Location* value) { self->rootLocation = value; }
 SF_EXPORT void SF_BSResource__ID_Delete(RE::BSResource::ID* self) { SF_DeleteOnGameHeap(self); }
@@ -6171,7 +6176,10 @@ SF_EXPORT void SF_BSScript__LinkerProcessor_AllowRelinking_Set(RE::BSScript::Lin
 SF_EXPORT std::int32_t SF_BSScript__LinkerProcessor_ClassMap(RE::BSScript::LinkerProcessor* self, SF_Entry_string_BSScript_ObjectTypeInfo* buffer, std::int32_t capacity) { return SF_CopyEntries(self->classMap, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.c_str(), entry.second.get() }; }); }
 SF_EXPORT RE::BSScript::ErrorLogger* SF_BSScript__LinkerProcessor_ErrorHandler_Get(RE::BSScript::LinkerProcessor* self) { return self->errorHandler; }
 SF_EXPORT void SF_BSScript__LinkerProcessor_ErrorHandler_Set(RE::BSScript::LinkerProcessor* self, RE::BSScript::ErrorLogger* value) { self->errorHandler = value; }
+SF_EXPORT std::int32_t SF_BSScript__LinkerProcessor_LoadedParents(RE::BSScript::LinkerProcessor* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->loadedParents, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT RE::BSScript::ILoader* SF_BSScript__LinkerProcessor_Loader_Get(RE::BSScript::LinkerProcessor* self) { return self->loader; }
+SF_EXPORT std::int32_t SF_BSScript__LinkerProcessor_ObjectsToTypecheck(RE::BSScript::LinkerProcessor* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->objectsToTypecheck, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
+SF_EXPORT std::int32_t SF_BSScript__LinkerProcessor_ProcessQueue(RE::BSScript::LinkerProcessor* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->processQueue, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT RE::BSScript::IVirtualMachine* SF_BSScript__LinkerProcessor_Vm_Get(RE::BSScript::LinkerProcessor* self) { return self->vm; }
 SF_EXPORT void SF_BSScript__LinkerProcessor_Vm_Set(RE::BSScript::LinkerProcessor* self, RE::BSScript::IVirtualMachine* value) { self->vm = value; }
 SF_EXPORT bool SF_BSScript__NF_util__NativeFunctionBase_GetIsLatent(RE::BSScript::NF_util::NativeFunctionBase* self) { return self->GetIsLatent(); }
@@ -6398,6 +6406,7 @@ SF_EXPORT bool SF_BSScript__TypeInfo_IsString(RE::BSScript::TypeInfo* self) { re
 SF_EXPORT RE::BSScript::TypeInfo* SF_BSScript__TypeInfo_New() { return SF_NewOnGameHeap<RE::BSScript::TypeInfo>(); }
 SF_EXPORT void SF_BSScript__TypeInfo_SetType(RE::BSScript::TypeInfo* self, RE::BSScript::TypeInfo::RawType a0) { self->SetType(a0); }
 SF_EXPORT std::int32_t SF_BSScript__TypeInfo_TypeAsString(RE::BSScript::TypeInfo* self, char* buffer, std::int32_t capacity) { return SF_CopyString(self->TypeAsString(), buffer, capacity); }
+SF_EXPORT void SF_BSScript__UnlinkedTypes__Function_Delete(RE::BSScript::UnlinkedTypes::Function* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT const char* SF_BSScript__UnlinkedTypes__Function_DocString_Get(RE::BSScript::UnlinkedTypes::Function* self) { return self->docString.c_str(); }
 SF_EXPORT void SF_BSScript__UnlinkedTypes__Function_DocString_Set(RE::BSScript::UnlinkedTypes::Function* self, const char* value) { self->docString = value != nullptr ? value : ""; }
 SF_EXPORT RE::BSScript::UnlinkedTypes::InstructionStream* SF_BSScript__UnlinkedTypes__Function_InstructionStream_Get(RE::BSScript::UnlinkedTypes::Function* self) { return &self->instructionStream; }
@@ -6407,6 +6416,11 @@ SF_EXPORT bool SF_BSScript__UnlinkedTypes__Function_IsNative_Get(RE::BSScript::U
 SF_EXPORT void SF_BSScript__UnlinkedTypes__Function_IsNative_Set(RE::BSScript::UnlinkedTypes::Function* self, bool value) { self->isNative = value; }
 SF_EXPORT unsigned int SF_BSScript__UnlinkedTypes__Function_IsPropertyFunction_Get(RE::BSScript::UnlinkedTypes::Function* self) { return self->isPropertyFunction; }
 SF_EXPORT void SF_BSScript__UnlinkedTypes__Function_IsPropertyFunction_Set(RE::BSScript::UnlinkedTypes::Function* self, unsigned int value) { self->isPropertyFunction = value; }
+SF_EXPORT std::int32_t SF_BSScript__UnlinkedTypes__Function_LocalNameArray(RE::BSScript::UnlinkedTypes::Function* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->localNameArray, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
+SF_EXPORT std::int32_t SF_BSScript__UnlinkedTypes__Function_LocalTypeArray(RE::BSScript::UnlinkedTypes::Function* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->localTypeArray, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
+SF_EXPORT RE::BSScript::UnlinkedTypes::Function* SF_BSScript__UnlinkedTypes__Function_New() { return SF_NewOnGameHeap<RE::BSScript::UnlinkedTypes::Function>(); }
+SF_EXPORT std::int32_t SF_BSScript__UnlinkedTypes__Function_ParamNameArray(RE::BSScript::UnlinkedTypes::Function* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->paramNameArray, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
+SF_EXPORT std::int32_t SF_BSScript__UnlinkedTypes__Function_ParamTypeArray(RE::BSScript::UnlinkedTypes::Function* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->paramTypeArray, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT const char* SF_BSScript__UnlinkedTypes__Function_ReturnTypeName_Get(RE::BSScript::UnlinkedTypes::Function* self) { return self->returnTypeName.c_str(); }
 SF_EXPORT void SF_BSScript__UnlinkedTypes__Function_ReturnTypeName_Set(RE::BSScript::UnlinkedTypes::Function* self, const char* value) { self->returnTypeName = value != nullptr ? value : ""; }
 SF_EXPORT unsigned int SF_BSScript__UnlinkedTypes__Function_UserFlags_Get(RE::BSScript::UnlinkedTypes::Function* self) { return self->userFlags; }
@@ -12093,6 +12107,9 @@ SF_EXPORT bool SF_HUDNotifications_Queue_RemoveAt(RE::HUDNotifications* self, st
 SF_EXPORT void SF_HUDNotifications_Queue_PushBack(RE::HUDNotifications* self, const RE::HUDNotifications::Notification* value) { if (value) { self->queue.push_back(*value); } }
 SF_EXPORT unsigned int SF_HUDNotifications_Time_Get(RE::HUDNotifications* self) { return self->time; }
 SF_EXPORT void SF_HUDNotifications_Time_Set(RE::HUDNotifications* self, unsigned int value) { self->time = value; }
+SF_EXPORT void SF_HUDNotifications__Notification_Delete(RE::HUDNotifications::Notification* self) { SF_DeleteOnGameHeap(self); }
+SF_EXPORT RE::HUDNotifications::Notification* SF_HUDNotifications__Notification_New() { return SF_NewOnGameHeap<RE::HUDNotifications::Notification>(); }
+SF_EXPORT std::int32_t SF_HUDNotifications__Notification_Objectives(RE::HUDNotifications::Notification* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->objectives, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT RE::TESQuest* SF_HUDNotifications__Notification_Quest_Get(RE::HUDNotifications::Notification* self) { return self->quest; }
 SF_EXPORT void SF_HUDNotifications__Notification_Quest_Set(RE::HUDNotifications::Notification* self, RE::TESQuest* value) { self->quest = value; }
 SF_EXPORT const char* SF_HUDNotifications__Notification_Sound_Get(RE::HUDNotifications::Notification* self) { return self->sound.c_str(); }
@@ -14668,6 +14685,7 @@ SF_EXPORT const char* SF_MessageBoxData_BodyText_Get(RE::MessageBoxData* self) {
 SF_EXPORT void SF_MessageBoxData_BodyText_Set(RE::MessageBoxData* self, const char* value) { self->bodyText = value != nullptr ? value : ""; }
 SF_EXPORT unsigned char SF_MessageBoxData_ButtonPressOffset_Get(RE::MessageBoxData* self) { return self->buttonPressOffset; }
 SF_EXPORT void SF_MessageBoxData_ButtonPressOffset_Set(RE::MessageBoxData* self, unsigned char value) { self->buttonPressOffset = value; }
+SF_EXPORT std::int32_t SF_MessageBoxData_ButtonText(RE::MessageBoxData* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->buttonText, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT RE::IMessageBoxCallback* SF_MessageBoxData_Callback_Get(RE::MessageBoxData* self) { return self->callback.get(); }
 SF_EXPORT int SF_MessageBoxData_CancelButtonIndex_Get(RE::MessageBoxData* self) { return self->cancelButtonIndex; }
 SF_EXPORT void SF_MessageBoxData_CancelButtonIndex_Set(RE::MessageBoxData* self, int value) { self->cancelButtonIndex = value; }
@@ -18291,8 +18309,11 @@ SF_EXPORT void SF_SegmentData_Index_Set(RE::SegmentData* self, unsigned int valu
 SF_EXPORT RE::SegmentData* SF_SegmentData_New() { return SF_NewOnGameHeap<RE::SegmentData>(); }
 SF_EXPORT unsigned int SF_SegmentData_NumTris_Get(RE::SegmentData* self) { return self->numTris; }
 SF_EXPORT void SF_SegmentData_NumTris_Set(RE::SegmentData* self, unsigned int value) { self->numTris = value; }
+SF_EXPORT std::int32_t SF_SetEventData_ClipNames(RE::SetEventData* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->clipNames, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
+SF_EXPORT void SF_SetEventData_Delete(RE::SetEventData* self) { SF_DeleteOnGameHeap(self); }
 SF_EXPORT const char* SF_SetEventData_EventName_Get(RE::SetEventData* self) { return self->eventName.c_str(); }
 SF_EXPORT void SF_SetEventData_EventName_Set(RE::SetEventData* self, const char* value) { self->eventName = value != nullptr ? value : ""; }
+SF_EXPORT RE::SetEventData* SF_SetEventData_New() { return SF_NewOnGameHeap<RE::SetEventData>(); }
 SF_EXPORT RE::Setting::Data* SF_Setting_Data_Get(RE::Setting* self) { return &self->data; }
 SF_EXPORT bool SF_Setting_GetBool(RE::Setting* self) { return self->GetBool(); }
 SF_EXPORT signed char SF_Setting_GetCharacter(RE::Setting* self) { return self->GetCharacter(); }
@@ -20842,6 +20863,7 @@ SF_EXPORT void SF_TESRace_ImpactDataSet_Set(RE::TESRace* self, RE::BGSImpactData
 SF_EXPORT bool SF_TESRace_IsChildRace(RE::TESRace* self) { return self->IsChildRace(); }
 SF_EXPORT RE::TESRace* SF_TESRace_MorphRace_Get(RE::TESRace* self) { return self->morphRace; }
 SF_EXPORT void SF_TESRace_MorphRace_Set(RE::TESRace* self, RE::TESRace* value) { self->morphRace = value; }
+SF_EXPORT std::int32_t SF_TESRace_PhonemeTargets(RE::TESRace* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->phonemeTargets, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT std::int32_t SF_TESRace_RootBehaviorGraphNames(RE::TESRace* self, const char** buffer, std::int32_t capacity) { return SF_CopyEntries(self->rootBehaviorGraphNames, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.c_str(); }); }
 SF_EXPORT std::int32_t SF_TESRace_SkeletonModels(RE::TESRace* self, const RE::TESModel** buffer, std::int32_t capacity) { return SF_CopyEntries(self->skeletonModels, buffer, capacity, [](auto& slot, const auto& entry) { slot = &entry; }); }
 SF_EXPORT RE::BGSEquipSlot* SF_TESRace_UnarmedEquipSlot_Get(RE::TESRace* self) { return self->unarmedEquipSlot; }

@@ -112,8 +112,8 @@ public sealed partial class GameTarget
     /// <summary>
     /// The game's only ControlMap.
     /// <para>
-    /// The control each of the player's keys is bound to, queried rather than waited for. An input event reports which control a key that was just pressed means.
-    /// This resolves the same question for any key at any time, and the reverse one of which key a control is bound to. It is how a plugin picks a key nobody else uses.
+    /// The control to which each of the player's keys is bound, queried rather than waited for. An input event reports which control a key that was just pressed means.
+    /// This resolves the same question for any key at any time, and the reverse one of the key to which a control is bound. It is how a plugin picks a key nobody else uses.
     /// </para>
     /// </summary>
     /// <exception cref="InvalidOperationException">The game has not built the ControlMap yet.</exception>
@@ -122,8 +122,8 @@ public sealed partial class GameTarget
     /// <summary>
     /// The game's only ControlMap or <c>null</c> before the game has built it.
     /// <para>
-    /// The control each of the player's keys is bound to, queried rather than waited for. An input event reports which control a key that was just pressed means.
-    /// This resolves the same question for any key at any time, and the reverse one of which key a control is bound to. It is how a plugin picks a key nobody else uses.
+    /// The control to which each of the player's keys is bound, queried rather than waited for. An input event reports which control a key that was just pressed means.
+    /// This resolves the same question for any key at any time, and the reverse one of the key to which a control is bound. It is how a plugin picks a key nobody else uses.
     /// </para>
     /// </summary>
     private ControlMap? ControlMapOrNull => ControlMap.OrNull(singletonSource.GetControlMapAddress());

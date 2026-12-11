@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 namespace SkyrimForge.Papyrus;
 
 /// <summary>
-/// Converts what a Papyrus call returns for a script's class, which C# reads as the object the instance is bound to, into the class generated for that script.
+/// Converts what a Papyrus call returns for a script's class, which C# reads as the object to which the instance is bound, into the class generated for that script.
 /// The classes generated from a plugin's scripts call these for functions and full properties of a script's type.
 /// </summary>
 /// <remarks>The conversion runs on the game's thread, where the call's task completes.</remarks>

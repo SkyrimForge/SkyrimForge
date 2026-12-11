@@ -62,7 +62,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         AddProperty(property, surfaceType, readExpression, property.IsWritable ? writeCall : null);
     }
 
-    /// <summary>The variable stores an instance of the script, or an array of them, which is read and written as the objects the instances are bound to.</summary>
+    /// <summary>The variable stores an instance of the script, or an array of them, which is read and written as the objects to which the instances are bound.</summary>
     private void AddAutoScriptProperty(PapyrusProperty property, ScriptType scriptType)
     {
         bool array = PapyrusTypes.IsArray(property.Type);
@@ -112,7 +112,7 @@ internal sealed class PapyrusPropertyRenderer(string scriptName, PapyrusTypes ty
         AddObjectOrArraySetter(property, writeCall);
     }
 
-    /// <summary>The getter and setter are Papyrus functions, which take and return the objects the instances are bound to.</summary>
+    /// <summary>The getter and setter are Papyrus functions, which take and return the objects to which the instances are bound.</summary>
     private void AddFullScriptProperty(PapyrusProperty property, ScriptType scriptType)
     {
         bool array = PapyrusTypes.IsArray(property.Type);

@@ -2,7 +2,7 @@
 
 /// <summary>The class a plugin's script renders as, and the view of the game class the script extends, directly or through other scripts.</summary>
 /// <remarks>
-/// A value of the script's class is passed to and from Papyrus as the object its instance is bound to,
+/// A value of the script's class is passed to and from Papyrus as the object to which its instance is bound,
 /// so C# passes an instance's Receiver and converts a returned object with GetIfBound or GetBound.
 /// Reading an array that has a None entry throws, whether a property stores it or a function returns it.
 /// </remarks>

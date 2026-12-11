@@ -13,7 +13,7 @@ namespace SkyrimForge.PapyrusScripts;
 /// </summary>
 /// <remarks>
 /// A game object is a value of a type that implements IAddressable, or a nullable one, or of IPapyrusReceiver, which can be a view, with four exceptions.
-/// An instance of a script class counts as the object it is bound to, its Receiver, since using its members reads that object.
+/// An instance of a script class counts as the object to which it is bound, its Receiver, since using its members reads that object.
 /// PlayerCharacter is one exception: the game does not free the player. For the same reason, the Actor that GameScript.GetPlayer returns is not reported,
 /// nor an instance that a script class's Bind, GetBound, or GetIfBound returns for an object that is not reported, such as the player.
 /// An instance that its FromScriptObject returns is not reported either, since its members call a script object, which only a release frees.
@@ -81,7 +81,7 @@ public sealed class GameObjectAfterAwaitAnalyzer : DiagnosticAnalyzer
             };
             bool IsExempt(ITypeSymbol type) => lastingTypes.Contains(type, SymbolEqualityComparer.Default) || Implements(type, aliasInterface)
                 || Implements(type, formInterface) && !CanBeReference(type);
-            // An instance of a script class, which its Bind and GetBound return, reads the object it is bound to, its Receiver, as its members are used.
+            // An instance of a script class, which its Bind and GetBound return, reads the object to which it is bound, its Receiver, as its members are used.
             ITypeSymbol? GetScriptReceiverType(ITypeSymbol type)
             {
                 for (ITypeSymbol? current = type; current is { TypeKind: TypeKind.Class }; current = current.BaseType)

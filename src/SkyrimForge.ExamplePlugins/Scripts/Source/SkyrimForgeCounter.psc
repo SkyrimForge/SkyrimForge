@@ -1,6 +1,6 @@
 ﻿Scriptname SkyrimForgeCounter extends ObjectReference
 
-; Counts each activation of the object this script is bound to.
+; Counts each activation of the object to which this script is bound.
 int Property Counter Auto
 
 Event OnActivate(ObjectReference akActionRef)

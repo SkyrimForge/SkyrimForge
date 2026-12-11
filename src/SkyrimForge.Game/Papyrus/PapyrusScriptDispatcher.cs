@@ -9,7 +9,7 @@ namespace SkyrimForge.Papyrus;
 
 /// <summary>Calls the functions and accesses the properties of one Papyrus script, for a script with no generated binding.</summary>
 /// <remarks>
-/// A receiver is a view over an object an instance of this script is bound to,
+/// A receiver is a view over an object to which an instance of this script is bound,
 /// or a <see cref="PapyrusScriptObject"/> that is an instance of this script or of a script that extends it.
 /// A call on a script object runs even once the game has unbound it from its object.
 /// An active magic effect can be a receiver only if it has a target and a nonzero <c>UsUniqueID</c>, without which the game gives it no handle.

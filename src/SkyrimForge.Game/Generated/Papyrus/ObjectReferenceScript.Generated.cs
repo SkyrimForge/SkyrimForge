@@ -322,6 +322,7 @@ public static class ObjectReferenceScript
         public Task<bool> Is3DLoaded() => Dispatcher.CallAsync<bool>(self.Receiver, "Is3DLoaded");
 
         /// <summary>Is this object currently flagged for delete?</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer Form.IsDeleted().", DiagnosticId = "SF0004")]
         public Task<bool> IsDeleted() => Dispatcher.CallAsync<bool>(self.Receiver, "IsDeleted");
 
         /// <summary>Is this object currently disabled?</summary>

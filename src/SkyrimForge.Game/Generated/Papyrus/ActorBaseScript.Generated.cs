@@ -66,6 +66,7 @@ public static class ActorBaseScript
 
         // SKSE64 additions built 2024-01-17 20:01:40.731000 UTC
         // get/set the CombatStyle of the actor
+        [Obsolete("Uses the Papyrus virtual machine. Prefer TESActorBase.GetCombatStyle().", DiagnosticId = "SF0004")]
         public Task<CombatStyle?> GetCombatStyle() => Dispatcher.CallAsync<CombatStyle?>(self.Receiver, "GetCombatStyle");
 
         public Task SetCombatStyle(CombatStyle cs) => Dispatcher.CallAsync(self.Receiver, "SetCombatStyle", new PapyrusArguments().Add(cs));

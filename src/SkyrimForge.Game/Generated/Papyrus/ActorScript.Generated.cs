@@ -410,6 +410,7 @@ public static class ActorScript
         public Task<bool> IsBribed() => Dispatcher.CallAsync<bool>(self.Receiver, "IsBribed");
 
         /// <summary>Is this actor a child?</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer ObjectReference.IsChild().", DiagnosticId = "SF0004")]
         public Task<bool> IsChild() => Dispatcher.CallAsync<bool>(self.Receiver, "IsChild");
 
         /// <summary>Is this actor a commanded by another?</summary>

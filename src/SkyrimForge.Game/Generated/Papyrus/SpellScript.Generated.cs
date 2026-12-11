@@ -23,6 +23,7 @@ public static class SpellScript
         public Task RemoteCast(IObjectReference akSource, IActor akBlameActor, IObjectReference? akTarget = null) => Dispatcher.CallAsync(self.Receiver, "RemoteCast", new PapyrusArguments().Add(akSource).Add(akBlameActor).Add(akTarget));
 
         /// <summary>Is this spell classified as hostile?</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer MagicItem.IsHostile().", DiagnosticId = "SF0004")]
         public Task<bool> IsHostile() => Dispatcher.CallAsync<bool>(self.Receiver, "IsHostile");
 
         /// <summary>

@@ -17,6 +17,7 @@ public static class IngredientScript
     extension(PapyrusScript<Ingredient> self)
     {
         /// <summary>Is this ingredient classified as hostile?</summary>
+        [Obsolete("Uses the Papyrus virtual machine. Prefer MagicItem.IsHostile().", DiagnosticId = "SF0004")]
         public Task<bool> IsHostile() => Dispatcher.CallAsync<bool>(self.Receiver, "IsHostile");
 
         /// <summary>Flags the effect with the given 0 based index as known by the player</summary>

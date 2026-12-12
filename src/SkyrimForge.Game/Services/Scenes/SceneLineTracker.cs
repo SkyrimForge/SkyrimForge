@@ -26,12 +26,16 @@ internal sealed class SceneLineTracker
 
     private (uint InfoId, int BeginCount, string? Subtitle)? playerLine;
 
-    internal SceneLineTracker(GameTarget gameTarget, IGameEvents events, ITimekeeper timekeeper, ILog log, string questName, Func<QuestReferenceAlias, bool> isPlayer)
+    internal SceneLineTracker(GameTarget gameTarget, ILog log, string questName, Func<QuestReferenceAlias, bool> isPlayer)
     {
         this.gameTarget = gameTarget;
         this.isPlayer = isPlayer;
         onBegin = new GameEvent<QuestSceneLineEventArgs>(ex => log.Write($"A subscriber to the scene lines of the quest \"{questName}\" threw: {ex}"));
         onEnd = new GameEvent<QuestSceneLineEventArgs>(ex => log.Write($"A subscriber to the scene lines of the quest \"{questName}\" threw: {ex}"));
+    }
+
+    internal void Install(IGameEvents events, ITimekeeper timekeeper)
+    {
         // For each info a scene's dialogue action says, the game raises a begin as each response begins, and one end. The event arrives on a worker thread.
         events.OnTopicInfo.Subscribe(async args =>
         {

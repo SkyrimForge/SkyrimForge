@@ -60,7 +60,7 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
         playerControl = new ScenePlayerControl(gameTarget, owner, sceneReferences, linkedRefs, log);
         conversations = new SceneConversations(owner, gameTarget);
         starter = new SceneStarter(timekeeper, owner, sceneReferences, playerControl, linkedRefs, log, questName, () => now);
-        lineTracker = new SceneLineTracker(gameTarget, events, timekeeper, log, questName, sceneReferences.IsPlayer);
+        lineTracker = new SceneLineTracker(gameTarget, log, questName, sceneReferences.IsPlayer);
         onBegin = new GameEvent<QuestSceneBeginEventArgs>(ex => log.Write($"A subscriber to the scenes of the quest \"{questName}\" threw: {ex}"));
         onPhaseBegin = new GameEvent<QuestScenePhaseEventArgs>(ex => log.Write($"A subscriber to the scene phases of the quest \"{questName}\" threw: {ex}"));
         onPhaseEnd = new GameEvent<QuestScenePhaseEventArgs>(ex => log.Write($"A subscriber to the scene phases of the quest \"{questName}\" threw: {ex}"));
@@ -79,6 +79,12 @@ internal sealed class RuntimeQuestScenes : IQuestScenes, IScenePlayback
                 }
             });
         }
+        // A quest that declares no scenes plays none, so it neither updates scenes each frame nor checks each line the game says.
+        if (declaredScenes.Count == 0)
+        {
+            return;
+        }
+        lineTracker.Install(events, timekeeper);
         events.OnFrame.Subscribe(args =>
         {
             now = args.UnpausedTime;

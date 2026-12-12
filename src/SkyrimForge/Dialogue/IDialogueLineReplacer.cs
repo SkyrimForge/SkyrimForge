@@ -13,12 +13,11 @@ namespace SkyrimForge.Dialogue;
 /// </summary>
 /// <remarks>
 /// A replacement is said only when the game, by its own timing, chance, and line conditions, chooses a line of the subtype for the actor.
-/// Greetings are <see cref="DIALOGUE_DATA.Subtype.kHello"/>, idle chatter is <see cref="DIALOGUE_DATA.Subtype.kIdle"/>,
-/// and the lines said on noticing a corpse are <see cref="DIALOGUE_DATA.Subtype.kNoticeCorpse"/>.
+/// Greetings are <see cref="DIALOGUE_DATA.Subtype.kHello"/>, idle chatter <see cref="DIALOGUE_DATA.Subtype.kIdle"/>,
+/// and lines on noticing a corpse <see cref="DIALOGUE_DATA.Subtype.kNoticeCorpse"/>.
 /// The greeting and goodbye of a dialogue branch shown for the actor are said in place of a replaced greeting or goodbye.
-/// A replacement for the actor is said in place of one for a form. Of the replacements for forms that apply to the actor, the one made first is said.
-/// A later call for the same form and subtype does not change that order.
-/// An actor for whom a playing <see cref="Quests.QuestScene"/> sets <see cref="Quests.SceneActorSettings.SilencesRemarks"/> says no kIdle or kNoticeCorpse line, replaced or not.
+/// A replacement for the actor is said in place of one for a form, and of those for forms, the one made first is said, even after a later call for its form and subtype.
+/// An actor for whom a playing <see cref="Quests.QuestScene"/> sets <see cref="Quests.SceneActorSettings.SilencesRemarks"/> says no kIdle or kNoticeCorpse line.
 /// A replacement for an actor ends when a save starts loading or a new game begins. A replacement for a form applies across loads and new games until it is restored.
 /// Call members other than <see cref="GetTarget"/> on the game's thread.
 /// </remarks>
@@ -134,12 +133,13 @@ public interface IDialogueLineReplacer
     /// <param name="lines">The lines. The speaker says the line chosen from them, as the remarks of <see cref="DialogueLine"/> describe.</param>
     /// <param name="saysAllBeforeRepeating">
     /// Whether a said line of a random group is excluded from the choice until every other line of the group has been said, by any speaker,
-    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes for a topic's lines. A line counts as said when the speaker begins it.
+    /// as <see cref="DialogueTopic.SaysAllBeforeRepeating"/> describes for a topic's lines.
     /// </param>
     /// <returns>The subscription, whose end removes the lines.</returns>
     /// <remarks>
-    /// The game still decides when an actor says a line of the subtype, by its own timing and chance.
-    /// It then checks these lines before the lines of every quest whose priority is below the highest, 255, which the Priority of <see cref="QUEST_DATA"/> reads as -1.
+    /// The game still decides when an actor says a line of the subtype, by its own timing and chance,
+    /// and then checks these lines before those of every quest below the highest priority, 255, which the Priority of <see cref="QUEST_DATA"/> reads as -1.
+    /// No condition other than a line's own applies, such as one on the speaker's voice type. A scene, whose dialogue actions name their topics, says none of them.
     /// A passing line is said in place of the game's own, and a line with no responses makes the actor say nothing.
     /// Lines added earlier, by any plugin, are checked before lines added later. If no added line passes, the game chooses among its own lines.
     /// No added line is chosen for an actor while a replacement of the subtype applies to it, while a dialogue branch gives it a goodbye, for kGoodBye,
@@ -148,8 +148,7 @@ public interface IDialogueLineReplacer
     /// A condition or such a function must not change the game or call a member documented as called on the game's thread.
     /// An exception either throws is logged, and the lines added with the key are removed,
     /// as they are if such a function returns a response from either FromInfo method or one whose voice file does not exist.
-    /// A line counts as said when its speaker begins it, so two actors for whom the game chooses lines concurrently can both be given a line said once,
-    /// or the same line of a random group.
+    /// A line counts as said when its speaker begins it, so two actors whose lines the game chooses concurrently can both be given a line said once or the same random line.
     /// The lines apply across loads and new games. Callable from a plugin's start, before the game has loaded its data.
     /// For lines added before <see cref="IGameEvents.OnDataLoaded"/> is raised, the voice files of fixed responses from <see cref="TopicResponse.FromVoicePath"/>
     /// are searched for as it is raised, and a missing file is logged as a failure of the plugin, as <see cref="TopicResponse.FromVoicePath"/> describes.

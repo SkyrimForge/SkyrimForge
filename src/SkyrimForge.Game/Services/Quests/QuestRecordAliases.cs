@@ -1,6 +1,7 @@
 ﻿using SkyrimForge.Quests;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 
 namespace SkyrimForge.Game;
@@ -87,8 +88,11 @@ internal sealed class QuestRecordAliases
         }
     }
 
-    internal void SetPackage(uint id, ObjectReference reference, Package? package) =>
-        NativeSupplements.SF_AliasInstance_SetPackage(reference.Address, record.Address, aliasObjects[(int)id].Address, package?.Address ?? 0);
+    internal void SetPackages(uint id, ObjectReference reference, IReadOnlyList<Package> packages)
+    {
+        nint[] addresses = [.. packages.Select(package => package.Address)];
+        NativeSupplements.SF_AliasInstance_SetPackages(reference.Address, record.Address, aliasObjects[(int)id].Address, addresses, addresses.Length);
+    }
 
     internal void AddInstance(uint id, ObjectReference reference) => NativeSupplements.SF_AliasInstance_Add(reference.Address, record.Address, aliasObjects[(int)id].Address);
 
@@ -128,7 +132,7 @@ internal sealed class QuestRecordAliases
 internal static partial class NativeSupplements
 {
     [LibraryImport(library)]
-    internal static partial void SF_AliasInstance_SetPackage(nint reference, nint quest, nint alias, nint package);
+    internal static partial void SF_AliasInstance_SetPackages(nint reference, nint quest, nint alias, [In] nint[] packages, int count);
 
     [LibraryImport(library)]
     internal static partial void SF_AliasInstance_Add(nint reference, nint quest, nint alias);

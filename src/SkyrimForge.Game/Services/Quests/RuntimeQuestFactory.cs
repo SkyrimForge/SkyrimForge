@@ -132,7 +132,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         }
         var store = new SavedQuestStore(savedState, savedState.GetRecordPair<SavedQuest>(keyPrefix + key));
         var record = new RuntimeQuestRecord(gameTarget, timekeeper, session, log, store, declaration, name, type);
-        var packages = new AliasPackages(name, store.GetReference, actor => IsSpeaking(actor) || IsInScene(actor), record.SetPackage, linkedRefs, session, log);
+        var packages = new AliasPackages(name, store.GetReference, actor => IsSpeaking(actor) || IsInScene(actor), record.SetPackages, linkedRefs, session, log);
         var runtimeQuest = new RuntimeQuest(this, key, name, declaration, activeOnStart, store, record, session, log,
             quest => new RuntimeQuestAliases(quest, this, gameTarget, events, timekeeper, session, store, record, packages, new AliasActorState(savedState, store.Key), declaration),
             quest => new RuntimeQuestScenes(gameTarget, events, timekeeper, session, voiceSilencer, voices!, log, linkedRefs, quest, declaration.Scenes));

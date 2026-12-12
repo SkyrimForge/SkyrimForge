@@ -46,7 +46,7 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
         return record;
     }
 
-    internal void SetPackage(QuestReferenceAlias alias, ObjectReference reference, Package? package) => recordAliases?.SetPackage(recordAliases.GetId(alias), reference, package);
+    internal void SetPackages(QuestReferenceAlias alias, ObjectReference reference, IReadOnlyList<Package> packages) => recordAliases?.SetPackages(recordAliases.GetId(alias), reference, packages);
 
     internal void AddAliasInstance(QuestReferenceAlias alias, ObjectReference reference) => recordAliases?.AddInstance(recordAliases.GetId(alias), reference);
 

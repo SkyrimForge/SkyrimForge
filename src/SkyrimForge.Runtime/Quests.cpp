@@ -45,22 +45,22 @@ SF_EXPORT void SF_Quest_WriteJournalText(RE::BSString* text, const char* descrip
 
 namespace
 {
-	void SetInstancePackage(RE::BGSRefAliasInstanceData& instance, RE::TESPackage* package)
+	void SetInstancePackages(RE::BGSRefAliasInstanceData& instance, RE::TESPackage* const* packages, std::int32_t count)
 	{
-		auto* packages = const_cast<RE::BSTArray<RE::TESPackage*>*>(instance.instancedPackages);
-		if (packages == nullptr)
+		auto* list = const_cast<RE::BSTArray<RE::TESPackage*>*>(instance.instancedPackages);
+		if (list == nullptr)
 		{
-			if (package == nullptr)
+			if (count == 0)
 			{
 				return;
 			}
-			packages = new RE::BSTArray<RE::TESPackage*>();
-			instance.instancedPackages = packages;
+			list = new RE::BSTArray<RE::TESPackage*>();
+			instance.instancedPackages = list;
 		}
-		packages->clear();
-		if (package != nullptr)
+		list->clear();
+		for (std::int32_t i = 0; i < count; ++i)
 		{
-			packages->push_back(package);
+			list->push_back(packages[i]);
 		}
 	}
 
@@ -90,15 +90,16 @@ namespace
 	}
 }
 
-// A reference has a second instance of the alias once the alias's quest has started, so the package is set on the first only.
+// A reference has a second instance of the alias once the alias's quest has started, so the packages are set on the first only.
 // A load of a save written before the alias was forced leaves the alias filled and the reference without an instance, so one is created.
-SF_EXPORT void SF_AliasInstance_SetPackage(RE::TESObjectREFR* reference, RE::TESQuest* quest, const RE::BGSBaseAlias* alias, RE::TESPackage* package)
+SF_EXPORT void SF_AliasInstance_SetPackages(RE::TESObjectREFR* reference, RE::TESQuest* quest, const RE::BGSBaseAlias* alias, RE::TESPackage* const* packages,
+	std::int32_t count)
 {
-	if (reference == nullptr)
+	if (reference == nullptr || count < 0 || (count > 0 && packages == nullptr))
 	{
 		return;
 	}
-	if (package == nullptr && reference->extraList.GetByType<RE::ExtraAliasInstanceArray>() == nullptr)
+	if (count == 0 && reference->extraList.GetByType<RE::ExtraAliasInstanceArray>() == nullptr)
 	{
 		return;
 	}
@@ -109,13 +110,13 @@ SF_EXPORT void SF_AliasInstance_SetPackage(RE::TESObjectREFR* reference, RE::TES
 	{
 		if (instance != nullptr && instance->quest == quest && instance->alias == alias)
 		{
-			SetInstancePackage(*instance, found ? nullptr : package);
+			SetInstancePackages(*instance, packages, found ? 0 : count);
 			found = true;
 		}
 	}
-	if (!found && package != nullptr)
+	if (!found && count > 0)
 	{
-		SetInstancePackage(*AddInstance(*instances, quest, alias), package);
+		SetInstancePackages(*AddInstance(*instances, quest, alias), packages, count);
 	}
 }
 

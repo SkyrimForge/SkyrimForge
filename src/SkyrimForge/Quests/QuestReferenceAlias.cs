@@ -151,12 +151,12 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
 
     /// <summary>Gives the actor filling the alias the AI package <paramref name="packageId"/> while <paramref name="condition"/> returns true.</summary>
     /// <param name="packageId">The package, whose record specifies its targets.</param>
-    /// <param name="condition">Returns whether the actor it receives runs the package. Null runs it whenever the alias is filled.</param>
+    /// <param name="condition">Returns whether the package is given to the actor it receives. Null gives it whenever the alias is filled.</param>
     /// <remarks>
     /// The packages added to one alias form a stack, evaluated on the game's thread while the actor is loaded and alive.
-    /// The actor runs the first added whose condition passes, ahead of its own packages, and returns to its own once none passes.
-    /// While that package's schedule excludes the current time, the actor runs its own packages, not a later package of the stack.
-    /// A completed package remains the actor's package.
+    /// Every package whose condition passes is given to the actor, in the order added, ahead of its own packages.
+    /// The actor runs the first of them whose schedule includes the current time and whose record's conditions pass, and returns to its own packages once none does.
+    /// The game changes the actor's package as the current time enters or leaves a schedule. A completed package remains the actor's package.
     /// The stack is not evaluated while the actor speaks in an open conversation or is an actor of a scene one of this plugin's quests plays.
     /// A condition that throws is logged and counts as failing.
     /// </remarks>
@@ -172,8 +172,9 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     /// <param name="condition"><inheritdoc cref="AddPackage(FormId{Package}, Func{Actor, bool}?)" path="/param[@name='condition']/node()"/></param>
     /// <remarks>
     /// The package joins the stack <see cref="AddPackage(FormId{Package}, Func{Actor, bool}?)"/> describes,
-    /// and restarts whenever the reference <paramref name="getLinkedRefId"/> returns changes.
-    /// The actor's original link is restored once the package stops running.
+    /// and restarts when the reference <paramref name="getLinkedRefId"/> returns changes while the actor runs it.
+    /// Of the packages with the same link keyword, only the first whose condition passes is given, since an actor's link is set per keyword.
+    /// The actor's original link is restored once the package is no longer given.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="package"/> or <paramref name="getLinkedRefId"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">The alias belongs to no quest.</exception>
@@ -187,7 +188,7 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     /// <param name="speed">The speed the actor moves at. Null selects the package's default.</param>
     /// <remarks>
     /// The package joins the stack <see cref="AddPackage(FormId{Package}, Func{Actor, bool}?)"/> describes.
-    /// It restarts whenever the reference <paramref name="getDestinationId"/> returns changes, and when the actor has stopped short of the reference.
+    /// It restarts when the reference <paramref name="getDestinationId"/> returns changes while the actor runs it, and when the actor stops moving outside the radius.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="getDestinationId"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">The alias belongs to no quest.</exception>

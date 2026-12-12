@@ -6,13 +6,14 @@ using System.Linq;
 
 namespace SkyrimForge.Game;
 
-// The package is placed in the actor's instance of the alias, which the game runs ahead of the actor's own packages.
+// Every package whose condition passes is placed in the actor's instance of the alias, in the order added.
+// The game runs the first of them whose schedule includes the current time and whose record's conditions pass, ahead of the actor's own packages.
 // A package given with Actor.PutCreatedPackage ends as it completes, and the actor's own package then runs.
-internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, FormId<ObjectReference>?> getReference, Func<Actor, bool> isBusy, Action<QuestReferenceAlias, ObjectReference, Package?> setPackage, LinkedRefChanges linkedRefs, IGameSession session, ILog log)
+internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, FormId<ObjectReference>?> getReference, Func<Actor, bool> isBusy, Action<QuestReferenceAlias, ObjectReference, IReadOnlyList<Package>> setPackages, LinkedRefChanges linkedRefs, IGameSession session, ILog log)
 {
     private readonly List<AliasPackage> packages = [];
 
-    private readonly Dictionary<QuestReferenceAlias, AppliedPackage> appliedPackages = [];
+    private readonly Dictionary<QuestReferenceAlias, AppliedPackages> appliedPackages = [];
 
 
     internal ISubscription Add(QuestReferenceAlias alias, FormId<Package> packageId, Func<Actor, bool>? condition) => Add(new AliasPackage(alias, packageId, condition));
@@ -36,9 +37,10 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
             return;
         }
         linkedRefs.Release(aliasPackage);
-        if (appliedPackages.GetValueOrDefault(aliasPackage.Alias)?.AliasPackage == aliasPackage)
+        if (appliedPackages.GetValueOrDefault(aliasPackage.Alias) is { } applied && applied.Entries.Any(entry => entry.AliasPackage == aliasPackage))
         {
-            RemoveAppliedPackage(aliasPackage.Alias);
+            // The remaining packages are placed without first clearing the alias instance's packages, so a current package other than the removed one is not started again.
+            Replace(aliasPackage.Alias, applied, [.. applied.Entries.Where(entry => entry.AliasPackage != aliasPackage)]);
         }
     }
 
@@ -51,29 +53,30 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
             {
                 continue;
             }
-            AliasPackage? selectedPackage = stack.FirstOrDefault(aliasPackage => Passes(aliasPackage, actor));
-            foreach (AliasPackage other in stack.Where(aliasPackage => aliasPackage != selectedPackage))
+            List<PreparedPackage> selected = Select(actor, stack);
+            foreach (AliasPackage other in stack.Where(aliasPackage => !selected.Any(package => package.AliasPackage == aliasPackage)))
             {
                 linkedRefs.Release(other);
             }
-            if (selectedPackage == null || Prepare(actor, selectedPackage) is not { } preparedPackage)
+            if (selected.Count == 0)
             {
-                RemoveAppliedPackage(stack.Key);
+                RemoveAppliedPackages(stack.Key);
                 continue;
             }
-            AppliedPackage? appliedPackage = appliedPackages.GetValueOrDefault(stack.Key);
-            if (appliedPackage == null || appliedPackage.AliasPackage != selectedPackage || appliedPackage.ReferenceId != reference.FormId || appliedPackage.PackageId != preparedPackage.Package.FormId)
+            AppliedPackages? applied = appliedPackages.GetValueOrDefault(stack.Key) is { } previous && previous.ReferenceId == reference.FormId ? previous : null;
+            if (applied != null && selected.FirstOrDefault(package => applied.IsRetargeted(package) && package.Package.FormId == actor.GetCurrentPackage()?.FormId) is { } retargeted)
             {
-                Place(reference, actor, selectedPackage, preparedPackage);
+                Place(reference, actor, stack.Key, selected, true);
+                log.Write($"The quest \"{questName}\" restarted, for {actor.FormId} of its alias \"{stack.Key.Name}\", {Describe([retargeted])}.");
             }
-            else if (preparedPackage.NewLinkTarget != null || preparedPackage.NearReference?.FormId != appliedPackage.NearReferenceId)
+            else if (applied == null || !applied.Matches(selected))
             {
-                Restart(reference, actor, selectedPackage, preparedPackage, appliedPackage);
-                log.Write($"The quest \"{questName}\" restarted {selectedPackage.Name} of its alias \"{selectedPackage.Alias.Name}\" on {actor.FormId}{Describe(preparedPackage)}.");
+                Place(reference, actor, stack.Key, selected, false);
+                log.Write($"The quest \"{questName}\" gave {actor.FormId}, of its alias \"{stack.Key.Name}\", {Describe(selected)}.");
             }
-            else if (IsStoppedOutsideRadius(actor, selectedPackage, preparedPackage, appliedPackage))
+            else if (IsStoppedOutsideRadius(actor, selected, applied))
             {
-                Restart(reference, actor, selectedPackage, preparedPackage, appliedPackage);
+                Place(reference, actor, stack.Key, selected, true);
             }
         }
     }
@@ -87,7 +90,26 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
         {
             linkedRefs.Release(aliasPackage);
         }
-        RemoveAppliedPackage(alias);
+        RemoveAppliedPackages(alias);
+    }
+
+    // The packages whose conditions pass, in the order added, with only the first linked-ref package of each link keyword, since an actor's link is set per keyword.
+    private List<PreparedPackage> Select(Actor actor, IEnumerable<AliasPackage> stack)
+    {
+        List<PreparedPackage> selected = [];
+        foreach (AliasPackage aliasPackage in stack)
+        {
+            if (aliasPackage.LinkedPackage is { } linkedPackage
+                && selected.Any(package => package.AliasPackage.LinkedPackage is { } earlier && earlier.KeywordId == linkedPackage.KeywordId))
+            {
+                continue;
+            }
+            if (Passes(aliasPackage, actor) && Prepare(actor, aliasPackage) is { } preparedPackage)
+            {
+                selected.Add(preparedPackage);
+            }
+        }
+        return selected;
     }
 
     private bool Passes(AliasPackage aliasPackage, Actor actor)
@@ -112,76 +134,87 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
     {
         if (aliasPackage.PackageId is { } packageId)
         {
-            return new PreparedPackage(packageId.Form, null, aliasPackage.LinkedPackage != null ? SetLink(actor, aliasPackage, aliasPackage.LinkedPackage) : null);
+            return new PreparedPackage(aliasPackage, packageId.Form, null, aliasPackage.LinkedPackage != null ? SetLink(actor, aliasPackage, aliasPackage.LinkedPackage) : null);
         }
         if (aliasPackage.GetDestinationId!() is not { } destinationId || destinationId.FormOrNull is not { } nearReference || aliasPackage.RuntimePackage!.Value is not { } travelPackage)
         {
             return null;
         }
-        return new PreparedPackage(travelPackage, nearReference, null);
+        return new PreparedPackage(aliasPackage, travelPackage, nearReference, null);
     }
 
-    private void Place(ObjectReference reference, Actor actor, AliasPackage aliasPackage, PreparedPackage preparedPackage)
-    {
-        if (preparedPackage.NearReference is { } nearReference)
-        {
-            TravelPackages.SetLocation(preparedPackage.Package, nearReference, aliasPackage.Radius);
-        }
-        setPackage(aliasPackage.Alias, reference, preparedPackage.Package);
-        actor.EvaluatePackage(true, false);
-        appliedPackages[aliasPackage.Alias] = new AppliedPackage(aliasPackage, reference.FormId, preparedPackage.Package.FormId, preparedPackage.NearReference?.FormId, actor.GetPosition());
-        log.Write($"The quest \"{questName}\" gave {actor.FormId} {aliasPackage.Name} of its alias \"{aliasPackage.Alias.Name}\"{Describe(preparedPackage)}.");
-    }
-
-    // Removing the package and placing it again in one frame, with the actor's packages evaluated after each, starts a completed package again.
+    // Removing the packages and placing them again in one frame, with the actor's packages evaluated after each, starts a completed package again.
     // Evaluating the actor's packages alone does not.
-    private void Restart(ObjectReference reference, Actor actor, AliasPackage aliasPackage, PreparedPackage preparedPackage, AppliedPackage appliedPackage)
+    private void Place(ObjectReference reference, Actor actor, QuestReferenceAlias alias, List<PreparedPackage> selected, bool restart)
     {
-        if (preparedPackage.NearReference is { } nearReference)
+        foreach (PreparedPackage preparedPackage in selected)
         {
-            TravelPackages.SetLocation(preparedPackage.Package, nearReference, aliasPackage.Radius);
+            if (preparedPackage.NearReference is { } nearReference)
+            {
+                TravelPackages.SetLocation(preparedPackage.Package, nearReference, preparedPackage.AliasPackage.Radius);
+            }
         }
-        setPackage(aliasPackage.Alias, reference, null);
+        if (restart)
+        {
+            setPackages(alias, reference, []);
+            actor.EvaluatePackage(true, false);
+        }
+        setPackages(alias, reference, [.. selected.Select(preparedPackage => preparedPackage.Package)]);
         actor.EvaluatePackage(true, false);
-        setPackage(aliasPackage.Alias, reference, preparedPackage.Package);
-        actor.EvaluatePackage(true, false);
-        appliedPackage.NearReferenceId = preparedPackage.NearReference?.FormId;
-        appliedPackage.StationaryCheckCount = 0;
+        appliedPackages[alias] = new AppliedPackages(reference.FormId, [.. selected.Select(preparedPackage => new AppliedEntry(preparedPackage))], actor.GetPosition());
     }
 
-    private static bool IsStoppedOutsideRadius(Actor actor, AliasPackage aliasPackage, PreparedPackage preparedPackage, AppliedPackage appliedPackage)
+    private static bool IsStoppedOutsideRadius(Actor actor, List<PreparedPackage> selected, AppliedPackages applied)
     {
         const float restartMargin = 60f;
         const float stationaryDistance = 8f;
         const int requiredStationaryChecks = 4;
-        if (preparedPackage.NearReference is not { } nearReference)
+        if (!selected.Any(preparedPackage => preparedPackage.NearReference != null))
         {
             return false;
         }
         NiPoint3 position = actor.GetPosition();
-        bool isStationary = position.GetDistance(appliedPackage.Position) < stationaryDistance;
-        appliedPackage.Position = position;
-        appliedPackage.StationaryCheckCount = isStationary && position.GetDistance(nearReference.GetPosition()) > aliasPackage.Radius + restartMargin && actor.GetCurrentPackage()?.FormId == appliedPackage.PackageId
-            ? appliedPackage.StationaryCheckCount + 1
-            : 0;
-        return appliedPackage.StationaryCheckCount >= requiredStationaryChecks;
+        bool isStationary = position.GetDistance(applied.Position) < stationaryDistance;
+        applied.Position = position;
+        FormId<Package>? currentPackageId = actor.GetCurrentPackage()?.FormId;
+        bool isOutside = selected.Any(preparedPackage => preparedPackage.NearReference is { } nearReference && preparedPackage.Package.FormId == currentPackageId
+            && position.GetDistance(nearReference.GetPosition()) > preparedPackage.AliasPackage.Radius + restartMargin);
+        applied.StationaryCheckCount = isStationary && isOutside ? applied.StationaryCheckCount + 1 : 0;
+        return applied.StationaryCheckCount >= requiredStationaryChecks;
     }
 
-    private void RemoveAppliedPackage(QuestReferenceAlias alias)
+    private void RemoveAppliedPackages(QuestReferenceAlias alias)
     {
-        if (!appliedPackages.Remove(alias, out AppliedPackage? appliedPackage) || appliedPackage.ReferenceId.FormOrNull is not { } reference)
+        if (appliedPackages.GetValueOrDefault(alias) is { } applied)
+        {
+            Replace(alias, applied, []);
+        }
+    }
+
+    private void Replace(QuestReferenceAlias alias, AppliedPackages applied, AppliedEntry[] entries)
+    {
+        if (entries.Length == 0)
+        {
+            appliedPackages.Remove(alias);
+        }
+        else
+        {
+            appliedPackages[alias] = new AppliedPackages(applied.ReferenceId, entries, applied.Position);
+        }
+        if (applied.ReferenceId.FormOrNull is not { } reference)
         {
             return;
         }
-        setPackage(alias, reference, null);
+        setPackages(alias, reference, [.. entries.Select(entry => entry.PackageId.FormOrNull).OfType<Package>()]);
         if (reference.AsActor() is { } actor && !actor.IsDead())
         {
             actor.EvaluatePackage(true, false);
         }
     }
 
-    private static string Describe(PreparedPackage preparedPackage) =>
-        preparedPackage.NearReference is { } nearReference ? $" near {nearReference.FormId}" : preparedPackage.NewLinkTarget is { } target ? $", with the actor's link set to {target.FormId}" : "";
+    private static string Describe(IEnumerable<PreparedPackage> selected) => string.Join(", then ", selected.Select(preparedPackage => preparedPackage.AliasPackage.Name
+        + (preparedPackage.NearReference is { } nearReference ? $" (near {nearReference.FormId})"
+            : preparedPackage.NewLinkTarget is { } target ? $" (with the actor's link set to {target.FormId})" : "")));
 
     private ObjectReference? SetLink(Actor actor, AliasPackage aliasPackage, LinkedRefPackage linkedPackage)
     {
@@ -255,21 +288,29 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
         internal string Name => PackageId is { } packageId ? $"the package {packageId}" : "the travel package";
     }
 
-    private sealed record PreparedPackage(Package Package, ObjectReference? NearReference, ObjectReference? NewLinkTarget);
+    private sealed record PreparedPackage(AliasPackage AliasPackage, Package Package, ObjectReference? NearReference, ObjectReference? NewLinkTarget);
 
-    private sealed class AppliedPackage(AliasPackage aliasPackage, FormId<ObjectReference> referenceId, FormId<Package> packageId, FormId<ObjectReference>? nearReferenceId, NiPoint3 position)
+    private sealed record AppliedEntry(AliasPackage AliasPackage, FormId<Package> PackageId, FormId<ObjectReference>? NearReferenceId)
     {
-        internal AliasPackage AliasPackage { get; } = aliasPackage;
+        internal AppliedEntry(PreparedPackage preparedPackage) : this(preparedPackage.AliasPackage, preparedPackage.Package.FormId, preparedPackage.NearReference?.FormId)
+        {
+        }
+    }
 
+    private sealed class AppliedPackages(FormId<ObjectReference> referenceId, IReadOnlyList<AppliedEntry> entries, NiPoint3 position)
+    {
         internal FormId<ObjectReference> ReferenceId { get; } = referenceId;
 
-        internal FormId<Package> PackageId { get; } = packageId;
-
-        internal FormId<ObjectReference>? NearReferenceId { get; set; } = nearReferenceId;
+        internal IReadOnlyList<AppliedEntry> Entries { get; } = entries;
 
         internal NiPoint3 Position { get; set; } = position;
 
         internal int StationaryCheckCount { get; set; }
+
+        internal bool Matches(List<PreparedPackage> selected) => selected.Select(preparedPackage => new AppliedEntry(preparedPackage)).SequenceEqual(Entries);
+
+        // Whether the package's link changed, or the package was not placed with the reference its location is near.
+        internal bool IsRetargeted(PreparedPackage preparedPackage) => preparedPackage.NewLinkTarget != null || !Entries.Contains(new AppliedEntry(preparedPackage));
     }
 
     private sealed class PackageRegistration(AliasPackages aliasPackages, AliasPackage package) : ISubscription

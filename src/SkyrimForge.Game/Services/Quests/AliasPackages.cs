@@ -44,7 +44,8 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
         }
     }
 
-    // A completed travel package stays completed after its location changes, so a travel package whose actor stands still outside its radius is restarted.
+    // A completed travel package stays completed after its location changes,
+    // so a travel package is restarted when its actor, after reaching the location, is stationary outside it.
     internal void Run()
     {
         foreach (IGrouping<QuestReferenceAlias, AliasPackage> stack in packages.ToArray().GroupBy(aliasPackage => aliasPackage.Alias))
@@ -66,17 +67,17 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
             AppliedPackages? applied = appliedPackages.GetValueOrDefault(stack.Key) is { } previous && previous.ReferenceId == reference.FormId ? previous : null;
             if (applied != null && selected.FirstOrDefault(package => applied.IsRetargeted(package) && package.Package.FormId == actor.GetCurrentPackage()?.FormId) is { } retargeted)
             {
-                Place(reference, actor, stack.Key, selected, true);
+                Place(reference, actor, stack.Key, selected, applied, true);
                 log.Write($"The quest \"{questName}\" restarted, for {actor.FormId} of its alias \"{stack.Key.Name}\", {Describe([retargeted])}.");
             }
             else if (applied == null || !applied.Matches(selected))
             {
-                Place(reference, actor, stack.Key, selected, false);
+                Place(reference, actor, stack.Key, selected, applied, false);
                 log.Write($"The quest \"{questName}\" gave {actor.FormId}, of its alias \"{stack.Key.Name}\", {Describe(selected)}.");
             }
             else if (IsStoppedOutsideRadius(actor, selected, applied))
             {
-                Place(reference, actor, stack.Key, selected, true);
+                Place(reference, actor, stack.Key, selected, applied, true);
             }
         }
     }
@@ -145,7 +146,7 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
 
     // Removing the packages and placing them again in one frame, with the actor's packages evaluated after each, starts a completed package again.
     // Evaluating the actor's packages alone does not.
-    private void Place(ObjectReference reference, Actor actor, QuestReferenceAlias alias, List<PreparedPackage> selected, bool restart)
+    private void Place(ObjectReference reference, Actor actor, QuestReferenceAlias alias, List<PreparedPackage> selected, AppliedPackages? applied, bool restart)
     {
         foreach (PreparedPackage preparedPackage in selected)
         {
@@ -161,7 +162,10 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
         }
         setPackages(alias, reference, [.. selected.Select(preparedPackage => preparedPackage.Package)]);
         actor.EvaluatePackage(true, false);
-        appliedPackages[alias] = new AppliedPackages(reference.FormId, [.. selected.Select(preparedPackage => new AppliedEntry(preparedPackage))], actor.GetPosition());
+        appliedPackages[alias] = new AppliedPackages(reference.FormId, [.. selected.Select(preparedPackage => new AppliedEntry(preparedPackage))], actor.GetPosition())
+        {
+            ReachedPackage = restart ? null : applied?.ReachedPackage
+        };
     }
 
     private static bool IsStoppedOutsideRadius(Actor actor, List<PreparedPackage> selected, AppliedPackages applied)
@@ -169,17 +173,20 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
         const float restartMargin = 60f;
         const float stationaryDistance = 8f;
         const int requiredStationaryChecks = 4;
-        if (!selected.Any(preparedPackage => preparedPackage.NearReference != null))
+        if (selected.FirstOrDefault(preparedPackage => preparedPackage.NearReference != null && preparedPackage.Package.FormId == actor.GetCurrentPackage()?.FormId) is not
+            { NearReference: { } nearReference } current)
         {
+            applied.ReachedPackage = null;
+            applied.StationaryCheckCount = 0;
             return false;
         }
         NiPoint3 position = actor.GetPosition();
         bool isStationary = position.GetDistance(applied.Position) < stationaryDistance;
         applied.Position = position;
-        FormId<Package>? currentPackageId = actor.GetCurrentPackage()?.FormId;
-        bool isOutside = selected.Any(preparedPackage => preparedPackage.NearReference is { } nearReference && preparedPackage.Package.FormId == currentPackageId
-            && position.GetDistance(nearReference.GetPosition()) > preparedPackage.AliasPackage.Radius + restartMargin);
-        applied.StationaryCheckCount = isStationary && isOutside ? applied.StationaryCheckCount + 1 : 0;
+        // The game starts a package again each time the actor's package changes to it, so after a change the actor must reach the location again before stationary checks count.
+        bool isOutside = position.GetDistance(nearReference.GetPosition()) > current.AliasPackage.Radius + restartMargin;
+        applied.ReachedPackage = !isOutside || applied.ReachedPackage == current.AliasPackage ? current.AliasPackage : null;
+        applied.StationaryCheckCount = isStationary && isOutside && applied.ReachedPackage != null ? applied.StationaryCheckCount + 1 : 0;
         return applied.StationaryCheckCount >= requiredStationaryChecks;
     }
 
@@ -199,7 +206,7 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
         }
         else
         {
-            appliedPackages[alias] = new AppliedPackages(applied.ReferenceId, entries, applied.Position);
+            applied.Entries = entries;
         }
         if (applied.ReferenceId.FormOrNull is not { } reference)
         {
@@ -301,11 +308,13 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
     {
         internal FormId<ObjectReference> ReferenceId { get; } = referenceId;
 
-        internal IReadOnlyList<AppliedEntry> Entries { get; } = entries;
+        internal IReadOnlyList<AppliedEntry> Entries { get; set; } = entries;
 
         internal NiPoint3 Position { get; set; } = position;
 
         internal int StationaryCheckCount { get; set; }
+
+        internal AliasPackage? ReachedPackage { get; set; }
 
         internal bool Matches(List<PreparedPackage> selected) => selected.Select(preparedPackage => new AppliedEntry(preparedPackage)).SequenceEqual(Entries);
 

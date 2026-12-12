@@ -188,7 +188,8 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     /// <param name="speed">The speed the actor moves at. Null selects the package's default.</param>
     /// <remarks>
     /// The package joins the stack <see cref="AddPackage(FormId{Package}, Func{Actor, bool}?)"/> describes.
-    /// It restarts when the reference <paramref name="getDestinationId"/> returns changes while the actor runs it, and when the actor stops moving outside the radius.
+    /// It restarts when the reference <paramref name="getDestinationId"/> returns changes while the actor runs it,
+    /// and when the actor, after reaching the location, is stationary more than 60 units outside the radius.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="getDestinationId"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">The alias belongs to no quest.</exception>

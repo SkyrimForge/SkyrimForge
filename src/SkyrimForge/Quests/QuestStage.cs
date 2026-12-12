@@ -60,7 +60,7 @@ public sealed class QuestStage(ushort index)
     /// </returns>
     /// <exception cref="InvalidOperationException">
     /// No quest declares the stage. The exception is stored in the returned task instead, and nothing is changed,
-    /// if the stage completes or fails the quest while the quest has displayed no objective and the stage displays none,
+    /// if the stage completes or fails the quest while the quest has never displayed an objective and the stage displays none,
     /// or if the stage displays an objective with no text declared or set.
     /// </exception>
     public Task<bool> SetAsync() => Owner.SetAsync(this);
@@ -81,11 +81,11 @@ public sealed class QuestStage(ushort index)
 
     internal string? GetLogEntry() => computeLogEntry != null ? computeLogEntry() : LogEntry;
 
-    /// <summary>The objectives the stage completes. An objective that is not displayed, or is already completed or failed, is unchanged.</summary>
+    /// <summary>The objectives the stage completes. An objective the quest has never displayed, or that is already completed or failed, is unchanged.</summary>
     /// <exception cref="ArgumentNullException">The value is <c>null</c>.</exception>
     public IReadOnlyList<QuestObjective> ObjectivesToComplete { get; init => field = [.. value ?? throw new ArgumentNullException(nameof(value))]; } = [];
 
-    /// <summary>The objectives the stage fails. An objective that is not displayed, or is already completed or failed, is unchanged.</summary>
+    /// <summary>The objectives the stage fails. An objective the quest has never displayed, or that is already completed or failed, is unchanged.</summary>
     /// <exception cref="ArgumentNullException">The value is <c>null</c>.</exception>
     public IReadOnlyList<QuestObjective> ObjectivesToFail { get; init => field = [.. value ?? throw new ArgumentNullException(nameof(value))]; } = [];
 

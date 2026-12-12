@@ -120,11 +120,11 @@ internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStag
         string displayedText = ReplaceAliasTokens(text);
         SavedQuest savedQuest = store.Read();
         SavedObjective? savedObjective = savedQuest.Objectives.FirstOrDefault(objective => objective.Index == index);
-        SavedObjective displayedObjective = new(index, displayedText, savedObjective?.Completed == true, savedObjective?.Failed == true);
+        SavedObjective displayedObjective = new(index, displayedText, savedObjective?.Completed == true, savedObjective?.Failed == true, Hidden: false);
         SavedQuest displayedQuest = savedQuest with { Objectives = [.. savedQuest.Objectives.Where(objective => objective.Index != index), displayedObjective] };
         bool activates = activeOnStart && savedQuest.Objectives.Count == 0;
         record.Write(activates ? displayedQuest with { Active = true } : displayedQuest, activates);
-        if (savedObjective == null)
+        if (savedObjective == null || savedObjective is { Hidden: true, IsOpen: true })
         {
             if (savedQuest.Objectives.Count == 0)
             {
@@ -137,6 +137,10 @@ internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStag
     void IQuestObjectives.Complete(QuestObjective objective) => EndObjective(GetIndex(objective), failed: false);
 
     void IQuestObjectives.Fail(QuestObjective objective) => EndObjective(GetIndex(objective), failed: true);
+
+    void IQuestObjectives.Hide(QuestObjective objective) => ChangeObjective(GetIndex(objective), savedObjective => savedObjective with { Hidden = true });
+
+    void IQuestObjectives.Reopen(QuestObjective objective) => ChangeObjective(GetIndex(objective), savedObjective => savedObjective with { Completed = false, Failed = false });
 
     public void Complete(bool completeObjectives = false) => Finish(completeObjectives, failed: false);
 
@@ -282,19 +286,23 @@ internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStag
 
     private void EndObjective(ushort index, bool failed)
     {
+        SavedObjective savedObjective = ChangeObjective(index, objective => objective with { Completed = !failed, Failed = failed });
+        if (!savedObjective.Hidden && (savedObjective.Completed, savedObjective.Failed) != (!failed, failed))
+        {
+            record.ShowBanner(failed ? HUD_MESSAGE_TYPE.kObjectiveFailed : HUD_MESSAGE_TYPE.kObjectiveComplete, savedObjective.Text);
+        }
+    }
+
+    // Returns the objective's saved state before the change.
+    private SavedObjective ChangeObjective(ushort index, Func<SavedObjective, SavedObjective> change)
+    {
         SavedQuest savedQuest = store.Read();
-        if (savedQuest.Objectives.FirstOrDefault(objective => objective.Index == index) is not { } displayedObjective)
+        if (savedQuest.Objectives.FirstOrDefault(objective => objective.Index == index) is not { } savedObjective)
         {
-            throw new InvalidOperationException($"The quest \"{Name}\" has not displayed objective {index}.");
+            throw new InvalidOperationException($"The quest \"{Name}\" has never displayed objective {index}.");
         }
-        record.Write(savedQuest with
-        {
-            Objectives = [.. savedQuest.Objectives.Select(objective => objective.Index == index ? objective with { Completed = !failed, Failed = failed } : objective)]
-        });
-        if ((displayedObjective.Completed, displayedObjective.Failed) != (!failed, failed))
-        {
-            record.ShowBanner(failed ? HUD_MESSAGE_TYPE.kObjectiveFailed : HUD_MESSAGE_TYPE.kObjectiveComplete, displayedObjective.Text);
-        }
+        record.Write(savedQuest with { Objectives = [.. savedQuest.Objectives.Select(objective => objective.Index == index ? change(objective) : objective)] });
+        return savedObjective;
     }
 
     private void Finish(bool endOpenObjectives, bool failed)
@@ -302,7 +310,7 @@ internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStag
         SavedQuest savedQuest = store.Read();
         if (savedQuest.Objectives.Count == 0)
         {
-            throw new InvalidOperationException($"The quest \"{Name}\" has displayed no objective.");
+            throw new InvalidOperationException($"The quest \"{Name}\" has never displayed an objective.");
         }
         IReadOnlyList<SavedObjective> objectivesToEnd = endOpenObjectives ? [.. savedQuest.Objectives.Where(objective => objective.IsOpen)] : [];
         record.Write(savedQuest with
@@ -311,7 +319,7 @@ internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStag
             Failed = failed,
             Objectives = [.. savedQuest.Objectives.Select(objective => endOpenObjectives && objective.IsOpen ? objective with { Completed = !failed, Failed = failed } : objective)]
         });
-        foreach (SavedObjective objective in objectivesToEnd)
+        foreach (SavedObjective objective in objectivesToEnd.Where(objective => !objective.Hidden))
         {
             record.ShowBanner(failed ? HUD_MESSAGE_TYPE.kObjectiveFailed : HUD_MESSAGE_TYPE.kObjectiveComplete, objective.Text);
         }

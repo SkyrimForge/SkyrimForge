@@ -35,19 +35,19 @@ public interface IRuntimeQuest
     /// <summary>The highest-index stage set in the loaded game, as Papyrus's GetStage returns, or null if none is set.</summary>
     QuestStage? CurrentStage { get; }
 
-    /// <summary>Moves the quest to the journal's completed quests, replacing a failure, and clears its active-quest mark.</summary>
+    /// <summary>Moves the quest to the journal's completed quests, replacing a failure. It is no longer the journal's active quest.</summary>
     /// <remarks>A playing scene of the quest plays on.</remarks>
     /// <param name="completeObjectives">Whether every objective neither completed nor failed is marked completed as well.</param>
-    /// <exception cref="InvalidOperationException">The quest has displayed no objective.</exception>
+    /// <exception cref="InvalidOperationException">The quest has never displayed an objective.</exception>
     void Complete(bool completeObjectives = false);
 
     /// <summary>Marks the quest failed, replacing a completion. It finishes the quest as <see cref="Complete"/> does.</summary>
     /// <param name="failObjectives">Whether every objective neither completed nor failed is marked failed as well.</param>
-    /// <exception cref="InvalidOperationException">The quest has displayed no objective.</exception>
+    /// <exception cref="InvalidOperationException">The quest has never displayed an objective.</exception>
     void Fail(bool failObjectives = false);
 
     /// <summary>Whether the quest is the journal's active quest, whose markers the compass and the map show.</summary>
-    /// <remarks>A quest that has displayed no objective, or is completed or failed, is not active, and setting it active leaves it as it is.</remarks>
+    /// <remarks>A quest that has never displayed an objective, or is completed or failed, is not active, and setting it active leaves it as it is.</remarks>
     bool IsActive { get; set; }
 
     /// <summary>

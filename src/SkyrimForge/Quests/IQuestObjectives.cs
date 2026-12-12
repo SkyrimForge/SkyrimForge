@@ -13,6 +13,10 @@ internal interface IQuestObjectives
 
     void Fail(QuestObjective objective);
 
+    void Hide(QuestObjective objective);
+
+    void Reopen(QuestObjective objective);
+
     void SetText(QuestObjective objective, string text);
 
     void SetTargetReferences<TReference>(QuestObjective objective, params IEnumerable<FormId<TReference>> referenceIds) where TReference : struct, IObjectReference;

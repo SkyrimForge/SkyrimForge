@@ -1,6 +1,6 @@
 ﻿namespace SkyrimForge.Game;
 
-internal sealed record SavedObjective(ushort Index, string Text, bool Completed, bool Failed)
+internal sealed record SavedObjective(ushort Index, string Text, bool Completed, bool Failed, bool Hidden)
 {
     internal bool IsOpen => !Completed && !Failed;
 

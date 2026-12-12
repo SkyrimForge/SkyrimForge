@@ -85,17 +85,21 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
         SavedQuest savedQuest = store.Read();
         (SavedObjective SavedObjective, BGSQuestObjective Objective)[] objectivePairs = ApplyObjectives(quest, recordAliases, savedQuest);
         ApplyJournalObjectives(quest, objectivePairs);
-        ApplyFlags(quest, savedQuest, objectivePairs.Length > 0, restoreActive);
-        StartOrStop(quest, recordAliases, objectivePairs.Length > 0);
+        // Hidden objectives count, so hiding every objective neither stops the quest nor clears kActive.
+        bool runs = savedQuest.Objectives.Count > 0;
+        ApplyFlags(quest, savedQuest, runs, restoreActive);
+        StartOrStop(quest, recordAliases, runs);
         QuestDescriptions.Set(quest, savedQuest.Description);
     }
 
+    // A hidden objective gets no journal entry and no markers.
     private (SavedObjective SavedObjective, BGSQuestObjective Objective)[] ApplyObjectives(Quest quest, QuestRecordAliases aliases, SavedQuest savedQuest)
     {
+        SavedObjective[] shownObjectives = [.. savedQuest.Objectives.Where(objective => !objective.Hidden)];
         Dictionary<ushort, List<ObjectiveTarget>> targets =
-            savedQuest.Objectives.ToDictionary(objective => objective.Index, objective => GetTargets(objective, aliases, savedQuest));
+            shownObjectives.ToDictionary(objective => objective.Index, objective => GetTargets(objective, aliases, savedQuest));
         bool IsMarked(SavedObjective objective) => objective.IsOpen && targets[objective.Index].Count > 0;
-        HashSet<ushort> markedIndexes = [.. savedQuest.Objectives.Where(IsMarked).Select(objective => objective.Index)];
+        HashSet<ushort> markedIndexes = [.. shownObjectives.Where(IsMarked).Select(objective => objective.Index)];
         foreach (BGSQuestObjective objective in quest.Objectives.Get())
         {
             BGSQuestObjective objectiveCopy = objective;
@@ -105,7 +109,7 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
                 objectiveCopy.Targets.Replace([]);
             }
         }
-        var objectivePairs = savedQuest.Objectives
+        var objectivePairs = shownObjectives
             .Select(savedObjective => (SavedObjective: savedObjective, Objective: quest.SetObjective(savedObjective.Index, savedObjective.Text))).ToArray();
         foreach (var (savedObjective, objective) in objectivePairs)
         {
@@ -140,11 +144,11 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
         }
     }
 
-    private static void ApplyFlags(Quest quest, SavedQuest savedQuest, bool showsObjective, bool restoreActive)
+    private static void ApplyFlags(Quest quest, SavedQuest savedQuest, bool runs, bool restoreActive)
     {
         bool finished = savedQuest.Completed || savedQuest.Failed;
         QUEST_DATA data = quest.Data;
-        // kActive is the journal's active-quest mark, which the game's own completed quests do not have and the completed list gives no way to clear.
+        // kActive is cleared from a finished quest, since the game's own completed quests do not have it, and the journal's completed list offers no way to clear it.
         QuestFlag flags = data.Flags & ~(QuestFlag.kCompleted | QuestFlag.kFailed);
         if (finished)
         {
@@ -154,7 +158,7 @@ internal sealed class RuntimeQuestRecord(GameTarget gameTarget, ITimekeeper time
         {
             flags |= QuestFlag.kFailed;
         }
-        if (!showsObjective)
+        if (!runs)
         {
             flags &= ~QuestFlag.kActive;
         }

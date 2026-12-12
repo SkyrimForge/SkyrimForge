@@ -12,7 +12,8 @@ namespace SkyrimForge.Quests;
 /// The name Player means the player, whether or not the quest declares that alias.
 /// A token the game has no text for is replaced with the game setting sInvalidTagString, "[...]" in English.
 /// An alias converts to its token in an interpolated string: <c>$"Bring {friend} a sweetroll"</c>.
-/// Call <see cref="Display"/>, <see cref="Complete"/>, <see cref="Fail"/>, <see cref="SetText"/>, and <see cref="SetTargetReferences"/> on the game's thread with a game loaded.
+/// Call <see cref="Display"/>, <see cref="Complete"/>, <see cref="Fail"/>, <see cref="Hide"/>, <see cref="Reopen"/>, <see cref="SetText"/>,
+/// and <see cref="SetTargetReferences"/> on the game's thread with a game loaded.
 /// </remarks>
 public sealed class QuestObjective
 {
@@ -45,11 +46,11 @@ public sealed class QuestObjective
     /// </summary>
     public ushort? Index { get; init; }
 
-    /// <summary>The aliases the objective's markers point at while it is neither completed nor failed.</summary>
+    /// <summary>The aliases the objective's markers point at while it is displayed and neither completed nor failed.</summary>
     /// <exception cref="ArgumentNullException">The value is <c>null</c>.</exception>
     public IReadOnlyList<QuestReferenceAlias> Targets { get; init => field = [.. value ?? throw new ArgumentNullException(nameof(value))]; } = [];
 
-    /// <summary>The location aliases whose locations' world location markers the objective's markers point at while it is neither completed nor failed.</summary>
+    /// <summary>The location aliases whose locations' world location markers the objective's markers point at while it is displayed and neither completed nor failed.</summary>
     /// <remarks>A location with no world location marker shows no marker and is logged.</remarks>
     /// <exception cref="ArgumentNullException">The value is <c>null</c>.</exception>
     public IReadOnlyList<QuestLocationAlias> LocationTargets { get; init => field = [.. value ?? throw new ArgumentNullException(nameof(value))]; } = [];
@@ -63,18 +64,34 @@ public sealed class QuestObjective
     private IQuestObjectives Owner => OwnerOrNull ?? throw new InvalidOperationException(
         $"The objective {(Index is { } index ? $"with index {index}" : "created with no index")} belongs to no quest. A quest declares the objectives its stages display, complete, or fail.");
 
-    /// <summary>Displays the objective in the journal, and starts the quest if the quest has displayed no objective.</summary>
-    /// <remarks>Displaying an objective again leaves it completed or failed if it was.</remarks>
+    /// <summary>Displays the objective in the journal, and starts the quest if the quest has never displayed an objective.</summary>
+    /// <remarks>
+    /// Displaying an objective again shows it if it is hidden, and leaves it completed or failed if it was.
+    /// The objective-started banner is shown on the first display, and on a display of a hidden objective that is neither completed nor failed.
+    /// </remarks>
     /// <exception cref="InvalidOperationException">No quest declares the objective, or it has no text declared or set.</exception>
     public void Display() => Owner.Display(this);
 
     /// <summary>Marks the objective completed, replacing a failure.</summary>
-    /// <exception cref="InvalidOperationException">No quest declares the objective, or the quest has not displayed it.</exception>
+    /// <exception cref="InvalidOperationException">No quest declares the objective, or the quest has never displayed it.</exception>
     public void Complete() => Owner.Complete(this);
 
     /// <summary>Marks the objective failed, replacing a completion.</summary>
-    /// <exception cref="InvalidOperationException">No quest declares the objective, or the quest has not displayed it.</exception>
+    /// <exception cref="InvalidOperationException">No quest declares the objective, or the quest has never displayed it.</exception>
     public void Fail() => Owner.Fail(this);
+
+    /// <summary>Removes the objective from the journal, and its markers from the compass and the map, until it is displayed again.</summary>
+    /// <remarks>
+    /// The quest stays started, and the objective stays completed or failed if it was.
+    /// Completing, failing, reopening, or setting the text of a hidden objective leaves it hidden and shows no banner. Hiding a hidden objective does nothing.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">No quest declares the objective, or the quest has never displayed it.</exception>
+    public void Hide() => Owner.Hide(this);
+
+    /// <summary>Clears the objective's completion or failure.</summary>
+    /// <remarks>It shows no banner, and leaves a hidden objective hidden.</remarks>
+    /// <exception cref="InvalidOperationException">No quest declares the objective, or the quest has never displayed it.</exception>
+    public void Reopen() => Owner.Reopen(this);
 
     /// <summary>Sets the text the objective displays, replacing its declared text.</summary>
     /// <remarks>The text is saved with the quest's progress, and a stage that displays the objective later displays that text.</remarks>

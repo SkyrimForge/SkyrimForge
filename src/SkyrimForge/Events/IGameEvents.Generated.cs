@@ -31,7 +31,10 @@ public partial interface IGameEvents
     IGameEvent<ActorLocationChangeEventArgs> OnActorLocationChange { get; }
 
     /// <summary>Raised on the game's TESBookReadEvent.</summary>
-    /// <remarks>Corresponds to Papyrus's OnRead.</remarks>
+    /// <remarks>
+    /// Corresponds to Papyrus's OnRead. The game raises it once each time the Book Menu opens a book activated in the world. For a book read from the inventory or a container,
+    /// the game raises it only if the extra data list that describes the book stores a unique ID or the handle of an existing reference.
+    /// </remarks>
     IGameEvent<BookReadEventArgs> OnBookRead { get; }
 
     /// <summary>Raised on the game's BooksRead::Event.</summary>

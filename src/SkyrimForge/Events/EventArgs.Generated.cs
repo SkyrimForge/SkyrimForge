@@ -26,6 +26,18 @@ public readonly record struct ActorKillEventArgs(Actor? Killer, Actor? Victim);
 public readonly record struct ActorLocationChangeEventArgs(Actor? Actor, Location? OldLocation, Location? NewLocation);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnBookRead"/>, the game's TESBookReadEvent.</summary>
+/// <param name="Reference">
+/// The book's reference, for a book activated in the world. For a book read from the inventory or a container,
+/// the reference that the <c>ExtraReferenceHandle</c> of the book's extra data list names, or null.
+/// </param>
+/// <param name="BaseFormID">
+/// Null for a book activated in the world. For a book read from the inventory or a container,
+/// the container form ID that the <c>ExtraUniqueID</c> of the book's extra data list stores, as <see cref="SellEventArgs.BaseID"/> describes it, or null.
+/// It is never the book's form ID.
+/// </param>
+/// <param name="UniqueID">
+/// 0 for a book activated in the world. For a book read from the inventory or a container, the unique ID that the <c>ExtraUniqueID</c> of the book's extra data list stores, or 0.
+/// </param>
 public readonly record struct BookReadEventArgs(ObjectReference? Reference, FormId<Form>? BaseFormID, ushort UniqueID);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnBooksRead"/>, the game's BooksRead::Event.</summary>
@@ -214,14 +226,22 @@ public readonly record struct ScenePhaseEventArgs;
 
 /// <summary>Arguments for <see cref="IGameEvents.OnSell"/>, the game's TESSellEvent.</summary>
 /// <remarks>
-/// <see cref="UniqueID"/> is the sold item's unique ID, which is not a form ID. When the game gives an item in a container a unique ID,
-/// it picks the lowest number from 1 to 65,535 that no other item in the container's inventory has as its unique ID, so the number is unique only within that container.
-/// <see cref="BaseID"/> is the form ID of that container. The game stores both in an <c>ExtraUniqueID</c>, in the extra data list that describes the item.
+/// When the game gives an item in a container a unique ID, it picks the lowest number from 1 to 65,535 that no other item in the container's inventory has as its unique ID.
+/// The game stores the unique ID and the container's form ID in an <c>ExtraUniqueID</c>, in the extra data list that describes the item.
 /// That list is one of the extra data lists of the container's inventory entry for the item's base object. The arguments do not identify the item's base object.
 /// When the sold item moves to another container, the game raises <see cref="IGameEvents.OnUniqueIDChange"/> after this event,
-/// with these two values as its OldBaseID and OldUniqueID and the item's base object as its ObjectID, and then <see cref="IGameEvents.OnContainerChanged"/>,
-/// with the item's new unique ID.
+/// with <see cref="BaseID"/> and <see cref="UniqueID"/> as its OldBaseID and OldUniqueID and the item's base object as its ObjectID,
+/// and then <see cref="IGameEvents.OnContainerChanged"/>, with the item's new unique ID.
 /// </remarks>
+/// <param name="Seller">
+/// The player, for an item that <c>RemoveItem</c> removes with <c>ITEM_REMOVE_REASON.kSelling</c>, whatever its container. For an item sold through AI package code,
+/// the actor that sells it.
+/// </param>
+/// <param name="BaseID">
+/// The form ID of the container in whose inventory the game gave the item <see cref="UniqueID"/>, which is unique only within that container.
+/// It is not the form ID of the item's base object.
+/// </param>
+/// <param name="UniqueID">The sold item's unique ID, which is not a form ID.</param>
 public readonly record struct SellEventArgs(Actor? Seller, FormId<Form>? BaseID, ushort UniqueID);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnShoutAttack"/>, the game's ShoutAttack::Event.</summary>

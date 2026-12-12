@@ -12,7 +12,11 @@ internal class PapyrusAnnotations
 
     internal virtual string RenderNote(string scriptName, PapyrusFunction function, string indent) => "";
 
-    internal virtual bool ReturnsNoneEntries(string scriptName, PapyrusFunction function) => false;
+    /// <summary>
+    /// Whether an array of objects the native function returns can have None entries, so its entries are declared nullable.
+    /// True here, since SkyrimForge cannot check what a native returns. The generator of the game's own scripts returns true only for its list of such functions.
+    /// </summary>
+    internal virtual bool ReturnsNoneEntries(string scriptName, PapyrusFunction function) => true;
 
     /// <summary>Whether a parameter the script does not default to None is declared nullable, so that null passes None.</summary>
     internal virtual bool AcceptsNone(string scriptName, PapyrusFunction function, PapyrusParameter parameter) => false;

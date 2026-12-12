@@ -29,6 +29,7 @@ vcpkg_from_github(
                 BSValueNode-ParseNameForValue-entry.patch
                 TES-ForEachCellInRange-every-cell.patch
                 BSValueNode-runtime-data-members.patch
+                bhkCharacterController-damageImpacts-type.patch
 )
 
 # The entries IDDB-VR-supplement.patch includes, in their own file so an entry is added without regenerating the patch.

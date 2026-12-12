@@ -178,7 +178,7 @@ struct SF_Entry_TESBoundObject_int { RE::TESBoundObject* key; int value; };
 struct SF_Entry_TESBoundObject_int_InventoryEntryData { RE::TESBoundObject* key; int value; RE::InventoryEntryData* second; };
 struct SF_Entry_TESBoundObject_int_ObjectReference { RE::TESBoundObject* key; int value; RE::TESObjectREFR* second; };
 struct SF_Entry_TESFile_BGSConstructFormsInFileMap { RE::TESFile* key; RE::BGSConstructFormsInFileMap* value; };
-struct SF_Entry_bhkRigidBody_DamageImpactData { RE::bhkRigidBody* key; RE::DamageImpactData* value; };
+struct SF_Entry_bhkRigidBody_DamageImpactData { RE::bhkRigidBody* key; const RE::DamageImpactData* value; };
 struct SF_Entry_int_BSNavmeshInfo { std::int32_t key; const RE::BSNavmeshInfo* value; };
 struct SF_Entry_int_NiAVObject { std::int32_t key; RE::NiAVObject* value; };
 struct SF_Entry_int_int { std::int32_t key; int value; };
@@ -25628,7 +25628,7 @@ SF_EXPORT void SF_bhkCharacterController_CollisionFilterGroup_Set(RE::bhkCharact
 SF_EXPORT unsigned int SF_bhkCharacterController_ContactPointsCount_Get(RE::bhkCharacterController* self) { return self->contactPointsCount; }
 SF_EXPORT void SF_bhkCharacterController_ContactPointsCount_Set(RE::bhkCharacterController* self, unsigned int value) { self->contactPointsCount = value; }
 SF_EXPORT RE::hkpCharacterContext* SF_bhkCharacterController_Context_Get(RE::bhkCharacterController* self) { return &self->context; }
-SF_EXPORT std::int32_t SF_bhkCharacterController_DamageImpacts(RE::bhkCharacterController* self, SF_Entry_bhkRigidBody_DamageImpactData* buffer, std::int32_t capacity) { return SF_CopyEntries(self->damageImpacts, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.get(), entry.second }; }); }
+SF_EXPORT std::int32_t SF_bhkCharacterController_DamageImpacts(RE::bhkCharacterController* self, SF_Entry_bhkRigidBody_DamageImpactData* buffer, std::int32_t capacity) { return SF_CopyEntries(self->damageImpacts, buffer, capacity, [](auto& slot, const auto& entry) { slot = { entry.first.get(), &entry.second }; }); }
 SF_EXPORT RE::hkVector4* SF_bhkCharacterController_DeltaPos_Get(RE::bhkCharacterController* self) { return &self->deltaPos; }
 SF_EXPORT float SF_bhkCharacterController_DestRadius_Get(RE::bhkCharacterController* self) { return self->destRadius; }
 SF_EXPORT void SF_bhkCharacterController_DestRadius_Set(RE::bhkCharacterController* self, float value) { self->destRadius = value; }

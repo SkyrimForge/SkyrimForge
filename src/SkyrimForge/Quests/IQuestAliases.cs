@@ -13,6 +13,10 @@ internal interface IQuestAliases
 
     void Fill<TReference>(QuestReferenceAlias alias, FormId<TReference> referenceId) where TReference : struct, IObjectReference;
 
+    Task<FormId<ObjectReference>?> FillUniqueActorAsync(QuestReferenceAlias alias, FormId<ActorBase> actorBaseId);
+
+    Task<FormId<ObjectReference>?> FillFromLocationAsync(QuestReferenceAlias alias, FormId<Location> locationId, FormId<LocationRefType> locationRefTypeId);
+
     Actor CreateActor(QuestReferenceAlias alias, FormId<ActorBase> actorBaseId, NiPoint3 position, bool persistent);
 
     Task<Actor> CreateActorAsync(QuestReferenceAlias alias, FormId<ActorBase> actorBaseId, NiPoint3 position, FormId<Outfit>? outfitId, IReadOnlyList<FormId<Weapon>>? weaponIds, bool persistent,

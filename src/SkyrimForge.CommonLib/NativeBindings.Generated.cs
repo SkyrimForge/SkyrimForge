@@ -4353,6 +4353,23 @@ internal static partial class NativeBindings
     internal static partial nint SF_BGSDualCastData_Data_Get(nint self);
 
     [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BGSDynamicPersistenceManager_DemoteReference(nint self, nint refr, nint owner, [MarshalAs(UnmanagedType.U1)] bool allowActors);
+
+    [LibraryImport(library)]
+    internal static partial int SF_BGSDynamicPersistenceManager_PauseCount_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSDynamicPersistenceManager_PauseCount_Set(nint self, int value);
+
+    [LibraryImport(library)]
+    [return: MarshalAs(UnmanagedType.U1)]
+    internal static partial bool SF_BGSDynamicPersistenceManager_PromoteReference(nint self, nint refr, nint owner);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSDynamicPersistenceManager_TaskArrayLock_Get(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BGSEncounterZone_Data_Get(nint self);
 
     [LibraryImport(library)]
@@ -5234,6 +5251,48 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_BGSLocAlias_Conditions_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BGSLocAlias_ExternalAlias_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSLocAlias_ExternalAlias_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSLocAlias_ExternalQuest_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSLocAlias_ExternalQuest_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BGSLocAlias_ForcedEventData_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSLocAlias_ForcedEventData_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial uint SF_BGSLocAlias_ForcedFromAlias_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSLocAlias_ForcedFromAlias_Set(nint self, uint value);
+
+    [LibraryImport(library)]
+    internal static partial QuestEvent SF_BGSLocAlias_ForcedFromEvent_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSLocAlias_ForcedFromEvent_Set(nint self, QuestEvent value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSLocAlias_ForcedLocation_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSLocAlias_ForcedLocation_Set(nint self, nint value);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BGSLocAlias_Keyword_Get(nint self);
+
+    [LibraryImport(library)]
+    internal static partial void SF_BGSLocAlias_Keyword_Set(nint self, nint value);
 
     [LibraryImport(library)]
     internal static partial uint SF_BGSLocalizedStringDL_Id_Get(nint self);

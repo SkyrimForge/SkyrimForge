@@ -44,9 +44,44 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     public IReadOnlyDictionary<ActorValue, float> ActorValues { get; init => field = new Dictionary<ActorValue, float>(value ?? throw new ArgumentNullException(nameof(value))); } = new Dictionary<ActorValue, float>();
 
     /// <summary>Fills the alias with the reference <paramref name="referenceId"/> identifies.</summary>
-    /// <remarks>A reference the game does not have shows no marker, and is logged while an open objective targets the alias.</remarks>
+    /// <remarks>
+    /// A reference the game does not have shows no marker, and is logged while an open objective targets the alias.
+    /// While the reference's cell is not loaded, the game returns no form for <see cref="ReferenceId"/> unless the reference is persistent.
+    /// <see cref="FillUniqueActorAsync"/> and <see cref="FillFromLocationAsync"/> fill the alias with a reference that is persistent while it fills the alias.
+    /// </remarks>
     /// <exception cref="InvalidOperationException">The alias belongs to no quest.</exception>
     public void Fill<TReference>(FormId<TReference> referenceId) where TReference : struct, IObjectReference => QuestAliases.Fill(this, referenceId);
+
+    /// <summary>
+    /// Fills the alias with the reference of the unique actor whose base is <paramref name="actorBaseId"/>, as the game fills a quest record's alias by unique actor.
+    /// </summary>
+    /// <returns>
+    /// A task that returns the form ID of the reference once the alias is filled, or null if the game finds no reference, which leaves the alias empty.
+    /// Until then the alias retains its previous reference. Filling or emptying the alias again, a new game, or a load cancels the task.
+    /// </returns>
+    /// <remarks>
+    /// The game finds the reference even while its cell is not loaded, and loads it. The reference is persistent while it fills the alias,
+    /// so the game returns a form for <see cref="ReferenceId"/> regardless of the player's location.
+    /// After a load, the game fills the alias again by the same fill. Until then the alias retains the saved reference, and if the game finds none, the alias is emptied.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">
+    /// The alias belongs to no quest. The exception is stored in the returned task instead if no form has <paramref name="actorBaseId"/>,
+    /// the form is not an actor base, or the game does not start filling the alias.
+    /// </exception>
+    public Task<FormId<ObjectReference>?> FillUniqueActorAsync(FormId<ActorBase> actorBaseId) => QuestAliases.FillUniqueActorAsync(this, actorBaseId);
+
+    /// <summary>
+    /// Fills the alias with a reference of the location <paramref name="locationId"/> that has the location ref type <paramref name="locationRefTypeId"/>,
+    /// as the game fills a quest record's alias from a location alias by a location ref type.
+    /// </summary>
+    /// <returns><inheritdoc cref="FillUniqueActorAsync" path="/returns/node()"/></returns>
+    /// <remarks><inheritdoc cref="FillUniqueActorAsync" path="/remarks/node()"/></remarks>
+    /// <exception cref="InvalidOperationException">
+    /// The alias belongs to no quest. The exception is stored in the returned task instead if no form has <paramref name="locationId"/> or <paramref name="locationRefTypeId"/>,
+    /// either form is of another type, or the game does not start filling the alias.
+    /// </exception>
+    public Task<FormId<ObjectReference>?> FillFromLocationAsync(FormId<Location> locationId, FormId<LocationRefType> locationRefTypeId) =>
+        QuestAliases.FillFromLocationAsync(this, locationId, locationRefTypeId);
 
     /// <summary>Creates an actor of the base <paramref name="actorBaseId"/> at <paramref name="position"/> and fills the alias with it.</summary>
     /// <param name="actorBaseId">The actor base, which may be built on a template.</param>

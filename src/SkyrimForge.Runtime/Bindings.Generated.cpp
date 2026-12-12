@@ -1672,6 +1672,11 @@ SF_EXPORT RE::BGSImpactDataSet* SF_BGSDualCastDataDEF_PImpactDataSet_Get(RE::BGS
 SF_EXPORT void SF_BGSDualCastDataDEF_PImpactDataSet_Set(RE::BGSDualCastDataDEF* self, RE::BGSImpactDataSet* value) { self->pImpactDataSet = value; }
 SF_EXPORT RE::BGSProjectile* SF_BGSDualCastDataDEF_PProjectile_Get(RE::BGSDualCastDataDEF* self) { return self->pProjectile; }
 SF_EXPORT void SF_BGSDualCastDataDEF_PProjectile_Set(RE::BGSDualCastDataDEF* self, RE::BGSProjectile* value) { self->pProjectile = value; }
+SF_EXPORT bool SF_BGSDynamicPersistenceManager_DemoteReference(RE::BGSDynamicPersistenceManager* self, RE::TESObjectREFR* a0, RE::TESForm* a1, bool a2) { return self->DemoteReference(a0, a1, a2); }
+SF_EXPORT volatile int SF_BGSDynamicPersistenceManager_PauseCount_Get(RE::BGSDynamicPersistenceManager* self) { return self->pauseCount; }
+SF_EXPORT void SF_BGSDynamicPersistenceManager_PauseCount_Set(RE::BGSDynamicPersistenceManager* self, volatile int value) { self->pauseCount = value; }
+SF_EXPORT bool SF_BGSDynamicPersistenceManager_PromoteReference(RE::BGSDynamicPersistenceManager* self, RE::TESObjectREFR* a0, RE::TESForm* a1) { return self->PromoteReference(a0, a1); }
+SF_EXPORT RE::BSSpinLock* SF_BGSDynamicPersistenceManager_TaskArrayLock_Get(RE::BGSDynamicPersistenceManager* self) { return &self->taskArrayLock; }
 SF_EXPORT RE::ENCOUNTER_ZONE_DATA* SF_BGSEncounterZone_Data_Get(RE::BGSEncounterZone* self) { return &self->data; }
 SF_EXPORT RE::ENCOUNTER_ZONE_GAME_DATA* SF_BGSEncounterZone_GameData_Get(RE::BGSEncounterZone* self) { return &self->gameData; }
 SF_EXPORT void SF_BGSEntryPointFunctionData_ApplyOnAdd(RE::BGSEntryPointFunctionData* self, RE::TESForm* a0, RE::BGSPerkEntry* a1) { self->ApplyOnAdd(a0, a1); }
@@ -1996,6 +2001,20 @@ SF_EXPORT void SF_BGSLoadGameSubBuffer_Delete(RE::BGSLoadGameSubBuffer* self) { 
 SF_EXPORT RE::BGSLoadGameSubBuffer* SF_BGSLoadGameSubBuffer_New() { return SF_NewOnGameHeap<RE::BGSLoadGameSubBuffer>(); }
 SF_EXPORT RE::TESCondition* SF_BGSLocAlias_Conditions_Get(RE::BGSLocAlias* self) { return self->conditions; }
 SF_EXPORT void SF_BGSLocAlias_Conditions_Set(RE::BGSLocAlias* self, RE::TESCondition* value) { self->conditions = value; }
+SF_EXPORT unsigned int SF_BGSLocAlias_ExternalAlias_Get(RE::BGSLocAlias* self) { return self->externalAlias; }
+SF_EXPORT void SF_BGSLocAlias_ExternalAlias_Set(RE::BGSLocAlias* self, unsigned int value) { self->externalAlias = value; }
+SF_EXPORT RE::TESQuest* SF_BGSLocAlias_ExternalQuest_Get(RE::BGSLocAlias* self) { return self->externalQuest; }
+SF_EXPORT void SF_BGSLocAlias_ExternalQuest_Set(RE::BGSLocAlias* self, RE::TESQuest* value) { self->externalQuest = value; }
+SF_EXPORT unsigned int SF_BGSLocAlias_ForcedEventData_Get(RE::BGSLocAlias* self) { return self->forcedEventData; }
+SF_EXPORT void SF_BGSLocAlias_ForcedEventData_Set(RE::BGSLocAlias* self, unsigned int value) { self->forcedEventData = value; }
+SF_EXPORT unsigned int SF_BGSLocAlias_ForcedFromAlias_Get(RE::BGSLocAlias* self) { return self->forcedFromAlias; }
+SF_EXPORT void SF_BGSLocAlias_ForcedFromAlias_Set(RE::BGSLocAlias* self, unsigned int value) { self->forcedFromAlias = value; }
+SF_EXPORT RE::QuestEvent SF_BGSLocAlias_ForcedFromEvent_Get(RE::BGSLocAlias* self) { return self->forcedFromEvent; }
+SF_EXPORT void SF_BGSLocAlias_ForcedFromEvent_Set(RE::BGSLocAlias* self, RE::QuestEvent value) { self->forcedFromEvent = value; }
+SF_EXPORT RE::BGSLocation* SF_BGSLocAlias_ForcedLocation_Get(RE::BGSLocAlias* self) { return self->forcedLocation; }
+SF_EXPORT void SF_BGSLocAlias_ForcedLocation_Set(RE::BGSLocAlias* self, RE::BGSLocation* value) { self->forcedLocation = value; }
+SF_EXPORT RE::BGSKeyword* SF_BGSLocAlias_Keyword_Get(RE::BGSLocAlias* self) { return self->keyword; }
+SF_EXPORT void SF_BGSLocAlias_Keyword_Set(RE::BGSLocAlias* self, RE::BGSKeyword* value) { self->keyword = value; }
 SF_EXPORT unsigned int SF_BGSLocalizedStringDL_Id_Get(RE::BGSLocalizedStringDL* self) { return self->id; }
 SF_EXPORT void SF_BGSLocalizedStringDL_Id_Set(RE::BGSLocalizedStringDL* self, unsigned int value) { self->id = value; }
 SF_EXPORT bool SF_BGSLocation_Cleared_Get(RE::BGSLocation* self) { return self->cleared; }

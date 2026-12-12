@@ -203,6 +203,17 @@ public sealed partial class GameTarget
     private BSDirectInputManager? DirectInputManagerOrNull => BSDirectInputManager.OrNull(singletonSource.GetDirectInputManagerAddress());
 
     /// <summary>
+    /// The game's only BGSDynamicPersistenceManager.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The game has not built the BGSDynamicPersistenceManager yet.</exception>
+    public BGSDynamicPersistenceManager DynamicPersistenceManager => DynamicPersistenceManagerOrNull ?? throw new InvalidOperationException("The game has not built the BGSDynamicPersistenceManager yet.");
+
+    /// <summary>
+    /// The game's only BGSDynamicPersistenceManager or <c>null</c> before the game has built it.
+    /// </summary>
+    private BGSDynamicPersistenceManager? DynamicPersistenceManagerOrNull => BGSDynamicPersistenceManager.OrNull(singletonSource.GetDynamicPersistenceManagerAddress());
+
+    /// <summary>
     /// The game's only FOCollisionListener.
     /// </summary>
     /// <exception cref="InvalidOperationException">The game has not built the FOCollisionListener yet.</exception>

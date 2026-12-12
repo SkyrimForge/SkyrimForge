@@ -25,6 +25,7 @@ SF_EXPORT void* SF_TESDataHandler_GetSingleton() { return RE::TESDataHandler::Ge
 SF_EXPORT void* SF_BGSDecalManager_GetSingleton() { return RE::BGSDecalManager::GetSingleton(); }
 SF_EXPORT void* SF_BGSDefaultObjectManager_GetSingleton() { return RE::BGSDefaultObjectManager::GetSingleton(); }
 SF_EXPORT void* SF_BSDirectInputManager_GetSingleton() { return RE::BSDirectInputManager::GetSingleton(); }
+SF_EXPORT void* SF_BGSDynamicPersistenceManager_GetSingleton() { return RE::BGSDynamicPersistenceManager::GetSingleton(); }
 SF_EXPORT void* SF_FOCollisionListener_GetSingleton() { return RE::FOCollisionListener::GetSingleton(); }
 SF_EXPORT void* SF_BSFaceGenManager_GetSingleton() { return RE::BSFaceGenManager::GetSingleton(); }
 SF_EXPORT void* SF_FixedStrings_GetSingleton() { return RE::FixedStrings::GetSingleton(); }

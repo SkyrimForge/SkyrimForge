@@ -38,6 +38,8 @@ internal sealed class EmptySingletonSource : ISingletonSource
     /// <inheritdoc/>
     public nint GetDirectInputManagerAddress() => 0;
     /// <inheritdoc/>
+    public nint GetDynamicPersistenceManagerAddress() => 0;
+    /// <inheritdoc/>
     public nint GetFOCollisionListenerAddress() => 0;
     /// <inheritdoc/>
     public nint GetFaceGenManagerAddress() => 0;

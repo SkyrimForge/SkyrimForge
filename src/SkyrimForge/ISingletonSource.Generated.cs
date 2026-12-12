@@ -51,6 +51,9 @@ internal interface ISingletonSource
     /// <summary>Gets the address of the only RE::BSDirectInputManager the game maintains. It is 0 before the game has built it.</summary>
     nint GetDirectInputManagerAddress();
 
+    /// <summary>Gets the address of the only RE::BGSDynamicPersistenceManager the game maintains. It is 0 before the game has built it.</summary>
+    nint GetDynamicPersistenceManagerAddress();
+
     /// <summary>Gets the address of the only RE::FOCollisionListener the game maintains. It is 0 before the game has built it.</summary>
     nint GetFOCollisionListenerAddress();
 

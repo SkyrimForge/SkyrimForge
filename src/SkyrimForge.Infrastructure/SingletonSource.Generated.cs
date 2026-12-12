@@ -38,6 +38,8 @@ internal sealed class SingletonSource : ISingletonSource
     /// <inheritdoc/>
     public nint GetDirectInputManagerAddress() => NativeGlobals.SF_BSDirectInputManager_GetSingleton();
     /// <inheritdoc/>
+    public nint GetDynamicPersistenceManagerAddress() => NativeGlobals.SF_BGSDynamicPersistenceManager_GetSingleton();
+    /// <inheritdoc/>
     public nint GetFOCollisionListenerAddress() => NativeGlobals.SF_FOCollisionListener_GetSingleton();
     /// <inheritdoc/>
     public nint GetFaceGenManagerAddress() => NativeGlobals.SF_BSFaceGenManager_GetSingleton();

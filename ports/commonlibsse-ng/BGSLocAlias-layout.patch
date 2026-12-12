@@ -1,0 +1,43 @@
+diff --git a/include/RE/B/BGSLocAlias.h b/include/RE/B/BGSLocAlias.h
+index 8a65751..464e758 100644
+--- a/include/RE/B/BGSLocAlias.h
++++ b/include/RE/B/BGSLocAlias.h
+@@ -1,10 +1,14 @@
+ #pragma once
+ 
+ #include "RE/B/BGSBaseAlias.h"
++#include "RE/Q/QuestEvents.h"
+ 
+ namespace RE
+ {
++	class BGSKeyword;
++	class BGSLocation;
+ 	class TESCondition;
++	class TESQuest;
+ 
+ 	class BGSLocAlias : public BGSBaseAlias
+ 	{
+@@ -16,13 +20,16 @@ namespace RE
+ 		~BGSLocAlias() override;  // 00
+ 
+ 		// members
+-		std::uint64_t unk28;       // 28
+-		std::uint64_t unk30;       // 30
+-		std::uint64_t unk38;       // 38
+-		std::uint64_t unk40;       // 40
+-		std::uint64_t unk48;       // 48
+-		std::uint64_t unk50;       // 50
+-		TESCondition* conditions;  // 58
++		BGSLocation*  forcedLocation;   // 28 - ALFL
++		std::uint32_t forcedFromAlias;  // 30 - ALFA
++		std::uint32_t pad34;            // 34
++		BGSKeyword*   keyword;          // 38 - KNAM
++		QuestEvent    forcedFromEvent;  // 40 - ALFE
++		std::uint32_t forcedEventData;  // 44 - ALFD
++		TESQuest*     externalQuest;    // 48 - ALEQ
++		std::uint32_t externalAlias;    // 50 - ALEA
++		std::uint32_t pad54;            // 54
++		TESCondition* conditions;       // 58
+ 	};
+ 	static_assert(sizeof(BGSLocAlias) == 0x60);
+ }

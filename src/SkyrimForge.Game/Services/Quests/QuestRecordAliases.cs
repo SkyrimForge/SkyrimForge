@@ -100,20 +100,28 @@ internal sealed class QuestRecordAliases
 
     private uint Create(string name, Alias.FLAGS flags)
     {
-        // The size CommonLib asserts for BGSRefAlias.
-        const int refAliasSize = 0x48;
         uint id = (uint)aliasObjects.Count;
-        nint address = GameHeap.AllocateObject(gameTarget, refAliasSize, "BGSRefAlias");
-        Alias alias = Alias.FromAddress(address);
-        alias.AliasName = name;
-        alias.OwningQuest = record;
-        alias.AliasID = id;
+        Alias alias = CreateReferenceAliasObject(gameTarget, record, id, name);
         alias.FillType = Alias.FILL_TYPE.kForced;
         // Without kOptional a quest whose alias is empty does not start, and without kAllowReserved an alias does not fill with an actor another quest's alias reserves.
         alias.Flags = Alias.FLAGS.kOptional | Alias.FLAGS.kAllowReserved | flags;
         record.Aliases.Add(alias);
-        aliasObjects.Add(ReferenceAlias.FromAddress(address));
+        aliasObjects.Add(ReferenceAlias.FromAddress(alias.Address));
         return id;
+    }
+
+    // The sizes are those CommonLib asserts for BGSRefAlias and BGSLocAlias.
+    internal static Alias CreateReferenceAliasObject(GameTarget gameTarget, Quest owner, uint id, string name) => CreateAliasObject(gameTarget, owner, id, name, "BGSRefAlias", 0x48);
+
+    internal static Alias CreateLocationAliasObject(GameTarget gameTarget, Quest owner, uint id, string name) => CreateAliasObject(gameTarget, owner, id, name, "BGSLocAlias", 0x60);
+
+    private static Alias CreateAliasObject(GameTarget gameTarget, Quest owner, uint id, string name, string type, int size)
+    {
+        Alias alias = Alias.FromAddress(GameHeap.AllocateObject(gameTarget, size, type));
+        alias.AliasName = name;
+        alias.OwningQuest = owner;
+        alias.AliasID = id;
+        return alias;
     }
 }
 

@@ -10,5 +10,12 @@ public static class LocationAliasBindings
     extension(LocationAlias self)
     {
         public TESCondition? Conditions { get => TESCondition.OrNull(NativeBindings.SF_BGSLocAlias_Conditions_Get(self.Address)); set => NativeBindings.SF_BGSLocAlias_Conditions_Set(self.Address, value?.Address ?? 0); }
+        public uint ExternalAlias { get => NativeBindings.SF_BGSLocAlias_ExternalAlias_Get(self.Address); set => NativeBindings.SF_BGSLocAlias_ExternalAlias_Set(self.Address, value); }
+        public Quest? ExternalQuest { get => Quest.OrNull(NativeBindings.SF_BGSLocAlias_ExternalQuest_Get(self.Address)); set => NativeBindings.SF_BGSLocAlias_ExternalQuest_Set(self.Address, value?.Address ?? 0); }
+        public uint ForcedEventData { get => NativeBindings.SF_BGSLocAlias_ForcedEventData_Get(self.Address); set => NativeBindings.SF_BGSLocAlias_ForcedEventData_Set(self.Address, value); }
+        public uint ForcedFromAlias { get => NativeBindings.SF_BGSLocAlias_ForcedFromAlias_Get(self.Address); set => NativeBindings.SF_BGSLocAlias_ForcedFromAlias_Set(self.Address, value); }
+        public QuestEvent ForcedFromEvent { get => NativeBindings.SF_BGSLocAlias_ForcedFromEvent_Get(self.Address); set => NativeBindings.SF_BGSLocAlias_ForcedFromEvent_Set(self.Address, value); }
+        public Location? ForcedLocation { get => Location.OrNull(NativeBindings.SF_BGSLocAlias_ForcedLocation_Get(self.Address)); set => NativeBindings.SF_BGSLocAlias_ForcedLocation_Set(self.Address, value?.Address ?? 0); }
+        public Keyword? Keyword { get => Keyword.OrNull(NativeBindings.SF_BGSLocAlias_Keyword_Get(self.Address)); set => NativeBindings.SF_BGSLocAlias_Keyword_Set(self.Address, value?.Address ?? 0); }
     }
 }

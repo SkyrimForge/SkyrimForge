@@ -3834,6 +3834,29 @@ public readonly partial record struct BGSDualCastDataDEF : IAddressable
 
 }
 
+/// <summary>A view over RE::BGSDynamicPersistenceManager. It stores only the address, so it is valid until the game frees the object. Its members are extensions.</summary>
+public readonly partial record struct BGSDynamicPersistenceManager : IAddressable
+{
+    private readonly nint address;
+
+    internal nint Address => Addresses.Check(address);
+
+    nint IAddressable.Address => Address;
+
+    /// <summary>Whether the view has an address. A view from <c>default</c> or passed by the game to a replaced function can have none.</summary>
+    public bool Exists => Addresses.CouldBeAddress(address);
+
+    private BGSDynamicPersistenceManager(nint address) => this.address = address;
+
+    /// <summary>Reports a compile-time error, since a view created with <c>new</c> has no address.</summary>
+    [Obsolete("Creates a view with no address. Use GameTarget.DynamicPersistenceManager, which returns the instance the game creates.", error: true)]
+    public BGSDynamicPersistenceManager() => address = 0;
+
+    internal static BGSDynamicPersistenceManager FromAddress(nint address) => new BGSDynamicPersistenceManager(address);
+
+    internal static BGSDynamicPersistenceManager? OrNull(nint address) => address != 0 ? new BGSDynamicPersistenceManager(address) : null;
+}
+
 public static class BGSEntryPoint
 {
     public static class ENTRY_POINTS

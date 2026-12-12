@@ -49,6 +49,9 @@ internal static partial class NativeGlobals
     internal static partial nint SF_BSDirectInputManager_GetSingleton();
 
     [LibraryImport(library)]
+    internal static partial nint SF_BGSDynamicPersistenceManager_GetSingleton();
+
+    [LibraryImport(library)]
     internal static partial nint SF_FOCollisionListener_GetSingleton();
 
     [LibraryImport(library)]

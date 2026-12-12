@@ -17,6 +17,8 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
 
     internal AliasPackages Packages { get; } = packages;
 
+    internal AliasFillQuests FillQuests { get; } = new(gameTarget, timekeeper, alias => record.CreateForm($"{quest.Name}: {alias.Name}"));
+
     public IQuestReferenceAliasEvents GetEvents(QuestReferenceAlias alias) => new QuestReferenceAliasEvents(events, () => GetReference(alias));
 
     public ISubscription AddPackage(QuestReferenceAlias alias, FormId<Package> packageId, Func<Actor, bool>? condition) =>
@@ -62,13 +64,74 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
 
     private void Fill(QuestReferenceAlias alias, FormId<ObjectReference> referenceId, bool createdMarker)
     {
-        ReleaseAlias(alias, referenceId);
-        SetAlias(alias, new SavedAlias(referenceId, createdMarker));
+        FillQuests.Stop(alias);
+        Fill(alias, new SavedAlias(referenceId, createdMarker, null, null));
+    }
+
+    private void Fill(QuestReferenceAlias alias, SavedAlias savedAlias)
+    {
+        ReleaseAlias(alias, savedAlias.ReferenceId);
+        SetAlias(alias, savedAlias);
         if (alias.DisplayName != null)
         {
-            referenceId.FormOrNull?.SetDisplayName(alias.DisplayName, true);
+            savedAlias.ReferenceId.FormOrNull?.SetDisplayName(alias.DisplayName, true);
         }
-        ApplyToActor(alias, referenceId);
+        ApplyToActor(alias, savedAlias.ReferenceId);
+    }
+
+    public Task<FormId<ObjectReference>?> FillUniqueActorAsync(QuestReferenceAlias alias, FormId<ActorBase> actorBaseId) =>
+        FillAsync(alias, new SavedAliasFill(actorBaseId, null, null));
+
+    public Task<FormId<ObjectReference>?> FillFromLocationAsync(QuestReferenceAlias alias, FormId<Location> locationId, FormId<LocationRefType> locationRefTypeId) =>
+        FillAsync(alias, new SavedAliasFill(null, locationId, locationRefTypeId));
+
+    private async Task<FormId<ObjectReference>?> FillAsync(QuestReferenceAlias alias, SavedAliasFill fill)
+    {
+        FormId<ObjectReference>? referenceId = await FillQuests.FillAsync(alias, fill, session.NewGameOrSaveLoading);
+        if (referenceId is { } id)
+        {
+            Fill(alias, new SavedAlias(id, false, fill, FillQuests.GetQuestId(alias)));
+        }
+        else
+        {
+            Clear(alias);
+        }
+        return referenceId;
+    }
+
+    // No save contains the quest that fills an alias, and the reference is persistent only while that quest runs, so each saved fill is made again.
+    internal Task ApplyFillsAsync()
+    {
+        List<Task> fillTasks = [];
+        SavedQuest savedQuest = store.Read();
+        foreach (QuestReferenceAlias alias in declaration.Aliases)
+        {
+            if (savedQuest.Aliases.GetValueOrDefault(alias.Name) is { Fill: { } fill, FillQuestId: { } fillQuestId } savedAlias)
+            {
+                fillTasks.Add(RefillAsync(alias, savedAlias.ReferenceId, fill, fillQuestId));
+            }
+            else
+            {
+                FillQuests.Stop(alias);
+            }
+        }
+        return Task.WhenAll(fillTasks);
+    }
+
+    private async Task RefillAsync(QuestReferenceAlias alias, FormId<ObjectReference> savedReferenceId, SavedAliasFill fill, FormId<Quest> savedQuestId)
+    {
+        try
+        {
+            await FillAsync(alias, fill);
+        }
+        finally
+        {
+            // Also when the refill fails, or filling or emptying the alias cancels it, since the saved owner would leave the saved reference persistent.
+            if (!session.NewGameOrSaveLoading.IsCancellationRequested)
+            {
+                FillQuests.RemoveSavedOwners(savedReferenceId, savedQuestId);
+            }
+        }
     }
 
     // The game makes an actor essential or protected while the actor has an instance of an alias with the flag, whether or not the quest is running.
@@ -171,6 +234,7 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
     public void Clear(QuestReferenceAlias alias)
     {
         ReleaseAlias(alias, null);
+        FillQuests.Stop(alias);
         SetAlias(alias, null);
     }
 
@@ -240,6 +304,7 @@ internal sealed class RuntimeQuestAliases(IRuntimeQuest quest, RuntimeQuestFacto
         foreach (QuestReferenceAlias alias in declaration.Aliases)
         {
             ReleaseAlias(alias, null);
+            FillQuests.Stop(alias);
         }
     }
 }

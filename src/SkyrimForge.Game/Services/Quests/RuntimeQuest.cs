@@ -70,12 +70,14 @@ internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStag
     {
         record.Apply(true);
         Aliases.ApplyActorStates();
+        Aliases.ApplyFillsAsync().LogFault(log);
     }
 
     internal void ApplyAfterLoad()
     {
         record.ApplyAfterLoad();
         Aliases.ApplyActorStates();
+        Aliases.ApplyFillsAsync().LogFault(log);
         Scenes.StopQuests();
         SavedQuest savedQuest = store.Read();
         Scenes.Resume(savedQuest.Scenes, savedQuest.DisabledControls, savedQuest.PlayerDriven);

@@ -16,6 +16,9 @@ public static class VATSBindings
         public float CameraTime { get => NativeBindings.SF_VATS_CameraTime_Get(self.Address); set => NativeBindings.SF_VATS_CameraTime_Set(self.Address, value); }
         public float CastingAfterKillDelay { get => NativeBindings.SF_VATS_CastingAfterKillDelay_Get(self.Address); set => NativeBindings.SF_VATS_CastingAfterKillDelay_Set(self.Address, value); }
         public ExtraDataList? ExtraList { get => ExtraDataList.OrNull(NativeBindings.SF_VATS_ExtraList_Get(self.Address)); set => NativeBindings.SF_VATS_ExtraList_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public VATSCommand? GetFrontCommand() => VATSCommand.OrNull(NativeBindings.SF_VATS_GetFrontCommand(self.Address));
         public TESBoundObject? Item { get => TESBoundObject.OrNull(NativeBindings.SF_VATS_Item_Get(self.Address)); set => NativeBindings.SF_VATS_Item_Set(self.Address, value?.Address ?? 0); }
         public bool KillCamActive { get => NativeBindings.SF_VATS_KillCamActive_Get(self.Address); set => NativeBindings.SF_VATS_KillCamActive_Set(self.Address, value); }
         public bool KillCamInitialized { get => NativeBindings.SF_VATS_KillCamInitialized_Get(self.Address); set => NativeBindings.SF_VATS_KillCamInitialized_Set(self.Address, value); }

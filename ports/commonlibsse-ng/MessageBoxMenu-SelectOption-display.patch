@@ -1,8 +1,8 @@
 diff --git a/include/RE/M/MessageBoxMenu.h b/include/RE/M/MessageBoxMenu.h
-index 6c4bbc9..266e203 100644
+index 2f62ab1d..9cfccd71 100644
 --- a/include/RE/M/MessageBoxMenu.h
 +++ b/include/RE/M/MessageBoxMenu.h
-@@ -58,14 +58,15 @@ namespace RE
+@@ -61,14 +61,15 @@ namespace RE
  		static std::uint32_t              GetQueueSize();
  		static void                       QueueMessage(MessageBoxData* a_data);
  
@@ -24,18 +24,18 @@ index 6c4bbc9..266e203 100644
  
  		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x30, 0x40);
 diff --git a/src/RE/M/MessageBoxMenu.cpp b/src/RE/M/MessageBoxMenu.cpp
-index 2296aa5..8674a39 100644
+index 018a7095..06f673e7 100644
 --- a/src/RE/M/MessageBoxMenu.cpp
 +++ b/src/RE/M/MessageBoxMenu.cpp
-@@ -6,6 +6,7 @@
- #include "RE/B/BSTSmartPointer.h"
+@@ -7,6 +7,7 @@
  #include "RE/I/IMessageBoxCallback.h"
  #include "RE/M/MessageBoxData.h"
+ #include "RE/U/UIDepthPriority.h"
 +#include "RE/U/UI.h"
  #include "RE/U/UIMessage.h"
  #include "RE/U/UIMessageQueue.h"
- #include "SKSE/Version.h"
-@@ -85,8 +86,16 @@ namespace RE
+ #include "RE/W/WarningTypes.h"
+@@ -87,8 +88,16 @@ namespace RE
  
  		RemoveMessageFromQueue(data);
  

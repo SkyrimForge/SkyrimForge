@@ -10,6 +10,9 @@ public static class WorldSpaceBindings
 {
     extension(WorldSpace self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddPersistentRef<TObjectReference>(TObjectReference @ref) where TObjectReference : IObjectReference => NativeBindings.SF_TESWorldSpace_AddPersistentRef(self.Address, @ref.Address);
         public TESTexture CanopyShadowTexture => TESTexture.FromAddress(NativeBindings.SF_TESWorldSpace_CanopyShadowTexture_Get(self.Address));
         public ReadableGameList<KeyValuePair<CellID, Cell>> CellMap => new(self.Address, static address => Sequences.Read((ref Entry_CellID_Cell first, int capacity) => NativeBindings.SF_TESWorldSpace_CellMap(address, ref first, capacity), entry => CellID.OrNull(entry.Key) is { } k && Cell.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null), static address => GameListUtility.Count<Entry_CellID_Cell>(address, NativeBindings.SF_TESWorldSpace_CellMap));
         public TESClimate? Climate { get => TESClimate.OrNull(NativeBindings.SF_TESWorldSpace_Climate_Get(self.Address)); set => NativeBindings.SF_TESWorldSpace_Climate_Set(self.Address, value?.Address ?? 0); }
@@ -45,6 +48,9 @@ public static class WorldSpaceBindings
         public Cell? PersistentCell { get => Cell.OrNull(NativeBindings.SF_TESWorldSpace_PersistentCell_Get(self.Address)); set => NativeBindings.SF_TESWorldSpace_PersistentCell_Set(self.Address, value?.Address ?? 0); }
         public BSPortalGraph? PortalGraph => BSPortalGraph.OrNull(NativeBindings.SF_TESWorldSpace_PortalGraph_Get(self.Address));
         public NiNode? PortalSharedNode => NiNode.OrNull(NativeBindings.SF_TESWorldSpace_PortalSharedNode_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RemovePersistentRef<TObjectReference>(TObjectReference @ref) where TObjectReference : IObjectReference => NativeBindings.SF_TESWorldSpace_RemovePersistentRef(self.Address, @ref.Address);
         public Cell? SkyCell { get => Cell.OrNull(NativeBindings.SF_TESWorldSpace_SkyCell_Get(self.Address)); set => NativeBindings.SF_TESWorldSpace_SkyCell_Set(self.Address, value?.Address ?? 0); }
         public BGSTerrainManager? TerrainManager { get => BGSTerrainManager.OrNull(NativeBindings.SF_TESWorldSpace_TerrainManager_Get(self.Address)); set => NativeBindings.SF_TESWorldSpace_TerrainManager_Set(self.Address, value?.Address ?? 0); }
         public TESTexture WaterEnvMap => TESTexture.FromAddress(NativeBindings.SF_TESWorldSpace_WaterEnvMap_Get(self.Address));

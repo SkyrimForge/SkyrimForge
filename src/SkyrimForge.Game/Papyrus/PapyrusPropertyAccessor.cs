@@ -205,7 +205,8 @@ internal static class PapyrusPropertyAccessor
 
 internal static partial class NativePapyrus
 {
-    // The Papyrus VM's own GetPropertyValue and SetPropertyValue each return true and do nothing.
+    // The Papyrus VM's own GetPropertyValue and SetPropertyValue run the property's getter or setter as a Papyrus call, which PapyrusDispatcher makes.
+    // The functions below work on the property's variable and declared type directly.
     [LibraryImport(library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int SF_Papyrus_PropertySlot(nint receiver, int receiverTypeId, nint scriptObject, string className, string propertyName, out nint variableAddress, out TypeInfo.RawType rawType);
 

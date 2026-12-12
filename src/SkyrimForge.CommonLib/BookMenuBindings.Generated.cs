@@ -10,6 +10,8 @@ public static class BookMenuBindings
     extension(BookMenu self)
     {
         public BookMenu.AE1799_RUNTIME_DATA? GetAe1799RuntimeData() => BookMenu.AE1799_RUNTIME_DATA.OrNull(NativeBindings.SF_BookMenu_GetAe1799RuntimeData(self.Address));
+        public BookMenu.VR_TAIL_DATA? GetVRTailData() => BookMenu.VR_TAIL_DATA.OrNull(NativeBindings.SF_BookMenu_GetVRTailData(self.Address));
+        public void InitializeBook() => NativeBindings.SF_BookMenu_InitializeBook(self.Address);
         public BookMenu.RUNTIME_DATA RuntimeData => BookMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_BookMenu_GetRuntimeData(self.Address));
     }
 
@@ -24,17 +26,9 @@ public static class BookMenuBindings
         public static Book? GetTargetForm() => Book.OrNull(NativeBindings.SF_BookMenu_GetTargetForm());
         public static ObjectReference? GetTargetReference() => ObjectReference.OrNull(NativeBindings.SF_BookMenu_GetTargetReference());
         public static void OpenBookMenu(string description, ExtraDataList? extraList, ObjectReference? @ref, Book book, NiPoint3 pos, NiMatrix3 rot, float scale, bool useDefaultPos) => NativeBindings.SF_BookMenu_OpenBookMenu(description ?? throw new System.ArgumentNullException(nameof(description)), extraList?.Address ?? 0, @ref?.Address ?? 0, book.Address, pos, rot.Address, scale, useDefaultPos);
-        /// <include file="Documentation.Generated.xml" path="docs/BookMenuVrArgument/*"/>
-        [System.Obsolete(HazardWarnings.BookMenuVrArgument, DiagnosticId = "SF0002")]
         public static void OpenMenuFromBaseForm(Book book) => NativeBindings.SF_BookMenu_OpenMenuFromBaseForm(book.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/BookMenuVrArgument/*"/>
-        [System.Obsolete(HazardWarnings.BookMenuVrArgument, DiagnosticId = "SF0002")]
         public static void OpenMenuFromBaseForm(Book book, ExtraDataList? extraList, NiPoint3 pos, NiMatrix3 rot, float scale, bool useDefaultPos) => NativeBindings.SF_BookMenu_OpenMenuFromBaseForm_2(book.Address, extraList?.Address ?? 0, pos, rot.Address, scale, useDefaultPos);
-        /// <include file="Documentation.Generated.xml" path="docs/BookMenuVrArgument/*"/>
-        [System.Obsolete(HazardWarnings.BookMenuVrArgument, DiagnosticId = "SF0002")]
         public static void OpenMenuFromReference<TObjectReference>(TObjectReference reference) where TObjectReference : IObjectReference => NativeBindings.SF_BookMenu_OpenMenuFromReference(reference.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/BookMenuVrArgument/*"/>
-        [System.Obsolete(HazardWarnings.BookMenuVrArgument, DiagnosticId = "SF0002")]
         public static void OpenMenuFromReference<TObjectReference>(TObjectReference reference, NiPoint3 pos, NiMatrix3 rot, float scale, bool useDefaultPos) where TObjectReference : IObjectReference => NativeBindings.SF_BookMenu_OpenMenuFromReference_2(reference.Address, pos, rot.Address, scale, useDefaultPos);
     }
 }

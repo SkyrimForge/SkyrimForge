@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg/master/scripts/vcpkg.schema.json",
   "name": "commonlibsse-ng",
-  "version-semver": "16.5.0",
+  "version-semver": "20.0.0",
   "description": "A reverse engineered resource for developing SKSE plugins, supporting portable plugins that work across AE, SE, and VR.",
   "homepage": "https://github.com/alandtse/CommonLibSSE-NG",
   "license": "GPL-3.0-or-later",
@@ -15,14 +15,17 @@
       "name": "vcpkg-cmake-config",
       "host": true
     },
+    "commonlib-shared",
     "directxmath",
     "directxtk",
-    "fmt",
-    "nlohmann-json",
     "rapidcsv",
-    "simpleini",
-    "spdlog",
-    "toml11",
+    {
+      "name": "spdlog",
+      "default-features": false,
+      "features": [
+        "wchar"
+      ]
+    },
     "xbyak"
   ]
 }

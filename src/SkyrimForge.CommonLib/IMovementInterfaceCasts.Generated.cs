@@ -25,13 +25,58 @@ internal static partial class NativeBindings
     internal static partial nint SF_IMovementInterfaceCast_IMovementPlannerDirectControl(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementPlannerSetArbitration(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementQueryPathingState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementQueryState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementQueryTweener(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IMovementInterfaceCast_IMovementSelectIdle(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementSetGoal(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementSetState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementSetTweener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_IMovementSetWarp(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_IMovementInterfaceCast_IMovementState(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_MovementAgentActorState(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_IMovementInterfaceCast_MovementControllerNPC(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_MovementPathManagerArbiter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_MovementPlannerAgentWarp(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_MovementPlannerArbiter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_MovementStateFollowPath(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_MovementStateTweener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_IMovementInterfaceCast_MovementTweenerArbiter(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_IMovementInterfaceCast_PlayerCharacter(nint self);
@@ -68,9 +113,24 @@ public static class IMovementInterfaceCasts
         public IMovementMessageInterface? AsIMovementMessageInterface() => IMovementMessageInterface.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMessageInterface(self.Address));
         public IMovementMotionDrivenControl? AsIMovementMotionDrivenControl() => IMovementMotionDrivenControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementMotionDrivenControl(self.Address));
         public IMovementPlannerDirectControl? AsIMovementPlannerDirectControl() => IMovementPlannerDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementPlannerDirectControl(self.Address));
+        public IMovementPlannerSetArbitration? AsIMovementPlannerSetArbitration() => IMovementPlannerSetArbitration.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementPlannerSetArbitration(self.Address));
+        public IMovementQueryPathingState? AsIMovementQueryPathingState() => IMovementQueryPathingState.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementQueryPathingState(self.Address));
+        public IMovementQueryState? AsIMovementQueryState() => IMovementQueryState.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementQueryState(self.Address));
+        public IMovementQueryTweener? AsIMovementQueryTweener() => IMovementQueryTweener.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementQueryTweener(self.Address));
         public IMovementSelectIdle? AsIMovementSelectIdle() => IMovementSelectIdle.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSelectIdle(self.Address));
+        public IMovementSetGoal? AsIMovementSetGoal() => IMovementSetGoal.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSetGoal(self.Address));
+        public IMovementSetState? AsIMovementSetState() => IMovementSetState.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSetState(self.Address));
+        public IMovementSetTweener? AsIMovementSetTweener() => IMovementSetTweener.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSetTweener(self.Address));
+        public IMovementSetWarp? AsIMovementSetWarp() => IMovementSetWarp.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSetWarp(self.Address));
         public IMovementState? AsIMovementState() => IMovementState.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementState(self.Address));
+        public MovementAgentActorState? AsMovementAgentActorState() => MovementAgentActorState.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementAgentActorState(self.Address));
         public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
+        public MovementPathManagerArbiter? AsMovementPathManagerArbiter() => MovementPathManagerArbiter.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementPathManagerArbiter(self.Address));
+        public MovementPlannerAgentWarp? AsMovementPlannerAgentWarp() => MovementPlannerAgentWarp.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementPlannerAgentWarp(self.Address));
+        public MovementPlannerArbiter? AsMovementPlannerArbiter() => MovementPlannerArbiter.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementPlannerArbiter(self.Address));
+        public MovementStateFollowPath? AsMovementStateFollowPath() => MovementStateFollowPath.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementStateFollowPath(self.Address));
+        public MovementStateTweener? AsMovementStateTweener() => MovementStateTweener.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementStateTweener(self.Address));
+        public MovementTweenerArbiter? AsMovementTweenerArbiter() => MovementTweenerArbiter.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementTweenerArbiter(self.Address));
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_IMovementInterfaceCast_PlayerCharacter(self.Address));
     }
 
@@ -106,6 +166,29 @@ public static class IMovementInterfaceCasts
         public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
     }
 
+    extension(IMovementPlannerSetArbitration self)
+    {
+        public MovementPlannerArbiter? AsMovementPlannerArbiter() => MovementPlannerArbiter.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementPlannerArbiter(self.Address));
+    }
+
+    extension(IMovementQueryPathingState self)
+    {
+        public IMovementSetGoal? AsIMovementSetGoal() => IMovementSetGoal.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSetGoal(self.Address));
+        public MovementPathManagerArbiter? AsMovementPathManagerArbiter() => MovementPathManagerArbiter.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementPathManagerArbiter(self.Address));
+    }
+
+    extension(IMovementQueryState self)
+    {
+        public IMovementSetState? AsIMovementSetState() => IMovementSetState.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSetState(self.Address));
+        public MovementAgentActorState? AsMovementAgentActorState() => MovementAgentActorState.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementAgentActorState(self.Address));
+    }
+
+    extension(IMovementQueryTweener self)
+    {
+        public IMovementSetTweener? AsIMovementSetTweener() => IMovementSetTweener.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementSetTweener(self.Address));
+        public MovementTweenerArbiter? AsMovementTweenerArbiter() => MovementTweenerArbiter.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementTweenerArbiter(self.Address));
+    }
+
     extension(IMovementSelectIdle self)
     {
         public IMovementDirectControl? AsIMovementDirectControl() => IMovementDirectControl.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementDirectControl(self.Address));
@@ -115,22 +198,35 @@ public static class IMovementInterfaceCasts
         public MovementControllerNPC? AsMovementControllerNPC() => MovementControllerNPC.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementControllerNPC(self.Address));
     }
 
+    extension(IMovementSetGoal self)
+    {
+        public IMovementQueryPathingState? AsIMovementQueryPathingState() => IMovementQueryPathingState.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementQueryPathingState(self.Address));
+        public MovementPathManagerArbiter? AsMovementPathManagerArbiter() => MovementPathManagerArbiter.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementPathManagerArbiter(self.Address));
+    }
+
+    extension(IMovementSetState self)
+    {
+        public IMovementQueryState? AsIMovementQueryState() => IMovementQueryState.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementQueryState(self.Address));
+        public MovementAgentActorState? AsMovementAgentActorState() => MovementAgentActorState.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementAgentActorState(self.Address));
+    }
+
+    extension(IMovementSetTweener self)
+    {
+        public IMovementQueryTweener? AsIMovementQueryTweener() => IMovementQueryTweener.OrNull(NativeBindings.SF_IMovementInterfaceCast_IMovementQueryTweener(self.Address));
+        public MovementTweenerArbiter? AsMovementTweenerArbiter() => MovementTweenerArbiter.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementTweenerArbiter(self.Address));
+    }
+
+    extension(IMovementSetWarp self)
+    {
+        public MovementPlannerAgentWarp? AsMovementPlannerAgentWarp() => MovementPlannerAgentWarp.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementPlannerAgentWarp(self.Address));
+    }
+
     extension(IMovementState self)
     {
         public Actor? AsActor() => Actor.OrNull(NativeBindings.SF_IMovementInterfaceCast_Actor(self.Address));
         public Character? AsCharacter() => Character.OrNull(NativeBindings.SF_IMovementInterfaceCast_Character(self.Address));
+        public MovementStateFollowPath? AsMovementStateFollowPath() => MovementStateFollowPath.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementStateFollowPath(self.Address));
+        public MovementStateTweener? AsMovementStateTweener() => MovementStateTweener.OrNull(NativeBindings.SF_IMovementInterfaceCast_MovementStateTweener(self.Address));
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_IMovementInterfaceCast_PlayerCharacter(self.Address));
-    }
-}
-
-/// <summary>
-/// The casts declared on every view implementing IMovementState_, each certain for those views.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class IMovementStateCasts
-{
-    extension<T>(T self) where T : IMovementState_
-    {
-        public IMovementState AsIMovementState() => IMovementState.FromAddress(self.Address);
     }
 }

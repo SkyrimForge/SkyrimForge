@@ -1,0 +1,13 @@
+diff --git a/include/RE/B/BSValueNode.h b/include/RE/B/BSValueNode.h
+index e2a830de..a8555604 100644
+--- a/include/RE/B/BSValueNode.h
++++ b/include/RE/B/BSValueNode.h
+@@ -37,6 +37,8 @@ namespace RE
+ 	std::uint8_t                      flags;            /* 128 */ \
+ 	std::uint32_t                     value;            /* 12C */ \
+ 	NiPointer<BSMasterParticleSystem> associatedObject; /* 130 */
++
++			RUNTIME_DATA_CONTENT
+ 		};
+ 
+ 		RUNTIME_DATA_ACCESSOR_EX(VALUE_NODE_RUNTIME_DATA, GetValueNodeRuntimeData, 0x128, 0x150);

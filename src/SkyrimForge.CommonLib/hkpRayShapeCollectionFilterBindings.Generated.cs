@@ -9,6 +9,7 @@ public static class hkpRayShapeCollectionFilterBindings
 {
     extension(hkpRayShapeCollectionFilter self)
     {
-        public bool IsCollisionEnabled<ThkpShapeContainer>(hkpShapeRayCastInput input, ThkpShapeContainer container, uint key) where ThkpShapeContainer : IhkpShapeContainer => NativeBindings.SF_hkpRayShapeCollectionFilter_IsCollisionEnabled(self.Address, input.Address, container.Address, key);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkBool IsCollisionEnabled<ThkpShape, ThkpShapeContainer>(hkpShapeRayCastInput input, ThkpShape shape, ThkpShapeContainer container, uint key) where ThkpShape : IhkpShape where ThkpShapeContainer : IhkpShapeContainer => hkBool.FromAddress(NativeBindings.SF_hkpRayShapeCollectionFilter_IsCollisionEnabled(self.Address, input.Address, shape.Address, container.Address, key));
     }
 }

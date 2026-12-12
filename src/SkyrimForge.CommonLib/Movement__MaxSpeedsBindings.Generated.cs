@@ -9,7 +9,16 @@ public static class Movement__MaxSpeedsBindings
 {
     extension(Movement.MaxSpeeds self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_Movement__MaxSpeeds_Delete(self.Address);
         public float RotateWhileMovingRun { get => NativeBindings.SF_Movement__MaxSpeeds_RotateWhileMovingRun_Get(self.Address); set => NativeBindings.SF_Movement__MaxSpeeds_RotateWhileMovingRun_Set(self.Address, value); }
         public ReadableGameList<float> Speeds => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_Movement__MaxSpeeds_Speeds(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_Movement__MaxSpeeds_Speeds)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref float first, int capacity) => NativeBindings.SF_Movement__MaxSpeeds_Speeds(address, ref first, capacity), entry => (float?)entry) };
+    }
+
+    extension(Movement.MaxSpeeds)
+    {
+        /// <summary>Allocates RE::Movement::MaxSpeeds on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static Movement.MaxSpeeds New() => Movement.MaxSpeeds.FromAddress(NativeBindings.SF_Movement__MaxSpeeds_New());
     }
 }

@@ -1,5 +1,5 @@
 diff --git a/include/RE/T/TESBoundObject.h b/include/RE/T/TESBoundObject.h
-index 794bc6d..b8844e4 100644
+index 794bc6d1..b8844e48 100644
 --- a/include/RE/T/TESBoundObject.h
 +++ b/include/RE/T/TESBoundObject.h
 @@ -42,8 +42,6 @@ namespace RE

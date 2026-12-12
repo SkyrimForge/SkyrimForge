@@ -10,27 +10,86 @@ public static class StatsMenu__RUNTIME_DATABindings
     extension(StatsMenu.RUNTIME_DATA self)
     {
         public GFxValue BeastSkillHolder => GFxValue.FromAddress(NativeBindings.SF_StatsMenu__RUNTIME_DATA_BeastSkillHolder_Get(self.Address));
+        /// <summary>
+        /// Reads zero on Skyrim VR, where VR_RUNTIME_DATA declares no camera of the same type. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_camera, DiagnosticId = "SF0002")]
         public NiCamera? Camera => NiCamera.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_Camera_Get(self.Address));
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no cameraIntro of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_cameraIntro, DiagnosticId = "SF0002")]
         public NiControllerSequence? CameraIntro { get => NiControllerSequence.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_CameraIntro_Get(self.Address)); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_CameraIntro_Set(self.Address, value?.Address ?? 0); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no cameraOutro of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_cameraOutro, DiagnosticId = "SF0002")]
         public NiControllerSequence? CameraOutro { get => NiControllerSequence.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_CameraOutro_Get(self.Address)); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_CameraOutro_Set(self.Address, value?.Address ?? 0); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no cameraPosition of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_cameraPosition, DiagnosticId = "SF0002")]
         public NiNode? CameraPosition { get => NiNode.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_CameraPosition_Get(self.Address)); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_CameraPosition_Set(self.Address, value?.Address ?? 0); }
         public bool FadeInTriggered { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_FadeInTriggered_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_FadeInTriggered_Set(self.Address, value); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no flags of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_flags, DiagnosticId = "SF0002")]
         public uint Flags { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_Flags_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_Flags_Set(self.Address, value); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no horizontalAcceleration of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_horizontalAcceleration, DiagnosticId = "SF0002")]
         public float HorizontalAcceleration { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_HorizontalAcceleration_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_HorizontalAcceleration_Set(self.Address, value); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no horizontalVelocity of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_horizontalVelocity, DiagnosticId = "SF0002")]
         public float HorizontalVelocity { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_HorizontalVelocity_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_HorizontalVelocity_Set(self.Address, value); }
         public NiControllerSequence? Idle { get => NiControllerSequence.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_Idle_Get(self.Address)); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_Idle_Set(self.Address, value?.Address ?? 0); }
         public bool Is3dInitialized { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_Is3dInitialized_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_Is3dInitialized_Set(self.Address, value); }
         public BSFadeNode? LinesNode { get => BSFadeNode.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_LinesNode_Get(self.Address)); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_LinesNode_Set(self.Address, value?.Address ?? 0); }
         public StatsMenu.MenuState MenuState { get => (StatsMenu.MenuState)NativeBindings.SF_StatsMenu__RUNTIME_DATA_MenuState_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_MenuState_Set(self.Address, (uint)value); }
         public uint NumSelectableTrees { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_NumSelectableTrees_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_NumSelectableTrees_Set(self.Address, value); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no screenHeight of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_screenHeight, DiagnosticId = "SF0002")]
         public float ScreenHeight { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_ScreenHeight_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_ScreenHeight_Set(self.Address, value); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no screenWidth of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_screenWidth, DiagnosticId = "SF0002")]
         public float ScreenWidth { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_ScreenWidth_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_ScreenWidth_Set(self.Address, value); }
         public bool Scrolling { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_Scrolling_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_Scrolling_Set(self.Address, value); }
         public uint SelectedTree { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_SelectedTree_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_SelectedTree_Set(self.Address, value); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no skillsLookAt of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_skillsLookAt, DiagnosticId = "SF0002")]
         public NiPoint3 SkillsLookAt { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_SkillsLookAt_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_SkillsLookAt_Set(self.Address, value); }
         public BSFadeNode? SkydomeNode { get => BSFadeNode.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_SkydomeNode_Get(self.Address)); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_SkydomeNode_Set(self.Address, value?.Address ?? 0); }
         public NiControllerManager? SkydomeNodeController { get => NiControllerManager.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_SkydomeNodeController_Get(self.Address)); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_SkydomeNodeController_Set(self.Address, value?.Address ?? 0); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no starCameraOffset of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_starCameraOffset, DiagnosticId = "SF0002")]
         public NiPoint3 StarCameraOffset { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_StarCameraOffset_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_StarCameraOffset_Set(self.Address, value); }
+        /// <summary>
+        /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no starLookAt of the same type. Works on Skyrim SE and AE.
+        /// Test CurrentGameEdition.Value before using it.
+        /// </summary>
+        [System.Obsolete(HazardWarnings.AbsentOnVr_StatsMenu_VR_RUNTIME_DATA_starLookAt, DiagnosticId = "SF0002")]
         public NiPoint3 StarLookAt { get => NativeBindings.SF_StatsMenu__RUNTIME_DATA_StarLookAt_Get(self.Address); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_StarLookAt_Set(self.Address, value); }
         public BSFadeNode? StarsNode { get => BSFadeNode.OrNull(NativeBindings.SF_StatsMenu__RUNTIME_DATA_StarsNode_Get(self.Address)); set => NativeBindings.SF_StatsMenu__RUNTIME_DATA_StarsNode_Set(self.Address, value?.Address ?? 0); }
     }

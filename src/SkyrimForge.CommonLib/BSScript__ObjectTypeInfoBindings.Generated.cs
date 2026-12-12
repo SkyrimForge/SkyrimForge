@@ -9,12 +9,18 @@ public static class BSScript__ObjectTypeInfoBindings
 {
     extension(BSScript.ObjectTypeInfo self)
     {
+        public uint AutoStateIndex { get => NativeBindings.SF_BSScript__ObjectTypeInfo_AutoStateIndex_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_AutoStateIndex_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool BindNativeFunction<TIFunction, TErrorLogger>(TIFunction func, TErrorLogger logger) where TIFunction : BSScript.IFunction_ where TErrorLogger : BSScript.IErrorLogger => NativeBindings.SF_BSScript__ObjectTypeInfo_BindNativeFunction(self.Address, func.Address, logger.Address);
         public nint Data => NativeBindings.SF_BSScript__ObjectTypeInfo_Data_Get(self.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
-        public void Delete() => NativeBindings.SF_BSScript__ObjectTypeInfo_Delete(self.Address);
         public string DocString { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__ObjectTypeInfo_DocString_Get(self.Address)); set => NativeBindings.SF_BSScript__ObjectTypeInfo_DocString_Set(self.Address, value); }
         public uint EmptyStateMemberFunctionCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_EmptyStateMemberFunctionCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_EmptyStateMemberFunctionCount_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool FinishLinking<TErrorLogger>(BSScript.LinkContext context, TErrorLogger logger) where TErrorLogger : BSScript.IErrorLogger => NativeBindings.SF_BSScript__ObjectTypeInfo_FinishLinking(self.Address, context.Address, logger.Address);
         public BSScript.ObjectTypeInfo.GlobalFuncInfo? GetGlobalFuncIter() => BSScript.ObjectTypeInfo.GlobalFuncInfo.OrNull(NativeBindings.SF_BSScript__ObjectTypeInfo_GetGlobalFuncIter(self.Address));
+        public string? GetInitialStateName() => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_BSScript__ObjectTypeInfo_GetInitialStateName(self.Address, ref first, capacity));
         public BSScript.ObjectTypeInfo.InitialValueInfo? GetInitialValueIter() => BSScript.ObjectTypeInfo.InitialValueInfo.OrNull(NativeBindings.SF_BSScript__ObjectTypeInfo_GetInitialValueIter(self.Address));
         public BSScript.ObjectTypeInfo.MemberFuncInfo? GetMemberFuncIter() => BSScript.ObjectTypeInfo.MemberFuncInfo.OrNull(NativeBindings.SF_BSScript__ObjectTypeInfo_GetMemberFuncIter(self.Address));
         public string GetName() => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__ObjectTypeInfo_GetName(self.Address));
@@ -35,6 +41,7 @@ public static class BSScript__ObjectTypeInfoBindings
         public BSScript.ObjectTypeInfo.UserFlagInfo? GetUserFlagIter() => BSScript.ObjectTypeInfo.UserFlagInfo.OrNull(NativeBindings.SF_BSScript__ObjectTypeInfo_GetUserFlagIter(self.Address));
         public uint GetVariableCount() => NativeBindings.SF_BSScript__ObjectTypeInfo_GetVariableCount(self.Address);
         public BSScript.ObjectTypeInfo.VariableInfo? GetVariableIter() => BSScript.ObjectTypeInfo.VariableInfo.OrNull(NativeBindings.SF_BSScript__ObjectTypeInfo_GetVariableIter(self.Address));
+        public bool HasAutoState() => NativeBindings.SF_BSScript__ObjectTypeInfo_HasAutoState(self.Address);
         public uint InitialValueCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_InitialValueCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_InitialValueCount_Set(self.Address, value); }
         public bool IsLinked() => NativeBindings.SF_BSScript__ObjectTypeInfo_IsLinked(self.Address);
         public bool IsLinkedValid() => NativeBindings.SF_BSScript__ObjectTypeInfo_IsLinkedValid(self.Address);
@@ -43,16 +50,10 @@ public static class BSScript__ObjectTypeInfoBindings
         public uint NamedStateCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_NamedStateCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_NamedStateCount_Set(self.Address, value); }
         public BSScript.ObjectTypeInfo? ParentTypeInfo => BSScript.ObjectTypeInfo.OrNull(NativeBindings.SF_BSScript__ObjectTypeInfo_ParentTypeInfo_Get(self.Address));
         public uint PropertyCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_PropertyCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_PropertyCount_Set(self.Address, value); }
+        public void ReleaseData(bool keepNativeFunctions) => NativeBindings.SF_BSScript__ObjectTypeInfo_ReleaseData(self.Address, keepNativeFunctions);
         public uint StaticFunctionCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_StaticFunctionCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_StaticFunctionCount_Set(self.Address, value); }
         public uint UserFlagCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_UserFlagCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_UserFlagCount_Set(self.Address, value); }
         public uint VariableCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_VariableCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_VariableCount_Set(self.Address, value); }
         public uint VariableUserFlagCount { get => NativeBindings.SF_BSScript__ObjectTypeInfo_VariableUserFlagCount_Get(self.Address); set => NativeBindings.SF_BSScript__ObjectTypeInfo_VariableUserFlagCount_Set(self.Address, value); }
-    }
-
-    extension(BSScript.ObjectTypeInfo)
-    {
-        /// <summary>Allocates RE::BSScript::ObjectTypeInfo on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
-        public static BSScript.ObjectTypeInfo New() => BSScript.ObjectTypeInfo.FromAddress(NativeBindings.SF_BSScript__ObjectTypeInfo_New());
     }
 }

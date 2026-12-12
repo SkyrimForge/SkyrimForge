@@ -86,7 +86,7 @@ namespace
 		explicit ManagedMenu(const MenuRegistration& a_registration) :
 			registration(a_registration)
 		{
-			depthPriority = a_registration.depth;
+			depthPriority = static_cast<RE::UI_DEPTH_PRIORITY>(a_registration.depth);
 			menuFlags = static_cast<RE::UI_MENU_FLAGS>(a_registration.flags);
 			inputContext = static_cast<RE::UserEvents::INPUT_CONTEXT_ID>(a_registration.context);
 			if (!a_registration.movieFile.empty())

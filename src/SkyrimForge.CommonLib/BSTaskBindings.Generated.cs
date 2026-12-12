@@ -13,8 +13,9 @@ public static class BSTaskBindings
         public void DecRefCount() => NativeBindings.SF_BSTask_DecRefCount(self.Address);
         public void Finish() => NativeBindings.SF_BSTask_Finish(self.Address);
         public void IncRefCount() => NativeBindings.SF_BSTask_IncRefCount(self.Address);
-        public byte Priority { get => NativeBindings.SF_BSTask_Priority_Get(self.Address); set => NativeBindings.SF_BSTask_Priority_Set(self.Address, value); }
+        public long MapKey { get => NativeBindings.SF_BSTask_MapKey_Get(self.Address); set => NativeBindings.SF_BSTask_MapKey_Set(self.Address, value); }
         public int RefCount { get => NativeBindings.SF_BSTask_RefCount_Get(self.Address); set => NativeBindings.SF_BSTask_RefCount_Set(self.Address, value); }
         public void Run() => NativeBindings.SF_BSTask_Run(self.Address);
+        public BSTask.BS_TASK_STATE State { get => NativeBindings.SF_BSTask_State_Get(self.Address); set => NativeBindings.SF_BSTask_State_Set(self.Address, value); }
     }
 }

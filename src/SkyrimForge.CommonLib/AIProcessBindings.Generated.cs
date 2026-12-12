@@ -11,12 +11,53 @@ public static class AIProcessBindings
     {
         public ObjectstoAcquire? AcquireObject { get => ObjectstoAcquire.OrNull(NativeBindings.SF_AIProcess_AcquireObject_Get(self.Address)); set => NativeBindings.SF_AIProcess_AcquireObject_Set(self.Address, value?.Address ?? 0); }
         public void AddToProcedureIndexRunning<TActor>(TActor actor, uint num) where TActor : IActor => NativeBindings.SF_AIProcess_AddToProcedureIndexRunning(self.Address, actor.Address, num);
-        public uint ArrestTarget { get => NativeBindings.SF_AIProcess_ArrestTarget_Get(self.Address); set => NativeBindings.SF_AIProcess_ArrestTarget_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ApplyNewPackage<TCharacter>(TCharacter actor) where TCharacter : ICharacter => NativeBindings.SF_AIProcess_ApplyNewPackage(self.Address, actor.Address);
         public CachedValues? CachedValues { get => CachedValues.OrNull(NativeBindings.SF_AIProcess_CachedValues_Get(self.Address)); set => NativeBindings.SF_AIProcess_CachedValues_Set(self.Address, value?.Address ?? 0); }
         public void ClearActionHeadtrackTarget(bool defaultHold) => NativeBindings.SF_AIProcess_ClearActionHeadtrackTarget(self.Address, defaultHold);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearActorsGeneratedDetectionEvent() => NativeBindings.SF_AIProcess_ClearActorsGeneratedDetectionEvent(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearAttackData() => NativeBindings.SF_AIProcess_ClearAttackData(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearConversationTarget() => NativeBindings.SF_AIProcess_ClearConversationTarget(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearDeathDialogue() => NativeBindings.SF_AIProcess_ClearDeathDialogue(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearDialogueHeadtrackTarget(bool keepAsDefault) => NativeBindings.SF_AIProcess_ClearDialogueHeadtrackTarget(self.Address, keepAsDefault);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearFaceAnimationData() => NativeBindings.SF_AIProcess_ClearFaceAnimationData(self.Address);
         public void ClearFurniture() => NativeBindings.SF_AIProcess_ClearFurniture(self.Address);
         public void ClearFurniture(Actor? actor) => NativeBindings.SF_AIProcess_ClearFurniture_2(self.Address, actor?.Address ?? 0);
         public void ClearMuzzleFlashes() => NativeBindings.SF_AIProcess_ClearMuzzleFlashes(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearPathLookAtTarget(ObjectReference? handle) => NativeBindings.SF_AIProcess_ClearPathLookAtTarget(self.Address, handle?.Address ?? 0);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearProcedureHeadtrackTarget(bool keepAsDefault) => NativeBindings.SF_AIProcess_ClearProcedureHeadtrackTarget(self.Address, keepAsDefault);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearReanimationData() => NativeBindings.SF_AIProcess_ClearReanimationData(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearReplacedItemTypes() => NativeBindings.SF_AIProcess_ClearReplacedItemTypes(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearScriptHeadtrackTarget(bool keepAsDefault) => NativeBindings.SF_AIProcess_ClearScriptHeadtrackTarget(self.Address, keepAsDefault);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearSpeech<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_AIProcess_ClearSpeech(self.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearUpdate3DModelFlags() => NativeBindings.SF_AIProcess_ClearUpdate3DModelFlags(self.Address);
         public void ComputeLastTimeProcessed() => NativeBindings.SF_AIProcess_ComputeLastTimeProcessed(self.Address);
         public ActorPackage CurrentPackage => ActorPackage.FromAddress(NativeBindings.SF_AIProcess_CurrentPackage_Get(self.Address));
         public float DateLastProcessed { get => NativeBindings.SF_AIProcess_DateLastProcessed_Get(self.Address); set => NativeBindings.SF_AIProcess_DateLastProcessed_Set(self.Address, value); }
@@ -24,30 +65,225 @@ public static class AIProcessBindings
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_AIProcess_Delete(self.Address);
         public bool EndAlarmOnActor { get => NativeBindings.SF_AIProcess_EndAlarmOnActor_Get(self.Address); set => NativeBindings.SF_AIProcess_EndAlarmOnActor_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool EnterCombat<TActor, TTarget>(TActor actor, TTarget target, CombatGroup group) where TActor : IActor where TTarget : IActor => NativeBindings.SF_AIProcess_EnterCombat(self.Address, actor.Address, target.Address, group.Address);
         public GameList<AIProcess.EquippedObject> EquippedForms => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_AIProcess_EquippedForms(address, ref first, capacity), AIProcess.EquippedObject.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_AIProcess_EquippedForms), static (address, value) => NativeBindings.SF_AIProcess_EquippedForms_PushBack(address, value.Address), static address => NativeBindings.SF_AIProcess_EquippedForms_Clear(address), static (address, index) => NativeBindings.SF_AIProcess_EquippedForms_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_AIProcess_EquippedForms(address, ref first, capacity), AIProcess.EquippedObject.OrNull) };
         public IndexSettableGameList<Form?> EquippedObjects => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_AIProcess_EquippedObjects(address, ref first, capacity), Form.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_AIProcess_EquippedObjects), static (address, index, value) => NativeBindings.SF_AIProcess_EquippedObjects_Set(address, index, value?.Address ?? 0));
         public bool EscortingPlayer { get => NativeBindings.SF_AIProcess_EscortingPlayer_Get(self.Address); set => NativeBindings.SF_AIProcess_EscortingPlayer_Set(self.Address, value); }
         public float EssentialDownTimer { get => NativeBindings.SF_AIProcess_EssentialDownTimer_Get(self.Address); set => NativeBindings.SF_AIProcess_EssentialDownTimer_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void FinishFadeIn<TObjectReference>(TObjectReference @ref) where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_FinishFadeIn(self.Address, @ref.Address);
         public uint FollowTarget { get => NativeBindings.SF_AIProcess_FollowTarget_Get(self.Address); set => NativeBindings.SF_AIProcess_FollowTarget_Set(self.Address, value); }
         public AddOnlyGameList<ObjectReference> GenericLocations => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_AIProcess_GenericLocations(address, ref first, capacity), ObjectReference.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_AIProcess_GenericLocations), static (address, value) => NativeBindings.SF_AIProcess_GenericLocations_PushBack(address, value.Address)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_AIProcess_GenericLocations(address, ref first, capacity), ObjectReference.OrNull) };
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetAbsorbTimer() => NativeBindings.SF_AIProcess_GetAbsorbTimer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetActivationHeight() => NativeBindings.SF_AIProcess_GetActivationHeight(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetAggroRadiusStarted() => NativeBindings.SF_AIProcess_GetAggroRadiusStarted(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetAllowRotation() => NativeBindings.SF_AIProcess_GetAllowRotation(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetAlphaMult() => NativeBindings.SF_AIProcess_GetAlphaMult(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetAlwaysHit() => NativeBindings.SF_AIProcess_GetAlwaysHit(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int GetAnimAction() => NativeBindings.SF_AIProcess_GetAnimAction(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetAnimationDrivenMotion() => NativeBindings.SF_AIProcess_GetAnimationDrivenMotion(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetApproachingAutoTeleportDoor() => NativeBindings.SF_AIProcess_GetApproachingAutoTeleportDoor(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetAwarePlayerTimer() => NativeBindings.SF_AIProcess_GetAwarePlayerTimer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetBleedingOut() => NativeBindings.SF_AIProcess_GetBleedingOut(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public nint GetBleedoutAttacker(nint outHandle) => NativeBindings.SF_AIProcess_GetBleedoutAttacker(self.Address, outHandle);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public BSBound? GetBound() => BSBound.OrNull(NativeBindings.SF_AIProcess_GetBound(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Weapon? GetBoundWeapon() => Weapon.OrNull(NativeBindings.SF_AIProcess_GetBoundWeapon(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetBreathTimer() => NativeBindings.SF_AIProcess_GetBreathTimer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetCachedActorHeight() => NativeBindings.SF_AIProcess_GetCachedActorHeight(self.Address);
         public float GetCachedHeight() => NativeBindings.SF_AIProcess_GetCachedHeight(self.Address);
         public bhkCharacterController? GetCharController() => bhkCharacterController.OrNull(NativeBindings.SF_AIProcess_GetCharController(self.Address));
         public Actor? GetCommandingActor() => Actor.OrNull(NativeBindings.SF_AIProcess_GetCommandingActor(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Crime? GetCrimeToReactTo() => Crime.OrNull(NativeBindings.SF_AIProcess_GetCrimeToReactTo(self.Address));
         public InventoryEntryData? GetCurrentAmmo() => InventoryEntryData.OrNull(NativeBindings.SF_AIProcess_GetCurrentAmmo(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetCurrentMaxSpeeds(Movement.MaxSpeeds @out) => NativeBindings.SF_AIProcess_GetCurrentMaxSpeeds(self.Address, @out.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetCurrentMovementSpeed() => NativeBindings.SF_AIProcess_GetCurrentMovementSpeed(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public MagicItem? GetCurrentPackageSpell() => MagicItem.OrNull(NativeBindings.SF_AIProcess_GetCurrentPackageSpell(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Idle? GetCurrentProcessIdle() => Idle.OrNull(NativeBindings.SF_AIProcess_GetCurrentProcessIdle(self.Address));
         public Shout? GetCurrentShout() => Shout.OrNull(NativeBindings.SF_AIProcess_GetCurrentShout(self.Address));
         public InventoryEntryData? GetCurrentWeapon(bool leftHand) => InventoryEntryData.OrNull(NativeBindings.SF_AIProcess_GetCurrentWeapon(self.Address, leftHand));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetDeathForce() => NativeBindings.SF_AIProcess_GetDeathForce(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetDoNoDamage() => NativeBindings.SF_AIProcess_GetDoNoDamage(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public uint GetEmotionType() => NativeBindings.SF_AIProcess_GetEmotionType(self.Address);
         public Form? GetEquippedLeftHand() => Form.OrNull(NativeBindings.SF_AIProcess_GetEquippedLeftHand(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public InventoryEntryData? GetEquippedLightEntry(bool leftHand) => InventoryEntryData.OrNull(NativeBindings.SF_AIProcess_GetEquippedLightEntry(self.Address, leftHand));
         public Form? GetEquippedRightHand() => Form.OrNull(NativeBindings.SF_AIProcess_GetEquippedRightHand(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetExclusiveTimer() => NativeBindings.SF_AIProcess_GetExclusiveTimer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetExitingInstant() => NativeBindings.SF_AIProcess_GetExitingInstant(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public NiAVObject? GetFaceTargetSourceNode() => NiAVObject.OrNull(NativeBindings.SF_AIProcess_GetFaceTargetSourceNode(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetFadeAlpha() => NativeBindings.SF_AIProcess_GetFadeAlpha(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetForceNextUpdate() => NativeBindings.SF_AIProcess_GetForceNextUpdate(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetGreetingTimer() => NativeBindings.SF_AIProcess_GetGreetingTimer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetHeadTrackTargetTimer() => NativeBindings.SF_AIProcess_GetHeadTrackTargetTimer(self.Address);
         public ObjectReference? GetHeadtrackTarget() => ObjectReference.OrNull(NativeBindings.SF_AIProcess_GetHeadtrackTarget(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetIdleDoneOnce() => NativeBindings.SF_AIProcess_GetIdleDoneOnce(self.Address);
         public bool GetIsSummonedCreature() => NativeBindings.SF_AIProcess_GetIsSummonedCreature(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetKillQueued() => NativeBindings.SF_AIProcess_GetKillQueued(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetLastBumpDirection() => NativeBindings.SF_AIProcess_GetLastBumpDirection(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public TopicInfo? GetLastGreeting() => TopicInfo.OrNull(NativeBindings.SF_AIProcess_GetLastGreeting(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Idle? GetLastIdlePlayed() => Idle.OrNull(NativeBindings.SF_AIProcess_GetLastIdlePlayed(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public InventoryEntryData? GetLeftHand() => InventoryEntryData.OrNull(NativeBindings.SF_AIProcess_GetLeftHand(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetLightLevel() => NativeBindings.SF_AIProcess_GetLightLevel(self.Address);
         public NiAVObject? GetMagicNode(BipedAnim? biped) => NiAVObject.OrNull(NativeBindings.SF_AIProcess_GetMagicNode(self.Address, biped?.Address ?? 0));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetMaxAlpha() => NativeBindings.SF_AIProcess_GetMaxAlpha(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetMiddleHighFlag32D() => NativeBindings.SF_AIProcess_GetMiddleHighFlag32D(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public uint GetNumberGuardsPursuing() => NativeBindings.SF_AIProcess_GetNumberGuardsPursuing(self.Address);
         public ObjectReference? GetOccupiedFurniture() => ObjectReference.OrNull(NativeBindings.SF_AIProcess_GetOccupiedFurniture(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public ActorKnowledge? GetOrCreateActorKnowledge<TActor, TObjectReference>(TActor owner, TObjectReference target) where TActor : IActor where TObjectReference : IObjectReference => ActorKnowledge.OrNull(NativeBindings.SF_AIProcess_GetOrCreateActorKnowledge(self.Address, owner.Address, target.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetPlantedExplosive() => NativeBindings.SF_AIProcess_GetPlantedExplosive(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetPreventCombat() => NativeBindings.SF_AIProcess_GetPreventCombat(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public MagicItem? GetReanimationSpell() => MagicItem.OrNull(NativeBindings.SF_AIProcess_GetReanimationSpell(self.Address));
         public float GetRegenDelay(ActorValue actorvalue) => NativeBindings.SF_AIProcess_GetRegenDelay(self.Address, actorvalue);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int GetReplacedItemType(uint hand) => NativeBindings.SF_AIProcess_GetReplacedItemType(self.Address, hand);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public InventoryEntryData? GetRightHand() => InventoryEntryData.OrNull(NativeBindings.SF_AIProcess_GetRightHand(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public ActorPackageData? GetRunOncePackageData() => ActorPackageData.OrNull(NativeBindings.SF_AIProcess_GetRunOncePackageData(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int GetRunOnceProcedureIndex() => NativeBindings.SF_AIProcess_GetRunOnceProcedureIndex(self.Address);
         public Package? GetRunningPackage() => Package.OrNull(NativeBindings.SF_AIProcess_GetRunningPackage(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetSceneHeadTrackTimer() => NativeBindings.SF_AIProcess_GetSceneHeadTrackTimer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetScriptRefractPower() => NativeBindings.SF_AIProcess_GetScriptRefractPower(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetSoulTrapped() => NativeBindings.SF_AIProcess_GetSoulTrapped(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetSummonedCreature() => NativeBindings.SF_AIProcess_GetSummonedCreature(self.Address);
         public NiAVObject? GetTorchNode(BipedAnim? biped) => NiAVObject.OrNull(NativeBindings.SF_AIProcess_GetTorchNode(self.Address, biped?.Address ?? 0));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public NiAVObject? GetTorsoNode() => NiAVObject.OrNull(NativeBindings.SF_AIProcess_GetTorsoNode(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public byte GetUpdate3DModelFlags() => NativeBindings.SF_AIProcess_GetUpdate3DModelFlags(self.Address);
         public Actor? GetUserData() => Actor.OrNull(NativeBindings.SF_AIProcess_GetUserData(self.Address));
         public float GetVoiceRecoveryTime() => NativeBindings.SF_AIProcess_GetVoiceRecoveryTime(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetVoiceTimeElapsed() => NativeBindings.SF_AIProcess_GetVoiceTimeElapsed(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetVoiceTimer() => NativeBindings.SF_AIProcess_GetVoiceTimer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public NiNode? GetWeaponBone() => NiNode.OrNull(NativeBindings.SF_AIProcess_GetWeaponBone(self.Address));
         public NiAVObject? GetWeaponNode(BipedAnim? biped) => NiAVObject.OrNull(NativeBindings.SF_AIProcess_GetWeaponNode(self.Address, biped?.Address ?? 0));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool HasItemsToEquipUnequip() => NativeBindings.SF_AIProcess_HasItemsToEquipUnequip(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool HasNoQueuedGreetings() => NativeBindings.SF_AIProcess_HasNoQueuedGreetings(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool HasQueuedGreetings() => NativeBindings.SF_AIProcess_HasQueuedGreetings(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool HasUpdate3DModelFlag(byte flag) => NativeBindings.SF_AIProcess_HasUpdate3DModelFlag(self.Address, flag);
         public HighProcessData? High { get => HighProcessData.OrNull(NativeBindings.SF_AIProcess_High_Get(self.Address)); set => NativeBindings.SF_AIProcess_High_Set(self.Address, value?.Address ?? 0); }
         public float HourLastProcessed { get => NativeBindings.SF_AIProcess_HourLastProcessed_Get(self.Address); set => NativeBindings.SF_AIProcess_HourLastProcessed_Set(self.Address, value); }
         public bool IgnoringCombat { get => NativeBindings.SF_AIProcess_IgnoringCombat_Get(self.Address); set => NativeBindings.SF_AIProcess_IgnoringCombat_Set(self.Address, value); }
@@ -64,26 +300,283 @@ public static class AIProcessBindings
         public void SetLowProcessFlags(AIProcess.LowProcessFlags value) => NativeBindings.SF_AIProcess_LowProcessFlags_Set(self.Address, (byte)value);
         public MiddleHighProcessData? MiddleHigh { get => MiddleHighProcessData.OrNull(NativeBindings.SF_AIProcess_MiddleHigh_Get(self.Address)); set => NativeBindings.SF_AIProcess_MiddleHigh_Set(self.Address, value?.Address ?? 0); }
         public MiddleLowProcessData? MiddleLow { get => MiddleLowProcessData.OrNull(NativeBindings.SF_AIProcess_MiddleLow_Get(self.Address)); set => NativeBindings.SF_AIProcess_MiddleLow_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ModAwarePlayerTimer(float delta) => NativeBindings.SF_AIProcess_ModAwarePlayerTimer(self.Address, delta);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ModNumberGuardsPursuing(int delta) => NativeBindings.SF_AIProcess_ModNumberGuardsPursuing(self.Address, delta);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ModRunOnceProcedureIndex(int delta) => NativeBindings.SF_AIProcess_ModRunOnceProcedureIndex(self.Address, delta);
         public int NumberItemsActivate { get => NativeBindings.SF_AIProcess_NumberItemsActivate_Get(self.Address); set => NativeBindings.SF_AIProcess_NumberItemsActivate_Set(self.Address, value); }
         public AddOnlyGameList<ObjectstoAcquire> Objects => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_AIProcess_Objects(address, ref first, capacity), ObjectstoAcquire.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_AIProcess_Objects), static (address, value) => NativeBindings.SF_AIProcess_Objects_PushBack(address, value.Address)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_AIProcess_Objects(address, ref first, capacity), ObjectstoAcquire.OrNull) };
+        public uint PackageObject { get => NativeBindings.SF_AIProcess_PackageObject_Get(self.Address); set => NativeBindings.SF_AIProcess_PackageObject_Set(self.Address, value); }
         public bool PlayIdle<TActor, TObjectReference>(TActor actor, Idle idle, TObjectReference target) where TActor : IActor where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_PlayIdle(self.Address, actor.Address, idle.Address, target.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ProcessFollow<TActor>(TActor actor, bool advanceProcedure, int moveMode, bool pursue) where TActor : IActor => NativeBindings.SF_AIProcess_ProcessFollow(self.Address, actor.Address, advanceProcedure, moveMode, pursue);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ProcessFollowHigh<TActor>(TActor actor, bool advanceProcedure, int moveMode, bool pursue) where TActor : IActor => NativeBindings.SF_AIProcess_ProcessFollowHigh(self.Address, actor.Address, advanceProcedure, moveMode, pursue);
         public PROCESS_TYPE ProcessLevel { get => (PROCESS_TYPE)BindingUtility.WidenEnum(NativeBindings.SF_AIProcess_ProcessLevel_Get(self.Address)); set => NativeBindings.SF_AIProcess_ProcessLevel_Set(self.Address, (byte)value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void QueueDialogue<TActor>(TActor target, int type, int subtype, Topic topic) where TActor : IActor => NativeBindings.SF_AIProcess_QueueDialogue(self.Address, target.Address, type, subtype, topic.Address);
         public void RandomlyPlaySpecialIdles<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_AIProcess_RandomlyPlaySpecialIdles(self.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool RequestFollowPathing<TFollower, TLeader>(TFollower follower, TLeader leader, BSPathingLocation goal, float followDistance, out bool outBeyondHysteresis, out bool outPathLengthsValid, out float outFollowerPathLength, out float outLeaderPathLength) where TFollower : ICharacter where TLeader : ICharacter => NativeBindings.SF_AIProcess_RequestFollowPathing(self.Address, follower.Address, leader.Address, goal.Address, followDistance, out outBeyondHysteresis, out outPathLengthsValid, out outFollowerPathLength, out outLeaderPathLength);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ResetBumpTimer() => NativeBindings.SF_AIProcess_ResetBumpTimer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ResetDeathForce() => NativeBindings.SF_AIProcess_ResetDeathForce(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ResetHeadHeightOffset() => NativeBindings.SF_AIProcess_ResetHeadHeightOffset(self.Address);
         public ObjectstoAcquire? SavedAcquireObject { get => ObjectstoAcquire.OrNull(NativeBindings.SF_AIProcess_SavedAcquireObject_Get(self.Address)); set => NativeBindings.SF_AIProcess_SavedAcquireObject_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SayDeathDialogue<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_AIProcess_SayDeathDialogue(self.Address, actor.Address);
+        public uint SecondPackageObject { get => NativeBindings.SF_AIProcess_SecondPackageObject_Get(self.Address); set => NativeBindings.SF_AIProcess_SecondPackageObject_Set(self.Address, value); }
         public void Set3DUpdateFlag(RESET_3D_FLAGS flags) => NativeBindings.SF_AIProcess_Set3DUpdateFlag(self.Address, flags);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetAbsorbTimer(float value) => NativeBindings.SF_AIProcess_SetAbsorbTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetActionHeadtrackTarget<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_SetActionHeadtrackTarget(self.Address, target.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetActivationHeight(float value) => NativeBindings.SF_AIProcess_SetActivationHeight(self.Address, value);
         public void SetActorRefraction(float refraction) => NativeBindings.SF_AIProcess_SetActorRefraction(self.Address, refraction);
         public void SetActorsDetectionEvent<TActor, TObjectReference>(TActor actor, NiPoint3 location, int soundLevel, TObjectReference @ref) where TActor : IActor where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_SetActorsDetectionEvent(self.Address, actor.Address, location, soundLevel, @ref.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetAlwaysHit(bool value) => NativeBindings.SF_AIProcess_SetAlwaysHit(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetAnimationAngleModX(float value) => NativeBindings.SF_AIProcess_SetAnimationAngleModX(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetAnimationAngleModZ(float value) => NativeBindings.SF_AIProcess_SetAnimationAngleModZ(self.Address, value);
         public void SetArrested(bool arrested) => NativeBindings.SF_AIProcess_SetArrested(self.Address, arrested);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetAvoidWaitTimer(float value) => NativeBindings.SF_AIProcess_SetAvoidWaitTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetBleedingOut(bool value) => NativeBindings.SF_AIProcess_SetBleedingOut(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetBleedoutAttacker(nint handle) => NativeBindings.SF_AIProcess_SetBleedoutAttacker(self.Address, handle);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetBleedoutParam2B0(float value) => NativeBindings.SF_AIProcess_SetBleedoutParam2B0(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetBleedoutParam2B8(float value) => NativeBindings.SF_AIProcess_SetBleedoutParam2B8(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetBleedoutRate(float rate) => NativeBindings.SF_AIProcess_SetBleedoutRate(self.Address, rate);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetBound(BSBound bound) => NativeBindings.SF_AIProcess_SetBound(self.Address, bound.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetBoundWeapon(Weapon weapon) => NativeBindings.SF_AIProcess_SetBoundWeapon(self.Address, weapon.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetBreathTimer(float value) => NativeBindings.SF_AIProcess_SetBreathTimer(self.Address, value);
         public void SetCachedHeight(float height) => NativeBindings.SF_AIProcess_SetCachedHeight(self.Address, height);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetCombatHeadtrackTarget<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_SetCombatHeadtrackTarget(self.Address, target.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetCrimeToReactTo(Crime crime) => NativeBindings.SF_AIProcess_SetCrimeToReactTo(self.Address, crime.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetCurrentMovementSpeed(float value) => NativeBindings.SF_AIProcess_SetCurrentMovementSpeed(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetCurrentPackage<TPackage, TActor>(TPackage package, TActor actor) where TPackage : IPackage where TActor : IActor => NativeBindings.SF_AIProcess_SetCurrentPackage(self.Address, package.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetCurrentPackageSpell<TMagicItem>(TMagicItem spell) where TMagicItem : IMagicItem => NativeBindings.SF_AIProcess_SetCurrentPackageSpell(self.Address, spell.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetCurrentProcessIdle(Idle idle) => NativeBindings.SF_AIProcess_SetCurrentProcessIdle(self.Address, idle.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetDeathForce(float value) => NativeBindings.SF_AIProcess_SetDeathForce(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetDefaultHeadtrackTarget<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_SetDefaultHeadtrackTarget(self.Address, target.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetDialogueHeadtrackTarget<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_SetDialogueHeadtrackTarget(self.Address, target.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetDoNoDamage(bool value) => NativeBindings.SF_AIProcess_SetDoNoDamage(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetDyingTimer(float value) => NativeBindings.SF_AIProcess_SetDyingTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetExclusiveGreetingTimer(float value) => NativeBindings.SF_AIProcess_SetExclusiveGreetingTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetExitingInstant(bool value) => NativeBindings.SF_AIProcess_SetExitingInstant(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetFaceTargetSourceNode<TNiAVObject>(TNiAVObject node) where TNiAVObject : INiAVObject => NativeBindings.SF_AIProcess_SetFaceTargetSourceNode(self.Address, node.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetForceNextUpdate(bool value) => NativeBindings.SF_AIProcess_SetForceNextUpdate(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetGreetingTimer(float value) => NativeBindings.SF_AIProcess_SetGreetingTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetHeadTrackTargetOffsetTimer(float value) => NativeBindings.SF_AIProcess_SetHeadTrackTargetOffsetTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetHeadTrackTargetTimer(float value) => NativeBindings.SF_AIProcess_SetHeadTrackTargetTimer(self.Address, value);
         public void SetHeadtrackTarget<TActor>(TActor owner, ref NiPoint3 targetPosition) where TActor : IActor => NativeBindings.SF_AIProcess_SetHeadtrackTarget(self.Address, owner.Address, ref targetPosition);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetHighUnk028(ulong value) => NativeBindings.SF_AIProcess_SetHighUnk028(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetIdleTimer(float value) => NativeBindings.SF_AIProcess_SetIdleTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetIsFleeing(bool value) => NativeBindings.SF_AIProcess_SetIsFleeing(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetKillQueued(bool value) => NativeBindings.SF_AIProcess_SetKillQueued(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetLastBumpDirection(float value) => NativeBindings.SF_AIProcess_SetLastBumpDirection(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetLastGreeting(TopicInfo info) => NativeBindings.SF_AIProcess_SetLastGreeting(self.Address, info.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetLightLevel(float value) => NativeBindings.SF_AIProcess_SetLightLevel(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetLightUpdateTime(uint time) => NativeBindings.SF_AIProcess_SetLightUpdateTime(self.Address, time);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetLightingProperty<TBSLightingShaderProperty>(TBSLightingShaderProperty property) where TBSLightingShaderProperty : IBSLightingShaderProperty => NativeBindings.SF_AIProcess_SetLightingProperty(self.Address, property.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetMaxAlpha(float value) => NativeBindings.SF_AIProcess_SetMaxAlpha(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetMiddleHighFlag32D(bool value) => NativeBindings.SF_AIProcess_SetMiddleHighFlag32D(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetNumberGuardsPursuing(uint value) => NativeBindings.SF_AIProcess_SetNumberGuardsPursuing(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetOccupiedFurniture<TActor>(TActor actor, ObjectReference? handle) where TActor : IActor => NativeBindings.SF_AIProcess_SetOccupiedFurniture(self.Address, actor.Address, handle?.Address ?? 0);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetPackDuration(float value) => NativeBindings.SF_AIProcess_SetPackDuration(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetPackageEvaluateTimer(float value) => NativeBindings.SF_AIProcess_SetPackageEvaluateTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetPathLookAtTarget(ObjectReference? handle) => NativeBindings.SF_AIProcess_SetPathLookAtTarget(self.Address, handle?.Address ?? 0);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetPickPocketed(bool value) => NativeBindings.SF_AIProcess_SetPickPocketed(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetPreventCombat(bool value) => NativeBindings.SF_AIProcess_SetPreventCombat(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetProcedureHeadtrackTarget<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_SetProcedureHeadtrackTarget(self.Address, target.Address);
         public void SetRefraction(float refraction) => NativeBindings.SF_AIProcess_SetRefraction(self.Address, refraction);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetReplacedItemType(uint hand, ushort type) => NativeBindings.SF_AIProcess_SetReplacedItemType(self.Address, hand, type);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetRotationSpeedX(float value) => NativeBindings.SF_AIProcess_SetRotationSpeedX(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetRotationSpeedZ(float value) => NativeBindings.SF_AIProcess_SetRotationSpeedZ(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetRotationX(float value) => NativeBindings.SF_AIProcess_SetRotationX(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetRotationY(float value) => NativeBindings.SF_AIProcess_SetRotationY(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetRotationZ(float value) => NativeBindings.SF_AIProcess_SetRotationZ(self.Address, value);
         public void SetRunOncePackage<TPackage, TActor>(TPackage package, TActor actor) where TPackage : IPackage where TActor : IActor => NativeBindings.SF_AIProcess_SetRunOncePackage(self.Address, package.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetRunOnceProcedureIndex(int index) => NativeBindings.SF_AIProcess_SetRunOnceProcedureIndex(self.Address, index);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetSceneHeadTrackTimer(float value) => NativeBindings.SF_AIProcess_SetSceneHeadTrackTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetScriptHeadtrackTarget<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_SetScriptHeadtrackTarget(self.Address, target.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetSoulTrapped() => NativeBindings.SF_AIProcess_SetSoulTrapped(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetSoundDelay(float value) => NativeBindings.SF_AIProcess_SetSoundDelay(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetSummonedCreature(bool value) => NativeBindings.SF_AIProcess_SetSummonedCreature(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetTorchEvaluationTimer(float value) => NativeBindings.SF_AIProcess_SetTorchEvaluationTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetVoiceSubtitle(string subtitle) => NativeBindings.SF_AIProcess_SetVoiceSubtitle(self.Address, subtitle ?? throw new System.ArgumentNullException(nameof(subtitle)));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetVoiceTimeElapsed(float value) => NativeBindings.SF_AIProcess_SetVoiceTimeElapsed(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetVoiceTimer(float value) => NativeBindings.SF_AIProcess_SetVoiceTimer(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetWardState(MagicSystem.WardState state) => NativeBindings.SF_AIProcess_SetWardState(self.Address, state);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetWeaponBone<TNiNode>(TNiNode node) where TNiNode : INiNode => NativeBindings.SF_AIProcess_SetWeaponBone(self.Address, node.Address);
         public bool SetupSpecialIdle<TActor, TObjectReference>(TActor actor, DEFAULT_OBJECTS.DEFAULT_OBJECT action, Idle idle, bool arg5, bool arg6, TObjectReference target) where TActor : IActor where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_SetupSpecialIdle(self.Address, actor.Address, action, idle.Address, arg5, arg6, target.Address);
         public bool SkippedTimeStampForPathing { get => NativeBindings.SF_AIProcess_SkippedTimeStampForPathing_Get(self.Address); set => NativeBindings.SF_AIProcess_SkippedTimeStampForPathing_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void StartFleeFrom<TActor, TObjectReference>(TActor actor, TObjectReference threat) where TActor : IActor where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_StartFleeFrom(self.Address, actor.Address, threat.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void StartInterruptPackage<TActor, TPackage, TObjectReference>(TActor actor, TPackage package, TObjectReference target) where TActor : IActor where TPackage : IPackage where TObjectReference : IObjectReference => NativeBindings.SF_AIProcess_StartInterruptPackage(self.Address, actor.Address, package.Address, target.Address);
         public void StopCurrentIdle<TActor>(TActor actor, bool forceIdleStop) where TActor : IActor => NativeBindings.SF_AIProcess_StopCurrentIdle(self.Address, actor.Address, forceIdleStop);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void StopSoundHandle(int index) => NativeBindings.SF_AIProcess_StopSoundHandle(self.Address, index);
         public uint Target { get => NativeBindings.SF_AIProcess_Target_Get(self.Address); set => NativeBindings.SF_AIProcess_Target_Set(self.Address, value); }
         public float TrackedDamage { get => NativeBindings.SF_AIProcess_TrackedDamage_Get(self.Address); set => NativeBindings.SF_AIProcess_TrackedDamage_Set(self.Address, value); }
         public void Update3DModel<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_AIProcess_Update3DModel(self.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateDetectionModifierTimer() => NativeBindings.SF_AIProcess_UpdateDetectionModifierTimer(self.Address);
         public void UpdateRegenDelay(ActorValue actorValue, float regenDelay) => NativeBindings.SF_AIProcess_UpdateRegenDelay(self.Address, actorValue, regenDelay);
     }
 

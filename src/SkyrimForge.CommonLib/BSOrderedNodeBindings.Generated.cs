@@ -9,6 +9,7 @@ public static class BSOrderedNodeBindings
 {
     extension(BSOrderedNode self)
     {
+        public bool GetUseStaticBound() => NativeBindings.SF_BSOrderedNode_GetUseStaticBound(self.Address);
         public BSOrderedNode.RUNTIME_DATA RuntimeData => BSOrderedNode.RUNTIME_DATA.FromAddress(NativeBindings.SF_BSOrderedNode_GetRuntimeData(self.Address));
     }
 }

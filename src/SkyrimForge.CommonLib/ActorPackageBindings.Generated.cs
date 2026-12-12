@@ -11,15 +11,25 @@ public static class ActorPackageBindings
     {
         public ActorPackage.ACTOR_PACKAGE_FLAG ActorPackageFlags { get => (ActorPackage.ACTOR_PACKAGE_FLAG)NativeBindings.SF_ActorPackage_ActorPackageFlags_Get(self.Address); set => NativeBindings.SF_ActorPackage_ActorPackageFlags_Set(self.Address, (sbyte)value); }
         public int CurrentProcedureIndex { get => NativeBindings.SF_ActorPackage_CurrentProcedureIndex_Get(self.Address); set => NativeBindings.SF_ActorPackage_CurrentProcedureIndex_Set(self.Address, value); }
-        public ActorPackageData? Data { get => ActorPackageData.OrNull(NativeBindings.SF_ActorPackage_Data_Get(self.Address)); set => NativeBindings.SF_ActorPackage_Data_Set(self.Address, value?.Address ?? 0); }
+        public ActorPackageData? Data => ActorPackageData.OrNull(NativeBindings.SF_ActorPackage_Data_Get(self.Address));
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ActorPackage_Delete(self.Address);
         public ushort ModifiedInterruptFlag { get => NativeBindings.SF_ActorPackage_ModifiedInterruptFlag_Get(self.Address); set => NativeBindings.SF_ActorPackage_ModifiedInterruptFlag_Set(self.Address, value); }
         public uint ModifiedPackageFlag { get => NativeBindings.SF_ActorPackage_ModifiedPackageFlag_Get(self.Address); set => NativeBindings.SF_ActorPackage_ModifiedPackageFlag_Set(self.Address, value); }
-        public Package? Package { get => Package.OrNull(NativeBindings.SF_ActorPackage_Package_Get(self.Address)); set => NativeBindings.SF_ActorPackage_Package_Set(self.Address, value?.Address ?? 0); }
+        public Package? Package => Package.OrNull(NativeBindings.SF_ActorPackage_Package_Get(self.Address));
         public BSSpinLock PackageLock => BSSpinLock.FromAddress(NativeBindings.SF_ActorPackage_PackageLock_Get(self.Address));
         public float PackageStartTime { get => NativeBindings.SF_ActorPackage_PackageStartTime_Get(self.Address); set => NativeBindings.SF_ActorPackage_PackageStartTime_Set(self.Address, value); }
         public sbyte PreferredSpeed { get => NativeBindings.SF_ActorPackage_PreferredSpeed_Get(self.Address); set => NativeBindings.SF_ActorPackage_PreferredSpeed_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ReleasePackage(nint handler, nint args) => NativeBindings.SF_ActorPackage_ReleasePackage(self.Address, handler, args);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void Reset<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_ActorPackage_Reset(self.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetData<TActorPackageData>(TActorPackageData data) where TActorPackageData : IActorPackageData => NativeBindings.SF_ActorPackage_SetData(self.Address, data.Address);
+        public void SetPackage<TPackage, TObjectReference, TActor>(TPackage package, TObjectReference target, TActor actor) where TPackage : IPackage where TObjectReference : IObjectReference where TActor : IActor => NativeBindings.SF_ActorPackage_SetPackage(self.Address, package.Address, target.Address, actor.Address);
         public ObjectReference? Target { get => ObjectReference.OrNull(NativeBindings.SF_ActorPackage_Target_Get(self.Address)); set => NativeBindings.SF_ActorPackage_Target_Set(self.Address, value?.Address ?? 0); }
     }
 

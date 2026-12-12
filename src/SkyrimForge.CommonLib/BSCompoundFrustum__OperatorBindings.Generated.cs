@@ -13,6 +13,7 @@ public static class BSCompoundFrustum__OperatorBindings
         public void Delete() => NativeBindings.SF_BSCompoundFrustum__Operator_Delete(self.Address);
         public uint OnFail { get => NativeBindings.SF_BSCompoundFrustum__Operator_OnFail_Get(self.Address); set => NativeBindings.SF_BSCompoundFrustum__Operator_OnFail_Set(self.Address, value); }
         public uint OnPass { get => NativeBindings.SF_BSCompoundFrustum__Operator_OnPass_Get(self.Address); set => NativeBindings.SF_BSCompoundFrustum__Operator_OnPass_Set(self.Address, value); }
+        public BSCompoundFrustum.OperatorType Type { get => (BSCompoundFrustum.OperatorType)NativeBindings.SF_BSCompoundFrustum__Operator_Type_Get(self.Address); set => NativeBindings.SF_BSCompoundFrustum__Operator_Type_Set(self.Address, (int)value); }
     }
 
     extension(BSCompoundFrustum.Operator)

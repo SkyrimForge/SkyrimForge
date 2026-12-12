@@ -10,5 +10,26 @@ public static class ActorMoverBindings
     extension(ActorMover self)
     {
         public Actor? Actor { get => Actor.OrNull(NativeBindings.SF_ActorMover_Actor_Get(self.Address)); set => NativeBindings.SF_ActorMover_Actor_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearGoal() => NativeBindings.SF_ActorMover_ClearGoal(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetPathingDoor(out uint outDoorHandle, BSPathingLocation outLocation) => NativeBindings.SF_ActorMover_GetPathingDoor(self.Address, out outDoorHandle, outLocation.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void PathToReference<TObjectReference>(TObjectReference @ref, float unkFloat, nint unk) where TObjectReference : IObjectReference => NativeBindings.SF_ActorMover_PathToReference(self.Address, @ref.Address, unkFloat, unk);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ResetMovementState() => NativeBindings.SF_ActorMover_ResetMovementState(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool SetGoal(nint request) => NativeBindings.SF_ActorMover_SetGoal(self.Address, request);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void StopMoving(float arg) => NativeBindings.SF_ActorMover_StopMoving(self.Address, arg);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool SubmitBSPathingRequest(BSPathingSolution? solution, out BSPathingRequest? outRequest) => BindingUtility.WriteBack(NativeBindings.SF_ActorMover_SubmitBSPathingRequest(self.Address, solution?.Address ?? 0, out nint outRequestAddress), BSPathingRequest.OrNull(outRequestAddress), out outRequest);
     }
 }

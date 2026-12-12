@@ -9,7 +9,7 @@ public static class BSXAudio2DataSrc__StreamPacketBindings
 {
     extension(BSXAudio2DataSrc.StreamPacket self)
     {
-        public IndexSettableGameList<byte> Data => new(self.Address, static address => Sequences.Read((ref byte first, int capacity) => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Data(address, ref first, capacity), entry => (byte?)entry), static address => GameListUtility.Count<byte>(address, NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Data), static (address, index, value) => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Data_Set(address, index, value));
+        public ReadableGameList<byte> Data => new(self.Address, static address => Sequences.Read((ref byte first, int capacity) => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Data(address, ref first, capacity), entry => (byte?)entry), static address => GameListUtility.Count<byte>(address, NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Data));
         public uint DataOffset { get => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_DataOffset_Get(self.Address); set => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_DataOffset_Set(self.Address, value); }
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSXAudio2DataSrc__StreamPacket_Delete(self.Address);

@@ -1,7 +1,8 @@
 diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
+index dd39fb8a..ef8debd6 100644
 --- a/include/RE/Skyrim.h
 +++ b/include/RE/Skyrim.h
-@@ -1983,6 +1983,7 @@
+@@ -2301,6 +2301,7 @@
  #include "RE/T/TESRegionList.h"
  #include "RE/T/TESResetEvent.h"
  #include "RE/T/TESResolveNPCTemplatesEvent.h"
@@ -11,6 +12,7 @@ diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
  #include "RE/T/TESSoulGem.h"
 diff --git a/include/RE/T/TESSellEvent.h b/include/RE/T/TESSellEvent.h
 new file mode 100644
+index 00000000..14f69fec
 --- /dev/null
 +++ b/include/RE/T/TESSellEvent.h
 @@ -0,0 +1,19 @@

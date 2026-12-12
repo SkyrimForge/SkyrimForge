@@ -31,6 +31,12 @@ public static class TESDataHandlerBindings
         public byte? GetModIndex(string modName) => NativeBindings.SF_TESDataHandler_GetModIndex(self.Address, modName ?? throw new System.ArgumentNullException(nameof(modName)), out byte returnValue) ? returnValue : null;
         public uint GetNextID() => NativeBindings.SF_TESDataHandler_GetNextID(self.Address);
         public TESRegionDataManager? GetRegionDataManager() => TESRegionDataManager.OrNull(NativeBindings.SF_TESDataHandler_GetRegionDataManager(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitFactionReactions() => NativeBindings.SF_TESDataHandler_InitFactionReactions(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitWorldSpacePersistentCells() => NativeBindings.SF_TESDataHandler_InitWorldSpacePersistentCells(self.Address);
         public ReadableGameList<Cell> InteriorCells => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESDataHandler_InteriorCells(address, ref first, capacity), Cell.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESDataHandler_InteriorCells)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESDataHandler_InteriorCells(address, ref first, capacity), Cell.OrNull) };
         public bool IsGeneratedID(uint formID) => NativeBindings.SF_TESDataHandler_IsGeneratedID(self.Address, formID);
         public uint LoadScripts() => NativeBindings.SF_TESDataHandler_LoadScripts(self.Address);
@@ -46,6 +52,12 @@ public static class TESDataHandlerBindings
         public uint NextID { get => NativeBindings.SF_TESDataHandler_NextID_Get(self.Address); set => NativeBindings.SF_TESDataHandler_NextID_Set(self.Address, value); }
         public TESObjectList? ObjectList { get => TESObjectList.OrNull(NativeBindings.SF_TESDataHandler_ObjectList_Get(self.Address)); set => NativeBindings.SF_TESDataHandler_ObjectList_Set(self.Address, value?.Address ?? 0); }
         public TESRegionList? RegionList { get => TESRegionList.OrNull(NativeBindings.SF_TESDataHandler_RegionList_Get(self.Address)); set => NativeBindings.SF_TESDataHandler_RegionList_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool RemoveFile(TESFile file) => NativeBindings.SF_TESDataHandler_RemoveFile(self.Address, file.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UnregisterArchive(string name) => NativeBindings.SF_TESDataHandler_UnregisterArchive(self.Address, name ?? throw new System.ArgumentNullException(nameof(name)));
     }
 
     extension(TESDataHandler)

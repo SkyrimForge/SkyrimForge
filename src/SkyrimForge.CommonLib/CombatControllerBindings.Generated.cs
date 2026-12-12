@@ -16,9 +16,7 @@ public static class CombatControllerBindings
         /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CheckCombatArea<TActor>(TActor atatcker) where TActor : IActor => NativeBindings.SF_CombatController_CheckCombatArea(self.Address, atatcker.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
-        [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
-        public bool CheckStraightPath(ref NiPoint3 dst, float dist, float minDist = -1f) => NativeBindings.SF_CombatController_CheckStraightPath(self.Address, ref dst, dist, minDist);
+        public bool CheckStraightPath(ref NiPoint3 dst, float speed, float minDist = -1f) => NativeBindings.SF_CombatController_CheckStraightPath(self.Address, ref dst, speed, minDist);
         public CombatGroup? CombatGroup { get => CombatGroup.OrNull(NativeBindings.SF_CombatController_CombatGroup_Get(self.Address)); set => NativeBindings.SF_CombatController_CombatGroup_Set(self.Address, value?.Address ?? 0); }
         public CombatStyle? CombatStyle { get => CombatStyle.OrNull(NativeBindings.SF_CombatController_CombatStyle_Get(self.Address)); set => NativeBindings.SF_CombatController_CombatStyle_Set(self.Address, value?.Address ?? 0); }
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>

@@ -9,7 +9,9 @@ public static class CombatTargetLocationBindings
 {
     extension(CombatTargetLocation self)
     {
-        public IndexSettableGameList<float> Angle => new(self.Address, static address => Sequences.Read((ref float first, int capacity) => NativeBindings.SF_CombatTargetLocation_Angle(address, ref first, capacity), entry => (float?)entry), static address => GameListUtility.Count<float>(address, NativeBindings.SF_CombatTargetLocation_Angle), static (address, index, value) => NativeBindings.SF_CombatTargetLocation_Angle_Set(address, index, value));
-        public NiPoint3 V { get => NativeBindings.SF_CombatTargetLocation_V_Get(self.Address); set => NativeBindings.SF_CombatTargetLocation_V_Set(self.Address, value); }
+        public Actor? Actor { get => Actor.OrNull(NativeBindings.SF_CombatTargetLocation_Actor_Get(self.Address)); set => NativeBindings.SF_CombatTargetLocation_Actor_Set(self.Address, value?.Address ?? 0); }
+        public CombatTargetLocation.AngleRange Angle => CombatTargetLocation.AngleRange.FromAddress(NativeBindings.SF_CombatTargetLocation_Angle_Get(self.Address));
+        public NiPoint3 Offset { get => NativeBindings.SF_CombatTargetLocation_Offset_Get(self.Address); set => NativeBindings.SF_CombatTargetLocation_Offset_Set(self.Address, value); }
+        public uint TargetFormID { get => NativeBindings.SF_CombatTargetLocation_TargetFormID_Get(self.Address); set => NativeBindings.SF_CombatTargetLocation_TargetFormID_Set(self.Address, value); }
     }
 }

@@ -14,12 +14,12 @@ public static class INISettingCollectionBindings
         public nint Handle => NativeBindings.SF_INISettingCollection_Handle_Get(self.Address);
         public void InsertSetting(Setting setting) => NativeBindings.SF_INISettingCollection_InsertSetting(self.Address, setting.Address);
         public bool OpenHandle(bool create) => NativeBindings.SF_INISettingCollection_OpenHandle(self.Address, create);
-        public void ReadAllSettings() => NativeBindings.SF_INISettingCollection_ReadAllSettings(self.Address);
+        public bool ReadAllSettings() => NativeBindings.SF_INISettingCollection_ReadAllSettings(self.Address);
         public bool ReadSetting(Setting setting) => NativeBindings.SF_INISettingCollection_ReadSetting(self.Address, setting.Address);
         public void RemoveSetting(Setting setting) => NativeBindings.SF_INISettingCollection_RemoveSetting(self.Address, setting.Address);
         public AddOnlyGameList<Setting> Settings => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_INISettingCollection_Settings(address, ref first, capacity), Setting.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_INISettingCollection_Settings), static (address, value) => NativeBindings.SF_INISettingCollection_Settings_PushBack(address, value.Address)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_INISettingCollection_Settings(address, ref first, capacity), Setting.OrNull) };
         public string SubKey => BindingUtility.CopyFixedString(NativeBindings.SF_INISettingCollection_SubKey_Get(self.Address), 260);
-        public void WriteAllSettings() => NativeBindings.SF_INISettingCollection_WriteAllSettings(self.Address);
+        public bool WriteAllSettings() => NativeBindings.SF_INISettingCollection_WriteAllSettings(self.Address);
         public bool WriteSetting(Setting setting) => NativeBindings.SF_INISettingCollection_WriteSetting(self.Address, setting.Address);
     }
 }

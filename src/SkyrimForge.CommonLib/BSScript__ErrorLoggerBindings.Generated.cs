@@ -11,6 +11,9 @@ public static class BSScript__ErrorLoggerBindings
     extension<T>(T self) where T : BSScript.IErrorLogger
     {
         public void PostErrorImpl(string message, BSScript.ErrorLogger.Severity severity) => NativeBindings.SF_BSScript__ErrorLogger_PostErrorImpl(self.Address, message ?? throw new System.ArgumentNullException(nameof(message)), severity);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void PostMessageBySeverity(string message, BSScript.ErrorLogger.Severity severity) => NativeBindings.SF_BSScript__ErrorLogger_PostMessageBySeverity(self.Address, message ?? throw new System.ArgumentNullException(nameof(message)), severity);
         public void ResetImpl() => NativeBindings.SF_BSScript__ErrorLogger_ResetImpl(self.Address);
         public ReadableGameList<KeyValuePair<uint, BSScript.ErrorLogger.PerThreadErrorCounts>> ThreadErrors => new(self.Address, static address => Sequences.Read((ref Entry_uint_BSScript_ErrorLogger_PerThreadErrorCounts first, int capacity) => NativeBindings.SF_BSScript__ErrorLogger_ThreadErrors(address, ref first, capacity), entry => BSScript.ErrorLogger.PerThreadErrorCounts.OrNull(entry.Value) is { } v ? Sequences.Pair(entry.Key, v) : null), static address => GameListUtility.Count<Entry_uint_BSScript_ErrorLogger_PerThreadErrorCounts>(address, NativeBindings.SF_BSScript__ErrorLogger_ThreadErrors));
         public BSSpinLock ThreadErrorsLock => BSSpinLock.FromAddress(NativeBindings.SF_BSScript__ErrorLogger_ThreadErrorsLock_Get(self.Address));

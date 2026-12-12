@@ -1,0 +1,13 @@
+diff --git a/src/RE/T/TES.cpp b/src/RE/T/TES.cpp
+index f0014593..c2293ed3 100644
+--- a/src/RE/T/TES.cpp
++++ b/src/RE/T/TES.cpp
+@@ -67,7 +67,7 @@ namespace RE
+ 								if (const auto cellCoords = cell->GetCoordinates(); cellCoords) {
+ 									const NiPoint2 worldPos{ cellCoords->worldX, cellCoords->worldY };
+ 									if (worldPos.x < xPlus && (worldPos.x + 4096.0f) > xMinus && worldPos.y < yPlus && (worldPos.y + 4096.0f) > yMinus) {
+-										return a_callback(cell);
++										a_callback(cell);
+ 									}
+ 								}
+ 							}

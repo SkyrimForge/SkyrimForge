@@ -1,4 +1,5 @@
 diff --git a/include/RE/T/TES.h b/include/RE/T/TES.h
+index 745ede4c..15c3f2e3 100644
 --- a/include/RE/T/TES.h
 +++ b/include/RE/T/TES.h
 @@ -54,9 +54,16 @@ namespace RE

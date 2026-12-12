@@ -12,6 +12,9 @@ public static class TESQuestStageBindings
         public QUEST_STAGE_DATA Data => QUEST_STAGE_DATA.FromAddress(NativeBindings.SF_TESQuestStage_Data_Get(self.Address));
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_TESQuestStage_Delete(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public TESQuestStageItem? GetStageItem(byte index) => TESQuestStageItem.OrNull(NativeBindings.SF_TESQuestStage_GetStageItem(self.Address, index));
     }
 
     extension(TESQuestStage)

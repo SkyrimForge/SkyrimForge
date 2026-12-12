@@ -13,11 +13,14 @@ public static class CombatManagerBindings
         public uint CombatCount { get => NativeBindings.SF_CombatManager_CombatCount_Get(self.Address); set => NativeBindings.SF_CombatManager_CombatCount_Set(self.Address, value); }
         public ReadableGameList<CombatGroup> CombatGroups => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_CombatManager_CombatGroups(address, ref first, capacity), CombatGroup.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_CombatManager_CombatGroups)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_CombatManager_CombatGroups(address, ref first, capacity), CombatGroup.OrNull) };
         public CombatThreatMap? CombatThreatMap { get => CombatThreatMap.OrNull(NativeBindings.SF_CombatManager_CombatThreatMap_Get(self.Address)); set => NativeBindings.SF_CombatManager_CombatThreatMap_Set(self.Address, value?.Address ?? 0); }
+        public CombatCoverLocationMap? CoverLocationMap { get => CombatCoverLocationMap.OrNull(NativeBindings.SF_CombatManager_CoverLocationMap_Get(self.Address)); set => NativeBindings.SF_CombatManager_CoverLocationMap_Set(self.Address, value?.Address ?? 0); }
+        public nint DebugData => NativeBindings.SF_CombatManager_DebugData_Get(self.Address);
         public uint GroupCount { get => NativeBindings.SF_CombatManager_GroupCount_Get(self.Address); set => NativeBindings.SF_CombatManager_GroupCount_Set(self.Address, value); }
         public ReadableGameList<KeyValuePair<Actor, ulong>> LocalActorTargetingMap => new(self.Address, static address => Sequences.Read((ref Entry_Actor_ulong first, int capacity) => NativeBindings.SF_CombatManager_LocalActorTargetingMap(address, ref first, capacity), entry => Actor.OrNull(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null), static address => GameListUtility.Count<Entry_Actor_ulong>(address, NativeBindings.SF_CombatManager_LocalActorTargetingMap));
         public BSReadWriteLock Lock => BSReadWriteLock.FromAddress(NativeBindings.SF_CombatManager_Lock_Get(self.Address));
         public AITimeStamp MusicStartedTimeStamp => AITimeStamp.FromAddress(NativeBindings.SF_CombatManager_MusicStartedTimeStamp_Get(self.Address));
         public AITimer MusicStopTimer => AITimer.FromAddress(NativeBindings.SF_CombatManager_MusicStopTimer_Get(self.Address));
         public AITimer MusicUpdateTimer => AITimer.FromAddress(NativeBindings.SF_CombatManager_MusicUpdateTimer_Get(self.Address));
+        public CombatTargetLocationMap? TargetLocationMap { get => CombatTargetLocationMap.OrNull(NativeBindings.SF_CombatManager_TargetLocationMap_Get(self.Address)); set => NativeBindings.SF_CombatManager_TargetLocationMap_Set(self.Address, value?.Address ?? 0); }
     }
 }

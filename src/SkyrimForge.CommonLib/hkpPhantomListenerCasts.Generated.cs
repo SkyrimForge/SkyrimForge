@@ -7,7 +7,13 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
+    internal static partial nint SF_hkpPhantomListenerCast_TESTrapListener(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpPhantomListenerCast_ahkpCharacterProxy(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpPhantomListenerCast_bhkTrapListener(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpPhantomListenerCast_hkpCharacterProxy(nint self);
@@ -22,7 +28,9 @@ public static class hkpPhantomListenerCasts
 {
     extension(hkpPhantomListener self)
     {
+        public TESTrapListener? AsTESTrapListener() => TESTrapListener.OrNull(NativeBindings.SF_hkpPhantomListenerCast_TESTrapListener(self.Address));
         public ahkpCharacterProxy? AsahkpCharacterProxy() => ahkpCharacterProxy.OrNull(NativeBindings.SF_hkpPhantomListenerCast_ahkpCharacterProxy(self.Address));
+        public bhkTrapListener? AsbhkTrapListener() => bhkTrapListener.OrNull(NativeBindings.SF_hkpPhantomListenerCast_bhkTrapListener(self.Address));
         public hkpCharacterProxy? AshkpCharacterProxy() => hkpCharacterProxy.OrNull(NativeBindings.SF_hkpPhantomListenerCast_hkpCharacterProxy(self.Address));
     }
 }

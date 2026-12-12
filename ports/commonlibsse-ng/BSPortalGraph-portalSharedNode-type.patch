@@ -1,5 +1,5 @@
 diff --git a/include/RE/B/BSPortalGraph.h b/include/RE/B/BSPortalGraph.h
-index dcb23a3..c3dc229 100644
+index dcb23a37..c3dc229f 100644
 --- a/include/RE/B/BSPortalGraph.h
 +++ b/include/RE/B/BSPortalGraph.h
 @@ -49,7 +49,7 @@ namespace RE

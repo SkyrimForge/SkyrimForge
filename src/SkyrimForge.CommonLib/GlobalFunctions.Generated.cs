@@ -14,6 +14,9 @@ public static class GlobalFunctions
     public static void FlashHUDMeter(ActorValue av) => NativeBindings.SF_FlashHUDMeter(av);
     public static OBJECT_TYPE FormTypeToObjectType(FormType formType) => NativeBindings.SF_FormTypeToObjectType(formType);
     public static string? FormTypeToString(FormType formType) => BindingUtility.CopyString(NativeBindings.SF_FormTypeToString(formType, out int length), length);
+    /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+    [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+    public static int GetDialogueExpressionFromEmotion(uint emotion) => NativeBindings.SF_GetDialogueExpressionFromEmotion(emotion);
     public static uint GetDurationOfApplicationRunTime() => NativeBindings.SF_GetDurationOfApplicationRunTime();
     public static HUD_MESSAGE_TYPE GetHUDMessageType(HUD_MESSAGE_TYPE seValue) => NativeBindings.SF_GetHUDMessageType(seValue);
     public static Setting? GetINISetting(string name) => Setting.OrNull(NativeBindings.SF_GetINISetting(name ?? throw new System.ArgumentNullException(nameof(name))));

@@ -11,6 +11,7 @@ public static class ExtraGIDBufferBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_ExtraGIDBuffer_Delete(self.Address);
+        public uint Size { get => NativeBindings.SF_ExtraGIDBuffer_Size_Get(self.Address); set => NativeBindings.SF_ExtraGIDBuffer_Size_Set(self.Address, value); }
     }
 
     extension(ExtraGIDBuffer)

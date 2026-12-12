@@ -19,7 +19,7 @@ public static class InterfaceStrings__RUNTIME_DATABindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no creationClubMenu of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA_creationClubMenu, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_InterfaceStrings_VR_RUNTIME_DATA_creationClubMenu, DiagnosticId = "SF0002")]
         public string? CreationClubMenu { get => Marshal.PtrToStringUTF8(NativeBindings.SF_InterfaceStrings__RUNTIME_DATA_CreationClubMenu_Get(self.Address)); set => NativeBindings.SF_InterfaceStrings__RUNTIME_DATA_CreationClubMenu_Set(self.Address, value); }
         public string DiamondMarker { get => BindingUtility.CopyNonNullString(NativeBindings.SF_InterfaceStrings__RUNTIME_DATA_DiamondMarker_Get(self.Address)); set => NativeBindings.SF_InterfaceStrings__RUNTIME_DATA_DiamondMarker_Set(self.Address, value); }
         public string DmfoStr { get => BindingUtility.CopyNonNullString(NativeBindings.SF_InterfaceStrings__RUNTIME_DATA_DmfoStr_Get(self.Address)); set => NativeBindings.SF_InterfaceStrings__RUNTIME_DATA_DmfoStr_Set(self.Address, value); }

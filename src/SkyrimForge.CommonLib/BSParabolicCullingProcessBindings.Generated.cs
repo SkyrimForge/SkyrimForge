@@ -11,8 +11,9 @@ public static class BSParabolicCullingProcessBindings
     {
         public BSShaderAccumulator? BackHemisphereAccumulator => BSShaderAccumulator.OrNull(NativeBindings.SF_BSParabolicCullingProcess_BackHemisphereAccumulator_Get(self.Address));
         public NiPlane EquatorialPlane => NiPlane.FromAddress(NativeBindings.SF_BSParabolicCullingProcess_EquatorialPlane_Get(self.Address));
-        public NiCamera? LightCamera => NiCamera.OrNull(NativeBindings.SF_BSParabolicCullingProcess_LightCamera_Get(self.Address));
+        public BSParabolicCullingProcess.VR_RUNTIME_DATA? GetVRRuntimeData() => BSParabolicCullingProcess.VR_RUNTIME_DATA.OrNull(NativeBindings.SF_BSParabolicCullingProcess_GetVRRuntimeData(self.Address));
         public NiPoint3 LightPosition { get => NativeBindings.SF_BSParabolicCullingProcess_LightPosition_Get(self.Address); set => NativeBindings.SF_BSParabolicCullingProcess_LightPosition_Set(self.Address, value); }
         public float LightRadius { get => NativeBindings.SF_BSParabolicCullingProcess_LightRadius_Get(self.Address); set => NativeBindings.SF_BSParabolicCullingProcess_LightRadius_Set(self.Address, value); }
+        public BSParabolicCullingProcess.RUNTIME_DATA RuntimeData => BSParabolicCullingProcess.RUNTIME_DATA.FromAddress(NativeBindings.SF_BSParabolicCullingProcess_GetRuntimeData(self.Address));
     }
 }

@@ -11,6 +11,7 @@ public static class bhkWorld__AE1799_RUNTIME_DATABindings
     {
         public float Damping { get => NativeBindings.SF_bhkWorld__AE1799_RUNTIME_DATA_Damping_Get(self.Address); set => NativeBindings.SF_bhkWorld__AE1799_RUNTIME_DATA_Damping_Set(self.Address, value); }
         public float Tau { get => NativeBindings.SF_bhkWorld__AE1799_RUNTIME_DATA_Tau_Get(self.Address); set => NativeBindings.SF_bhkWorld__AE1799_RUNTIME_DATA_Tau_Set(self.Address, value); }
+        public bool ToggleCollision { get => NativeBindings.SF_bhkWorld__AE1799_RUNTIME_DATA_ToggleCollision_Get(self.Address); set => NativeBindings.SF_bhkWorld__AE1799_RUNTIME_DATA_ToggleCollision_Set(self.Address, value); }
         public bhkWorldCinfo WorldCinfo => bhkWorldCinfo.FromAddress(NativeBindings.SF_bhkWorld__AE1799_RUNTIME_DATA_WorldCinfo_Get(self.Address));
     }
 }

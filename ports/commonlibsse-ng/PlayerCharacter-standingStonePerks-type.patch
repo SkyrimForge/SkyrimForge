@@ -1,4 +1,5 @@
 diff --git a/include/RE/P/PlayerCharacter.h b/include/RE/P/PlayerCharacter.h
+index f20a09c3..9407d1cd 100644
 --- a/include/RE/P/PlayerCharacter.h
 +++ b/include/RE/P/PlayerCharacter.h
 @@ -529,6 +529,14 @@ namespace RE
@@ -16,7 +17,7 @@ diff --git a/include/RE/P/PlayerCharacter.h b/include/RE/P/PlayerCharacter.h
  		struct PlayerSkills
  		{
  		public:
-@@ -832,7 +840,7 @@ namespace RE
+@@ -975,7 +983,7 @@ namespace RE
  	BGSNote*                                                unusedNote2;                              /* 4A8 */                                                                                                                               \
  	BSTArray<PerkRankData*>                                 addedPerks;                               /* 4B0 */                                                                                                                               \
  	BSTArray<BGSPerk*>                                      perks;                                    /* 4C8 */                                                                                                                               \
@@ -25,7 +26,7 @@ diff --git a/include/RE/P/PlayerCharacter.h b/include/RE/P/PlayerCharacter.h
  	BSTArray<ObjectRefHandle>                               currentMapMarkers;                        /* 4F8 */                                                                                                                               \
  	BSTArray<BSTTuple<NiPoint3, AITimeStamp>>               velocityArray;                            /* 510 */                                                                                                                               \
  	BSTArray<ProjectileHandle>                              runesCast;                                /* 528 */                                                                                                                               \
-@@ -985,7 +993,7 @@ namespace RE
+@@ -1128,7 +1136,7 @@ namespace RE
  	BGSNote*                                                unusedNote2;                              /* A98 - Used for unimplemented formtype BGSNote */                                                                                                                                                                                                                                                 \
  	BSTArray<PerkRankData*>                                 addedPerks;                               /* AA0 these 3 here gotta be fixed - guessed based on ae8 */                                                                                                                                                                                                                                        \
  	BSTArray<BGSPerk*>                                      perks;                                    /* AB8 guess */                                                                                                                                                                                                                                                                                     \

@@ -9,6 +9,7 @@ public static class MagicMenuBindings
 {
     extension(MagicMenu self)
     {
+        public MenuEventHandler AsMenuEventHandler() => MenuEventHandler.FromAddress(NativeBindings.SF_MagicMenu_AsMenuEventHandler(self.Address));
         public MagicMenu.RUNTIME_DATA RuntimeData => MagicMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_MagicMenu_GetRuntimeData(self.Address));
     }
 }

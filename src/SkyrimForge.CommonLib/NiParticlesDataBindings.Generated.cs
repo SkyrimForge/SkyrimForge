@@ -9,8 +9,11 @@ public static class NiParticlesDataBindings
 {
     extension<T>(T self) where T : INiParticlesData
     {
+        public NiBound Bound => NiBound.FromAddress(NativeBindings.SF_NiParticlesData_Bound_Get(self.Address));
         public void CalculateNormals() => NativeBindings.SF_NiParticlesData_CalculateNormals(self.Address);
         public ushort GetActiveVertexCount() => NativeBindings.SF_NiParticlesData_GetActiveVertexCount(self.Address);
+        public bool HasRotations { get => NativeBindings.SF_NiParticlesData_HasRotations_Get(self.Address); set => NativeBindings.SF_NiParticlesData_HasRotations_Set(self.Address, value); }
+        public ushort MaxNumVertices { get => NativeBindings.SF_NiParticlesData_MaxNumVertices_Get(self.Address); set => NativeBindings.SF_NiParticlesData_MaxNumVertices_Set(self.Address, value); }
         public NiParticlesData.PARTICLES_RUNTIME_DATA ParticlesRuntimeData => NiParticlesData.PARTICLES_RUNTIME_DATA.FromAddress(NativeBindings.SF_NiParticlesData_GetParticlesRuntimeData(self.Address));
         public void RemoveParticle(ushort particleCount) => NativeBindings.SF_NiParticlesData_RemoveParticle(self.Address, particleCount);
         public void SetActiveVertexCount(ushort vertexCount) => NativeBindings.SF_NiParticlesData_SetActiveVertexCount(self.Address, vertexCount);

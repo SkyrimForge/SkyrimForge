@@ -10,7 +10,7 @@ public static class hkbVariableBindingSetBindings
     extension(hkbVariableBindingSet self)
     {
         public ReadableGameList<hkbVariableBindingSet.Binding> Bindings => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkbVariableBindingSet_Bindings(address, ref first, capacity), hkbVariableBindingSet.Binding.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkbVariableBindingSet_Bindings)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkbVariableBindingSet_Bindings(address, ref first, capacity), hkbVariableBindingSet.Binding.OrNull) };
-        public int IndexOfActivationBinding { get => NativeBindings.SF_hkbVariableBindingSet_IndexOfActivationBinding_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet_IndexOfActivationBinding_Set(self.Address, value); }
-        public bool NeedsValueAtActivation { get => NativeBindings.SF_hkbVariableBindingSet_NeedsValueAtActivation_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet_NeedsValueAtActivation_Set(self.Address, value); }
+        public bool HasOutputBinding { get => NativeBindings.SF_hkbVariableBindingSet_HasOutputBinding_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet_HasOutputBinding_Set(self.Address, value); }
+        public int IndexOfBindingToEnable { get => NativeBindings.SF_hkbVariableBindingSet_IndexOfBindingToEnable_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet_IndexOfBindingToEnable_Set(self.Address, value); }
     }
 }

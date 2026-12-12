@@ -17,6 +17,7 @@ public static class NiNodeBindings
         public void DetachChildAt(uint idx, out NiAVObject? childOut) { NativeBindings.SF_NiNode_DetachChildAt_2(self.Address, idx, out nint childOutAddress); childOut = NiAVObject.OrNull(childOutAddress); }
         public IReadOnlyList<NiAVObject> GetChildren() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_NiNode_GetChildren(self.Address, ref first, capacity), NiAVObject.OrNull);
         public void InsertChildAt<TNiAVObject>(uint idx, TNiAVObject child) where TNiAVObject : INiAVObject => NativeBindings.SF_NiNode_InsertChildAt(self.Address, idx, child.Address);
+        public bool RegisterAddonNodeEmitters() => NativeBindings.SF_NiNode_RegisterAddonNodeEmitters(self.Address);
         public void SetAt<TNiAVObject>(uint idx, TNiAVObject child) where TNiAVObject : INiAVObject => NativeBindings.SF_NiNode_SetAt(self.Address, idx, child.Address);
         public void SetAt<TNiAVObject>(uint idx, TNiAVObject child, out NiAVObject? childOut) where TNiAVObject : INiAVObject { NativeBindings.SF_NiNode_SetAt_2(self.Address, idx, child.Address, out nint childOutAddress); childOut = NiAVObject.OrNull(childOutAddress); }
         public void UpdateUpwardPass(NiUpdateData data) => NativeBindings.SF_NiNode_UpdateUpwardPass(self.Address, data.Address);

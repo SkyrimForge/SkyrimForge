@@ -1,4 +1,5 @@
 diff --git a/include/RE/B/BGSConstructFormsInAllFilesMap.h b/include/RE/B/BGSConstructFormsInAllFilesMap.h
+index e371ae31..b1a62f32 100644
 --- a/include/RE/B/BGSConstructFormsInAllFilesMap.h
 +++ b/include/RE/B/BGSConstructFormsInAllFilesMap.h
 @@ -75,10 +75,10 @@ namespace RE

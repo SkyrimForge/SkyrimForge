@@ -294,7 +294,7 @@ public readonly record struct TriggerLeaveEventArgs(ObjectReference? Trigger, Ob
 /// <summary>Arguments for <see cref="IGameEvents.OnUniqueIDChange"/>, the game's TESUniqueIDChangeEvent.</summary>
 public readonly record struct UniqueIDChangeEventArgs(FormId<Form>? OldBaseID, FormId<Form>? NewBaseID, FormId<Form>? ObjectID, ushort OldUniqueID, ushort NewUniqueID);
 
-/// <summary>Arguments for <see cref="IGameEvents.OnUserEventEnabled"/>, the game's UserEventEnabled.</summary>
+/// <summary>Arguments for <see cref="IGameEvents.OnUserEventEnabled"/>, the game's UserEventEnabledEvent.</summary>
 public readonly record struct UserEventEnabledEventArgs(UserEvents.USER_EVENT_FLAG NewUserEventFlag, UserEvents.USER_EVENT_FLAG OldUserEventFlag);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnWaitStart"/>, the game's TESWaitStartEvent, for which CommonLib declares no public fields.</summary>

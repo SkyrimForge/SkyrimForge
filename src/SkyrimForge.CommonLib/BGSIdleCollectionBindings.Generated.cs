@@ -15,6 +15,9 @@ public static class BGSIdleCollectionBindings
         public BGSIdleCollection.IdleFlags GetIdleFlags() => (BGSIdleCollection.IdleFlags)NativeBindings.SF_BGSIdleCollection_IdleFlags_Get(self.Address);
         public void SetIdleFlags(BGSIdleCollection.IdleFlags value) => NativeBindings.SF_BGSIdleCollection_IdleFlags_Set(self.Address, (sbyte)value);
         public ReplaceableGameList<Idle> Idles => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSIdleCollection_Idles(address, ref first, capacity), Idle.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSIdleCollection_Idles), static (address, entries) => NativeBindings.SF_BGSIdleCollection_Idles_Set(address, [.. System.Linq.Enumerable.Select(entries, entry => entry.Address)], entries.Count)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSIdleCollection_Idles(address, ref first, capacity), Idle.OrNull) };
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitComponent<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_BGSIdleCollection_InitComponent(self.Address, owner.Address);
         public bool RemoveIdle(Idle idle) => NativeBindings.SF_BGSIdleCollection_RemoveIdle(self.Address, idle.Address);
         public float TimerCheckForIdle { get => NativeBindings.SF_BGSIdleCollection_TimerCheckForIdle_Get(self.Address); set => NativeBindings.SF_BGSIdleCollection_TimerCheckForIdle_Set(self.Address, value); }
     }

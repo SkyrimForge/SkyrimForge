@@ -9,6 +9,7 @@ public static class AnimationObjectsBindings
 {
     extension(AnimationObjects self)
     {
+        public ReadableGameList<AnimationObject> GetAnimationObjects() => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_AnimationObjects_AnimationObjects(address, ref first, capacity), AnimationObject.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_AnimationObjects_AnimationObjects)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_AnimationObjects_AnimationObjects(address, ref first, capacity), AnimationObject.OrNull) };
         public BSSpinLock Lock => BSSpinLock.FromAddress(NativeBindings.SF_AnimationObjects_Lock_Get(self.Address));
     }
 }

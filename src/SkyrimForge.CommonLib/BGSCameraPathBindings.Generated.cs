@@ -12,8 +12,14 @@ public static class BGSCameraPathBindings
         public NiFormArray? ChildPaths { get => NiFormArray.OrNull(NativeBindings.SF_BGSCameraPath_ChildPaths_Get(self.Address)); set => NativeBindings.SF_BGSCameraPath_ChildPaths_Set(self.Address, value?.Address ?? 0); }
         public TESCondition Conditions => TESCondition.FromAddress(NativeBindings.SF_BGSCameraPath_Conditions_Get(self.Address));
         public PATH_DATA Data => PATH_DATA.FromAddress(NativeBindings.SF_BGSCameraPath_Data_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public NiFormArray? GetOrCreateChildPaths() => NiFormArray.OrNull(NativeBindings.SF_BGSCameraPath_GetOrCreateChildPaths(self.Address));
         public BGSCameraPath? ParentPath { get => BGSCameraPath.OrNull(NativeBindings.SF_BGSCameraPath_ParentPath_Get(self.Address)); set => NativeBindings.SF_BGSCameraPath_ParentPath_Set(self.Address, value?.Address ?? 0); }
         public BGSCameraPath? PrevPath { get => BGSCameraPath.OrNull(NativeBindings.SF_BGSCameraPath_PrevPath_Get(self.Address)); set => NativeBindings.SF_BGSCameraPath_PrevPath_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ResolveParentPath() => NativeBindings.SF_BGSCameraPath_ResolveParentPath(self.Address);
         public AddOnlyGameList<BGSCameraShot> Shots => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSCameraPath_Shots(address, ref first, capacity), BGSCameraShot.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSCameraPath_Shots), static (address, value) => NativeBindings.SF_BGSCameraPath_Shots_PushBack(address, value.Address)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSCameraPath_Shots(address, ref first, capacity), BGSCameraShot.OrNull) };
     }
 }

@@ -9,7 +9,6 @@ public static class hkbGeneratorBindings
 {
     extension<T>(T self) where T : IhkbGenerator
     {
-        public void Generate(hkbContext context) => NativeBindings.SF_hkbGenerator_Generate(self.Address, context.Address);
-        public void UpdateSync(hkbContext context) => NativeBindings.SF_hkbGenerator_UpdateSync(self.Address, context.Address);
+        public void UpdateSync(hkbContext context, nint nodeInfo) => NativeBindings.SF_hkbGenerator_UpdateSync(self.Address, context.Address, nodeInfo);
     }
 }

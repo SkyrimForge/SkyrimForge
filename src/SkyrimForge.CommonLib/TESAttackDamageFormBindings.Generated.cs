@@ -9,7 +9,10 @@ public static class TESAttackDamageFormBindings
 {
     extension(TESAttackDamageForm self)
     {
-        public ushort AttackDamage { get => NativeBindings.SF_TESAttackDamageForm_AttackDamage_Get(self.Address); set => NativeBindings.SF_TESAttackDamageForm_AttackDamage_Set(self.Address, value); }
+        public ushort AttackDamage => NativeBindings.SF_TESAttackDamageForm_AttackDamage_Get(self.Address);
         public ushort GetAttackDamage() => NativeBindings.SF_TESAttackDamageForm_GetAttackDamage(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetAttackDamage(ushort damage) => NativeBindings.SF_TESAttackDamageForm_SetAttackDamage(self.Address, damage);
     }
 }

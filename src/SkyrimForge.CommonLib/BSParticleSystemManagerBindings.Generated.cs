@@ -9,7 +9,21 @@ public static class BSParticleSystemManagerBindings
 {
     extension(BSParticleSystemManager self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddEmitterObject<TNiAVObject>(uint index, TNiAVObject emitterObject) where TNiAVObject : INiAVObject => NativeBindings.SF_BSParticleSystemManager_AddEmitterObject(self.Address, index, emitterObject.Address);
         public BSMasterParticleSystem? GetMasterParticleSystemAt(uint index) => BSMasterParticleSystem.OrNull(NativeBindings.SF_BSParticleSystemManager_GetMasterParticleSystemAt(self.Address, index));
         public bool IsValidMasterParticleSystem(uint index) => NativeBindings.SF_BSParticleSystemManager_IsValidMasterParticleSystem(self.Address, index);
+        public BSParticleSystemManager.PARTICLE_SYSTEM_MANAGER_RUNTIME_DATA ParticleSystemManagerRuntimeData => BSParticleSystemManager.PARTICLE_SYSTEM_MANAGER_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSParticleSystemManager_GetParticleSystemManagerRuntimeData(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateMasterParticleSystemAt(NiUpdateData data, uint index) => NativeBindings.SF_BSParticleSystemManager_UpdateMasterParticleSystemAt(self.Address, data.Address, index);
+    }
+
+    extension(BSParticleSystemManager)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static BSParticleSystemManager? GetSingleton() => BSParticleSystemManager.OrNull(NativeBindings.SF_BSParticleSystemManager_GetSingleton());
     }
 }

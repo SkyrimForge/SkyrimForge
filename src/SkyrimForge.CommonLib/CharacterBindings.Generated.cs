@@ -9,6 +9,88 @@ public static class CharacterBindings
 {
     extension<T>(T self) where T : ICharacter
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int ActivatePathingDoor(nint doorInfo) => NativeBindings.SF_Character_ActivatePathingDoor(self.Address, doorInfo);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float CalculateRadius() => NativeBindings.SF_Character_CalculateRadius(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool CastShoutWord<TObjectReference>(Shout shout, uint wordIndex, TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_Character_CastShoutWord(self.Address, shout.Address, wordIndex, target.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool CollectFollowers(nint @out) => NativeBindings.SF_Character_CollectFollowers(self.Address, @out);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int DispatchMovementMessage<TMovementMessage>(TMovementMessage message) where TMovementMessage : IMovementMessage => NativeBindings.SF_Character_DispatchMovementMessage(self.Address, message.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void GetAnticipatedLocation(float time, out NiPoint3 outLocation) => NativeBindings.SF_Character_GetAnticipatedLocation(self.Address, time, out outLocation);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetCombatGroundAttackDuration() => NativeBindings.SF_Character_GetCombatGroundAttackDuration(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetCombatHoverDuration() => NativeBindings.SF_Character_GetCombatHoverDuration(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetCombatPerchAttackDuration() => NativeBindings.SF_Character_GetCombatPerchAttackDuration(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetFollowersSpacing() => NativeBindings.SF_Character_GetFollowersSpacing(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetFollowersTotalSpacing(nint followers, float spacing) => NativeBindings.SF_Character_GetFollowersTotalSpacing(self.Address, followers, spacing);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int GetInitialDataType(uint changeFlags) => NativeBindings.SF_Character_GetInitialDataType(self.Address, changeFlags);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetLookAtHeadingMaxAngle() => NativeBindings.SF_Character_GetLookAtHeadingMaxAngle(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetSpeedMultScale() => NativeBindings.SF_Character_GetSpeedMultScale(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsTalkingToPC() => NativeBindings.SF_Character_IsTalkingToPC(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsTargetDetected<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_Character_IsTargetDetected(self.Address, target.Address);
+        public void MoveToPackageLocation(bool useSavedPackage) => NativeBindings.SF_Character_MoveToPackageLocation(self.Address, useSavedPackage);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void MoveToPackageLocationEx(bool useSavedPackage, out PathingRequestClosePoint? outRequest) { NativeBindings.SF_Character_MoveToPackageLocationEx(self.Address, useSavedPackage, out nint outRequestAddress); outRequest = PathingRequestClosePoint.OrNull(outRequestAddress); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ObserveCorpse<TObjectReference>(TObjectReference corpse) where TObjectReference : IObjectReference => NativeBindings.SF_Character_ObserveCorpse(self.Address, corpse.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void PathToPathingLocation(BSPathingLocation location, float distance, nint avoid) => NativeBindings.SF_Character_PathToPathingLocation(self.Address, location.Address, distance, avoid);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RefreshCachedValues() => NativeBindings.SF_Character_RefreshCachedValues(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool RefreshKnowledgeOf<TObjectReference, TDetectionListener>(TObjectReference target, TDetectionListener listener, int level) where TObjectReference : IObjectReference where TDetectionListener : IDetectionListener => NativeBindings.SF_Character_RefreshKnowledgeOf(self.Address, target.Address, listener.Address, level);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RefreshPackageStartLocation() => NativeBindings.SF_Character_RefreshPackageStartLocation(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ReleaseOccupiedFurniture() => NativeBindings.SF_Character_ReleaseOccupiedFurniture(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ResumeOccupiedFurniture() => NativeBindings.SF_Character_ResumeOccupiedFurniture(self.Address);
         public void SetAnimationDrivenMotion(bool active) => NativeBindings.SF_Character_SetAnimationDrivenMotion(self.Address, active);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool SetPathingGoalWithAvoidNode(nint request) => NativeBindings.SF_Character_SetPathingGoalWithAvoidNode(self.Address, request);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool UpdateBleedoutOrKill<TObjectReference>(TObjectReference attacker, float health) where TObjectReference : IObjectReference => NativeBindings.SF_Character_UpdateBleedoutOrKill(self.Address, attacker.Address, health);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdatePackageStartLocationIfCurrentLoc() => NativeBindings.SF_Character_UpdatePackageStartLocationIfCurrentLoc(self.Address);
     }
 }

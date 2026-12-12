@@ -9,7 +9,9 @@ public static class hkpShapeCollectionFilterBindings
 {
     extension(hkpShapeCollectionFilter self)
     {
-        public bool IsCollisionEnabled1<TInput, TBodyA, TBodyB, TShapeB>(TInput input, TBodyA bodyA, TBodyB bodyB, TShapeB shapeB, uint key) where TInput : IhkpCollisionInput where TBodyA : IhkpCdBody where TBodyB : IhkpCdBody where TShapeB : IhkpShapeContainer => NativeBindings.SF_hkpShapeCollectionFilter_IsCollisionEnabled1(self.Address, input.Address, bodyA.Address, bodyB.Address, shapeB.Address, key);
-        public bool IsCollisionEnabled2<TInput, TBodyA, TBodyB, TShapeA, TShapeB>(TInput input, TBodyA bodyA, TBodyB bodyB, TShapeA shapeA, TShapeB shapeB, uint keyA, uint keyB) where TInput : IhkpCollisionInput where TBodyA : IhkpCdBody where TBodyB : IhkpCdBody where TShapeA : IhkpShapeContainer where TShapeB : IhkpShapeContainer => NativeBindings.SF_hkpShapeCollectionFilter_IsCollisionEnabled2(self.Address, input.Address, bodyA.Address, bodyB.Address, shapeA.Address, shapeB.Address, keyA, keyB);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkBool IsCollisionEnabled1<TInput, TBodyA, TBodyB, TShapeB>(TInput input, TBodyA bodyA, TBodyB bodyB, TShapeB shapeB, uint key) where TInput : IhkpCollisionInput where TBodyA : IhkpCdBody where TBodyB : IhkpCdBody where TShapeB : IhkpShapeContainer => hkBool.FromAddress(NativeBindings.SF_hkpShapeCollectionFilter_IsCollisionEnabled1(self.Address, input.Address, bodyA.Address, bodyB.Address, shapeB.Address, key));
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkBool IsCollisionEnabled2<TInput, TBodyA, TBodyB, TShapeA, TShapeB>(TInput input, TBodyA bodyA, TBodyB bodyB, TShapeA shapeA, TShapeB shapeB, uint keyA, uint keyB) where TInput : IhkpCollisionInput where TBodyA : IhkpCdBody where TBodyB : IhkpCdBody where TShapeA : IhkpShapeContainer where TShapeB : IhkpShapeContainer => hkBool.FromAddress(NativeBindings.SF_hkpShapeCollectionFilter_IsCollisionEnabled2(self.Address, input.Address, bodyA.Address, bodyB.Address, shapeA.Address, shapeB.Address, keyA, keyB));
     }
 }

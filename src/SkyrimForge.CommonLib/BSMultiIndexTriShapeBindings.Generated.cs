@@ -9,6 +9,8 @@ public static class BSMultiIndexTriShapeBindings
 {
     extension(BSMultiIndexTriShape self)
     {
+        public W32.XMFLOAT4X4? GetVRMaterialProjection() => W32.XMFLOAT4X4.OrNull(NativeBindings.SF_BSMultiIndexTriShape_GetVRMaterialProjection(self.Address));
+        public BSMultiIndexTriShape.MULTI_INDEX_TRISHAPE_MATERIAL_DATA MultiIndexTrishapeMaterialData => BSMultiIndexTriShape.MULTI_INDEX_TRISHAPE_MATERIAL_DATA.FromAddress(NativeBindings.SF_BSMultiIndexTriShape_GetMultiIndexTrishapeMaterialData(self.Address));
         public BSMultiIndexTriShape.MULTI_INDEX_TRISHAPE_RUNTIME_DATA MultiIndexTrishapeRuntimeData => BSMultiIndexTriShape.MULTI_INDEX_TRISHAPE_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSMultiIndexTriShape_GetMultiIndexTrishapeRuntimeData(self.Address));
     }
 }

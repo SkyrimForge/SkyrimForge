@@ -300,7 +300,7 @@ public partial interface IGameEvents
     /// <summary>Raised on the game's TESUniqueIDChangeEvent.</summary>
     IGameEvent<UniqueIDChangeEventArgs> OnUniqueIDChange { get; }
 
-    /// <summary>Raised on the game's UserEventEnabled.</summary>
+    /// <summary>Raised on the game's UserEventEnabledEvent.</summary>
     IGameEvent<UserEventEnabledEventArgs> OnUserEventEnabled { get; }
 
     /// <summary>Raised on the game's TESWaitStartEvent.</summary>

@@ -1,7 +1,8 @@
 diff --git a/include/RE/T/TESQuest.h b/include/RE/T/TESQuest.h
+index 722f3d9f..8036cc2f 100644
 --- a/include/RE/T/TESQuest.h
 +++ b/include/RE/T/TESQuest.h
-@@ -271,8 +271,7 @@ namespace RE
+@@ -275,8 +275,7 @@ namespace RE
  		QUEST_DATA                                           data;                                     // 0D8 - DNAM
  		QuestEvent                                           eventID;                                  // 0E0 - ENAM
  		std::uint32_t                                        pad0E4;                                   // 0E4

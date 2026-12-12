@@ -13,26 +13,26 @@ public static class MapMenu__RUNTIME_DATA2Bindings
         /// Returns a view of unused zero-initialized memory on Skyrim VR, where VR_RUNTIME_DATA2 declares no camera of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_camera, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_camera, DiagnosticId = "SF0002")]
         public MapCamera Camera => MapCamera.FromAddress(NativeBindings.SF_MapMenu__RUNTIME_DATA2_Camera_Get(self.Address));
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA2 declares no cameraPickDirection of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_cameraPickDirection, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_cameraPickDirection, DiagnosticId = "SF0002")]
         public NiPoint3 CameraPickDirection { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CameraPickDirection_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CameraPickDirection_Set(self.Address, value); }
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA2 declares no cameraPickOrigin of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_cameraPickOrigin, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_cameraPickOrigin, DiagnosticId = "SF0002")]
         public NiPoint3 CameraPickOrigin { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CameraPickOrigin_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CameraPickOrigin_Set(self.Address, value); }
         public uint CameraRootRef { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CameraRootRef_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CameraRootRef_Set(self.Address, value); }
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA2 declares no cameraSetupPending of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_cameraSetupPending, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_cameraSetupPending, DiagnosticId = "SF0002")]
         public bool CameraSetupPending { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CameraSetupPending_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CameraSetupPending_Set(self.Address, value); }
         public bool ControlsReady { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_ControlsReady_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_ControlsReady_Set(self.Address, value); }
         public bool CurrentLocationEnabled { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CurrentLocationEnabled_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_CurrentLocationEnabled_Set(self.Address, value); }
@@ -45,13 +45,13 @@ public static class MapMenu__RUNTIME_DATA2Bindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA2 declares no markersEnabled of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_markersEnabled, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_markersEnabled, DiagnosticId = "SF0002")]
         public bool MarkersEnabled { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_MarkersEnabled_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_MarkersEnabled_Set(self.Address, value); }
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA2 declares no nonDoorMarkersEnabled of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_nonDoorMarkersEnabled, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_nonDoorMarkersEnabled, DiagnosticId = "SF0002")]
         public bool NonDoorMarkersEnabled { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_NonDoorMarkersEnabled_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_NonDoorMarkersEnabled_Set(self.Address, value); }
         public bool OverrodeTESWorldSpace { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_OverrodeTESWorldSpace_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_OverrodeTESWorldSpace_Set(self.Address, value); }
         public bool OwnsTempMarkerRef { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_OwnsTempMarkerRef_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_OwnsTempMarkerRef_Set(self.Address, value); }
@@ -59,20 +59,20 @@ public static class MapMenu__RUNTIME_DATA2Bindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA2 declares no pickCountdown of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_pickCountdown, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_pickCountdown, DiagnosticId = "SF0002")]
         public int PickCountdown { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_PickCountdown_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_PickCountdown_Set(self.Address, value); }
         public NiPoint3 PlayerMarkerPosition { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_PlayerMarkerPosition_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_PlayerMarkerPosition_Set(self.Address, value); }
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA2 declares no savedPlayerUnderwater of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_savedPlayerUnderwater, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_savedPlayerUnderwater, DiagnosticId = "SF0002")]
         public bool SavedPlayerUnderwater { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_SavedPlayerUnderwater_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_SavedPlayerUnderwater_Set(self.Address, value); }
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA2 declares no selectedMarker of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA2_selectedMarker, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_MapMenu_VR_RUNTIME_DATA2_selectedMarker, DiagnosticId = "SF0002")]
         public int SelectedMarker { get => NativeBindings.SF_MapMenu__RUNTIME_DATA2_SelectedMarker_Get(self.Address); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_SelectedMarker_Set(self.Address, value); }
         public WorldSpace? WorldSpace { get => WorldSpace.OrNull(NativeBindings.SF_MapMenu__RUNTIME_DATA2_WorldSpace_Get(self.Address)); set => NativeBindings.SF_MapMenu__RUNTIME_DATA2_WorldSpace_Set(self.Address, value?.Address ?? 0); }
     }

@@ -1,0 +1,53 @@
+diff --git a/include/RE/I/IVirtualMachine.h b/include/RE/I/IVirtualMachine.h
+index 6ba952a8..96dd98d1 100644
+--- a/include/RE/I/IVirtualMachine.h
++++ b/include/RE/I/IVirtualMachine.h
+@@ -101,8 +101,8 @@ namespace RE
+ 			SKYRIM_REL_VR_VIRTUAL void                       MoveBoundObjects(VMHandle a_from, VMHandle a_to);                                                                                                                                       // 1D
+ 			SKYRIM_REL_VR_VIRTUAL void                       ResetAllBoundObjects(VMHandle a_handle);                                                                                                                                                // 1E
+ 			SKYRIM_REL_VR_VIRTUAL bool                       CastObject(const BSTSmartPointer<Object>& a_fromObjPtr, const BSTSmartPointer<ObjectTypeInfo>& a_toTypeInfoPtr, BSTSmartPointer<Object>& a_toObjPtr);                                   // 1F
+-			SKYRIM_REL_VR_VIRTUAL bool                       SetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_setVal);                                                                                       // 20
+-			SKYRIM_REL_VR_VIRTUAL bool                       GetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_getVal);                                                                                       // 21
++			SKYRIM_REL_VR_VIRTUAL bool                       SetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_setVal, BSTSmartPointer<IStackCallbackFunctor>& a_callback);  // 20
++			SKYRIM_REL_VR_VIRTUAL bool                       GetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, BSTSmartPointer<IStackCallbackFunctor>& a_callback);  // 21
+ 			SKYRIM_REL_VR_VIRTUAL bool                       GetVariableValue1(const BSTSmartPointer<Object>& a_objPtr, std::uint32_t a_index, Variable& a_out) const;                                                                               // 22
+ 			SKYRIM_REL_VR_VIRTUAL bool                       GetVariableValue2(VMHandle a_handle, const BSFixedString& a_className, std::int32_t a_variableIndex, Variable& a_out) const;                                                            // 23
+ 			SKYRIM_REL_VR_VIRTUAL void                       SendEvent(VMHandle a_handle, const BSFixedString& a_eventName, IFunctionArguments* a_args);                                                                                             // 24
+diff --git a/include/RE/V/VirtualMachine.h b/include/RE/V/VirtualMachine.h
+index d5079050..422dfc08 100644
+--- a/include/RE/V/VirtualMachine.h
++++ b/include/RE/V/VirtualMachine.h
+@@ -112,8 +112,8 @@ namespace RE
+ 				void                       MoveBoundObjects(VMHandle a_from, VMHandle a_to) override;                                                                                                                                       // 1D
+ 				void                       ResetAllBoundObjects(VMHandle a_handle) override;                                                                                                                                                // 1E
+ 				bool                       CastObject(const BSTSmartPointer<Object>& a_fromObjPtr, const BSTSmartPointer<ObjectTypeInfo>& a_toTypeInfoPtr, BSTSmartPointer<Object>& a_toObjPtr) override;                                   // 1F
+-				bool                       SetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_setVal) override;                                                                                       // 20
+-				bool                       GetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_getVal) override;                                                                                       // 21
++				bool                       SetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_setVal, BSTSmartPointer<IStackCallbackFunctor>& a_callback) override;  // 20
++				bool                       GetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, BSTSmartPointer<IStackCallbackFunctor>& a_callback) override;  // 21
+ 				bool                       GetVariableValue1(const BSTSmartPointer<Object>& a_objPtr, std::uint32_t a_index, Variable& a_out) const override;                                                                               // 22
+ 				bool                       GetVariableValue2(VMHandle a_handle, const BSFixedString& a_className, std::int32_t a_variableIndex, Variable& a_out) const override;                                                            // 23
+ 				void                       SendEvent(VMHandle a_handle, const BSFixedString& a_eventName, IFunctionArguments* a_args) override;                                                                                             // 24
+diff --git a/src/RE/I/IVirtualMachine.cpp b/src/RE/I/IVirtualMachine.cpp
+index 24379619..ab0e847f 100644
+--- a/src/RE/I/IVirtualMachine.cpp
++++ b/src/RE/I/IVirtualMachine.cpp
+@@ -260,14 +260,14 @@ namespace RE
+ 			return REL::RelocateVirtual<decltype(&IVirtualMachine::CastObject)>(0x1F, 0x21, this, a_fromObjPtr, a_toTypeInfoPtr, a_toObjPtr);
+ 		}
+ 
+-		bool IVirtualMachine::SetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_setVal)
++		bool IVirtualMachine::SetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_setVal, BSTSmartPointer<IStackCallbackFunctor>& a_callback)
+ 		{
+-			return REL::RelocateVirtual<decltype(&IVirtualMachine::SetPropertyValue)>(0x20, 0x22, this, a_obj, a_propertyName, a_setVal);
++			return REL::RelocateVirtual<decltype(&IVirtualMachine::SetPropertyValue)>(0x20, 0x22, this, a_obj, a_propertyName, a_setVal, a_callback);
+ 		}
+ 
+-		bool IVirtualMachine::GetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, Variable& a_getVal)
++		bool IVirtualMachine::GetPropertyValue(BSTSmartPointer<Object>& a_obj, const char* a_propertyName, BSTSmartPointer<IStackCallbackFunctor>& a_callback)
+ 		{
+-			return REL::RelocateVirtual<decltype(&IVirtualMachine::GetPropertyValue)>(0x21, 0x23, this, a_obj, a_propertyName, a_getVal);
++			return REL::RelocateVirtual<decltype(&IVirtualMachine::GetPropertyValue)>(0x21, 0x23, this, a_obj, a_propertyName, a_callback);
+ 		}
+ 
+ 		bool IVirtualMachine::GetVariableValue1(const BSTSmartPointer<Object>& a_objPtr, std::uint32_t a_index, Variable& a_out) const

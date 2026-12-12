@@ -15,6 +15,7 @@ public static class BSAnimationUpdateDataBindings
         public ushort Flags { get => NativeBindings.SF_BSAnimationUpdateData_Flags_Get(self.Address); set => NativeBindings.SF_BSAnimationUpdateData_Flags_Set(self.Address, value); }
         public ObjectReference? Refr { get => ObjectReference.OrNull(NativeBindings.SF_BSAnimationUpdateData_Refr_Get(self.Address)); set => NativeBindings.SF_BSAnimationUpdateData_Refr_Set(self.Address, value?.Address ?? 0); }
         public IPostAnimationChannelUpdateFunctor? UpdateFunctor { get => IPostAnimationChannelUpdateFunctor.OrNull(NativeBindings.SF_BSAnimationUpdateData_UpdateFunctor_Get(self.Address)); set => NativeBindings.SF_BSAnimationUpdateData_UpdateFunctor_Set(self.Address, value?.Address ?? 0); }
+        public bool UseHavokJobQueue { get => NativeBindings.SF_BSAnimationUpdateData_UseHavokJobQueue_Get(self.Address); set => NativeBindings.SF_BSAnimationUpdateData_UseHavokJobQueue_Set(self.Address, value); }
     }
 
     extension(BSAnimationUpdateData)

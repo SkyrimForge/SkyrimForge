@@ -60,6 +60,9 @@ public static class SkyBindings
         public void SetMode(Sky.Mode value) => NativeBindings.SF_Sky_Mode_Set(self.Address, (uint)value);
         public NiNode? MoonsRoot => NiNode.OrNull(NativeBindings.SF_Sky_MoonsRoot_Get(self.Address));
         public Weather? OverrideWeather { get => Weather.OrNull(NativeBindings.SF_Sky_OverrideWeather_Get(self.Address)); set => NativeBindings.SF_Sky_OverrideWeather_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void PopulateWorldMapSkyTextures(nint outTextureList) => NativeBindings.SF_Sky_PopulateWorldMapSkyTextures(self.Address, outTextureList);
         public Precipitation? Precip { get => Precipitation.OrNull(NativeBindings.SF_Sky_Precip_Get(self.Address)); set => NativeBindings.SF_Sky_Precip_Set(self.Address, value?.Address ?? 0); }
         public ObjectReference? PreviousRoom { get => ObjectReference.OrNull(NativeBindings.SF_Sky_PreviousRoom_Get(self.Address)); set => NativeBindings.SF_Sky_PreviousRoom_Set(self.Address, value?.Address ?? 0); }
         public TESRegion? Region { get => TESRegion.OrNull(NativeBindings.SF_Sky_Region_Get(self.Address)); set => NativeBindings.SF_Sky_Region_Set(self.Address, value?.Address ?? 0); }

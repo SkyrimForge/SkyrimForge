@@ -12,7 +12,10 @@ public static class IProcedureTreeItem__ExecStateContextBindings
         public IProcedureTreeItem.ProcedureExecContext? Context { get => IProcedureTreeItem.ProcedureExecContext.OrNull(NativeBindings.SF_IProcedureTreeItem__ExecStateContext_Context_Get(self.Address)); set => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_Context_Set(self.Address, value?.Address ?? 0); }
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_Delete(self.Address);
+        public bool IsComplete { get => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_IsComplete_Get(self.Address); set => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_IsComplete_Set(self.Address, value); }
+        public bool MarkedComplete { get => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_MarkedComplete_Get(self.Address); set => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_MarkedComplete_Set(self.Address, value); }
         public IProcedureTreeExecState? NodeState { get => IProcedureTreeExecState.OrNull(NativeBindings.SF_IProcedureTreeItem__ExecStateContext_NodeState_Get(self.Address)); set => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_NodeState_Set(self.Address, value?.Address ?? 0); }
+        public bool SuccessCompletesPackage { get => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_SuccessCompletesPackage_Get(self.Address); set => NativeBindings.SF_IProcedureTreeItem__ExecStateContext_SuccessCompletesPackage_Set(self.Address, value); }
     }
 
     extension(IProcedureTreeItem.ExecStateContext)

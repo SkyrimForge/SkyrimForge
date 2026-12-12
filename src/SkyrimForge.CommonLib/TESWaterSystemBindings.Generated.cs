@@ -15,7 +15,10 @@ public static class TESWaterSystemBindings
         public void AddRipple(NiPoint3 pos, float scale) => NativeBindings.SF_TESWaterSystem_AddRipple(self.Address, pos, scale);
         public TESWaterForm? CurrentWaterType { get => TESWaterForm.OrNull(NativeBindings.SF_TESWaterSystem_CurrentWaterType_Get(self.Address)); set => NativeBindings.SF_TESWaterSystem_CurrentWaterType_Set(self.Address, value?.Address ?? 0); }
         public NiAVObject? DefaultDisplacementWaterObject => NiAVObject.OrNull(NativeBindings.SF_TESWaterSystem_DefaultDisplacementWaterObject_Get(self.Address));
-        public void Enable() => NativeBindings.SF_TESWaterSystem_Enable(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool Disable(bool arg2, bool arg3) => NativeBindings.SF_TESWaterSystem_Disable(self.Address, arg2, arg3);
+        public bool Enable() => NativeBindings.SF_TESWaterSystem_Enable(self.Address);
         public bool Enabled { get => NativeBindings.SF_TESWaterSystem_Enabled_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_Enabled_Set(self.Address, value); }
         public NiPoint2 LastDisplaceOffset => NiPoint2.FromAddress(NativeBindings.SF_TESWaterSystem_LastDisplaceOffset_Get(self.Address));
         public uint LastUpdateFrame { get => NativeBindings.SF_TESWaterSystem_LastUpdateFrame_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_LastUpdateFrame_Set(self.Address, value); }
@@ -28,6 +31,10 @@ public static class TESWaterSystemBindings
         public uint ReflectionInteriorCount { get => NativeBindings.SF_TESWaterSystem_ReflectionInteriorCount_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_ReflectionInteriorCount_Set(self.Address, value); }
         public void RemoveLODWater<TNiAVObject, TNiNode>(TNiAVObject lODWater, TNiNode waterLODRoot) where TNiAVObject : INiAVObject where TNiNode : INiNode => NativeBindings.SF_TESWaterSystem_RemoveLODWater(self.Address, lODWater.Address, waterLODRoot.Address);
         public bool RemoveWater<TNiAVObject>(TNiAVObject waterObj) where TNiAVObject : INiAVObject => NativeBindings.SF_TESWaterSystem_RemoveWater(self.Address, waterObj.Address);
+        public bool RipplesActive { get => NativeBindings.SF_TESWaterSystem_RipplesActive_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_RipplesActive_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetWaterVisible(bool visible, bool arg3, bool toggle) => NativeBindings.SF_TESWaterSystem_SetWaterVisible(self.Address, visible, arg3, toggle);
         public bool ShowProcedualWater { get => NativeBindings.SF_TESWaterSystem_ShowProcedualWater_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_ShowProcedualWater_Set(self.Address, value); }
         public bool SkipNextUpdate { get => NativeBindings.SF_TESWaterSystem_SkipNextUpdate_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_SkipNextUpdate_Set(self.Address, value); }
         public float TimeSinceLastRipplePlaced { get => NativeBindings.SF_TESWaterSystem_TimeSinceLastRipplePlaced_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_TimeSinceLastRipplePlaced_Set(self.Address, value); }
@@ -40,6 +47,7 @@ public static class TESWaterSystemBindings
         public bool WaterRadiusState { get => NativeBindings.SF_TESWaterSystem_WaterRadiusState_Get(self.Address); set => NativeBindings.SF_TESWaterSystem_WaterRadiusState_Set(self.Address, value); }
         public RemoveOnlyGameList<TESWaterReflections> WaterReflections => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESWaterSystem_WaterReflections(address, ref first, capacity), TESWaterReflections.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESWaterSystem_WaterReflections), static address => NativeBindings.SF_TESWaterSystem_WaterReflections_Clear(address), static (address, index) => NativeBindings.SF_TESWaterSystem_WaterReflections_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESWaterSystem_WaterReflections(address, ref first, capacity), TESWaterReflections.OrNull) };
         public NiNode? WaterRoot => NiNode.OrNull(NativeBindings.SF_TESWaterSystem_WaterRoot_Get(self.Address));
+        public bool WaterVisible => NativeBindings.SF_TESWaterSystem_WaterVisible_Get(self.Address);
         public WorldSpace? WorldSpace { get => WorldSpace.OrNull(NativeBindings.SF_TESWaterSystem_WorldSpace_Get(self.Address)); set => NativeBindings.SF_TESWaterSystem_WorldSpace_Set(self.Address, value?.Address ?? 0); }
     }
 }

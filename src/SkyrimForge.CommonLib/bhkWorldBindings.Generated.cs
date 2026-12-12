@@ -10,12 +10,17 @@ public static class bhkWorldBindings
     extension(bhkWorld self)
     {
         public BGSAcousticSpaceListener? AcousticSpaceListener { get => BGSAcousticSpaceListener.OrNull(NativeBindings.SF_bhkWorld_AcousticSpaceListener_Get(self.Address)); set => NativeBindings.SF_bhkWorld_AcousticSpaceListener_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddStepListener<TbhkIWorldStepListener>(TbhkIWorldStepListener listener) where TbhkIWorldStepListener : IbhkIWorldStepListener => NativeBindings.SF_bhkWorld_AddStepListener(self.Address, listener.Address);
         public bhkWorld.bhkConstraintProjector? ConstraintProjector { get => bhkWorld.bhkConstraintProjector.OrNull(NativeBindings.SF_bhkWorld_ConstraintProjector_Get(self.Address)); set => NativeBindings.SF_bhkWorld_ConstraintProjector_Set(self.Address, value?.Address ?? 0); }
         public bhkWorld.AE1799_RUNTIME_DATA? GetAe1799RuntimeData() => bhkWorld.AE1799_RUNTIME_DATA.OrNull(NativeBindings.SF_bhkWorld_GetAe1799RuntimeData(self.Address));
         public void InitHavok<TSceneObject, TRoot>(TSceneObject sceneObject, TRoot root) where TSceneObject : INiAVObject where TRoot : INiAVObject => NativeBindings.SF_bhkWorld_InitHavok(self.Address, sceneObject.Address, root.Address);
         public bool PickObject(bhkPickData pickData) => NativeBindings.SF_bhkWorld_PickObject(self.Address, pickData.Address);
+        public BSReadWriteLock StepListenerLock => BSReadWriteLock.FromAddress(NativeBindings.SF_bhkWorld_StepListenerLock_Get(self.Address));
+        public GameList<bhkIWorldStepListener> StepListeners => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_bhkWorld_StepListeners(address, ref first, capacity), bhkIWorldStepListener.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_bhkWorld_StepListeners), static (address, value) => NativeBindings.SF_bhkWorld_StepListeners_PushBack(address, value.Address), static address => NativeBindings.SF_bhkWorld_StepListeners_Clear(address), static (address, index) => NativeBindings.SF_bhkWorld_StepListeners_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_bhkWorld_StepListeners(address, ref first, capacity), bhkIWorldStepListener.OrNull) };
+        public bool StepSimulation(uint flags) => NativeBindings.SF_bhkWorld_StepSimulation(self.Address, flags);
         public hkpSuspendInactiveAgentsUtil? SuspendInactiveAgentsUtil { get => hkpSuspendInactiveAgentsUtil.OrNull(NativeBindings.SF_bhkWorld_SuspendInactiveAgentsUtil_Get(self.Address)); set => NativeBindings.SF_bhkWorld_SuspendInactiveAgentsUtil_Set(self.Address, value?.Address ?? 0); }
-        public bool ToggleCollision { get => NativeBindings.SF_bhkWorld_ToggleCollision_Get(self.Address); set => NativeBindings.SF_bhkWorld_ToggleCollision_Set(self.Address, value); }
         public BSReadWriteLock WorldLock => BSReadWriteLock.FromAddress(NativeBindings.SF_bhkWorld_WorldLock_Get(self.Address));
     }
 

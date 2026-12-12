@@ -9,6 +9,6 @@ public static class bhkSimpleShapePhantomBindings
 {
     extension(bhkSimpleShapePhantom self)
     {
-        public hkpSimpleShapePhantom? Phantom => hkpSimpleShapePhantom.OrNull(NativeBindings.SF_bhkSimpleShapePhantom_Phantom_Get(self.Address));
+        public hkpSimpleShapePhantom? GetPhantom() => hkpSimpleShapePhantom.OrNull(NativeBindings.SF_bhkSimpleShapePhantom_GetPhantom(self.Address));
     }
 }

@@ -342,13 +342,46 @@ internal static partial class NativeBindings
     internal static partial nint SF_Cast_IMovementMotionDrivenControl(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementPlannerAgent(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_Cast_IMovementPlannerDirectControl(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementPlannerSetArbitration(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementQueryPathingState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementQueryState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementQueryTweener(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_Cast_IMovementSelectIdle(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementSetGoal(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementSetState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementSetTweener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementSetWarp(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IMovementState(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_Cast_IPackageData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_IPathFollowerAction(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_Cast_IXAudio2VoiceCallback(nint self);
@@ -625,6 +658,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_Cast_bhkCharacterController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_Cast_bhkTrapListener(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_Cast_hkpCharacterRigidBodyListener(nint self);
@@ -1269,6 +1305,7 @@ public static class FormCasts
         public GrenadeProjectile? AsGrenadeProjectile() => GrenadeProjectile.OrNull(NativeBindings.SF_Cast_GrenadeProjectile(self.Address));
         public Hazard? AsHazard() => Hazard.OrNull(NativeBindings.SF_Cast_Hazard(self.Address));
         public IAnimationGraphManagerHolder? AsIAnimationGraphManagerHolder() => IAnimationGraphManagerHolder.OrNull(NativeBindings.SF_Cast_IAnimationGraphManagerHolder(self.Address));
+        public IMovementState? AsIMovementState() => IMovementState.OrNull(NativeBindings.SF_Cast_IMovementState(self.Address));
         public Ingredient? AsIngredient() => Ingredient.OrNull(NativeBindings.SF_Cast_IngredientItem(self.Address));
         public MagicItem? AsMagicItem() => MagicItem.OrNull(NativeBindings.SF_Cast_MagicItem(self.Address));
         public MissileProjectile? AsMissileProjectile() => MissileProjectile.OrNull(NativeBindings.SF_Cast_MissileProjectile(self.Address));
@@ -1593,6 +1630,7 @@ public static class FormCasts
         public FlameProjectile? AsFlameProjectile() => FlameProjectile.OrNull(NativeBindings.SF_Cast_FlameProjectile(self.Address));
         public GrenadeProjectile? AsGrenadeProjectile() => GrenadeProjectile.OrNull(NativeBindings.SF_Cast_GrenadeProjectile(self.Address));
         public Hazard? AsHazard() => Hazard.OrNull(NativeBindings.SF_Cast_Hazard(self.Address));
+        public IMovementState? AsIMovementState() => IMovementState.OrNull(NativeBindings.SF_Cast_IMovementState(self.Address));
         public MissileProjectile? AsMissileProjectile() => MissileProjectile.OrNull(NativeBindings.SF_Cast_MissileProjectile(self.Address));
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_Cast_PlayerCharacter(self.Address));
     }
@@ -1800,9 +1838,20 @@ public static class FormCasts
         if (typeof(TTo) == typeof(IMovementDirectControl)) { IMovementDirectControl? cast = IMovementDirectControl.OrNull(NativeBindings.SF_Cast_IMovementDirectControl(self.Address)); return Unsafe.As<IMovementDirectControl?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(IMovementMessageInterface)) { IMovementMessageInterface? cast = IMovementMessageInterface.OrNull(NativeBindings.SF_Cast_IMovementMessageInterface(self.Address)); return Unsafe.As<IMovementMessageInterface?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(IMovementMotionDrivenControl)) { IMovementMotionDrivenControl? cast = IMovementMotionDrivenControl.OrNull(NativeBindings.SF_Cast_IMovementMotionDrivenControl(self.Address)); return Unsafe.As<IMovementMotionDrivenControl?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementPlannerAgent)) { IMovementPlannerAgent? cast = IMovementPlannerAgent.OrNull(NativeBindings.SF_Cast_IMovementPlannerAgent(self.Address)); return Unsafe.As<IMovementPlannerAgent?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(IMovementPlannerDirectControl)) { IMovementPlannerDirectControl? cast = IMovementPlannerDirectControl.OrNull(NativeBindings.SF_Cast_IMovementPlannerDirectControl(self.Address)); return Unsafe.As<IMovementPlannerDirectControl?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementPlannerSetArbitration)) { IMovementPlannerSetArbitration? cast = IMovementPlannerSetArbitration.OrNull(NativeBindings.SF_Cast_IMovementPlannerSetArbitration(self.Address)); return Unsafe.As<IMovementPlannerSetArbitration?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementQueryPathingState)) { IMovementQueryPathingState? cast = IMovementQueryPathingState.OrNull(NativeBindings.SF_Cast_IMovementQueryPathingState(self.Address)); return Unsafe.As<IMovementQueryPathingState?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementQueryState)) { IMovementQueryState? cast = IMovementQueryState.OrNull(NativeBindings.SF_Cast_IMovementQueryState(self.Address)); return Unsafe.As<IMovementQueryState?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementQueryTweener)) { IMovementQueryTweener? cast = IMovementQueryTweener.OrNull(NativeBindings.SF_Cast_IMovementQueryTweener(self.Address)); return Unsafe.As<IMovementQueryTweener?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(IMovementSelectIdle)) { IMovementSelectIdle? cast = IMovementSelectIdle.OrNull(NativeBindings.SF_Cast_IMovementSelectIdle(self.Address)); return Unsafe.As<IMovementSelectIdle?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementSetGoal)) { IMovementSetGoal? cast = IMovementSetGoal.OrNull(NativeBindings.SF_Cast_IMovementSetGoal(self.Address)); return Unsafe.As<IMovementSetGoal?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementSetState)) { IMovementSetState? cast = IMovementSetState.OrNull(NativeBindings.SF_Cast_IMovementSetState(self.Address)); return Unsafe.As<IMovementSetState?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementSetTweener)) { IMovementSetTweener? cast = IMovementSetTweener.OrNull(NativeBindings.SF_Cast_IMovementSetTweener(self.Address)); return Unsafe.As<IMovementSetTweener?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementSetWarp)) { IMovementSetWarp? cast = IMovementSetWarp.OrNull(NativeBindings.SF_Cast_IMovementSetWarp(self.Address)); return Unsafe.As<IMovementSetWarp?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IMovementState)) { IMovementState? cast = IMovementState.OrNull(NativeBindings.SF_Cast_IMovementState(self.Address)); return Unsafe.As<IMovementState?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(IPackageData)) { IPackageData? cast = IPackageData.OrNull(NativeBindings.SF_Cast_IPackageData(self.Address)); return Unsafe.As<IPackageData?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(IPathFollowerAction)) { IPathFollowerAction? cast = IPathFollowerAction.OrNull(NativeBindings.SF_Cast_IPathFollowerAction(self.Address)); return Unsafe.As<IPathFollowerAction?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(IXAudio2VoiceCallback)) { IXAudio2VoiceCallback? cast = IXAudio2VoiceCallback.OrNull(NativeBindings.SF_Cast_IXAudio2VoiceCallback(self.Address)); return Unsafe.As<IXAudio2VoiceCallback?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(ImageSpaceEffect)) { ImageSpaceEffect? cast = ImageSpaceEffect.OrNull(NativeBindings.SF_Cast_ImageSpaceEffect(self.Address)); return Unsafe.As<ImageSpaceEffect?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(Ingredient)) { Ingredient? cast = Ingredient.OrNull(NativeBindings.SF_Cast_IngredientItem(self.Address)); return Unsafe.As<Ingredient?, TTo?>(ref cast); }
@@ -1895,6 +1944,7 @@ public static class FormCasts
         if (typeof(TTo) == typeof(WordOfPower)) { WordOfPower? cast = WordOfPower.OrNull(NativeBindings.SF_Cast_TESWordOfPower(self.Address)); return Unsafe.As<WordOfPower?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(WorldSpace)) { WorldSpace? cast = WorldSpace.OrNull(NativeBindings.SF_Cast_TESWorldSpace(self.Address)); return Unsafe.As<WorldSpace?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(bhkCharacterController)) { bhkCharacterController? cast = bhkCharacterController.OrNull(NativeBindings.SF_Cast_bhkCharacterController(self.Address)); return Unsafe.As<bhkCharacterController?, TTo?>(ref cast); }
+        if (typeof(TTo) == typeof(bhkTrapListener)) { bhkTrapListener? cast = bhkTrapListener.OrNull(NativeBindings.SF_Cast_bhkTrapListener(self.Address)); return Unsafe.As<bhkTrapListener?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(hkpCharacterRigidBodyListener)) { hkpCharacterRigidBodyListener? cast = hkpCharacterRigidBodyListener.OrNull(NativeBindings.SF_Cast_hkpCharacterRigidBodyListener(self.Address)); return Unsafe.As<hkpCharacterRigidBodyListener?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(hkpCollidableCollidableFilter)) { hkpCollidableCollidableFilter? cast = hkpCollidableCollidableFilter.OrNull(NativeBindings.SF_Cast_hkpCollidableCollidableFilter(self.Address)); return Unsafe.As<hkpCollidableCollidableFilter?, TTo?>(ref cast); }
         if (typeof(TTo) == typeof(hkpEntityListener)) { hkpEntityListener? cast = hkpEntityListener.OrNull(NativeBindings.SF_Cast_hkpEntityListener(self.Address)); return Unsafe.As<hkpEntityListener?, TTo?>(ref cast); }
@@ -1917,6 +1967,7 @@ public static class ActorCasts
     extension<T>(T self) where T : IActor
     {
         public Actor AsActor() => Actor.FromAddress(self.Address);
+        public IMovementState AsIMovementState() => BindingUtility.RequireBase(IMovementState.OrNull(NativeBindings.SF_Cast_IMovementState(self.Address)));
     }
 }
 
@@ -2013,6 +2064,18 @@ public static class IMemoryHeapCasts
     extension<T>(T self) where T : IMemoryHeap_
     {
         public IMemoryHeap AsIMemoryHeap() => IMemoryHeap.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IMovementState_, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class IMovementStateCasts
+{
+    extension<T>(T self) where T : IMovementState_
+    {
+        public IMovementState AsIMovementState() => IMovementState.FromAddress(self.Address);
     }
 }
 

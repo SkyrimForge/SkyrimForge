@@ -9,14 +9,10 @@ public static class BSTaskletGroupDataBindings
 {
     extension<T>(T self) where T : IBSTaskletGroupData
     {
-        public bool AllComplete { get => NativeBindings.SF_BSTaskletGroupData_AllComplete_Get(self.Address); set => NativeBindings.SF_BSTaskletGroupData_AllComplete_Set(self.Address, value); }
         public void Cancel() => NativeBindings.SF_BSTaskletGroupData_Cancel(self.Address);
-        public bool Cancelled { get => NativeBindings.SF_BSTaskletGroupData_Cancelled_Get(self.Address); set => NativeBindings.SF_BSTaskletGroupData_Cancelled_Set(self.Address, value); }
-        public int CompletedTaskCount { get => NativeBindings.SF_BSTaskletGroupData_CompletedTaskCount_Get(self.Address); set => NativeBindings.SF_BSTaskletGroupData_CompletedTaskCount_Set(self.Address, value); }
-        public nint CompletionSemaphore => NativeBindings.SF_BSTaskletGroupData_CompletionSemaphore_Get(self.Address);
-        public W32.CRITICAL_SECTION Lock => W32.CRITICAL_SECTION.FromAddress(NativeBindings.SF_BSTaskletGroupData_Lock_Get(self.Address));
-        public int TotalTaskCount { get => NativeBindings.SF_BSTaskletGroupData_TotalTaskCount_Get(self.Address); set => NativeBindings.SF_BSTaskletGroupData_TotalTaskCount_Set(self.Address, value); }
-        public void WaitForCompletion(bool spin) => NativeBindings.SF_BSTaskletGroupData_WaitForCompletion(self.Address, spin);
-        public void WaitForCompletionTimeout(float seconds) => NativeBindings.SF_BSTaskletGroupData_WaitForCompletionTimeout(self.Address, seconds);
+        public bool Complete { get => NativeBindings.SF_BSTaskletGroupData_Complete_Get(self.Address); set => NativeBindings.SF_BSTaskletGroupData_Complete_Set(self.Address, value); }
+        public void ForceProcess(float ms) => NativeBindings.SF_BSTaskletGroupData_ForceProcess(self.Address, ms);
+        public void SetMaxConcurrent(uint unk) => NativeBindings.SF_BSTaskletGroupData_SetMaxConcurrent(self.Address, unk);
+        public void WaitForCompletion(bool poll) => NativeBindings.SF_BSTaskletGroupData_WaitForCompletion(self.Address, poll);
     }
 }

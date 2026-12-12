@@ -1,4 +1,5 @@
 diff --git a/include/RE/I/ImageSpaceManager.h b/include/RE/I/ImageSpaceManager.h
+index 1e695d4b..b13a1338 100644
 --- a/include/RE/I/ImageSpaceManager.h
 +++ b/include/RE/I/ImageSpaceManager.h
 @@ -306,6 +306,13 @@ namespace RE

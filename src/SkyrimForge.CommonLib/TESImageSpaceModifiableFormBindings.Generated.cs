@@ -10,5 +10,8 @@ public static class TESImageSpaceModifiableFormBindings
     extension(TESImageSpaceModifiableForm self)
     {
         public ImageSpaceModifier? ImageSpaceModifying { get => ImageSpaceModifier.OrNull(NativeBindings.SF_TESImageSpaceModifiableForm_ImageSpaceModifying_Get(self.Address)); set => NativeBindings.SF_TESImageSpaceModifiableForm_ImageSpaceModifying_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitComponent<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_TESImageSpaceModifiableForm_InitComponent(self.Address, owner.Address);
     }
 }

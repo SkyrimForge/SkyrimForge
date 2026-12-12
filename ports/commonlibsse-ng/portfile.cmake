@@ -3,24 +3,32 @@
 vcpkg_from_github(
         OUT_SOURCE_PATH SOURCE_PATH
         REPO alandtse/CommonLibSSE-NG
-        # Release v16.5.0.
-        REF 786b514953853a9a75bd8fe990d1e6b977d7809d
-        SHA512 d6ed4a1c7d170d13050b7db2551297175a0a1634df1b53a661e8fa4cf9636f2556cccbae49c2afd26402c43434139eefb22137b235aea2438becade3d9fb72e3
+        # Release v20.0.0.
+        REF 98f770bff0b3ea4e3be5be4a12b2cf385c270554
+        SHA512 940cf651c3bcb0dc4ce7b20701c6d2e8330e3197ff4431bae714cde96300edb7ca0d74eeed8f1e39f96e4747a8ebdb7918a573df6a544dfdbe1e305c1ffc792e
         HEAD_REF ng
         PATCHES BGSSaveLoadManager-lastFileName-type.patch TESTriggerEvent-layouts.patch BSPointerHandle-VR-smart-pointer.patch BGSSaveLoadManager-Save-result.patch
-                TESObjectCELL-waterObjects-type.patch AE-only-accessor-address.patch Main-runtime-data-2.patch bhkCharacterController-GetRigidBody-type.patch
+                TESObjectCELL-waterObjects-type.patch bhkCharacterController-GetRigidBody-type.patch
                 BSPortalGraph-portalSharedNode-type.patch hkbCharacterSetup-layout.patch BSCullingProcess-CullingContext-VR-layout.patch
-                TESBoundObject-virtual-order.patch IDDB-names.patch VariantID-id.patch Menu-base-offsets.patch BGSAcousticSpaceListener-layout.patch
-                BSISoundOutputModel-DoGetSpeakerBias-parameters.patch RelocateVirtual-class-return.patch BGSSceneAction-activeFlags.patch
+                TESBoundObject-virtual-order.patch IDDB-names.patch VariantID-id.patch
+                RelocateVirtual-class-return.patch BGSSceneAction-activeFlags.patch
                 IDDB-VR-supplement.patch TESWorldSpace-fixedPersistentRefMap-type.patch GFxValue-type-checks.patch AlchemyMenu-namespace.patch
                 BSGrassShaderProperty-virtual.patch Actor-ForEachPerk-visitor.patch Projectile-ImpactData-colObj-type.patch
-                PerkRankVisitor-result-type.patch TESIcon-RTTI.patch ImageSpaceManager-shader-type.patch BGSDefaultObjectManager-AE-layout.patch TES-playerCharacter.patch
+                PerkRankVisitor-result-type.patch ImageSpaceManager-shader-type.patch TES-playerCharacter.patch
                 TESWaterNormals-noiseLayer-type.patch TES-ParticleObjectCache-clones-type.patch BSAnimationGraphManager-subManagers-type.patch
                 PlayerCharacter-standingStonePerks-type.patch BSScriptObjectBindPolicy-attachedScripts-type.patch BGSConstructFormsInAllFilesMap-files-type.patch
-                Relocation-zero-ids.patch Setting-SetString-allocator.patch BSTempEffectSimpleDecal-VR-layout.patch TypeInfo-GetTypeInfo-type-code.patch
+                Relocation-zero-ids.patch Setting-SetString-allocator.patch TypeInfo-GetTypeInfo-type-code.patch
                 ImageSpaceManager-unk218-type.patch TESQuest-state-flags.patch DialogueItem-destructor.patch QUEST_STAGE_DATA-kDone.patch
                 TESQuest-executedStages-type.patch TESPackageEvent-layout.patch TESTrapHitEvent-layout.patch TESSellEvent-layout.patch
-                IVMSaveLoadInterface-table-getters.patch MessageBoxMenu-SelectOption-display.patch BGSLocAlias-layout.patch
+                MessageBoxMenu-SelectOption-display.patch BGSLocAlias-layout.patch BSTArray-clear-destroys.patch
+                BSFixedString-try_release-empty.patch
+                InventoryChanges-GetItemCount-result-type.patch
+                IVirtualMachine-property-callbacks.patch
+                PlayerCharacter-SetGodMode-argument.patch
+                BookMenu-OpenMenu_Impl-VR-argument.patch
+                BSValueNode-ParseNameForValue-entry.patch
+                TES-ForEachCellInRange-every-cell.patch
+                BSValueNode-runtime-data-members.patch
 )
 
 # The entries IDDB-VR-supplement.patch includes, in their own file so an entry is added without regenerating the patch.
@@ -64,8 +72,8 @@ file(INSTALL "${SOURCE_PATH}/cmake/CommonLibSSE.cmake" DESTINATION "${CURRENT_PA
 # RE/B/BSVRInterface.h includes openvr.h, and the binding generator parses every installed header.
 file(INSTALL "${OPENVR_PATH}/headers/" DESTINATION "${CURRENT_PACKAGES_DIR}/include")
 
-# The binding generator reads each function's RELOCATION_ID from these sources.
-file(INSTALL "${SOURCE_PATH}/src/RE/" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}/src/RE" FILES_MATCHING PATTERN "*.cpp")
+# The binding generator reads each function's RELOCATION_ID from these sources, which include the private headers beside them.
+file(INSTALL "${SOURCE_PATH}/src/RE/" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}/src/RE" FILES_MATCHING PATTERN "*.cpp" PATTERN "*.h")
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/share/CommonLibSSE/CommonLibSSE")

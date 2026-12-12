@@ -1,5 +1,5 @@
 diff --git a/include/REL/IDDB.h b/include/REL/IDDB.h
-index e9c5196..fe0af02 100644
+index e9c51963..fe0af027 100644
 --- a/include/REL/IDDB.h
 +++ b/include/REL/IDDB.h
 @@ -143,7 +143,7 @@ namespace REL
@@ -23,7 +23,7 @@ index e9c5196..fe0af02 100644
  		{
  			const auto version = Module::get().version();
 diff --git a/src/REL/IDDB.cpp b/src/REL/IDDB.cpp
-index 7d4983b..6df1214 100644
+index 7d4983b4..6df12148 100644
 --- a/src/REL/IDDB.cpp
 +++ b/src/REL/IDDB.cpp
 @@ -35,6 +35,11 @@ namespace REL

@@ -22,6 +22,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSReloadShaderICast_BSLightingShader(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_BSReloadShaderICast_BSParticleShader(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_BSReloadShaderICast_BSShader(nint self);
 
     [LibraryImport(library)]
@@ -42,6 +45,7 @@ public static class BSReloadShaderICasts
         public BSImagespaceShaderBlur3? AsBSImagespaceShaderBlur3() => BSImagespaceShaderBlur3.OrNull(NativeBindings.SF_BSReloadShaderICast_BSImagespaceShaderBlur3(self.Address));
         public BSImagespaceShaderISTemporalAA? AsBSImagespaceShaderISTemporalAA() => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_BSReloadShaderICast_BSImagespaceShaderISTemporalAA(self.Address));
         public BSLightingShader? AsBSLightingShader() => BSLightingShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSLightingShader(self.Address));
+        public BSParticleShader? AsBSParticleShader() => BSParticleShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSParticleShader(self.Address));
         public BSShader? AsBSShader() => BSShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSShader(self.Address));
         public BSUtilityShader? AsBSUtilityShader() => BSUtilityShader.OrNull(NativeBindings.SF_BSReloadShaderICast_BSUtilityShader(self.Address));
     }

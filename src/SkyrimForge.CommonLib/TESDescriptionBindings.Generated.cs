@@ -12,5 +12,8 @@ public static class TESDescriptionBindings
         public BGSLocalizedStringDL DescriptionText => BGSLocalizedStringDL.FromAddress(NativeBindings.SF_TESDescription_DescriptionText_Get(self.Address));
         public uint FileOffset { get => NativeBindings.SF_TESDescription_FileOffset_Get(self.Address); set => NativeBindings.SF_TESDescription_FileOffset_Set(self.Address, value); }
         public string? GetDescription(Form? parent, uint fieldType = 0x43534544) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_TESDescription_GetDescription(self.Address, parent?.Address ?? 0, fieldType, ref first, capacity));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void LoadDescriptionData(TESFile file) => NativeBindings.SF_TESDescription_LoadDescriptionData(self.Address, file.Address);
     }
 }

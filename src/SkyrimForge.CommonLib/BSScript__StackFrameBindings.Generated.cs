@@ -9,8 +9,6 @@ public static class BSScript__StackFrameBindings
 {
     extension(BSScript.StackFrame self)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
-        public void Delete() => NativeBindings.SF_BSScript__StackFrame_Delete(self.Address);
         public uint GetPageForFrame() => NativeBindings.SF_BSScript__StackFrame_GetPageForFrame(self.Address);
         public BSScript.Variable? GetStackFrameVariable(uint index, uint pageHint) => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__StackFrame_GetStackFrameVariable(self.Address, index, pageHint));
         public uint InstructionPointer { get => NativeBindings.SF_BSScript__StackFrame_InstructionPointer_Get(self.Address); set => NativeBindings.SF_BSScript__StackFrame_InstructionPointer_Set(self.Address, value); }
@@ -21,12 +19,5 @@ public static class BSScript__StackFrameBindings
         public BSScript.StackFrame? PreviousFrame { get => BSScript.StackFrame.OrNull(NativeBindings.SF_BSScript__StackFrame_PreviousFrame_Get(self.Address)); set => NativeBindings.SF_BSScript__StackFrame_PreviousFrame_Set(self.Address, value?.Address ?? 0); }
         public BSScript.Variable Self => BSScript.Variable.FromAddress(NativeBindings.SF_BSScript__StackFrame_Self_Get(self.Address));
         public uint Size { get => NativeBindings.SF_BSScript__StackFrame_Size_Get(self.Address); set => NativeBindings.SF_BSScript__StackFrame_Size_Set(self.Address, value); }
-    }
-
-    extension(BSScript.StackFrame)
-    {
-        /// <summary>Allocates RE::BSScript::StackFrame on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
-        public static BSScript.StackFrame New() => BSScript.StackFrame.FromAddress(NativeBindings.SF_BSScript__StackFrame_New());
     }
 }

@@ -10,6 +10,7 @@ public static class BGSAcousticSpaceListenerBindings
 {
     extension(BGSAcousticSpaceListener self)
     {
-        public ReadableGameList<KeyValuePair<uint, uint>> PendingExits => new(self.Address, static address => Sequences.Read((ref Entry_uint_uint first, int capacity) => NativeBindings.SF_BGSAcousticSpaceListener_PendingExits(address, ref first, capacity), entry => Sequences.Pair(entry.Key, entry.Value)), static address => GameListUtility.Count<Entry_uint_uint>(address, NativeBindings.SF_BGSAcousticSpaceListener_PendingExits));
+        public bool DeferExits { get => NativeBindings.SF_BGSAcousticSpaceListener_DeferExits_Get(self.Address); set => NativeBindings.SF_BGSAcousticSpaceListener_DeferExits_Set(self.Address, value); }
+        public ReadableGameList<KeyValuePair<ObjectReference, uint>> PendingExits => new(self.Address, static address => Sequences.Read((ref Entry_ObjectReference_uint first, int capacity) => NativeBindings.SF_BGSAcousticSpaceListener_PendingExits(address, ref first, capacity), entry => ObjectReference.OrNull(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null), static address => GameListUtility.Count<Entry_ObjectReference_uint>(address, NativeBindings.SF_BGSAcousticSpaceListener_PendingExits));
     }
 }

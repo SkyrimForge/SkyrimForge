@@ -1,5 +1,5 @@
 diff --git a/include/RE/A/AlchemyMenu.h b/include/RE/A/AlchemyMenu.h
-index 678c441..64fe90f 100644
+index 147b44bf..8c4795bf 100644
 --- a/include/RE/A/AlchemyMenu.h
 +++ b/include/RE/A/AlchemyMenu.h
 @@ -7,8 +7,6 @@
@@ -11,7 +11,7 @@ index 678c441..64fe90f 100644
  		class AlchemyMenu : public CraftingSubMenu
  		{
  		public:
-@@ -102,5 +100,4 @@ namespace RE::CraftingSubMenus
+@@ -105,5 +103,4 @@ namespace RE::CraftingSubMenus
  			std::uint32_t                   pad19C;                 // 19C
  		};
  		static_assert(sizeof(AlchemyMenu) == 0x1A0);

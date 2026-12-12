@@ -14,6 +14,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_hkMemoryAllocatorCast_hkLifoAllocator(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkMemoryAllocatorCast_hkSolverAllocator(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkMemoryAllocatorCast_hkThreadMemory(nint self);
 }
 
 /// <summary>
@@ -28,6 +34,8 @@ public static class hkMemoryAllocatorCasts
         public bhkThreadMemorySource? AsbhkThreadMemorySource() => bhkThreadMemorySource.OrNull(NativeBindings.SF_hkMemoryAllocatorCast_bhkThreadMemorySource(self.Address));
         public hkContainerHeapAllocator.Allocator? AshkContainerHeapAllocatorAllocator() => hkContainerHeapAllocator.Allocator.OrNull(NativeBindings.SF_hkMemoryAllocatorCast_hkContainerHeapAllocator__Allocator(self.Address));
         public hkLifoAllocator? AshkLifoAllocator() => hkLifoAllocator.OrNull(NativeBindings.SF_hkMemoryAllocatorCast_hkLifoAllocator(self.Address));
+        public hkSolverAllocator? AshkSolverAllocator() => hkSolverAllocator.OrNull(NativeBindings.SF_hkMemoryAllocatorCast_hkSolverAllocator(self.Address));
+        public hkThreadMemory? AshkThreadMemory() => hkThreadMemory.OrNull(NativeBindings.SF_hkMemoryAllocatorCast_hkThreadMemory(self.Address));
     }
 
     extension<T>(T self) where T : IhkMemoryAllocator

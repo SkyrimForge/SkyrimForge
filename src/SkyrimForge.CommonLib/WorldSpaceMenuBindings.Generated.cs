@@ -11,6 +11,8 @@ public static class WorldSpaceMenuBindings
     {
         public NiNode? GetMenuParentNode() => NiNode.OrNull(NativeBindings.SF_WorldSpaceMenu_GetMenuParentNode(self.Address));
         public bool MessageMatchesMenu(UIMessage message) => NativeBindings.SF_WorldSpaceMenu_MessageMatchesMenu(self.Address, message.Address);
+        public void ResetOnShowSlot() => NativeBindings.SF_WorldSpaceMenu_ResetOnShowSlot(self.Address);
+        public void SetRenderTargetSlot(VRMenuRenderTarget target) => NativeBindings.SF_WorldSpaceMenu_SetRenderTargetSlot(self.Address, target);
         public void SetTransform() => NativeBindings.SF_WorldSpaceMenu_SetTransform(self.Address);
         public void SetupMenuNode() => NativeBindings.SF_WorldSpaceMenu_SetupMenuNode(self.Address);
         public void SetupMenuNodeWithNif(string nif, QueuedMenuNodeUpdate.Flag flags = QueuedMenuNodeUpdate.Flag.kNone) => NativeBindings.SF_WorldSpaceMenu_SetupMenuNodeWithNif(self.Address, nif ?? throw new System.ArgumentNullException(nameof(nif)), (uint)flags);

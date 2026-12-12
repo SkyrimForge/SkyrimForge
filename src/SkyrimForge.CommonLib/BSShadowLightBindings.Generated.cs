@@ -22,7 +22,7 @@ public static class BSShadowLightBindings
         public BSShadowLight.RUNTIME_DATA RuntimeData => BSShadowLight.RUNTIME_DATA.FromAddress(NativeBindings.SF_BSShadowLight_GetRuntimeData(self.Address));
         public void SetShadowMapCount(uint count) => NativeBindings.SF_BSShadowLight_SetShadowMapCount(self.Address, count);
         public uint ShadowMapCount => NativeBindings.SF_BSShadowLight_ShadowMapCount_Get(self.Address);
-        public void TransformClipSpacePlanes(W32.D3DXMatrix matrix1, W32.D3DXMatrix matrix2) => NativeBindings.SF_BSShadowLight_TransformClipSpacePlanes(self.Address, matrix1.Address, matrix2.Address);
+        public void TransformClipSpacePlanes(W32.D3DMATRIX matrix1, W32.D3DMATRIX matrix2) => NativeBindings.SF_BSShadowLight_TransformClipSpacePlanes(self.Address, matrix1.Address, matrix2.Address);
         public bool UpdateCamera<TNiCamera>(TNiCamera viewCamera) where TNiCamera : INiCamera => NativeBindings.SF_BSShadowLight_UpdateCamera(self.Address, viewCamera.Address);
         /// <include file="Documentation.Generated.xml" path="docs/VrBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]

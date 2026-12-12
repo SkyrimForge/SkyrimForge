@@ -73,13 +73,22 @@ internal static partial class NativeBindings
     internal static partial nint SF_MenuCast_LockpickingMenu(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_LoginMenu__loginMenu(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_MenuCast_MagicMenu(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuCast_MainMenu(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_MapMarkerText3D(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_MenuCast_MapMenu(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_MarketplaceMenu(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuCast_MessageBoxMenu(nint self);
@@ -103,6 +112,15 @@ internal static partial class NativeBindings
     internal static partial nint SF_MenuCast_StatsMenu(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_StatsMenuExtension(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_StatsMenuPerks(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_StatsMenuSkillRing(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_MenuCast_TitleSequenceMenu(nint self);
 
     [LibraryImport(library)]
@@ -116,6 +134,12 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuCast_WSActivateRollover(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_WSDebugOverlay(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_MenuCast_WSEnemyMeters(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuCast_WorldSpaceMenu(nint self);
@@ -153,9 +177,12 @@ public static class MenuCasts
         public LoadWaitSpinner? AsLoadWaitSpinner() => LoadWaitSpinner.OrNull(NativeBindings.SF_MenuCast_LoadWaitSpinner(self.Address));
         public LoadingMenu? AsLoadingMenu() => LoadingMenu.OrNull(NativeBindings.SF_MenuCast_LoadingMenu(self.Address));
         public LockpickingMenu? AsLockpickingMenu() => LockpickingMenu.OrNull(NativeBindings.SF_MenuCast_LockpickingMenu(self.Address));
+        public SkyrimForge.Game.LoginMenu.loginMenu? AsLoginMenuloginMenu() => SkyrimForge.Game.LoginMenu.loginMenu.OrNull(NativeBindings.SF_MenuCast_LoginMenu__loginMenu(self.Address));
         public MagicMenu? AsMagicMenu() => MagicMenu.OrNull(NativeBindings.SF_MenuCast_MagicMenu(self.Address));
         public MainMenu? AsMainMenu() => MainMenu.OrNull(NativeBindings.SF_MenuCast_MainMenu(self.Address));
+        public MapMarkerText3D? AsMapMarkerText3D() => MapMarkerText3D.OrNull(NativeBindings.SF_MenuCast_MapMarkerText3D(self.Address));
         public MapMenu? AsMapMenu() => MapMenu.OrNull(NativeBindings.SF_MenuCast_MapMenu(self.Address));
+        public MarketplaceMenu? AsMarketplaceMenu() => MarketplaceMenu.OrNull(NativeBindings.SF_MenuCast_MarketplaceMenu(self.Address));
         public MessageBoxMenu? AsMessageBoxMenu() => MessageBoxMenu.OrNull(NativeBindings.SF_MenuCast_MessageBoxMenu(self.Address));
         public MistMenu? AsMistMenu() => MistMenu.OrNull(NativeBindings.SF_MenuCast_MistMenu(self.Address));
         public ModManagerMenu? AsModManagerMenu() => ModManagerMenu.OrNull(NativeBindings.SF_MenuCast_ModManagerMenu(self.Address));
@@ -163,11 +190,16 @@ public static class MenuCasts
         public SafeZoneMenu? AsSafeZoneMenu() => SafeZoneMenu.OrNull(NativeBindings.SF_MenuCast_SafeZoneMenu(self.Address));
         public SleepWaitMenu? AsSleepWaitMenu() => SleepWaitMenu.OrNull(NativeBindings.SF_MenuCast_SleepWaitMenu(self.Address));
         public StatsMenu? AsStatsMenu() => StatsMenu.OrNull(NativeBindings.SF_MenuCast_StatsMenu(self.Address));
+        public StatsMenuExtension? AsStatsMenuExtension() => StatsMenuExtension.OrNull(NativeBindings.SF_MenuCast_StatsMenuExtension(self.Address));
+        public StatsMenuPerks? AsStatsMenuPerks() => StatsMenuPerks.OrNull(NativeBindings.SF_MenuCast_StatsMenuPerks(self.Address));
+        public StatsMenuSkillRing? AsStatsMenuSkillRing() => StatsMenuSkillRing.OrNull(NativeBindings.SF_MenuCast_StatsMenuSkillRing(self.Address));
         public TitleSequenceMenu? AsTitleSequenceMenu() => TitleSequenceMenu.OrNull(NativeBindings.SF_MenuCast_TitleSequenceMenu(self.Address));
         public TrainingMenu? AsTrainingMenu() => TrainingMenu.OrNull(NativeBindings.SF_MenuCast_TrainingMenu(self.Address));
         public TutorialMenu? AsTutorialMenu() => TutorialMenu.OrNull(NativeBindings.SF_MenuCast_TutorialMenu(self.Address));
         public TweenMenu? AsTweenMenu() => TweenMenu.OrNull(NativeBindings.SF_MenuCast_TweenMenu(self.Address));
         public WSActivateRollover? AsWSActivateRollover() => WSActivateRollover.OrNull(NativeBindings.SF_MenuCast_WSActivateRollover(self.Address));
+        public WSDebugOverlay? AsWSDebugOverlay() => WSDebugOverlay.OrNull(NativeBindings.SF_MenuCast_WSDebugOverlay(self.Address));
+        public WSEnemyMeters? AsWSEnemyMeters() => WSEnemyMeters.OrNull(NativeBindings.SF_MenuCast_WSEnemyMeters(self.Address));
         public WorldSpaceMenu? AsWorldSpaceMenu() => WorldSpaceMenu.OrNull(NativeBindings.SF_MenuCast_WorldSpaceMenu(self.Address));
     }
 
@@ -176,9 +208,33 @@ public static class MenuCasts
         public IMenu AsIMenu() => IMenu.FromAddress(self.Address);
     }
 
+    extension(StatsMenuExtension self)
+    {
+        public StatsMenuPerks? AsStatsMenuPerks() => StatsMenuPerks.OrNull(NativeBindings.SF_MenuCast_StatsMenuPerks(self.Address));
+        public StatsMenuSkillRing? AsStatsMenuSkillRing() => StatsMenuSkillRing.OrNull(NativeBindings.SF_MenuCast_StatsMenuSkillRing(self.Address));
+    }
+
     extension(WorldSpaceMenu self)
     {
+        public MapMarkerText3D? AsMapMarkerText3D() => MapMarkerText3D.OrNull(NativeBindings.SF_MenuCast_MapMarkerText3D(self.Address));
+        public StatsMenuExtension? AsStatsMenuExtension() => StatsMenuExtension.OrNull(NativeBindings.SF_MenuCast_StatsMenuExtension(self.Address));
+        public StatsMenuPerks? AsStatsMenuPerks() => StatsMenuPerks.OrNull(NativeBindings.SF_MenuCast_StatsMenuPerks(self.Address));
+        public StatsMenuSkillRing? AsStatsMenuSkillRing() => StatsMenuSkillRing.OrNull(NativeBindings.SF_MenuCast_StatsMenuSkillRing(self.Address));
         public WSActivateRollover? AsWSActivateRollover() => WSActivateRollover.OrNull(NativeBindings.SF_MenuCast_WSActivateRollover(self.Address));
+        public WSDebugOverlay? AsWSDebugOverlay() => WSDebugOverlay.OrNull(NativeBindings.SF_MenuCast_WSDebugOverlay(self.Address));
+        public WSEnemyMeters? AsWSEnemyMeters() => WSEnemyMeters.OrNull(NativeBindings.SF_MenuCast_WSEnemyMeters(self.Address));
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IStatsMenuExtension, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class StatsMenuExtensionCasts
+{
+    extension<T>(T self) where T : IStatsMenuExtension
+    {
+        public StatsMenuExtension AsStatsMenuExtension() => StatsMenuExtension.FromAddress(self.Address);
     }
 }
 

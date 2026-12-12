@@ -1,17 +1,20 @@
 diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
+index b20f0318..09a137b8 100644
 --- a/include/RE/Skyrim.h
 +++ b/include/RE/Skyrim.h
-@@ -1930,5 +1930,8 @@
- #include "RE/T/TESTopicInfo.h"
+@@ -2314,6 +2314,9 @@
  #include "RE/T/TESTopicInfoEvent.h"
  #include "RE/T/TESTrackedStatsEvent.h"
+ #include "RE/T/TESTrapListener.h"
 +#include "RE/T/TESTriggerEnterEvent.h"
 +#include "RE/T/TESTriggerEvent.h"
 +#include "RE/T/TESTriggerLeaveEvent.h"
  #include "RE/T/TESUniqueIDChangeEvent.h"
  #include "RE/T/TESValueForm.h"
+ #include "RE/T/TESWaitStopEvent.h"
 diff --git a/include/RE/T/TESTriggerEnterEvent.h b/include/RE/T/TESTriggerEnterEvent.h
 new file mode 100644
+index 00000000..64e0bcaa
 --- /dev/null
 +++ b/include/RE/T/TESTriggerEnterEvent.h
 @@ -0,0 +1,16 @@
@@ -33,6 +36,7 @@ new file mode 100644
 +}
 diff --git a/include/RE/T/TESTriggerEvent.h b/include/RE/T/TESTriggerEvent.h
 new file mode 100644
+index 00000000..a0b43c6d
 --- /dev/null
 +++ b/include/RE/T/TESTriggerEvent.h
 @@ -0,0 +1,16 @@
@@ -54,6 +58,7 @@ new file mode 100644
 +}
 diff --git a/include/RE/T/TESTriggerLeaveEvent.h b/include/RE/T/TESTriggerLeaveEvent.h
 new file mode 100644
+index 00000000..d3447567
 --- /dev/null
 +++ b/include/RE/T/TESTriggerLeaveEvent.h
 @@ -0,0 +1,16 @@

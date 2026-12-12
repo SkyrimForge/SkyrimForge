@@ -18,6 +18,9 @@ public static class BSNavmeshInfoBindings
         public BSPathingCell? PathingCell => BSPathingCell.OrNull(NativeBindings.SF_BSNavmeshInfo_PathingCell_Get(self.Address));
         public float PreferredPercent { get => NativeBindings.SF_BSNavmeshInfo_PreferredPercent_Get(self.Address); set => NativeBindings.SF_BSNavmeshInfo_PreferredPercent_Set(self.Address, value); }
         public ushort PreferredStartIndex { get => NativeBindings.SF_BSNavmeshInfo_PreferredStartIndex_Get(self.Address); set => NativeBindings.SF_BSNavmeshInfo_PreferredStartIndex_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetNavmesh(BSNavmesh navmesh) => NativeBindings.SF_BSNavmeshInfo_SetNavmesh(self.Address, navmesh.Address);
         public byte UiFlags { get => NativeBindings.SF_BSNavmeshInfo_UiFlags_Get(self.Address); set => NativeBindings.SF_BSNavmeshInfo_UiFlags_Set(self.Address, value); }
     }
 

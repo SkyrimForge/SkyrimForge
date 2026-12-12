@@ -1,0 +1,26 @@
+diff --git a/include/RE/B/BSValueNode.h b/include/RE/B/BSValueNode.h
+index efcdd2f3..e2a830de 100644
+--- a/include/RE/B/BSValueNode.h
++++ b/include/RE/B/BSValueNode.h
+@@ -29,7 +29,7 @@ namespace RE
+ #endif
+ 
+ 		// add
+-		SKYRIM_REL_VR_VIRTUAL bool ParseNameForValue();  // 35
++		SKYRIM_REL_VR_VIRTUAL bool ParseNameForValue();  // 3E, VR 3F
+ 
+ 		struct VALUE_NODE_RUNTIME_DATA
+ 		{
+diff --git a/src/RE/B/BSValueNode.cpp b/src/RE/B/BSValueNode.cpp
+index b0220511..f7c637b5 100644
+--- a/src/RE/B/BSValueNode.cpp
++++ b/src/RE/B/BSValueNode.cpp
+@@ -7,7 +7,7 @@ namespace RE
+ #ifdef SKYRIM_CROSS_VR
+ 	bool BSValueNode::ParseNameForValue()
+ 	{
+-		return REL::RelocateVirtual<decltype(&BSValueNode::ParseNameForValue)>(0x35, 0x36, this);
++		return REL::RelocateVirtual<decltype(&BSValueNode::ParseNameForValue)>(0x3E, 0x3F, this);
+ 	}
+ #endif
+ }

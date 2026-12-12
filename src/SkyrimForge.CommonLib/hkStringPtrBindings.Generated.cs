@@ -18,4 +18,11 @@ public static class hkStringPtrBindings
         public int Length() => NativeBindings.SF_hkStringPtr_length(self.Address);
         public int Size() => NativeBindings.SF_hkStringPtr_size(self.Address);
     }
+
+    extension(hkStringPtr)
+    {
+        /// <summary>Allocates RE::hkStringPtr on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static hkStringPtr New() => hkStringPtr.FromAddress(NativeBindings.SF_hkStringPtr_New());
+    }
 }

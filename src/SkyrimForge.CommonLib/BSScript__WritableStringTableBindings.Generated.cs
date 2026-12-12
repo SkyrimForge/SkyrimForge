@@ -15,7 +15,6 @@ public static class BSScript__WritableStringTableBindings
         public void Delete() => NativeBindings.SF_BSScript__WritableStringTable_Delete(self.Address);
         public BSScript.StringIndexSize IndexSize { get => (BSScript.StringIndexSize)NativeBindings.SF_BSScript__WritableStringTable_IndexSize_Get(self.Address); set => NativeBindings.SF_BSScript__WritableStringTable_IndexSize_Set(self.Address, (int)value); }
         public ReadableGameList<KeyValuePair<string, uint>> ReferenceMap => new(self.Address, static address => Sequences.Read((ref Entry_string_uint first, int capacity) => NativeBindings.SF_BSScript__WritableStringTable_ReferenceMap(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null), static address => GameListUtility.Count<Entry_string_uint>(address, NativeBindings.SF_BSScript__WritableStringTable_ReferenceMap));
-        public BSScript.WritableStringArray? StringArray { get => BSScript.WritableStringArray.OrNull(NativeBindings.SF_BSScript__WritableStringTable_StringArray_Get(self.Address)); set => NativeBindings.SF_BSScript__WritableStringTable_StringArray_Set(self.Address, value?.Address ?? 0); }
     }
 
     extension(BSScript.WritableStringTable)

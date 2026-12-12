@@ -10,6 +10,9 @@ public static class PlayerCharacterBindings
 {
     extension(PlayerCharacter self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ActivateFurniture<TObjectReference>(TObjectReference furniture) where TObjectReference : IObjectReference => NativeBindings.SF_PlayerCharacter_ActivateFurniture(self.Address, furniture.Address);
         public void ActivatePickRef() => NativeBindings.SF_PlayerCharacter_ActivatePickRef(self.Address);
         public void ActivatePickRefVR(VRControls.VR_DEVICE device = VRControls.VR_DEVICE.kHeadset) => NativeBindings.SF_PlayerCharacter_ActivatePickRefVR(self.Address, device);
         public void AddPlayerAddItemEvent<TTESObject, TForm, TObjectReference>(TTESObject @object, TForm owner, TObjectReference container, AQUIRE_TYPE type) where TTESObject : ITESObject where TForm : IForm where TObjectReference : IObjectReference => NativeBindings.SF_PlayerCharacter_AddPlayerAddItemEvent(self.Address, @object.Address, owner.Address, container.Address, type);
@@ -54,11 +57,6 @@ public static class PlayerCharacterBindings
         public void RemoveWaypoint() => NativeBindings.SF_PlayerCharacter_RemoveWaypoint(self.Address);
         public void SetAIDriven(bool enable) => NativeBindings.SF_PlayerCharacter_SetAIDriven(self.Address, enable);
         public void SetEscaping(bool flag, bool escaped) => NativeBindings.SF_PlayerCharacter_SetEscaping(self.Address, flag, escaped);
-        /// <summary>
-        /// Sets god mode from the player's address on Skyrim SE and AE, ignoring the argument, due to a fault in CommonLib, and crashes on Skyrim VR,
-        /// whose address library omits its identifier. Use Papyrus <c>Debug.SetGodMode</c> instead.
-        /// </summary>
-        [System.Obsolete(HazardWarnings.PlayerCharacter_SetGodMode, DiagnosticId = "SF0001")]
         public void SetGodMode(bool enable) => NativeBindings.SF_PlayerCharacter_SetGodMode(self.Address, enable);
         public void SetWaypoint<TForm>(NiPoint3 position, TForm worldSpaceOrCell) where TForm : IForm => NativeBindings.SF_PlayerCharacter_SetWaypoint(self.Address, position, worldSpaceOrCell.Address);
         public void StartGrabObject(VRControls.VR_DEVICE device = VRControls.VR_DEVICE.kLeftController) => NativeBindings.SF_PlayerCharacter_StartGrabObject(self.Address, device);

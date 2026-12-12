@@ -160,6 +160,12 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSNavmeshObstacleData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSNavmeshReferenceObstacleArray(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSNiNode(nint self);
 
     [LibraryImport(library)]
@@ -175,10 +181,52 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_BSOrderedNode(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysArrayEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysHavokUpdateModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysInheritVelocityModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysLODModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysMultiTargetEmitterCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysRecycleBoundModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysScaleModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysSimpleColorModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysStripUpdateModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSPSysSubTexModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSParticleShader(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSParticleShaderCollisionEmitter(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSParticleShaderCubeEmitter(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSParticleShaderEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSParticleShaderGeometry(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSParticleShaderGeometryEmitter(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSParticleShaderObjectEmitter(nint self);
@@ -188,6 +236,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSParticleShaderRainEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_BSParticleShaderRayEmitter(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_BSParticleShaderSnowEmitter(nint self);
@@ -322,7 +373,46 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_CombatAimController(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatAimControllerBase(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatApproachTargetSpeedController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatArea(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatAreaHoldPosition(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatAreaRadius(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatAreaReference(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatAreaStandard(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatBehaviorResource(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatCoverLocation(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatCoverSearch(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatCoverSearchDebugData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatCoverSearchResult(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatDisableActionController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatFlankingSearchData(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatGroupDetectionListener(nint self);
@@ -331,19 +421,37 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_CombatInventoryItem(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemComposite(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatInventoryItemMagic(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemMelee(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemOneHandedBlock(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatInventoryItemPotion(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemRanged(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatInventoryItemScroll(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemShield(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatInventoryItemShout(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatInventoryItemStaff(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatInventoryItemTorch(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatMagicCaster(nint self);
@@ -391,10 +499,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_CombatMagicCasterWard(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatMeleeAimController(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatObject(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatPath(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatPathSpeedController(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatPathingDebugData(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatProjectileAimController(nint self);
@@ -409,16 +526,37 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_CombatTargetLocationSearchResult(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatTargetSelector(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatTargetSelectorFixed(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatTargetSelectorStandard(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_CombatThreat(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_CombatTrackTargetAimController(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_ConeProjectile(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_DetectionCollector(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_DetectionListener(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_DetectionState(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_DisguiseEffect__DetectionChecker(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_DiveBombSpeedController(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_FlameProjectile(nint self);
@@ -544,6 +682,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_NiLightDimmerController(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiMeshPSysData(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiMeshParticleSystem(nint self);
 
     [LibraryImport(library)]
@@ -559,13 +700,178 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiRefObjectCast_NiObjectNET(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysAgeDeathModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysAirFieldAirFrictionCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysAirFieldInheritVelocityCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysAirFieldModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysAirFieldSpreadCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysBombModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysBoundUpdateModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysBoxEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysCollider(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysColliderManager(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysColorModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysCylinderEmitter(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiPSysData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysDragFieldModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysDragModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterCtlrData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterDeclinationCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterDeclinationVarCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterInitialRadiusCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterLifeSpanCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterPlanarAngleCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterPlanarAngleVarCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysEmitterSpeedCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysFieldAttenuationCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysFieldMagnitudeCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysFieldMaxDistanceCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysFieldModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysGravityFieldModifier(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiPSysGravityModifier(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysGravityStrengthCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysGrowFadeModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysInitialRotAngleCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysInitialRotAngleVarCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysInitialRotSpeedCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysInitialRotSpeedVarCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysMeshEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysMeshUpdateModifier(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiPSysModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysModifierActiveCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysModifierBoolCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysModifierCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysModifierFloatCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysPlanarCollider(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysPositionModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysRadialFieldModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysResetOnLoopCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysRotationModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysSpawnModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysSphereEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysSphericalCollider(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysTurbulenceFieldModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysUpdateCtlr(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysVolumeEmitter(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiPSysVortexFieldModifier(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiParticleMeshes(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_NiParticleMeshesData(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiParticleSystem(nint self);
@@ -629,6 +935,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_NiTriStripsData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_NiRefObjectCast_PArrayPoint(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_NiRefObjectCast_PlayerCharacter(nint self);
@@ -817,6 +1126,7 @@ public static class NiRefObjectCasts
     {
         public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
         public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkSimpleShapePhantom? AsbhkSimpleShapePhantom() => bhkSimpleShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSimpleShapePhantom(self.Address));
     }
 
     extension(bhkRefObject self)
@@ -840,6 +1150,7 @@ public static class NiRefObjectCasts
         public bhkShape? AsbhkShape() => bhkShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShape(self.Address));
         public bhkShapeCollection? AsbhkShapeCollection() => bhkShapeCollection.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapeCollection(self.Address));
         public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkSimpleShapePhantom? AsbhkSimpleShapePhantom() => bhkSimpleShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSimpleShapePhantom(self.Address));
         public bhkUnaryAction? AsbhkUnaryAction() => bhkUnaryAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkUnaryAction(self.Address));
         public bhkWorld? AsbhkWorld() => bhkWorld.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorld(self.Address));
         public bhkWorldObject? AsbhkWorldObject() => bhkWorldObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorldObject(self.Address));
@@ -870,6 +1181,7 @@ public static class NiRefObjectCasts
         public bhkShape? AsbhkShape() => bhkShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShape(self.Address));
         public bhkShapeCollection? AsbhkShapeCollection() => bhkShapeCollection.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapeCollection(self.Address));
         public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkSimpleShapePhantom? AsbhkSimpleShapePhantom() => bhkSimpleShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSimpleShapePhantom(self.Address));
         public bhkUnaryAction? AsbhkUnaryAction() => bhkUnaryAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkUnaryAction(self.Address));
         public bhkWorld? AsbhkWorld() => bhkWorld.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorld(self.Address));
         public bhkWorldObject? AsbhkWorldObject() => bhkWorldObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorldObject(self.Address));
@@ -891,6 +1203,7 @@ public static class NiRefObjectCasts
     extension(bhkShapePhantom self)
     {
         public bhkCachingShapePhantom? AsbhkCachingShapePhantom() => bhkCachingShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkCachingShapePhantom(self.Address));
+        public bhkSimpleShapePhantom? AsbhkSimpleShapePhantom() => bhkSimpleShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSimpleShapePhantom(self.Address));
     }
 
     extension(bhkUnaryAction self)
@@ -906,6 +1219,12 @@ public static class NiRefObjectCasts
         public bhkRigidBody? AsbhkRigidBody() => bhkRigidBody.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBody(self.Address));
         public bhkRigidBodyT? AsbhkRigidBodyT() => bhkRigidBodyT.OrNull(NativeBindings.SF_NiRefObjectCast_bhkRigidBodyT(self.Address));
         public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkSimpleShapePhantom? AsbhkSimpleShapePhantom() => bhkSimpleShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSimpleShapePhantom(self.Address));
+    }
+
+    extension(BSDynamicTriShape self)
+    {
+        public BSParticleShaderGeometry? AsBSParticleShaderGeometry() => BSParticleShaderGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometry(self.Address));
     }
 
     extension(BSFadeNode self)
@@ -921,10 +1240,12 @@ public static class NiRefObjectCasts
         public BSMeshLODTriShape? AsBSMeshLODTriShape() => BSMeshLODTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMeshLODTriShape(self.Address));
         public BSMultiIndexTriShape? AsBSMultiIndexTriShape() => BSMultiIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiIndexTriShape(self.Address));
         public BSMultiStreamInstanceTriShape? AsBSMultiStreamInstanceTriShape() => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(self.Address));
+        public BSParticleShaderGeometry? AsBSParticleShaderGeometry() => BSParticleShaderGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometry(self.Address));
         public BSStripParticleSystem? AsBSStripParticleSystem() => BSStripParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripParticleSystem(self.Address));
         public BSSubIndexTriShape? AsBSSubIndexTriShape() => BSSubIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSSubIndexTriShape(self.Address));
         public BSTriShape? AsBSTriShape() => BSTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSTriShape(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
+        public NiParticleMeshes? AsNiParticleMeshes() => NiParticleMeshes.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshes(self.Address));
         public NiParticleSystem? AsNiParticleSystem() => NiParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleSystem(self.Address));
         public NiParticles? AsNiParticles() => NiParticles.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticles(self.Address));
     }
@@ -1019,10 +1340,20 @@ public static class NiRefObjectCasts
 
     extension(BSParticleShaderEmitter self)
     {
+        public BSParticleShaderCollisionEmitter? AsBSParticleShaderCollisionEmitter() => BSParticleShaderCollisionEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderCollisionEmitter(self.Address));
         public BSParticleShaderCubeEmitter? AsBSParticleShaderCubeEmitter() => BSParticleShaderCubeEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderCubeEmitter(self.Address));
+        public BSParticleShaderGeometryEmitter? AsBSParticleShaderGeometryEmitter() => BSParticleShaderGeometryEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometryEmitter(self.Address));
         public BSParticleShaderObjectEmitter? AsBSParticleShaderObjectEmitter() => BSParticleShaderObjectEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderObjectEmitter(self.Address));
         public BSParticleShaderRainEmitter? AsBSParticleShaderRainEmitter() => BSParticleShaderRainEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderRainEmitter(self.Address));
+        public BSParticleShaderRayEmitter? AsBSParticleShaderRayEmitter() => BSParticleShaderRayEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderRayEmitter(self.Address));
         public BSParticleShaderSnowEmitter? AsBSParticleShaderSnowEmitter() => BSParticleShaderSnowEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderSnowEmitter(self.Address));
+    }
+
+    extension(BSParticleShaderObjectEmitter self)
+    {
+        public BSParticleShaderCollisionEmitter? AsBSParticleShaderCollisionEmitter() => BSParticleShaderCollisionEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderCollisionEmitter(self.Address));
+        public BSParticleShaderGeometryEmitter? AsBSParticleShaderGeometryEmitter() => BSParticleShaderGeometryEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometryEmitter(self.Address));
+        public BSParticleShaderRayEmitter? AsBSParticleShaderRayEmitter() => BSParticleShaderRayEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderRayEmitter(self.Address));
     }
 
     extension(BSSceneGraph self)
@@ -1036,6 +1367,7 @@ public static class NiRefObjectCasts
         public BSImagespaceShaderBlur3? AsBSImagespaceShaderBlur3() => BSImagespaceShaderBlur3.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShaderBlur3(self.Address));
         public BSImagespaceShaderISTemporalAA? AsBSImagespaceShaderISTemporalAA() => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_NiRefObjectCast_BSImagespaceShaderISTemporalAA(self.Address));
         public BSLightingShader? AsBSLightingShader() => BSLightingShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSLightingShader(self.Address));
+        public BSParticleShader? AsBSParticleShader() => BSParticleShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShader(self.Address));
         public BSUtilityShader? AsBSUtilityShader() => BSUtilityShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSUtilityShader(self.Address));
     }
 
@@ -1086,21 +1418,63 @@ public static class NiRefObjectCasts
         public BSMeshLODTriShape? AsBSMeshLODTriShape() => BSMeshLODTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMeshLODTriShape(self.Address));
         public BSMultiIndexTriShape? AsBSMultiIndexTriShape() => BSMultiIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiIndexTriShape(self.Address));
         public BSMultiStreamInstanceTriShape? AsBSMultiStreamInstanceTriShape() => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(self.Address));
+        public BSParticleShaderGeometry? AsBSParticleShaderGeometry() => BSParticleShaderGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometry(self.Address));
         public BSSubIndexTriShape? AsBSSubIndexTriShape() => BSSubIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSSubIndexTriShape(self.Address));
     }
 
     extension(CombatAimController self)
     {
+        public CombatMeleeAimController? AsCombatMeleeAimController() => CombatMeleeAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMeleeAimController(self.Address));
         public CombatProjectileAimController? AsCombatProjectileAimController() => CombatProjectileAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatProjectileAimController(self.Address));
+        public CombatTrackTargetAimController? AsCombatTrackTargetAimController() => CombatTrackTargetAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTrackTargetAimController(self.Address));
+    }
+
+    extension(CombatAimControllerBase self)
+    {
+        public CombatAimController? AsCombatAimController() => CombatAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAimController(self.Address));
+        public CombatMeleeAimController? AsCombatMeleeAimController() => CombatMeleeAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMeleeAimController(self.Address));
+        public CombatProjectileAimController? AsCombatProjectileAimController() => CombatProjectileAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatProjectileAimController(self.Address));
+        public CombatTrackTargetAimController? AsCombatTrackTargetAimController() => CombatTrackTargetAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTrackTargetAimController(self.Address));
+    }
+
+    extension(CombatArea self)
+    {
+        public CombatAreaHoldPosition? AsCombatAreaHoldPosition() => CombatAreaHoldPosition.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaHoldPosition(self.Address));
+        public CombatAreaRadius? AsCombatAreaRadius() => CombatAreaRadius.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaRadius(self.Address));
+        public CombatAreaReference? AsCombatAreaReference() => CombatAreaReference.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaReference(self.Address));
+        public CombatAreaStandard? AsCombatAreaStandard() => CombatAreaStandard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaStandard(self.Address));
+    }
+
+    extension(CombatAreaRadius self)
+    {
+        public CombatAreaHoldPosition? AsCombatAreaHoldPosition() => CombatAreaHoldPosition.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaHoldPosition(self.Address));
+        public CombatAreaReference? AsCombatAreaReference() => CombatAreaReference.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaReference(self.Address));
+        public CombatAreaStandard? AsCombatAreaStandard() => CombatAreaStandard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaStandard(self.Address));
+    }
+
+    extension(CombatAreaReference self)
+    {
+        public CombatAreaHoldPosition? AsCombatAreaHoldPosition() => CombatAreaHoldPosition.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaHoldPosition(self.Address));
     }
 
     extension(CombatInventoryItem self)
     {
+        public CombatInventoryItemComposite? AsCombatInventoryItemComposite() => CombatInventoryItemComposite.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemComposite(self.Address));
         public CombatInventoryItemMagic? AsCombatInventoryItemMagic() => CombatInventoryItemMagic.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMagic(self.Address));
+        public CombatInventoryItemMelee? AsCombatInventoryItemMelee() => CombatInventoryItemMelee.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMelee(self.Address));
+        public CombatInventoryItemOneHandedBlock? AsCombatInventoryItemOneHandedBlock() => CombatInventoryItemOneHandedBlock.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemOneHandedBlock(self.Address));
         public CombatInventoryItemPotion? AsCombatInventoryItemPotion() => CombatInventoryItemPotion.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemPotion(self.Address));
+        public CombatInventoryItemRanged? AsCombatInventoryItemRanged() => CombatInventoryItemRanged.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemRanged(self.Address));
         public CombatInventoryItemScroll? AsCombatInventoryItemScroll() => CombatInventoryItemScroll.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemScroll(self.Address));
+        public CombatInventoryItemShield? AsCombatInventoryItemShield() => CombatInventoryItemShield.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShield(self.Address));
         public CombatInventoryItemShout? AsCombatInventoryItemShout() => CombatInventoryItemShout.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShout(self.Address));
         public CombatInventoryItemStaff? AsCombatInventoryItemStaff() => CombatInventoryItemStaff.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemStaff(self.Address));
+        public CombatInventoryItemTorch? AsCombatInventoryItemTorch() => CombatInventoryItemTorch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemTorch(self.Address));
+    }
+
+    extension(CombatInventoryItemComposite self)
+    {
+        public CombatInventoryItemRanged? AsCombatInventoryItemRanged() => CombatInventoryItemRanged.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemRanged(self.Address));
     }
 
     extension(CombatInventoryItemMagic self)
@@ -1109,6 +1483,11 @@ public static class NiRefObjectCasts
         public CombatInventoryItemScroll? AsCombatInventoryItemScroll() => CombatInventoryItemScroll.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemScroll(self.Address));
         public CombatInventoryItemShout? AsCombatInventoryItemShout() => CombatInventoryItemShout.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShout(self.Address));
         public CombatInventoryItemStaff? AsCombatInventoryItemStaff() => CombatInventoryItemStaff.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemStaff(self.Address));
+    }
+
+    extension(CombatInventoryItemShield self)
+    {
+        public CombatInventoryItemOneHandedBlock? AsCombatInventoryItemOneHandedBlock() => CombatInventoryItemOneHandedBlock.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemOneHandedBlock(self.Address));
     }
 
     extension(CombatMagicCaster self)
@@ -1132,12 +1511,31 @@ public static class NiRefObjectCasts
     extension(CombatObject self)
     {
         public CombatAimController? AsCombatAimController() => CombatAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAimController(self.Address));
+        public CombatAimControllerBase? AsCombatAimControllerBase() => CombatAimControllerBase.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAimControllerBase(self.Address));
+        public CombatApproachTargetSpeedController? AsCombatApproachTargetSpeedController() => CombatApproachTargetSpeedController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatApproachTargetSpeedController(self.Address));
+        public CombatArea? AsCombatArea() => CombatArea.OrNull(NativeBindings.SF_NiRefObjectCast_CombatArea(self.Address));
+        public CombatAreaHoldPosition? AsCombatAreaHoldPosition() => CombatAreaHoldPosition.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaHoldPosition(self.Address));
+        public CombatAreaRadius? AsCombatAreaRadius() => CombatAreaRadius.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaRadius(self.Address));
+        public CombatAreaReference? AsCombatAreaReference() => CombatAreaReference.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaReference(self.Address));
+        public CombatAreaStandard? AsCombatAreaStandard() => CombatAreaStandard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaStandard(self.Address));
+        public CombatCoverLocation? AsCombatCoverLocation() => CombatCoverLocation.OrNull(NativeBindings.SF_NiRefObjectCast_CombatCoverLocation(self.Address));
+        public CombatCoverSearch? AsCombatCoverSearch() => CombatCoverSearch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatCoverSearch(self.Address));
+        public CombatCoverSearchDebugData? AsCombatCoverSearchDebugData() => CombatCoverSearchDebugData.OrNull(NativeBindings.SF_NiRefObjectCast_CombatCoverSearchDebugData(self.Address));
+        public CombatCoverSearchResult? AsCombatCoverSearchResult() => CombatCoverSearchResult.OrNull(NativeBindings.SF_NiRefObjectCast_CombatCoverSearchResult(self.Address));
+        public CombatDisableActionController? AsCombatDisableActionController() => CombatDisableActionController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatDisableActionController(self.Address));
+        public CombatFlankingSearchData? AsCombatFlankingSearchData() => CombatFlankingSearchData.OrNull(NativeBindings.SF_NiRefObjectCast_CombatFlankingSearchData(self.Address));
         public CombatInventoryItem? AsCombatInventoryItem() => CombatInventoryItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItem(self.Address));
+        public CombatInventoryItemComposite? AsCombatInventoryItemComposite() => CombatInventoryItemComposite.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemComposite(self.Address));
         public CombatInventoryItemMagic? AsCombatInventoryItemMagic() => CombatInventoryItemMagic.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMagic(self.Address));
+        public CombatInventoryItemMelee? AsCombatInventoryItemMelee() => CombatInventoryItemMelee.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMelee(self.Address));
+        public CombatInventoryItemOneHandedBlock? AsCombatInventoryItemOneHandedBlock() => CombatInventoryItemOneHandedBlock.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemOneHandedBlock(self.Address));
         public CombatInventoryItemPotion? AsCombatInventoryItemPotion() => CombatInventoryItemPotion.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemPotion(self.Address));
+        public CombatInventoryItemRanged? AsCombatInventoryItemRanged() => CombatInventoryItemRanged.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemRanged(self.Address));
         public CombatInventoryItemScroll? AsCombatInventoryItemScroll() => CombatInventoryItemScroll.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemScroll(self.Address));
+        public CombatInventoryItemShield? AsCombatInventoryItemShield() => CombatInventoryItemShield.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShield(self.Address));
         public CombatInventoryItemShout? AsCombatInventoryItemShout() => CombatInventoryItemShout.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShout(self.Address));
         public CombatInventoryItemStaff? AsCombatInventoryItemStaff() => CombatInventoryItemStaff.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemStaff(self.Address));
+        public CombatInventoryItemTorch? AsCombatInventoryItemTorch() => CombatInventoryItemTorch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemTorch(self.Address));
         public CombatMagicCaster? AsCombatMagicCaster() => CombatMagicCaster.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCaster(self.Address));
         public CombatMagicCasterBoundItem? AsCombatMagicCasterBoundItem() => CombatMagicCasterBoundItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterBoundItem(self.Address));
         public CombatMagicCasterCloak? AsCombatMagicCasterCloak() => CombatMagicCasterCloak.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterCloak(self.Address));
@@ -1153,17 +1551,49 @@ public static class NiRefObjectCasts
         public CombatMagicCasterSummon? AsCombatMagicCasterSummon() => CombatMagicCasterSummon.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterSummon(self.Address));
         public CombatMagicCasterTargetEffect? AsCombatMagicCasterTargetEffect() => CombatMagicCasterTargetEffect.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterTargetEffect(self.Address));
         public CombatMagicCasterWard? AsCombatMagicCasterWard() => CombatMagicCasterWard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterWard(self.Address));
+        public CombatMeleeAimController? AsCombatMeleeAimController() => CombatMeleeAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMeleeAimController(self.Address));
         public CombatPath? AsCombatPath() => CombatPath.OrNull(NativeBindings.SF_NiRefObjectCast_CombatPath(self.Address));
+        public CombatPathSpeedController? AsCombatPathSpeedController() => CombatPathSpeedController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatPathSpeedController(self.Address));
+        public CombatPathingDebugData? AsCombatPathingDebugData() => CombatPathingDebugData.OrNull(NativeBindings.SF_NiRefObjectCast_CombatPathingDebugData(self.Address));
         public CombatProjectileAimController? AsCombatProjectileAimController() => CombatProjectileAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatProjectileAimController(self.Address));
         public CombatTargetLocation? AsCombatTargetLocation() => CombatTargetLocation.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocation(self.Address));
         public CombatTargetLocationSearch? AsCombatTargetLocationSearch() => CombatTargetLocationSearch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocationSearch(self.Address));
         public CombatTargetLocationSearchResult? AsCombatTargetLocationSearchResult() => CombatTargetLocationSearchResult.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocationSearchResult(self.Address));
+        public CombatTargetSelector? AsCombatTargetSelector() => CombatTargetSelector.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetSelector(self.Address));
+        public CombatTargetSelectorFixed? AsCombatTargetSelectorFixed() => CombatTargetSelectorFixed.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetSelectorFixed(self.Address));
+        public CombatTargetSelectorStandard? AsCombatTargetSelectorStandard() => CombatTargetSelectorStandard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetSelectorStandard(self.Address));
         public CombatThreat? AsCombatThreat() => CombatThreat.OrNull(NativeBindings.SF_NiRefObjectCast_CombatThreat(self.Address));
+        public CombatTrackTargetAimController? AsCombatTrackTargetAimController() => CombatTrackTargetAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTrackTargetAimController(self.Address));
+        public DiveBombSpeedController? AsDiveBombSpeedController() => DiveBombSpeedController.OrNull(NativeBindings.SF_NiRefObjectCast_DiveBombSpeedController(self.Address));
+    }
+
+    extension(CombatPathSpeedController self)
+    {
+        public CombatApproachTargetSpeedController? AsCombatApproachTargetSpeedController() => CombatApproachTargetSpeedController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatApproachTargetSpeedController(self.Address));
+        public DiveBombSpeedController? AsDiveBombSpeedController() => DiveBombSpeedController.OrNull(NativeBindings.SF_NiRefObjectCast_DiveBombSpeedController(self.Address));
+    }
+
+    extension(CombatTargetSelector self)
+    {
+        public CombatTargetSelectorFixed? AsCombatTargetSelectorFixed() => CombatTargetSelectorFixed.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetSelectorFixed(self.Address));
+        public CombatTargetSelectorStandard? AsCombatTargetSelectorStandard() => CombatTargetSelectorStandard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetSelectorStandard(self.Address));
+    }
+
+    extension(CombatTrackTargetAimController self)
+    {
+        public CombatMeleeAimController? AsCombatMeleeAimController() => CombatMeleeAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMeleeAimController(self.Address));
+    }
+
+    extension(DetectionCollector self)
+    {
+        public DisguiseEffect.DetectionChecker? AsDisguiseEffectDetectionChecker() => DisguiseEffect.DetectionChecker.OrNull(NativeBindings.SF_NiRefObjectCast_DisguiseEffect__DetectionChecker(self.Address));
     }
 
     extension(DetectionListener self)
     {
         public CombatGroupDetectionListener? AsCombatGroupDetectionListener() => CombatGroupDetectionListener.OrNull(NativeBindings.SF_NiRefObjectCast_CombatGroupDetectionListener(self.Address));
+        public DetectionCollector? AsDetectionCollector() => DetectionCollector.OrNull(NativeBindings.SF_NiRefObjectCast_DetectionCollector(self.Address));
+        public DisguiseEffect.DetectionChecker? AsDisguiseEffectDetectionChecker() => DisguiseEffect.DetectionChecker.OrNull(NativeBindings.SF_NiRefObjectCast_DisguiseEffect__DetectionChecker(self.Address));
     }
 
     extension(ImageSpaceModifierInstance self)
@@ -1210,6 +1640,7 @@ public static class NiRefObjectCasts
         public BSMultiStreamInstanceTriShape? AsBSMultiStreamInstanceTriShape() => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(self.Address));
         public BSNiNode? AsBSNiNode() => BSNiNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSNiNode(self.Address));
         public BSOrderedNode? AsBSOrderedNode() => BSOrderedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSOrderedNode(self.Address));
+        public BSParticleShaderGeometry? AsBSParticleShaderGeometry() => BSParticleShaderGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometry(self.Address));
         public BSParticleSystemManager? AsBSParticleSystemManager() => BSParticleSystemManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleSystemManager(self.Address));
         public BSPortalSharedNode? AsBSPortalSharedNode() => BSPortalSharedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortalSharedNode(self.Address));
         public BSSceneGraph? AsBSSceneGraph() => BSSceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_BSSceneGraph(self.Address));
@@ -1225,6 +1656,7 @@ public static class NiRefObjectCasts
         public NiLight? AsNiLight() => NiLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiLight(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
         public NiNode? AsNiNode() => NiNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiNode(self.Address));
+        public NiParticleMeshes? AsNiParticleMeshes() => NiParticleMeshes.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshes(self.Address));
         public NiParticleSystem? AsNiParticleSystem() => NiParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleSystem(self.Address));
         public NiParticles? AsNiParticles() => NiParticles.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticles(self.Address));
         public NiPointLight? AsNiPointLight() => NiPointLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiPointLight(self.Address));
@@ -1277,6 +1709,7 @@ public static class NiRefObjectCasts
         public NiIntegersExtraData? AsNiIntegersExtraData() => NiIntegersExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiIntegersExtraData(self.Address));
         public NiStringExtraData? AsNiStringExtraData() => NiStringExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringExtraData(self.Address));
         public NiStringsExtraData? AsNiStringsExtraData() => NiStringsExtraData.OrNull(NativeBindings.SF_NiRefObjectCast_NiStringsExtraData(self.Address));
+        public PArrayPoint? AsPArrayPoint() => PArrayPoint.OrNull(NativeBindings.SF_NiRefObjectCast_PArrayPoint(self.Address));
     }
 
     extension(NiFloatInterpController self)
@@ -1310,10 +1743,34 @@ public static class NiRefObjectCasts
 
     extension(NiInterpController self)
     {
+        public BSPSysMultiTargetEmitterCtlr? AsBSPSysMultiTargetEmitterCtlr() => BSPSysMultiTargetEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysMultiTargetEmitterCtlr(self.Address));
         public BSProceduralLightningController? AsBSProceduralLightningController() => BSProceduralLightningController.OrNull(NativeBindings.SF_NiRefObjectCast_BSProceduralLightningController(self.Address));
         public NiFloatInterpController? AsNiFloatInterpController() => NiFloatInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpController(self.Address));
         public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
         public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
+        public NiPSysAirFieldAirFrictionCtlr? AsNiPSysAirFieldAirFrictionCtlr() => NiPSysAirFieldAirFrictionCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldAirFrictionCtlr(self.Address));
+        public NiPSysAirFieldInheritVelocityCtlr? AsNiPSysAirFieldInheritVelocityCtlr() => NiPSysAirFieldInheritVelocityCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldInheritVelocityCtlr(self.Address));
+        public NiPSysAirFieldSpreadCtlr? AsNiPSysAirFieldSpreadCtlr() => NiPSysAirFieldSpreadCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldSpreadCtlr(self.Address));
+        public NiPSysEmitterCtlr? AsNiPSysEmitterCtlr() => NiPSysEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterCtlr(self.Address));
+        public NiPSysEmitterDeclinationCtlr? AsNiPSysEmitterDeclinationCtlr() => NiPSysEmitterDeclinationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationCtlr(self.Address));
+        public NiPSysEmitterDeclinationVarCtlr? AsNiPSysEmitterDeclinationVarCtlr() => NiPSysEmitterDeclinationVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationVarCtlr(self.Address));
+        public NiPSysEmitterInitialRadiusCtlr? AsNiPSysEmitterInitialRadiusCtlr() => NiPSysEmitterInitialRadiusCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterInitialRadiusCtlr(self.Address));
+        public NiPSysEmitterLifeSpanCtlr? AsNiPSysEmitterLifeSpanCtlr() => NiPSysEmitterLifeSpanCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterLifeSpanCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleCtlr? AsNiPSysEmitterPlanarAngleCtlr() => NiPSysEmitterPlanarAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleVarCtlr? AsNiPSysEmitterPlanarAngleVarCtlr() => NiPSysEmitterPlanarAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleVarCtlr(self.Address));
+        public NiPSysEmitterSpeedCtlr? AsNiPSysEmitterSpeedCtlr() => NiPSysEmitterSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterSpeedCtlr(self.Address));
+        public NiPSysFieldAttenuationCtlr? AsNiPSysFieldAttenuationCtlr() => NiPSysFieldAttenuationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldAttenuationCtlr(self.Address));
+        public NiPSysFieldMagnitudeCtlr? AsNiPSysFieldMagnitudeCtlr() => NiPSysFieldMagnitudeCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMagnitudeCtlr(self.Address));
+        public NiPSysFieldMaxDistanceCtlr? AsNiPSysFieldMaxDistanceCtlr() => NiPSysFieldMaxDistanceCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMaxDistanceCtlr(self.Address));
+        public NiPSysGravityStrengthCtlr? AsNiPSysGravityStrengthCtlr() => NiPSysGravityStrengthCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityStrengthCtlr(self.Address));
+        public NiPSysInitialRotAngleCtlr? AsNiPSysInitialRotAngleCtlr() => NiPSysInitialRotAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleCtlr(self.Address));
+        public NiPSysInitialRotAngleVarCtlr? AsNiPSysInitialRotAngleVarCtlr() => NiPSysInitialRotAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleVarCtlr(self.Address));
+        public NiPSysInitialRotSpeedCtlr? AsNiPSysInitialRotSpeedCtlr() => NiPSysInitialRotSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedCtlr(self.Address));
+        public NiPSysInitialRotSpeedVarCtlr? AsNiPSysInitialRotSpeedVarCtlr() => NiPSysInitialRotSpeedVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedVarCtlr(self.Address));
+        public NiPSysModifierActiveCtlr? AsNiPSysModifierActiveCtlr() => NiPSysModifierActiveCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierActiveCtlr(self.Address));
+        public NiPSysModifierBoolCtlr? AsNiPSysModifierBoolCtlr() => NiPSysModifierBoolCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierBoolCtlr(self.Address));
+        public NiPSysModifierCtlr? AsNiPSysModifierCtlr() => NiPSysModifierCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierCtlr(self.Address));
+        public NiPSysModifierFloatCtlr? AsNiPSysModifierFloatCtlr() => NiPSysModifierFloatCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierFloatCtlr(self.Address));
         public NiSingleInterpController? AsNiSingleInterpController() => NiSingleInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiSingleInterpController(self.Address));
     }
 
@@ -1402,6 +1859,17 @@ public static class NiRefObjectCasts
         public BSOcclusionPlane? AsBSOcclusionPlane() => BSOcclusionPlane.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionPlane(self.Address));
         public BSOcclusionShape? AsBSOcclusionShape() => BSOcclusionShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionShape(self.Address));
         public BSOrderedNode? AsBSOrderedNode() => BSOrderedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSOrderedNode(self.Address));
+        public BSPSysArrayEmitter? AsBSPSysArrayEmitter() => BSPSysArrayEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysArrayEmitter(self.Address));
+        public BSPSysHavokUpdateModifier? AsBSPSysHavokUpdateModifier() => BSPSysHavokUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysHavokUpdateModifier(self.Address));
+        public BSPSysInheritVelocityModifier? AsBSPSysInheritVelocityModifier() => BSPSysInheritVelocityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysInheritVelocityModifier(self.Address));
+        public BSPSysLODModifier? AsBSPSysLODModifier() => BSPSysLODModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysLODModifier(self.Address));
+        public BSPSysMultiTargetEmitterCtlr? AsBSPSysMultiTargetEmitterCtlr() => BSPSysMultiTargetEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysMultiTargetEmitterCtlr(self.Address));
+        public BSPSysRecycleBoundModifier? AsBSPSysRecycleBoundModifier() => BSPSysRecycleBoundModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysRecycleBoundModifier(self.Address));
+        public BSPSysScaleModifier? AsBSPSysScaleModifier() => BSPSysScaleModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysScaleModifier(self.Address));
+        public BSPSysSimpleColorModifier? AsBSPSysSimpleColorModifier() => BSPSysSimpleColorModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysSimpleColorModifier(self.Address));
+        public BSPSysStripUpdateModifier? AsBSPSysStripUpdateModifier() => BSPSysStripUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysStripUpdateModifier(self.Address));
+        public BSPSysSubTexModifier? AsBSPSysSubTexModifier() => BSPSysSubTexModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysSubTexModifier(self.Address));
+        public BSParticleShaderGeometry? AsBSParticleShaderGeometry() => BSParticleShaderGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometry(self.Address));
         public BSParticleShaderProperty? AsBSParticleShaderProperty() => BSParticleShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderProperty(self.Address));
         public BSParticleSystemManager? AsBSParticleSystemManager() => BSParticleSystemManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleSystemManager(self.Address));
         public BSPortal? AsBSPortal() => BSPortal.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortal(self.Address));
@@ -1468,13 +1936,69 @@ public static class NiRefObjectCasts
         public NiKeyBasedInterpolator? AsNiKeyBasedInterpolator() => NiKeyBasedInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiKeyBasedInterpolator(self.Address));
         public NiLight? AsNiLight() => NiLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiLight(self.Address));
         public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
+        public NiMeshPSysData? AsNiMeshPSysData() => NiMeshPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshPSysData(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
         public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
         public NiNode? AsNiNode() => NiNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiNode(self.Address));
         public NiObjectNET? AsNiObjectNET() => NiObjectNET.OrNull(NativeBindings.SF_NiRefObjectCast_NiObjectNET(self.Address));
+        public NiPSysAgeDeathModifier? AsNiPSysAgeDeathModifier() => NiPSysAgeDeathModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAgeDeathModifier(self.Address));
+        public NiPSysAirFieldAirFrictionCtlr? AsNiPSysAirFieldAirFrictionCtlr() => NiPSysAirFieldAirFrictionCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldAirFrictionCtlr(self.Address));
+        public NiPSysAirFieldInheritVelocityCtlr? AsNiPSysAirFieldInheritVelocityCtlr() => NiPSysAirFieldInheritVelocityCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldInheritVelocityCtlr(self.Address));
+        public NiPSysAirFieldModifier? AsNiPSysAirFieldModifier() => NiPSysAirFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldModifier(self.Address));
+        public NiPSysAirFieldSpreadCtlr? AsNiPSysAirFieldSpreadCtlr() => NiPSysAirFieldSpreadCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldSpreadCtlr(self.Address));
+        public NiPSysBombModifier? AsNiPSysBombModifier() => NiPSysBombModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBombModifier(self.Address));
+        public NiPSysBoundUpdateModifier? AsNiPSysBoundUpdateModifier() => NiPSysBoundUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBoundUpdateModifier(self.Address));
+        public NiPSysBoxEmitter? AsNiPSysBoxEmitter() => NiPSysBoxEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBoxEmitter(self.Address));
+        public NiPSysCollider? AsNiPSysCollider() => NiPSysCollider.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysCollider(self.Address));
+        public NiPSysColliderManager? AsNiPSysColliderManager() => NiPSysColliderManager.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysColliderManager(self.Address));
+        public NiPSysColorModifier? AsNiPSysColorModifier() => NiPSysColorModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysColorModifier(self.Address));
+        public NiPSysCylinderEmitter? AsNiPSysCylinderEmitter() => NiPSysCylinderEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysCylinderEmitter(self.Address));
         public NiPSysData? AsNiPSysData() => NiPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysData(self.Address));
+        public NiPSysDragFieldModifier? AsNiPSysDragFieldModifier() => NiPSysDragFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysDragFieldModifier(self.Address));
+        public NiPSysDragModifier? AsNiPSysDragModifier() => NiPSysDragModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysDragModifier(self.Address));
+        public NiPSysEmitter? AsNiPSysEmitter() => NiPSysEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitter(self.Address));
+        public NiPSysEmitterCtlr? AsNiPSysEmitterCtlr() => NiPSysEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterCtlr(self.Address));
+        public NiPSysEmitterCtlrData? AsNiPSysEmitterCtlrData() => NiPSysEmitterCtlrData.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterCtlrData(self.Address));
+        public NiPSysEmitterDeclinationCtlr? AsNiPSysEmitterDeclinationCtlr() => NiPSysEmitterDeclinationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationCtlr(self.Address));
+        public NiPSysEmitterDeclinationVarCtlr? AsNiPSysEmitterDeclinationVarCtlr() => NiPSysEmitterDeclinationVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationVarCtlr(self.Address));
+        public NiPSysEmitterInitialRadiusCtlr? AsNiPSysEmitterInitialRadiusCtlr() => NiPSysEmitterInitialRadiusCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterInitialRadiusCtlr(self.Address));
+        public NiPSysEmitterLifeSpanCtlr? AsNiPSysEmitterLifeSpanCtlr() => NiPSysEmitterLifeSpanCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterLifeSpanCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleCtlr? AsNiPSysEmitterPlanarAngleCtlr() => NiPSysEmitterPlanarAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleVarCtlr? AsNiPSysEmitterPlanarAngleVarCtlr() => NiPSysEmitterPlanarAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleVarCtlr(self.Address));
+        public NiPSysEmitterSpeedCtlr? AsNiPSysEmitterSpeedCtlr() => NiPSysEmitterSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterSpeedCtlr(self.Address));
+        public NiPSysFieldAttenuationCtlr? AsNiPSysFieldAttenuationCtlr() => NiPSysFieldAttenuationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldAttenuationCtlr(self.Address));
+        public NiPSysFieldMagnitudeCtlr? AsNiPSysFieldMagnitudeCtlr() => NiPSysFieldMagnitudeCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMagnitudeCtlr(self.Address));
+        public NiPSysFieldMaxDistanceCtlr? AsNiPSysFieldMaxDistanceCtlr() => NiPSysFieldMaxDistanceCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMaxDistanceCtlr(self.Address));
+        public NiPSysFieldModifier? AsNiPSysFieldModifier() => NiPSysFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldModifier(self.Address));
+        public NiPSysGravityFieldModifier? AsNiPSysGravityFieldModifier() => NiPSysGravityFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityFieldModifier(self.Address));
         public NiPSysGravityModifier? AsNiPSysGravityModifier() => NiPSysGravityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityModifier(self.Address));
+        public NiPSysGravityStrengthCtlr? AsNiPSysGravityStrengthCtlr() => NiPSysGravityStrengthCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityStrengthCtlr(self.Address));
+        public NiPSysGrowFadeModifier? AsNiPSysGrowFadeModifier() => NiPSysGrowFadeModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGrowFadeModifier(self.Address));
+        public NiPSysInitialRotAngleCtlr? AsNiPSysInitialRotAngleCtlr() => NiPSysInitialRotAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleCtlr(self.Address));
+        public NiPSysInitialRotAngleVarCtlr? AsNiPSysInitialRotAngleVarCtlr() => NiPSysInitialRotAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleVarCtlr(self.Address));
+        public NiPSysInitialRotSpeedCtlr? AsNiPSysInitialRotSpeedCtlr() => NiPSysInitialRotSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedCtlr(self.Address));
+        public NiPSysInitialRotSpeedVarCtlr? AsNiPSysInitialRotSpeedVarCtlr() => NiPSysInitialRotSpeedVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedVarCtlr(self.Address));
+        public NiPSysMeshEmitter? AsNiPSysMeshEmitter() => NiPSysMeshEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysMeshEmitter(self.Address));
+        public NiPSysMeshUpdateModifier? AsNiPSysMeshUpdateModifier() => NiPSysMeshUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysMeshUpdateModifier(self.Address));
         public NiPSysModifier? AsNiPSysModifier() => NiPSysModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifier(self.Address));
+        public NiPSysModifierActiveCtlr? AsNiPSysModifierActiveCtlr() => NiPSysModifierActiveCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierActiveCtlr(self.Address));
+        public NiPSysModifierBoolCtlr? AsNiPSysModifierBoolCtlr() => NiPSysModifierBoolCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierBoolCtlr(self.Address));
+        public NiPSysModifierCtlr? AsNiPSysModifierCtlr() => NiPSysModifierCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierCtlr(self.Address));
+        public NiPSysModifierFloatCtlr? AsNiPSysModifierFloatCtlr() => NiPSysModifierFloatCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierFloatCtlr(self.Address));
+        public NiPSysPlanarCollider? AsNiPSysPlanarCollider() => NiPSysPlanarCollider.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysPlanarCollider(self.Address));
+        public NiPSysPositionModifier? AsNiPSysPositionModifier() => NiPSysPositionModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysPositionModifier(self.Address));
+        public NiPSysRadialFieldModifier? AsNiPSysRadialFieldModifier() => NiPSysRadialFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysRadialFieldModifier(self.Address));
+        public NiPSysResetOnLoopCtlr? AsNiPSysResetOnLoopCtlr() => NiPSysResetOnLoopCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysResetOnLoopCtlr(self.Address));
+        public NiPSysRotationModifier? AsNiPSysRotationModifier() => NiPSysRotationModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysRotationModifier(self.Address));
+        public NiPSysSpawnModifier? AsNiPSysSpawnModifier() => NiPSysSpawnModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSpawnModifier(self.Address));
+        public NiPSysSphereEmitter? AsNiPSysSphereEmitter() => NiPSysSphereEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSphereEmitter(self.Address));
+        public NiPSysSphericalCollider? AsNiPSysSphericalCollider() => NiPSysSphericalCollider.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSphericalCollider(self.Address));
+        public NiPSysTurbulenceFieldModifier? AsNiPSysTurbulenceFieldModifier() => NiPSysTurbulenceFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysTurbulenceFieldModifier(self.Address));
+        public NiPSysUpdateCtlr? AsNiPSysUpdateCtlr() => NiPSysUpdateCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysUpdateCtlr(self.Address));
+        public NiPSysVolumeEmitter? AsNiPSysVolumeEmitter() => NiPSysVolumeEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysVolumeEmitter(self.Address));
+        public NiPSysVortexFieldModifier? AsNiPSysVortexFieldModifier() => NiPSysVortexFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysVortexFieldModifier(self.Address));
+        public NiParticleMeshes? AsNiParticleMeshes() => NiParticleMeshes.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshes(self.Address));
+        public NiParticleMeshesData? AsNiParticleMeshesData() => NiParticleMeshesData.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshesData(self.Address));
         public NiParticleSystem? AsNiParticleSystem() => NiParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleSystem(self.Address));
         public NiParticles? AsNiParticles() => NiParticles.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticles(self.Address));
         public NiParticlesData? AsNiParticlesData() => NiParticlesData.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticlesData(self.Address));
@@ -1496,6 +2020,7 @@ public static class NiRefObjectCasts
         public NiTriShapeData? AsNiTriShapeData() => NiTriShapeData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriShapeData(self.Address));
         public NiTriStrips? AsNiTriStrips() => NiTriStrips.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStrips(self.Address));
         public NiTriStripsData? AsNiTriStripsData() => NiTriStripsData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStripsData(self.Address));
+        public PArrayPoint? AsPArrayPoint() => PArrayPoint.OrNull(NativeBindings.SF_NiRefObjectCast_PArrayPoint(self.Address));
         public ReferenceEffect? AsReferenceEffect() => ReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ReferenceEffect(self.Address));
         public SceneGraph? AsSceneGraph() => SceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_SceneGraph(self.Address));
         public ShaderReferenceEffect? AsShaderReferenceEffect() => ShaderReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ShaderReferenceEffect(self.Address));
@@ -1527,6 +2052,7 @@ public static class NiRefObjectCasts
         public bhkShape? AsbhkShape() => bhkShape.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShape(self.Address));
         public bhkShapeCollection? AsbhkShapeCollection() => bhkShapeCollection.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapeCollection(self.Address));
         public bhkShapePhantom? AsbhkShapePhantom() => bhkShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkShapePhantom(self.Address));
+        public bhkSimpleShapePhantom? AsbhkSimpleShapePhantom() => bhkSimpleShapePhantom.OrNull(NativeBindings.SF_NiRefObjectCast_bhkSimpleShapePhantom(self.Address));
         public bhkUnaryAction? AsbhkUnaryAction() => bhkUnaryAction.OrNull(NativeBindings.SF_NiRefObjectCast_bhkUnaryAction(self.Address));
         public bhkWorld? AsbhkWorld() => bhkWorld.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorld(self.Address));
         public bhkWorldObject? AsbhkWorldObject() => bhkWorldObject.OrNull(NativeBindings.SF_NiRefObjectCast_bhkWorldObject(self.Address));
@@ -1558,6 +2084,7 @@ public static class NiRefObjectCasts
         public BSMultiStreamInstanceTriShape? AsBSMultiStreamInstanceTriShape() => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(self.Address));
         public BSNiNode? AsBSNiNode() => BSNiNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSNiNode(self.Address));
         public BSOrderedNode? AsBSOrderedNode() => BSOrderedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSOrderedNode(self.Address));
+        public BSParticleShaderGeometry? AsBSParticleShaderGeometry() => BSParticleShaderGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometry(self.Address));
         public BSParticleShaderProperty? AsBSParticleShaderProperty() => BSParticleShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderProperty(self.Address));
         public BSParticleSystemManager? AsBSParticleSystemManager() => BSParticleSystemManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleSystemManager(self.Address));
         public BSPortalSharedNode? AsBSPortalSharedNode() => BSPortalSharedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortalSharedNode(self.Address));
@@ -1580,6 +2107,7 @@ public static class NiRefObjectCasts
         public NiLight? AsNiLight() => NiLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiLight(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
         public NiNode? AsNiNode() => NiNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiNode(self.Address));
+        public NiParticleMeshes? AsNiParticleMeshes() => NiParticleMeshes.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshes(self.Address));
         public NiParticleSystem? AsNiParticleSystem() => NiParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleSystem(self.Address));
         public NiParticles? AsNiParticles() => NiParticles.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticles(self.Address));
         public NiPointLight? AsNiPointLight() => NiPointLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiPointLight(self.Address));
@@ -1596,13 +2124,16 @@ public static class NiRefObjectCasts
     {
         public BSStripParticleSystem? AsBSStripParticleSystem() => BSStripParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripParticleSystem(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
+        public NiParticleMeshes? AsNiParticleMeshes() => NiParticleMeshes.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshes(self.Address));
         public NiParticleSystem? AsNiParticleSystem() => NiParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleSystem(self.Address));
     }
 
     extension(NiParticlesData self)
     {
         public BSStripPSysData? AsBSStripPSysData() => BSStripPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripPSysData(self.Address));
+        public NiMeshPSysData? AsNiMeshPSysData() => NiMeshPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshPSysData(self.Address));
         public NiPSysData? AsNiPSysData() => NiPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysData(self.Address));
+        public NiParticleMeshesData? AsNiParticleMeshesData() => NiParticleMeshesData.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshesData(self.Address));
     }
 
     extension(NiParticleSystem self)
@@ -1628,15 +2159,147 @@ public static class NiRefObjectCasts
         public NiShadeProperty? AsNiShadeProperty() => NiShadeProperty.OrNull(NativeBindings.SF_NiRefObjectCast_NiShadeProperty(self.Address));
     }
 
+    extension(NiPSysCollider self)
+    {
+        public NiPSysPlanarCollider? AsNiPSysPlanarCollider() => NiPSysPlanarCollider.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysPlanarCollider(self.Address));
+        public NiPSysSphericalCollider? AsNiPSysSphericalCollider() => NiPSysSphericalCollider.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSphericalCollider(self.Address));
+    }
+
     extension(NiPSysData self)
     {
         public BSStripPSysData? AsBSStripPSysData() => BSStripPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_BSStripPSysData(self.Address));
+        public NiMeshPSysData? AsNiMeshPSysData() => NiMeshPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshPSysData(self.Address));
+    }
+
+    extension(NiPSysEmitter self)
+    {
+        public BSPSysArrayEmitter? AsBSPSysArrayEmitter() => BSPSysArrayEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysArrayEmitter(self.Address));
+        public NiPSysBoxEmitter? AsNiPSysBoxEmitter() => NiPSysBoxEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBoxEmitter(self.Address));
+        public NiPSysCylinderEmitter? AsNiPSysCylinderEmitter() => NiPSysCylinderEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysCylinderEmitter(self.Address));
+        public NiPSysMeshEmitter? AsNiPSysMeshEmitter() => NiPSysMeshEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysMeshEmitter(self.Address));
+        public NiPSysSphereEmitter? AsNiPSysSphereEmitter() => NiPSysSphereEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSphereEmitter(self.Address));
+        public NiPSysVolumeEmitter? AsNiPSysVolumeEmitter() => NiPSysVolumeEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysVolumeEmitter(self.Address));
+    }
+
+    extension(NiPSysEmitterCtlr self)
+    {
+        public BSPSysMultiTargetEmitterCtlr? AsBSPSysMultiTargetEmitterCtlr() => BSPSysMultiTargetEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysMultiTargetEmitterCtlr(self.Address));
+    }
+
+    extension(NiPSysFieldModifier self)
+    {
+        public NiPSysAirFieldModifier? AsNiPSysAirFieldModifier() => NiPSysAirFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldModifier(self.Address));
+        public NiPSysDragFieldModifier? AsNiPSysDragFieldModifier() => NiPSysDragFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysDragFieldModifier(self.Address));
+        public NiPSysGravityFieldModifier? AsNiPSysGravityFieldModifier() => NiPSysGravityFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityFieldModifier(self.Address));
+        public NiPSysRadialFieldModifier? AsNiPSysRadialFieldModifier() => NiPSysRadialFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysRadialFieldModifier(self.Address));
+        public NiPSysTurbulenceFieldModifier? AsNiPSysTurbulenceFieldModifier() => NiPSysTurbulenceFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysTurbulenceFieldModifier(self.Address));
+        public NiPSysVortexFieldModifier? AsNiPSysVortexFieldModifier() => NiPSysVortexFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysVortexFieldModifier(self.Address));
+    }
+
+    extension(NiPSysMeshUpdateModifier self)
+    {
+        public BSPSysHavokUpdateModifier? AsBSPSysHavokUpdateModifier() => BSPSysHavokUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysHavokUpdateModifier(self.Address));
     }
 
     extension(NiPSysModifier self)
     {
+        public BSPSysArrayEmitter? AsBSPSysArrayEmitter() => BSPSysArrayEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysArrayEmitter(self.Address));
+        public BSPSysHavokUpdateModifier? AsBSPSysHavokUpdateModifier() => BSPSysHavokUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysHavokUpdateModifier(self.Address));
+        public BSPSysInheritVelocityModifier? AsBSPSysInheritVelocityModifier() => BSPSysInheritVelocityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysInheritVelocityModifier(self.Address));
+        public BSPSysLODModifier? AsBSPSysLODModifier() => BSPSysLODModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysLODModifier(self.Address));
+        public BSPSysRecycleBoundModifier? AsBSPSysRecycleBoundModifier() => BSPSysRecycleBoundModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysRecycleBoundModifier(self.Address));
+        public BSPSysScaleModifier? AsBSPSysScaleModifier() => BSPSysScaleModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysScaleModifier(self.Address));
+        public BSPSysSimpleColorModifier? AsBSPSysSimpleColorModifier() => BSPSysSimpleColorModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysSimpleColorModifier(self.Address));
+        public BSPSysStripUpdateModifier? AsBSPSysStripUpdateModifier() => BSPSysStripUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysStripUpdateModifier(self.Address));
+        public BSPSysSubTexModifier? AsBSPSysSubTexModifier() => BSPSysSubTexModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysSubTexModifier(self.Address));
         public BSWindModifier? AsBSWindModifier() => BSWindModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSWindModifier(self.Address));
+        public NiPSysAgeDeathModifier? AsNiPSysAgeDeathModifier() => NiPSysAgeDeathModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAgeDeathModifier(self.Address));
+        public NiPSysAirFieldModifier? AsNiPSysAirFieldModifier() => NiPSysAirFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldModifier(self.Address));
+        public NiPSysBombModifier? AsNiPSysBombModifier() => NiPSysBombModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBombModifier(self.Address));
+        public NiPSysBoundUpdateModifier? AsNiPSysBoundUpdateModifier() => NiPSysBoundUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBoundUpdateModifier(self.Address));
+        public NiPSysBoxEmitter? AsNiPSysBoxEmitter() => NiPSysBoxEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBoxEmitter(self.Address));
+        public NiPSysColliderManager? AsNiPSysColliderManager() => NiPSysColliderManager.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysColliderManager(self.Address));
+        public NiPSysColorModifier? AsNiPSysColorModifier() => NiPSysColorModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysColorModifier(self.Address));
+        public NiPSysCylinderEmitter? AsNiPSysCylinderEmitter() => NiPSysCylinderEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysCylinderEmitter(self.Address));
+        public NiPSysDragFieldModifier? AsNiPSysDragFieldModifier() => NiPSysDragFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysDragFieldModifier(self.Address));
+        public NiPSysDragModifier? AsNiPSysDragModifier() => NiPSysDragModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysDragModifier(self.Address));
+        public NiPSysEmitter? AsNiPSysEmitter() => NiPSysEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitter(self.Address));
+        public NiPSysFieldModifier? AsNiPSysFieldModifier() => NiPSysFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldModifier(self.Address));
+        public NiPSysGravityFieldModifier? AsNiPSysGravityFieldModifier() => NiPSysGravityFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityFieldModifier(self.Address));
         public NiPSysGravityModifier? AsNiPSysGravityModifier() => NiPSysGravityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityModifier(self.Address));
+        public NiPSysGrowFadeModifier? AsNiPSysGrowFadeModifier() => NiPSysGrowFadeModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGrowFadeModifier(self.Address));
+        public NiPSysMeshEmitter? AsNiPSysMeshEmitter() => NiPSysMeshEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysMeshEmitter(self.Address));
+        public NiPSysMeshUpdateModifier? AsNiPSysMeshUpdateModifier() => NiPSysMeshUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysMeshUpdateModifier(self.Address));
+        public NiPSysPositionModifier? AsNiPSysPositionModifier() => NiPSysPositionModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysPositionModifier(self.Address));
+        public NiPSysRadialFieldModifier? AsNiPSysRadialFieldModifier() => NiPSysRadialFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysRadialFieldModifier(self.Address));
+        public NiPSysRotationModifier? AsNiPSysRotationModifier() => NiPSysRotationModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysRotationModifier(self.Address));
+        public NiPSysSpawnModifier? AsNiPSysSpawnModifier() => NiPSysSpawnModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSpawnModifier(self.Address));
+        public NiPSysSphereEmitter? AsNiPSysSphereEmitter() => NiPSysSphereEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSphereEmitter(self.Address));
+        public NiPSysTurbulenceFieldModifier? AsNiPSysTurbulenceFieldModifier() => NiPSysTurbulenceFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysTurbulenceFieldModifier(self.Address));
+        public NiPSysVolumeEmitter? AsNiPSysVolumeEmitter() => NiPSysVolumeEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysVolumeEmitter(self.Address));
+        public NiPSysVortexFieldModifier? AsNiPSysVortexFieldModifier() => NiPSysVortexFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysVortexFieldModifier(self.Address));
+    }
+
+    extension(NiPSysModifierBoolCtlr self)
+    {
+        public NiPSysModifierActiveCtlr? AsNiPSysModifierActiveCtlr() => NiPSysModifierActiveCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierActiveCtlr(self.Address));
+    }
+
+    extension(NiPSysModifierCtlr self)
+    {
+        public BSPSysMultiTargetEmitterCtlr? AsBSPSysMultiTargetEmitterCtlr() => BSPSysMultiTargetEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysMultiTargetEmitterCtlr(self.Address));
+        public NiPSysAirFieldAirFrictionCtlr? AsNiPSysAirFieldAirFrictionCtlr() => NiPSysAirFieldAirFrictionCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldAirFrictionCtlr(self.Address));
+        public NiPSysAirFieldInheritVelocityCtlr? AsNiPSysAirFieldInheritVelocityCtlr() => NiPSysAirFieldInheritVelocityCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldInheritVelocityCtlr(self.Address));
+        public NiPSysAirFieldSpreadCtlr? AsNiPSysAirFieldSpreadCtlr() => NiPSysAirFieldSpreadCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldSpreadCtlr(self.Address));
+        public NiPSysEmitterCtlr? AsNiPSysEmitterCtlr() => NiPSysEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterCtlr(self.Address));
+        public NiPSysEmitterDeclinationCtlr? AsNiPSysEmitterDeclinationCtlr() => NiPSysEmitterDeclinationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationCtlr(self.Address));
+        public NiPSysEmitterDeclinationVarCtlr? AsNiPSysEmitterDeclinationVarCtlr() => NiPSysEmitterDeclinationVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationVarCtlr(self.Address));
+        public NiPSysEmitterInitialRadiusCtlr? AsNiPSysEmitterInitialRadiusCtlr() => NiPSysEmitterInitialRadiusCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterInitialRadiusCtlr(self.Address));
+        public NiPSysEmitterLifeSpanCtlr? AsNiPSysEmitterLifeSpanCtlr() => NiPSysEmitterLifeSpanCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterLifeSpanCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleCtlr? AsNiPSysEmitterPlanarAngleCtlr() => NiPSysEmitterPlanarAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleVarCtlr? AsNiPSysEmitterPlanarAngleVarCtlr() => NiPSysEmitterPlanarAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleVarCtlr(self.Address));
+        public NiPSysEmitterSpeedCtlr? AsNiPSysEmitterSpeedCtlr() => NiPSysEmitterSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterSpeedCtlr(self.Address));
+        public NiPSysFieldAttenuationCtlr? AsNiPSysFieldAttenuationCtlr() => NiPSysFieldAttenuationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldAttenuationCtlr(self.Address));
+        public NiPSysFieldMagnitudeCtlr? AsNiPSysFieldMagnitudeCtlr() => NiPSysFieldMagnitudeCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMagnitudeCtlr(self.Address));
+        public NiPSysFieldMaxDistanceCtlr? AsNiPSysFieldMaxDistanceCtlr() => NiPSysFieldMaxDistanceCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMaxDistanceCtlr(self.Address));
+        public NiPSysGravityStrengthCtlr? AsNiPSysGravityStrengthCtlr() => NiPSysGravityStrengthCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityStrengthCtlr(self.Address));
+        public NiPSysInitialRotAngleCtlr? AsNiPSysInitialRotAngleCtlr() => NiPSysInitialRotAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleCtlr(self.Address));
+        public NiPSysInitialRotAngleVarCtlr? AsNiPSysInitialRotAngleVarCtlr() => NiPSysInitialRotAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleVarCtlr(self.Address));
+        public NiPSysInitialRotSpeedCtlr? AsNiPSysInitialRotSpeedCtlr() => NiPSysInitialRotSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedCtlr(self.Address));
+        public NiPSysInitialRotSpeedVarCtlr? AsNiPSysInitialRotSpeedVarCtlr() => NiPSysInitialRotSpeedVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedVarCtlr(self.Address));
+        public NiPSysModifierActiveCtlr? AsNiPSysModifierActiveCtlr() => NiPSysModifierActiveCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierActiveCtlr(self.Address));
+        public NiPSysModifierBoolCtlr? AsNiPSysModifierBoolCtlr() => NiPSysModifierBoolCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierBoolCtlr(self.Address));
+        public NiPSysModifierFloatCtlr? AsNiPSysModifierFloatCtlr() => NiPSysModifierFloatCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierFloatCtlr(self.Address));
+    }
+
+    extension(NiPSysModifierFloatCtlr self)
+    {
+        public NiPSysAirFieldAirFrictionCtlr? AsNiPSysAirFieldAirFrictionCtlr() => NiPSysAirFieldAirFrictionCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldAirFrictionCtlr(self.Address));
+        public NiPSysAirFieldInheritVelocityCtlr? AsNiPSysAirFieldInheritVelocityCtlr() => NiPSysAirFieldInheritVelocityCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldInheritVelocityCtlr(self.Address));
+        public NiPSysAirFieldSpreadCtlr? AsNiPSysAirFieldSpreadCtlr() => NiPSysAirFieldSpreadCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldSpreadCtlr(self.Address));
+        public NiPSysEmitterDeclinationCtlr? AsNiPSysEmitterDeclinationCtlr() => NiPSysEmitterDeclinationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationCtlr(self.Address));
+        public NiPSysEmitterDeclinationVarCtlr? AsNiPSysEmitterDeclinationVarCtlr() => NiPSysEmitterDeclinationVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationVarCtlr(self.Address));
+        public NiPSysEmitterInitialRadiusCtlr? AsNiPSysEmitterInitialRadiusCtlr() => NiPSysEmitterInitialRadiusCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterInitialRadiusCtlr(self.Address));
+        public NiPSysEmitterLifeSpanCtlr? AsNiPSysEmitterLifeSpanCtlr() => NiPSysEmitterLifeSpanCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterLifeSpanCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleCtlr? AsNiPSysEmitterPlanarAngleCtlr() => NiPSysEmitterPlanarAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleVarCtlr? AsNiPSysEmitterPlanarAngleVarCtlr() => NiPSysEmitterPlanarAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleVarCtlr(self.Address));
+        public NiPSysEmitterSpeedCtlr? AsNiPSysEmitterSpeedCtlr() => NiPSysEmitterSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterSpeedCtlr(self.Address));
+        public NiPSysFieldAttenuationCtlr? AsNiPSysFieldAttenuationCtlr() => NiPSysFieldAttenuationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldAttenuationCtlr(self.Address));
+        public NiPSysFieldMagnitudeCtlr? AsNiPSysFieldMagnitudeCtlr() => NiPSysFieldMagnitudeCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMagnitudeCtlr(self.Address));
+        public NiPSysFieldMaxDistanceCtlr? AsNiPSysFieldMaxDistanceCtlr() => NiPSysFieldMaxDistanceCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMaxDistanceCtlr(self.Address));
+        public NiPSysGravityStrengthCtlr? AsNiPSysGravityStrengthCtlr() => NiPSysGravityStrengthCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityStrengthCtlr(self.Address));
+        public NiPSysInitialRotAngleCtlr? AsNiPSysInitialRotAngleCtlr() => NiPSysInitialRotAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleCtlr(self.Address));
+        public NiPSysInitialRotAngleVarCtlr? AsNiPSysInitialRotAngleVarCtlr() => NiPSysInitialRotAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleVarCtlr(self.Address));
+        public NiPSysInitialRotSpeedCtlr? AsNiPSysInitialRotSpeedCtlr() => NiPSysInitialRotSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedCtlr(self.Address));
+        public NiPSysInitialRotSpeedVarCtlr? AsNiPSysInitialRotSpeedVarCtlr() => NiPSysInitialRotSpeedVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedVarCtlr(self.Address));
+    }
+
+    extension(NiPSysVolumeEmitter self)
+    {
+        public BSPSysArrayEmitter? AsBSPSysArrayEmitter() => BSPSysArrayEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysArrayEmitter(self.Address));
+        public NiPSysBoxEmitter? AsNiPSysBoxEmitter() => NiPSysBoxEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBoxEmitter(self.Address));
+        public NiPSysCylinderEmitter? AsNiPSysCylinderEmitter() => NiPSysCylinderEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysCylinderEmitter(self.Address));
+        public NiPSysSphereEmitter? AsNiPSysSphereEmitter() => NiPSysSphereEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSphereEmitter(self.Address));
     }
 
     extension(NiRefObject self)
@@ -1692,16 +2355,33 @@ public static class NiRefObjectCasts
         public BSMultiBoundShape? AsBSMultiBoundShape() => BSMultiBoundShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiBoundShape(self.Address));
         public BSMultiIndexTriShape? AsBSMultiIndexTriShape() => BSMultiIndexTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiIndexTriShape(self.Address));
         public BSMultiStreamInstanceTriShape? AsBSMultiStreamInstanceTriShape() => BSMultiStreamInstanceTriShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSMultiStreamInstanceTriShape(self.Address));
+        public BSNavmeshObstacleData? AsBSNavmeshObstacleData() => BSNavmeshObstacleData.OrNull(NativeBindings.SF_NiRefObjectCast_BSNavmeshObstacleData(self.Address));
+        public BSNavmeshReferenceObstacleArray? AsBSNavmeshReferenceObstacleArray() => BSNavmeshReferenceObstacleArray.OrNull(NativeBindings.SF_NiRefObjectCast_BSNavmeshReferenceObstacleArray(self.Address));
         public BSNiNode? AsBSNiNode() => BSNiNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSNiNode(self.Address));
         public BSOcclusionBox? AsBSOcclusionBox() => BSOcclusionBox.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionBox(self.Address));
         public BSOcclusionPlane? AsBSOcclusionPlane() => BSOcclusionPlane.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionPlane(self.Address));
         public BSOcclusionShape? AsBSOcclusionShape() => BSOcclusionShape.OrNull(NativeBindings.SF_NiRefObjectCast_BSOcclusionShape(self.Address));
         public BSOrderedNode? AsBSOrderedNode() => BSOrderedNode.OrNull(NativeBindings.SF_NiRefObjectCast_BSOrderedNode(self.Address));
+        public BSPSysArrayEmitter? AsBSPSysArrayEmitter() => BSPSysArrayEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysArrayEmitter(self.Address));
+        public BSPSysHavokUpdateModifier? AsBSPSysHavokUpdateModifier() => BSPSysHavokUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysHavokUpdateModifier(self.Address));
+        public BSPSysInheritVelocityModifier? AsBSPSysInheritVelocityModifier() => BSPSysInheritVelocityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysInheritVelocityModifier(self.Address));
+        public BSPSysLODModifier? AsBSPSysLODModifier() => BSPSysLODModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysLODModifier(self.Address));
+        public BSPSysMultiTargetEmitterCtlr? AsBSPSysMultiTargetEmitterCtlr() => BSPSysMultiTargetEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysMultiTargetEmitterCtlr(self.Address));
+        public BSPSysRecycleBoundModifier? AsBSPSysRecycleBoundModifier() => BSPSysRecycleBoundModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysRecycleBoundModifier(self.Address));
+        public BSPSysScaleModifier? AsBSPSysScaleModifier() => BSPSysScaleModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysScaleModifier(self.Address));
+        public BSPSysSimpleColorModifier? AsBSPSysSimpleColorModifier() => BSPSysSimpleColorModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysSimpleColorModifier(self.Address));
+        public BSPSysStripUpdateModifier? AsBSPSysStripUpdateModifier() => BSPSysStripUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysStripUpdateModifier(self.Address));
+        public BSPSysSubTexModifier? AsBSPSysSubTexModifier() => BSPSysSubTexModifier.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysSubTexModifier(self.Address));
+        public BSParticleShader? AsBSParticleShader() => BSParticleShader.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShader(self.Address));
+        public BSParticleShaderCollisionEmitter? AsBSParticleShaderCollisionEmitter() => BSParticleShaderCollisionEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderCollisionEmitter(self.Address));
         public BSParticleShaderCubeEmitter? AsBSParticleShaderCubeEmitter() => BSParticleShaderCubeEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderCubeEmitter(self.Address));
         public BSParticleShaderEmitter? AsBSParticleShaderEmitter() => BSParticleShaderEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderEmitter(self.Address));
+        public BSParticleShaderGeometry? AsBSParticleShaderGeometry() => BSParticleShaderGeometry.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometry(self.Address));
+        public BSParticleShaderGeometryEmitter? AsBSParticleShaderGeometryEmitter() => BSParticleShaderGeometryEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderGeometryEmitter(self.Address));
         public BSParticleShaderObjectEmitter? AsBSParticleShaderObjectEmitter() => BSParticleShaderObjectEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderObjectEmitter(self.Address));
         public BSParticleShaderProperty? AsBSParticleShaderProperty() => BSParticleShaderProperty.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderProperty(self.Address));
         public BSParticleShaderRainEmitter? AsBSParticleShaderRainEmitter() => BSParticleShaderRainEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderRainEmitter(self.Address));
+        public BSParticleShaderRayEmitter? AsBSParticleShaderRayEmitter() => BSParticleShaderRayEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderRayEmitter(self.Address));
         public BSParticleShaderSnowEmitter? AsBSParticleShaderSnowEmitter() => BSParticleShaderSnowEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleShaderSnowEmitter(self.Address));
         public BSParticleSystemManager? AsBSParticleSystemManager() => BSParticleSystemManager.OrNull(NativeBindings.SF_NiRefObjectCast_BSParticleSystemManager(self.Address));
         public BSPortal? AsBSPortal() => BSPortal.OrNull(NativeBindings.SF_NiRefObjectCast_BSPortal(self.Address));
@@ -1746,14 +2426,33 @@ public static class NiRefObjectCasts
         public ChainExplosion? AsChainExplosion() => ChainExplosion.OrNull(NativeBindings.SF_NiRefObjectCast_ChainExplosion(self.Address));
         public Character? AsCharacter() => Character.OrNull(NativeBindings.SF_NiRefObjectCast_Character(self.Address));
         public CombatAimController? AsCombatAimController() => CombatAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAimController(self.Address));
+        public CombatAimControllerBase? AsCombatAimControllerBase() => CombatAimControllerBase.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAimControllerBase(self.Address));
+        public CombatApproachTargetSpeedController? AsCombatApproachTargetSpeedController() => CombatApproachTargetSpeedController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatApproachTargetSpeedController(self.Address));
+        public CombatArea? AsCombatArea() => CombatArea.OrNull(NativeBindings.SF_NiRefObjectCast_CombatArea(self.Address));
+        public CombatAreaHoldPosition? AsCombatAreaHoldPosition() => CombatAreaHoldPosition.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaHoldPosition(self.Address));
+        public CombatAreaRadius? AsCombatAreaRadius() => CombatAreaRadius.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaRadius(self.Address));
+        public CombatAreaReference? AsCombatAreaReference() => CombatAreaReference.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaReference(self.Address));
+        public CombatAreaStandard? AsCombatAreaStandard() => CombatAreaStandard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatAreaStandard(self.Address));
         public CombatBehaviorResource? AsCombatBehaviorResource() => CombatBehaviorResource.OrNull(NativeBindings.SF_NiRefObjectCast_CombatBehaviorResource(self.Address));
+        public CombatCoverLocation? AsCombatCoverLocation() => CombatCoverLocation.OrNull(NativeBindings.SF_NiRefObjectCast_CombatCoverLocation(self.Address));
+        public CombatCoverSearch? AsCombatCoverSearch() => CombatCoverSearch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatCoverSearch(self.Address));
+        public CombatCoverSearchDebugData? AsCombatCoverSearchDebugData() => CombatCoverSearchDebugData.OrNull(NativeBindings.SF_NiRefObjectCast_CombatCoverSearchDebugData(self.Address));
+        public CombatCoverSearchResult? AsCombatCoverSearchResult() => CombatCoverSearchResult.OrNull(NativeBindings.SF_NiRefObjectCast_CombatCoverSearchResult(self.Address));
+        public CombatDisableActionController? AsCombatDisableActionController() => CombatDisableActionController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatDisableActionController(self.Address));
+        public CombatFlankingSearchData? AsCombatFlankingSearchData() => CombatFlankingSearchData.OrNull(NativeBindings.SF_NiRefObjectCast_CombatFlankingSearchData(self.Address));
         public CombatGroupDetectionListener? AsCombatGroupDetectionListener() => CombatGroupDetectionListener.OrNull(NativeBindings.SF_NiRefObjectCast_CombatGroupDetectionListener(self.Address));
         public CombatInventoryItem? AsCombatInventoryItem() => CombatInventoryItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItem(self.Address));
+        public CombatInventoryItemComposite? AsCombatInventoryItemComposite() => CombatInventoryItemComposite.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemComposite(self.Address));
         public CombatInventoryItemMagic? AsCombatInventoryItemMagic() => CombatInventoryItemMagic.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMagic(self.Address));
+        public CombatInventoryItemMelee? AsCombatInventoryItemMelee() => CombatInventoryItemMelee.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemMelee(self.Address));
+        public CombatInventoryItemOneHandedBlock? AsCombatInventoryItemOneHandedBlock() => CombatInventoryItemOneHandedBlock.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemOneHandedBlock(self.Address));
         public CombatInventoryItemPotion? AsCombatInventoryItemPotion() => CombatInventoryItemPotion.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemPotion(self.Address));
+        public CombatInventoryItemRanged? AsCombatInventoryItemRanged() => CombatInventoryItemRanged.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemRanged(self.Address));
         public CombatInventoryItemScroll? AsCombatInventoryItemScroll() => CombatInventoryItemScroll.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemScroll(self.Address));
+        public CombatInventoryItemShield? AsCombatInventoryItemShield() => CombatInventoryItemShield.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShield(self.Address));
         public CombatInventoryItemShout? AsCombatInventoryItemShout() => CombatInventoryItemShout.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemShout(self.Address));
         public CombatInventoryItemStaff? AsCombatInventoryItemStaff() => CombatInventoryItemStaff.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemStaff(self.Address));
+        public CombatInventoryItemTorch? AsCombatInventoryItemTorch() => CombatInventoryItemTorch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatInventoryItemTorch(self.Address));
         public CombatMagicCaster? AsCombatMagicCaster() => CombatMagicCaster.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCaster(self.Address));
         public CombatMagicCasterBoundItem? AsCombatMagicCasterBoundItem() => CombatMagicCasterBoundItem.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterBoundItem(self.Address));
         public CombatMagicCasterCloak? AsCombatMagicCasterCloak() => CombatMagicCasterCloak.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterCloak(self.Address));
@@ -1769,16 +2468,26 @@ public static class NiRefObjectCasts
         public CombatMagicCasterSummon? AsCombatMagicCasterSummon() => CombatMagicCasterSummon.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterSummon(self.Address));
         public CombatMagicCasterTargetEffect? AsCombatMagicCasterTargetEffect() => CombatMagicCasterTargetEffect.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterTargetEffect(self.Address));
         public CombatMagicCasterWard? AsCombatMagicCasterWard() => CombatMagicCasterWard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMagicCasterWard(self.Address));
+        public CombatMeleeAimController? AsCombatMeleeAimController() => CombatMeleeAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatMeleeAimController(self.Address));
         public CombatObject? AsCombatObject() => CombatObject.OrNull(NativeBindings.SF_NiRefObjectCast_CombatObject(self.Address));
         public CombatPath? AsCombatPath() => CombatPath.OrNull(NativeBindings.SF_NiRefObjectCast_CombatPath(self.Address));
+        public CombatPathSpeedController? AsCombatPathSpeedController() => CombatPathSpeedController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatPathSpeedController(self.Address));
+        public CombatPathingDebugData? AsCombatPathingDebugData() => CombatPathingDebugData.OrNull(NativeBindings.SF_NiRefObjectCast_CombatPathingDebugData(self.Address));
         public CombatProjectileAimController? AsCombatProjectileAimController() => CombatProjectileAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatProjectileAimController(self.Address));
         public CombatTargetLocation? AsCombatTargetLocation() => CombatTargetLocation.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocation(self.Address));
         public CombatTargetLocationSearch? AsCombatTargetLocationSearch() => CombatTargetLocationSearch.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocationSearch(self.Address));
         public CombatTargetLocationSearchResult? AsCombatTargetLocationSearchResult() => CombatTargetLocationSearchResult.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetLocationSearchResult(self.Address));
+        public CombatTargetSelector? AsCombatTargetSelector() => CombatTargetSelector.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetSelector(self.Address));
+        public CombatTargetSelectorFixed? AsCombatTargetSelectorFixed() => CombatTargetSelectorFixed.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetSelectorFixed(self.Address));
+        public CombatTargetSelectorStandard? AsCombatTargetSelectorStandard() => CombatTargetSelectorStandard.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTargetSelectorStandard(self.Address));
         public CombatThreat? AsCombatThreat() => CombatThreat.OrNull(NativeBindings.SF_NiRefObjectCast_CombatThreat(self.Address));
+        public CombatTrackTargetAimController? AsCombatTrackTargetAimController() => CombatTrackTargetAimController.OrNull(NativeBindings.SF_NiRefObjectCast_CombatTrackTargetAimController(self.Address));
         public ConeProjectile? AsConeProjectile() => ConeProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_ConeProjectile(self.Address));
+        public DetectionCollector? AsDetectionCollector() => DetectionCollector.OrNull(NativeBindings.SF_NiRefObjectCast_DetectionCollector(self.Address));
         public DetectionListener? AsDetectionListener() => DetectionListener.OrNull(NativeBindings.SF_NiRefObjectCast_DetectionListener(self.Address));
         public DetectionState? AsDetectionState() => DetectionState.OrNull(NativeBindings.SF_NiRefObjectCast_DetectionState(self.Address));
+        public DisguiseEffect.DetectionChecker? AsDisguiseEffectDetectionChecker() => DisguiseEffect.DetectionChecker.OrNull(NativeBindings.SF_NiRefObjectCast_DisguiseEffect__DetectionChecker(self.Address));
+        public DiveBombSpeedController? AsDiveBombSpeedController() => DiveBombSpeedController.OrNull(NativeBindings.SF_NiRefObjectCast_DiveBombSpeedController(self.Address));
         public FlameProjectile? AsFlameProjectile() => FlameProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_FlameProjectile(self.Address));
         public GrenadeProjectile? AsGrenadeProjectile() => GrenadeProjectile.OrNull(NativeBindings.SF_NiRefObjectCast_GrenadeProjectile(self.Address));
         public Hazard? AsHazard() => Hazard.OrNull(NativeBindings.SF_NiRefObjectCast_Hazard(self.Address));
@@ -1820,14 +2529,70 @@ public static class NiRefObjectCasts
         public NiKeyBasedInterpolator? AsNiKeyBasedInterpolator() => NiKeyBasedInterpolator.OrNull(NativeBindings.SF_NiRefObjectCast_NiKeyBasedInterpolator(self.Address));
         public NiLight? AsNiLight() => NiLight.OrNull(NativeBindings.SF_NiRefObjectCast_NiLight(self.Address));
         public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
+        public NiMeshPSysData? AsNiMeshPSysData() => NiMeshPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshPSysData(self.Address));
         public NiMeshParticleSystem? AsNiMeshParticleSystem() => NiMeshParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiMeshParticleSystem(self.Address));
         public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
         public NiNode? AsNiNode() => NiNode.OrNull(NativeBindings.SF_NiRefObjectCast_NiNode(self.Address));
         public NiObject? AsNiObject() => NiObject.OrNull(NativeBindings.SF_NiRefObjectCast_NiObject(self.Address));
         public NiObjectNET? AsNiObjectNET() => NiObjectNET.OrNull(NativeBindings.SF_NiRefObjectCast_NiObjectNET(self.Address));
+        public NiPSysAgeDeathModifier? AsNiPSysAgeDeathModifier() => NiPSysAgeDeathModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAgeDeathModifier(self.Address));
+        public NiPSysAirFieldAirFrictionCtlr? AsNiPSysAirFieldAirFrictionCtlr() => NiPSysAirFieldAirFrictionCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldAirFrictionCtlr(self.Address));
+        public NiPSysAirFieldInheritVelocityCtlr? AsNiPSysAirFieldInheritVelocityCtlr() => NiPSysAirFieldInheritVelocityCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldInheritVelocityCtlr(self.Address));
+        public NiPSysAirFieldModifier? AsNiPSysAirFieldModifier() => NiPSysAirFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldModifier(self.Address));
+        public NiPSysAirFieldSpreadCtlr? AsNiPSysAirFieldSpreadCtlr() => NiPSysAirFieldSpreadCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldSpreadCtlr(self.Address));
+        public NiPSysBombModifier? AsNiPSysBombModifier() => NiPSysBombModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBombModifier(self.Address));
+        public NiPSysBoundUpdateModifier? AsNiPSysBoundUpdateModifier() => NiPSysBoundUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBoundUpdateModifier(self.Address));
+        public NiPSysBoxEmitter? AsNiPSysBoxEmitter() => NiPSysBoxEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysBoxEmitter(self.Address));
+        public NiPSysCollider? AsNiPSysCollider() => NiPSysCollider.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysCollider(self.Address));
+        public NiPSysColliderManager? AsNiPSysColliderManager() => NiPSysColliderManager.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysColliderManager(self.Address));
+        public NiPSysColorModifier? AsNiPSysColorModifier() => NiPSysColorModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysColorModifier(self.Address));
+        public NiPSysCylinderEmitter? AsNiPSysCylinderEmitter() => NiPSysCylinderEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysCylinderEmitter(self.Address));
         public NiPSysData? AsNiPSysData() => NiPSysData.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysData(self.Address));
+        public NiPSysDragFieldModifier? AsNiPSysDragFieldModifier() => NiPSysDragFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysDragFieldModifier(self.Address));
+        public NiPSysDragModifier? AsNiPSysDragModifier() => NiPSysDragModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysDragModifier(self.Address));
+        public NiPSysEmitter? AsNiPSysEmitter() => NiPSysEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitter(self.Address));
+        public NiPSysEmitterCtlr? AsNiPSysEmitterCtlr() => NiPSysEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterCtlr(self.Address));
+        public NiPSysEmitterCtlrData? AsNiPSysEmitterCtlrData() => NiPSysEmitterCtlrData.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterCtlrData(self.Address));
+        public NiPSysEmitterDeclinationCtlr? AsNiPSysEmitterDeclinationCtlr() => NiPSysEmitterDeclinationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationCtlr(self.Address));
+        public NiPSysEmitterDeclinationVarCtlr? AsNiPSysEmitterDeclinationVarCtlr() => NiPSysEmitterDeclinationVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationVarCtlr(self.Address));
+        public NiPSysEmitterInitialRadiusCtlr? AsNiPSysEmitterInitialRadiusCtlr() => NiPSysEmitterInitialRadiusCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterInitialRadiusCtlr(self.Address));
+        public NiPSysEmitterLifeSpanCtlr? AsNiPSysEmitterLifeSpanCtlr() => NiPSysEmitterLifeSpanCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterLifeSpanCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleCtlr? AsNiPSysEmitterPlanarAngleCtlr() => NiPSysEmitterPlanarAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleVarCtlr? AsNiPSysEmitterPlanarAngleVarCtlr() => NiPSysEmitterPlanarAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleVarCtlr(self.Address));
+        public NiPSysEmitterSpeedCtlr? AsNiPSysEmitterSpeedCtlr() => NiPSysEmitterSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterSpeedCtlr(self.Address));
+        public NiPSysFieldAttenuationCtlr? AsNiPSysFieldAttenuationCtlr() => NiPSysFieldAttenuationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldAttenuationCtlr(self.Address));
+        public NiPSysFieldMagnitudeCtlr? AsNiPSysFieldMagnitudeCtlr() => NiPSysFieldMagnitudeCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMagnitudeCtlr(self.Address));
+        public NiPSysFieldMaxDistanceCtlr? AsNiPSysFieldMaxDistanceCtlr() => NiPSysFieldMaxDistanceCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMaxDistanceCtlr(self.Address));
+        public NiPSysFieldModifier? AsNiPSysFieldModifier() => NiPSysFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldModifier(self.Address));
+        public NiPSysGravityFieldModifier? AsNiPSysGravityFieldModifier() => NiPSysGravityFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityFieldModifier(self.Address));
         public NiPSysGravityModifier? AsNiPSysGravityModifier() => NiPSysGravityModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityModifier(self.Address));
+        public NiPSysGravityStrengthCtlr? AsNiPSysGravityStrengthCtlr() => NiPSysGravityStrengthCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityStrengthCtlr(self.Address));
+        public NiPSysGrowFadeModifier? AsNiPSysGrowFadeModifier() => NiPSysGrowFadeModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGrowFadeModifier(self.Address));
+        public NiPSysInitialRotAngleCtlr? AsNiPSysInitialRotAngleCtlr() => NiPSysInitialRotAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleCtlr(self.Address));
+        public NiPSysInitialRotAngleVarCtlr? AsNiPSysInitialRotAngleVarCtlr() => NiPSysInitialRotAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleVarCtlr(self.Address));
+        public NiPSysInitialRotSpeedCtlr? AsNiPSysInitialRotSpeedCtlr() => NiPSysInitialRotSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedCtlr(self.Address));
+        public NiPSysInitialRotSpeedVarCtlr? AsNiPSysInitialRotSpeedVarCtlr() => NiPSysInitialRotSpeedVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedVarCtlr(self.Address));
+        public NiPSysMeshEmitter? AsNiPSysMeshEmitter() => NiPSysMeshEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysMeshEmitter(self.Address));
+        public NiPSysMeshUpdateModifier? AsNiPSysMeshUpdateModifier() => NiPSysMeshUpdateModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysMeshUpdateModifier(self.Address));
         public NiPSysModifier? AsNiPSysModifier() => NiPSysModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifier(self.Address));
+        public NiPSysModifierActiveCtlr? AsNiPSysModifierActiveCtlr() => NiPSysModifierActiveCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierActiveCtlr(self.Address));
+        public NiPSysModifierBoolCtlr? AsNiPSysModifierBoolCtlr() => NiPSysModifierBoolCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierBoolCtlr(self.Address));
+        public NiPSysModifierCtlr? AsNiPSysModifierCtlr() => NiPSysModifierCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierCtlr(self.Address));
+        public NiPSysModifierFloatCtlr? AsNiPSysModifierFloatCtlr() => NiPSysModifierFloatCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierFloatCtlr(self.Address));
+        public NiPSysPlanarCollider? AsNiPSysPlanarCollider() => NiPSysPlanarCollider.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysPlanarCollider(self.Address));
+        public NiPSysPositionModifier? AsNiPSysPositionModifier() => NiPSysPositionModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysPositionModifier(self.Address));
+        public NiPSysRadialFieldModifier? AsNiPSysRadialFieldModifier() => NiPSysRadialFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysRadialFieldModifier(self.Address));
+        public NiPSysResetOnLoopCtlr? AsNiPSysResetOnLoopCtlr() => NiPSysResetOnLoopCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysResetOnLoopCtlr(self.Address));
+        public NiPSysRotationModifier? AsNiPSysRotationModifier() => NiPSysRotationModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysRotationModifier(self.Address));
+        public NiPSysSpawnModifier? AsNiPSysSpawnModifier() => NiPSysSpawnModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSpawnModifier(self.Address));
+        public NiPSysSphereEmitter? AsNiPSysSphereEmitter() => NiPSysSphereEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSphereEmitter(self.Address));
+        public NiPSysSphericalCollider? AsNiPSysSphericalCollider() => NiPSysSphericalCollider.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysSphericalCollider(self.Address));
+        public NiPSysTurbulenceFieldModifier? AsNiPSysTurbulenceFieldModifier() => NiPSysTurbulenceFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysTurbulenceFieldModifier(self.Address));
+        public NiPSysUpdateCtlr? AsNiPSysUpdateCtlr() => NiPSysUpdateCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysUpdateCtlr(self.Address));
+        public NiPSysVolumeEmitter? AsNiPSysVolumeEmitter() => NiPSysVolumeEmitter.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysVolumeEmitter(self.Address));
+        public NiPSysVortexFieldModifier? AsNiPSysVortexFieldModifier() => NiPSysVortexFieldModifier.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysVortexFieldModifier(self.Address));
+        public NiParticleMeshes? AsNiParticleMeshes() => NiParticleMeshes.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshes(self.Address));
+        public NiParticleMeshesData? AsNiParticleMeshesData() => NiParticleMeshesData.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleMeshesData(self.Address));
         public NiParticleSystem? AsNiParticleSystem() => NiParticleSystem.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticleSystem(self.Address));
         public NiParticles? AsNiParticles() => NiParticles.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticles(self.Address));
         public NiParticlesData? AsNiParticlesData() => NiParticlesData.OrNull(NativeBindings.SF_NiRefObjectCast_NiParticlesData(self.Address));
@@ -1849,6 +2614,7 @@ public static class NiRefObjectCasts
         public NiTriShapeData? AsNiTriShapeData() => NiTriShapeData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriShapeData(self.Address));
         public NiTriStrips? AsNiTriStrips() => NiTriStrips.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStrips(self.Address));
         public NiTriStripsData? AsNiTriStripsData() => NiTriStripsData.OrNull(NativeBindings.SF_NiRefObjectCast_NiTriStripsData(self.Address));
+        public PArrayPoint? AsPArrayPoint() => PArrayPoint.OrNull(NativeBindings.SF_NiRefObjectCast_PArrayPoint(self.Address));
         public PlayerCharacter? AsPlayerCharacter() => PlayerCharacter.OrNull(NativeBindings.SF_NiRefObjectCast_PlayerCharacter(self.Address));
         public ReferenceEffect? AsReferenceEffect() => ReferenceEffect.OrNull(NativeBindings.SF_NiRefObjectCast_ReferenceEffect(self.Address));
         public SceneGraph? AsSceneGraph() => SceneGraph.OrNull(NativeBindings.SF_NiRefObjectCast_SceneGraph(self.Address));
@@ -1915,8 +2681,32 @@ public static class NiRefObjectCasts
 
     extension(NiSingleInterpController self)
     {
+        public BSPSysMultiTargetEmitterCtlr? AsBSPSysMultiTargetEmitterCtlr() => BSPSysMultiTargetEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysMultiTargetEmitterCtlr(self.Address));
         public NiFloatInterpController? AsNiFloatInterpController() => NiFloatInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpController(self.Address));
         public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
+        public NiPSysAirFieldAirFrictionCtlr? AsNiPSysAirFieldAirFrictionCtlr() => NiPSysAirFieldAirFrictionCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldAirFrictionCtlr(self.Address));
+        public NiPSysAirFieldInheritVelocityCtlr? AsNiPSysAirFieldInheritVelocityCtlr() => NiPSysAirFieldInheritVelocityCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldInheritVelocityCtlr(self.Address));
+        public NiPSysAirFieldSpreadCtlr? AsNiPSysAirFieldSpreadCtlr() => NiPSysAirFieldSpreadCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldSpreadCtlr(self.Address));
+        public NiPSysEmitterCtlr? AsNiPSysEmitterCtlr() => NiPSysEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterCtlr(self.Address));
+        public NiPSysEmitterDeclinationCtlr? AsNiPSysEmitterDeclinationCtlr() => NiPSysEmitterDeclinationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationCtlr(self.Address));
+        public NiPSysEmitterDeclinationVarCtlr? AsNiPSysEmitterDeclinationVarCtlr() => NiPSysEmitterDeclinationVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationVarCtlr(self.Address));
+        public NiPSysEmitterInitialRadiusCtlr? AsNiPSysEmitterInitialRadiusCtlr() => NiPSysEmitterInitialRadiusCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterInitialRadiusCtlr(self.Address));
+        public NiPSysEmitterLifeSpanCtlr? AsNiPSysEmitterLifeSpanCtlr() => NiPSysEmitterLifeSpanCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterLifeSpanCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleCtlr? AsNiPSysEmitterPlanarAngleCtlr() => NiPSysEmitterPlanarAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleVarCtlr? AsNiPSysEmitterPlanarAngleVarCtlr() => NiPSysEmitterPlanarAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleVarCtlr(self.Address));
+        public NiPSysEmitterSpeedCtlr? AsNiPSysEmitterSpeedCtlr() => NiPSysEmitterSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterSpeedCtlr(self.Address));
+        public NiPSysFieldAttenuationCtlr? AsNiPSysFieldAttenuationCtlr() => NiPSysFieldAttenuationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldAttenuationCtlr(self.Address));
+        public NiPSysFieldMagnitudeCtlr? AsNiPSysFieldMagnitudeCtlr() => NiPSysFieldMagnitudeCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMagnitudeCtlr(self.Address));
+        public NiPSysFieldMaxDistanceCtlr? AsNiPSysFieldMaxDistanceCtlr() => NiPSysFieldMaxDistanceCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMaxDistanceCtlr(self.Address));
+        public NiPSysGravityStrengthCtlr? AsNiPSysGravityStrengthCtlr() => NiPSysGravityStrengthCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityStrengthCtlr(self.Address));
+        public NiPSysInitialRotAngleCtlr? AsNiPSysInitialRotAngleCtlr() => NiPSysInitialRotAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleCtlr(self.Address));
+        public NiPSysInitialRotAngleVarCtlr? AsNiPSysInitialRotAngleVarCtlr() => NiPSysInitialRotAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleVarCtlr(self.Address));
+        public NiPSysInitialRotSpeedCtlr? AsNiPSysInitialRotSpeedCtlr() => NiPSysInitialRotSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedCtlr(self.Address));
+        public NiPSysInitialRotSpeedVarCtlr? AsNiPSysInitialRotSpeedVarCtlr() => NiPSysInitialRotSpeedVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedVarCtlr(self.Address));
+        public NiPSysModifierActiveCtlr? AsNiPSysModifierActiveCtlr() => NiPSysModifierActiveCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierActiveCtlr(self.Address));
+        public NiPSysModifierBoolCtlr? AsNiPSysModifierBoolCtlr() => NiPSysModifierBoolCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierBoolCtlr(self.Address));
+        public NiPSysModifierCtlr? AsNiPSysModifierCtlr() => NiPSysModifierCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierCtlr(self.Address));
+        public NiPSysModifierFloatCtlr? AsNiPSysModifierFloatCtlr() => NiPSysModifierFloatCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierFloatCtlr(self.Address));
     }
 
     extension(NiSkinInstance self)
@@ -1931,12 +2721,38 @@ public static class NiRefObjectCasts
 
     extension(NiTimeController self)
     {
+        public BSPSysMultiTargetEmitterCtlr? AsBSPSysMultiTargetEmitterCtlr() => BSPSysMultiTargetEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_BSPSysMultiTargetEmitterCtlr(self.Address));
         public BSProceduralLightningController? AsBSProceduralLightningController() => BSProceduralLightningController.OrNull(NativeBindings.SF_NiRefObjectCast_BSProceduralLightningController(self.Address));
         public BSSimpleScaleController? AsBSSimpleScaleController() => BSSimpleScaleController.OrNull(NativeBindings.SF_NiRefObjectCast_BSSimpleScaleController(self.Address));
         public NiFloatInterpController? AsNiFloatInterpController() => NiFloatInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiFloatInterpController(self.Address));
         public NiInterpController? AsNiInterpController() => NiInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiInterpController(self.Address));
         public NiLightDimmerController? AsNiLightDimmerController() => NiLightDimmerController.OrNull(NativeBindings.SF_NiRefObjectCast_NiLightDimmerController(self.Address));
         public NiMultiTargetTransformController? AsNiMultiTargetTransformController() => NiMultiTargetTransformController.OrNull(NativeBindings.SF_NiRefObjectCast_NiMultiTargetTransformController(self.Address));
+        public NiPSysAirFieldAirFrictionCtlr? AsNiPSysAirFieldAirFrictionCtlr() => NiPSysAirFieldAirFrictionCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldAirFrictionCtlr(self.Address));
+        public NiPSysAirFieldInheritVelocityCtlr? AsNiPSysAirFieldInheritVelocityCtlr() => NiPSysAirFieldInheritVelocityCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldInheritVelocityCtlr(self.Address));
+        public NiPSysAirFieldSpreadCtlr? AsNiPSysAirFieldSpreadCtlr() => NiPSysAirFieldSpreadCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysAirFieldSpreadCtlr(self.Address));
+        public NiPSysEmitterCtlr? AsNiPSysEmitterCtlr() => NiPSysEmitterCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterCtlr(self.Address));
+        public NiPSysEmitterDeclinationCtlr? AsNiPSysEmitterDeclinationCtlr() => NiPSysEmitterDeclinationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationCtlr(self.Address));
+        public NiPSysEmitterDeclinationVarCtlr? AsNiPSysEmitterDeclinationVarCtlr() => NiPSysEmitterDeclinationVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterDeclinationVarCtlr(self.Address));
+        public NiPSysEmitterInitialRadiusCtlr? AsNiPSysEmitterInitialRadiusCtlr() => NiPSysEmitterInitialRadiusCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterInitialRadiusCtlr(self.Address));
+        public NiPSysEmitterLifeSpanCtlr? AsNiPSysEmitterLifeSpanCtlr() => NiPSysEmitterLifeSpanCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterLifeSpanCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleCtlr? AsNiPSysEmitterPlanarAngleCtlr() => NiPSysEmitterPlanarAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleCtlr(self.Address));
+        public NiPSysEmitterPlanarAngleVarCtlr? AsNiPSysEmitterPlanarAngleVarCtlr() => NiPSysEmitterPlanarAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterPlanarAngleVarCtlr(self.Address));
+        public NiPSysEmitterSpeedCtlr? AsNiPSysEmitterSpeedCtlr() => NiPSysEmitterSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysEmitterSpeedCtlr(self.Address));
+        public NiPSysFieldAttenuationCtlr? AsNiPSysFieldAttenuationCtlr() => NiPSysFieldAttenuationCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldAttenuationCtlr(self.Address));
+        public NiPSysFieldMagnitudeCtlr? AsNiPSysFieldMagnitudeCtlr() => NiPSysFieldMagnitudeCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMagnitudeCtlr(self.Address));
+        public NiPSysFieldMaxDistanceCtlr? AsNiPSysFieldMaxDistanceCtlr() => NiPSysFieldMaxDistanceCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysFieldMaxDistanceCtlr(self.Address));
+        public NiPSysGravityStrengthCtlr? AsNiPSysGravityStrengthCtlr() => NiPSysGravityStrengthCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysGravityStrengthCtlr(self.Address));
+        public NiPSysInitialRotAngleCtlr? AsNiPSysInitialRotAngleCtlr() => NiPSysInitialRotAngleCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleCtlr(self.Address));
+        public NiPSysInitialRotAngleVarCtlr? AsNiPSysInitialRotAngleVarCtlr() => NiPSysInitialRotAngleVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotAngleVarCtlr(self.Address));
+        public NiPSysInitialRotSpeedCtlr? AsNiPSysInitialRotSpeedCtlr() => NiPSysInitialRotSpeedCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedCtlr(self.Address));
+        public NiPSysInitialRotSpeedVarCtlr? AsNiPSysInitialRotSpeedVarCtlr() => NiPSysInitialRotSpeedVarCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysInitialRotSpeedVarCtlr(self.Address));
+        public NiPSysModifierActiveCtlr? AsNiPSysModifierActiveCtlr() => NiPSysModifierActiveCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierActiveCtlr(self.Address));
+        public NiPSysModifierBoolCtlr? AsNiPSysModifierBoolCtlr() => NiPSysModifierBoolCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierBoolCtlr(self.Address));
+        public NiPSysModifierCtlr? AsNiPSysModifierCtlr() => NiPSysModifierCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierCtlr(self.Address));
+        public NiPSysModifierFloatCtlr? AsNiPSysModifierFloatCtlr() => NiPSysModifierFloatCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysModifierFloatCtlr(self.Address));
+        public NiPSysResetOnLoopCtlr? AsNiPSysResetOnLoopCtlr() => NiPSysResetOnLoopCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysResetOnLoopCtlr(self.Address));
+        public NiPSysUpdateCtlr? AsNiPSysUpdateCtlr() => NiPSysUpdateCtlr.OrNull(NativeBindings.SF_NiRefObjectCast_NiPSysUpdateCtlr(self.Address));
         public NiSingleInterpController? AsNiSingleInterpController() => NiSingleInterpController.OrNull(NativeBindings.SF_NiRefObjectCast_NiSingleInterpController(self.Address));
     }
 
@@ -2146,6 +2962,18 @@ public static class bhkWorldObjectCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing IBSDynamicTriShape, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSDynamicTriShapeCasts
+{
+    extension<T>(T self) where T : IBSDynamicTriShape
+    {
+        public BSDynamicTriShape AsBSDynamicTriShape() => BSDynamicTriShape.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing IBSFadeNode, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -2314,6 +3142,18 @@ public static class BSParticleShaderEmitterCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing IBSParticleShaderObjectEmitter, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class BSParticleShaderObjectEmitterCasts
+{
+    extension<T>(T self) where T : IBSParticleShaderObjectEmitter
+    {
+        public BSParticleShaderObjectEmitter AsBSParticleShaderObjectEmitter() => BSParticleShaderObjectEmitter.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing IBSSceneGraph, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -2386,6 +3226,54 @@ public static class CombatAimControllerCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing ICombatAimControllerBase, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatAimControllerBaseCasts
+{
+    extension<T>(T self) where T : ICombatAimControllerBase
+    {
+        public CombatAimControllerBase AsCombatAimControllerBase() => CombatAimControllerBase.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatArea, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatAreaCasts
+{
+    extension<T>(T self) where T : ICombatArea
+    {
+        public CombatArea AsCombatArea() => CombatArea.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatAreaRadius, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatAreaRadiusCasts
+{
+    extension<T>(T self) where T : ICombatAreaRadius
+    {
+        public CombatAreaRadius AsCombatAreaRadius() => CombatAreaRadius.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatAreaReference, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatAreaReferenceCasts
+{
+    extension<T>(T self) where T : ICombatAreaReference
+    {
+        public CombatAreaReference AsCombatAreaReference() => CombatAreaReference.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing ICombatInventoryItem, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -2398,6 +3286,18 @@ public static class CombatInventoryItemCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing ICombatInventoryItemComposite, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatInventoryItemCompositeCasts
+{
+    extension<T>(T self) where T : ICombatInventoryItemComposite
+    {
+        public CombatInventoryItemComposite AsCombatInventoryItemComposite() => CombatInventoryItemComposite.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing ICombatInventoryItemMagic, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -2406,6 +3306,18 @@ public static class CombatInventoryItemMagicCasts
     extension<T>(T self) where T : ICombatInventoryItemMagic
     {
         public CombatInventoryItemMagic AsCombatInventoryItemMagic() => CombatInventoryItemMagic.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatInventoryItemShield, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatInventoryItemShieldCasts
+{
+    extension<T>(T self) where T : ICombatInventoryItemShield
+    {
+        public CombatInventoryItemShield AsCombatInventoryItemShield() => CombatInventoryItemShield.FromAddress(self.Address);
     }
 }
 
@@ -2430,6 +3342,54 @@ public static class CombatObjectCasts
     extension<T>(T self) where T : ICombatObject
     {
         public CombatObject AsCombatObject() => CombatObject.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatPathSpeedController, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatPathSpeedControllerCasts
+{
+    extension<T>(T self) where T : ICombatPathSpeedController
+    {
+        public CombatPathSpeedController AsCombatPathSpeedController() => CombatPathSpeedController.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatTargetSelector, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatTargetSelectorCasts
+{
+    extension<T>(T self) where T : ICombatTargetSelector
+    {
+        public CombatTargetSelector AsCombatTargetSelector() => CombatTargetSelector.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing ICombatTrackTargetAimController, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class CombatTrackTargetAimControllerCasts
+{
+    extension<T>(T self) where T : ICombatTrackTargetAimController
+    {
+        public CombatTrackTargetAimController AsCombatTrackTargetAimController() => CombatTrackTargetAimController.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing IDetectionCollector, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class DetectionCollectorCasts
+{
+    extension<T>(T self) where T : IDetectionCollector
+    {
+        public DetectionCollector AsDetectionCollector() => DetectionCollector.FromAddress(self.Address);
     }
 }
 
@@ -2746,6 +3706,18 @@ public static class NiPropertyCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing INiPSysCollider, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysColliderCasts
+{
+    extension<T>(T self) where T : INiPSysCollider
+    {
+        public NiPSysCollider AsNiPSysCollider() => NiPSysCollider.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing INiPSysData, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -2758,6 +3730,54 @@ public static class NiPSysDataCasts
 }
 
 /// <summary>
+/// The casts declared on every view implementing INiPSysEmitter, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysEmitterCasts
+{
+    extension<T>(T self) where T : INiPSysEmitter
+    {
+        public NiPSysEmitter AsNiPSysEmitter() => NiPSysEmitter.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiPSysEmitterCtlr, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysEmitterCtlrCasts
+{
+    extension<T>(T self) where T : INiPSysEmitterCtlr
+    {
+        public NiPSysEmitterCtlr AsNiPSysEmitterCtlr() => NiPSysEmitterCtlr.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiPSysFieldModifier, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysFieldModifierCasts
+{
+    extension<T>(T self) where T : INiPSysFieldModifier
+    {
+        public NiPSysFieldModifier AsNiPSysFieldModifier() => NiPSysFieldModifier.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiPSysMeshUpdateModifier, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysMeshUpdateModifierCasts
+{
+    extension<T>(T self) where T : INiPSysMeshUpdateModifier
+    {
+        public NiPSysMeshUpdateModifier AsNiPSysMeshUpdateModifier() => NiPSysMeshUpdateModifier.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
 /// The casts declared on every view implementing INiPSysModifier, each certain for those views.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -2766,6 +3786,54 @@ public static class NiPSysModifierCasts
     extension<T>(T self) where T : INiPSysModifier
     {
         public NiPSysModifier AsNiPSysModifier() => NiPSysModifier.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiPSysModifierBoolCtlr, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysModifierBoolCtlrCasts
+{
+    extension<T>(T self) where T : INiPSysModifierBoolCtlr
+    {
+        public NiPSysModifierBoolCtlr AsNiPSysModifierBoolCtlr() => NiPSysModifierBoolCtlr.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiPSysModifierCtlr, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysModifierCtlrCasts
+{
+    extension<T>(T self) where T : INiPSysModifierCtlr
+    {
+        public NiPSysModifierCtlr AsNiPSysModifierCtlr() => NiPSysModifierCtlr.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiPSysModifierFloatCtlr, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysModifierFloatCtlrCasts
+{
+    extension<T>(T self) where T : INiPSysModifierFloatCtlr
+    {
+        public NiPSysModifierFloatCtlr AsNiPSysModifierFloatCtlr() => NiPSysModifierFloatCtlr.FromAddress(self.Address);
+    }
+}
+
+/// <summary>
+/// The casts declared on every view implementing INiPSysVolumeEmitter, each certain for those views.
+/// </summary>
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+public static class NiPSysVolumeEmitterCasts
+{
+    extension<T>(T self) where T : INiPSysVolumeEmitter
+    {
+        public NiPSysVolumeEmitter AsNiPSysVolumeEmitter() => NiPSysVolumeEmitter.FromAddress(self.Address);
     }
 }
 

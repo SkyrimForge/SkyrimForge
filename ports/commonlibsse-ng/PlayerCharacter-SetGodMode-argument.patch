@@ -1,0 +1,17 @@
+diff --git a/src/RE/P/PlayerCharacter.cpp b/src/RE/P/PlayerCharacter.cpp
+index 31b1e09c..4ff8330b 100644
+--- a/src/RE/P/PlayerCharacter.cpp
++++ b/src/RE/P/PlayerCharacter.cpp
+@@ -266,9 +266,10 @@ namespace RE
+ 
+ 	void PlayerCharacter::SetGodMode(bool a_enable)
+ 	{
+-		using func_t = decltype(&PlayerCharacter::SetGodMode);
++		// The game's function stores its one argument in the god mode flag, so the player is not passed.
++		using func_t = void(bool);
+ 		static REL::Relocation<func_t> func{ RELOCATION_ID(39424, 40500) };
+-		return func(this, a_enable);
++		return func(a_enable);
+ 	}
+ 
+ 	void PlayerCharacter::SetWaypoint(const NiPoint3& a_position, TESForm* a_worldSpaceOrCell)

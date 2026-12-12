@@ -9,6 +9,9 @@ public static class hkLifoAllocatorBindings
 {
     extension(hkLifoAllocator self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public nint AllocateFromNewSlab(int numBytes) => NativeBindings.SF_hkLifoAllocator_allocateFromNewSlab(self.Address, numBytes);
         public nint CachedEmptySlab => NativeBindings.SF_hkLifoAllocator_CachedEmptySlab_Get(self.Address);
         public nint Cur => NativeBindings.SF_hkLifoAllocator_Cur_Get(self.Address);
         public nint End => NativeBindings.SF_hkLifoAllocator_End_Get(self.Address);

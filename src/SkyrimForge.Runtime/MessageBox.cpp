@@ -27,7 +27,7 @@ namespace
 			}
 		}
 
-		void Run(std::uint8_t a_button) override
+		void operator()(std::uint8_t a_button) override
 		{
 			if (g_buttonHandler != nullptr)
 			{

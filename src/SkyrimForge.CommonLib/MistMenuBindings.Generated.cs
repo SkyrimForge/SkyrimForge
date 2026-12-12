@@ -9,6 +9,7 @@ public static class MistMenuBindings
 {
     extension(MistMenu self)
     {
+        public MistMenu.FLAG_DATA FlagData => MistMenu.FLAG_DATA.FromAddress(NativeBindings.SF_MistMenu_GetFlagData(self.Address));
         public MistMenu.RUNTIME_DATA RuntimeData => MistMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_MistMenu_GetRuntimeData(self.Address));
     }
 }

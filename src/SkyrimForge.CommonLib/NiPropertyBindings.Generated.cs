@@ -10,6 +10,6 @@ public static class NiPropertyBindings
     extension<T>(T self) where T : INiProperty
     {
         public NiProperty.Type GetPropertyType() => NativeBindings.SF_NiProperty_GetType(self.Address);
-        public void Update(float time) => NativeBindings.SF_NiProperty_Update(self.Address, time);
+        public void Update(NiUpdateData data) => NativeBindings.SF_NiProperty_Update(self.Address, data.Address);
     }
 }

@@ -9,8 +9,8 @@ public static class FastTravelConfirmCallbackBindings
 {
     extension(FastTravelConfirmCallback self)
     {
-        public int CursorPosX { get => NativeBindings.SF_FastTravelConfirmCallback_CursorPosX_Get(self.Address); set => NativeBindings.SF_FastTravelConfirmCallback_CursorPosX_Set(self.Address, value); }
-        public int CursorPosY { get => NativeBindings.SF_FastTravelConfirmCallback_CursorPosY_Get(self.Address); set => NativeBindings.SF_FastTravelConfirmCallback_CursorPosY_Set(self.Address, value); }
+        public float CursorPosX { get => NativeBindings.SF_FastTravelConfirmCallback_CursorPosX_Get(self.Address); set => NativeBindings.SF_FastTravelConfirmCallback_CursorPosX_Set(self.Address, value); }
+        public float CursorPosY { get => NativeBindings.SF_FastTravelConfirmCallback_CursorPosY_Get(self.Address); set => NativeBindings.SF_FastTravelConfirmCallback_CursorPosY_Set(self.Address, value); }
         public FastTravelConfirmCallback.RUNTIME_DATA? GetRuntimeData() => FastTravelConfirmCallback.RUNTIME_DATA.OrNull(NativeBindings.SF_FastTravelConfirmCallback_GetRuntimeData(self.Address));
         public MapMenu? MapMenu { get => MapMenu.OrNull(NativeBindings.SF_FastTravelConfirmCallback_MapMenu_Get(self.Address)); set => NativeBindings.SF_FastTravelConfirmCallback_MapMenu_Set(self.Address, value?.Address ?? 0); }
     }

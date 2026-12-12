@@ -12,10 +12,17 @@ public static class ActorBaseBindings
     {
         public bool AddPerk(Perk perk, sbyte rank) => NativeBindings.SF_TESNPC_AddPerk(self.Address, perk.Address, rank);
         public bool AddPerks(IReadOnlyList<Perk> perks, sbyte rank) => NativeBindings.SF_TESNPC_AddPerks(self.Address, perks.Addresses, perks.Count, rank);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ApplySkinnyMorph<TNiAVObject>(TNiAVObject geometry) where TNiAVObject : INiAVObject => NativeBindings.SF_TESNPC_ApplySkinnyMorph(self.Address, geometry.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AttachFaceGenModelData<TNiAVObject>(TNiAVObject geometry, HeadPart headPart, bool arg3) where TNiAVObject : INiAVObject => NativeBindings.SF_TESNPC_AttachFaceGenModelData(self.Address, geometry.Address, headPart.Address, arg3);
         public Color BodyTintColor { get => NativeBindings.SF_TESNPC_BodyTintColor_Get(self.Address); set => NativeBindings.SF_TESNPC_BodyTintColor_Set(self.Address, value); }
         public void ChangeHeadPart(HeadPart target) => NativeBindings.SF_TESNPC_ChangeHeadPart(self.Address, target.Address);
         public CombatStyle? CombatStyle => CombatStyle.OrNull(NativeBindings.SF_TESNPC_CombatStyle_Get(self.Address));
         public bool ContainsKeyword(string editorID) => NativeBindings.SF_TESNPC_ContainsKeyword(self.Address, editorID ?? throw new System.ArgumentNullException(nameof(editorID)));
+        public bool ContainsKeywordString(string str) => NativeBindings.SF_TESNPC_ContainsKeywordString(self.Address, str ?? throw new System.ArgumentNullException(nameof(str)));
         public Faction? CrimeFaction { get => Faction.OrNull(NativeBindings.SF_TESNPC_CrimeFaction_Get(self.Address)); set => NativeBindings.SF_TESNPC_CrimeFaction_Set(self.Address, value?.Address ?? 0); }
         public Outfit? DefaultOutfit => Outfit.OrNull(NativeBindings.SF_TESNPC_DefaultOutfit_Get(self.Address));
         public FormList? DefaultPackList { get => FormList.OrNull(NativeBindings.SF_TESNPC_DefaultPackList_Get(self.Address)); set => NativeBindings.SF_TESNPC_DefaultPackList_Set(self.Address, value?.Address ?? 0); }
@@ -27,14 +34,29 @@ public static class ActorBaseBindings
         public IReadOnlyList<HeadPart> GetBaseOverlays() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESNPC_GetBaseOverlays(self.Address, ref first, capacity), HeadPart.OrNull);
         public float GetBaseScale() => NativeBindings.SF_TESNPC_GetBaseScale(self.Address);
         public HeadPart? GetCurrentHeadPartByType(HeadPart.HeadPartType type) => HeadPart.OrNull(NativeBindings.SF_TESNPC_GetCurrentHeadPartByType(self.Address, type));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Package? GetEnterCombatOverridePackage<TActor>(TActor actor) where TActor : IActor => Package.OrNull(NativeBindings.SF_TESNPC_GetEnterCombatOverridePackage(self.Address, actor.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Package? GetGuardWarnOverridePackage<TActor>(TActor actor) where TActor : IActor => Package.OrNull(NativeBindings.SF_TESNPC_GetGuardWarnOverridePackage(self.Address, actor.Address));
         public HeadPart? GetHeadPartByType(HeadPart.HeadPartType type) => HeadPart.OrNull(NativeBindings.SF_TESNPC_GetHeadPartByType(self.Address, type));
         public HeadPart? GetHeadPartOverlayByType(HeadPart.HeadPartType type) => HeadPart.OrNull(NativeBindings.SF_TESNPC_GetHeadPartOverlayByType(self.Address, type));
         public float GetHeight() => NativeBindings.SF_TESNPC_GetHeight(self.Address);
         public uint GetNumBaseOverlays() => NativeBindings.SF_TESNPC_GetNumBaseOverlays(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Package? GetObserveCorpseOverridePackage<TActor>(TActor actor) where TActor : IActor => Package.OrNull(NativeBindings.SF_TESNPC_GetObserveCorpseOverridePackage(self.Address, actor.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public CreatureSounds? GetOrCreateCreatureSounds() => CreatureSounds.OrNull(NativeBindings.SF_TESNPC_GetOrCreateCreatureSounds(self.Address));
         public uint? GetPerkIndex(Perk perk) => NativeBindings.SF_TESNPC_GetPerkIndex(self.Address, perk.Address, out uint returnValue) ? returnValue : null;
         public Race? GetRace() => Race.OrNull(NativeBindings.SF_TESNPC_GetRace(self.Address));
         public ActorBase? GetRootFaceNPC() => ActorBase.OrNull(NativeBindings.SF_TESNPC_GetRootFaceNPC(self.Address));
         public SEXES.SEX GetSex() => NativeBindings.SF_TESNPC_GetSex(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Package? GetSpectatorOverridePackage<TActor>(TActor actor) where TActor : IActor => Package.OrNull(NativeBindings.SF_TESNPC_GetSpectatorOverridePackage(self.Address, actor.Address));
         public TESSpellList.SpellData? GetSpellList() => TESSpellList.SpellData.OrNull(NativeBindings.SF_TESNPC_GetSpellList(self.Address));
         public Actor? GetUniqueActor() => Actor.OrNull(NativeBindings.SF_TESNPC_GetUniqueActor(self.Address));
         public FormList? GiftFilter { get => FormList.OrNull(NativeBindings.SF_TESNPC_GiftFilter_Get(self.Address)); set => NativeBindings.SF_TESNPC_GiftFilter_Set(self.Address, value?.Address ?? 0); }
@@ -44,6 +66,7 @@ public static class ActorBaseBindings
         public ActorBase.HeadRelatedData? GetHeadRelatedData() => ActorBase.HeadRelatedData.OrNull(NativeBindings.SF_TESNPC_HeadRelatedData_Get(self.Address));
         public void SetHeadRelatedData(ActorBase.HeadRelatedData? value) => NativeBindings.SF_TESNPC_HeadRelatedData_Set(self.Address, value?.Address ?? 0);
         public float Height { get => NativeBindings.SF_TESNPC_Height_Get(self.Address); set => NativeBindings.SF_TESNPC_Height_Set(self.Address, value); }
+        public bool InitWornObject<TObjectReference>(TObjectReference @ref, BipedAnim? bipedAnim, InventoryEntryData entry) where TObjectReference : IObjectReference => NativeBindings.SF_TESNPC_InitWornObject(self.Address, @ref.Address, bipedAnim?.Address ?? 0, entry.Address);
         public bool IsInClass(Class @class) => NativeBindings.SF_TESNPC_IsInClass(self.Address, @class.Address);
         public bool IsInFaction(Faction faction) => NativeBindings.SF_TESNPC_IsInFaction(self.Address, faction.Address);
         public Class? NpcClass { get => Class.OrNull(NativeBindings.SF_TESNPC_NpcClass_Get(self.Address)); set => NativeBindings.SF_TESNPC_NpcClass_Set(self.Address, value?.Address ?? 0); }

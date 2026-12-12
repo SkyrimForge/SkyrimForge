@@ -11,13 +11,61 @@ public static class BGSTerrainNodeBindings
     {
         public short BaseCellX { get => NativeBindings.SF_BGSTerrainNode_BaseCellX_Get(self.Address); set => NativeBindings.SF_BGSTerrainNode_BaseCellX_Set(self.Address, value); }
         public short BaseCellY { get => NativeBindings.SF_BGSTerrainNode_BaseCellY_Get(self.Address); set => NativeBindings.SF_BGSTerrainNode_BaseCellY_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ContainsPoint(NiPoint3 pos) => NativeBindings.SF_BGSTerrainNode_ContainsPoint(self.Address, pos);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void CreateChildren(uint level) => NativeBindings.SF_BGSTerrainNode_CreateChildren(self.Address, level);
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSTerrainNode_Delete(self.Address);
         public uint GetLODLevel() => NativeBindings.SF_BGSTerrainNode_GetLODLevel(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetSquaredDistanceToPoint(NiPoint3 pos) => NativeBindings.SF_BGSTerrainNode_GetSquaredDistanceToPoint(self.Address, pos);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsVisibleFromCell(Cell cell, bool centerCellOnly) => NativeBindings.SF_BGSTerrainNode_IsVisibleFromCell(self.Address, cell.Address, centerCellOnly);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void LoadMapLayersRecurse() => NativeBindings.SF_BGSTerrainNode_LoadMapLayersRecurse(self.Address);
         public BGSTerrainManager? Manager { get => BGSTerrainManager.OrNull(NativeBindings.SF_BGSTerrainNode_Manager_Get(self.Address)); set => NativeBindings.SF_BGSTerrainNode_Manager_Set(self.Address, value?.Address ?? 0); }
         public uint NodeNumber { get => NativeBindings.SF_BGSTerrainNode_NodeNumber_Get(self.Address); set => NativeBindings.SF_BGSTerrainNode_NodeNumber_Set(self.Address, value); }
         public BGSTerrainNode.Flag NodeState { get => (BGSTerrainNode.Flag)NativeBindings.SF_BGSTerrainNode_NodeState_Get(self.Address); set => NativeBindings.SF_BGSTerrainNode_NodeState_Set(self.Address, (uint)value); }
         public BGSTerrainNode? Parent { get => BGSTerrainNode.OrNull(NativeBindings.SF_BGSTerrainNode_Parent_Get(self.Address)); set => NativeBindings.SF_BGSTerrainNode_Parent_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetVisibleRecurse(bool visible) => NativeBindings.SF_BGSTerrainNode_SetVisibleRecurse(self.Address, visible);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ShouldSplitForObjects(NiPoint3 viewPos) => NativeBindings.SF_BGSTerrainNode_ShouldSplitForObjects(self.Address, viewPos);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ShouldSplitForTerrain(NiPoint3 viewPos) => NativeBindings.SF_BGSTerrainNode_ShouldSplitForTerrain(self.Address, viewPos);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SwitchFromMapLayersRecurse() => NativeBindings.SF_BGSTerrainNode_SwitchFromMapLayersRecurse(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SwitchToMapLayersRecurse() => NativeBindings.SF_BGSTerrainNode_SwitchToMapLayersRecurse(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UnloadLayers(uint layerMask) => NativeBindings.SF_BGSTerrainNode_UnloadLayers(self.Address, layerMask);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateGridFlags() => NativeBindings.SF_BGSTerrainNode_UpdateGridFlags(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool UpdateObjectLayer(NiPoint3 viewPos, bool arg2, bool arg3, bool arg4, bool arg5) => NativeBindings.SF_BGSTerrainNode_UpdateObjectLayer(self.Address, viewPos, arg2, arg3, arg4, arg5);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateRecurse(NiPoint3 viewPos, Cell cell, uint flags) => NativeBindings.SF_BGSTerrainNode_UpdateRecurse(self.Address, viewPos, cell.Address, flags);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool UpdateTerrainLayer(NiPoint3 viewPos, bool arg2, bool arg3) => NativeBindings.SF_BGSTerrainNode_UpdateTerrainLayer(self.Address, viewPos, arg2, arg3);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool UpdateTreeLayer(NiPoint3 viewPos, bool arg2, bool arg3) => NativeBindings.SF_BGSTerrainNode_UpdateTreeLayer(self.Address, viewPos, arg2, arg3);
     }
 
     extension(BGSTerrainNode)

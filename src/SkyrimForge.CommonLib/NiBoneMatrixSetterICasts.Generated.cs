@@ -19,6 +19,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_NiBoneMatrixSetterICast_BSLightingShader(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_NiBoneMatrixSetterICast_BSParticleShader(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_NiBoneMatrixSetterICast_BSShader(nint self);
 
     [LibraryImport(library)]
@@ -38,6 +41,7 @@ public static class NiBoneMatrixSetterICasts
         public BSImagespaceShaderBlur3? AsBSImagespaceShaderBlur3() => BSImagespaceShaderBlur3.OrNull(NativeBindings.SF_NiBoneMatrixSetterICast_BSImagespaceShaderBlur3(self.Address));
         public BSImagespaceShaderISTemporalAA? AsBSImagespaceShaderISTemporalAA() => BSImagespaceShaderISTemporalAA.OrNull(NativeBindings.SF_NiBoneMatrixSetterICast_BSImagespaceShaderISTemporalAA(self.Address));
         public BSLightingShader? AsBSLightingShader() => BSLightingShader.OrNull(NativeBindings.SF_NiBoneMatrixSetterICast_BSLightingShader(self.Address));
+        public BSParticleShader? AsBSParticleShader() => BSParticleShader.OrNull(NativeBindings.SF_NiBoneMatrixSetterICast_BSParticleShader(self.Address));
         public BSShader? AsBSShader() => BSShader.OrNull(NativeBindings.SF_NiBoneMatrixSetterICast_BSShader(self.Address));
         public BSUtilityShader? AsBSUtilityShader() => BSUtilityShader.OrNull(NativeBindings.SF_NiBoneMatrixSetterICast_BSUtilityShader(self.Address));
     }

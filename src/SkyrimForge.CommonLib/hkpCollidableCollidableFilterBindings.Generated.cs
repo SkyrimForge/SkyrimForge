@@ -9,6 +9,7 @@ public static class hkpCollidableCollidableFilterBindings
 {
     extension(hkpCollidableCollidableFilter self)
     {
-        public bool IsCollisionEnabled<TCollidableA, TCollidableB>(TCollidableA collidableA, TCollidableB collidableB) where TCollidableA : IhkpCollidable where TCollidableB : IhkpCollidable => NativeBindings.SF_hkpCollidableCollidableFilter_IsCollisionEnabled(self.Address, collidableA.Address, collidableB.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkBool IsCollisionEnabled<TCollidableA, TCollidableB>(TCollidableA collidableA, TCollidableB collidableB) where TCollidableA : IhkpCollidable where TCollidableB : IhkpCollidable => hkBool.FromAddress(NativeBindings.SF_hkpCollidableCollidableFilter_IsCollisionEnabled(self.Address, collidableA.Address, collidableB.Address));
     }
 }

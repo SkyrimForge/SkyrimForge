@@ -22,6 +22,7 @@ public static class ProjectileBindings
         public float GetWeaponSpeedMult() => NativeBindings.SF_Projectile_GetWeaponSpeedMult(self.Address);
         public void Handle3DLoaded() => NativeBindings.SF_Projectile_Handle3DLoaded(self.Address);
         public bool HandleHits<ThkpCollidable>(ThkpCollidable collidable) where ThkpCollidable : IhkpCollidable => NativeBindings.SF_Projectile_HandleHits(self.Address, collidable.Address);
+        public bool InitializeProjectile() => NativeBindings.SF_Projectile_InitializeProjectile(self.Address);
         public bool IsBarrierProjectile() => NativeBindings.SF_Projectile_IsBarrierProjectile(self.Address);
         public bool IsBeamProjectile() => NativeBindings.SF_Projectile_IsBeamProjectile(self.Address);
         public bool IsFlameProjectile() => NativeBindings.SF_Projectile_IsFlameProjectile(self.Address);

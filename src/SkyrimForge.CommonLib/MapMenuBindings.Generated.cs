@@ -15,4 +15,29 @@ public static class MapMenuBindings
         public MapMenu.VR_RUNTIME_DATA2? GetVRRuntimeData2() => MapMenu.VR_RUNTIME_DATA2.OrNull(NativeBindings.SF_MapMenu_GetVRRuntimeData2(self.Address));
         public void PlaceMarker() => NativeBindings.SF_MapMenu_PlaceMarker(self.Address);
     }
+
+    extension(MapMenu)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void CloseMapView(bool arg1) => NativeBindings.SF_MapMenu_CloseMapView(arg1);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void EnterMapTerrain() => NativeBindings.SF_MapMenu_EnterMapTerrain();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void EnterMapView() => NativeBindings.SF_MapMenu_EnterMapView();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void ExitMapTerrain(bool flushUpdates) => NativeBindings.SF_MapMenu_ExitMapTerrain(flushUpdates);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void ExitMapView() => NativeBindings.SF_MapMenu_ExitMapView();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void InitMapView() => NativeBindings.SF_MapMenu_InitMapView();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void ShutdownMapView(bool arg1) => NativeBindings.SF_MapMenu_ShutdownMapView(arg1);
+    }
 }

@@ -31,24 +31,6 @@
     Test CurrentGameEdition.Value before using it.
     </summary>
   </AeBlockElsewhere>
-  <BookMenuVrArgument>
-    <summary>Crashes on Skyrim VR, where the game reads an argument CommonLib does not pass. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.</summary>
-  </BookMenuVrArgument>
-  <CrossVrEntryEveryEdition>
-    <summary>Calls a different virtual function, due to a fault in CommonLib, so its effect is undefined.</summary>
-  </CrossVrEntryEveryEdition>
-  <CrossVrEntryOnVr>
-    <summary>
-    Calls a different virtual function on Skyrim VR, due to a fault in CommonLib, so its effect is undefined there. Works on Skyrim SE and AE.
-    Test CurrentGameEdition.Value before using it.
-    </summary>
-  </CrossVrEntryOnVr>
-  <SeAndAeBlockElsewhere>
-    <summary>
-    Reads the Skyrim SE and AE layout, which Skyrim VR does not store at this address, so anything read or written through it there addresses other data. Works on Skyrim SE and AE.
-    Test CurrentGameEdition.Value before using it.
-    </summary>
-  </SeAndAeBlockElsewhere>
   <SeAndVrAddressMissing>
     <summary>Crashes on Skyrim SE and VR, where CommonLib supplies no address. Works on Skyrim AE. Test CurrentGameEdition.Value before using it.</summary>
   </SeAndVrAddressMissing>

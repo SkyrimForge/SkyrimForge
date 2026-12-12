@@ -10,8 +10,11 @@ public static class NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATABindings
     extension(NiParticleSystem.PARTICLESYSTEM_RUNTIME_DATA self)
     {
         public bool DynamicBounds { get => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_DynamicBounds_Get(self.Address); set => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_DynamicBounds_Set(self.Address, value); }
+        public float EmitScale { get => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_EmitScale_Get(self.Address); set => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_EmitScale_Set(self.Address, value); }
         public bool IsWorldspace { get => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_IsWorldspace_Get(self.Address); set => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_IsWorldspace_Set(self.Address, value); }
         public float LastUpdate { get => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_LastUpdate_Get(self.Address); set => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_LastUpdate_Set(self.Address, value); }
+        public float PrevEmitScale { get => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_PrevEmitScale_Get(self.Address); set => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_PrevEmitScale_Set(self.Address, value); }
         public bool ResetSystem { get => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_ResetSystem_Get(self.Address); set => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_ResetSystem_Set(self.Address, value); }
+        public float SizeScale { get => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_SizeScale_Get(self.Address); set => NativeBindings.SF_NiParticleSystem__PARTICLESYSTEM_RUNTIME_DATA_SizeScale_Set(self.Address, value); }
     }
 }

@@ -9,7 +9,9 @@ public static class ContainerMenuBindings
 {
     extension(ContainerMenu self)
     {
+        public MenuEventHandler AsMenuEventHandler() => MenuEventHandler.FromAddress(NativeBindings.SF_ContainerMenu_AsMenuEventHandler(self.Address));
         public ContainerMenu.RUNTIME_DATA RuntimeData => ContainerMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_ContainerMenu_GetRuntimeData(self.Address));
+        public bool TransferItem(InventoryEntryData entry, int count, bool fromContainer) => NativeBindings.SF_ContainerMenu_TransferItem(self.Address, entry.Address, count, fromContainer);
     }
 
     extension(ContainerMenu)

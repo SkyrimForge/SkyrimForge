@@ -11,6 +11,8 @@ public static class BSScript__TypeInfoBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__TypeInfo_Delete(self.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public BSScript.TypeInfo GetElementTypeOfArray() => BSScript.TypeInfo.FromAddress(NativeBindings.SF_BSScript__TypeInfo_GetElementTypeOfArray(self.Address));
         public BSScript.TypeInfo.RawType GetRawType() => NativeBindings.SF_BSScript__TypeInfo_GetRawType(self.Address);
         public BSScript.ObjectTypeInfo? GetTypeInfo() => BSScript.ObjectTypeInfo.OrNull(NativeBindings.SF_BSScript__TypeInfo_GetTypeInfo(self.Address));
         public BSScript.TypeInfo.RawType GetUnmangledRawType() => NativeBindings.SF_BSScript__TypeInfo_GetUnmangledRawType(self.Address);

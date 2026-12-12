@@ -10,6 +10,8 @@ public static class hkpConvexShapeBindings
     extension<T>(T self) where T : IhkpConvexShape
     {
         public void GetCentreImpl(hkVector4 centreOut) => NativeBindings.SF_hkpConvexShape_GetCentreImpl(self.Address, centreOut.Address);
+        public void GetFirstVertexImpl(hkVector4 vertexOut) => NativeBindings.SF_hkpConvexShape_GetFirstVertexImpl(self.Address, vertexOut.Address);
+        public void GetSupportingVertexImpl(hkVector4 direction, hkpCdVertex supportVertexOut) => NativeBindings.SF_hkpConvexShape_GetSupportingVertexImpl(self.Address, direction.Address, supportVertexOut.Address);
         public float Radius { get => NativeBindings.SF_hkpConvexShape_Radius_Get(self.Address); set => NativeBindings.SF_hkpConvexShape_Radius_Set(self.Address, value); }
     }
 }

@@ -10,5 +10,8 @@ public static class BGSDestructibleObjectFormBindings
     extension(BGSDestructibleObjectForm self)
     {
         public DestructibleObjectData? Data { get => DestructibleObjectData.OrNull(NativeBindings.SF_BGSDestructibleObjectForm_Data_Get(self.Address)); set => NativeBindings.SF_BGSDestructibleObjectForm_Data_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void LoadChunk(TESFile file) => NativeBindings.SF_BGSDestructibleObjectForm_LoadChunk(self.Address, file.Address);
     }
 }

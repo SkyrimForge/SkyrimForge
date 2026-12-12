@@ -1,7 +1,8 @@
 diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
+index 09a137b8..518f6291 100644
 --- a/include/RE/Skyrim.h
 +++ b/include/RE/Skyrim.h
-@@ -1958,6 +1958,7 @@
+@@ -2276,6 +2276,7 @@
  #include "RE/T/TESOpenCloseEvent.h"
  #include "RE/T/TESPackage.h"
  #include "RE/T/TESPackageData.h"
@@ -11,6 +12,7 @@ diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
  #include "RE/T/TESProcessor.h"
 diff --git a/include/RE/T/TESPackageEvent.h b/include/RE/T/TESPackageEvent.h
 new file mode 100644
+index 00000000..687c9b5f
 --- /dev/null
 +++ b/include/RE/T/TESPackageEvent.h
 @@ -0,0 +1,24 @@
@@ -35,6 +37,6 @@ new file mode 100644
 +		// members
 +		NiPointer<TESObjectREFR>                      actor;    // 00
 +		FormID                                        package;  // 08
-+		REX::EnumSet<PackageEventType, std::uint32_t> type;     // 0C
++		REX::TEnumSet<PackageEventType, std::uint32_t> type;    // 0C
 +	};
 +}

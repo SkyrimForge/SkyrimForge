@@ -9,15 +9,22 @@ public static class BSScript__IVMSaveLoadInterfaceBindings
 {
     extension(BSScript.IVMSaveLoadInterface self)
     {
+        public void CleanupObjects() => NativeBindings.SF_BSScript__IVMSaveLoadInterface_CleanupObjects(self.Address);
         public void CleanupSave() => NativeBindings.SF_BSScript__IVMSaveLoadInterface_CleanupSave(self.Address);
-        public bool CreateEmptyTasklet(BSScript.Stack stack, out BSScript.Internal.CodeTasklet? @out) => BindingUtility.WriteBack(NativeBindings.SF_BSScript__IVMSaveLoadInterface_CreateEmptyTasklet(self.Address, stack.Address, out nint @outAddress), BSScript.Internal.CodeTasklet.OrNull(@outAddress), out @out);
+        public bool CreateEmptyTasklet(BSScript.Stack stack, out BSScript.Internal.CodeTasklet? outTasklet) => BindingUtility.WriteBack(NativeBindings.SF_BSScript__IVMSaveLoadInterface_CreateEmptyTasklet(self.Address, stack.Address, out nint outTaskletAddress), BSScript.Internal.CodeTasklet.OrNull(outTaskletAddress), out outTasklet);
         public void DropAllRunningData() => NativeBindings.SF_BSScript__IVMSaveLoadInterface_DropAllRunningData(self.Address);
+        public ulong GetArraySaveID(BSScript.Array_ array) => NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetArraySaveID(self.Address, array.Address);
+        public ulong GetObjectSaveID(BSScript.Object_ obj) => NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetObjectSaveID(self.Address, obj.Address);
         public BSScript.ReadableStringTable? GetReadableStringTable() => BSScript.ReadableStringTable.OrNull(NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetReadableStringTable(self.Address));
-        public byte GetSaveGameVersion() => NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetSaveGameVersion(self.Address);
+        public BSScript.ReadableTypeTable? GetReadableTypeTable() => BSScript.ReadableTypeTable.OrNull(NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetReadableTypeTable(self.Address));
+        public ushort GetSaveGameVersion() => NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetSaveGameVersion(self.Address);
+        public bool GetSavedArray(ulong handle, out BSScript.Array_? @out) => BindingUtility.WriteBack(NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetSavedArray(self.Address, handle, out nint @outAddress), BSScript.Array_.OrNull(@outAddress), out @out);
+        public bool GetSavedObject(ulong handle, out BSScript.Object_? @out) => BindingUtility.WriteBack(NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetSavedObject(self.Address, handle, out nint @outAddress), BSScript.Object_.OrNull(@outAddress), out @out);
         public bool GetStackByID(uint stackID, out BSScript.Stack? @out) => BindingUtility.WriteBack(NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetStackByID(self.Address, stackID, out nint @outAddress), BSScript.Stack.OrNull(@outAddress), out @out);
         public BSScript.WritableStringTable? GetWritableStringTable() => BSScript.WritableStringTable.OrNull(NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetWritableStringTable(self.Address));
-        public void LoadGame(LoadStorageWrapper wrapper, SkyrimScript.SaveFileHandleReaderWriter handle) => NativeBindings.SF_BSScript__IVMSaveLoadInterface_LoadGame(self.Address, wrapper.Address, handle.Address);
+        public BSScript.WritableTypeTable? GetWritableTypeTable() => BSScript.WritableTypeTable.OrNull(NativeBindings.SF_BSScript__IVMSaveLoadInterface_GetWritableTypeTable(self.Address));
         public void MarkSaveInvalid<TBSStorage>(TBSStorage storage) where TBSStorage : IBSStorage => NativeBindings.SF_BSScript__IVMSaveLoadInterface_MarkSaveInvalid(self.Address, storage.Address);
-        public void SaveGame(SaveStorageWrapper wrapper, SkyrimScript.SaveFileHandleReaderWriter handle, bool bForceResetState) => NativeBindings.SF_BSScript__IVMSaveLoadInterface_SaveGame(self.Address, wrapper.Address, handle.Address, bForceResetState);
+        public bool ReadVMHandle(LoadStorageWrapper wrapper, out ulong outHandle) => NativeBindings.SF_BSScript__IVMSaveLoadInterface_ReadVMHandle(self.Address, wrapper.Address, out outHandle);
+        public bool SaveGame(SaveStorageWrapper wrapper, SkyrimScript.SaveFileHandleReaderWriter handle, bool bForceResetState) => NativeBindings.SF_BSScript__IVMSaveLoadInterface_SaveGame(self.Address, wrapper.Address, handle.Address, bForceResetState);
     }
 }

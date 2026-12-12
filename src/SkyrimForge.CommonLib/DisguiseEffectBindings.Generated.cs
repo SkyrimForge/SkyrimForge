@@ -9,6 +9,9 @@ public static class DisguiseEffectBindings
 {
     extension(DisguiseEffect self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void StartDetectionCheck() => NativeBindings.SF_DisguiseEffect_StartDetectionCheck(self.Address);
         public DisguiseEffect.State GetState() => NativeBindings.SF_DisguiseEffect_State_Get(self.Address);
         public void SetState(DisguiseEffect.State value) => NativeBindings.SF_DisguiseEffect_State_Set(self.Address, value);
     }

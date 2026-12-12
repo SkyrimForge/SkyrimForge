@@ -10,6 +10,15 @@ public static class hkaAnimation__TrackAnnotationBindings
     extension(hkaAnimation.TrackAnnotation self)
     {
         public hkaAnnotationTrack.Annotation Annotation => hkaAnnotationTrack.Annotation.FromAddress(NativeBindings.SF_hkaAnimation__TrackAnnotation_Annotation_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkaAnimation__TrackAnnotation_Delete(self.Address);
         public ushort TrackID { get => NativeBindings.SF_hkaAnimation__TrackAnnotation_TrackID_Get(self.Address); set => NativeBindings.SF_hkaAnimation__TrackAnnotation_TrackID_Set(self.Address, value); }
+    }
+
+    extension(hkaAnimation.TrackAnnotation)
+    {
+        /// <summary>Allocates RE::hkaAnimation::TrackAnnotation on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static hkaAnimation.TrackAnnotation New() => hkaAnimation.TrackAnnotation.FromAddress(NativeBindings.SF_hkaAnimation__TrackAnnotation_New());
     }
 }

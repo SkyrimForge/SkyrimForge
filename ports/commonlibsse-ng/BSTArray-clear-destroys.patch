@@ -1,0 +1,19 @@
+diff --git a/include/RE/B/BSTArray.h b/include/RE/B/BSTArray.h
+index 9282a5a8..108d2a35 100644
+--- a/include/RE/B/BSTArray.h
++++ b/include/RE/B/BSTArray.h
+@@ -575,10 +575,13 @@ namespace RE
+ 			}
+ 		}
+ 
++		// Destroys the entries directly. change_size also instantiates a branch that default-constructs entries,
++		// which does not compile for an entry type without a default constructor, such as BSPathingNode.
+ 		inline void clear()
+ 		{
+ 			if (!empty()) {
+-				change_size(0);
++				std::destroy_n(data(), size());
++				set_size(0);
+ 			}
+ 		}
+ 

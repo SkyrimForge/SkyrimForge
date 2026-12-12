@@ -15,6 +15,7 @@ public static class ActorValueListBindings
 
     extension(ActorValueList)
     {
+        public static string? GetActorValueEnumName(ActorValue actorValue) => Marshal.PtrToStringUTF8(NativeBindings.SF_ActorValueList_GetActorValueEnumName(actorValue));
         public static ActorValueInfo? GetActorValueInfo(ActorValue actorValue) => ActorValueInfo.OrNull(NativeBindings.SF_ActorValueList_GetActorValueInfo(actorValue));
         public static string? GetActorValueName(ActorValue actorValue) => Marshal.PtrToStringUTF8(NativeBindings.SF_ActorValueList_GetActorValueName(actorValue));
         public static ActorValue LookupActorValueByName(string enumName) => NativeBindings.SF_ActorValueList_LookupActorValueByName(enumName ?? throw new System.ArgumentNullException(nameof(enumName)));

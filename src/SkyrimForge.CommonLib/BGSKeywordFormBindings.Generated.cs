@@ -12,11 +12,11 @@ public static class BGSKeywordFormBindings
     {
         public bool AddKeyword<TKeyword>(TKeyword keyword) where TKeyword : IKeyword => NativeBindings.SF_BGSKeywordForm_AddKeyword(self.Address, keyword.Address);
         public bool AddKeywords(IReadOnlyList<Keyword> keywords) => NativeBindings.SF_BGSKeywordForm_AddKeywords(self.Address, keywords.Addresses, keywords.Count);
-        public bool ContainsKeywordString(string editorID) => NativeBindings.SF_BGSKeywordForm_ContainsKeywordString(self.Address, editorID ?? throw new System.ArgumentNullException(nameof(editorID)));
+        public bool ContainsKeywordString(string str) => NativeBindings.SF_BGSKeywordForm_ContainsKeywordString(self.Address, str ?? throw new System.ArgumentNullException(nameof(str)));
         public Keyword? GetDefaultKeyword() => Keyword.OrNull(NativeBindings.SF_BGSKeywordForm_GetDefaultKeyword(self.Address));
         public Keyword? GetKeywordAt(uint idx) => Keyword.OrNull(NativeBindings.SF_BGSKeywordForm_GetKeywordAt(self.Address, idx));
         public uint? GetKeywordIndex<TKeyword>(TKeyword keyword) where TKeyword : IKeyword => NativeBindings.SF_BGSKeywordForm_GetKeywordIndex(self.Address, keyword.Address, out uint returnValue) ? returnValue : null;
-        public IReadOnlyList<Keyword> GetKeywords() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSKeywordForm_ForEachKeyword(self.Address, ref first, capacity), Keyword.OrNull);
+        public IReadOnlyList<Keyword> GetKeywords() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSKeywordForm_GetKeywords(self.Address, ref first, capacity), Keyword.OrNull);
         public bool HasKeyword<TKeyword>(TKeyword keyword) where TKeyword : IKeyword => NativeBindings.SF_BGSKeywordForm_HasKeyword(self.Address, keyword.Address);
         public bool HasKeywordID(uint formID) => NativeBindings.SF_BGSKeywordForm_HasKeywordID(self.Address, formID);
         public bool HasKeywordString(string editorID) => NativeBindings.SF_BGSKeywordForm_HasKeywordString(self.Address, editorID ?? throw new System.ArgumentNullException(nameof(editorID)));

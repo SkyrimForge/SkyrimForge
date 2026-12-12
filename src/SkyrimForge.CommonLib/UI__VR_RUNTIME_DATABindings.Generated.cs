@@ -9,6 +9,7 @@ public static class UI__VR_RUNTIME_DATABindings
 {
     extension(UI.VR_RUNTIME_DATA self)
     {
-        public uint ConsoleMenuFlags { get => NativeBindings.SF_UI__VR_RUNTIME_DATA_ConsoleMenuFlags_Get(self.Address); set => NativeBindings.SF_UI__VR_RUNTIME_DATA_ConsoleMenuFlags_Set(self.Address, value); }
+        public uint NumAdvancesUnderPauseMenu { get => NativeBindings.SF_UI__VR_RUNTIME_DATA_NumAdvancesUnderPauseMenu_Get(self.Address); set => NativeBindings.SF_UI__VR_RUNTIME_DATA_NumAdvancesUnderPauseMenu_Set(self.Address, value); }
+        public uint NumUpdateUsesCursor { get => NativeBindings.SF_UI__VR_RUNTIME_DATA_NumUpdateUsesCursor_Get(self.Address); set => NativeBindings.SF_UI__VR_RUNTIME_DATA_NumUpdateUsesCursor_Set(self.Address, value); }
     }
 }

@@ -10,6 +10,7 @@ public static class TESWaterDisplacementBindings
     extension(TESWaterDisplacement self)
     {
         public NiAVObject? DisplacementGeometry => NiAVObject.OrNull(NativeBindings.SF_TESWaterDisplacement_DisplacementGeometry_Get(self.Address));
+        public uint DisplacementSlot { get => NativeBindings.SF_TESWaterDisplacement_DisplacementSlot_Get(self.Address); set => NativeBindings.SF_TESWaterDisplacement_DisplacementSlot_Set(self.Address, value); }
         public uint Flags { get => NativeBindings.SF_TESWaterDisplacement_Flags_Get(self.Address); set => NativeBindings.SF_TESWaterDisplacement_Flags_Set(self.Address, value); }
         public float WaterHeight { get => NativeBindings.SF_TESWaterDisplacement_WaterHeight_Get(self.Address); set => NativeBindings.SF_TESWaterDisplacement_WaterHeight_Set(self.Address, value); }
         public TESWaterForm? WaterType { get => TESWaterForm.OrNull(NativeBindings.SF_TESWaterDisplacement_WaterType_Get(self.Address)); set => NativeBindings.SF_TESWaterDisplacement_WaterType_Set(self.Address, value?.Address ?? 0); }

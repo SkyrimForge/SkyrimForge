@@ -29,6 +29,12 @@ public static class BSFaceGenAnimationDataBindings
         public float EyesPitchBase { get => NativeBindings.SF_BSFaceGenAnimationData_EyesPitchBase_Get(self.Address); set => NativeBindings.SF_BSFaceGenAnimationData_EyesPitchBase_Set(self.Address, value); }
         public float EyesPitchOffset { get => NativeBindings.SF_BSFaceGenAnimationData_EyesPitchOffset_Get(self.Address); set => NativeBindings.SF_BSFaceGenAnimationData_EyesPitchOffset_Set(self.Address, value); }
         public uint GetActiveExpression() => NativeBindings.SF_BSFaceGenAnimationData_GetActiveExpression(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int GetDominantExpression() => NativeBindings.SF_BSFaceGenAnimationData_GetDominantExpression(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetHeadRotation(NiQuaternion @out) => NativeBindings.SF_BSFaceGenAnimationData_GetHeadRotation(self.Address, @out.Address);
         public BSSpinLock Lock => BSSpinLock.FromAddress(NativeBindings.SF_BSFaceGenAnimationData_Lock_Get(self.Address));
         public BSFaceGenKeyframeMultiple Modifier1 => BSFaceGenKeyframeMultiple.FromAddress(NativeBindings.SF_BSFaceGenAnimationData_Modifier1_Get(self.Address));
         public BSFaceGenKeyframeMultiple Modifier3 => BSFaceGenKeyframeMultiple.FromAddress(NativeBindings.SF_BSFaceGenAnimationData_Modifier3_Get(self.Address));
@@ -38,8 +44,63 @@ public static class BSFaceGenAnimationDataBindings
         public BSFaceGenKeyframeMultiple PhenomeKeyFrame => BSFaceGenKeyframeMultiple.FromAddress(NativeBindings.SF_BSFaceGenAnimationData_PhenomeKeyFrame_Get(self.Address));
         public BSFaceGenKeyframeMultiple Phoneme1 => BSFaceGenKeyframeMultiple.FromAddress(NativeBindings.SF_BSFaceGenAnimationData_Phoneme1_Get(self.Address));
         public BSFaceGenKeyframeMultiple Phoneme3 => BSFaceGenKeyframeMultiple.FromAddress(NativeBindings.SF_BSFaceGenAnimationData_Phoneme3_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ReleaseFinishedDialogueData() => NativeBindings.SF_BSFaceGenAnimationData_ReleaseFinishedDialogueData(self.Address);
         public void Reset(float timer, bool resetExpression, bool resetModifierAndPhoneme, bool resetCustom, bool closeEyes) => NativeBindings.SF_BSFaceGenAnimationData_Reset(self.Address, timer, resetExpression, resetModifierAndPhoneme, resetCustom, closeEyes);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ResetDialogueKeyframes(float timer, bool resetExpression, bool resetModifierAndPhoneme, bool resetCustom, bool closeEyes) => NativeBindings.SF_BSFaceGenAnimationData_ResetDialogueKeyframes(self.Address, timer, resetExpression, resetModifierAndPhoneme, resetCustom, closeEyes);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ResetOverrideKeyframes(float timer, bool resetExpression, bool resetModifierAndPhoneme, bool resetCustom) => NativeBindings.SF_BSFaceGenAnimationData_ResetOverrideKeyframes(self.Address, timer, resetExpression, resetModifierAndPhoneme, resetCustom);
         public void SetExpressionOverride(uint idx, float value) => NativeBindings.SF_BSFaceGenAnimationData_SetExpressionOverride(self.Address, idx, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetEyeLookModifiers(float heading, float pitch) => NativeBindings.SF_BSFaceGenAnimationData_SetEyeLookModifiers(self.Address, heading, pitch);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetEyesClosed(bool closed, bool immediate) => NativeBindings.SF_BSFaceGenAnimationData_SetEyesClosed(self.Address, closed, immediate);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetMoodExpression(uint mood, float value) => NativeBindings.SF_BSFaceGenAnimationData_SetMoodExpression(self.Address, mood, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetOverrideEnabled(bool enabled) => NativeBindings.SF_BSFaceGenAnimationData_SetOverrideEnabled(self.Address, enabled);
         public BSFaceGenKeyframeMultiple? TransitionTargetKeyFrame { get => BSFaceGenKeyframeMultiple.OrNull(NativeBindings.SF_BSFaceGenAnimationData_TransitionTargetKeyFrame_Get(self.Address)); set => NativeBindings.SF_BSFaceGenAnimationData_TransitionTargetKeyFrame_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool Update(float delta, bool updateBlinking) => NativeBindings.SF_BSFaceGenAnimationData_Update(self.Address, delta, updateBlinking);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool UpdateDialogueModifiers(float delta) => NativeBindings.SF_BSFaceGenAnimationData_UpdateDialogueModifiers(self.Address, delta);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool UpdateDialoguePhonemes(float delta) => NativeBindings.SF_BSFaceGenAnimationData_UpdateDialoguePhonemes(self.Address, delta);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateEyeBlinking(float delta) => NativeBindings.SF_BSFaceGenAnimationData_UpdateEyeBlinking(self.Address, delta);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool UpdateEyeDirection(float delta) => NativeBindings.SF_BSFaceGenAnimationData_UpdateEyeDirection(self.Address, delta);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateTrackingRotation<TNiAVObject>(NiMatrix3 @out, float delta, TNiAVObject head) where TNiAVObject : INiAVObject => NativeBindings.SF_BSFaceGenAnimationData_UpdateTrackingRotation(self.Address, @out.Address, delta, head.Address);
+    }
+
+    extension(BSFaceGenAnimationData)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static float GetExpressionChangePerSec() => NativeBindings.SF_BSFaceGenAnimationData_GetExpressionChangePerSec();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static float GetExpressionStrengthAdd() => NativeBindings.SF_BSFaceGenAnimationData_GetExpressionStrengthAdd();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void InitStaticArray() => NativeBindings.SF_BSFaceGenAnimationData_InitStaticArray();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void ReleaseStaticArray() => NativeBindings.SF_BSFaceGenAnimationData_ReleaseStaticArray();
     }
 }

@@ -1,7 +1,8 @@
 diff --git a/include/RE/B/BGSSaveLoadManager.h b/include/RE/B/BGSSaveLoadManager.h
+index 9689aa68..743f1ee0 100644
 --- a/include/RE/B/BGSSaveLoadManager.h
 +++ b/include/RE/B/BGSSaveLoadManager.h
-@@ -188,7 +188,7 @@ namespace RE
+@@ -210,7 +210,7 @@ namespace RE
  		std::uint32_t                   pad134;                   // 134
  		const char                      lastFileFullName[0x104];  // 138
  		std::uint32_t                   pad23C;                   // 23C

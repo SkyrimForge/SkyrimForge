@@ -9,8 +9,20 @@ public static class hkpRigidBodyBindings
 {
     extension(hkpRigidBody self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddEntityActivationListener<ThkpEntityActivationListener>(ThkpEntityActivationListener listener) where ThkpEntityActivationListener : IhkpEntityActivationListener => NativeBindings.SF_hkpRigidBody_AddEntityActivationListener(self.Address, listener.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddEntityListener<ThkpEntityListener>(ThkpEntityListener listener) where ThkpEntityListener : IhkpEntityListener => NativeBindings.SF_hkpRigidBody_AddEntityListener(self.Address, listener.Address);
         public void ApplyLinearImpulse(hkVector4 impulse) => NativeBindings.SF_hkpRigidBody_ApplyLinearImpulse(self.Address, impulse.Address);
         public hkpRigidBody? Clone() => hkpRigidBody.OrNull(NativeBindings.SF_hkpRigidBody_Clone(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RemoveEntityActivationListener<ThkpEntityActivationListener>(ThkpEntityActivationListener listener) where ThkpEntityActivationListener : IhkpEntityActivationListener => NativeBindings.SF_hkpRigidBody_RemoveEntityActivationListener(self.Address, listener.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RemoveEntityListener<ThkpEntityListener>(ThkpEntityListener listener) where ThkpEntityListener : IhkpEntityListener => NativeBindings.SF_hkpRigidBody_RemoveEntityListener(self.Address, listener.Address);
         public void SetAngularVelocity(hkVector4 newVel) => NativeBindings.SF_hkpRigidBody_SetAngularVelocity(self.Address, newVel.Address);
         public void SetLinearVelocity(hkVector4 newVel) => NativeBindings.SF_hkpRigidBody_SetLinearVelocity(self.Address, newVel.Address);
     }

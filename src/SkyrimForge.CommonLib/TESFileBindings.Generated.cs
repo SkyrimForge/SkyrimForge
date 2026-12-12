@@ -21,6 +21,9 @@ public static class TESFileBindings
         public uint CurrRefOffset { get => NativeBindings.SF_TESFile_CurrRefOffset_Get(self.Address); set => NativeBindings.SF_TESFile_CurrRefOffset_Set(self.Address, value); }
         public uint CurrentchunkID { get => NativeBindings.SF_TESFile_CurrentchunkID_Get(self.Address); set => NativeBindings.SF_TESFile_CurrentchunkID_Set(self.Address, value); }
         public FORM Currentform => FORM.FromAddress(NativeBindings.SF_TESFile_Currentform_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void DecompressCurrentForm() => NativeBindings.SF_TESFile_DecompressCurrentForm(self.Address);
         public nint DecompressedFormBuffer => NativeBindings.SF_TESFile_DecompressedFormBuffer_Get(self.Address);
         public uint DecompressedFormBufferSize { get => NativeBindings.SF_TESFile_DecompressedFormBufferSize_Get(self.Address); set => NativeBindings.SF_TESFile_DecompressedFormBufferSize_Set(self.Address, value); }
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
@@ -59,6 +62,9 @@ public static class TESFileBindings
         public uint NextFormID { get => NativeBindings.SF_TESFile_NextFormID_Get(self.Address); set => NativeBindings.SF_TESFile_NextFormID_Set(self.Address, value); }
         public bool OpenTES(NiFile.OpenMode accessMode, bool @lock) => NativeBindings.SF_TESFile_OpenTES(self.Address, accessMode, @lock);
         public string Path => BindingUtility.CopyFixedString(NativeBindings.SF_TESFile_Path_Get(self.Address), 260);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ReadChunkHeader() => NativeBindings.SF_TESFile_ReadChunkHeader(self.Address);
         public bool ReadData(nint buf, uint size) => NativeBindings.SF_TESFile_ReadData(self.Address, buf, size);
         public TESFile.RecordFlag RecordFlags { get => (TESFile.RecordFlag)NativeBindings.SF_TESFile_RecordFlags_Get(self.Address); set => NativeBindings.SF_TESFile_RecordFlags_Set(self.Address, (uint)value); }
         public nint ReservedDecompressionBuffer => NativeBindings.SF_TESFile_ReservedDecompressionBuffer_Get(self.Address);

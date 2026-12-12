@@ -10,10 +10,19 @@ internal static partial class NativeBindings
     internal static partial nint SF_hkpEntityListenerCast_BGSAcousticSpaceListener(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_hkpEntityListenerCast_TESTrapListener(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_hkpEntityListenerCast_ahkpCharacterProxy(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpEntityListenerCast_bhkEntityListener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpEntityListenerCast_bhkObstacleRemovalListener(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_hkpEntityListenerCast_bhkTrapListener(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_hkpEntityListenerCast_hkpCharacterProxy(nint self);
@@ -32,13 +41,23 @@ public static class hkpEntityListenerCasts
     extension(bhkEntityListener self)
     {
         public BGSAcousticSpaceListener? AsBGSAcousticSpaceListener() => BGSAcousticSpaceListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_BGSAcousticSpaceListener(self.Address));
+        public TESTrapListener? AsTESTrapListener() => TESTrapListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_TESTrapListener(self.Address));
+        public bhkTrapListener? AsbhkTrapListener() => bhkTrapListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_bhkTrapListener(self.Address));
+    }
+
+    extension(bhkTrapListener self)
+    {
+        public TESTrapListener? AsTESTrapListener() => TESTrapListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_TESTrapListener(self.Address));
     }
 
     extension(hkpEntityListener self)
     {
         public BGSAcousticSpaceListener? AsBGSAcousticSpaceListener() => BGSAcousticSpaceListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_BGSAcousticSpaceListener(self.Address));
+        public TESTrapListener? AsTESTrapListener() => TESTrapListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_TESTrapListener(self.Address));
         public ahkpCharacterProxy? AsahkpCharacterProxy() => ahkpCharacterProxy.OrNull(NativeBindings.SF_hkpEntityListenerCast_ahkpCharacterProxy(self.Address));
         public bhkEntityListener? AsbhkEntityListener() => bhkEntityListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_bhkEntityListener(self.Address));
+        public bhkObstacleRemovalListener? AsbhkObstacleRemovalListener() => bhkObstacleRemovalListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_bhkObstacleRemovalListener(self.Address));
+        public bhkTrapListener? AsbhkTrapListener() => bhkTrapListener.OrNull(NativeBindings.SF_hkpEntityListenerCast_bhkTrapListener(self.Address));
         public hkpCharacterProxy? AshkpCharacterProxy() => hkpCharacterProxy.OrNull(NativeBindings.SF_hkpEntityListenerCast_hkpCharacterProxy(self.Address));
         public hkpCharacterRigidBody? AshkpCharacterRigidBody() => hkpCharacterRigidBody.OrNull(NativeBindings.SF_hkpEntityListenerCast_hkpCharacterRigidBody(self.Address));
     }

@@ -1,4 +1,5 @@
 diff --git a/include/RE/B/BSAnimationGraphManager.h b/include/RE/B/BSAnimationGraphManager.h
+index fa3f48c6..83e201f9 100644
 --- a/include/RE/B/BSAnimationGraphManager.h
 +++ b/include/RE/B/BSAnimationGraphManager.h
 @@ -99,6 +99,19 @@ namespace RE

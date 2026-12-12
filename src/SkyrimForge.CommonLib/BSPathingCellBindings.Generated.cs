@@ -15,7 +15,7 @@ public static class BSPathingCellBindings
         public bool QAttached() => NativeBindings.SF_BSPathingCell_QAttached(self.Address);
         public bool QLoaded() => NativeBindings.SF_BSPathingCell_QLoaded(self.Address);
         public bool QValid() => NativeBindings.SF_BSPathingCell_QValid(self.Address);
-        public void Read(BSPathingStreamRead stream) => NativeBindings.SF_BSPathingCell_Read(self.Address, stream.Address);
-        public void Write(BSPathingStreamWrite stream) => NativeBindings.SF_BSPathingCell_Write(self.Address, stream.Address);
+        public void Read<TBSPathingStreamRead>(TBSPathingStreamRead stream) where TBSPathingStreamRead : IBSPathingStreamRead => NativeBindings.SF_BSPathingCell_Read(self.Address, stream.Address);
+        public void Write<TBSPathingStreamWrite>(TBSPathingStreamWrite stream) where TBSPathingStreamWrite : IBSPathingStreamWrite => NativeBindings.SF_BSPathingCell_Write(self.Address, stream.Address);
     }
 }

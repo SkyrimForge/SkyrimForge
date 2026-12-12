@@ -19,7 +19,7 @@ public static class BSTimerBindings
         public float RealTimeDelta { get => NativeBindings.SF_BSTimer_RealTimeDelta_Get(self.Address); set => NativeBindings.SF_BSTimer_RealTimeDelta_Set(self.Address, value); }
         public uint RunTimeMS { get => NativeBindings.SF_BSTimer_RunTimeMS_Get(self.Address); set => NativeBindings.SF_BSTimer_RunTimeMS_Set(self.Address, value); }
         public uint RunTimeMSBaseline { get => NativeBindings.SF_BSTimer_RunTimeMSBaseline_Get(self.Address); set => NativeBindings.SF_BSTimer_RunTimeMSBaseline_Set(self.Address, value); }
-        public void SetGlobalTimeMultiplier(float multiplier, bool arg2) => NativeBindings.SF_BSTimer_SetGlobalTimeMultiplier(self.Address, multiplier, arg2);
+        public void SetGlobalTimeMultiplier(float multiplier, bool now) => NativeBindings.SF_BSTimer_SetGlobalTimeMultiplier(self.Address, multiplier, now);
         public uint SmoothedRunTimeMS { get => NativeBindings.SF_BSTimer_SmoothedRunTimeMS_Get(self.Address); set => NativeBindings.SF_BSTimer_SmoothedRunTimeMS_Set(self.Address, value); }
         public byte SmoothingBufferIndex { get => NativeBindings.SF_BSTimer_SmoothingBufferIndex_Get(self.Address); set => NativeBindings.SF_BSTimer_SmoothingBufferIndex_Set(self.Address, value); }
         public byte SmoothingSampleCount { get => NativeBindings.SF_BSTimer_SmoothingSampleCount_Get(self.Address); set => NativeBindings.SF_BSTimer_SmoothingSampleCount_Set(self.Address, value); }

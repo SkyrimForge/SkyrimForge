@@ -22,12 +22,7 @@ public static class InventoryChangesBindings
         public IReadOnlyList<InventoryEntryData> GetInventoryEntries() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_InventoryChanges_VisitInventory(self.Address, ref first, capacity), InventoryEntryData.OrNull);
         public InventoryEntryData? GetInventoryItemAt(int index) => InventoryEntryData.OrNull(NativeBindings.SF_InventoryChanges_GetInventoryItemAt(self.Address, index));
         public float GetInventoryWeight() => NativeBindings.SF_InventoryChanges_GetInventoryWeight(self.Address);
-        /// <summary>
-        /// Returns only the low 16 bits of the count, due to a fault in CommonLib, so a count above 32,767 is wrong.
-        /// Use Papyrus <c>ObjectReference.GetItemCount</c> or PlayerCharacter.GetItemCount instead.
-        /// </summary>
-        [System.Obsolete(HazardWarnings.InventoryChanges_GetItemCount, DiagnosticId = "SF0001")]
-        public short GetItemCount<TTESBoundObject>(TTESBoundObject obj) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_InventoryChanges_GetItemCount(self.Address, obj.Address);
+        public int GetItemCount<TTESBoundObject>(TTESBoundObject obj) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_InventoryChanges_GetItemCount(self.Address, obj.Address);
         public ushort GetNextUniqueID() => NativeBindings.SF_InventoryChanges_GetNextUniqueID(self.Address);
         public IReadOnlyList<InventoryEntryData> GetWornItems() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_InventoryChanges_VisitWornItems(self.Address, ref first, capacity), InventoryEntryData.OrNull);
         public uint GetWornMask() => NativeBindings.SF_InventoryChanges_GetWornMask(self.Address);

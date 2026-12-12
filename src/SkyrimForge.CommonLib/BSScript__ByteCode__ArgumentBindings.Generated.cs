@@ -10,6 +10,7 @@ public static class BSScript__ByteCode__ArgumentBindings
     extension(BSScript.ByteCode.Argument self)
     {
         public BSScript.ByteCode.Argument.Type GetArgumentType() => NativeBindings.SF_BSScript__ByteCode__Argument_GetType(self.Address);
+        public uint GetBitCount(uint localVarBitCount, uint memberVarBitCount) => NativeBindings.SF_BSScript__ByteCode__Argument_GetBitCount(self.Address, localVarBitCount, memberVarBitCount);
         public bool GetBool() => NativeBindings.SF_BSScript__ByteCode__Argument_GetBool(self.Address);
         public float GetFloat() => NativeBindings.SF_BSScript__ByteCode__Argument_GetFloat(self.Address);
         public string? GetIdentifier() => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_BSScript__ByteCode__Argument_GetIdentifier(self.Address, ref first, capacity));
@@ -33,6 +34,7 @@ public static class BSScript__ByteCode__ArgumentBindings
         public void SetLocalVarIdx(uint val) => NativeBindings.SF_BSScript__ByteCode__Argument_SetLocalVarIdx(self.Address, val);
         public void SetMemberVarIdx(uint val) => NativeBindings.SF_BSScript__ByteCode__Argument_SetMemberVarIdx(self.Address, val);
         public void SetString(string val) => NativeBindings.SF_BSScript__ByteCode__Argument_SetString(self.Address, val ?? throw new System.ArgumentNullException(nameof(val)));
+        public void WriteToBitStream(BSScript.BSBitWriter writer, uint localVarBitCount, uint memberVarBitCount) => NativeBindings.SF_BSScript__ByteCode__Argument_WriteToBitStream(self.Address, writer.Address, localVarBitCount, memberVarBitCount);
     }
 
     extension(BSScript.ByteCode.Argument)

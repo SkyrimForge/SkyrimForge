@@ -1,8 +1,8 @@
 diff --git a/src/RE/A/Actor.cpp b/src/RE/A/Actor.cpp
-index 05a0bd9..c49aba5 100644
+index a59d2f93..8cc5c34b 100644
 --- a/src/RE/A/Actor.cpp
 +++ b/src/RE/A/Actor.cpp
-@@ -1110,7 +1110,7 @@ namespace RE
+@@ -1104,7 +1104,7 @@ namespace RE
  	bool Actor::IsOnWaterTriangle() const
  	{
  		using func_t = decltype(&Actor::IsOnWaterTriangle);
@@ -12,7 +12,7 @@ index 05a0bd9..c49aba5 100644
  	}
  
 diff --git a/src/RE/B/BarterMenu.cpp b/src/RE/B/BarterMenu.cpp
-index fa0dcba..484db87 100644
+index fa0dcba0..484db87b 100644
 --- a/src/RE/B/BarterMenu.cpp
 +++ b/src/RE/B/BarterMenu.cpp
 @@ -11,7 +11,7 @@ namespace RE
@@ -25,7 +25,7 @@ index fa0dcba..484db87 100644
  	}
  
 diff --git a/src/RE/C/CombatBehaviorResource.cpp b/src/RE/C/CombatBehaviorResource.cpp
-index 6d7315e..d29477c 100644
+index 6d7315eb..d29477c2 100644
 --- a/src/RE/C/CombatBehaviorResource.cpp
 +++ b/src/RE/C/CombatBehaviorResource.cpp
 @@ -12,21 +12,21 @@ namespace RE
@@ -54,7 +54,7 @@ index 6d7315e..d29477c 100644
  	}
  
 diff --git a/src/RE/C/CombatInventory.cpp b/src/RE/C/CombatInventory.cpp
-index c7c163c..dc01b9d 100644
+index c7c163c9..dc01b9da 100644
 --- a/src/RE/C/CombatInventory.cpp
 +++ b/src/RE/C/CombatInventory.cpp
 @@ -5,7 +5,7 @@ namespace RE
@@ -67,7 +67,7 @@ index c7c163c..dc01b9d 100644
  	}
  }
 diff --git a/src/RE/C/CombatState.cpp b/src/RE/C/CombatState.cpp
-index 2a5f6f2..ec08dfe 100644
+index 2a5f6f21..ec08dfe2 100644
 --- a/src/RE/C/CombatState.cpp
 +++ b/src/RE/C/CombatState.cpp
 @@ -5,7 +5,7 @@ namespace RE
@@ -80,7 +80,7 @@ index 2a5f6f2..ec08dfe 100644
  	}
  
 diff --git a/src/RE/H/hkpCharacterRigidBody.cpp b/src/RE/H/hkpCharacterRigidBody.cpp
-index efbd321..3d3f642 100644
+index efbd321e..3d3f6422 100644
 --- a/src/RE/H/hkpCharacterRigidBody.cpp
 +++ b/src/RE/H/hkpCharacterRigidBody.cpp
 @@ -5,7 +5,7 @@ namespace RE
@@ -93,7 +93,7 @@ index efbd321..3d3f642 100644
  	}
  }
 diff --git a/src/RE/I/IMovementState.cpp b/src/RE/I/IMovementState.cpp
-index b012ad9..ca30aaf 100644
+index b012ad9c..ca30aaf4 100644
 --- a/src/RE/I/IMovementState.cpp
 +++ b/src/RE/I/IMovementState.cpp
 @@ -5,7 +5,7 @@ namespace RE

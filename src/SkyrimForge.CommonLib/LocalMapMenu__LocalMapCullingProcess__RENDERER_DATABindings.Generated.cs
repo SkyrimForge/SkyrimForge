@@ -15,19 +15,19 @@ public static class LocalMapMenu__LocalMapCullingProcess__RENDERER_DATABindings
         /// Returns a view of unused zero-initialized memory on Skyrim VR, where VR_RENDERER_DATA declares no imageSpaceShaderParam of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RENDERER_DATA_imageSpaceShaderParam, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_LocalMapMenu_LocalMapCullingProcess_VR_RENDERER_DATA_imageSpaceShaderParam, DiagnosticId = "SF0002")]
         public ImageSpaceShaderParam ImageSpaceShaderParam => ImageSpaceShaderParam.FromAddress(NativeBindings.SF_LocalMapMenu__LocalMapCullingProcess__RENDERER_DATA_ImageSpaceShaderParam_Get(self.Address));
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RENDERER_DATA declares no renderMode of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RENDERER_DATA_renderMode, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_LocalMapMenu_LocalMapCullingProcess_VR_RENDERER_DATA_renderMode, DiagnosticId = "SF0002")]
         public uint RenderMode { get => NativeBindings.SF_LocalMapMenu__LocalMapCullingProcess__RENDERER_DATA_RenderMode_Get(self.Address); set => NativeBindings.SF_LocalMapMenu__LocalMapCullingProcess__RENDERER_DATA_RenderMode_Set(self.Address, value); }
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RENDERER_DATA declares no renderTarget of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RENDERER_DATA_renderTarget, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_LocalMapMenu_LocalMapCullingProcess_VR_RENDERER_DATA_renderTarget, DiagnosticId = "SF0002")]
         public uint RenderTarget { get => NativeBindings.SF_LocalMapMenu__LocalMapCullingProcess__RENDERER_DATA_RenderTarget_Get(self.Address); set => NativeBindings.SF_LocalMapMenu__LocalMapCullingProcess__RENDERER_DATA_RenderTarget_Set(self.Address, value); }
     }
 }

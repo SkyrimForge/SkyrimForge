@@ -9,6 +9,9 @@ public static class TESValueFormBindings
 {
     extension(TESValueForm self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetFormValue(int value) => NativeBindings.SF_TESValueForm_SetFormValue(self.Address, value);
         public int Value { get => NativeBindings.SF_TESValueForm_Value_Get(self.Address); set => NativeBindings.SF_TESValueForm_Value_Set(self.Address, value); }
     }
 

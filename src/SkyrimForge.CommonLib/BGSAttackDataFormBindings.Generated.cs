@@ -9,6 +9,9 @@ public static class BGSAttackDataFormBindings
 {
     extension(BGSAttackDataForm self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AllocateData() => NativeBindings.SF_BGSAttackDataForm_AllocateData(self.Address);
         public BGSAttackDataMap? AttackDataMap => BGSAttackDataMap.OrNull(NativeBindings.SF_BGSAttackDataForm_AttackDataMap_Get(self.Address));
     }
 }

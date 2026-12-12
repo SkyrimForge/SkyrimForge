@@ -10,6 +10,7 @@ public static class HitDataBindings
     extension(HitData self)
     {
         public Actor? Aggressor { get => Actor.OrNull(NativeBindings.SF_HitData_Aggressor_Get(self.Address)); set => NativeBindings.SF_HitData_Aggressor_Set(self.Address, value?.Address ?? 0); }
+        public void ApplyDamageReduction(bool disableBlocking) => NativeBindings.SF_HitData_ApplyDamageReduction(self.Address, disableBlocking);
         public BGSAttackData? AttackData => BGSAttackData.OrNull(NativeBindings.SF_HitData_AttackData_Get(self.Address));
         public Spell? AttackDataSpell { get => Spell.OrNull(NativeBindings.SF_HitData_AttackDataSpell_Get(self.Address)); set => NativeBindings.SF_HitData_AttackDataSpell_Set(self.Address, value?.Address ?? 0); }
         public float BonusHealthDamageMult { get => NativeBindings.SF_HitData_BonusHealthDamageMult_Get(self.Address); set => NativeBindings.SF_HitData_BonusHealthDamageMult_Set(self.Address, value); }

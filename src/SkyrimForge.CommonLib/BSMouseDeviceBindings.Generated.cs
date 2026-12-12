@@ -9,6 +9,6 @@ public static class BSMouseDeviceBindings
 {
     extension<T>(T self) where T : IBSMouseDevice
     {
-        public void Reinitialize() => NativeBindings.SF_BSMouseDevice_Reinitialize(self.Address);
+        public void Reinitialize(bool backgroundMouse) => NativeBindings.SF_BSMouseDevice_Reinitialize(self.Address, backgroundMouse);
     }
 }

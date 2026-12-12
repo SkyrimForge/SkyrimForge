@@ -48,6 +48,8 @@ public static class FormBindings
         public string? GetTextForParsedSubTag(string tag) => Marshal.PtrToStringUTF8(NativeBindings.SF_TESForm_GetTextForParsedSubTag(self.Address, tag ?? throw new System.ArgumentNullException(nameof(tag))));
         public float GetWeight() => NativeBindings.SF_TESForm_GetWeight(self.Address);
         public bool HasKeywordByEditorID(string editorID) => NativeBindings.SF_TESForm_HasKeywordByEditorID(self.Address, editorID ?? throw new System.ArgumentNullException(nameof(editorID)));
+        public bool HasKeywordByID(uint formID) => NativeBindings.SF_TESForm_HasKeywordByID(self.Address, formID);
+        public bool HasKeywordContaining(string str) => NativeBindings.SF_TESForm_HasKeywordContaining(self.Address, str ?? throw new System.ArgumentNullException(nameof(str)));
         public bool HasKeywordInArray(IReadOnlyList<Keyword> keywords, bool matchAll) => NativeBindings.SF_TESForm_HasKeywordInArray(self.Address, keywords.Addresses, keywords.Count, matchAll);
         public bool HasKeywordInList(FormList keywordList, bool matchAll) => NativeBindings.SF_TESForm_HasKeywordInList(self.Address, keywordList.Address, matchAll);
         public bool HasVMAD() => NativeBindings.SF_TESForm_HasVMAD(self.Address);
@@ -92,6 +94,9 @@ public static class FormBindings
         public void LoadGame(BGSLoadFormBuffer buf) => NativeBindings.SF_TESForm_LoadGame(self.Address, buf.Address);
         public void LoadObjectBound(TESFile mod) => NativeBindings.SF_TESForm_LoadObjectBound(self.Address, mod.Address);
         public bool LoadPartial(TESFile mod) => NativeBindings.SF_TESForm_LoadPartial(self.Address, mod.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void LoadVMData(TESFile mod) => NativeBindings.SF_TESForm_LoadVMData(self.Address, mod.Address);
         public bool QAvailableInGame() => NativeBindings.SF_TESForm_QAvailableInGame(self.Address);
         public bool QHasCurrents() => NativeBindings.SF_TESForm_QHasCurrents(self.Address);
         public bool QIsLODLandObject() => NativeBindings.SF_TESForm_QIsLODLandObject(self.Address);
@@ -114,6 +119,9 @@ public static class FormBindings
         public static void AddCompileIndex(ref uint id, TESFile file) => NativeBindings.SF_TESForm_AddCompileIndex(ref id, file.Address);
         public static IReadOnlyList<KeyValuePair<uint, Form>> GetAllForms() => Sequences.Read((ref Entry_uint_Form first, int capacity) => NativeBindings.SF_TESForm_GetAllForms(ref first, capacity), entry => Form.OrNull(entry.Value) is { } v ? Sequences.Pair(entry.Key, v) : null);
         public static IReadOnlyList<KeyValuePair<string, Form>> GetAllFormsByEditorID() => Sequences.Read((ref Entry_string_Form first, int capacity) => NativeBindings.SF_TESForm_GetAllFormsByEditorID(ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && Form.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static uint GetFormTypeFromRecordType(uint recordType) => NativeBindings.SF_TESForm_GetFormTypeFromRecordType(recordType);
         public static Form? LookupByEditorID(string editorID) => Form.OrNull(NativeBindings.SF_TESForm_LookupByEditorID(editorID ?? throw new System.ArgumentNullException(nameof(editorID))));
         public static Form? LookupByID(uint formID) => Form.OrNull(NativeBindings.SF_TESForm_LookupByID(formID));
     }

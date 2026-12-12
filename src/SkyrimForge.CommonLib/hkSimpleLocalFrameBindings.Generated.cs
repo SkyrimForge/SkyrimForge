@@ -10,7 +10,7 @@ public static class hkSimpleLocalFrameBindings
     extension(hkSimpleLocalFrame self)
     {
         public ReadableGameList<hkLocalFrame> Children => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkSimpleLocalFrame_Children(address, ref first, capacity), hkLocalFrame.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkSimpleLocalFrame_Children)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkSimpleLocalFrame_Children(address, ref first, capacity), hkLocalFrame.OrNull) };
-        public hkLocalFrameGroup? Group { get => hkLocalFrameGroup.OrNull(NativeBindings.SF_hkSimpleLocalFrame_Group_Get(self.Address)); set => NativeBindings.SF_hkSimpleLocalFrame_Group_Set(self.Address, value?.Address ?? 0); }
+        public hkLocalFrameGroup? Group => hkLocalFrameGroup.OrNull(NativeBindings.SF_hkSimpleLocalFrame_Group_Get(self.Address));
         public hkStringPtr Name => hkStringPtr.FromAddress(NativeBindings.SF_hkSimpleLocalFrame_Name_Get(self.Address));
         public hkLocalFrame? ParentFrame => hkLocalFrame.OrNull(NativeBindings.SF_hkSimpleLocalFrame_ParentFrame_Get(self.Address));
         public hkTransform Transform => hkTransform.FromAddress(NativeBindings.SF_hkSimpleLocalFrame_Transform_Get(self.Address));

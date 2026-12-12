@@ -7,8 +7,9 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSMemStorageBindings
 {
-    extension<T>(T self) where T : IBSMemStorage
+    extension(BSMemStorage self)
     {
-        public Win32FileType? File { get => Win32FileType.OrNull(NativeBindings.SF_BSMemStorage_File_Get(self.Address)); set => NativeBindings.SF_BSMemStorage_File_Set(self.Address, value?.Address ?? 0); }
+        public uint Position { get => NativeBindings.SF_BSMemStorage_Position_Get(self.Address); set => NativeBindings.SF_BSMemStorage_Position_Set(self.Address, value); }
+        public uint Size { get => NativeBindings.SF_BSMemStorage_Size_Get(self.Address); set => NativeBindings.SF_BSMemStorage_Size_Set(self.Address, value); }
     }
 }

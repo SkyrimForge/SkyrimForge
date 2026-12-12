@@ -11,6 +11,9 @@ public static class BGSTerrainVisibilityDataBindings
     {
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSTerrainVisibilityData_Delete(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsNodeVisible(BGSTerrainNode node) => NativeBindings.SF_BGSTerrainVisibilityData_IsNodeVisible(self.Address, node.Address);
     }
 
     extension(BGSTerrainVisibilityData)

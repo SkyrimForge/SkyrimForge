@@ -10,6 +10,7 @@ public static class IProcedureTreeItemBindings
     extension<T>(T self) where T : IProcedureTreeItem_
     {
         public void Execute(IProcedureTreeItem.ExecStateContext execState) => NativeBindings.SF_IProcedureTreeItem_Execute(self.Address, execState.Address);
+        public bool GetSuccessCompletesPackage() => NativeBindings.SF_IProcedureTreeItem_GetSuccessCompletesPackage(self.Address);
         public void Load(TESFile mod) => NativeBindings.SF_IProcedureTreeItem_Load(self.Address, mod.Address);
     }
 }

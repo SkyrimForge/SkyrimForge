@@ -9,6 +9,7 @@ public static class CraftingMenuBindings
 {
     extension(CraftingMenu self)
     {
+        public MenuEventHandler AsMenuEventHandler() => MenuEventHandler.FromAddress(NativeBindings.SF_CraftingMenu_AsMenuEventHandler(self.Address));
         public CraftingSubMenus.CraftingSubMenu? GetCraftingSubMenu() => CraftingSubMenus.CraftingSubMenu.OrNull(NativeBindings.SF_CraftingMenu_GetCraftingSubMenu(self.Address));
         public void SetCraftingSubMenu<TCraftingSubMenu>(TCraftingSubMenu craftingSubMenu) where TCraftingSubMenu : CraftingSubMenus.ICraftingSubMenu => NativeBindings.SF_CraftingMenu_SetCraftingSubMenu(self.Address, craftingSubMenu.Address);
     }

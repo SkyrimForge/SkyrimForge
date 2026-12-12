@@ -9,6 +9,9 @@ public static class TESRaceFormBindings
 {
     extension(TESRaceForm self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitComponent<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_TESRaceForm_InitComponent(self.Address, owner.Address);
         public Race? Race { get => Race.OrNull(NativeBindings.SF_TESRaceForm_Race_Get(self.Address)); set => NativeBindings.SF_TESRaceForm_Race_Set(self.Address, value?.Address ?? 0); }
     }
 }

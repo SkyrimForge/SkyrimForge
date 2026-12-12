@@ -1,7 +1,8 @@
 diff --git a/include/RE/B/BGSSaveLoadManager.h b/include/RE/B/BGSSaveLoadManager.h
+index 743f1ee0..f973308a 100644
 --- a/include/RE/B/BGSSaveLoadManager.h
 +++ b/include/RE/B/BGSSaveLoadManager.h
-@@ -119,7 +119,7 @@ namespace RE
+@@ -133,7 +133,7 @@ namespace RE
  		static BGSSaveLoadManager* GetSingleton();
  
  		void GenerateCharacterID();
@@ -11,6 +12,7 @@ diff --git a/include/RE/B/BGSSaveLoadManager.h b/include/RE/B/BGSSaveLoadManager
  		void Load(const char* a_fileName, bool a_checkForMods);
  		bool LoadMostRecentSaveGame();
 diff --git a/src/RE/B/BGSSaveLoadManager.cpp b/src/RE/B/BGSSaveLoadManager.cpp
+index 17754d17..ef420778 100644
 --- a/src/RE/B/BGSSaveLoadManager.cpp
 +++ b/src/RE/B/BGSSaveLoadManager.cpp
 @@ -22,9 +22,9 @@ namespace RE

@@ -12,11 +12,15 @@ public static class BSGraphics__CameraStateDataBindings
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSGraphics__CameraStateData_Delete(self.Address);
         public BSGraphics.CAMERASTATE_RUNTIME_DATA? GetCameraStateRuntimeData() => BSGraphics.CAMERASTATE_RUNTIME_DATA.OrNull(NativeBindings.SF_BSGraphics__CameraStateData_GetCameraStateRuntimeData(self.Address));
+        public BSGraphics.CameraStateData.FLAT_RUNTIME_DATA? GetFlatRuntimeData() => BSGraphics.CameraStateData.FLAT_RUNTIME_DATA.OrNull(NativeBindings.SF_BSGraphics__CameraStateData_GetFlatRuntimeData(self.Address));
+        public BSGraphics.CameraStateData.VR_RUNTIME_DATA? GetVRRuntimeData() => BSGraphics.CameraStateData.VR_RUNTIME_DATA.OrNull(NativeBindings.SF_BSGraphics__CameraStateData_GetVRRuntimeData(self.Address));
+        public BSGraphics.ViewData? GetViewData(uint eye = 0) => BSGraphics.ViewData.OrNull(NativeBindings.SF_BSGraphics__CameraStateData_GetViewData(self.Address, eye));
         public NiCamera? ReferenceCamera { get => NiCamera.OrNull(NativeBindings.SF_BSGraphics__CameraStateData_ReferenceCamera_Get(self.Address)); set => NativeBindings.SF_BSGraphics__CameraStateData_ReferenceCamera_Set(self.Address, value?.Address ?? 0); }
     }
 
     extension(BSGraphics.CameraStateData)
     {
+        public static ulong GetRuntimeSize() => NativeBindings.SF_BSGraphics__CameraStateData_GetRuntimeSize();
         /// <summary>Allocates RE::BSGraphics::CameraStateData on the game's heap.</summary>
         /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BSGraphics.CameraStateData New() => BSGraphics.CameraStateData.FromAddress(NativeBindings.SF_BSGraphics__CameraStateData_New());

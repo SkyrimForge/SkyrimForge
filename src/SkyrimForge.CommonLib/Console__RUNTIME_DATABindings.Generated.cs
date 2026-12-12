@@ -9,6 +9,7 @@ public static class Console__RUNTIME_DATABindings
 {
     extension(Console.RUNTIME_DATA self)
     {
-        public nint Opcode => NativeBindings.SF_Console__RUNTIME_DATA_Opcode_Get(self.Address);
+        public int CurrentPickedRefIndex { get => NativeBindings.SF_Console__RUNTIME_DATA_CurrentPickedRefIndex_Get(self.Address); set => NativeBindings.SF_Console__RUNTIME_DATA_CurrentPickedRefIndex_Set(self.Address, value); }
+        public GameList<ObjectReference> PickedRefs => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_Console__RUNTIME_DATA_PickedRefs(address, ref first, capacity), ObjectReference.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_Console__RUNTIME_DATA_PickedRefs), static (address, value) => NativeBindings.SF_Console__RUNTIME_DATA_PickedRefs_PushBack(address, value.Address), static address => NativeBindings.SF_Console__RUNTIME_DATA_PickedRefs_Clear(address), static (address, index) => NativeBindings.SF_Console__RUNTIME_DATA_PickedRefs_RemoveAt(address, index));
     }
 }

@@ -13,7 +13,13 @@ public static class BGSWorldLocationBindings
         public void Delete() => NativeBindings.SF_BGSWorldLocation_Delete(self.Address);
         public float GetDistance(BGSWorldLocation rhs) => NativeBindings.SF_BGSWorldLocation_GetDistance(self.Address, rhs.Address);
         public float GetSquaredDistance(BGSWorldLocation rhs) => NativeBindings.SF_BGSWorldLocation_GetSquaredDistance(self.Address, rhs.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void LoadGame<TBGSLoadGameBuffer>(TBGSLoadGameBuffer buf) where TBGSLoadGameBuffer : IBGSLoadGameBuffer => NativeBindings.SF_BGSWorldLocation_LoadGame(self.Address, buf.Address);
         public NiPoint3 Pos { get => NativeBindings.SF_BGSWorldLocation_Pos_Get(self.Address); set => NativeBindings.SF_BGSWorldLocation_Pos_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SaveGame<TBGSSaveGameBuffer>(TBGSSaveGameBuffer buf) where TBGSSaveGameBuffer : IBGSSaveGameBuffer => NativeBindings.SF_BGSWorldLocation_SaveGame(self.Address, buf.Address);
         public Form? Space { get => Form.OrNull(NativeBindings.SF_BGSWorldLocation_Space_Get(self.Address)); set => NativeBindings.SF_BGSWorldLocation_Space_Set(self.Address, value?.Address ?? 0); }
     }
 

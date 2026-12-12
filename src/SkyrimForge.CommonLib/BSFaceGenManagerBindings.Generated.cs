@@ -10,9 +10,18 @@ public static class BSFaceGenManagerBindings
     extension(BSFaceGenManager self)
     {
         public bool Emotions { get => NativeBindings.SF_BSFaceGenManager_Emotions_Get(self.Address); set => NativeBindings.SF_BSFaceGenManager_Emotions_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void GetModel(string modelPath, string triPath, out BSFaceGenModel? @out, bool loadIfMissing, bool unk) { NativeBindings.SF_BSFaceGenManager_GetModel(self.Address, modelPath ?? throw new System.ArgumentNullException(nameof(modelPath)), triPath ?? throw new System.ArgumentNullException(nameof(triPath)), out nint @outAddress, loadIfMissing, unk); @out = BSFaceGenModel.OrNull(@outAddress); }
         public byte IsReset { get => NativeBindings.SF_BSFaceGenManager_IsReset_Get(self.Address); set => NativeBindings.SF_BSFaceGenManager_IsReset_Set(self.Address, value); }
         public BSFaceGenModelMap ModelMap => BSFaceGenModelMap.FromAddress(NativeBindings.SF_BSFaceGenManager_ModelMap_Get(self.Address));
         public uint NumActorsToMorph { get => NativeBindings.SF_BSFaceGenManager_NumActorsToMorph_Get(self.Address); set => NativeBindings.SF_BSFaceGenManager_NumActorsToMorph_Set(self.Address, value); }
         public void PrepareHeadPartForShaders(BSFaceGenNiNode node, HeadPart headPart, ActorBase npc) => NativeBindings.SF_BSFaceGenManager_PrepareHeadPartForShaders(self.Address, node.Address, headPart.Address, npc.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void PurgeUnusedModels() => NativeBindings.SF_BSFaceGenManager_PurgeUnusedModels(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ResetToBaseMorph<TNiAVObject>(TNiAVObject geometry) where TNiAVObject : INiAVObject => NativeBindings.SF_BSFaceGenManager_ResetToBaseMorph(self.Address, geometry.Address);
     }
 }

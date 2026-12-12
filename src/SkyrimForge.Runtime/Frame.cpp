@@ -19,7 +19,7 @@ namespace
 		{
 			return true;
 		}
-		const std::uint32_t uiRunTime = ui->uiTimer.runTimeMS;
+		const std::uint32_t uiRunTime = ui->GetRuntimeData().uiTimer.runTimeMS;
 		const std::uint32_t gameRunTime = RE::BSTimer::GetSingleton()->runTimeMS;
 		if (uiRunTime == g_lastUiRunTime && gameRunTime == g_lastGameRunTime)
 		{

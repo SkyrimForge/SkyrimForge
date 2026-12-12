@@ -10,6 +10,9 @@ public static class ShoutBindings
     extension(Shout self)
     {
         public EquipSlot? GetEquipSlot() => EquipSlot.OrNull(NativeBindings.SF_TESShout_GetEquipSlot(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int GetLastValidWordIndex() => NativeBindings.SF_TESShout_GetLastValidWordIndex(self.Address);
         public void SetEquipSlot(EquipSlot slot) => NativeBindings.SF_TESShout_SetEquipSlot(self.Address, slot.Address);
         public ReadableGameList<Shout.Variation> Variations => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESShout_Variations(address, ref first, capacity), Shout.Variation.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESShout_Variations));
     }

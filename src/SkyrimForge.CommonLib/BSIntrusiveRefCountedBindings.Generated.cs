@@ -10,6 +10,7 @@ public static class BSIntrusiveRefCountedBindings
     extension<T>(T self) where T : IBSIntrusiveRefCounted
     {
         public uint DecRef() => NativeBindings.SF_BSIntrusiveRefCounted_DecRef(self.Address);
+        public uint GetRefCount() => NativeBindings.SF_BSIntrusiveRefCounted_GetRefCount(self.Address);
         public uint IncRef() => NativeBindings.SF_BSIntrusiveRefCounted_IncRef(self.Address);
     }
 

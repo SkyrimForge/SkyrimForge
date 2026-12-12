@@ -9,7 +9,16 @@ public static class hkaBoneBindings
 {
     extension(hkaBone self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkaBone_Delete(self.Address);
         public bool LockTranslation { get => NativeBindings.SF_hkaBone_LockTranslation_Get(self.Address); set => NativeBindings.SF_hkaBone_LockTranslation_Set(self.Address, value); }
         public hkStringPtr Name => hkStringPtr.FromAddress(NativeBindings.SF_hkaBone_Name_Get(self.Address));
+    }
+
+    extension(hkaBone)
+    {
+        /// <summary>Allocates RE::hkaBone on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static hkaBone New() => hkaBone.FromAddress(NativeBindings.SF_hkaBone_New());
     }
 }

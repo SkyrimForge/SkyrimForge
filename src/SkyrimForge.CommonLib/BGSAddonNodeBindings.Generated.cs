@@ -10,6 +10,9 @@ public static class BGSAddonNodeBindings
     extension(BGSAddonNode self)
     {
         public ADDON_DATA Data => ADDON_DATA.FromAddress(NativeBindings.SF_BGSAddonNode_Data_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void EnsureMasterParticleSystem(BSValueNode node) => NativeBindings.SF_BGSAddonNode_EnsureMasterParticleSystem(self.Address, node.Address);
         public uint Index { get => NativeBindings.SF_BGSAddonNode_Index_Get(self.Address); set => NativeBindings.SF_BGSAddonNode_Index_Set(self.Address, value); }
         public SoundDescriptor? Sound { get => SoundDescriptor.OrNull(NativeBindings.SF_BGSAddonNode_Sound_Get(self.Address)); set => NativeBindings.SF_BGSAddonNode_Sound_Set(self.Address, value?.Address ?? 0); }
     }

@@ -9,7 +9,16 @@ public static class hkaAnnotationTrack__AnnotationBindings
 {
     extension(hkaAnnotationTrack.Annotation self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkaAnnotationTrack__Annotation_Delete(self.Address);
         public hkStringPtr Text => hkStringPtr.FromAddress(NativeBindings.SF_hkaAnnotationTrack__Annotation_Text_Get(self.Address));
         public float Time { get => NativeBindings.SF_hkaAnnotationTrack__Annotation_Time_Get(self.Address); set => NativeBindings.SF_hkaAnnotationTrack__Annotation_Time_Set(self.Address, value); }
+    }
+
+    extension(hkaAnnotationTrack.Annotation)
+    {
+        /// <summary>Allocates RE::hkaAnnotationTrack::Annotation on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static hkaAnnotationTrack.Annotation New() => hkaAnnotationTrack.Annotation.FromAddress(NativeBindings.SF_hkaAnnotationTrack__Annotation_New());
     }
 }

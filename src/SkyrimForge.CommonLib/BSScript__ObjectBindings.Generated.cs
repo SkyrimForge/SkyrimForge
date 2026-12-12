@@ -15,27 +15,26 @@ public static class BSScript__ObjectBindings
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BSScript__Object_Delete(self.Address);
         public ulong GetHandle() => NativeBindings.SF_BSScript__Object_GetHandle(self.Address);
+        public BSScript.Stack? GetOwningStack() => BSScript.Stack.OrNull(NativeBindings.SF_BSScript__Object_GetOwningStack(self.Address));
         public BSScript.Variable? GetProperty(string name) => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Object_GetProperty(self.Address, name ?? throw new System.ArgumentNullException(nameof(name))));
         public BSScript.ObjectTypeInfo? GetTypeInfo() => BSScript.ObjectTypeInfo.OrNull(NativeBindings.SF_BSScript__Object_GetTypeInfo(self.Address));
         public BSScript.Variable? GetVariable(string name) => BSScript.Variable.OrNull(NativeBindings.SF_BSScript__Object_GetVariable(self.Address, name ?? throw new System.ArgumentNullException(nameof(name))));
-        public ulong Handle { get => NativeBindings.SF_BSScript__Object_Handle_Get(self.Address); set => NativeBindings.SF_BSScript__Object_Handle_Set(self.Address, value); }
+        public BSScript.Object.ObjectHandleRef HandleRef => BSScript.Object.ObjectHandleRef.FromAddress(NativeBindings.SF_BSScript__Object_HandleRef_Get(self.Address));
         public void IncRef() => NativeBindings.SF_BSScript__Object_IncRef(self.Address);
+        public void Initialize() => NativeBindings.SF_BSScript__Object_Initialize(self.Address);
         public uint Initialized { get => NativeBindings.SF_BSScript__Object_Initialized_Get(self.Address); set => NativeBindings.SF_BSScript__Object_Initialized_Set(self.Address, value); }
         public bool IsConstructed() => NativeBindings.SF_BSScript__Object_IsConstructed(self.Address);
         public bool IsInitialized() => NativeBindings.SF_BSScript__Object_IsInitialized(self.Address);
+        public bool IsPendingReset() => NativeBindings.SF_BSScript__Object_IsPendingReset(self.Address);
         public bool IsValid() => NativeBindings.SF_BSScript__Object_IsValid(self.Address);
-        public nint LockStructure => NativeBindings.SF_BSScript__Object_LockStructure_Get(self.Address);
-        public int RefCountAndHandleLock { get => NativeBindings.SF_BSScript__Object_RefCountAndHandleLock_Get(self.Address); set => NativeBindings.SF_BSScript__Object_RefCountAndHandleLock_Set(self.Address, value); }
+        public ulong LockPendingReset() => NativeBindings.SF_BSScript__Object_LockPendingReset(self.Address);
+        public void ReleaseProperties() => NativeBindings.SF_BSScript__Object_ReleaseProperties(self.Address);
         public uint RemainingPropsToInit { get => NativeBindings.SF_BSScript__Object_RemainingPropsToInit_Get(self.Address); set => NativeBindings.SF_BSScript__Object_RemainingPropsToInit_Set(self.Address, value); }
         public nint Resolve(uint typeID) => NativeBindings.SF_BSScript__Object_Resolve(self.Address, typeID);
+        public bool TryLockToStack(BSScript.Stack stack) => NativeBindings.SF_BSScript__Object_TryLockToStack(self.Address, stack.Address);
         public BSScript.ObjectTypeInfo? Type => BSScript.ObjectTypeInfo.OrNull(NativeBindings.SF_BSScript__Object_Type_Get(self.Address));
+        public void UnlockFromStack(BSScript.Stack stack) => NativeBindings.SF_BSScript__Object_UnlockFromStack(self.Address, stack.Address);
+        public void UnlockPendingReset() => NativeBindings.SF_BSScript__Object_UnlockPendingReset(self.Address);
         public uint Valid { get => NativeBindings.SF_BSScript__Object_Valid_Get(self.Address); set => NativeBindings.SF_BSScript__Object_Valid_Set(self.Address, value); }
-    }
-
-    extension(BSScript.Object_)
-    {
-        /// <summary>Allocates RE::BSScript::Object on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
-        public static BSScript.Object_ New() => BSScript.Object_.FromAddress(NativeBindings.SF_BSScript__Object_New());
     }
 }

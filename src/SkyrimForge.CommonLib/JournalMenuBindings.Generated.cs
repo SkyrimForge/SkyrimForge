@@ -10,6 +10,7 @@ public static class JournalMenuBindings
     extension(JournalMenu self)
     {
         public MenuEventHandler AsMenuEventHandler() => MenuEventHandler.FromAddress(NativeBindings.SF_JournalMenu_AsMenuEventHandler(self.Address));
+        public JournalMenu.VR_TAIL_DATA? GetVRTailData() => JournalMenu.VR_TAIL_DATA.OrNull(NativeBindings.SF_JournalMenu_GetVRTailData(self.Address));
         public JournalMenu.RUNTIME_DATA RuntimeData => JournalMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_JournalMenu_GetRuntimeData(self.Address));
     }
 }

@@ -63,13 +63,13 @@ public static class PlayerCharacter__PLAYER_RUNTIME_DATABindings
         /// Returns a view of unused zero-initialized memory on Skyrim VR, where VR_PLAYER_RUNTIME_DATA declares no grabData of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_PLAYER_RUNTIME_DATA_grabData, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCharacter_VR_PLAYER_RUNTIME_DATA_grabData, DiagnosticId = "SF0002")]
         public PlayerCharacter.GrabData GrabData => PlayerCharacter.GrabData.FromAddress(NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_GrabData_Get(self.Address));
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_PLAYER_RUNTIME_DATA declares no grabType of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_PLAYER_RUNTIME_DATA_grabType, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCharacter_VR_PLAYER_RUNTIME_DATA_grabType, DiagnosticId = "SF0002")]
         public PlayerCharacter.GrabbingType GrabType { get => (PlayerCharacter.GrabbingType)NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_GrabType_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_GrabType_Set(self.Address, (uint)value); }
         public float GreetTimer { get => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_GreetTimer_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_GreetTimer_Set(self.Address, value); }
         public int HoursToSleep { get => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_HoursToSleep_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_HoursToSleep_Set(self.Address, value); }
@@ -93,7 +93,7 @@ public static class PlayerCharacter__PLAYER_RUNTIME_DATABindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_PLAYER_RUNTIME_DATA declares no numberofPickpocketWarnings of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_PLAYER_RUNTIME_DATA_numberofPickpocketWarnings, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCharacter_VR_PLAYER_RUNTIME_DATA_numberofPickpocketWarnings, DiagnosticId = "SF0002")]
         public int NumberofPickpocketWarnings { get => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_NumberofPickpocketWarnings_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_NumberofPickpocketWarnings_Set(self.Address, value); }
         public int NumberofStealWarnings { get => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_NumberofStealWarnings_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_NumberofStealWarnings_Set(self.Address, value); }
         public GameList<BGSInstancedQuestObjective> Objectives => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Objectives(address, ref first, capacity), BGSInstancedQuestObjective.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Objectives), static (address, value) => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Objectives_PushBack(address, value.Address), static address => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Objectives_Clear(address), static (address, index) => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Objectives_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Objectives(address, ref first, capacity), BGSInstancedQuestObjective.OrNull) };
@@ -115,7 +115,7 @@ public static class PlayerCharacter__PLAYER_RUNTIME_DATABindings
         /// Returns a view of unused zero-initialized memory on Skyrim VR, where VR_PLAYER_RUNTIME_DATA declares no queuedTargetLoc of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_PLAYER_RUNTIME_DATA_queuedTargetLoc, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCharacter_VR_PLAYER_RUNTIME_DATA_queuedTargetLoc, DiagnosticId = "SF0002")]
         public PLAYER_TARGET_LOC QueuedTargetLoc => PLAYER_TARGET_LOC.FromAddress(NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_QueuedTargetLoc_Get(self.Address));
         public ReadableGameList<PlayerCharacter.QueuedWeapon> QueuedWeaponAttachs => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_QueuedWeaponAttachs(address, ref first, capacity), PlayerCharacter.QueuedWeapon.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_QueuedWeaponAttachs));
         public Race? Race2 { get => Race.OrNull(NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Race2_Get(self.Address)); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Race2_Set(self.Address, value?.Address ?? 0); }
@@ -127,7 +127,7 @@ public static class PlayerCharacter__PLAYER_RUNTIME_DATABindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_PLAYER_RUNTIME_DATA declares no sitHeadingDelta of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_PLAYER_RUNTIME_DATA_sitHeadingDelta, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCharacter_VR_PLAYER_RUNTIME_DATA_sitHeadingDelta, DiagnosticId = "SF0002")]
         public float SitHeadingDelta { get => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_SitHeadingDelta_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_SitHeadingDelta_Set(self.Address, value); }
         public uint SkillTrainingsThisLevel { get => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_SkillTrainingsThisLevel_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_SkillTrainingsThisLevel_Set(self.Address, value); }
         public PlayerCharacter.PlayerSkills? Skills { get => PlayerCharacter.PlayerSkills.OrNull(NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Skills_Get(self.Address)); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_Skills_Set(self.Address, value?.Address ?? 0); }
@@ -152,7 +152,7 @@ public static class PlayerCharacter__PLAYER_RUNTIME_DATABindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_PLAYER_RUNTIME_DATA declares no vampireFeedDetection of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_PLAYER_RUNTIME_DATA_vampireFeedDetection, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCharacter_VR_PLAYER_RUNTIME_DATA_vampireFeedDetection, DiagnosticId = "SF0002")]
         public int VampireFeedDetection { get => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_VampireFeedDetection_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_VampireFeedDetection_Set(self.Address, value); }
         public ImageSpaceModifierInstanceDOF? VatsDOFInstance { get => ImageSpaceModifierInstanceDOF.OrNull(NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_VatsDOFInstance_Get(self.Address)); set => NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_VatsDOFInstance_Set(self.Address, value?.Address ?? 0); }
         public AITimeStamp WarnToLeaveTimeStamp => AITimeStamp.FromAddress(NativeBindings.SF_PlayerCharacter__PLAYER_RUNTIME_DATA_WarnToLeaveTimeStamp_Get(self.Address));

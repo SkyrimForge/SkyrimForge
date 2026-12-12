@@ -1,7 +1,8 @@
 diff --git a/include/RE/T/TES.h b/include/RE/T/TES.h
+index 29178ecf..745ede4c 100644
 --- a/include/RE/T/TES.h
 +++ b/include/RE/T/TES.h
-@@ -175,7 +175,7 @@ namespace RE
+@@ -183,7 +183,7 @@ namespace RE
  	std::uint64_t                                   unk210;                            /* 210 */                                                                              \
  	std::uint64_t                                   unk218;                            /* 218 */                                                                              \
  	std::uint64_t                                   unk220;                            /* 220 */                                                                              \

@@ -9,8 +9,8 @@ public static class PlacePlayerMarkerCallbackFunctorBindings
 {
     extension(PlacePlayerMarkerCallbackFunctor self)
     {
-        public int CursorPosX { get => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_CursorPosX_Get(self.Address); set => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_CursorPosX_Set(self.Address, value); }
-        public int CursorPosY { get => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_CursorPosY_Get(self.Address); set => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_CursorPosY_Set(self.Address, value); }
+        public float CursorPosX { get => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_CursorPosX_Get(self.Address); set => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_CursorPosX_Set(self.Address, value); }
+        public float CursorPosY { get => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_CursorPosY_Get(self.Address); set => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_CursorPosY_Set(self.Address, value); }
         public MapMenu? MapMenu { get => MapMenu.OrNull(NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_MapMenu_Get(self.Address)); set => NativeBindings.SF_PlacePlayerMarkerCallbackFunctor_MapMenu_Set(self.Address, value?.Address ?? 0); }
     }
 }

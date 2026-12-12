@@ -10,8 +10,8 @@ public static class ActionInputBindings
     extension<T>(T self) where T : IActionInput
     {
         public BGSAction? Action { get => BGSAction.OrNull(NativeBindings.SF_ActionInput_Action_Get(self.Address)); set => NativeBindings.SF_ActionInput_Action_Set(self.Address, value?.Address ?? 0); }
+        public BGSAnimationSequencer? GetAnimationSequencer() => BGSAnimationSequencer.OrNull(NativeBindings.SF_ActionInput_GetAnimationSequencer(self.Address));
         public ActorState? GetSourceActorState() => ActorState.OrNull(NativeBindings.SF_ActionInput_GetSourceActorState(self.Address));
-        public BGSAnimationSequencer? GetSourceSequencer() => BGSAnimationSequencer.OrNull(NativeBindings.SF_ActionInput_GetSourceSequencer(self.Address));
         public ActionInput.Priority GetPriority() => (ActionInput.Priority)NativeBindings.SF_ActionInput_Priority_Get(self.Address);
         public void SetPriority(ActionInput.Priority value) => NativeBindings.SF_ActionInput_Priority_Set(self.Address, (uint)value);
         public ObjectReference? Source => ObjectReference.OrNull(NativeBindings.SF_ActionInput_Source_Get(self.Address));

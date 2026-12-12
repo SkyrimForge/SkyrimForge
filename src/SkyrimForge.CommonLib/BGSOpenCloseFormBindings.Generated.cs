@@ -16,6 +16,9 @@ public static class BGSOpenCloseFormBindings
     extension(BGSOpenCloseForm)
     {
         public static BGSOpenCloseForm.OPEN_STATE GetOpenState<TObjectReference>(TObjectReference @ref) where TObjectReference : IObjectReference => NativeBindings.SF_BGSOpenCloseForm_GetOpenState(@ref.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void NotifyActorsOfOpenedDoor<TObjectReference>(ProcessLists processLists, TObjectReference door) where TObjectReference : IObjectReference => NativeBindings.SF_BGSOpenCloseForm_NotifyActorsOfOpenedDoor(processLists.Address, door.Address);
         public static void SetOpenState<TObjectReference>(TObjectReference @ref, bool open, bool snap) where TObjectReference : IObjectReference => NativeBindings.SF_BGSOpenCloseForm_SetOpenState(@ref.Address, open, snap);
     }
 }

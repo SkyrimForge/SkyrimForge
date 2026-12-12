@@ -10,5 +10,6 @@ public static class BSTreeNodeBindings
     extension(BSTreeNode self)
     {
         public void ComputeTreeLODBlend(ulong arg1, ulong arg2, ulong arg3) => NativeBindings.SF_BSTreeNode_ComputeTreeLODBlend(self.Address, arg1, arg2, arg3);
+        public BSTreeNode.TREE_RUNTIME_DATA TreeRuntimeData => BSTreeNode.TREE_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSTreeNode_GetTreeRuntimeData(self.Address));
     }
 }

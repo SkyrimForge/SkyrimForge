@@ -12,7 +12,7 @@ public static class BSXAudio2AudioBindings
         public IXAudio2MasteringVoice? MasteringVoice { get => IXAudio2MasteringVoice.OrNull(NativeBindings.SF_BSXAudio2Audio_MasteringVoice_Get(self.Address)); set => NativeBindings.SF_BSXAudio2Audio_MasteringVoice_Set(self.Address, value?.Address ?? 0); }
         public WAVEFORMATEXTENSIBLE OutputFormat => WAVEFORMATEXTENSIBLE.FromAddress(NativeBindings.SF_BSXAudio2Audio_OutputFormat_Get(self.Address));
         public uint SpeakerChannels { get => NativeBindings.SF_BSXAudio2Audio_SpeakerChannels_Get(self.Address); set => NativeBindings.SF_BSXAudio2Audio_SpeakerChannels_Set(self.Address, value); }
-        public IndexSettableGameList<byte> X3DAudioHandle => new(self.Address, static address => Sequences.Read((ref byte first, int capacity) => NativeBindings.SF_BSXAudio2Audio_X3DAudioHandle(address, ref first, capacity), entry => (byte?)entry), static address => GameListUtility.Count<byte>(address, NativeBindings.SF_BSXAudio2Audio_X3DAudioHandle), static (address, index, value) => NativeBindings.SF_BSXAudio2Audio_X3DAudioHandle_Set(address, index, value));
+        public ReadableGameList<byte> X3DAudioHandle => new(self.Address, static address => Sequences.Read((ref byte first, int capacity) => NativeBindings.SF_BSXAudio2Audio_X3DAudioHandle(address, ref first, capacity), entry => (byte?)entry), static address => GameListUtility.Count<byte>(address, NativeBindings.SF_BSXAudio2Audio_X3DAudioHandle));
         public IXAudio2? XAudio { get => IXAudio2.OrNull(NativeBindings.SF_BSXAudio2Audio_XAudio_Get(self.Address)); set => NativeBindings.SF_BSXAudio2Audio_XAudio_Set(self.Address, value?.Address ?? 0); }
     }
 }

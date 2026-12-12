@@ -10,7 +10,6 @@ public static class BGSWaterCollisionManager__BGSWaterUpdateIBindings
     extension(BGSWaterCollisionManager.BGSWaterUpdateI self)
     {
         public bool AddOverlappingCollidable<ThkpCollidable>(ThkpCollidable collidable) where ThkpCollidable : IhkpCollidable => NativeBindings.SF_BGSWaterCollisionManager__BGSWaterUpdateI_AddOverlappingCollidable(self.Address, collidable.Address);
-        public bhkRigidBody? Body { get => bhkRigidBody.OrNull(NativeBindings.SF_BGSWaterCollisionManager__BGSWaterUpdateI_Body_Get(self.Address)); set => NativeBindings.SF_BGSWaterCollisionManager__BGSWaterUpdateI_Body_Set(self.Address, value?.Address ?? 0); }
         public nint Context => NativeBindings.SF_BGSWaterCollisionManager__BGSWaterUpdateI_Context_Get(self.Address);
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSWaterCollisionManager__BGSWaterUpdateI_Delete(self.Address);

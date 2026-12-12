@@ -9,34 +9,61 @@ public static class BGSTerrainManagerBindings
 {
     extension(BGSTerrainManager self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ApplyCachedCullState() => NativeBindings.SF_BGSTerrainManager_ApplyCachedCullState(self.Address);
         public BGSTerrainManager.CullState CachedCullState => BGSTerrainManager.CullState.FromAddress(NativeBindings.SF_BGSTerrainManager_CachedCullState_Get(self.Address));
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_BGSTerrainManager_Delete(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public BGSTerrainChunk? GetTerrainChunkForPoint(NiPoint3 pos, bool mapTerrain) => BGSTerrainChunk.OrNull(NativeBindings.SF_BGSTerrainManager_GetTerrainChunkForPoint(self.Address, pos, mapTerrain));
         public bool HasLOD { get => NativeBindings.SF_BGSTerrainManager_HasLOD_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_HasLOD_Set(self.Address, value); }
         public BSSpinLock ImmediateUpdateLock => BSSpinLock.FromAddress(NativeBindings.SF_BGSTerrainManager_ImmediateUpdateLock_Get(self.Address));
         public GameList<BGSTerrainNode> ImmediateUpdates => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSTerrainManager_ImmediateUpdates(address, ref first, capacity), BGSTerrainNode.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSTerrainManager_ImmediateUpdates), static (address, value) => NativeBindings.SF_BGSTerrainManager_ImmediateUpdates_PushBack(address, value.Address), static address => NativeBindings.SF_BGSTerrainManager_ImmediateUpdates_Clear(address), static (address, index) => NativeBindings.SF_BGSTerrainManager_ImmediateUpdates_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSTerrainManager_ImmediateUpdates(address, ref first, capacity), BGSTerrainNode.OrNull) };
-        public bool MapMode { get => NativeBindings.SF_BGSTerrainManager_MapMode_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_MapMode_Set(self.Address, value); }
+        public bool MapMode => NativeBindings.SF_BGSTerrainManager_MapMode_Get(self.Address);
         public uint MaxLevel { get => NativeBindings.SF_BGSTerrainManager_MaxLevel_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_MaxLevel_Set(self.Address, value); }
         public short MinCellX { get => NativeBindings.SF_BGSTerrainManager_MinCellX_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_MinCellX_Set(self.Address, value); }
         public short MinCellY { get => NativeBindings.SF_BGSTerrainManager_MinCellY_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_MinCellY_Set(self.Address, value); }
         public uint MinLevel { get => NativeBindings.SF_BGSTerrainManager_MinLevel_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_MinLevel_Set(self.Address, value); }
         public bool NeedsImmediateUpdate { get => NativeBindings.SF_BGSTerrainManager_NeedsImmediateUpdate_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_NeedsImmediateUpdate_Set(self.Address, value); }
         public uint NextUpdateNode { get => NativeBindings.SF_BGSTerrainManager_NextUpdateNode_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_NextUpdateNode_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void QueueCellNodeUpdate(Cell cell) => NativeBindings.SF_BGSTerrainManager_QueueCellNodeUpdate(self.Address, cell.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void QueueReferenceCellNodeUpdate<TObjectReference>(TObjectReference @ref) where TObjectReference : IObjectReference => NativeBindings.SF_BGSTerrainManager_QueueReferenceCellNodeUpdate(self.Address, @ref.Address);
         public uint RootLevel { get => NativeBindings.SF_BGSTerrainManager_RootLevel_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_RootLevel_Set(self.Address, value); }
         public BGSTerrainNode? RootNode { get => BGSTerrainNode.OrNull(NativeBindings.SF_BGSTerrainManager_RootNode_Get(self.Address)); set => NativeBindings.SF_BGSTerrainManager_RootNode_Set(self.Address, value?.Address ?? 0); }
         public uint SegmentedBlockLevel { get => NativeBindings.SF_BGSTerrainManager_SegmentedBlockLevel_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_SegmentedBlockLevel_Set(self.Address, value); }
         public void SetCullState(BGSTerrainManager.CullState state) => NativeBindings.SF_BGSTerrainManager_SetCullState(self.Address, state.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetMapMode(bool mapMode, bool flushUpdates) => NativeBindings.SF_BGSTerrainManager_SetMapMode(self.Address, mapMode, flushUpdates);
         public bool StaticDataLoaded { get => NativeBindings.SF_BGSTerrainManager_StaticDataLoaded_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_StaticDataLoaded_Set(self.Address, value); }
         public uint TreeLevel { get => NativeBindings.SF_BGSTerrainManager_TreeLevel_Get(self.Address); set => NativeBindings.SF_BGSTerrainManager_TreeLevel_Set(self.Address, value); }
         public void UnloadAll(bool unloadStaticData, bool shutdown) => NativeBindings.SF_BGSTerrainManager_UnloadAll(self.Address, unloadStaticData, shutdown);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateMultiBoundVisibility<TNiCamera>(TNiCamera camera) where TNiCamera : INiCamera => NativeBindings.SF_BGSTerrainManager_UpdateMultiBoundVisibility(self.Address, camera.Address);
         public GameList<BGSTerrainNode> UpdateNodes => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSTerrainManager_UpdateNodes(address, ref first, capacity), BGSTerrainNode.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSTerrainManager_UpdateNodes), static (address, value) => NativeBindings.SF_BGSTerrainManager_UpdateNodes_PushBack(address, value.Address), static address => NativeBindings.SF_BGSTerrainManager_UpdateNodes_Clear(address), static (address, index) => NativeBindings.SF_BGSTerrainManager_UpdateNodes_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSTerrainManager_UpdateNodes(address, ref first, capacity), BGSTerrainNode.OrNull) };
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateRootNode(BGSTerrainNode node, NiPoint3 viewPos, Cell cell, bool arg4) => NativeBindings.SF_BGSTerrainManager_UpdateRootNode(self.Address, node.Address, viewPos, cell.Address, arg4);
         public WorldSpace? WorldSpace { get => WorldSpace.OrNull(NativeBindings.SF_BGSTerrainManager_WorldSpace_Get(self.Address)); set => NativeBindings.SF_BGSTerrainManager_WorldSpace_Set(self.Address, value?.Address ?? 0); }
     }
 
     extension(BGSTerrainManager)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void CacheSettings() => NativeBindings.SF_BGSTerrainManager_CacheSettings();
         public static bool CameraAboveMaxHeight() => NativeBindings.SF_BGSTerrainManager_CameraAboveMaxHeight();
         public static bool Enabled() => NativeBindings.SF_BGSTerrainManager_Enabled();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void FlushResourceDBs() => NativeBindings.SF_BGSTerrainManager_FlushResourceDBs();
         public static BGSTerrainManager? GetActiveManager() => BGSTerrainManager.OrNull(NativeBindings.SF_BGSTerrainManager_GetActiveManager());
         public static BSSpinLock? GetCameraTerrainLock() => BSSpinLock.OrNull(NativeBindings.SF_BGSTerrainManager_GetCameraTerrainLock());
         public static NiNode? GetLODLandRoot() => NiNode.OrNull(NativeBindings.SF_BGSTerrainManager_GetLODLandRoot());
@@ -45,9 +72,21 @@ public static class BGSTerrainManagerBindings
         public static NiNode? GetLODRoot() => NiNode.OrNull(NativeBindings.SF_BGSTerrainManager_GetLODRoot());
         public static NiNode? GetTreeNode() => NiNode.OrNull(NativeBindings.SF_BGSTerrainManager_GetTreeNode());
         public static NiNode? GetWaterNode() => NiNode.OrNull(NativeBindings.SF_BGSTerrainManager_GetWaterNode());
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void HideLODRoots() => NativeBindings.SF_BGSTerrainManager_HideLODRoots();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static bool IsLODEnabledForCurrentWorldSpace() => NativeBindings.SF_BGSTerrainManager_IsLODEnabledForCurrentWorldSpace();
         public static bool LoadScreenUp() => NativeBindings.SF_BGSTerrainManager_LoadScreenUp();
         /// <summary>Allocates RE::BGSTerrainManager on the game's heap.</summary>
         /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
         public static BGSTerrainManager New() => BGSTerrainManager.FromAddress(NativeBindings.SF_BGSTerrainManager_New());
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void ReleaseLODRoots() => NativeBindings.SF_BGSTerrainManager_ReleaseLODRoots();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void ShowLODRoots() => NativeBindings.SF_BGSTerrainManager_ShowLODRoots();
     }
 }

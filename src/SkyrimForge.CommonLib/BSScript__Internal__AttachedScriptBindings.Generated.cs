@@ -9,16 +9,8 @@ public static class BSScript__Internal__AttachedScriptBindings
 {
     extension(BSScript.Internal.AttachedScript self)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
-        public void Delete() => NativeBindings.SF_BSScript__Internal__AttachedScript_Delete(self.Address);
+        public bool DiskLoaded() => NativeBindings.SF_BSScript__Internal__AttachedScript_DiskLoaded(self.Address);
         public BSScript.Object_? Get() => BSScript.Object_.OrNull(NativeBindings.SF_BSScript__Internal__AttachedScript_get(self.Address));
         public void Reset() => NativeBindings.SF_BSScript__Internal__AttachedScript_reset(self.Address);
-    }
-
-    extension(BSScript.Internal.AttachedScript)
-    {
-        /// <summary>Allocates RE::BSScript::Internal::AttachedScript on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
-        public static BSScript.Internal.AttachedScript New() => BSScript.Internal.AttachedScript.FromAddress(NativeBindings.SF_BSScript__Internal__AttachedScript_New());
     }
 }

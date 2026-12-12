@@ -10,8 +10,9 @@ public static class MainBindings
     extension(Main self)
     {
         public bool IsRoomVisible<TNiNode>(TNiNode room) where TNiNode : INiNode => NativeBindings.SF_Main_IsRoomVisible(self.Address, room.Address);
+        public Main.MAIN_RUNTIME_DATA MainRuntimeData => Main.MAIN_RUNTIME_DATA.FromAddress(NativeBindings.SF_Main_GetMainRuntimeData(self.Address));
         public Main.RUNTIME_DATA RuntimeData => Main.RUNTIME_DATA.FromAddress(NativeBindings.SF_Main_GetRuntimeData(self.Address));
-        public Main.RUNTIME_DATA2 RuntimeData2 => Main.RUNTIME_DATA2.FromAddress(NativeBindings.SF_Main_GetRuntimeData2(self.Address));
+        public Main.SAVE_RUNTIME_DATA SaveRuntimeData => Main.SAVE_RUNTIME_DATA.FromAddress(NativeBindings.SF_Main_GetSaveRuntimeData(self.Address));
         public void SetActive(bool active) => NativeBindings.SF_Main_SetActive(self.Address, active);
     }
 

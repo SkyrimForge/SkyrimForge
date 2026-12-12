@@ -20,7 +20,8 @@ public static class hkpConstraintDataBindings
         public hkpSolverResults? GetSolverResults(nint runtime) => hkpSolverResults.OrNull(NativeBindings.SF_hkpConstraintData_GetSolverResults(self.Address, runtime));
         public int GethkpConstraintDataType() => NativeBindings.SF_hkpConstraintData_GetType(self.Address);
         public bool IsBuildJacobianCallbackRequired() => NativeBindings.SF_hkpConstraintData_IsBuildJacobianCallbackRequired(self.Address);
-        public bool IsValid() => NativeBindings.SF_hkpConstraintData_IsValid(self.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkBool IsValid() => hkBool.FromAddress(NativeBindings.SF_hkpConstraintData_IsValid(self.Address));
         public void SetBodyToNotify(int bodyIdx) => NativeBindings.SF_hkpConstraintData_SetBodyToNotify(self.Address, bodyIdx);
         public hkResult SetInertiaStabilizationFactor(float inertiaStabilizationFactorIn) => NativeBindings.SF_hkpConstraintData_SetInertiaStabilizationFactor(self.Address, inertiaStabilizationFactorIn);
         public void SetMaxLinearImpulse(float maxImpulse) => NativeBindings.SF_hkpConstraintData_SetMaxLinearImpulse(self.Address, maxImpulse);

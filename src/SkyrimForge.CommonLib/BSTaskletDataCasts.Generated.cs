@@ -11,6 +11,15 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSTaskletDataCast_BSWin32TaskletData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTaskletDataCast_CellMopp__HeightFieldWeldingTasklet(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTaskletDataCast_ObstacleTaskData(nint self);
+
+    [LibraryImport(library)]
+    internal static partial nint SF_BSTaskletDataCast_PathingTaskData(nint self);
 }
 
 /// <summary>
@@ -24,6 +33,9 @@ public static class BSTaskletDataCasts
     {
         public BSProceduralLightningTasklet? AsBSProceduralLightningTasklet() => BSProceduralLightningTasklet.OrNull(NativeBindings.SF_BSTaskletDataCast_BSProceduralLightningTasklet(self.Address));
         public BSWin32TaskletData? AsBSWin32TaskletData() => BSWin32TaskletData.OrNull(NativeBindings.SF_BSTaskletDataCast_BSWin32TaskletData(self.Address));
+        public CellMopp.HeightFieldWeldingTasklet? AsCellMoppHeightFieldWeldingTasklet() => CellMopp.HeightFieldWeldingTasklet.OrNull(NativeBindings.SF_BSTaskletDataCast_CellMopp__HeightFieldWeldingTasklet(self.Address));
+        public ObstacleTaskData? AsObstacleTaskData() => ObstacleTaskData.OrNull(NativeBindings.SF_BSTaskletDataCast_ObstacleTaskData(self.Address));
+        public PathingTaskData? AsPathingTaskData() => PathingTaskData.OrNull(NativeBindings.SF_BSTaskletDataCast_PathingTaskData(self.Address));
     }
 
     extension<T>(T self) where T : IBSTaskletData
@@ -34,6 +46,8 @@ public static class BSTaskletDataCasts
     extension(BSWin32TaskletData self)
     {
         public BSProceduralLightningTasklet? AsBSProceduralLightningTasklet() => BSProceduralLightningTasklet.OrNull(NativeBindings.SF_BSTaskletDataCast_BSProceduralLightningTasklet(self.Address));
+        public CellMopp.HeightFieldWeldingTasklet? AsCellMoppHeightFieldWeldingTasklet() => CellMopp.HeightFieldWeldingTasklet.OrNull(NativeBindings.SF_BSTaskletDataCast_CellMopp__HeightFieldWeldingTasklet(self.Address));
+        public ObstacleTaskData? AsObstacleTaskData() => ObstacleTaskData.OrNull(NativeBindings.SF_BSTaskletDataCast_ObstacleTaskData(self.Address));
     }
 }
 

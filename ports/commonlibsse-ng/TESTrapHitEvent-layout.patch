@@ -1,16 +1,18 @@
 diff --git a/include/RE/Skyrim.h b/include/RE/Skyrim.h
+index 518f6291..dd39fb8a 100644
 --- a/include/RE/Skyrim.h
 +++ b/include/RE/Skyrim.h
-@@ -1996,6 +1996,7 @@
+@@ -2314,6 +2314,7 @@
  #include "RE/T/TESTopicInfo.h"
  #include "RE/T/TESTopicInfoEvent.h"
  #include "RE/T/TESTrackedStatsEvent.h"
 +#include "RE/T/TESTrapHitEvent.h"
+ #include "RE/T/TESTrapListener.h"
  #include "RE/T/TESTriggerEnterEvent.h"
  #include "RE/T/TESTriggerEvent.h"
- #include "RE/T/TESTriggerLeaveEvent.h"
 diff --git a/include/RE/T/TESTrapHitEvent.h b/include/RE/T/TESTrapHitEvent.h
 new file mode 100644
+index 00000000..ae2344ee
 --- /dev/null
 +++ b/include/RE/T/TESTrapHitEvent.h
 @@ -0,0 +1,38 @@
@@ -36,19 +38,19 @@ new file mode 100644
 +		};
 +
 +		// members
-+		NiPointer<TESObjectREFR>                           trap;        // 00
-+		NiPointer<TESObjectREFR>                           target;      // 08
-+		REX::EnumSet<TrapHitEventType, std::uint32_t>      type;        // 10
-+		std::uint32_t                                      pad14;       // 14
-+		std::uint64_t                                      pad18;       // 18
++		NiPointer<TESObjectREFR>                            trap;        // 00
++		NiPointer<TESObjectREFR>                            target;      // 08
++		REX::TEnumSet<TrapHitEventType, std::uint32_t>      type;        // 10
++		std::uint32_t                                       pad14;       // 14
++		std::uint64_t                                       pad18;       // 18
 +		// The velocity and position are in Havok units. Multiplying them by bhkWorld::GetWorldScaleInverse() gives game units.
-+		NiPoint3                                           velocity;    // 20
-+		std::uint32_t                                      pad2C;       // 2C
-+		NiPoint3                                           position;    // 30
-+		std::uint32_t                                      pad3C;       // 3C
-+		REX::EnumSet<MATERIAL_ID, std::uint32_t>           material;    // 40
++		NiPoint3                                            velocity;    // 20
++		std::uint32_t                                       pad2C;       // 2C
++		NiPoint3                                            position;    // 30
++		std::uint32_t                                       pad3C;       // 3C
++		REX::TEnumSet<MATERIAL_ID, std::uint32_t>           material;    // 40
 +		// The motion type of the trap's rigid body.
-+		REX::EnumSet<hkpMotion::MotionType, std::uint32_t> motionType;  // 44
-+		bool                                               initialHit;  // 48
++		REX::TEnumSet<hkpMotion::MotionType, std::uint32_t> motionType;  // 44
++		bool                                                initialHit;  // 48
 +	};
 +}

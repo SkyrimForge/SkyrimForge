@@ -1,7 +1,8 @@
 diff --git a/include/RE/T/TESQuest.h b/include/RE/T/TESQuest.h
+index 74c3be7d..722f3d9f 100644
 --- a/include/RE/T/TESQuest.h
 +++ b/include/RE/T/TESQuest.h
-@@ -116,6 +116,7 @@ namespace RE
+@@ -117,6 +117,7 @@ namespace RE
  		enum class Flag
  		{
  			kNone = 0,

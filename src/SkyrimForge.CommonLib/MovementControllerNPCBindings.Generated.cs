@@ -10,11 +10,47 @@ public static class MovementControllerNPCBindings
     extension(MovementControllerNPC self)
     {
         public Actor? Actor { get => Actor.OrNull(NativeBindings.SF_MovementControllerNPC_Actor_Get(self.Address)); set => NativeBindings.SF_MovementControllerNPC_Actor_Set(self.Address, value?.Address ?? 0); }
+        public bool AgentsPrepared { get => NativeBindings.SF_MovementControllerNPC_AgentsPrepared_Get(self.Address); set => NativeBindings.SF_MovementControllerNPC_AgentsPrepared_Set(self.Address, value); }
+        public bool AnimationDrivenPrepared { get => NativeBindings.SF_MovementControllerNPC_AnimationDrivenPrepared_Get(self.Address); set => NativeBindings.SF_MovementControllerNPC_AnimationDrivenPrepared_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ApplyAgentConfig(MovementAgentConfig config) => NativeBindings.SF_MovementControllerNPC_ApplyAgentConfig(self.Address, config.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ApplyMovementMode(int mode) => NativeBindings.SF_MovementControllerNPC_ApplyMovementMode(self.Address, mode);
         public bool ControlsDriven => NativeBindings.SF_MovementControllerNPC_ControlsDriven_Get(self.Address);
+        public bool DirectControlEnabled { get => NativeBindings.SF_MovementControllerNPC_DirectControlEnabled_Get(self.Address); set => NativeBindings.SF_MovementControllerNPC_DirectControlEnabled_Set(self.Address, value); }
+        public bool FlightPathing => NativeBindings.SF_MovementControllerNPC_FlightPathing_Get(self.Address);
+        public bool FollowerHandlers { get => NativeBindings.SF_MovementControllerNPC_FollowerHandlers_Get(self.Address); set => NativeBindings.SF_MovementControllerNPC_FollowerHandlers_Set(self.Address, value); }
         public bool GetAIDriven() => NativeBindings.SF_MovementControllerNPC_GetAIDriven(self.Address);
         public bool GetControlsDriven() => NativeBindings.SF_MovementControllerNPC_GetControlsDriven(self.Address);
+        public bool GetSprinting() => NativeBindings.SF_MovementControllerNPC_GetSprinting(self.Address);
+        public GameList<nint> IdleAnimations => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_MovementControllerNPC_IdleAnimations(address, ref first, capacity), entry => (nint?)entry), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_MovementControllerNPC_IdleAnimations), static (address, value) => NativeBindings.SF_MovementControllerNPC_IdleAnimations_PushBack(address, value), static address => NativeBindings.SF_MovementControllerNPC_IdleAnimations_Clear(address), static (address, index) => NativeBindings.SF_MovementControllerNPC_IdleAnimations_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_MovementControllerNPC_IdleAnimations(address, ref first, capacity), entry => (nint?)entry) };
+        public ulong IdleLoadRequest { get => NativeBindings.SF_MovementControllerNPC_IdleLoadRequest_Get(self.Address); set => NativeBindings.SF_MovementControllerNPC_IdleLoadRequest_Set(self.Address, value); }
+        public bool KeepingOffset => NativeBindings.SF_MovementControllerNPC_KeepingOffset_Get(self.Address);
+        public void LoadGame(nint buffer) => NativeBindings.SF_MovementControllerNPC_LoadGame(self.Address, buffer);
+        public GameList<MovementLocationEvent> LocationEvents => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_MovementControllerNPC_LocationEvents(address, ref first, capacity), MovementLocationEvent.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_MovementControllerNPC_LocationEvents), static (address, value) => NativeBindings.SF_MovementControllerNPC_LocationEvents_PushBack(address, value.Address), static address => NativeBindings.SF_MovementControllerNPC_LocationEvents_Clear(address), static (address, index) => NativeBindings.SF_MovementControllerNPC_LocationEvents_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_MovementControllerNPC_LocationEvents(address, ref first, capacity), MovementLocationEvent.OrNull) };
+        public BSSpinLock MessageLock => BSSpinLock.FromAddress(NativeBindings.SF_MovementControllerNPC_MessageLock_Get(self.Address));
         public GameList<MovementMessage> MovementMessages => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_MovementControllerNPC_MovementMessages(address, ref first, capacity), MovementMessage.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_MovementControllerNPC_MovementMessages), static (address, value) => NativeBindings.SF_MovementControllerNPC_MovementMessages_PushBack(address, value.Address), static address => NativeBindings.SF_MovementControllerNPC_MovementMessages_Clear(address), static (address, index) => NativeBindings.SF_MovementControllerNPC_MovementMessages_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_MovementControllerNPC_MovementMessages(address, ref first, capacity), MovementMessage.OrNull) };
+        public uint MovementMode { get => NativeBindings.SF_MovementControllerNPC_MovementMode_Get(self.Address); set => NativeBindings.SF_MovementControllerNPC_MovementMode_Set(self.Address, value); }
+        public void OnMessageDispatched<TMovementMessage>(TMovementMessage message) where TMovementMessage : IMovementMessage => NativeBindings.SF_MovementControllerNPC_OnMessageDispatched(self.Address, message.Address);
+        public BSSpinLock PendingIdleLock => BSSpinLock.FromAddress(NativeBindings.SF_MovementControllerNPC_PendingIdleLock_Get(self.Address));
+        public MovementMessagePlayIdle? PendingPlayIdle { get => MovementMessagePlayIdle.OrNull(NativeBindings.SF_MovementControllerNPC_PendingPlayIdle_Get(self.Address)); set => NativeBindings.SF_MovementControllerNPC_PendingPlayIdle_Set(self.Address, value?.Address ?? 0); }
+        public bool PlannerDirectControlEnabled { get => NativeBindings.SF_MovementControllerNPC_PlannerDirectControlEnabled_Get(self.Address); set => NativeBindings.SF_MovementControllerNPC_PlannerDirectControlEnabled_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void PostPendingPlayIdle() => NativeBindings.SF_MovementControllerNPC_PostPendingPlayIdle(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool RemoveMessagesByType(int messageType) => NativeBindings.SF_MovementControllerNPC_RemoveMessagesByType(self.Address, messageType);
+        public void SaveGame(nint buffer) => NativeBindings.SF_MovementControllerNPC_SaveGame(self.Address, buffer);
         public void SetAIDriven() => NativeBindings.SF_MovementControllerNPC_SetAIDriven(self.Address);
         public void SetControlsDriven() => NativeBindings.SF_MovementControllerNPC_SetControlsDriven(self.Address);
+        public void SetFlightPathing(bool value) => NativeBindings.SF_MovementControllerNPC_SetFlightPathing(self.Address, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetKeepingOffset(bool keeping) => NativeBindings.SF_MovementControllerNPC_SetKeepingOffset(self.Address, keeping);
+        public void SetMovementMode6Virtual() => NativeBindings.SF_MovementControllerNPC_SetMovementMode6Virtual(self.Address);
+        public void SetSprinting(bool sprinting) => NativeBindings.SF_MovementControllerNPC_SetSprinting(self.Address, sprinting);
     }
 }

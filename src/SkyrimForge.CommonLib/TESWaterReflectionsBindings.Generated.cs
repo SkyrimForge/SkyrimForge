@@ -22,4 +22,9 @@ public static class TESWaterReflectionsBindings
         public bool UpdateActor() => NativeBindings.SF_TESWaterReflections_UpdateActor(self.Address);
         public BSWaterShaderMaterial? WaterMaterial { get => BSWaterShaderMaterial.OrNull(NativeBindings.SF_TESWaterReflections_WaterMaterial_Get(self.Address)); set => NativeBindings.SF_TESWaterReflections_WaterMaterial_Set(self.Address, value?.Address ?? 0); }
     }
+
+    extension(TESWaterReflections)
+    {
+        public static TESWaterReflections? Create(NiPlane plane, BSWaterShaderMaterial mat, ushort flags, string texture) => TESWaterReflections.OrNull(NativeBindings.SF_TESWaterReflections_Create(plane.Address, mat.Address, flags, texture ?? throw new System.ArgumentNullException(nameof(texture))));
+    }
 }

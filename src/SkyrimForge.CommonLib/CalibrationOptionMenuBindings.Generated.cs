@@ -9,6 +9,7 @@ public static class CalibrationOptionMenuBindings
 {
     extension(CalibrationOptionMenu self)
     {
-        public bool CanProcess<TInputEvent>(TInputEvent @event) where TInputEvent : IInputEvent => NativeBindings.SF_CalibrationOptionMenu_CanProcess(self.Address, @event.Address);
+        public MenuEventHandler AsMenuEventHandler() => MenuEventHandler.FromAddress(NativeBindings.SF_CalibrationOptionMenu_AsMenuEventHandler(self.Address));
+        public CalibrationOptionMenu.RUNTIME_DATA? GetRuntimeData() => CalibrationOptionMenu.RUNTIME_DATA.OrNull(NativeBindings.SF_CalibrationOptionMenu_GetRuntimeData(self.Address));
     }
 }

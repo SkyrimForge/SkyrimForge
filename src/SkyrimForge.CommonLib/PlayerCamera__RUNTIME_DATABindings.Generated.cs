@@ -12,7 +12,7 @@ public static class PlayerCamera__RUNTIME_DATABindings
         /// <summary>
         /// Reads zero on Skyrim VR, where VR_RUNTIME_DATA declares no cameraStates of the same type. Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA_cameraStates, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCamera_VR_RUNTIME_DATA_cameraStates, DiagnosticId = "SF0002")]
         public ReadableGameList<TESCameraState?> CameraStates => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_PlayerCamera__RUNTIME_DATA_CameraStates(address, ref first, capacity), TESCameraState.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_PlayerCamera__RUNTIME_DATA_CameraStates));
         public BSSpinLock Lock => BSSpinLock.FromAddress(NativeBindings.SF_PlayerCamera__RUNTIME_DATA_Lock_Get(self.Address));
         public uint ObjectFadeHandle { get => NativeBindings.SF_PlayerCamera__RUNTIME_DATA_ObjectFadeHandle_Get(self.Address); set => NativeBindings.SF_PlayerCamera__RUNTIME_DATA_ObjectFadeHandle_Set(self.Address, value); }
@@ -21,7 +21,7 @@ public static class PlayerCamera__RUNTIME_DATABindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no tempReturnStates of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA_tempReturnStates, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCamera_VR_RUNTIME_DATA_tempReturnStates, DiagnosticId = "SF0002")]
         public GameList<TESCameraState> TempReturnStates => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_PlayerCamera__RUNTIME_DATA_TempReturnStates(address, ref first, capacity), TESCameraState.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_PlayerCamera__RUNTIME_DATA_TempReturnStates), static (address, value) => NativeBindings.SF_PlayerCamera__RUNTIME_DATA_TempReturnStates_PushBack(address, value.Address), static address => NativeBindings.SF_PlayerCamera__RUNTIME_DATA_TempReturnStates_Clear(address), static (address, index) => NativeBindings.SF_PlayerCamera__RUNTIME_DATA_TempReturnStates_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_PlayerCamera__RUNTIME_DATA_TempReturnStates(address, ref first, capacity), TESCameraState.OrNull) };
     }
 }

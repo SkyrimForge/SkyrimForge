@@ -7,16 +7,10 @@ namespace SkyrimForge.Game;
 internal static partial class NativeBindings
 {
     [LibraryImport(library)]
-    internal static partial nint SF_MenuEventHandlerCast_CalibrationOptionMenu(nint self);
-
-    [LibraryImport(library)]
     internal static partial nint SF_MenuEventHandlerCast_ClickHandler(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuEventHandlerCast_ConsoleOpenHandler(nint self);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_MenuEventHandlerCast_CraftingMenu(nint self);
 
     [LibraryImport(library)]
     internal static partial nint SF_MenuEventHandlerCast_DirectionHandler(nint self);
@@ -49,6 +43,9 @@ internal static partial class NativeBindings
     internal static partial nint SF_MenuEventHandlerCast_MapZoomHandler(nint self);
 
     [LibraryImport(library)]
+    internal static partial nint SF_MenuEventHandlerCast_MarketplaceMenu__InputHandler(nint self);
+
+    [LibraryImport(library)]
     internal static partial nint SF_MenuEventHandlerCast_MenuOpenHandler(nint self);
 
     [LibraryImport(library)]
@@ -74,10 +71,8 @@ public static class MenuEventHandlerCasts
 
     extension(MenuEventHandler self)
     {
-        public CalibrationOptionMenu? AsCalibrationOptionMenu() => CalibrationOptionMenu.OrNull(NativeBindings.SF_MenuEventHandlerCast_CalibrationOptionMenu(self.Address));
         public ClickHandler? AsClickHandler() => ClickHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_ClickHandler(self.Address));
         public ConsoleOpenHandler? AsConsoleOpenHandler() => ConsoleOpenHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_ConsoleOpenHandler(self.Address));
-        public CraftingMenu? AsCraftingMenu() => CraftingMenu.OrNull(NativeBindings.SF_MenuEventHandlerCast_CraftingMenu(self.Address));
         public DirectionHandler? AsDirectionHandler() => DirectionHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_DirectionHandler(self.Address));
         public FavoritesHandler? AsFavoritesHandler() => FavoritesHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_FavoritesHandler(self.Address));
         public Inventory3DManager? AsInventory3DManager() => Inventory3DManager.OrNull(NativeBindings.SF_MenuEventHandlerCast_Inventory3DManager(self.Address));
@@ -88,6 +83,7 @@ public static class MenuEventHandlerCasts
         public MapLookHandler? AsMapLookHandler() => MapLookHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapLookHandler(self.Address));
         public MapMoveHandler? AsMapMoveHandler() => MapMoveHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapMoveHandler(self.Address));
         public MapZoomHandler? AsMapZoomHandler() => MapZoomHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MapZoomHandler(self.Address));
+        public MarketplaceMenu.InputHandler? AsMarketplaceMenuInputHandler() => MarketplaceMenu.InputHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MarketplaceMenu__InputHandler(self.Address));
         public MenuOpenHandler? AsMenuOpenHandler() => MenuOpenHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_MenuOpenHandler(self.Address));
         public QuickSaveLoadHandler? AsQuickSaveLoadHandler() => QuickSaveLoadHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_QuickSaveLoadHandler(self.Address));
         public ScreenshotHandler? AsScreenshotHandler() => ScreenshotHandler.OrNull(NativeBindings.SF_MenuEventHandlerCast_ScreenshotHandler(self.Address));

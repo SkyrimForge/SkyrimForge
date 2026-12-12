@@ -12,6 +12,7 @@ public static class LockpickingMenuBindings
         public MenuEventHandler AsMenuEventHandler() => MenuEventHandler.FromAddress(NativeBindings.SF_LockpickingMenu_AsMenuEventHandler(self.Address));
         public LockpickingMenu.AE1799_RUNTIME_DATA? GetAe1799RuntimeData() => LockpickingMenu.AE1799_RUNTIME_DATA.OrNull(NativeBindings.SF_LockpickingMenu_GetAe1799RuntimeData(self.Address));
         public LockpickingMenu.RUNTIME_DATA RuntimeData => LockpickingMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_LockpickingMenu_GetRuntimeData(self.Address));
+        public LockpickingMenu.RUNTIME_DATA2 RuntimeData2 => LockpickingMenu.RUNTIME_DATA2.FromAddress(NativeBindings.SF_LockpickingMenu_GetRuntimeData2(self.Address));
     }
 
     extension(LockpickingMenu)

@@ -13,6 +13,10 @@ public static class ShaderReferenceEffectBindings
         public RemoveOnlyGameList<NiAVObject> AddonObjects => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ShaderReferenceEffect_AddonObjects(address, ref first, capacity), NiAVObject.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ShaderReferenceEffect_AddonObjects), static address => NativeBindings.SF_ShaderReferenceEffect_AddonObjects_Clear(address), static (address, index) => NativeBindings.SF_ShaderReferenceEffect_AddonObjects_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ShaderReferenceEffect_AddonObjects(address, ref first, capacity), NiAVObject.OrNull) };
         public float AddonScale { get => NativeBindings.SF_ShaderReferenceEffect_AddonScale_Get(self.Address); set => NativeBindings.SF_ShaderReferenceEffect_AddonScale_Set(self.Address, value); }
         public float AlphaTimer { get => NativeBindings.SF_ShaderReferenceEffect_AlphaTimer_Get(self.Address); set => NativeBindings.SF_ShaderReferenceEffect_AlphaTimer_Set(self.Address, value); }
+        public void AttachShaderEffect() => NativeBindings.SF_ShaderReferenceEffect_AttachShaderEffect(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public BSParticleShaderObjectEmitter? CreateParticleEmitter(BSParticleShaderProperty property) => BSParticleShaderObjectEmitter.OrNull(NativeBindings.SF_ShaderReferenceEffect_CreateParticleEmitter(self.Address, property.Address));
         public EffectShader? EffectData { get => EffectShader.OrNull(NativeBindings.SF_ShaderReferenceEffect_EffectData_Get(self.Address)); set => NativeBindings.SF_ShaderReferenceEffect_EffectData_Set(self.Address, value?.Address ?? 0); }
         public float EffectShaderAge { get => NativeBindings.SF_ShaderReferenceEffect_EffectShaderAge_Get(self.Address); set => NativeBindings.SF_ShaderReferenceEffect_EffectShaderAge_Set(self.Address, value); }
         public BSEffectShaderData? EffectShaderData { get => BSEffectShaderData.OrNull(NativeBindings.SF_ShaderReferenceEffect_EffectShaderData_Get(self.Address)); set => NativeBindings.SF_ShaderReferenceEffect_EffectShaderData_Set(self.Address, value?.Address ?? 0); }
@@ -25,9 +29,22 @@ public static class ShaderReferenceEffectBindings
         public NiSourceTexture? ParticleShaderTexture => NiSourceTexture.OrNull(NativeBindings.SF_ShaderReferenceEffect_ParticleShaderTexture_Get(self.Address));
         public GameList<ShaderReferenceEffect.ParticleShader> ParticleShaders => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ShaderReferenceEffect_ParticleShaders(address, ref first, capacity), ShaderReferenceEffect.ParticleShader.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ShaderReferenceEffect_ParticleShaders), static (address, value) => NativeBindings.SF_ShaderReferenceEffect_ParticleShaders_PushBack(address, value.Address), static address => NativeBindings.SF_ShaderReferenceEffect_ParticleShaders_Clear(address), static (address, index) => NativeBindings.SF_ShaderReferenceEffect_ParticleShaders_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ShaderReferenceEffect_ParticleShaders(address, ref first, capacity), ShaderReferenceEffect.ParticleShader.OrNull) };
         public uint PushCount { get => NativeBindings.SF_ShaderReferenceEffect_PushCount_Get(self.Address); set => NativeBindings.SF_ShaderReferenceEffect_PushCount_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ReleaseTextureRequests() => NativeBindings.SF_ShaderReferenceEffect_ReleaseTextureRequests(self.Address);
         public BSSoundHandle SoundHandle => BSSoundHandle.FromAddress(NativeBindings.SF_ShaderReferenceEffect_SoundHandle_Get(self.Address));
         public NiAVObject? TargetRoot => NiAVObject.OrNull(NativeBindings.SF_ShaderReferenceEffect_TargetRoot_Get(self.Address));
         public GameList<ShaderReferenceEffect.TextureRequest> TextureRequests => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ShaderReferenceEffect_TextureRequests(address, ref first, capacity), ShaderReferenceEffect.TextureRequest.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ShaderReferenceEffect_TextureRequests), static (address, value) => NativeBindings.SF_ShaderReferenceEffect_TextureRequests_PushBack(address, value.Address), static address => NativeBindings.SF_ShaderReferenceEffect_TextureRequests_Clear(address), static (address, index) => NativeBindings.SF_ShaderReferenceEffect_TextureRequests_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ShaderReferenceEffect_TextureRequests(address, ref first, capacity), ShaderReferenceEffect.TextureRequest.OrNull) };
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateAttachState() => NativeBindings.SF_ShaderReferenceEffect_UpdateAttachState(self.Address);
         public TESBoundObject? WornObject { get => TESBoundObject.OrNull(NativeBindings.SF_ShaderReferenceEffect_WornObject_Get(self.Address)); set => NativeBindings.SF_ShaderReferenceEffect_WornObject_Set(self.Address, value?.Address ?? 0); }
+    }
+
+    extension(ShaderReferenceEffect)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static bool IsEquipmentOrMagicNode(string name) => NativeBindings.SF_ShaderReferenceEffect_IsEquipmentOrMagicNode(name ?? throw new System.ArgumentNullException(nameof(name)));
     }
 }

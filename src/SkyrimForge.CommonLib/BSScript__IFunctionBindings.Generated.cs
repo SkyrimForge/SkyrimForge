@@ -29,6 +29,7 @@ public static class BSScript__IFunctionBindings
         public string? GetVarNameForStackIndex(uint idx) => Sequences.ReadString((ref byte first, int capacity) => NativeBindings.SF_BSScript__IFunction_GetVarNameForStackIndex(self.Address, idx, ref first, capacity));
         public void InsertLocals(BSScript.StackFrame frame) => NativeBindings.SF_BSScript__IFunction_InsertLocals(self.Address, frame.Address);
         public void SetCallableFromTasklets(bool callable) => NativeBindings.SF_BSScript__IFunction_SetCallableFromTasklets(self.Address, callable);
+        public bool SignaturesMatch(BSScript.IFunction? rhs) => NativeBindings.SF_BSScript__IFunction_SignaturesMatch(self.Address, rhs?.Address ?? 0);
         public bool TranslateIPToLineNumber(uint indexPtr, out uint lineNumberOut) => NativeBindings.SF_BSScript__IFunction_TranslateIPToLineNumber(self.Address, indexPtr, out lineNumberOut);
     }
 }

@@ -9,6 +9,9 @@ public static class BSFaceGenModelBindings
 {
     extension(BSFaceGenModel self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool LoadModel(string modelPath, string triPath, bool unk) => NativeBindings.SF_BSFaceGenModel_LoadModel(self.Address, modelPath ?? throw new System.ArgumentNullException(nameof(modelPath)), triPath ?? throw new System.ArgumentNullException(nameof(triPath)), unk);
         public BSFaceGenModelMeshData? ModelMeshData => BSFaceGenModelMeshData.OrNull(NativeBindings.SF_BSFaceGenModel_ModelMeshData_Get(self.Address));
     }
 }

@@ -9,11 +9,34 @@ public static class EffectShaderBindings
 {
     extension(EffectShader self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int ApplyEffectData<TNiAVObject>(TNiAVObject root, BSEffectShaderData data, bool unk) where TNiAVObject : INiAVObject => NativeBindings.SF_TESEffectShader_ApplyEffectData(self.Address, root.Address, data.Address, unk);
+        public BSParticleShaderGeometry? CachedParticleShaderGeometry => BSParticleShaderGeometry.OrNull(NativeBindings.SF_TESEffectShader_CachedParticleShaderGeometry_Get(self.Address));
+        public BSParticleShaderProperty? CachedParticleShaderProperty => BSParticleShaderProperty.OrNull(NativeBindings.SF_TESEffectShader_CachedParticleShaderProperty_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ClearEffectData<TNiAVObject>(TNiAVObject root, BSEffectShaderData data) where TNiAVObject : INiAVObject => NativeBindings.SF_TESEffectShader_ClearEffectData(self.Address, root.Address, data.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public BSEffectShaderData? CreateEffectShaderData<TNiAVObject>(TNiAVObject root, NiSourceTexture fillTexture, NiSourceTexture holesTexture, NiSourceTexture paletteTexture) where TNiAVObject : INiAVObject => BSEffectShaderData.OrNull(NativeBindings.SF_TESEffectShader_CreateEffectShaderData(self.Address, root.Address, fillTexture.Address, holesTexture.Address, paletteTexture.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public BSParticleShaderProperty? CreateParticleShaderProperty(NiSourceTexture particleTexture, NiSourceTexture paletteTexture, bool shared) => BSParticleShaderProperty.OrNull(NativeBindings.SF_TESEffectShader_CreateParticleShaderProperty(self.Address, particleTexture.Address, paletteTexture.Address, shared));
         public EffectShaderData Data => EffectShaderData.FromAddress(NativeBindings.SF_TESEffectShader_Data_Get(self.Address));
         public TESTexture FillTexture => TESTexture.FromAddress(NativeBindings.SF_TESEffectShader_FillTexture_Get(self.Address));
         public TESTexture HolesTexture => TESTexture.FromAddress(NativeBindings.SF_TESEffectShader_HolesTexture_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitEffectShaderData<TNiAVObject>(BSEffectShaderData data, TNiAVObject root, NiSourceTexture fillTexture, NiSourceTexture holesTexture, NiSourceTexture paletteTexture) where TNiAVObject : INiAVObject => NativeBindings.SF_TESEffectShader_InitEffectShaderData(self.Address, data.Address, root.Address, fillTexture.Address, holesTexture.Address, paletteTexture.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitParticleShaderProperty(BSParticleShaderProperty property, NiAlphaProperty alpha, NiSourceTexture particleTexture, NiSourceTexture paletteTexture) => NativeBindings.SF_TESEffectShader_InitParticleShaderProperty(self.Address, property.Address, alpha.Address, particleTexture.Address, paletteTexture.Address);
         public TESTexture MembranePaletteTexture => TESTexture.FromAddress(NativeBindings.SF_TESEffectShader_MembranePaletteTexture_Get(self.Address));
         public TESTexture ParticlePaletteTexture => TESTexture.FromAddress(NativeBindings.SF_TESEffectShader_ParticlePaletteTexture_Get(self.Address));
         public TESTexture ParticleShaderTexture => TESTexture.FromAddress(NativeBindings.SF_TESEffectShader_ParticleShaderTexture_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ReleaseParticleEmitter<TBSParticleShaderEmitter>(TBSParticleShaderEmitter emitter) where TBSParticleShaderEmitter : IBSParticleShaderEmitter => NativeBindings.SF_TESEffectShader_ReleaseParticleEmitter(self.Address, emitter.Address);
     }
 }

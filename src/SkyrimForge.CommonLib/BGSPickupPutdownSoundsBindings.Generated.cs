@@ -9,6 +9,9 @@ public static class BGSPickupPutdownSoundsBindings
 {
     extension(BGSPickupPutdownSounds self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitComponent<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_BGSPickupPutdownSounds_InitComponent(self.Address, owner.Address);
         public SoundDescriptor? PickupSound { get => SoundDescriptor.OrNull(NativeBindings.SF_BGSPickupPutdownSounds_PickupSound_Get(self.Address)); set => NativeBindings.SF_BGSPickupPutdownSounds_PickupSound_Set(self.Address, value?.Address ?? 0); }
         public SoundDescriptor? PutdownSound { get => SoundDescriptor.OrNull(NativeBindings.SF_BGSPickupPutdownSounds_PutdownSound_Get(self.Address)); set => NativeBindings.SF_BGSPickupPutdownSounds_PutdownSound_Set(self.Address, value?.Address ?? 0); }
     }

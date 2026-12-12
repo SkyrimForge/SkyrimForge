@@ -11,11 +11,24 @@ public static class ScreenSplatterBindings
     {
         public NiCamera? Camera => NiCamera.OrNull(NativeBindings.SF_ScreenSplatter_Camera_Get(self.Address));
         public void Clear() => NativeBindings.SF_ScreenSplatter_Clear(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public NiNode? CreateSplatterNode(ushort count) => NiNode.OrNull(NativeBindings.SF_ScreenSplatter_CreateSplatterNode(self.Address, count));
         public bool Enabled { get => NativeBindings.SF_ScreenSplatter_Enabled_Get(self.Address); set => NativeBindings.SF_ScreenSplatter_Enabled_Set(self.Address, value); }
         public float HRadius { get => NativeBindings.SF_ScreenSplatter_HRadius_Get(self.Address); set => NativeBindings.SF_ScreenSplatter_HRadius_Set(self.Address, value); }
         public NiNode? Root => NiNode.OrNull(NativeBindings.SF_ScreenSplatter_Root_Get(self.Address));
         public ReadableGameList<NiSourceTexture?> Textures => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ScreenSplatter_Textures(address, ref first, capacity), NiSourceTexture.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ScreenSplatter_Textures));
         public uint UiCount { get => NativeBindings.SF_ScreenSplatter_UiCount_Get(self.Address); set => NativeBindings.SF_ScreenSplatter_UiCount_Set(self.Address, value); }
         public float WRadius { get => NativeBindings.SF_ScreenSplatter_WRadius_Get(self.Address); set => NativeBindings.SF_ScreenSplatter_WRadius_Set(self.Address, value); }
+    }
+
+    extension(ScreenSplatter)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void InitStaticName() => NativeBindings.SF_ScreenSplatter_InitStaticName();
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void ReleaseStaticName() => NativeBindings.SF_ScreenSplatter_ReleaseStaticName();
     }
 }

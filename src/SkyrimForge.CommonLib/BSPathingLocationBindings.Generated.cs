@@ -9,14 +9,32 @@ public static class BSPathingLocationBindings
 {
     extension(BSPathingLocation self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool CastAxisRays(float radius) => NativeBindings.SF_BSPathingLocation_CastAxisRays(self.Address, radius);
         public byte ClientData { get => NativeBindings.SF_BSPathingLocation_ClientData_Get(self.Address); set => NativeBindings.SF_BSPathingLocation_ClientData_Set(self.Address, value); }
         public byte Flags { get => NativeBindings.SF_BSPathingLocation_Flags_Get(self.Address); set => NativeBindings.SF_BSPathingLocation_Flags_Set(self.Address, value); }
         public bool GetNavMeshAndTriangle(out BSNavmesh? navMeshOut, out ushort triOut) => BindingUtility.WriteBack(NativeBindings.SF_BSPathingLocation_GetNavMeshAndTriangle(self.Address, out nint navMeshOutAddress, out triOut), BSNavmesh.OrNull(navMeshOutAddress), out navMeshOut);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetNavmeshPosition(nint @out) => NativeBindings.SF_BSPathingLocation_GetNavmeshPosition(self.Address, @out);
         public NiPoint3 Location { get => NativeBindings.SF_BSPathingLocation_Location_Get(self.Address); set => NativeBindings.SF_BSPathingLocation_Location_Set(self.Address, value); }
         public BSNavmeshInfo? NavMeshInfo { get => BSNavmeshInfo.OrNull(NativeBindings.SF_BSPathingLocation_NavMeshInfo_Get(self.Address)); set => NativeBindings.SF_BSPathingLocation_NavMeshInfo_Set(self.Address, value?.Address ?? 0); }
         public ReadableGameList<BSNavmeshInfo> NavMeshInfoArray => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSPathingLocation_NavMeshInfoArray(address, ref first, capacity), BSNavmeshInfo.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSPathingLocation_NavMeshInfoArray)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSPathingLocation_NavMeshInfoArray(address, ref first, capacity), BSNavmeshInfo.OrNull) };
         public BSPathingCell? PathingCell => BSPathingCell.OrNull(NativeBindings.SF_BSPathingLocation_PathingCell_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void Read<TBSPathingStreamRead>(TBSPathingStreamRead stream) where TBSPathingStreamRead : IBSPathingStreamRead => NativeBindings.SF_BSPathingLocation_Read(self.Address, stream.Address);
         public bool ResolveToClosestNavmeshAndTriangle<TFindTriangleForLocationFilter>(TFindTriangleForLocationFilter filter) where TFindTriangleForLocationFilter : IFindTriangleForLocationFilter => NativeBindings.SF_BSPathingLocation_ResolveToClosestNavmeshAndTriangle(self.Address, filter.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetFromPositionResolveCell(NiPoint3? position) => NativeBindings.SF_BSPathingLocation_SetFromPositionResolveCell(self.Address, position.GetValueOrDefault(), position.HasValue);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetNavmeshInfo<TBSNavmeshInfo>(TBSNavmeshInfo info) where TBSNavmeshInfo : IBSNavmeshInfo => NativeBindings.SF_BSPathingLocation_SetNavmeshInfo(self.Address, info.Address);
         public ushort Triangle { get => NativeBindings.SF_BSPathingLocation_Triangle_Get(self.Address); set => NativeBindings.SF_BSPathingLocation_Triangle_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void Write<TBSPathingStreamWrite>(TBSPathingStreamWrite stream) where TBSPathingStreamWrite : IBSPathingStreamWrite => NativeBindings.SF_BSPathingLocation_Write(self.Address, stream.Address);
     }
 }

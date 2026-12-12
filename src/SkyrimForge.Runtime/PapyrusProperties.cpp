@@ -303,7 +303,8 @@ SF_EXPORT std::int32_t SF_Papyrus_GetPropertyIntoCallback(const void* receiver, 
 	{
 		return 2;
 	}
-	return SF_Repair_BSScript__IVirtualMachine_GetPropertyValue(machine, object.get(), propertyName, callback) ? 0 : 3;
+	RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callbackReference(callback);
+	return machine->GetPropertyValue(object, propertyName, callbackReference) ? 0 : 3;
 }
 // The VM copies the value during this call and releases the callback as it returns, before the setter runs.
 SF_EXPORT std::int32_t SF_Papyrus_SetPropertyIntoCallback(const void* receiver, std::int32_t receiverTypeId, RE::BSScript::Object* scriptObject,
@@ -326,8 +327,6 @@ SF_EXPORT std::int32_t SF_Papyrus_SetPropertyIntoCallback(const void* receiver, 
 	{
 		*value = RE::BSScript::Variable(property->type);
 	}
-	return SF_Repair_BSScript__IVirtualMachine_SetPropertyValue(machine, object.get(), propertyName, value,
-		callback)
-		? 0
-		: 3;
+	RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callbackReference(callback);
+	return machine->SetPropertyValue(object, propertyName, *value, callbackReference) ? 0 : 3;
 }

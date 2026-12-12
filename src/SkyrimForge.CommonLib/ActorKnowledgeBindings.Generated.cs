@@ -9,13 +9,35 @@ public static class ActorKnowledgeBindings
 {
     extension(ActorKnowledge self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddListener<TDetectionListener>(TDetectionListener listener, int level) where TDetectionListener : IDetectionListener => NativeBindings.SF_ActorKnowledge_AddListener(self.Address, listener.Address, level);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddListenerNoNotify<TDetectionListener>(TDetectionListener listener) where TDetectionListener : IDetectionListener => NativeBindings.SF_ActorKnowledge_AddListenerNoNotify(self.Address, listener.Address);
         public AITimeStamp DetectionQueuedTimeStamp => AITimeStamp.FromAddress(NativeBindings.SF_ActorKnowledge_DetectionQueuedTimeStamp_Get(self.Address));
         public DetectionState? DetectionState => DetectionState.OrNull(NativeBindings.SF_ActorKnowledge_DetectionState_Get(self.Address));
         public FIGHT_REACTION FactionFightReaction { get => (FIGHT_REACTION)NativeBindings.SF_ActorKnowledge_FactionFightReaction_Get(self.Address); set => NativeBindings.SF_ActorKnowledge_FactionFightReaction_Set(self.Address, (uint)value); }
         public ActorKnowledge.FLAGS Flags { get => (ActorKnowledge.FLAGS)NativeBindings.SF_ActorKnowledge_Flags_Get(self.Address); set => NativeBindings.SF_ActorKnowledge_Flags_Set(self.Address, (uint)value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public DetectionState? GetFreshDetectionState(int level) => DetectionState.OrNull(NativeBindings.SF_ActorKnowledge_GetFreshDetectionState(self.Address, level));
         public RemoveOnlyGameList<DetectionListener> Listeners => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ActorKnowledge_Listeners(address, ref first, capacity), DetectionListener.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ActorKnowledge_Listeners), static address => NativeBindings.SF_ActorKnowledge_Listeners_Clear(address), static (address, index) => NativeBindings.SF_ActorKnowledge_Listeners_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ActorKnowledge_Listeners(address, ref first, capacity), DetectionListener.OrNull) };
         public Actor? Owner { get => Actor.OrNull(NativeBindings.SF_ActorKnowledge_Owner_Get(self.Address)); set => NativeBindings.SF_ActorKnowledge_Owner_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void QueueDetectionUpdate(AITimeStamp time) => NativeBindings.SF_ActorKnowledge_QueueDetectionUpdate(self.Address, time.Address);
         public AITimeStamp ShouldAttackTargetTimeStamp => AITimeStamp.FromAddress(NativeBindings.SF_ActorKnowledge_ShouldAttackTargetTimeStamp_Get(self.Address));
         public Actor? Target { get => Actor.OrNull(NativeBindings.SF_ActorKnowledge_Target_Get(self.Address)); set => NativeBindings.SF_ActorKnowledge_Target_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateListeners() => NativeBindings.SF_ActorKnowledge_UpdateListeners(self.Address);
+    }
+
+    extension(ActorKnowledge)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static void PushBackListener<TDetectionListener>(nint listeners, TDetectionListener listener) where TDetectionListener : IDetectionListener => NativeBindings.SF_ActorKnowledge_PushBackListener(listeners, listener.Address);
     }
 }

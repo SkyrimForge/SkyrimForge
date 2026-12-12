@@ -15,6 +15,9 @@ public static class TESRegionBindings
         public ReadableGameList<TESRegionPointList> PointLists => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESRegion_PointLists(address, ref first, capacity), TESRegionPointList.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESRegion_PointLists)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESRegion_PointLists(address, ref first, capacity), TESRegionPointList.OrNull) };
         public Weather? SelectWeather() => Weather.OrNull(NativeBindings.SF_TESRegion_SelectWeather(self.Address));
         public void SetCurrentWeather(Weather weather) => NativeBindings.SF_TESRegion_SetCurrentWeather(self.Address, weather.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool UsesWeather(Weather weather) => NativeBindings.SF_TESRegion_UsesWeather(self.Address, weather.Address);
         public bool Validate() => NativeBindings.SF_TESRegion_Validate(self.Address);
         public WorldSpace? WorldSpace { get => WorldSpace.OrNull(NativeBindings.SF_TESRegion_WorldSpace_Get(self.Address)); set => NativeBindings.SF_TESRegion_WorldSpace_Set(self.Address, value?.Address ?? 0); }
     }

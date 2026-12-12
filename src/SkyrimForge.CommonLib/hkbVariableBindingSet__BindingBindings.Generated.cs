@@ -9,17 +9,20 @@ public static class hkbVariableBindingSet__BindingBindings
 {
     extension(hkbVariableBindingSet.Binding self)
     {
-        public int ArrayElementOffset { get => NativeBindings.SF_hkbVariableBindingSet__Binding_ArrayElementOffset_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_ArrayElementOffset_Set(self.Address, value); }
-        public uint ArrayElementSize { get => NativeBindings.SF_hkbVariableBindingSet__Binding_ArrayElementSize_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_ArrayElementSize_Set(self.Address, value); }
-        public hkbVariableBindingSet.BindingMode BindingMode { get => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingMode_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingMode_Set(self.Address, value); }
-        public uint BindingPath { get => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingPath_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingPath_Set(self.Address, value); }
-        public byte BitIndex { get => NativeBindings.SF_hkbVariableBindingSet__Binding_BitIndex_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_BitIndex_Set(self.Address, value); }
+        public hkbVariableBindingSet.Binding.BindingType GetBindingType() => (hkbVariableBindingSet.Binding.BindingType)NativeBindings.SF_hkbVariableBindingSet__Binding_BindingType_Get(self.Address);
+        public void SetBindingType(hkbVariableBindingSet.Binding.BindingType value) => NativeBindings.SF_hkbVariableBindingSet__Binding_BindingType_Set(self.Address, (sbyte)value);
+        public sbyte BitIndex { get => NativeBindings.SF_hkbVariableBindingSet__Binding_BitIndex_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_BitIndex_Set(self.Address, value); }
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_hkbVariableBindingSet__Binding_Delete(self.Address);
-        public byte Flags { get => NativeBindings.SF_hkbVariableBindingSet__Binding_Flags_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_Flags_Set(self.Address, value); }
-        public int MemberOffset { get => NativeBindings.SF_hkbVariableBindingSet__Binding_MemberOffset_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_MemberOffset_Set(self.Address, value); }
+        public hkbVariableBindingSet.Binding.InternalBindingFlag Flags { get => (hkbVariableBindingSet.Binding.InternalBindingFlag)NativeBindings.SF_hkbVariableBindingSet__Binding_Flags_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_Flags_Set(self.Address, (sbyte)value); }
+        public hkClass? MemberClass => hkClass.OrNull(NativeBindings.SF_hkbVariableBindingSet__Binding_MemberClass_Get(self.Address));
+        public hkStringPtr MemberPath => hkStringPtr.FromAddress(NativeBindings.SF_hkbVariableBindingSet__Binding_MemberPath_Get(self.Address));
         public byte MemberType { get => NativeBindings.SF_hkbVariableBindingSet__Binding_MemberType_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_MemberType_Set(self.Address, value); }
+        public int OffsetInArrayPlusOne { get => NativeBindings.SF_hkbVariableBindingSet__Binding_OffsetInArrayPlusOne_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_OffsetInArrayPlusOne_Set(self.Address, value); }
+        public int OffsetInObjectPlusOne { get => NativeBindings.SF_hkbVariableBindingSet__Binding_OffsetInObjectPlusOne_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_OffsetInObjectPlusOne_Set(self.Address, value); }
+        public int RootVariableIndex { get => NativeBindings.SF_hkbVariableBindingSet__Binding_RootVariableIndex_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_RootVariableIndex_Set(self.Address, value); }
         public int VariableIndex { get => NativeBindings.SF_hkbVariableBindingSet__Binding_VariableIndex_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_VariableIndex_Set(self.Address, value); }
+        public sbyte VariableType { get => NativeBindings.SF_hkbVariableBindingSet__Binding_VariableType_Get(self.Address); set => NativeBindings.SF_hkbVariableBindingSet__Binding_VariableType_Set(self.Address, value); }
     }
 
     extension(hkbVariableBindingSet.Binding)

@@ -20,7 +20,10 @@ public static class BSFaceGenKeyframeBindings
         public bool NotEqual<TBSFaceGenKeyframe>(TBSFaceGenKeyframe keyframe) where TBSFaceGenKeyframe : IBSFaceGenKeyframe => NativeBindings.SF_BSFaceGenKeyframe_NotEqual(self.Address, keyframe.Address);
         public bool NotZero() => NativeBindings.SF_BSFaceGenKeyframe_NotZero(self.Address);
         public void Reset(bool initToZero) => NativeBindings.SF_BSFaceGenKeyframe_Reset(self.Address, initToZero);
-        public float Timer { get => NativeBindings.SF_BSFaceGenKeyframe_Timer_Get(self.Address); set => NativeBindings.SF_BSFaceGenKeyframe_Timer_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool SetTimer(float timer) => NativeBindings.SF_BSFaceGenKeyframe_SetTimer(self.Address, timer);
+        public float Timer => NativeBindings.SF_BSFaceGenKeyframe_Timer_Get(self.Address);
         public bool TransitionUpdate<TBSFaceGenKeyframe>(float timeDelta, TBSFaceGenKeyframe keyframe) where TBSFaceGenKeyframe : IBSFaceGenKeyframe => NativeBindings.SF_BSFaceGenKeyframe_TransitionUpdate(self.Address, timeDelta, keyframe.Address);
         public BSFaceGenKeyframe.Type BSFaceGenKeyframeType { get => NativeBindings.SF_BSFaceGenKeyframe_Type_Get(self.Address); set => NativeBindings.SF_BSFaceGenKeyframe_Type_Set(self.Address, value); }
     }

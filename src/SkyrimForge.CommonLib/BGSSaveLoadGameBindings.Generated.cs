@@ -9,6 +9,9 @@ public static class BGSSaveLoadGameBindings
 {
     extension(BGSSaveLoadGame self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public nint FindChangesEntryForForm<TForm>(nint outIterator, TForm form) where TForm : IForm => NativeBindings.SF_BGSSaveLoadGame_FindChangesEntryForForm(self.Address, outIterator, form.Address);
         public bool GetChange<TForm>(TForm form, uint changes) where TForm : IForm => NativeBindings.SF_BGSSaveLoadGame_GetChange(self.Address, form.Address, changes);
         public bool GetDeferInitForms() => NativeBindings.SF_BGSSaveLoadGame_GetDeferInitForms(self.Address);
         public bool GetGlobalAllowChanges() => NativeBindings.SF_BGSSaveLoadGame_GetGlobalAllowChanges(self.Address);
@@ -17,12 +20,10 @@ public static class BGSSaveLoadGameBindings
         public bool GetSaveGameLoading() => NativeBindings.SF_BGSSaveLoadGame_GetSaveGameLoading(self.Address);
         public bool GetSaveGameSaving() => NativeBindings.SF_BGSSaveLoadGame_GetSaveGameSaving(self.Address);
         public bool IsFormIDInUse(uint formID) => NativeBindings.SF_BGSSaveLoadGame_IsFormIDInUse(self.Address, formID);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void MoveLoadedActorsToPackageLocation() => NativeBindings.SF_BGSSaveLoadGame_MoveLoadedActorsToPackageLocation(self.Address);
         public BGSSaveLoadGame.RUNTIME_DATA RuntimeData => BGSSaveLoadGame.RUNTIME_DATA.FromAddress(NativeBindings.SF_BGSSaveLoadGame_GetRuntimeData(self.Address));
-        /// <summary>
-        /// Returns an unusable address on Skyrim VR, CommonLib placing this block at the unaligned offset 0x1FE there, so anything read through it crashes.
-        /// Works on Skyrim SE and AE. Test CurrentGameEdition.Value before using it.
-        /// </summary>
-        [System.Obsolete(HazardWarnings.BGSSaveLoadGame_GetRuntimeData2, DiagnosticId = "SF0002")]
         public BGSSaveLoadGame.RUNTIME_DATA2 RuntimeData2 => BGSSaveLoadGame.RUNTIME_DATA2.FromAddress(NativeBindings.SF_BGSSaveLoadGame_GetRuntimeData2(self.Address));
         /// <include file="Documentation.Generated.xml" path="docs/VrBlockElsewhere/*"/>
         [System.Obsolete(HazardWarnings.VrBlockElsewhere, DiagnosticId = "SF0002")]

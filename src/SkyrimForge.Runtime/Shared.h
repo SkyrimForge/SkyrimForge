@@ -120,15 +120,6 @@ std::vector<const RE::RTTI::BaseClassDescriptor*> SF_RTTI_BaseClasses(std::uintp
 
 void SF_Lifecycle_Forward(SKSE::MessagingInterface::Message* message);
 
-extern "C" bool SF_Repair_BSScript__IVirtualMachine_GetPropertyValue(
-	RE::BSScript::Internal::VirtualMachine* machine, RE::BSScript::Object* object,
-	const char* propertyName, RE::BSScript::IStackCallbackFunctor* callback);
-
-extern "C" bool SF_Repair_BSScript__IVirtualMachine_SetPropertyValue(
-	RE::BSScript::Internal::VirtualMachine* machine, RE::BSScript::Object* object,
-	const char* propertyName, RE::BSScript::Variable* value,
-	RE::BSScript::IStackCallbackFunctor* callback);
-
 extern "C" bool SF_Repair_IPackageData_GetDataAsString(const RE::IPackageData* data, RE::BSString* text, const RE::TESPackage* package);
 
 // Returns 0 if the address library lacks the ID. CommonLib would end the process.

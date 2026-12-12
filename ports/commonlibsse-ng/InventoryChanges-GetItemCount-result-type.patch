@@ -1,0 +1,26 @@
+diff --git a/include/RE/I/InventoryChanges.h b/include/RE/I/InventoryChanges.h
+index 9a6f2549..b0a9fd72 100644
+--- a/include/RE/I/InventoryChanges.h
++++ b/include/RE/I/InventoryChanges.h
+@@ -54,7 +54,7 @@ namespace RE
+ 		TESObjectARMO*                    GetArmorInSlot(std::int32_t a_slot);
+ 		[[nodiscard]] InventoryEntryData* GetInventoryItemAt(std::int32_t a_index);
+ 		float                             GetInventoryWeight();
+-		std::int16_t                      GetItemCount(TESBoundObject* a_obj);
++		std::int32_t                      GetItemCount(TESBoundObject* a_obj);
+ 		std::uint16_t                     GetNextUniqueID();
+ 		std::uint32_t                     GetWornMask();
+ 		void                              InitFromContainerExtra();
+diff --git a/src/RE/I/InventoryChanges.cpp b/src/RE/I/InventoryChanges.cpp
+index 4f8320dd..8e29510c 100644
+--- a/src/RE/I/InventoryChanges.cpp
++++ b/src/RE/I/InventoryChanges.cpp
+@@ -33,7 +33,7 @@ namespace RE
+ 		InitScripts();
+ 	}
+ 
+-	std::int16_t InventoryChanges::GetItemCount(RE::TESBoundObject* a_obj)
++	std::int32_t InventoryChanges::GetItemCount(RE::TESBoundObject* a_obj)
+ 	{
+ 		using func_t = decltype(&InventoryChanges::GetItemCount);
+ 		static REL::Relocation<func_t> func{ RELOCATION_ID(15868, 16108) };

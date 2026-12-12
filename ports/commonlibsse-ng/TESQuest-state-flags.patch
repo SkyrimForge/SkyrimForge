@@ -1,8 +1,8 @@
 diff --git a/src/RE/T/TESQuest.cpp b/src/RE/T/TESQuest.cpp
-index 012ea5b..8abe7b2 100644
+index 9a3be141..03119c56 100644
 --- a/src/RE/T/TESQuest.cpp
 +++ b/src/RE/T/TESQuest.cpp
-@@ -75,12 +75,12 @@ namespace RE
+@@ -82,12 +82,12 @@ namespace RE
  
  	bool TESQuest::IsRunning() const
  	{
@@ -17,7 +17,7 @@ index 012ea5b..8abe7b2 100644
  	}
  
  	bool TESQuest::IsStopped() const
-@@ -90,7 +90,7 @@ namespace RE
+@@ -97,7 +97,7 @@ namespace RE
  
  	bool TESQuest::IsStopping() const
  	{

@@ -13,5 +13,8 @@ public static class TESEnchantableFormBindings
         public MagicSystem.CastingType CastingType { get => (MagicSystem.CastingType)NativeBindings.SF_TESEnchantableForm_CastingType_Get(self.Address); set => NativeBindings.SF_TESEnchantableForm_CastingType_Set(self.Address, (ushort)value); }
         public Enchantment? FormEnchanting { get => Enchantment.OrNull(NativeBindings.SF_TESEnchantableForm_FormEnchanting_Get(self.Address)); set => NativeBindings.SF_TESEnchantableForm_FormEnchanting_Set(self.Address, value?.Address ?? 0); }
         public MagicSystem.CastingType GetCastingType() => NativeBindings.SF_TESEnchantableForm_GetCastingType(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitComponent<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_TESEnchantableForm_InitComponent(self.Address, owner.Address);
     }
 }

@@ -9,6 +9,7 @@ public static class LocalMapMenu__InputHandlerBindings
 {
     extension(LocalMapMenu.InputHandler self)
     {
+        public LocalMapMenu.InputHandler.INPUT_HANDLER_VR_RUNTIME_DATA? GetVRInputRuntimeData() => LocalMapMenu.InputHandler.INPUT_HANDLER_VR_RUNTIME_DATA.OrNull(NativeBindings.SF_LocalMapMenu__InputHandler_GetVRInputRuntimeData(self.Address));
         public LocalMapMenu? LocalMapMenu { get => LocalMapMenu.OrNull(NativeBindings.SF_LocalMapMenu__InputHandler_LocalMapMenu_Get(self.Address)); set => NativeBindings.SF_LocalMapMenu__InputHandler_LocalMapMenu_Set(self.Address, value?.Address ?? 0); }
     }
 }

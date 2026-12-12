@@ -37,7 +37,7 @@ public static class ObjectReferenceBindings
         public void Disable() => NativeBindings.SF_TESObjectREFR_Disable(self.Address);
         public void DoMoveToHigh() => NativeBindings.SF_TESObjectREFR_DoMoveToHigh(self.Address);
         public void DoTrap(TrapData data) => NativeBindings.SF_TESObjectREFR_DoTrap(self.Address, data.Address);
-        public void DoTrap(TrapEntry trap, TargetEntry target) => NativeBindings.SF_TESObjectREFR_DoTrap_2(self.Address, trap.Address, target.Address);
+        public void DoTrap<TTargetEntry>(TrapEntry trap, TTargetEntry target) where TTargetEntry : ITargetEntry => NativeBindings.SF_TESObjectREFR_DoTrap_2(self.Address, trap.Address, target.Address);
         public void Enable(bool resetInventory) => NativeBindings.SF_TESObjectREFR_Enable(self.Address, resetInventory);
         public ExtraDataList ExtraList => ExtraDataList.FromAddress(NativeBindings.SF_TESObjectREFR_ExtraList_Get(self.Address));
         public NiPoint3? FindNearestVertex(float minimumOffset = 0f) => NativeBindings.SF_TESObjectREFR_FindNearestVertex(self.Address, minimumOffset, out NiPoint3 returnValue) ? returnValue : null;
@@ -67,6 +67,9 @@ public static class ObjectReferenceBindings
         public NiPoint3 GetBoundMax() => NativeBindings.SF_TESObjectREFR_GetBoundMax(self.Address);
         public NiPoint3 GetBoundMin() => NativeBindings.SF_TESObjectREFR_GetBoundMin(self.Address);
         public ushort GetCalcLevel(bool adjustLevel) => NativeBindings.SF_TESObjectREFR_GetCalcLevel(self.Address, adjustLevel);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetCombinedBoundLength<TObjectReference>(TObjectReference other) where TObjectReference : IObjectReference => NativeBindings.SF_TESObjectREFR_GetCombinedBoundLength(self.Address, other.Address);
         public TESContainer? GetContainer() => TESContainer.OrNull(NativeBindings.SF_TESObjectREFR_GetContainer(self.Address));
         public NiAVObject? GetCurrent3D() => NiAVObject.OrNull(NativeBindings.SF_TESObjectREFR_GetCurrent3D(self.Address));
         public Ammo? GetCurrentAmmo() => Ammo.OrNull(NativeBindings.SF_TESObjectREFR_GetCurrentAmmo(self.Address));
@@ -76,6 +79,9 @@ public static class ObjectReferenceBindings
         public BGSDecalGroup? GetDecalGroup() => BGSDecalGroup.OrNull(NativeBindings.SF_TESObjectREFR_GetDecalGroup(self.Address));
         public string? GetDisplayFullName() => Marshal.PtrToStringUTF8(NativeBindings.SF_TESObjectREFR_GetDisplayFullName(self.Address));
         public float GetDistance<TObjectReference>(TObjectReference other, bool disabledRefs = false, bool ignoreWorldspace = false) where TObjectReference : IObjectReference => NativeBindings.SF_TESObjectREFR_GetDistance(self.Address, other.Address, disabledRefs, ignoreWorldspace);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetDistanceToEdge<TTarget, TOrigin>(TTarget target, bool checkSlope, TOrigin origin) where TTarget : IObjectReference where TOrigin : IObjectReference => NativeBindings.SF_TESObjectREFR_GetDistanceToEdge(self.Address, target.Address, checkSlope, origin.Address);
         public IReadOnlyList<KeyValuePair<TESBoundObject, (int First, ObjectReference Second)>> GetDroppedInventory() => Sequences.Read((ref Entry_TESBoundObject_int_ObjectReference first, int capacity) => NativeBindings.SF_TESObjectREFR_GetDroppedInventory(self.Address, ref first, capacity), entry => TESBoundObject.OrNull(entry.Key) is { } k && ObjectReference.OrNull(entry.Second) is { } s ? Sequences.Pair(k, (entry.Value, s)) : null);
         /// <remarks>
         /// The game can call the delegate while this member runs, and after this member returns if the game retains a copy of the std::function.
@@ -88,6 +94,7 @@ public static class ObjectReferenceBindings
         public Enchantment? GetEnchantment() => Enchantment.OrNull(NativeBindings.SF_TESObjectREFR_GetEnchantment(self.Address));
         public double? GetEnchantmentCharge() => NativeBindings.SF_TESObjectREFR_GetEnchantmentCharge(self.Address, out double returnValue) ? returnValue : null;
         public EncounterZone? GetEncounterZone() => EncounterZone.OrNull(NativeBindings.SF_TESObjectREFR_GetEncounterZone(self.Address));
+        public uint GetEquippedWeaponTypeValue() => NativeBindings.SF_TESObjectREFR_GetEquippedWeaponTypeValue(self.Address);
         public BGSDialogueBranch? GetExclusiveBranch() => BGSDialogueBranch.OrNull(NativeBindings.SF_TESObjectREFR_GetExclusiveBranch(self.Address));
         public BSFaceGenAnimationData? GetFaceGenAnimationData() => BSFaceGenAnimationData.OrNull(NativeBindings.SF_TESObjectREFR_GetFaceGenAnimationData(self.Address));
         public BSFaceGenNiNode? GetFaceNode() => BSFaceGenNiNode.OrNull(NativeBindings.SF_TESObjectREFR_GetFaceNode(self.Address));
@@ -182,6 +189,9 @@ public static class ObjectReferenceBindings
         public bool IsOffLimits() => NativeBindings.SF_TESObjectREFR_IsOffLimits(self.Address);
         public bool IsPersistent() => NativeBindings.SF_TESObjectREFR_IsPersistent(self.Address);
         public bool IsPointSubmergedMoreThan(NiPoint3 pos, Cell cell, float waterLevel) => NativeBindings.SF_TESObjectREFR_IsPointSubmergedMoreThan(self.Address, pos, cell.Address, waterLevel);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsVisibleWhenDistant() => NativeBindings.SF_TESObjectREFR_IsVisibleWhenDistant(self.Address);
         public NiAVObject? Load3D(bool backgroundLoading) => NiAVObject.OrNull(NativeBindings.SF_TESObjectREFR_Load3D(self.Address, backgroundLoading));
         public LOADED_REF_DATA? LoadedData { get => LOADED_REF_DATA.OrNull(NativeBindings.SF_TESObjectREFR_LoadedData_Get(self.Address)); set => NativeBindings.SF_TESObjectREFR_LoadedData_Set(self.Address, value?.Address ?? 0); }
         public void ModifyAnimationUpdateData(BSAnimationUpdateData data) => NativeBindings.SF_TESObjectREFR_ModifyAnimationUpdateData(self.Address, data.Address);
@@ -192,6 +202,9 @@ public static class ObjectReferenceBindings
         public bool MoveToNearestNavmesh(float minimumOffset = 0f) => NativeBindings.SF_TESObjectREFR_MoveToNearestNavmesh(self.Address, minimumOffset);
         public bool MoveToNode<TObjectReference, TNiAVObject>(TObjectReference target, TNiAVObject node) where TObjectReference : IObjectReference where TNiAVObject : INiAVObject => NativeBindings.SF_TESObjectREFR_MoveToNode(self.Address, target.Address, node.Address);
         public bool MoveToNode<TObjectReference>(TObjectReference target, string nodeName) where TObjectReference : IObjectReference => NativeBindings.SF_TESObjectREFR_MoveToNode_2(self.Address, target.Address, nodeName ?? throw new System.ArgumentNullException(nameof(nodeName)));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void MoveToRefPositionWithFollowers<TObjectReference>(TObjectReference @ref, bool atDoor, bool ignoreSleep, bool p4) where TObjectReference : IObjectReference => NativeBindings.SF_TESObjectREFR_MoveToRefPositionWithFollowers(self.Address, @ref.Address, atDoor, ignoreSleep, p4);
         public bool NameIncludes(string word) => NativeBindings.SF_TESObjectREFR_NameIncludes(self.Address, word ?? throw new System.ArgumentNullException(nameof(word)));
         public bool OnAddCellPerformQueueReference(Cell cell) => NativeBindings.SF_TESObjectREFR_OnAddCellPerformQueueReference(self.Address, cell.Address);
         public Cell? ParentCell => Cell.OrNull(NativeBindings.SF_TESObjectREFR_ParentCell_Get(self.Address));
@@ -199,12 +212,13 @@ public static class ObjectReferenceBindings
         public void PlayAnimation(NiControllerManager manager, NiControllerSequence toSeq, NiControllerSequence fromSeq) => NativeBindings.SF_TESObjectREFR_PlayAnimation(self.Address, manager.Address, toSeq.Address, fromSeq.Address);
         public void PlayAnimation(string from, string to) => NativeBindings.SF_TESObjectREFR_PlayAnimation_2(self.Address, from ?? throw new System.ArgumentNullException(nameof(from)), to ?? throw new System.ArgumentNullException(nameof(to)));
         public IReadOnlyList<NiAVObject> PopulateGraphNodesToTarget() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESObjectREFR_PopulateGraphNodesToTarget(self.Address, ref first, capacity), NiAVObject.OrNull);
-        public bool PopulateGraphProjectsToLoad() => NativeBindings.SF_TESObjectREFR_PopulateGraphProjectsToLoad(self.Address);
         public void PostChangeAnimationManager(BShkbAnimationGraph? arg1, BShkbAnimationGraph? arg2) => NativeBindings.SF_TESObjectREFR_PostChangeAnimationManager(self.Address, arg1?.Address ?? 0, arg2?.Address ?? 0);
         public void Predestroy() => NativeBindings.SF_TESObjectREFR_Predestroy(self.Address);
         public bool ProcessInWater<ThkpCollidable>(ThkpCollidable collidable, float waterHeight, float deltaTime) where ThkpCollidable : IhkpCollidable => NativeBindings.SF_TESObjectREFR_ProcessInWater(self.Address, collidable.Address, waterHeight, deltaTime);
         public bool QCanUpdateSync() => NativeBindings.SF_TESObjectREFR_QCanUpdateSync(self.Address);
+        public void QueueLoad3D() => NativeBindings.SF_TESObjectREFR_QueueLoad3D(self.Address);
         public ObjectReference.REFERENCE_RUNTIME_DATA ReferenceRuntimeData => ObjectReference.REFERENCE_RUNTIME_DATA.FromAddress(NativeBindings.SF_TESObjectREFR_GetReferenceRuntimeData(self.Address));
+        public bool RefreshEquippedHandItems<TNiAVObject>(TNiAVObject root) where TNiAVObject : INiAVObject => NativeBindings.SF_TESObjectREFR_RefreshEquippedHandItems(self.Address, root.Address);
         public void Release3DRelatedData() => NativeBindings.SF_TESObjectREFR_Release3DRelatedData(self.Address);
         public ObjectReference? RemoveItem<TTESBoundObject>(TTESBoundObject item, int count, ITEM_REMOVE_REASON reason, ExtraDataList? extraList, ObjectReference? moveToRef, NiPoint3? dropLoc = null, NiPoint3? rotate = null) where TTESBoundObject : ITESBoundObject => ObjectReference.OrNull(NativeBindings.SF_TESObjectREFR_RemoveItem(self.Address, item.Address, count, reason, extraList?.Address ?? 0, moveToRef?.Address ?? 0, dropLoc.GetValueOrDefault(), dropLoc.HasValue, rotate.GetValueOrDefault(), rotate.HasValue));
         public void RemoveWeapon(BIPED_OBJECTS.BIPED_OBJECT equipIndex) => NativeBindings.SF_TESObjectREFR_RemoveWeapon(self.Address, equipIndex);
@@ -247,7 +261,7 @@ public static class ObjectReferenceBindings
         public bool TryChangeSkyCellActorsProcessLevel() => NativeBindings.SF_TESObjectREFR_TryChangeSkyCellActorsProcessLevel(self.Address);
         public void TryMoveToMiddleLow() => NativeBindings.SF_TESObjectREFR_TryMoveToMiddleLow(self.Address);
         public void TryUpdateActorLastSeenTime() => NativeBindings.SF_TESObjectREFR_TryUpdateActorLastSeenTime(self.Address);
-        public void UnequipItem<TTESBoundObject>(ulong arg1, TTESBoundObject @object) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_TESObjectREFR_UnequipItem(self.Address, arg1, @object.Address);
+        public void UnequipItem<TTESBoundObject>(ulong arg1, TTESBoundObject @object, uint count, ExtraDataList extraList) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_TESObjectREFR_UnequipItem(self.Address, arg1, @object.Address, count, extraList.Address);
         public void Update3DPosition(bool warp) => NativeBindings.SF_TESObjectREFR_Update3DPosition(self.Address, warp);
         public void UpdateAnimation(float delta) => NativeBindings.SF_TESObjectREFR_UpdateAnimation(self.Address, delta);
         public bool UpdateInDialogue(DialogueResponse response, bool unused) => NativeBindings.SF_TESObjectREFR_UpdateInDialogue(self.Address, response.Address, unused);

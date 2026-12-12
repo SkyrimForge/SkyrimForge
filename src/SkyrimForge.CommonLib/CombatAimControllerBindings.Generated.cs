@@ -10,7 +10,7 @@ public static class CombatAimControllerBindings
     extension<T>(T self) where T : ICombatAimController
     {
         public bool CanFireAtTarget(NiPoint3? arg2, NiPoint3? arg3) => NativeBindings.SF_CombatAimController_CanFireAtTarget(self.Address, arg2.GetValueOrDefault(), arg2.HasValue, arg3.GetValueOrDefault(), arg3.HasValue);
-        public bool CanFireNow() => NativeBindings.SF_CombatAimController_CanFireNow(self.Address);
+        public bool CanFireNow(NiPoint3? origin) => NativeBindings.SF_CombatAimController_CanFireNow(self.Address, origin.GetValueOrDefault(), origin.HasValue);
         public CombatAimController? Clone() => CombatAimController.OrNull(NativeBindings.SF_CombatAimController_Clone(self.Address));
         public CombatController? CombatControl { get => CombatController.OrNull(NativeBindings.SF_CombatAimController_CombatControl_Get(self.Address)); set => NativeBindings.SF_CombatAimController_CombatControl_Set(self.Address, value?.Address ?? 0); }
         public CombatAimController.Flags GetFlags() => (CombatAimController.Flags)NativeBindings.SF_CombatAimController_Flags_Get(self.Address);

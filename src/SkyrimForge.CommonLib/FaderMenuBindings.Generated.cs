@@ -9,6 +9,7 @@ public static class FaderMenuBindings
 {
     extension(FaderMenu self)
     {
+        public FaderMenu.VR_TAIL_DATA? GetVRTailData() => FaderMenu.VR_TAIL_DATA.OrNull(NativeBindings.SF_FaderMenu_GetVRTailData(self.Address));
         public FaderMenu.RUNTIME_DATA RuntimeData => FaderMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_FaderMenu_GetRuntimeData(self.Address));
     }
 }

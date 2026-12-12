@@ -9,6 +9,7 @@ public static class BSTempNodeManagerBindings
 {
     extension(BSTempNodeManager self)
     {
+        public BSTempNodeManager.TEMP_NODE_MANAGER_RUNTIME_DATA TempNodeManagerRuntimeData => BSTempNodeManager.TEMP_NODE_MANAGER_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSTempNodeManager_GetTempNodeManagerRuntimeData(self.Address));
         public void UpdateTempNodeTimers(float elapsedTime) => NativeBindings.SF_BSTempNodeManager_UpdateTempNodeTimers(self.Address, elapsedTime);
     }
 }

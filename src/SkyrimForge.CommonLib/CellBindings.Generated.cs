@@ -10,6 +10,9 @@ public static class CellBindings
 {
     extension(Cell self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddCellMoppToWorld() => NativeBindings.SF_TESObjectCELL_AddCellMoppToWorld(self.Address);
         public bool AutoWaterLoaded { get => NativeBindings.SF_TESObjectCELL_AutoWaterLoaded_Get(self.Address); set => NativeBindings.SF_TESObjectCELL_AutoWaterLoaded_Set(self.Address, value); }
         public bool CellDetached { get => NativeBindings.SF_TESObjectCELL_CellDetached_Get(self.Address); set => NativeBindings.SF_TESObjectCELL_CellDetached_Set(self.Address, value); }
         public Cell.Flag CellFlags { get => (Cell.Flag)NativeBindings.SF_TESObjectCELL_CellFlags_Get(self.Address); set => NativeBindings.SF_TESObjectCELL_CellFlags_Set(self.Address, (ushort)value); }
@@ -33,10 +36,19 @@ public static class CellBindings
         public bhkWorld? GetbhkWorld() => bhkWorld.OrNull(NativeBindings.SF_TESObjectCELL_GetbhkWorld(self.Address));
         public BSSpinLock GrassCreateLock => BSSpinLock.FromAddress(NativeBindings.SF_TESObjectCELL_GrassCreateLock_Get(self.Address));
         public BSSpinLock GrassTaskLock => BSSpinLock.FromAddress(NativeBindings.SF_TESObjectCELL_GrassTaskLock_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public BSFadeNode? InitReferenceFade<TObjectReference>(TObjectReference @ref, bool arg2) where TObjectReference : IObjectReference => BSFadeNode.OrNull(NativeBindings.SF_TESObjectCELL_InitReferenceFade(self.Address, @ref.Address, arg2));
         public bool IsAttached() => NativeBindings.SF_TESObjectCELL_IsAttached(self.Address);
         public bool IsExteriorCell() => NativeBindings.SF_TESObjectCELL_IsExteriorCell(self.Address);
         public bool IsInteriorCell() => NativeBindings.SF_TESObjectCELL_IsInteriorCell(self.Address);
         public BSTempEffectParticle? PlaceParticleEffect<TNiAVObject>(float lifetime, string modelName, NiMatrix3 normal, NiPoint3 pos, float scale, uint flags, TNiAVObject target) where TNiAVObject : INiAVObject => BSTempEffectParticle.OrNull(NativeBindings.SF_TESObjectCELL_PlaceParticleEffect(self.Address, lifetime, modelName ?? throw new System.ArgumentNullException(nameof(modelName)), normal.Address, pos, scale, flags, target.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void QueueReferenceLoads() => NativeBindings.SF_TESObjectCELL_QueueReferenceLoads(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RefreshActors(bool arg1, bool arg2) => NativeBindings.SF_TESObjectCELL_RefreshActors(self.Address, arg1, arg2);
         public Cell.RUNTIME_DATA RuntimeData => Cell.RUNTIME_DATA.FromAddress(NativeBindings.SF_TESObjectCELL_GetRuntimeData(self.Address));
         public void SetActorOwner(ActorBase owner) => NativeBindings.SF_TESObjectCELL_SetActorOwner(self.Address, owner.Address);
         public void SetFactionOwner(Faction owner) => NativeBindings.SF_TESObjectCELL_SetFactionOwner(self.Address, owner.Address);

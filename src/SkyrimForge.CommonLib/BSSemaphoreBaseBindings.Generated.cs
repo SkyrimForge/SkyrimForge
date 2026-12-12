@@ -7,21 +7,10 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSSemaphoreBaseBindings
 {
-    extension<T>(T self) where T : IBSSemaphoreBase
-    {
-        public nint Semaphore => NativeBindings.SF_BSSemaphoreBase_Semaphore_Get(self.Address);
-    }
-
-    extension(BSSemaphoreBase)
-    {
-        /// <summary>Allocates RE::BSSemaphoreBase on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
-        public static BSSemaphoreBase New() => BSSemaphoreBase.FromAddress(NativeBindings.SF_BSSemaphoreBase_New());
-    }
-
     extension(BSSemaphoreBase self)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
-        public void Delete() => NativeBindings.SF_BSSemaphoreBase_Delete(self.Address);
+        public nint Semaphore => NativeBindings.SF_BSSemaphoreBase_Semaphore_Get(self.Address);
+        public bool Signal() => NativeBindings.SF_BSSemaphoreBase_Signal(self.Address);
+        public uint Wait() => NativeBindings.SF_BSSemaphoreBase_Wait(self.Address);
     }
 }

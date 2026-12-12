@@ -10,11 +10,26 @@ public static class PackageBindings
     extension<T>(T self) where T : IPackage
     {
         public CombatStyle? CombatStyle { get => CombatStyle.OrNull(NativeBindings.SF_TESPackage_CombatStyle_Get(self.Address)); set => NativeBindings.SF_TESPackage_CombatStyle_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public ActorPackageData? CreateActorPackageData() => ActorPackageData.OrNull(NativeBindings.SF_TESPackage_CreateActorPackageData(self.Address));
         public TESPackageData? Data { get => TESPackageData.OrNull(NativeBindings.SF_TESPackage_Data_Get(self.Address)); set => NativeBindings.SF_TESPackage_Data_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public uint GetEffectiveLocationRadius<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_TESPackage_GetEffectiveLocationRadius(self.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public uint GetLocationRadius<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_TESPackage_GetLocationRadius(self.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public ObjectReference? GetTargetReference<TObjectReference>(TObjectReference actor) where TObjectReference : IObjectReference => ObjectReference.OrNull(NativeBindings.SF_TESPackage_GetTargetReference(self.Address, actor.Address));
         public BGSIdleCollection? IdleCollection { get => BGSIdleCollection.OrNull(NativeBindings.SF_TESPackage_IdleCollection_Get(self.Address)); set => NativeBindings.SF_TESPackage_IdleCollection_Set(self.Address, value?.Address ?? 0); }
         public bool IsActorAtLocation<TActor>(TActor actor, bool arg2, float arg3, bool arg4) where TActor : IActor => NativeBindings.SF_TESPackage_IsActorAtLocation(self.Address, actor.Address, arg2, arg3, arg4);
         public bool IsActorAtRefTarget<TActor>(TActor actor, int arg2) where TActor : IActor => NativeBindings.SF_TESPackage_IsActorAtRefTarget(self.Address, actor.Address, arg2);
         public bool IsActorAtSecondLocation<TArg1, TArg2>(TArg1 arg1, TArg2 arg2, bool arg3, float arg4, bool arg5) where TArg1 : IActor where TArg2 : IActor => NativeBindings.SF_TESPackage_IsActorAtSecondLocation(self.Address, arg1.Address, arg2.Address, arg3, arg4, arg5);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsCurrentTargetAtSecondLocation<TActor>(TActor actor, float radius) where TActor : IActor => NativeBindings.SF_TESPackage_IsCurrentTargetAtSecondLocation(self.Address, actor.Address, radius);
         public bool IsPackageOwner<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_TESPackage_IsPackageOwner(self.Address, actor.Address);
         public bool IsTargetAtLocation<TActor>(TActor actor, int arg2) where TActor : IActor => NativeBindings.SF_TESPackage_IsTargetAtLocation(self.Address, actor.Address, arg2);
         public PackageEventAction OnBegin => PackageEventAction.FromAddress(NativeBindings.SF_TESPackage_OnBegin_Get(self.Address));

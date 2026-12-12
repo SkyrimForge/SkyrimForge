@@ -1,10 +1,10 @@
 diff --git a/include/RE/T/TESWorldSpace.h b/include/RE/T/TESWorldSpace.h
-index 218347f..93f3158 100644
+index 1af585e8..7281206b 100644
 --- a/include/RE/T/TESWorldSpace.h
 +++ b/include/RE/T/TESWorldSpace.h
-@@ -204,7 +204,7 @@ namespace RE
+@@ -206,7 +206,7 @@ namespace RE
  		std::uint8_t                                                  unk0A1;                   // 0A1 - more flags
- 		REX::EnumSet<ParentUseFlag, std::uint16_t>                    parentUseFlags;           // 0A2 - PNAM
+ 		REX::TEnumSet<ParentUseFlag, std::uint16_t>                   parentUseFlags;           // 0A2 - PNAM
  		ShortPoint                                                    fixedCenter;              // 0A4 - WCTR
 -		BSTHashMap<std::uint32_t, BSTArray<NiPointer<TESObjectREFR>>> fixedPersistentRefMap;    // 0A8
 +		BSTHashMap<std::uint32_t, BSTArray<NiPointer<TESObjectREFR>>*> fixedPersistentRefMap;   // 0A8

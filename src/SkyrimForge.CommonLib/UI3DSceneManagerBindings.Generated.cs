@@ -10,38 +10,13 @@ public static class UI3DSceneManagerBindings
     extension(UI3DSceneManager self)
     {
         public void AttachChild<TNiAVObject>(TNiAVObject obj) where TNiAVObject : INiAVObject => NativeBindings.SF_UI3DSceneManager_AttachChild(self.Address, obj.Address);
-        public void AttachChild<TNiAVObject>(TNiAVObject obj, INTERFACE_LIGHT_SCHEME scheme) where TNiAVObject : INiAVObject => NativeBindings.SF_UI3DSceneManager_AttachChild_2(self.Address, obj.Address, scheme);
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public NiPoint3 CachedCameraPos { get => NativeBindings.SF_UI3DSceneManager_CachedCameraPos_Get(self.Address); set => NativeBindings.SF_UI3DSceneManager_CachedCameraPos_Set(self.Address, value); }
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public NiMatrix3 CachedCameraRot => NiMatrix3.FromAddress(NativeBindings.SF_UI3DSceneManager_CachedCameraRot_Get(self.Address));
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public NiCamera? Camera => NiCamera.OrNull(NativeBindings.SF_UI3DSceneManager_Camera_Get(self.Address));
+        public void AttachChild<TNiAVObject>(TNiAVObject obj, INTERFACE_LIGHT_SCHEME scheme, bool vrSecondaryList = false) where TNiAVObject : INiAVObject => NativeBindings.SF_UI3DSceneManager_AttachChild_2(self.Address, obj.Address, scheme, vrSecondaryList);
         public BSCullingProcess? CullingProcess { get => BSCullingProcess.OrNull(NativeBindings.SF_UI3DSceneManager_CullingProcess_Get(self.Address)); set => NativeBindings.SF_UI3DSceneManager_CullingProcess_Set(self.Address, value?.Address ?? 0); }
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public INTERFACE_LIGHT_SCHEME CurrentlightScheme { get => NativeBindings.SF_UI3DSceneManager_CurrentlightScheme_Get(self.Address); set => NativeBindings.SF_UI3DSceneManager_CurrentlightScheme_Set(self.Address, value); }
-        public void DetachChild<TNiAVObject>(TNiAVObject obj) where TNiAVObject : INiAVObject => NativeBindings.SF_UI3DSceneManager_DetachChild(self.Address, obj.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public BSSpinLock Lock => BSSpinLock.FromAddress(NativeBindings.SF_UI3DSceneManager_Lock_Get(self.Address));
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public GameList<MenuLight> MenuLights => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_UI3DSceneManager_MenuLights(address, ref first, capacity), MenuLight.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_UI3DSceneManager_MenuLights), static (address, value) => NativeBindings.SF_UI3DSceneManager_MenuLights_PushBack(address, value.Address), static address => NativeBindings.SF_UI3DSceneManager_MenuLights_Clear(address), static (address, index) => NativeBindings.SF_UI3DSceneManager_MenuLights_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_UI3DSceneManager_MenuLights(address, ref first, capacity), MenuLight.OrNull) };
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public ReadableGameList<NiNode?> MenuObjects => new(self.Address, static address => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_UI3DSceneManager_MenuObjects(address, ref first, capacity), NiNode.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_UI3DSceneManager_MenuObjects));
+        public void DetachChild<TNiAVObject>(TNiAVObject obj, bool vrSecondaryList = false) where TNiAVObject : INiAVObject => NativeBindings.SF_UI3DSceneManager_DetachChild(self.Address, obj.Address, vrSecondaryList);
+        public UI3DSceneManager.RUNTIME_DATA RuntimeData => UI3DSceneManager.RUNTIME_DATA.FromAddress(NativeBindings.SF_UI3DSceneManager_GetRuntimeData(self.Address));
+        public UI3DSceneManager.SCHEME_DATA SchemeData => UI3DSceneManager.SCHEME_DATA.FromAddress(NativeBindings.SF_UI3DSceneManager_GetSchemeData(self.Address));
         public void SetCameraFOV(float fov) => NativeBindings.SF_UI3DSceneManager_SetCameraFOV(self.Address, fov);
         public void SetCameraPosition(NiPoint3 pos) => NativeBindings.SF_UI3DSceneManager_SetCameraPosition(self.Address, pos);
         public void SetCameraRotate(NiMatrix3 rotate) => NativeBindings.SF_UI3DSceneManager_SetCameraRotate(self.Address, rotate.Address);
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public ShadowSceneNode? ShadowSceneNode { get => ShadowSceneNode.OrNull(NativeBindings.SF_UI3DSceneManager_ShadowSceneNode_Get(self.Address)); set => NativeBindings.SF_UI3DSceneManager_ShadowSceneNode_Set(self.Address, value?.Address ?? 0); }
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
-        public NiFrustum ViewFrustum => NiFrustum.FromAddress(NativeBindings.SF_UI3DSceneManager_ViewFrustum_Get(self.Address));
     }
 }

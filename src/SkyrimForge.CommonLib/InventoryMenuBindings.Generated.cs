@@ -9,6 +9,7 @@ public static class InventoryMenuBindings
 {
     extension(InventoryMenu self)
     {
+        public MenuEventHandler AsMenuEventHandler() => MenuEventHandler.FromAddress(NativeBindings.SF_InventoryMenu_AsMenuEventHandler(self.Address));
         /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void RefreshBottomBar() => NativeBindings.SF_InventoryMenu_RefreshBottomBar(self.Address);

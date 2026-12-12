@@ -9,7 +9,13 @@ public static class MovementControllerAIBindings
 {
     extension<T>(T self) where T : IMovementControllerAI
     {
-        public void GetMoveDirection(float delta, out NiPoint3 outMoveDirection) => NativeBindings.SF_MovementControllerAI_GetMoveDirection(self.Address, delta, out outMoveDirection);
+        public uint ActorFormID { get => NativeBindings.SF_MovementControllerAI_ActorFormID_Get(self.Address); set => NativeBindings.SF_MovementControllerAI_ActorFormID_Set(self.Address, value); }
+        public nint DataTracker => NativeBindings.SF_MovementControllerAI_DataTracker_Get(self.Address);
+        public BSReadWriteLock InterfaceLock => BSReadWriteLock.FromAddress(NativeBindings.SF_MovementControllerAI_InterfaceLock_Get(self.Address));
+        public MovementInterfaceMap Interfaces => MovementInterfaceMap.FromAddress(NativeBindings.SF_MovementControllerAI_Interfaces_Get(self.Address));
+        public IMovementState? QCurrentState() => IMovementState.OrNull(NativeBindings.SF_MovementControllerAI_QCurrentState(self.Address));
         public uint RefCount { get => NativeBindings.SF_MovementControllerAI_RefCount_Get(self.Address); set => NativeBindings.SF_MovementControllerAI_RefCount_Set(self.Address, value); }
+        public void RegisterInterfaces() => NativeBindings.SF_MovementControllerAI_RegisterInterfaces(self.Address);
+        public void UpdateSmallDelta(float deltaTime, MovementUpdateDeltas output) => NativeBindings.SF_MovementControllerAI_UpdateSmallDelta(self.Address, deltaTime, output.Address);
     }
 }

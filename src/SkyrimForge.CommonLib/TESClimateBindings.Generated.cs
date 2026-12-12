@@ -9,6 +9,9 @@ public static class TESClimateBindings
 {
     extension(TESClimate self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitDefaults() => NativeBindings.SF_TESClimate_InitDefaults(self.Address);
         public TESModel NightSky => TESModel.FromAddress(NativeBindings.SF_TESClimate_NightSky_Get(self.Address));
         public ReadableGameList<TESTexture> SkyObjects => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESClimate_SkyObjects(address, ref first, capacity), TESTexture.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESClimate_SkyObjects));
         public TESClimate.Timing GetTiming() => TESClimate.Timing.FromAddress(NativeBindings.SF_TESClimate_Timing_Get(self.Address));

@@ -32,6 +32,9 @@ public static class FactionBindings
         public bool IgnoresStealing() => NativeBindings.SF_TESFaction_IgnoresStealing(self.Address);
         public bool IgnoresTrespass() => NativeBindings.SF_TESFaction_IgnoresTrespass(self.Address);
         public bool IgnoresWerewolf() => NativeBindings.SF_TESFaction_IgnoresWerewolf(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int InitReactions() => NativeBindings.SF_TESFaction_InitReactions(self.Address);
         public bool IsFactionInCrimeGroup(Faction other) => NativeBindings.SF_TESFaction_IsFactionInCrimeGroup(self.Address, other.Address);
         public bool IsPlayerEnemy() => NativeBindings.SF_TESFaction_IsPlayerEnemy(self.Address);
         public bool IsPlayerExpelled() => NativeBindings.SF_TESFaction_IsPlayerExpelled(self.Address);

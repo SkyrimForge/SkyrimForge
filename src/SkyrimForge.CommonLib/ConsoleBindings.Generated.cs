@@ -10,7 +10,6 @@ public static class ConsoleBindings
     extension(Console self)
     {
         public Console.RUNTIME_DATA RuntimeData => Console.RUNTIME_DATA.FromAddress(NativeBindings.SF_Console_GetRuntimeData(self.Address));
-        public Console.RUNTIME_DATA2 RuntimeData2 => Console.RUNTIME_DATA2.FromAddress(NativeBindings.SF_Console_GetRuntimeData2(self.Address));
         public void SetSelectedRef(ObjectReference? handle) => NativeBindings.SF_Console_SetSelectedRef(self.Address, handle?.Address ?? 0);
         public Console.EXTENDED_CONSOLE_DATA? TryGetExtendedConsoleData() => Console.EXTENDED_CONSOLE_DATA.OrNull(NativeBindings.SF_Console_TryGetExtendedConsoleData(self.Address));
     }

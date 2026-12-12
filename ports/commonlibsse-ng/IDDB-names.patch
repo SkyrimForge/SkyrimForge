@@ -1,5 +1,5 @@
 diff --git a/include/REL/IDDB.h b/include/REL/IDDB.h
-index ea0d774..9cc70d1 100644
+index ea0d7746..e9c51963 100644
 --- a/include/REL/IDDB.h
 +++ b/include/REL/IDDB.h
 @@ -133,6 +133,19 @@ namespace REL

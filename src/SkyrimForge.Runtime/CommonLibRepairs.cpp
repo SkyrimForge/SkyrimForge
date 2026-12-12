@@ -2,46 +2,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <type_traits>
-#include <utility>
-
-// CommonLib declares the third parameter as a Variable&, and it is a BSTSmartPointer<IStackCallbackFunctor>&.
-// Called as declared, it reads the Variable's type as the callback pointer.
-extern "C" bool SF_Repair_BSScript__IVirtualMachine_GetPropertyValue(
-	RE::BSScript::Internal::VirtualMachine* machine, RE::BSScript::Object* object,
-	const char* propertyName, RE::BSScript::IStackCallbackFunctor* callback)
-{
-	// At the ABI a reference to either type is one pointer.
-	RE::BSTSmartPointer<RE::BSScript::Object> objectReference(object);
-	RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callbackReference(callback);
-	RE::BSScript::Variable& variable = *reinterpret_cast<RE::BSScript::Variable*>(&callbackReference);
-	return machine->GetPropertyValue(objectReference, propertyName, variable);
-}
-
-// SetPropertyValue takes a fourth parameter, the callback, which CommonLib omits. Without it the write is lost and the call still returns true.
-// VR's table has New_1B and New_1D before SetPropertyValue's entry.
-namespace
-{
-	constexpr std::ptrdiff_t setPropertyValueSlot = 0x20;
-	constexpr std::ptrdiff_t setPropertyValueVrSlot = 0x22;
-}
-
-extern "C" bool SF_Repair_BSScript__IVirtualMachine_SetPropertyValue(
-	RE::BSScript::Internal::VirtualMachine* machine, RE::BSScript::Object* object,
-	const char* propertyName, RE::BSScript::Variable* value,
-	RE::BSScript::IStackCallbackFunctor* callback)
-{
-	using SetPropertyValueFunction = bool(RE::BSScript::IVirtualMachine*, RE::BSTSmartPointer<RE::BSScript::Object>&,
-		const char*, RE::BSScript::Variable&,
-		RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor>&);
-
-	RE::BSScript::IVirtualMachine* virtualMachine = static_cast<RE::BSScript::IVirtualMachine*>(machine);
-
-	RE::BSTSmartPointer<RE::BSScript::Object> objectReference(object);
-	RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callbackReference(callback);
-	return REL::RelocateVirtual<SetPropertyValueFunction>(setPropertyValueSlot, setPropertyValueVrSlot, virtualMachine,
-		objectReference, propertyName, *value, callbackReference);
-}
 
 // The game's GetDataAsString takes the TESPackage as a second argument, which CommonLib omits, so the declared call passes whatever the register contains.
 // For a location naming an alias, the game's function tests the package for null, so a null package is safe.

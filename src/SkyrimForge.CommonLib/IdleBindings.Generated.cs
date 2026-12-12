@@ -16,6 +16,12 @@ public static class IdleBindings
         public TESCondition Conditions => TESCondition.FromAddress(NativeBindings.SF_TESIdleForm_Conditions_Get(self.Address));
         public IDLE_DATA Data => IDLE_DATA.FromAddress(NativeBindings.SF_TESIdleForm_Data_Get(self.Address));
         public string FormEditorID => BindingUtility.CopyNonNullString(NativeBindings.SF_TESIdleForm_FormEditorID_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public NiFormArray? GetOrCreateChildIdles() => NiFormArray.OrNull(NativeBindings.SF_TESIdleForm_GetOrCreateChildIdles(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool LinkIntoIdleTree() => NativeBindings.SF_TESIdleForm_LinkIntoIdleTree(self.Address);
         public Idle? ParentIdle { get => Idle.OrNull(NativeBindings.SF_TESIdleForm_ParentIdle_Get(self.Address)); set => NativeBindings.SF_TESIdleForm_ParentIdle_Set(self.Address, value?.Address ?? 0); }
         public Idle? PrevIdle { get => Idle.OrNull(NativeBindings.SF_TESIdleForm_PrevIdle_Get(self.Address)); set => NativeBindings.SF_TESIdleForm_PrevIdle_Set(self.Address, value?.Address ?? 0); }
     }

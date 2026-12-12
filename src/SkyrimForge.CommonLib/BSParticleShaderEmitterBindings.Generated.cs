@@ -11,9 +11,12 @@ public static class BSParticleShaderEmitterBindings
     {
         public float Alpha { get => NativeBindings.SF_BSParticleShaderEmitter_Alpha_Get(self.Address); set => NativeBindings.SF_BSParticleShaderEmitter_Alpha_Set(self.Address, value); }
         public BSParticleShaderEmitter.EMITTER_TYPE EmitterType { get => (BSParticleShaderEmitter.EMITTER_TYPE)NativeBindings.SF_BSParticleShaderEmitter_EmitterType_Get(self.Address); set => NativeBindings.SF_BSParticleShaderEmitter_EmitterType_Set(self.Address, (ushort)value); }
-        public bool Generate(bool arg1, ref NiPoint3 arg2, ref NiPoint3 arg3) => NativeBindings.SF_BSParticleShaderEmitter_Generate(self.Address, arg1, ref arg2, ref arg3);
+        public bool Generate(bool worldSpace, ref NiPoint3 position, ref NiPoint3 direction) => NativeBindings.SF_BSParticleShaderEmitter_Generate(self.Address, worldSpace, ref position, ref direction);
         public float GenerateReminder { get => NativeBindings.SF_BSParticleShaderEmitter_GenerateReminder_Get(self.Address); set => NativeBindings.SF_BSParticleShaderEmitter_GenerateReminder_Set(self.Address, value); }
         public NiAVObject? GetBoundsObject() => NiAVObject.OrNull(NativeBindings.SF_BSParticleShaderEmitter_GetBoundsObject(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitializeParticleData() => NativeBindings.SF_BSParticleShaderEmitter_InitializeParticleData(self.Address);
         public ReadableGameList<BSParticleShaderEmitter.ParticleData> InstanceData => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSParticleShaderEmitter_InstanceData(address, ref first, capacity), BSParticleShaderEmitter.ParticleData.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSParticleShaderEmitter_InstanceData));
         public float MaxParticleRatio { get => NativeBindings.SF_BSParticleShaderEmitter_MaxParticleRatio_Get(self.Address); set => NativeBindings.SF_BSParticleShaderEmitter_MaxParticleRatio_Set(self.Address, value); }
         public ushort ParticleCount { get => NativeBindings.SF_BSParticleShaderEmitter_ParticleCount_Get(self.Address); set => NativeBindings.SF_BSParticleShaderEmitter_ParticleCount_Set(self.Address, value); }

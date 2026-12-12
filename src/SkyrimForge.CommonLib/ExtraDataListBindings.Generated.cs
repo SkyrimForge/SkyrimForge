@@ -15,6 +15,9 @@ public static class ExtraDataListBindings
         public void AddActivateRefChild<TObjectReference>(TObjectReference childRef) where TObjectReference : IObjectReference => NativeBindings.SF_ExtraDataList_AddActivateRefChild(self.Address, childRef.Address);
         public ObjectReference? GetAshPileRef() => ObjectReference.OrNull(NativeBindings.SF_ExtraDataList_GetAshPileRef(self.Address));
         public BSExtraData? GetByType(ExtraDataType type) => BSExtraData.OrNull(NativeBindings.SF_ExtraDataList_GetByType(self.Address, type));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public CellMopp? GetCellMopp() => CellMopp.OrNull(NativeBindings.SF_ExtraDataList_GetCellMopp(self.Address));
         public int GetCount() => NativeBindings.SF_ExtraDataList_GetCount(self.Address);
         public string? GetDisplayName<TTESBoundObject>(TTESBoundObject baseObject) where TTESBoundObject : ITESBoundObject => Marshal.PtrToStringUTF8(NativeBindings.SF_ExtraDataList_GetDisplayName(self.Address, baseObject.Address));
         public EncounterZone? GetEncounterZone() => EncounterZone.OrNull(NativeBindings.SF_ExtraDataList_GetEncounterZone(self.Address));
@@ -25,6 +28,9 @@ public static class ExtraDataListBindings
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public float GetObjectHealth() => NativeBindings.SF_ExtraDataList_GetObjectHealth(self.Address);
         public Form? GetOwner() => Form.OrNull(NativeBindings.SF_ExtraDataList_GetOwner(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public DialogueItem? GetSayToTopicInfoItem() => DialogueItem.OrNull(NativeBindings.SF_ExtraDataList_GetSayToTopicInfoItem(self.Address));
         public SOUL_LEVEL GetSoulLevel() => NativeBindings.SF_ExtraDataList_GetSoulLevel(self.Address);
         public ObjectReference? GetTeleportLinkedDoor() => ObjectReference.OrNull(NativeBindings.SF_ExtraDataList_GetTeleportLinkedDoor(self.Address));
         public bool GetWorn() => NativeBindings.SF_ExtraDataList_GetWorn(self.Address);
@@ -33,11 +39,15 @@ public static class ExtraDataListBindings
         public bool IsInventoryStackable(bool ignoreWorn) => NativeBindings.SF_ExtraDataList_IsInventoryStackable(self.Address, ignoreWorn);
         public bool Remove<TBSExtraData>(ExtraDataType type, TBSExtraData toRemove) where TBSExtraData : IBSExtraData => NativeBindings.SF_ExtraDataList_Remove(self.Address, type, toRemove.Address);
         public bool RemoveByType(ExtraDataType type) => NativeBindings.SF_ExtraDataList_RemoveByType(self.Address, type);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RemoveSayToTopicInfo() => NativeBindings.SF_ExtraDataList_RemoveSayToTopicInfo(self.Address);
         public void SetActivateParent<TObjectReference>(TObjectReference parentRef, float delay) where TObjectReference : IObjectReference => NativeBindings.SF_ExtraDataList_SetActivateParent(self.Address, parentRef.Address, delay);
         public void SetCount(ushort count) => NativeBindings.SF_ExtraDataList_SetCount(self.Address, count);
         public void SetEnchantment(Enchantment enchantment, ushort chargeAmount, bool removeOnUnequip) => NativeBindings.SF_ExtraDataList_SetEnchantment(self.Address, enchantment.Address, chargeAmount, removeOnUnequip);
         public void SetEncounterZone(EncounterZone zone) => NativeBindings.SF_ExtraDataList_SetEncounterZone(self.Address, zone.Address);
         public void SetExtraFlags(ExtraFlags.Flag flags, bool enable) => NativeBindings.SF_ExtraDataList_SetExtraFlags(self.Address, flags, enable);
+        public void SetHeadingTargetRefHandle(ObjectReference? handle) => NativeBindings.SF_ExtraDataList_SetHeadingTargetRefHandle(self.Address, handle?.Address ?? 0);
         public void SetInventoryChanges(InventoryChanges changes) => NativeBindings.SF_ExtraDataList_SetInventoryChanges(self.Address, changes.Address);
         public void SetLevCreaModifier(LEV_CREA_MODIFIER modifier) => NativeBindings.SF_ExtraDataList_SetLevCreaModifier(self.Address, modifier);
         public void SetLinkedRef(ObjectReference? targetRef, Keyword? keyword) => NativeBindings.SF_ExtraDataList_SetLinkedRef(self.Address, targetRef?.Address ?? 0, keyword?.Address ?? 0);

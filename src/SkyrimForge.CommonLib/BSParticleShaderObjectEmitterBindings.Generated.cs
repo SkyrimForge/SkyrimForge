@@ -7,7 +7,7 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class BSParticleShaderObjectEmitterBindings
 {
-    extension(BSParticleShaderObjectEmitter self)
+    extension<T>(T self) where T : IBSParticleShaderObjectEmitter
     {
         public NiAVObject? BoundsObject { get => NiAVObject.OrNull(NativeBindings.SF_BSParticleShaderObjectEmitter_BoundsObject_Get(self.Address)); set => NativeBindings.SF_BSParticleShaderObjectEmitter_BoundsObject_Set(self.Address, value?.Address ?? 0); }
         public NiAVObject? GetObjectAt(ulong index) => NiAVObject.OrNull(NativeBindings.SF_BSParticleShaderObjectEmitter_GetObjectAt(self.Address, index));

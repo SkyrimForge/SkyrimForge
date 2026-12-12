@@ -14,7 +14,7 @@ public static class RaceSexMenu__RUNTIME_DATABindings
         /// Returns a view of unused zero-initialized memory on Skyrim VR, where VR_RUNTIME_DATA declares no camera of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA_camera, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_RaceSexMenu_VR_RUNTIME_DATA_camera, DiagnosticId = "SF0002")]
         public RaceSexCamera Camera => RaceSexCamera.FromAddress(NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_Camera_Get(self.Address));
         public IReadOnlyList<HeadPart> GetHeadParts(int index) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_HeadParts(self.Address, index, ref first, capacity), HeadPart.OrNull);
         public IReadOnlyList<RaceComponent> GetSliderData(int index) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_RaceSexMenu__RUNTIME_DATA_SliderData(self.Address, index, ref first, capacity), RaceComponent.OrNull);

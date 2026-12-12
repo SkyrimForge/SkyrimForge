@@ -15,9 +15,9 @@ public static class MessageBoxDataBindings
         public IMessageBoxCallback? Callback => IMessageBoxCallback.OrNull(NativeBindings.SF_MessageBoxData_Callback_Get(self.Address));
         public int CancelButtonIndex { get => NativeBindings.SF_MessageBoxData_CancelButtonIndex_Get(self.Address); set => NativeBindings.SF_MessageBoxData_CancelButtonIndex_Set(self.Address, value); }
         public bool IsCancellable { get => NativeBindings.SF_MessageBoxData_IsCancellable_Get(self.Address); set => NativeBindings.SF_MessageBoxData_IsCancellable_Set(self.Address, value); }
-        public int MenuDepth { get => NativeBindings.SF_MessageBoxData_MenuDepth_Get(self.Address); set => NativeBindings.SF_MessageBoxData_MenuDepth_Set(self.Address, value); }
+        public UI_DEPTH_PRIORITY MenuDepth { get => (UI_DEPTH_PRIORITY)NativeBindings.SF_MessageBoxData_MenuDepth_Get(self.Address); set => NativeBindings.SF_MessageBoxData_MenuDepth_Set(self.Address, (int)value); }
         public bool UseHtml { get => NativeBindings.SF_MessageBoxData_UseHtml_Get(self.Address); set => NativeBindings.SF_MessageBoxData_UseHtml_Set(self.Address, value); }
         public bool VerticalButtons { get => NativeBindings.SF_MessageBoxData_VerticalButtons_Get(self.Address); set => NativeBindings.SF_MessageBoxData_VerticalButtons_Set(self.Address, value); }
-        public int WarningType { get => NativeBindings.SF_MessageBoxData_WarningType_Get(self.Address); set => NativeBindings.SF_MessageBoxData_WarningType_Set(self.Address, value); }
+        public WARNING_TYPES WarningType { get => (WARNING_TYPES)NativeBindings.SF_MessageBoxData_WarningType_Get(self.Address); set => NativeBindings.SF_MessageBoxData_WarningType_Set(self.Address, (int)value); }
     }
 }

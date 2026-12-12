@@ -9,10 +9,23 @@ public static class BSScript__ByteCode__PackedInstructionStreamBindings
 {
     extension(BSScript.ByteCode.PackedInstructionStream self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_Delete(self.Address);
+        public void ForEachInstruction(BSScript.ByteCode.PackedInstructionStream.InstructionFunctor functor) => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_ForEachInstruction(self.Address, functor.Address);
+        public uint GetBitOffsetForInstructionNumber(uint instructionNumber) => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_GetBitOffsetForInstructionNumber(self.Address, instructionNumber);
+        public uint GetInstructionNumberForOffset(uint bitOffset) => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_GetInstructionNumberForOffset(self.Address, bitOffset);
         public nint Instructions => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_Instructions_Get(self.Address);
         public ushort JumpTargetBitCount { get => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_JumpTargetBitCount_Get(self.Address); set => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_JumpTargetBitCount_Set(self.Address, value); }
         public sbyte LocalVariableBitCount { get => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_LocalVariableBitCount_Get(self.Address); set => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_LocalVariableBitCount_Set(self.Address, value); }
         public sbyte MemberVariableBitCount { get => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_MemberVariableBitCount_Get(self.Address); set => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_MemberVariableBitCount_Set(self.Address, value); }
         public uint NumInstructionBits { get => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_NumInstructionBits_Get(self.Address); set => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_NumInstructionBits_Set(self.Address, value); }
+        public void Release() => NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_Release(self.Address);
+    }
+
+    extension(BSScript.ByteCode.PackedInstructionStream)
+    {
+        /// <summary>Allocates RE::BSScript::ByteCode::PackedInstructionStream on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static BSScript.ByteCode.PackedInstructionStream New() => BSScript.ByteCode.PackedInstructionStream.FromAddress(NativeBindings.SF_BSScript__ByteCode__PackedInstructionStream_New());
     }
 }

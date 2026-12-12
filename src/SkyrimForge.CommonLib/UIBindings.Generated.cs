@@ -11,7 +11,6 @@ public static class UIBindings
 {
     extension(UI self)
     {
-        public bool ClosingAllMenus { get => NativeBindings.SF_UI_ClosingAllMenus_Get(self.Address); set => NativeBindings.SF_UI_ClosingAllMenus_Set(self.Address, value); }
         public bool GameIsPaused() => NativeBindings.SF_UI_GameIsPaused(self.Address);
         public IMenu? GetMenu(string menuName) => IMenu.OrNull(NativeBindings.SF_UI_GetMenu(self.Address, menuName ?? throw new System.ArgumentNullException(nameof(menuName))));
         public GFxMovieView? GetMovieView(string menuName) => GFxMovieView.OrNull(NativeBindings.SF_UI_GetMovieView(self.Address, menuName ?? throw new System.ArgumentNullException(nameof(menuName))));
@@ -28,8 +27,6 @@ public static class UIBindings
         public bool IsUsingCustomRendering() => NativeBindings.SF_UI_IsUsingCustomRendering(self.Address);
         public ReadableGameList<KeyValuePair<string, UI.UIMenuEntry>> MenuMap => new(self.Address, static address => Sequences.Read((ref Entry_string_UI_UIMenuEntry first, int capacity) => NativeBindings.SF_UI_MenuMap(address, ref first, capacity), entry => Marshal.PtrToStringUTF8(entry.Key) is { } k && UI.UIMenuEntry.OrNull(entry.Value) is { } v ? Sequences.Pair(k, v) : null), static address => GameListUtility.Count<Entry_string_UI_UIMenuEntry>(address, NativeBindings.SF_UI_MenuMap));
         public RemoveOnlyGameList<IMenu> MenuStack => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_UI_MenuStack(address, ref first, capacity), IMenu.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_UI_MenuStack), static address => NativeBindings.SF_UI_MenuStack_Clear(address), static (address, index) => NativeBindings.SF_UI_MenuStack_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_UI_MenuStack(address, ref first, capacity), IMenu.OrNull) };
-        public bool MenuSystemVisible { get => NativeBindings.SF_UI_MenuSystemVisible_Get(self.Address); set => NativeBindings.SF_UI_MenuSystemVisible_Set(self.Address, value); }
-        public bool Modal { get => NativeBindings.SF_UI_Modal_Get(self.Address); set => NativeBindings.SF_UI_Modal_Set(self.Address, value); }
         public uint NumAllowSaving { get => NativeBindings.SF_UI_NumAllowSaving_Get(self.Address); set => NativeBindings.SF_UI_NumAllowSaving_Set(self.Address, value); }
         public uint NumApplicationMenus { get => NativeBindings.SF_UI_NumApplicationMenus_Get(self.Address); set => NativeBindings.SF_UI_NumApplicationMenus_Set(self.Address, value); }
         public uint NumCustomRendering { get => NativeBindings.SF_UI_NumCustomRendering_Get(self.Address); set => NativeBindings.SF_UI_NumCustomRendering_Set(self.Address, value); }
@@ -38,7 +35,7 @@ public static class UIBindings
         public uint NumItemMenus { get => NativeBindings.SF_UI_NumItemMenus_Get(self.Address); set => NativeBindings.SF_UI_NumItemMenus_Set(self.Address, value); }
         public uint NumPausesGame { get => NativeBindings.SF_UI_NumPausesGame_Get(self.Address); set => NativeBindings.SF_UI_NumPausesGame_Set(self.Address, value); }
         public BSSpinLock ProcessMessagesLock => BSSpinLock.FromAddress(NativeBindings.SF_UI_ProcessMessagesLock_Get(self.Address));
+        public UI.RUNTIME_DATA RuntimeData => UI.RUNTIME_DATA.FromAddress(NativeBindings.SF_UI_GetRuntimeData(self.Address));
         public void ShowMenus(bool show) => NativeBindings.SF_UI_ShowMenus(self.Address, show);
-        public BSTimer UiTimer => BSTimer.FromAddress(NativeBindings.SF_UI_UiTimer_Get(self.Address));
     }
 }

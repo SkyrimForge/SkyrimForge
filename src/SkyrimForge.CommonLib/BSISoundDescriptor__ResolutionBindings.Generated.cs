@@ -10,12 +10,21 @@ public static class BSISoundDescriptor__ResolutionBindings
     extension(BSISoundDescriptor.Resolution self)
     {
         public uint AlternateFormID { get => NativeBindings.SF_BSISoundDescriptor__Resolution_AlternateFormID_Get(self.Address); set => NativeBindings.SF_BSISoundDescriptor__Resolution_AlternateFormID_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSISoundDescriptor__Resolution_Delete(self.Address);
         public uint Flags { get => NativeBindings.SF_BSISoundDescriptor__Resolution_Flags_Get(self.Address); set => NativeBindings.SF_BSISoundDescriptor__Resolution_Flags_Set(self.Address, value); }
         public uint FormID { get => NativeBindings.SF_BSISoundDescriptor__Resolution_FormID_Get(self.Address); set => NativeBindings.SF_BSISoundDescriptor__Resolution_FormID_Set(self.Address, value); }
-        public ReadableGameList<BSAudioMonitor.Request> MonitorRequests => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests(address, ref first, capacity), BSAudioMonitor.Request.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests(address, ref first, capacity), BSAudioMonitor.Request.OrNull) };
+        public GameList<BSAudioMonitor.Request> MonitorRequests => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests(address, ref first, capacity), BSAudioMonitor.Request.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests), static (address, value) => NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests_PushBack(address, value.Address), static address => NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests_Clear(address), static (address, index) => NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSISoundDescriptor__Resolution_MonitorRequests(address, ref first, capacity), BSAudioMonitor.Request.OrNull) };
         public BSISoundOutputModel? OutputModel { get => BSISoundOutputModel.OrNull(NativeBindings.SF_BSISoundDescriptor__Resolution_OutputModel_Get(self.Address)); set => NativeBindings.SF_BSISoundDescriptor__Resolution_OutputModel_Set(self.Address, value?.Address ?? 0); }
         public BSISoundDescriptor.BSIPlaybackCharacteristics? PlaybackCharacteristics { get => BSISoundDescriptor.BSIPlaybackCharacteristics.OrNull(NativeBindings.SF_BSISoundDescriptor__Resolution_PlaybackCharacteristics_Get(self.Address)); set => NativeBindings.SF_BSISoundDescriptor__Resolution_PlaybackCharacteristics_Set(self.Address, value?.Address ?? 0); }
         public BSResource.ID ResourceID => BSResource.ID.FromAddress(NativeBindings.SF_BSISoundDescriptor__Resolution_ResourceID_Get(self.Address));
         public BSISoundCategory? SoundCategory { get => BSISoundCategory.OrNull(NativeBindings.SF_BSISoundDescriptor__Resolution_SoundCategory_Get(self.Address)); set => NativeBindings.SF_BSISoundDescriptor__Resolution_SoundCategory_Set(self.Address, value?.Address ?? 0); }
+    }
+
+    extension(BSISoundDescriptor.Resolution)
+    {
+        /// <summary>Allocates RE::BSISoundDescriptor::Resolution on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static BSISoundDescriptor.Resolution New() => BSISoundDescriptor.Resolution.FromAddress(NativeBindings.SF_BSISoundDescriptor__Resolution_New());
     }
 }

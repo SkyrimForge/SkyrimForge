@@ -10,8 +10,10 @@ public static class NiParticleInfoBindings
     extension(NiParticleInfo self)
     {
         public float Age { get => NativeBindings.SF_NiParticleInfo_Age_Get(self.Address); set => NativeBindings.SF_NiParticleInfo_Age_Set(self.Address, value); }
+        public ushort Code { get => NativeBindings.SF_NiParticleInfo_Code_Get(self.Address); set => NativeBindings.SF_NiParticleInfo_Code_Set(self.Address, value); }
         /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
         public void Delete() => NativeBindings.SF_NiParticleInfo_Delete(self.Address);
+        public ushort Generation { get => NativeBindings.SF_NiParticleInfo_Generation_Get(self.Address); set => NativeBindings.SF_NiParticleInfo_Generation_Set(self.Address, value); }
         public float LastUpdate { get => NativeBindings.SF_NiParticleInfo_LastUpdate_Get(self.Address); set => NativeBindings.SF_NiParticleInfo_LastUpdate_Set(self.Address, value); }
         public float Lifespan { get => NativeBindings.SF_NiParticleInfo_Lifespan_Get(self.Address); set => NativeBindings.SF_NiParticleInfo_Lifespan_Set(self.Address, value); }
         public NiPoint3 Velocity { get => NativeBindings.SF_NiParticleInfo_Velocity_Get(self.Address); set => NativeBindings.SF_NiParticleInfo_Velocity_Set(self.Address, value); }

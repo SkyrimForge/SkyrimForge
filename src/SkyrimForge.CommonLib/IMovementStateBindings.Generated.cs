@@ -10,8 +10,24 @@ public static class IMovementStateBindings
     extension<T>(T self) where T : IMovementState_
     {
         public bool CanStrafe() => NativeBindings.SF_IMovementState_CanStrafe(self.Address);
-        public void DoGetMovementRotation(ref NiPoint3 rotation) => NativeBindings.SF_IMovementState_DoGetMovementRotation(self.Address, ref rotation);
+        public hkpCharacterStateTypes.hkpCharacterStateType DoGetCharacterState() => NativeBindings.SF_IMovementState_DoGetCharacterState(self.Address);
+        public bool DoGetCurrentMaxSpeeds(Movement.MaxSpeeds retMaxSpeeds) => NativeBindings.SF_IMovementState_DoGetCurrentMaxSpeeds(self.Address, retMaxSpeeds.Address);
+        public IMovementParameters? DoGetDefaultMovementParameters() => IMovementParameters.OrNull(NativeBindings.SF_IMovementState_DoGetDefaultMovementParameters(self.Address));
+        public void DoGetEulerAngles(ref NiPoint3 retAngles) => NativeBindings.SF_IMovementState_DoGetEulerAngles(self.Address, ref retAngles);
+        public bool DoGetIdleThresholds(Movement.IdleThresholds unk) => NativeBindings.SF_IMovementState_DoGetIdleThresholds(self.Address, unk.Address);
+        public void DoGetLocation(ref NiPoint3 retLocation) => NativeBindings.SF_IMovementState_DoGetLocation(self.Address, ref retLocation);
+        public float DoGetLookingHeight() => NativeBindings.SF_IMovementState_DoGetLookingHeight(self.Address);
+        public bool DoGetMountedByPlayer() => NativeBindings.SF_IMovementState_DoGetMountedByPlayer(self.Address);
+        public float DoGetMovementHeight() => NativeBindings.SF_IMovementState_DoGetMovementHeight(self.Address);
+        public float DoGetMovementLength() => NativeBindings.SF_IMovementState_DoGetMovementLength(self.Address);
+        public float DoGetMovementRadius() => NativeBindings.SF_IMovementState_DoGetMovementRadius(self.Address);
+        public void DoGetMovementRotation(ref NiPoint3 retMovementRotation) => NativeBindings.SF_IMovementState_DoGetMovementRotation(self.Address, ref retMovementRotation);
         public float DoGetMovementSpeed() => NativeBindings.SF_IMovementState_DoGetMovementSpeed(self.Address);
+        public float DoGetMovementWidth() => NativeBindings.SF_IMovementState_DoGetMovementWidth(self.Address);
+        public uint DoGetNumericID() => NativeBindings.SF_IMovementState_DoGetNumericID(self.Address);
+        public void DoGetPathingLocation(BSPathingLocation retLocation) => NativeBindings.SF_IMovementState_DoGetPathingLocation(self.Address, retLocation.Address);
         public float DoGetRotationSpeed() => NativeBindings.SF_IMovementState_DoGetRotationSpeed(self.Address);
+        public bool DoGetUseVelocityObstacles() => NativeBindings.SF_IMovementState_DoGetUseVelocityObstacles(self.Address);
+        public bool DoMakeDefaultMovementParameters(IMovementParameters? parameters) => NativeBindings.SF_IMovementState_DoMakeDefaultMovementParameters(self.Address, parameters?.Address ?? 0);
     }
 }

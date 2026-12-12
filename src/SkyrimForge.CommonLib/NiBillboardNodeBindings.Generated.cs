@@ -9,6 +9,7 @@ public static class NiBillboardNodeBindings
 {
     extension(NiBillboardNode self)
     {
+        public NiBillboardNode.BILLBOARD_RUNTIME_DATA BillboardRuntimeData => NiBillboardNode.BILLBOARD_RUNTIME_DATA.FromAddress(NativeBindings.SF_NiBillboardNode_GetBillboardRuntimeData(self.Address));
         public NiBillboardNode.FaceMode GetMode() => NativeBindings.SF_NiBillboardNode_GetMode(self.Address);
         public void SetMode(NiBillboardNode.FaceMode mode) => NativeBindings.SF_NiBillboardNode_SetMode(self.Address, mode);
     }

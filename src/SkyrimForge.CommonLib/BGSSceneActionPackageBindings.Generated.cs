@@ -11,4 +11,11 @@ public static class BGSSceneActionPackageBindings
     {
         public GameList<Package> Packages => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BGSSceneActionPackage_Packages(address, ref first, capacity), Package.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BGSSceneActionPackage_Packages), static (address, value) => NativeBindings.SF_BGSSceneActionPackage_Packages_PushBack(address, value.Address), static address => NativeBindings.SF_BGSSceneActionPackage_Packages_Clear(address), static (address, index) => NativeBindings.SF_BGSSceneActionPackage_Packages_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BGSSceneActionPackage_Packages(address, ref first, capacity), Package.OrNull) };
     }
+
+    extension(BGSSceneActionPackage)
+    {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public static BSContainer.ForEachResult TryStartPackage<TPackage>(nint context, TPackage package) where TPackage : IPackage => NativeBindings.SF_BGSSceneActionPackage_TryStartPackage(context, package.Address);
+    }
 }

@@ -17,7 +17,7 @@ public static class IMenuBindings
         public bool AssignCursorToRenderer() => NativeBindings.SF_IMenu_AssignCursorToRenderer(self.Address);
         public bool CompanionAppAllowed() => NativeBindings.SF_IMenu_CompanionAppAllowed(self.Address);
         public bool CustomRendering() => NativeBindings.SF_IMenu_CustomRendering(self.Address);
-        public sbyte DepthPriority { get => NativeBindings.SF_IMenu_DepthPriority_Get(self.Address); set => NativeBindings.SF_IMenu_DepthPriority_Set(self.Address, value); }
+        public UI_DEPTH_PRIORITY DepthPriority { get => (UI_DEPTH_PRIORITY)NativeBindings.SF_IMenu_DepthPriority_Get(self.Address); set => NativeBindings.SF_IMenu_DepthPriority_Set(self.Address, (sbyte)value); }
         public bool DisablePauseMenu() => NativeBindings.SF_IMenu_DisablePauseMenu(self.Address);
         public bool DontHideCursorWhenTopmost() => NativeBindings.SF_IMenu_DontHideCursorWhenTopmost(self.Address);
         public bool FreezeFrameBackground() => NativeBindings.SF_IMenu_FreezeFrameBackground(self.Address);

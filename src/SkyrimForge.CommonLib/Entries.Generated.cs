@@ -252,6 +252,15 @@ internal struct Entry_ObjectReference_NiNode
     public nint Value;
 }
 
+// One entry of the container RE::TESObjectREFR* keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_ObjectReference_uint
+{
+    public nint Key;
+
+    public uint Value;
+}
+
 // One entry of the container RE::TESQuest* keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_Quest_TESQuestTarget
@@ -339,6 +348,24 @@ internal struct Entry_int_BSNavmeshInfo
 
 // One entry of the container std::int32_t keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
+internal struct Entry_int_NiAVObject
+{
+    public int Key;
+
+    public nint Value;
+}
+
+// One entry of the container std::int32_t keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_int_int
+{
+    public int Key;
+
+    public int Value;
+}
+
+// One entry of the container std::int32_t keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
 internal struct Entry_int_ushort
 {
     public int Key;
@@ -384,7 +411,34 @@ internal struct Entry_string_BSScript_ByteCode_Argument
 
 // One entry of the container const char* keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
+internal struct Entry_string_BSScript_IFunction
+{
+    public nint Key;
+
+    public nint Value;
+}
+
+// One entry of the container const char* keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BSScript_ObjectTypeInfo
+{
+    public nint Key;
+
+    public nint Value;
+}
+
+// One entry of the container const char* keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_string_BSScript_PropertyTypeInfo
+{
+    public nint Key;
+
+    public nint Value;
+}
+
+// One entry of the container const char* keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_string_BSScript_ReadableTypeInfo
 {
     public nint Key;
 
@@ -412,6 +466,15 @@ internal struct Entry_string_BSScript_UnlinkedTypes_Function
 // One entry of the container const char* keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Entry_string_BSScript_UnlinkedTypes_Property
+{
+    public nint Key;
+
+    public nint Value;
+}
+
+// One entry of the container const char* keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_string_BSScript_Variable
 {
     public nint Key;
 
@@ -798,6 +861,16 @@ internal struct Entry_ulong_SkyrimVM_InventoryEventFilterLists
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
+internal struct Entry_ulong_bool
+{
+    public ulong Key;
+
+    [MarshalAs(UnmanagedType.U1)]
+    public bool Value;
+}
+
+// One entry of the container unsigned long long keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_string
 {
     public ulong Key;
@@ -807,9 +880,27 @@ internal struct Entry_ulong_string
 
 // One entry of the container unsigned long long keys, as the native shim writes it.
 [StructLayout(LayoutKind.Sequential)]
+internal struct Entry_ulong_uint
+{
+    public ulong Key;
+
+    public uint Value;
+}
+
+// One entry of the container unsigned long long keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
 internal struct Entry_ulong_ulong
 {
     public ulong Key;
 
     public ulong Value;
+}
+
+// One entry of the container unsigned short keys, as the native shim writes it.
+[StructLayout(LayoutKind.Sequential)]
+internal struct Entry_ushort_BSNavmeshObstacleData
+{
+    public ushort Key;
+
+    public nint Value;
 }

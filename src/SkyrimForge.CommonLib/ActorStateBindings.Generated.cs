@@ -9,9 +9,14 @@ public static class ActorStateBindings
 {
     extension(ActorState self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float AccelerationToNormalized(float acceleration) => NativeBindings.SF_ActorState_AccelerationToNormalized(self.Address, acceleration);
         public ActorState.ActorState1 GetActorState1() => ActorState.ActorState1.FromAddress(NativeBindings.SF_ActorState_ActorState1_Get(self.Address));
         public ActorState.ActorState2 GetActorState2() => ActorState.ActorState2.FromAddress(NativeBindings.SF_ActorState_ActorState2_Get(self.Address));
-        public bool DoSetSitSleepState(SIT_SLEEP_STATE state) => NativeBindings.SF_ActorState_DoSetSitSleepState(self.Address, state);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float AngleAccelerationToNormalized(float value) => NativeBindings.SF_ActorState_AngleAccelerationToNormalized(self.Address, value);
         public ATTACK_STATE_ENUM GetAttackState() => NativeBindings.SF_ActorState_GetAttackState(self.Address);
         public FLY_STATE GetFlyState() => NativeBindings.SF_ActorState_GetFlyState(self.Address);
         public KNOCK_STATE_ENUM GetKnockState() => NativeBindings.SF_ActorState_GetKnockState(self.Address);
@@ -30,5 +35,29 @@ public static class ActorStateBindings
         public bool IsUnconscious() => NativeBindings.SF_ActorState_IsUnconscious(self.Address);
         public bool IsWalking() => NativeBindings.SF_ActorState_IsWalking(self.Address);
         public bool IsWeaponDrawn() => NativeBindings.SF_ActorState_IsWeaponDrawn(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float MovingTurnRateToNormalized(float turnRate) => NativeBindings.SF_ActorState_MovingTurnRateToNormalized(self.Address, turnRate);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float NormalizedToAcceleration(float normalized) => NativeBindings.SF_ActorState_NormalizedToAcceleration(self.Address, normalized);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float NormalizedToAngleAcceleration(float normalized) => NativeBindings.SF_ActorState_NormalizedToAngleAcceleration(self.Address, normalized);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float NormalizedToMovingTurnRate(float normalized) => NativeBindings.SF_ActorState_NormalizedToMovingTurnRate(self.Address, normalized);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float NormalizedToRotationSpeed(float normalized) => NativeBindings.SF_ActorState_NormalizedToRotationSpeed(self.Address, normalized);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float NormalizedToSpeed(float normalized) => NativeBindings.SF_ActorState_NormalizedToSpeed(self.Address, normalized);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float RotationSpeedToNormalized(float rotationSpeed) => NativeBindings.SF_ActorState_RotationSpeedToNormalized(self.Address, rotationSpeed);
+        public bool SetSitSleepState(SIT_SLEEP_STATE state) => NativeBindings.SF_ActorState_SetSitSleepState(self.Address, state);
+        public bool SetWeaponMagicDrawn(bool drawn) => NativeBindings.SF_ActorState_SetWeaponMagicDrawn(self.Address, drawn);
+        public float SpeedToNormalized(float speed) => NativeBindings.SF_ActorState_SpeedToNormalized(self.Address, speed);
     }
 }

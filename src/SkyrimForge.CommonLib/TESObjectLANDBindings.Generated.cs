@@ -10,10 +10,22 @@ public static class TESObjectLANDBindings
     extension(TESObjectLAND self)
     {
         public OBJ_LAND Data => OBJ_LAND.FromAddress(NativeBindings.SF_TESObjectLAND_Data_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public float GetLandFade() => NativeBindings.SF_TESObjectLAND_GetLandFade(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public TESLandTexture? GetLandTexture(NiPoint3? position) => TESLandTexture.OrNull(NativeBindings.SF_TESObjectLAND_GetLandTexture(self.Address, position.GetValueOrDefault(), position.HasValue));
         public Cell? GetSaveParentCell() => Cell.OrNull(NativeBindings.SF_TESObjectLAND_GetSaveParentCell(self.Address));
         public bool LoadVertices(bool load3D, bool createHavokData) => NativeBindings.SF_TESObjectLAND_LoadVertices(self.Address, load3D, createHavokData);
         public TESObjectLAND.LoadedLandData? LoadedData { get => TESObjectLAND.LoadedLandData.OrNull(NativeBindings.SF_TESObjectLAND_LoadedData_Get(self.Address)); set => NativeBindings.SF_TESObjectLAND_LoadedData_Set(self.Address, value?.Address ?? 0); }
         public Cell? ParentCell { get => Cell.OrNull(NativeBindings.SF_TESObjectLAND_ParentCell_Get(self.Address)); set => NativeBindings.SF_TESObjectLAND_ParentCell_Set(self.Address, value?.Address ?? 0); }
         public QueuedFile? QueuedTextures => QueuedFile.OrNull(NativeBindings.SF_TESObjectLAND_QueuedTextures_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetLandFade(float fade) => NativeBindings.SF_TESObjectLAND_SetLandFade(self.Address, fade);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateDistantTextureBlend() => NativeBindings.SF_TESObjectLAND_UpdateDistantTextureBlend(self.Address);
     }
 }

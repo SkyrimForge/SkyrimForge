@@ -10,6 +10,15 @@ public static class hkaAnnotationTrackBindings
     extension(hkaAnnotationTrack self)
     {
         public ReadableGameList<hkaAnnotationTrack.Annotation> Annotations => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkaAnnotationTrack_Annotations(address, ref first, capacity), hkaAnnotationTrack.Annotation.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkaAnnotationTrack_Annotations)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkaAnnotationTrack_Annotations(address, ref first, capacity), hkaAnnotationTrack.Annotation.OrNull) };
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_hkaAnnotationTrack_Delete(self.Address);
         public hkStringPtr TrackName => hkStringPtr.FromAddress(NativeBindings.SF_hkaAnnotationTrack_TrackName_Get(self.Address));
+    }
+
+    extension(hkaAnnotationTrack)
+    {
+        /// <summary>Allocates RE::hkaAnnotationTrack on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static hkaAnnotationTrack New() => hkaAnnotationTrack.FromAddress(NativeBindings.SF_hkaAnnotationTrack_New());
     }
 }

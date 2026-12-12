@@ -9,7 +9,13 @@ public static class TESReactionFormBindings
 {
     extension(TESReactionForm self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void FreeReactionList() => NativeBindings.SF_TESReactionForm_FreeReactionList(self.Address);
         public FormType GroupFormType { get => (FormType)NativeBindings.SF_TESReactionForm_GroupFormType_Get(self.Address); set => NativeBindings.SF_TESReactionForm_GroupFormType_Set(self.Address, (byte)value); }
         public AddOnlyGameList<GROUP_REACTION> Reactions => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESReactionForm_Reactions(address, ref first, capacity), GROUP_REACTION.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESReactionForm_Reactions), static (address, value) => NativeBindings.SF_TESReactionForm_Reactions_PushBack(address, value.Address)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESReactionForm_Reactions(address, ref first, capacity), GROUP_REACTION.OrNull) };
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetFightReaction<TForm>(TForm form, int reaction) where TForm : IForm => NativeBindings.SF_TESReactionForm_SetFightReaction(self.Address, form.Address, reaction);
     }
 }

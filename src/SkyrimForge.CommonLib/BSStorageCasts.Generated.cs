@@ -32,12 +32,6 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BSStorageCasts
 {
-    extension(BSMemStorage self)
-    {
-        public LoadStorageWrapper? AsLoadStorageWrapper() => LoadStorageWrapper.OrNull(NativeBindings.SF_BSStorageCast_LoadStorageWrapper(self.Address));
-        public SaveStorageWrapper? AsSaveStorageWrapper() => SaveStorageWrapper.OrNull(NativeBindings.SF_BSStorageCast_SaveStorageWrapper(self.Address));
-    }
-
     extension(SkyrimForge.Game.BSScript.IStore self)
     {
         public SkyrimForge.Game.SkyrimScript.Store? AsSkyrimScriptStore() => SkyrimForge.Game.SkyrimScript.Store.OrNull(NativeBindings.SF_BSStorageCast_SkyrimScript__Store(self.Address));
@@ -56,18 +50,6 @@ public static class BSStorageCasts
     extension<T>(T self) where T : IBSStorage
     {
         public BSStorage AsBSStorage() => BSStorage.FromAddress(self.Address);
-    }
-}
-
-/// <summary>
-/// The casts declared on every view implementing IBSMemStorage, each certain for those views.
-/// </summary>
-[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-public static class BSMemStorageCasts
-{
-    extension<T>(T self) where T : IBSMemStorage
-    {
-        public BSMemStorage AsBSMemStorage() => BSMemStorage.FromAddress(self.Address);
     }
 }
 

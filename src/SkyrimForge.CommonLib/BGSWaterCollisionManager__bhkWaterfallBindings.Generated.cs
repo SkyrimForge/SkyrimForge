@@ -10,6 +10,7 @@ public static class BGSWaterCollisionManager__bhkWaterfallBindings
     extension(BGSWaterCollisionManager.bhkWaterfall self)
     {
         public void AddOverlappingCollidable<ThkpCollidable>(ThkpCollidable collidable) where ThkpCollidable : IhkpCollidable => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_AddOverlappingCollidable(self.Address, collidable.Address);
+        public bhkRigidBody? Body { get => bhkRigidBody.OrNull(NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_Body_Get(self.Address)); set => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_Body_Set(self.Address, value?.Address ?? 0); }
         public void GetTransform(hkTransform outTransform) => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_GetTransform(self.Address, outTransform.Address);
         public bool IsActive() => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_IsActive(self.Address);
         public void RemoveOverlappingCollidable<ThkpCollidable>(ThkpCollidable collidable) where ThkpCollidable : IhkpCollidable => NativeBindings.SF_BGSWaterCollisionManager__bhkWaterfall_RemoveOverlappingCollidable(self.Address, collidable.Address);

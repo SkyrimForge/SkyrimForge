@@ -1,4 +1,5 @@
 diff --git a/src/RE/G/GFxValue.cpp b/src/RE/G/GFxValue.cpp
+index cc795264..89253b99 100644
 --- a/src/RE/G/GFxValue.cpp
 +++ b/src/RE/G/GFxValue.cpp
 @@ -736,13 +736,17 @@ namespace RE

@@ -9,14 +9,26 @@ public static class BSScript__PropertyTypeInfoBindings
 {
     extension(BSScript.PropertyTypeInfo self)
     {
-        public uint AutoVarIndex { get => NativeBindings.SF_BSScript__PropertyTypeInfo_AutoVarIndex_Get(self.Address); set => NativeBindings.SF_BSScript__PropertyTypeInfo_AutoVarIndex_Set(self.Address, value); }
+        public int AutoVarIndex { get => NativeBindings.SF_BSScript__PropertyTypeInfo_AutoVarIndex_Get(self.Address); set => NativeBindings.SF_BSScript__PropertyTypeInfo_AutoVarIndex_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
+        public void Delete() => NativeBindings.SF_BSScript__PropertyTypeInfo_Delete(self.Address);
         public string DocString { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__PropertyTypeInfo_DocString_Get(self.Address)); set => NativeBindings.SF_BSScript__PropertyTypeInfo_DocString_Set(self.Address, value); }
         public BSScript.IFunction? GetFunction => BSScript.IFunction.OrNull(NativeBindings.SF_BSScript__PropertyTypeInfo_GetFunction_Get(self.Address));
+        public void GetGetFunction(out BSScript.IFunction? outFunction) { NativeBindings.SF_BSScript__PropertyTypeInfo_GetGetFunction(self.Address, out nint outFunctionAddress); outFunction = BSScript.IFunction.OrNull(outFunctionAddress); }
+        public void GetSetFunction(out BSScript.IFunction? outFunction) { NativeBindings.SF_BSScript__PropertyTypeInfo_GetSetFunction(self.Address, out nint outFunctionAddress); outFunction = BSScript.IFunction.OrNull(outFunctionAddress); }
         public string ParentObjName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__PropertyTypeInfo_ParentObjName_Get(self.Address)); set => NativeBindings.SF_BSScript__PropertyTypeInfo_ParentObjName_Set(self.Address, value); }
-        public uint Permissions { get => NativeBindings.SF_BSScript__PropertyTypeInfo_Permissions_Get(self.Address); set => NativeBindings.SF_BSScript__PropertyTypeInfo_Permissions_Set(self.Address, value); }
+        public BSScript.PropertyTypeInfo.Permissions GetPermissions() => (BSScript.PropertyTypeInfo.Permissions)NativeBindings.SF_BSScript__PropertyTypeInfo_Permissions_Get(self.Address);
+        public void SetPermissions(BSScript.PropertyTypeInfo.Permissions value) => NativeBindings.SF_BSScript__PropertyTypeInfo_Permissions_Set(self.Address, (uint)value);
         public string PropertyName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_BSScript__PropertyTypeInfo_PropertyName_Get(self.Address)); set => NativeBindings.SF_BSScript__PropertyTypeInfo_PropertyName_Set(self.Address, value); }
         public BSScript.IFunction? SetFunction => BSScript.IFunction.OrNull(NativeBindings.SF_BSScript__PropertyTypeInfo_SetFunction_Get(self.Address));
         public BSScript.TypeInfo Type => BSScript.TypeInfo.FromAddress(NativeBindings.SF_BSScript__PropertyTypeInfo_Type_Get(self.Address));
         public uint UserFlags { get => NativeBindings.SF_BSScript__PropertyTypeInfo_UserFlags_Get(self.Address); set => NativeBindings.SF_BSScript__PropertyTypeInfo_UserFlags_Set(self.Address, value); }
+    }
+
+    extension(BSScript.PropertyTypeInfo)
+    {
+        /// <summary>Allocates RE::BSScript::PropertyTypeInfo on the game's heap.</summary>
+        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
+        public static BSScript.PropertyTypeInfo New() => BSScript.PropertyTypeInfo.FromAddress(NativeBindings.SF_BSScript__PropertyTypeInfo_New());
     }
 }

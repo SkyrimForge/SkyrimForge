@@ -9,7 +9,7 @@ public static class CombatTargetLocationSearchResultBindings
 {
     extension(CombatTargetLocationSearchResult self)
     {
-        public CombatTargetLocation? Ans { get => CombatTargetLocation.OrNull(NativeBindings.SF_CombatTargetLocationSearchResult_Ans_Get(self.Address)); set => NativeBindings.SF_CombatTargetLocationSearchResult_Ans_Set(self.Address, value?.Address ?? 0); }
-        public CombatTargetLocationSearch? Search { get => CombatTargetLocationSearch.OrNull(NativeBindings.SF_CombatTargetLocationSearchResult_Search_Get(self.Address)); set => NativeBindings.SF_CombatTargetLocationSearchResult_Search_Set(self.Address, value?.Address ?? 0); }
+        public CombatTargetLocation? Location => CombatTargetLocation.OrNull(NativeBindings.SF_CombatTargetLocationSearchResult_Location_Get(self.Address));
+        public CombatTargetLocationSearch? Search => CombatTargetLocationSearch.OrNull(NativeBindings.SF_CombatTargetLocationSearchResult_Search_Get(self.Address));
     }
 }

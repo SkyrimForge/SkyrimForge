@@ -14,6 +14,7 @@ public static class BSScript__ObjectBindPolicyBindings
         public BSSpinLock AttachedScriptsLock => BSSpinLock.FromAddress(NativeBindings.SF_BSScript__ObjectBindPolicy_AttachedScriptsLock_Get(self.Address));
         public BSScript.IVMObjectBindInterface? BindInterface { get => BSScript.IVMObjectBindInterface.OrNull(NativeBindings.SF_BSScript__ObjectBindPolicy_BindInterface_Get(self.Address)); set => NativeBindings.SF_BSScript__ObjectBindPolicy_BindInterface_Set(self.Address, value?.Address ?? 0); }
         public void BindObject(BSScript.Object_? objectPtr, ulong handle) => NativeBindings.SF_BSScript__ObjectBindPolicy_BindObject(self.Address, objectPtr?.Address ?? 0, handle);
+        public void ClearAll() => NativeBindings.SF_BSScript__ObjectBindPolicy_ClearAll(self.Address);
         public BSScript.IVirtualMachine? Vm { get => BSScript.IVirtualMachine.OrNull(NativeBindings.SF_BSScript__ObjectBindPolicy_Vm_Get(self.Address)); set => NativeBindings.SF_BSScript__ObjectBindPolicy_Vm_Set(self.Address, value?.Address ?? 0); }
     }
 }

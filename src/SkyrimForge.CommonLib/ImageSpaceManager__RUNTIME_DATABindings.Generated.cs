@@ -20,19 +20,19 @@ public static class ImageSpaceManager__RUNTIME_DATABindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no BSImagespaceShaderISExp of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA_BSImagespaceShaderISExp, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_ImageSpaceManager_VR_RUNTIME_DATA_BSImagespaceShaderISExp, DiagnosticId = "SF0002")]
         public ImageSpaceManager.ShaderHelper? BSImagespaceShaderISExp { get => ImageSpaceManager.ShaderHelper.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISExp_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISExp_Set(self.Address, value?.Address ?? 0); }
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no BSImagespaceShaderISLightingComposite of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA_BSImagespaceShaderISLightingComposite, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_ImageSpaceManager_VR_RUNTIME_DATA_BSImagespaceShaderISLightingComposite, DiagnosticId = "SF0002")]
         public ImageSpaceManager.ShaderHelper? BSImagespaceShaderISLightingComposite { get => ImageSpaceManager.ShaderHelper.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISLightingComposite_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISLightingComposite_Set(self.Address, value?.Address ?? 0); }
         /// <summary>
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no BSImagespaceShaderISPerlinNoiseCS of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA_BSImagespaceShaderISPerlinNoiseCS, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_ImageSpaceManager_VR_RUNTIME_DATA_BSImagespaceShaderISPerlinNoiseCS, DiagnosticId = "SF0002")]
         public ImageSpaceManager.ShaderHelper? BSImagespaceShaderISPerlinNoiseCS { get => ImageSpaceManager.ShaderHelper.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISPerlinNoiseCS_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISPerlinNoiseCS_Set(self.Address, value?.Address ?? 0); }
         public ImageSpaceManager.SAOEffectParams? BSImagespaceShaderISSAOBlurH { get => ImageSpaceManager.SAOEffectParams.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSAOBlurH_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSAOBlurH_Set(self.Address, value?.Address ?? 0); }
         public ImageSpaceManager.ShaderHelper? BSImagespaceShaderISSAOBlurHCS { get => ImageSpaceManager.ShaderHelper.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSAOBlurHCS_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderISSAOBlurHCS_Set(self.Address, value?.Address ?? 0); }
@@ -48,7 +48,7 @@ public static class ImageSpaceManager__RUNTIME_DATABindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_RUNTIME_DATA declares no BSImagespaceShaderReflectionsRayTracing of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_RUNTIME_DATA_BSImagespaceShaderReflectionsRayTracing, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_ImageSpaceManager_VR_RUNTIME_DATA_BSImagespaceShaderReflectionsRayTracing, DiagnosticId = "SF0002")]
         public ImageSpaceManager.ShaderHelper? BSImagespaceShaderReflectionsRayTracing { get => ImageSpaceManager.ShaderHelper.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderReflectionsRayTracing_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_BSImagespaceShaderReflectionsRayTracing_Set(self.Address, value?.Address ?? 0); }
         public ImageSpaceBaseData? ConsoleBaseData { get => ImageSpaceBaseData.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_ConsoleBaseData_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_ConsoleBaseData_Set(self.Address, value?.Address ?? 0); }
         public ImageSpaceBaseData? CurrentBaseData { get => ImageSpaceBaseData.OrNull(NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_CurrentBaseData_Get(self.Address)); set => NativeBindings.SF_ImageSpaceManager__RUNTIME_DATA_CurrentBaseData_Set(self.Address, value?.Address ?? 0); }

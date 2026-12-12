@@ -11,5 +11,6 @@ public static class TESModelTextureSwapBindings
     {
         public ReplaceableGameList<TESModelTextureSwap.AlternateTexture> AlternateTextures => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESModelTextureSwap_AlternateTextures(address, ref first, capacity), TESModelTextureSwap.AlternateTexture.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESModelTextureSwap_AlternateTextures), static (address, entries) => NativeBindings.SF_TESModelTextureSwap_AlternateTextures_Set(address, [.. System.Linq.Enumerable.Select(entries, entry => entry.Address)], entries.Count)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESModelTextureSwap_AlternateTextures(address, ref first, capacity), TESModelTextureSwap.AlternateTexture.OrNull) };
         public uint NumAlternateTextures => NativeBindings.SF_TESModelTextureSwap_NumAlternateTextures_Get(self.Address);
+        public void ReadChunk(TESFile mod) => NativeBindings.SF_TESModelTextureSwap_ReadChunk(self.Address, mod.Address);
     }
 }

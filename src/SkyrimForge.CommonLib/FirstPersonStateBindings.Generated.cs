@@ -14,10 +14,9 @@ public static class FirstPersonStateBindings
         public NiPoint3 DampeningOffset { get => NativeBindings.SF_FirstPersonState_DampeningOffset_Get(self.Address); set => NativeBindings.SF_FirstPersonState_DampeningOffset_Set(self.Address, value); }
         public NiAVObject? FirstPersonCameraObj { get => NiAVObject.OrNull(NativeBindings.SF_FirstPersonState_FirstPersonCameraObj_Get(self.Address)); set => NativeBindings.SF_FirstPersonState_FirstPersonCameraObj_Set(self.Address, value?.Address ?? 0); }
         public NiNode? FirstPersonFOVControl { get => NiNode.OrNull(NativeBindings.SF_FirstPersonState_FirstPersonFOVControl_Get(self.Address)); set => NativeBindings.SF_FirstPersonState_FirstPersonFOVControl_Set(self.Address, value?.Address ?? 0); }
-        public FirstPersonState.AE_RUNTIME_DATA? GetAERuntimeData() => FirstPersonState.AE_RUNTIME_DATA.OrNull(NativeBindings.SF_FirstPersonState_GetAERuntimeData(self.Address));
-        public FirstPersonState.SE_RUNTIME_DATA? GetSERuntimeData() => FirstPersonState.SE_RUNTIME_DATA.OrNull(NativeBindings.SF_FirstPersonState_GetSERuntimeData(self.Address));
         public NiPoint3 LastFrameSpringVelocity { get => NativeBindings.SF_FirstPersonState_LastFrameSpringVelocity_Get(self.Address); set => NativeBindings.SF_FirstPersonState_LastFrameSpringVelocity_Set(self.Address, value); }
         public NiPoint3 LastPosition { get => NativeBindings.SF_FirstPersonState_LastPosition_Get(self.Address); set => NativeBindings.SF_FirstPersonState_LastPosition_Set(self.Address, value); }
+        public FirstPersonState.RUNTIME_DATA RuntimeData => FirstPersonState.RUNTIME_DATA.FromAddress(NativeBindings.SF_FirstPersonState_GetRuntimeData(self.Address));
         public float SittingRotation { get => NativeBindings.SF_FirstPersonState_SittingRotation_Get(self.Address); set => NativeBindings.SF_FirstPersonState_SittingRotation_Set(self.Address, value); }
         public float TargetPitchOffset { get => NativeBindings.SF_FirstPersonState_TargetPitchOffset_Get(self.Address); set => NativeBindings.SF_FirstPersonState_TargetPitchOffset_Set(self.Address, value); }
     }

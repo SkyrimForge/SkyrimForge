@@ -43,6 +43,7 @@ public static class QuestBindings
         public void ResetAndUpdate() => NativeBindings.SF_TESQuest_ResetAndUpdate(self.Address);
         public GameList<Scene> Scenes => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_TESQuest_Scenes(address, ref first, capacity), Scene.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_TESQuest_Scenes), static (address, value) => NativeBindings.SF_TESQuest_Scenes_PushBack(address, value.Address), static address => NativeBindings.SF_TESQuest_Scenes_Clear(address), static (address, index) => NativeBindings.SF_TESQuest_Scenes_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_TESQuest_Scenes(address, ref first, capacity), Scene.OrNull) };
         public void SetEnabled(bool set) => NativeBindings.SF_TESQuest_SetEnabled(self.Address, set);
+        public bool SetStage(ushort index) => NativeBindings.SF_TESQuest_SetStage(self.Address, index);
         public bool Start() => NativeBindings.SF_TESQuest_Start(self.Address);
         public BGSStoryEvent? StartEventData => BGSStoryEvent.OrNull(NativeBindings.SF_TESQuest_StartEventData_Get(self.Address));
         public bool StartsEnabled() => NativeBindings.SF_TESQuest_StartsEnabled(self.Address);

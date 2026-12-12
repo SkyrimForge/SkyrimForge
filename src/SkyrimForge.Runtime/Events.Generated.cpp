@@ -1513,10 +1513,10 @@ namespace
     using UserEventEnabledHandler = void (*)(unsigned int newUserEventFlag, unsigned int oldUserEventFlag);
     UserEventEnabledHandler g_UserEventEnabledHandler = nullptr;
 
-    class UserEventEnabledSink : public RE::BSTEventSink<RE::UserEventEnabled>
+    class UserEventEnabledEventSink : public RE::BSTEventSink<RE::UserEventEnabledEvent>
     {
     public:
-        RE::BSEventNotifyControl ProcessEvent(const RE::UserEventEnabled* a_event, RE::BSTEventSource<RE::UserEventEnabled>*) override
+        RE::BSEventNotifyControl ProcessEvent(const RE::UserEventEnabledEvent* a_event, RE::BSTEventSource<RE::UserEventEnabledEvent>*) override
         {
             if (g_UserEventEnabledHandler != nullptr && a_event != nullptr)
             {
@@ -1525,7 +1525,7 @@ namespace
             return RE::BSEventNotifyControl::kContinue;
         }
 
-        static UserEventEnabledSink* GetSingleton() { static UserEventEnabledSink singleton; return &singleton; }
+        static UserEventEnabledEventSink* GetSingleton() { static UserEventEnabledEventSink singleton; return &singleton; }
     };
 
     using WaitStartHandler = void (*)();
@@ -2240,7 +2240,7 @@ void SF_AttachGeneratedEventSinks(bool dataLoaded)
     {
         if (auto* source = RE::ControlMap::GetSingleton())
         {
-            source->AddEventSink(UserEventEnabledSink::GetSingleton());
+            source->AddEventSink(UserEventEnabledEventSink::GetSingleton());
         }
     }
     if (dataLoaded && g_WaitStartHandler != nullptr)

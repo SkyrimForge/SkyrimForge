@@ -9,8 +9,6 @@ public static class StatsMenuBindings
 {
     extension(StatsMenu self)
     {
-        /// <include file="Documentation.Generated.xml" path="docs/SeAndAeBlockElsewhere/*"/>
-        [System.Obsolete(HazardWarnings.SeAndAeBlockElsewhere, DiagnosticId = "SF0002")]
         public StatsMenu.RUNTIME_DATA RuntimeData => StatsMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_StatsMenu_GetRuntimeData(self.Address));
     }
 }

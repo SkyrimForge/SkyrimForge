@@ -9,6 +9,7 @@ public static class hkpRayCollidableFilterBindings
 {
     extension(hkpRayCollidableFilter self)
     {
-        public bool IsCollisionEnabled<ThkpCollidable>(hkpWorldRayCastInput input, ThkpCollidable collidable) where ThkpCollidable : IhkpCollidable => NativeBindings.SF_hkpRayCollidableFilter_IsCollisionEnabled(self.Address, input.Address, collidable.Address);
+        /// <remarks>Returns a copy on the game's heap, which the caller must free with Delete.</remarks>
+        public hkBool IsCollisionEnabled<ThkpCollidable>(hkpWorldRayCastInput input, ThkpCollidable collidable) where ThkpCollidable : IhkpCollidable => hkBool.FromAddress(NativeBindings.SF_hkpRayCollidableFilter_IsCollisionEnabled(self.Address, input.Address, collidable.Address));
     }
 }

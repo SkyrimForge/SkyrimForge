@@ -10,9 +10,6 @@ public static class NiParticlesData__PARTICLES_RUNTIME_DATABindings
     extension(NiParticlesData.PARTICLES_RUNTIME_DATA self)
     {
         public float AspectRatio { get => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_AspectRatio_Get(self.Address); set => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_AspectRatio_Set(self.Address, value); }
-        public NiBound Bound => NiBound.FromAddress(NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_Bound_Get(self.Address));
-        public bool HasRotations { get => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_HasRotations_Get(self.Address); set => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_HasRotations_Set(self.Address, value); }
-        public ushort MaxNumVertices { get => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_MaxNumVertices_Get(self.Address); set => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_MaxNumVertices_Set(self.Address, value); }
         public ushort NumVertices { get => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_NumVertices_Get(self.Address); set => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_NumVertices_Set(self.Address, value); }
         public NiQuaternion? Rotations { get => NiQuaternion.OrNull(NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_Rotations_Get(self.Address)); set => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_Rotations_Set(self.Address, value?.Address ?? 0); }
         public float SpeedToAspectAspect1 { get => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_SpeedToAspectAspect1_Get(self.Address); set => NativeBindings.SF_NiParticlesData__PARTICLES_RUNTIME_DATA_SpeedToAspectAspect1_Set(self.Address, value); }

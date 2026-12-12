@@ -11,6 +11,9 @@ public static class BGSEquipTypeBindings
     {
         public EquipSlot? EquipSlot => EquipSlot.OrNull(NativeBindings.SF_BGSEquipType_EquipSlot_Get(self.Address));
         public EquipSlot? GetEquipSlot() => EquipSlot.OrNull(NativeBindings.SF_BGSEquipType_GetEquipSlot(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitComponent<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_BGSEquipType_InitComponent(self.Address, owner.Address);
         public void SetEquipSlot(EquipSlot slot) => NativeBindings.SF_BGSEquipType_SetEquipSlot(self.Address, slot.Address);
     }
 }

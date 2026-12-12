@@ -10,7 +10,22 @@ public static class PackageLocationBindings
     extension(PackageLocation self)
     {
         public PackageLocation.Data GetData() => PackageLocation.Data.FromAddress(NativeBindings.SF_PackageLocation_Data_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitializeAfterAllFormsAreRead<TPackage>(TPackage package) where TPackage : IPackage => NativeBindings.SF_PackageLocation_InitializeAfterAllFormsAreRead(self.Address, package.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsNotEqual(PackageLocation other) => NativeBindings.SF_PackageLocation_IsNotEqual(self.Address, other.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsRefWithinRadius<TObjectReference>(TObjectReference @ref, uint radius) where TObjectReference : IObjectReference => NativeBindings.SF_PackageLocation_IsRefWithinRadius(self.Address, @ref.Address, radius);
         public PackageLocation.Type LocType { get => (PackageLocation.Type)BindingUtility.WidenEnum(NativeBindings.SF_PackageLocation_LocType_Get(self.Address)); set => NativeBindings.SF_PackageLocation_LocType_Set(self.Address, (byte)value); }
         public uint Rad { get => NativeBindings.SF_PackageLocation_Rad_Get(self.Address); set => NativeBindings.SF_PackageLocation_Rad_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetRadius(uint rad) => NativeBindings.SF_PackageLocation_SetRadius(self.Address, rad);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool TestActivatorTrigger<TActor, TObjectReference>(TActor actor, TObjectReference other, out bool outInside) where TActor : IActor where TObjectReference : IObjectReference => NativeBindings.SF_PackageLocation_TestActivatorTrigger(self.Address, actor.Address, other.Address, out outInside);
     }
 }

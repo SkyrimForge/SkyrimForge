@@ -1,5 +1,5 @@
 diff --git a/include/RE/B/BSCullingProcess.h b/include/RE/B/BSCullingProcess.h
-index 5a07ece..4d86600 100644
+index eb5d2d0d..757e13d0 100644
 --- a/include/RE/B/BSCullingProcess.h
 +++ b/include/RE/B/BSCullingProcess.h
 @@ -12,6 +12,7 @@
@@ -14,27 +14,27 @@ index 5a07ece..4d86600 100644
  		{
  			CullingContext();
  
--			NiPointer<NiAccumulator>   accumulator;           // 00
--			NiPointer<NiRefObject>     unk08;                 // 08
--			NiPointer<NiCamera>        camera;                // 10
--			BSCompoundFrustum*         compoundFrustum;       // 18
--			const NiFrustum*           frustum;               // 20
--			BSPortalGraphEntry*        portalGraphEntry;      // 28
--			NiCullingProcess*          cullingProcess;        // 30
--			const NiFrustumPlanes*     customCullPlanes;      // 38
--			NiPointer<NiAVObject>      scene;                 // 40
--			NiVisibleArray*            visibleSet;            // 48
--			REX::Enum<BSCPCullingType> cullMode;              // 50
--			float                      unk54;                 // 54
--			std::uint32_t              unk58;                 // 58
--			bool                       useParabolicCulling;   // 5C
--			std::uint8_t               unk5D;                 // 5D
--			bool                       ignorePreprocess;      // 5E
--			bool                       doCustomCullPlanes;    // 5F
--			bool                       cameraRelatedUpdates;  // 60
--			bool                       unk61;                 // 61
--			bool                       updateAccumulateFlag;  // 62
--			std::uint8_t               pad63[0x5];            // 63
+-			NiPointer<NiAccumulator>    accumulator;           // 00
+-			NiPointer<NiRefObject>      unk08;                 // 08
+-			NiPointer<NiCamera>         camera;                // 10
+-			BSCompoundFrustum*          compoundFrustum;       // 18
+-			const NiFrustum*            frustum;               // 20
+-			BSPortalGraphEntry*         portalGraphEntry;      // 28
+-			NiCullingProcess*           cullingProcess;        // 30
+-			const NiFrustumPlanes*      customCullPlanes;      // 38
+-			NiPointer<NiAVObject>       scene;                 // 40
+-			NiVisibleArray*             visibleSet;            // 48
+-			REX::TEnum<BSCPCullingType> cullMode;              // 50
+-			float                       unk54;                 // 54
+-			std::uint32_t               unk58;                 // 58
+-			bool                        useParabolicCulling;   // 5C
+-			std::uint8_t                unk5D;                 // 5D
+-			bool                        ignorePreprocess;      // 5E
+-			bool                        doCustomCullPlanes;    // 5F
+-			bool                        cameraRelatedUpdates;  // 60
+-			bool                        unk61;                 // 61
+-			bool                        updateAccumulateFlag;  // 62
+-			std::uint8_t                pad63[0x5];            // 63
 +			// The members from compoundFrustum to visibleSet, which are at 0x18 on SE and AE and at 0x20 on VR, where 0x8 bytes come before them.
 +			struct RUNTIME_DATA
 +			{
@@ -57,7 +57,7 @@ index 5a07ece..4d86600 100644
 +			struct RUNTIME_DATA2
 +			{
 +#define RUNTIME_DATA2_CONTENT                                        \
-+	REX::Enum<BSCPCullingType> cullMode;             /* 00, SE 50 */ \
++	REX::TEnum<BSCPCullingType> cullMode;            /* 00, SE 50 */ \
 +	float                      unk54;                /* 04, SE 54 */ \
 +	std::uint32_t              unk58;                /* 08, SE 58 */ \
 +	bool                       useParabolicCulling;  /* 0C, SE 5C */ \

@@ -10,6 +10,7 @@ public static class ActivateHandlerBindings
     extension(ActivateHandler self)
     {
         public ActivateHandler.VR_RUNTIME_DATA? GetVRRuntimeData() => ActivateHandler.VR_RUNTIME_DATA.OrNull(NativeBindings.SF_ActivateHandler_GetVRRuntimeData(self.Address));
+        public ActivateHandler.RUNTIME_DATA RuntimeData => ActivateHandler.RUNTIME_DATA.FromAddress(NativeBindings.SF_ActivateHandler_GetRuntimeData(self.Address));
         public void SetHeldButtonActionSuccess(bool success) => NativeBindings.SF_ActivateHandler_SetHeldButtonActionSuccess(self.Address, success);
     }
 }

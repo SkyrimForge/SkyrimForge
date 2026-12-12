@@ -14,7 +14,13 @@ public static class CombatProjectileAimControllerBindings
         public float BlastRadius { get => NativeBindings.SF_CombatProjectileAimController_BlastRadius_Get(self.Address); set => NativeBindings.SF_CombatProjectileAimController_BlastRadius_Set(self.Address, value); }
         public float Heading { get => NativeBindings.SF_CombatProjectileAimController_Heading_Get(self.Address); set => NativeBindings.SF_CombatProjectileAimController_Heading_Set(self.Address, value); }
         public NiPoint3 IdealAimPosition { get => NativeBindings.SF_CombatProjectileAimController_IdealAimPosition_Get(self.Address); set => NativeBindings.SF_CombatProjectileAimController_IdealAimPosition_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsAimWithinRadius() => NativeBindings.SF_CombatProjectileAimController_IsAimWithinRadius(self.Address);
         public AITimeStamp LastTrackingUpdate => AITimeStamp.FromAddress(NativeBindings.SF_CombatProjectileAimController_LastTrackingUpdate_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void OnProjectileCast() => NativeBindings.SF_CombatProjectileAimController_OnProjectileCast(self.Address);
         public BGSProjectile? Projectile { get => BGSProjectile.OrNull(NativeBindings.SF_CombatProjectileAimController_Projectile_Get(self.Address)); set => NativeBindings.SF_CombatProjectileAimController_Projectile_Set(self.Address, value?.Address ?? 0); }
         public float ProjectileSpeed { get => NativeBindings.SF_CombatProjectileAimController_ProjectileSpeed_Get(self.Address); set => NativeBindings.SF_CombatProjectileAimController_ProjectileSpeed_Set(self.Address, value); }
         public float RadiusMode { get => NativeBindings.SF_CombatProjectileAimController_RadiusMode_Get(self.Address); set => NativeBindings.SF_CombatProjectileAimController_RadiusMode_Set(self.Address, value); }

@@ -9,7 +9,18 @@ public static class BSScript__UnlinkedTypes__InstructionStreamBindings
 {
     extension(BSScript.UnlinkedTypes.InstructionStream self)
     {
+        public void AddArgument(BSScript.ByteCode.Argument argument) => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_AddArgument(self.Address, argument.Address);
+        public uint ArgumentCount { get => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_ArgumentCount_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_ArgumentCount_Set(self.Address, value); }
+        public void ForEachInstruction<TInstructionFunctor>(TInstructionFunctor functor) where TInstructionFunctor : BSScript.UnlinkedTypes.InstructionStream.IInstructionFunctor => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_ForEachInstruction(self.Address, functor.Address);
         public uint FunctionCodeSize { get => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_FunctionCodeSize_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_FunctionCodeSize_Set(self.Address, value); }
+        public BSScript.UnlinkedTypes.InstructionNode? InstructionListHead { get => BSScript.UnlinkedTypes.InstructionNode.OrNull(NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_InstructionListHead_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_InstructionListHead_Set(self.Address, value?.Address ?? 0); }
+        public uint LocalVarBitCount { get => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_LocalVarBitCount_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_LocalVarBitCount_Set(self.Address, value); }
+        public uint MemberVarBitCount { get => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_MemberVarBitCount_Get(self.Address); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_MemberVarBitCount_Set(self.Address, value); }
+        public void Pack(BSScript.ByteCode.PackedInstructionStream @out) => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_Pack(self.Address, @out.Address);
+        public void PackTo(BSScript.ByteCode.PackedInstructionStream @out) => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_PackTo(self.Address, @out.Address);
+        public BSScript.UnlinkedTypes.InstructionStream.InstructionRecord? RecordWriteCursor { get => BSScript.UnlinkedTypes.InstructionStream.InstructionRecord.OrNull(NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_RecordWriteCursor_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_RecordWriteCursor_Set(self.Address, value?.Address ?? 0); }
+        public BSScript.UnlinkedTypes.InstructionStream.InstructionRecord? Records { get => BSScript.UnlinkedTypes.InstructionStream.InstructionRecord.OrNull(NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_Records_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_Records_Set(self.Address, value?.Address ?? 0); }
+        public BSScript.UnlinkedTypes.InstructionNode? TailNode { get => BSScript.UnlinkedTypes.InstructionNode.OrNull(NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_TailNode_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_TailNode_Set(self.Address, value?.Address ?? 0); }
         public ScrapHeap? ThreadScrapHeap { get => ScrapHeap.OrNull(NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_ThreadScrapHeap_Get(self.Address)); set => NativeBindings.SF_BSScript__UnlinkedTypes__InstructionStream_ThreadScrapHeap_Set(self.Address, value?.Address ?? 0); }
     }
 }

@@ -1,0 +1,20 @@
+diff --git a/include/RE/B/BSFixedString.h b/include/RE/B/BSFixedString.h
+index fa83ce65..4f5ee52a 100644
+--- a/include/RE/B/BSFixedString.h
++++ b/include/RE/B/BSFixedString.h
+@@ -232,7 +232,14 @@ namespace RE
+ 				}
+ 			}
+ 
+-			inline void try_release() { BSStringPool::Entry::release(_data); }
++			// A string without data, as CommonLib constructs an empty one, has no pool entry to release. Skipping the call keeps a string destroyed outside the game,
++			// as a static is when its module unloads, from resolving the game's release function through the address library.
++			inline void try_release()
++			{
++				if (_data) {
++					BSStringPool::Entry::release(_data);
++				}
++			}
+ 
+ 			static constexpr const value_type EMPTY[]{ 0 };
+ 

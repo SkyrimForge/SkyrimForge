@@ -10,6 +10,9 @@ public static class TESProduceFormBindings
     extension(TESProduceForm self)
     {
         public SoundDescriptor? HarvestSound { get => SoundDescriptor.OrNull(NativeBindings.SF_TESProduceForm_HarvestSound_Get(self.Address)); set => NativeBindings.SF_TESProduceForm_HarvestSound_Set(self.Address, value?.Address ?? 0); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitComponent<TForm>(TForm owner) where TForm : IForm => NativeBindings.SF_TESProduceForm_InitComponent(self.Address, owner.Address);
         public IndexSettableGameList<sbyte> ProduceChance => new(self.Address, static address => Sequences.Read((ref sbyte first, int capacity) => NativeBindings.SF_TESProduceForm_ProduceChance(address, ref first, capacity), entry => (sbyte?)entry), static address => GameListUtility.Count<sbyte>(address, NativeBindings.SF_TESProduceForm_ProduceChance), static (address, index, value) => NativeBindings.SF_TESProduceForm_ProduceChance_Set(address, index, value));
         public TESBoundObject? ProduceItem { get => TESBoundObject.OrNull(NativeBindings.SF_TESProduceForm_ProduceItem_Get(self.Address)); set => NativeBindings.SF_TESProduceForm_ProduceItem_Set(self.Address, value?.Address ?? 0); }
     }

@@ -10,6 +10,7 @@ public static class PathingDoorBindings
     extension(PathingDoor self)
     {
         public BSPathingLocation BackwardLocation => BSPathingLocation.FromAddress(NativeBindings.SF_PathingDoor_BackwardLocation_Get(self.Address));
+        public uint DoorID { get => NativeBindings.SF_PathingDoor_DoorID_Get(self.Address); set => NativeBindings.SF_PathingDoor_DoorID_Set(self.Address, value); }
         public BSPathingLocation ForwardLocation => BSPathingLocation.FromAddress(NativeBindings.SF_PathingDoor_ForwardLocation_Get(self.Address));
         public uint RefHandle { get => NativeBindings.SF_PathingDoor_RefHandle_Get(self.Address); set => NativeBindings.SF_PathingDoor_RefHandle_Set(self.Address, value); }
     }

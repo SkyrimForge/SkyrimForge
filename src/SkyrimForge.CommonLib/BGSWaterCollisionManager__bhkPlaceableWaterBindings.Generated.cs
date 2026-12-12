@@ -9,6 +9,7 @@ public static class BGSWaterCollisionManager__bhkPlaceableWaterBindings
 {
     extension(BGSWaterCollisionManager.bhkPlaceableWater self)
     {
+        public bhkRigidBody? Body { get => bhkRigidBody.OrNull(NativeBindings.SF_BGSWaterCollisionManager__bhkPlaceableWater_Body_Get(self.Address)); set => NativeBindings.SF_BGSWaterCollisionManager__bhkPlaceableWater_Body_Set(self.Address, value?.Address ?? 0); }
         public void CheckPenetrations() => NativeBindings.SF_BGSWaterCollisionManager__bhkPlaceableWater_CheckPenetrations(self.Address);
         public void GetTransform(hkTransform outTransform) => NativeBindings.SF_BGSWaterCollisionManager__bhkPlaceableWater_GetTransform(self.Address, outTransform.Address);
         public bool IsActive() => NativeBindings.SF_BGSWaterCollisionManager__bhkPlaceableWater_IsActive(self.Address);

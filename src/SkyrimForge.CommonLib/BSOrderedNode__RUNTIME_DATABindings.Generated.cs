@@ -10,6 +10,5 @@ public static class BSOrderedNode__RUNTIME_DATABindings
     extension(BSOrderedNode.RUNTIME_DATA self)
     {
         public NiBound OrderedBound => NiBound.FromAddress(NativeBindings.SF_BSOrderedNode__RUNTIME_DATA_OrderedBound_Get(self.Address));
-        public bool UseStaticBound { get => NativeBindings.SF_BSOrderedNode__RUNTIME_DATA_UseStaticBound_Get(self.Address); set => NativeBindings.SF_BSOrderedNode__RUNTIME_DATA_UseStaticBound_Set(self.Address, value); }
     }
 }

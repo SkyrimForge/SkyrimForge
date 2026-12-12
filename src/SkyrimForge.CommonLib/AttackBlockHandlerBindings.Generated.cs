@@ -9,6 +9,8 @@ public static class AttackBlockHandlerBindings
 {
     extension(AttackBlockHandler self)
     {
+        public AttackBlockHandler.ATTACK_DATA AttackData => AttackBlockHandler.ATTACK_DATA.FromAddress(NativeBindings.SF_AttackBlockHandler_GetAttackData(self.Address));
         public AttackBlockHandler.RUNTIME_DATA RuntimeData => AttackBlockHandler.RUNTIME_DATA.FromAddress(NativeBindings.SF_AttackBlockHandler_GetRuntimeData(self.Address));
+        public AttackBlockHandler.STATE_DATA StateData => AttackBlockHandler.STATE_DATA.FromAddress(NativeBindings.SF_AttackBlockHandler_GetStateData(self.Address));
     }
 }

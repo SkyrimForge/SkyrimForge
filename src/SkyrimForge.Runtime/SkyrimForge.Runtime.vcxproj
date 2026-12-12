@@ -107,7 +107,7 @@
     </ClCompile>
     <Link>
       <!-- One translation unit of CommonLib's REX::W32 references all of these, so the linker requires each whether or not this DLL uses it. -->
-      <AdditionalDependencies>version.lib;bcrypt.lib;d3d11.lib;dxgi.lib;d3dcompiler.lib;dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>version.lib;bcrypt.lib;d3d11.lib;dxgi.lib;d3dcompiler.lib;dbghelp.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <!-- LNK4099: the .NET host pack's libnethost.lib references a vc140.pdb that the pack does not include. -->
       <AdditionalOptions>/ignore:4099 %(AdditionalOptions)</AdditionalOptions>
     </Link>

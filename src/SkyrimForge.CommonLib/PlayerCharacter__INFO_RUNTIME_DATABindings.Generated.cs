@@ -42,7 +42,7 @@ public static class PlayerCharacter__INFO_RUNTIME_DATABindings
         /// Reads zero and ignores writes on Skyrim VR, where VR_INFO_RUNTIME_DATA declares no sitHeadingDelta of the same type. Works on Skyrim SE and AE.
         /// Test CurrentGameEdition.Value before using it.
         /// </summary>
-        [System.Obsolete(HazardWarnings.AbsentOnVr_VR_INFO_RUNTIME_DATA_sitHeadingDelta, DiagnosticId = "SF0002")]
+        [System.Obsolete(HazardWarnings.AbsentOnVr_PlayerCharacter_VR_INFO_RUNTIME_DATA_sitHeadingDelta, DiagnosticId = "SF0002")]
         public float SitHeadingDelta { get => NativeBindings.SF_PlayerCharacter__INFO_RUNTIME_DATA_SitHeadingDelta_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__INFO_RUNTIME_DATA_SitHeadingDelta_Set(self.Address, value); }
         public uint SkillTrainingsThisLevel { get => NativeBindings.SF_PlayerCharacter__INFO_RUNTIME_DATA_SkillTrainingsThisLevel_Get(self.Address); set => NativeBindings.SF_PlayerCharacter__INFO_RUNTIME_DATA_SkillTrainingsThisLevel_Set(self.Address, value); }
         public PlayerCharacter.PlayerSkills? Skills { get => PlayerCharacter.PlayerSkills.OrNull(NativeBindings.SF_PlayerCharacter__INFO_RUNTIME_DATA_Skills_Get(self.Address)); set => NativeBindings.SF_PlayerCharacter__INFO_RUNTIME_DATA_Skills_Set(self.Address, value?.Address ?? 0); }

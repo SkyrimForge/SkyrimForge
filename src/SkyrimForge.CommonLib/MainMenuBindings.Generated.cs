@@ -9,7 +9,7 @@ public static class MainMenuBindings
 {
     extension(MainMenu self)
     {
-        public GFxFunctionHandler? AsGFxFunctionHandler() => GFxFunctionHandler.OrNull(NativeBindings.SF_MainMenu_AsGFxFunctionHandler(self.Address));
+        public GFxFunctionHandler AsGFxFunctionHandler() => GFxFunctionHandler.FromAddress(NativeBindings.SF_MainMenu_AsGFxFunctionHandler(self.Address));
         public MenuEventHandler? AsMenuEventHandler() => MenuEventHandler.OrNull(NativeBindings.SF_MainMenu_AsMenuEventHandler(self.Address));
         public MainMenu.RUNTIME_DATA RuntimeData => MainMenu.RUNTIME_DATA.FromAddress(NativeBindings.SF_MainMenu_GetRuntimeData(self.Address));
     }

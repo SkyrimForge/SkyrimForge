@@ -12,6 +12,9 @@ public static class TESTextureBindings
     {
         public string? GetDefaultPath() => Marshal.PtrToStringUTF8(NativeBindings.SF_TESTexture_GetDefaultPath(self.Address));
         public uint GetMaxAllowedSize() => NativeBindings.SF_TESTexture_GetMaxAllowedSize(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void LoadTextureChunk(TESFile file) => NativeBindings.SF_TESTexture_LoadTextureChunk(self.Address, file.Address);
         public string TextureName { get => BindingUtility.CopyNonNullString(NativeBindings.SF_TESTexture_TextureName_Get(self.Address)); set => NativeBindings.SF_TESTexture_TextureName_Set(self.Address, value); }
     }
 }

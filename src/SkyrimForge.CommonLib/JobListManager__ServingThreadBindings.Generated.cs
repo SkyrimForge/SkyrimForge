@@ -7,6 +7,11 @@ namespace SkyrimForge.Game;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class JobListManager__ServingThreadBindings
 {
+    extension(JobListManager.ServingThread self)
+    {
+        public JobListManager.ServingThread.SERVING_THREAD_RUNTIME_DATA ServingThreadRuntimeData => JobListManager.ServingThread.SERVING_THREAD_RUNTIME_DATA.FromAddress(NativeBindings.SF_JobListManager__ServingThread_GetServingThreadRuntimeData(self.Address));
+    }
+
     extension(JobListManager.ServingThread)
     {
         public static JobListManager.ServingThread? GetSingleton() => JobListManager.ServingThread.OrNull(NativeBindings.SF_JobListManager__ServingThread_GetSingleton());

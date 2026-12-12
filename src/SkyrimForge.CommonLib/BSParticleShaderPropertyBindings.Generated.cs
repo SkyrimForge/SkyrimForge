@@ -13,6 +13,9 @@ public static class BSParticleShaderPropertyBindings
         public float Acceleration2 { get => NativeBindings.SF_BSParticleShaderProperty_Acceleration2_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_Acceleration2_Set(self.Address, value); }
         public float Acceleration3 { get => NativeBindings.SF_BSParticleShaderProperty_Acceleration3_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_Acceleration3_Set(self.Address, value); }
         public float AccelerationAlongNormal { get => NativeBindings.SF_BSParticleShaderProperty_AccelerationAlongNormal_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_AccelerationAlongNormal_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void AddEmitter<TBSParticleShaderEmitter>(TBSParticleShaderEmitter emitter) where TBSParticleShaderEmitter : IBSParticleShaderEmitter => NativeBindings.SF_BSParticleShaderProperty_AddEmitter(self.Address, emitter.Address);
         public float AnimatedEndFrame { get => NativeBindings.SF_BSParticleShaderProperty_AnimatedEndFrame_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_AnimatedEndFrame_Set(self.Address, value); }
         public float AnimatedEndFrameVariance { get => NativeBindings.SF_BSParticleShaderProperty_AnimatedEndFrameVariance_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_AnimatedEndFrameVariance_Set(self.Address, value); }
         public float AnimatedFrameCount { get => NativeBindings.SF_BSParticleShaderProperty_AnimatedFrameCount_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_AnimatedFrameCount_Set(self.Address, value); }
@@ -30,6 +33,7 @@ public static class BSParticleShaderPropertyBindings
         public float ColorKey3Time { get => NativeBindings.SF_BSParticleShaderProperty_ColorKey3Time_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_ColorKey3Time_Set(self.Address, value); }
         public uint ColorScale { get => NativeBindings.SF_BSParticleShaderProperty_ColorScale_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_ColorScale_Set(self.Address, value); }
         public float ExplosionWindSpeed { get => NativeBindings.SF_BSParticleShaderProperty_ExplosionWindSpeed_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_ExplosionWindSpeed_Set(self.Address, value); }
+        public bool HasAnimatedTexture { get => NativeBindings.SF_BSParticleShaderProperty_HasAnimatedTexture_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_HasAnimatedTexture_Set(self.Address, value); }
         public float InitialSpeedAlongNormal { get => NativeBindings.SF_BSParticleShaderProperty_InitialSpeedAlongNormal_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_InitialSpeedAlongNormal_Set(self.Address, value); }
         public float InitialSpeedAlongNormalVariance { get => NativeBindings.SF_BSParticleShaderProperty_InitialSpeedAlongNormalVariance_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_InitialSpeedAlongNormalVariance_Set(self.Address, value); }
         public float InitialVelocity1 { get => NativeBindings.SF_BSParticleShaderProperty_InitialVelocity1_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_InitialVelocity1_Set(self.Address, value); }
@@ -42,8 +46,12 @@ public static class BSParticleShaderPropertyBindings
         public float ParticleLifetime { get => NativeBindings.SF_BSParticleShaderProperty_ParticleLifetime_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_ParticleLifetime_Set(self.Address, value); }
         public float ParticleLifetimeVariance { get => NativeBindings.SF_BSParticleShaderProperty_ParticleLifetimeVariance_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_ParticleLifetimeVariance_Set(self.Address, value); }
         public NiSourceTexture? ParticlePaletteTexture => NiSourceTexture.OrNull(NativeBindings.SF_BSParticleShaderProperty_ParticlePaletteTexture_Get(self.Address));
+        public BSParticleShaderGeometry? ParticleShaderGeometry => BSParticleShaderGeometry.OrNull(NativeBindings.SF_BSParticleShaderProperty_ParticleShaderGeometry_Get(self.Address));
         public float ParticleShaderInitialRotation { get => NativeBindings.SF_BSParticleShaderProperty_ParticleShaderInitialRotation_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_ParticleShaderInitialRotation_Set(self.Address, value); }
         public NiSourceTexture? ParticleShaderTexture => NiSourceTexture.OrNull(NativeBindings.SF_BSParticleShaderProperty_ParticleShaderTexture_Get(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RemoveEmitter<TBSParticleShaderEmitter>(TBSParticleShaderEmitter emitter) where TBSParticleShaderEmitter : IBSParticleShaderEmitter => NativeBindings.SF_BSParticleShaderProperty_RemoveEmitter(self.Address, emitter.Address);
         public float RotationSpeed { get => NativeBindings.SF_BSParticleShaderProperty_RotationSpeed_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_RotationSpeed_Set(self.Address, value); }
         public float RotationSpeedVariance { get => NativeBindings.SF_BSParticleShaderProperty_RotationSpeedVariance_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_RotationSpeedVariance_Set(self.Address, value); }
         public float ScaleKey1 { get => NativeBindings.SF_BSParticleShaderProperty_ScaleKey1_Get(self.Address); set => NativeBindings.SF_BSParticleShaderProperty_ScaleKey1_Set(self.Address, value); }

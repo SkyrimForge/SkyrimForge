@@ -9,7 +9,25 @@ public static class BSFaceGenNiNodeBindings
 {
     extension(BSFaceGenNiNode self)
     {
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ApplyMorph(uint morphType, uint index, float value) => NativeBindings.SF_BSFaceGenNiNode_ApplyMorph(self.Address, morphType, index, value);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void CopyMembers(BSFaceGenNiNode target, NiCloningProcess cloning) => NativeBindings.SF_BSFaceGenNiNode_CopyMembers(self.Address, target.Address, cloning.Address);
         public void FixSkinInstances<TNiNode>(TNiNode skeleton, bool arg2) where TNiNode : INiNode => NativeBindings.SF_BSFaceGenNiNode_FixSkinInstances(self.Address, skeleton.Address, arg2);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool HasMorph(uint morphType, uint index) => NativeBindings.SF_BSFaceGenNiNode_HasMorph(self.Address, morphType, index);
         public BSFaceGenNiNode.RUNTIME_DATA RuntimeData => BSFaceGenNiNode.RUNTIME_DATA.FromAddress(NativeBindings.SF_BSFaceGenNiNode_GetRuntimeData(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void SetAnimationData(BSFaceGenAnimationData data) => NativeBindings.SF_BSFaceGenNiNode_SetAnimationData(self.Address, data.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateBaseMorphs() => NativeBindings.SF_BSFaceGenNiNode_UpdateBaseMorphs(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateFaceAnimation(NiUpdateData data) => NativeBindings.SF_BSFaceGenNiNode_UpdateFaceAnimation(self.Address, data.Address);
     }
 }

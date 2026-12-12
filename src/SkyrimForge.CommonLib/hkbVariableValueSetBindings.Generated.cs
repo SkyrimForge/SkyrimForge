@@ -12,5 +12,7 @@ public static class hkbVariableValueSetBindings
         public int AddBool(bool value) => NativeBindings.SF_hkbVariableValueSet_AddBool(self.Address, value);
         public int AddFloat(float value) => NativeBindings.SF_hkbVariableValueSet_AddFloat(self.Address, value);
         public int AddInt(int value) => NativeBindings.SF_hkbVariableValueSet_AddInt(self.Address, value);
+        public ReadableGameList<hkVector4> QuadVariableValues => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkbVariableValueSet_QuadVariableValues(address, ref first, capacity), hkVector4.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkbVariableValueSet_QuadVariableValues)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkbVariableValueSet_QuadVariableValues(address, ref first, capacity), hkVector4.OrNull) };
+        public ReadableGameList<hkRefVariant> VariantVariableValues => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_hkbVariableValueSet_VariantVariableValues(address, ref first, capacity), hkRefVariant.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_hkbVariableValueSet_VariantVariableValues)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_hkbVariableValueSet_VariantVariableValues(address, ref first, capacity), hkRefVariant.OrNull) };
     }
 }

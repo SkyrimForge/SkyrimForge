@@ -20,9 +20,6 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial nint SF_BSTaskCast_QueuedFile(nint self);
-
-    [LibraryImport(library)]
-    internal static partial nint SF_BSTaskCast_TESModelDB__TESQueuedHandles(nint self);
 }
 
 /// <summary>
@@ -32,11 +29,6 @@ internal static partial class NativeBindings
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class BSTaskCasts
 {
-    extension(BSQueuedResourceCollectionBase self)
-    {
-        public SkyrimForge.Game.TESModelDB.TESQueuedHandles? AsTESModelDBTESQueuedHandles() => SkyrimForge.Game.TESModelDB.TESQueuedHandles.OrNull(NativeBindings.SF_BSTaskCast_TESModelDB__TESQueuedHandles(self.Address));
-    }
-
     extension(BSTask self)
     {
         public AddCellGrassTask? AsAddCellGrassTask() => AddCellGrassTask.OrNull(NativeBindings.SF_BSTaskCast_AddCellGrassTask(self.Address));
@@ -44,7 +36,6 @@ public static class BSTaskCasts
         public CellLoaderTask? AsCellLoaderTask() => CellLoaderTask.OrNull(NativeBindings.SF_BSTaskCast_CellLoaderTask(self.Address));
         public IOTask? AsIOTask() => IOTask.OrNull(NativeBindings.SF_BSTaskCast_IOTask(self.Address));
         public QueuedFile? AsQueuedFile() => QueuedFile.OrNull(NativeBindings.SF_BSTaskCast_QueuedFile(self.Address));
-        public SkyrimForge.Game.TESModelDB.TESQueuedHandles? AsTESModelDBTESQueuedHandles() => SkyrimForge.Game.TESModelDB.TESQueuedHandles.OrNull(NativeBindings.SF_BSTaskCast_TESModelDB__TESQueuedHandles(self.Address));
     }
 
     extension<T>(T self) where T : IBSTask
@@ -58,14 +49,12 @@ public static class BSTaskCasts
         public BSQueuedResourceCollectionBase? AsBSQueuedResourceCollectionBase() => BSQueuedResourceCollectionBase.OrNull(NativeBindings.SF_BSTaskCast_BSQueuedResourceCollectionBase(self.Address));
         public CellLoaderTask? AsCellLoaderTask() => CellLoaderTask.OrNull(NativeBindings.SF_BSTaskCast_CellLoaderTask(self.Address));
         public QueuedFile? AsQueuedFile() => QueuedFile.OrNull(NativeBindings.SF_BSTaskCast_QueuedFile(self.Address));
-        public SkyrimForge.Game.TESModelDB.TESQueuedHandles? AsTESModelDBTESQueuedHandles() => SkyrimForge.Game.TESModelDB.TESQueuedHandles.OrNull(NativeBindings.SF_BSTaskCast_TESModelDB__TESQueuedHandles(self.Address));
     }
 
     extension(QueuedFile self)
     {
         public AddCellGrassTask? AsAddCellGrassTask() => AddCellGrassTask.OrNull(NativeBindings.SF_BSTaskCast_AddCellGrassTask(self.Address));
         public BSQueuedResourceCollectionBase? AsBSQueuedResourceCollectionBase() => BSQueuedResourceCollectionBase.OrNull(NativeBindings.SF_BSTaskCast_BSQueuedResourceCollectionBase(self.Address));
-        public SkyrimForge.Game.TESModelDB.TESQueuedHandles? AsTESModelDBTESQueuedHandles() => SkyrimForge.Game.TESModelDB.TESQueuedHandles.OrNull(NativeBindings.SF_BSTaskCast_TESModelDB__TESQueuedHandles(self.Address));
     }
 }
 

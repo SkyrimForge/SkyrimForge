@@ -10,8 +10,6 @@ public static class BSScript__StackBindings
     extension(BSScript.Stack self)
     {
         public BSScript.IStackCallbackFunctor? Callback => BSScript.IStackCallbackFunctor.OrNull(NativeBindings.SF_BSScript__Stack_Callback_Get(self.Address));
-        /// <include file="Documentation.Generated.xml" path="docs/delete/*"/>
-        public void Delete() => NativeBindings.SF_BSScript__Stack_Delete(self.Address);
         public uint Frames { get => NativeBindings.SF_BSScript__Stack_Frames_Get(self.Address); set => NativeBindings.SF_BSScript__Stack_Frames_Set(self.Address, value); }
         public BSScript.Stack.FreezeState GetFreezeState() => (BSScript.Stack.FreezeState)NativeBindings.SF_BSScript__Stack_FreezeState_Get(self.Address);
         public void SetFreezeState(BSScript.Stack.FreezeState value) => NativeBindings.SF_BSScript__Stack_FreezeState_Set(self.Address, (uint)value);
@@ -21,7 +19,9 @@ public static class BSScript__StackBindings
         public BSScript.Internal.CodeTasklet? OwningTasklet => BSScript.Internal.CodeTasklet.OrNull(NativeBindings.SF_BSScript__Stack_OwningTasklet_Get(self.Address));
         public GameList<BSScript.Stack.MemoryPageData> Pages => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSScript__Stack_Pages(address, ref first, capacity), BSScript.Stack.MemoryPageData.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSScript__Stack_Pages), static (address, value) => NativeBindings.SF_BSScript__Stack_Pages_PushBack(address, value.Address), static address => NativeBindings.SF_BSScript__Stack_Pages_Clear(address), static (address, index) => NativeBindings.SF_BSScript__Stack_Pages_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSScript__Stack_Pages(address, ref first, capacity), BSScript.Stack.MemoryPageData.OrNull) };
         public BSScript.IMemoryPagePolicy? Policy { get => BSScript.IMemoryPagePolicy.OrNull(NativeBindings.SF_BSScript__Stack_Policy_Get(self.Address)); set => NativeBindings.SF_BSScript__Stack_Policy_Set(self.Address, value?.Address ?? 0); }
+        public bool PopFrame() => NativeBindings.SF_BSScript__Stack_PopFrame(self.Address);
         public BSScript.IProfilePolicy? ProfilePolicy { get => BSScript.IProfilePolicy.OrNull(NativeBindings.SF_BSScript__Stack_ProfilePolicy_Get(self.Address)); set => NativeBindings.SF_BSScript__Stack_ProfilePolicy_Set(self.Address, value?.Address ?? 0); }
+        public BSScript.IMemoryPagePolicy.AllocationStatus PushBlankFrame(uint frameSize, bool ignoreMemoryLimit) => NativeBindings.SF_BSScript__Stack_PushBlankFrame(self.Address, frameSize, ignoreMemoryLimit);
         public BSScript.Variable ReturnValue => BSScript.Variable.FromAddress(NativeBindings.SF_BSScript__Stack_ReturnValue_Get(self.Address));
         public uint StackID { get => NativeBindings.SF_BSScript__Stack_StackID_Get(self.Address); set => NativeBindings.SF_BSScript__Stack_StackID_Set(self.Address, value); }
         public BSScript.Stack.StackType GetStackType() => (BSScript.Stack.StackType)NativeBindings.SF_BSScript__Stack_StackType_Get(self.Address);
@@ -29,12 +29,5 @@ public static class BSScript__StackBindings
         public BSScript.Stack.State GetState() => (BSScript.Stack.State)NativeBindings.SF_BSScript__Stack_State_Get(self.Address);
         public void SetState(BSScript.Stack.State value) => NativeBindings.SF_BSScript__Stack_State_Set(self.Address, (uint)value);
         public BSScript.StackFrame? Top { get => BSScript.StackFrame.OrNull(NativeBindings.SF_BSScript__Stack_Top_Get(self.Address)); set => NativeBindings.SF_BSScript__Stack_Top_Set(self.Address, value?.Address ?? 0); }
-    }
-
-    extension(BSScript.Stack)
-    {
-        /// <summary>Allocates RE::BSScript::Stack on the game's heap.</summary>
-        /// <include file="Documentation.Generated.xml" path="docs/new/*"/>
-        public static BSScript.Stack New() => BSScript.Stack.FromAddress(NativeBindings.SF_BSScript__Stack_New());
     }
 }

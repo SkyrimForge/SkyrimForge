@@ -9,6 +9,7 @@ public static class BSGrassShaderPropertyBindings
 {
     extension(BSGrassShaderProperty self)
     {
+        public BSGrassShaderProperty.GRASS_RUNTIME_DATA GrassRuntimeData => BSGrassShaderProperty.GRASS_RUNTIME_DATA.FromAddress(NativeBindings.SF_BSGrassShaderProperty_GetGrassRuntimeData(self.Address));
         public BSGraphics.TextureAddressMode QClampMode() => NativeBindings.SF_BSGrassShaderProperty_QClampMode(self.Address);
         public void SetClampMode(BSGraphics.TextureAddressMode mode) => NativeBindings.SF_BSGrassShaderProperty_SetClampMode(self.Address, mode);
     }

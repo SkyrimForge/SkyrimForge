@@ -21,6 +21,7 @@ public static class ActorBindings
         public void AdvanceSleepWaitTick() => NativeBindings.SF_Actor_AdvanceSleepWaitTick(self.Address);
         public void AllowBleedoutDialogue(bool canTalk) => NativeBindings.SF_Actor_AllowBleedoutDialogue(self.Address, canTalk);
         public void AllowPCDialogue(bool talk) => NativeBindings.SF_Actor_AllowPCDialogue(self.Address, talk);
+        public void ApplyAttackStaminaCost(bool leftHand, bool flag) => NativeBindings.SF_Actor_ApplyAttackStaminaCost(self.Address, leftHand, flag);
         public void ApplyPerksFromBase() => NativeBindings.SF_Actor_ApplyPerksFromBase(self.Address);
         public void ApplyTemporaryPerk(Perk perk) => NativeBindings.SF_Actor_ApplyTemporaryPerk(self.Address, perk.Address);
         public ActorState AsActorState() => ActorState.FromAddress(NativeBindings.SF_Actor_AsActorState(self.Address));
@@ -28,8 +29,15 @@ public static class ActorBindings
         public IPostAnimationChannelUpdateFunctor AsIPostAnimationChannelUpdateFunctor() => IPostAnimationChannelUpdateFunctor.FromAddress(NativeBindings.SF_Actor_AsIPostAnimationChannelUpdateFunctor(self.Address));
         public MagicTarget AsMagicTarget() => MagicTarget.FromAddress(NativeBindings.SF_Actor_AsMagicTarget(self.Address));
         public void AttachArrow(BipedAnim? biped) => NativeBindings.SF_Actor_AttachArrow(self.Address, biped?.Address ?? 0);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void BuildMovementParameters(out IMovementParameters? @out) { NativeBindings.SF_Actor_BuildMovementParameters(self.Address, out nint @outAddress); @out = IMovementParameters.OrNull(@outAddress); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void BuildMovementParametersNormalSpeed(out IMovementParameters? @out) { NativeBindings.SF_Actor_BuildMovementParametersNormalSpeed(self.Address, out nint @outAddress); @out = IMovementParameters.OrNull(@outAddress); }
+        public float CalcArmorAdjustedHealth(float factor) => NativeBindings.SF_Actor_CalcArmorAdjustedHealth(self.Address, factor);
         public float CalcArmorRating() => NativeBindings.SF_Actor_CalcArmorRating(self.Address);
-        public float CalcUnarmedDamage() => NativeBindings.SF_Actor_CalcUnarmedDamage(self.Address);
+        public int CalcUnarmedDamage() => NativeBindings.SF_Actor_CalcUnarmedDamage(self.Address);
         public bool CalculateCachedOwnerIsInCombatantFaction() => NativeBindings.SF_Actor_CalculateCachedOwnerIsInCombatantFaction(self.Address);
         public bool CalculateCachedOwnerIsNPC() => NativeBindings.SF_Actor_CalculateCachedOwnerIsNPC(self.Address);
         public bool CalculateCachedOwnerIsUndead() => NativeBindings.SF_Actor_CalculateCachedOwnerIsUndead(self.Address);
@@ -37,11 +45,14 @@ public static class ActorBindings
         public NiAVObject? CalculateLOS(NiPoint3 targetPosition, NiPoint3 rayHitPosition, float viewCone) => NiAVObject.OrNull(NativeBindings.SF_Actor_CalculateLOS_2(self.Address, targetPosition, rayHitPosition, viewCone));
         public NiPoint3 CalculateLOSLocation(ACTOR_LOS_LOCATION location) => NativeBindings.SF_Actor_CalculateLOSLocation(self.Address, location);
         public bool CanAttackActor<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_Actor_CanAttackActor(self.Address, actor.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool CanDualCast() => NativeBindings.SF_Actor_CanDualCast(self.Address);
         /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool CanFly() => NativeBindings.SF_Actor_CanFly(self.Address);
         public bool CanFlyHere() => NativeBindings.SF_Actor_CanFlyHere(self.Address);
-        public bool CanNavigateToPosition(NiPoint3 pos, NiPoint3 newPos, float speed = 2f, float distance = 64f) => NativeBindings.SF_Actor_CanNavigateToPosition(self.Address, pos, newPos, speed, distance);
+        public bool CanNavigateToPosition(NiPoint3 start, ref NiPoint3 end, float speed = 2f, float distance = 64f) => NativeBindings.SF_Actor_CanNavigateToPosition(self.Address, start, ref end, speed, distance);
         public bool CanOfferServices() => NativeBindings.SF_Actor_CanOfferServices(self.Address);
         public bool CanPickpocket() => NativeBindings.SF_Actor_CanPickpocket(self.Address);
         public bool CanSleepWait(ObjectReference? bed = null) => NativeBindings.SF_Actor_CanSleepWait(self.Address, bed?.Address ?? 0);
@@ -59,12 +70,13 @@ public static class ActorBindings
         public void ClearExtraArrows() => NativeBindings.SF_Actor_ClearExtraArrows(self.Address);
         public bool ComputeMotionFeedbackSpeedAndDirection(ActorMotionFeedbackData data, float delta, ActorMotionFeedbackOutput output) => NativeBindings.SF_Actor_ComputeMotionFeedbackSpeedAndDirection(self.Address, data.Address, delta, output.Address);
         public void CreateActorMover() => NativeBindings.SF_Actor_CreateActorMover(self.Address);
+        public IReadOnlyList<BSAnimationGraphChannel> CreateAnimationChannels() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_Actor_CreateAnimationChannels(self.Address, ref first, capacity), BSAnimationGraphChannel.OrNull);
         public void CreateMovementController() => NativeBindings.SF_Actor_CreateMovementController(self.Address);
         public bool Decapitate() => NativeBindings.SF_Actor_Decapitate(self.Address);
         public void DeselectSpell<TSpell>(TSpell spell) where TSpell : ISpell => NativeBindings.SF_Actor_DeselectSpell(self.Address, spell.Address);
         public void DestroyActorMover() => NativeBindings.SF_Actor_DestroyActorMover(self.Address);
         public void DetachArrow(BipedAnim? biped) => NativeBindings.SF_Actor_DetachArrow(self.Address, biped?.Address ?? 0);
-        public void DetachCharController() => NativeBindings.SF_Actor_DetachCharController(self.Address);
+        public bool DetachCharController() => NativeBindings.SF_Actor_DetachCharController(self.Address);
         public void DispelAlteredStates(EffectArchetypes.ArchetypeID exception) => NativeBindings.SF_Actor_DispelAlteredStates(self.Address, exception);
         public void DispelWornItemEnchantments() => NativeBindings.SF_Actor_DispelWornItemEnchantments(self.Address);
         public bool DoAction(DEFAULT_OBJECTS.DEFAULT_OBJECT action) => NativeBindings.SF_Actor_DoAction(self.Address, action);
@@ -80,6 +92,10 @@ public static class ActorBindings
         /// <include file="Documentation.Generated.xml" path="docs/AeAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool FightsInWater() => NativeBindings.SF_Actor_FightsInWater(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Actor? FindAttackTargetInReach(float reach, BGSAttackData attackData) => Actor.OrNull(NativeBindings.SF_Actor_FindAttackTargetInReach(self.Address, reach, attackData.Address));
+        public void FreeRequestedModels() => NativeBindings.SF_Actor_FreeRequestedModels(self.Address);
         public float GetAcrobatics() => NativeBindings.SF_Actor_GetAcrobatics(self.Address);
         public ActorBase? GetActorBase() => ActorBase.OrNull(NativeBindings.SF_Actor_GetActorBase(self.Address));
         public float GetActorValueMax(ActorValue value) => NativeBindings.SF_Actor_GetActorValueMax(self.Address, value);
@@ -91,9 +107,15 @@ public static class ActorBindings
         public float GetArmorBaseFactorSum() => NativeBindings.SF_Actor_GetArmorBaseFactorSum(self.Address);
         public float GetAttackChance<TActor>(TActor targ, BGSAttackData atkData) where TActor : IActor => NativeBindings.SF_Actor_GetAttackChance(self.Address, targ.Address, atkData.Address);
         public float GetAttackReach() => NativeBindings.SF_Actor_GetAttackReach(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public Actor? GetAttackTargetRef() => Actor.OrNull(NativeBindings.SF_Actor_GetAttackTargetRef(self.Address));
         public InventoryEntryData? GetAttackingWeapon() => InventoryEntryData.OrNull(NativeBindings.SF_Actor_GetAttackingWeapon(self.Address));
         public float GetBoundRadius() => NativeBindings.SF_Actor_GetBoundRadius(self.Address);
         public bool GetCannibal() => NativeBindings.SF_Actor_GetCannibal(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void GetCarryWeightInfo(out float outActorValue1F, out float outTotalCarryWeight) => NativeBindings.SF_Actor_GetCarryWeightInfo(self.Address, out outActorValue1F, out outTotalCarryWeight);
         public bhkCharacterController? GetCharController() => bhkCharacterController.OrNull(NativeBindings.SF_Actor_GetCharController(self.Address));
         public void GetCollisionFilterInfo(CFilter outCollisionFilterInfo) => NativeBindings.SF_Actor_GetCollisionFilterInfo(self.Address, outCollisionFilterInfo.Address);
         public CombatGroup? GetCombatGroup() => CombatGroup.OrNull(NativeBindings.SF_Actor_GetCombatGroup(self.Address));
@@ -102,6 +124,9 @@ public static class ActorBindings
         public Faction? GetCrimeFaction() => Faction.OrNull(NativeBindings.SF_Actor_GetCrimeFaction(self.Address));
         public uint GetCrimeGoldValue(Faction faction) => NativeBindings.SF_Actor_GetCrimeGoldValue(self.Address, faction.Address);
         public Package? GetCurrentPackage() => Package.OrNull(NativeBindings.SF_Actor_GetCurrentPackage(self.Address));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public EmotionType GetCurrentSceneEmotion(out uint emotionValue) => NativeBindings.SF_Actor_GetCurrentSceneEmotion(self.Address, out emotionValue);
         public Shout? GetCurrentShout() => Shout.OrNull(NativeBindings.SF_Actor_GetCurrentShout(self.Address));
         public int GetCurrentShoutLevel() => NativeBindings.SF_Actor_GetCurrentShoutLevel(self.Address);
         public EmotionType GetEmotionType() => NativeBindings.SF_Actor_GetEmotionType(self.Address);
@@ -116,6 +141,10 @@ public static class ActorBindings
         public IReadOnlyList<KeyValuePair<Faction, sbyte>> GetFactions() => Sequences.Read((ref Entry_Faction_sbyte first, int capacity) => NativeBindings.SF_Actor_VisitFactions(self.Address, ref first, capacity), entry => Faction.OrNull(entry.Key) is { } k ? Sequences.Pair(k, entry.Value) : null);
         public float GetFastWalkSpeed() => NativeBindings.SF_Actor_GetFastWalkSpeed(self.Address);
         public int GetGoldAmount(bool noInit = false) => NativeBindings.SF_Actor_GetGoldAmount(self.Address, noInit);
+        public uint GetGraphVariableCacheSize() => NativeBindings.SF_Actor_GetGraphVariableCacheSize(self.Address);
+        public bool GetGraphVariableImpl1(string variableName, out float @out) => NativeBindings.SF_Actor_GetGraphVariableImpl1(self.Address, variableName ?? throw new System.ArgumentNullException(nameof(variableName)), out @out);
+        public bool GetGraphVariableImpl2(string variableName, out int @out) => NativeBindings.SF_Actor_GetGraphVariableImpl2(self.Address, variableName ?? throw new System.ArgumentNullException(nameof(variableName)), out @out);
+        public bool GetGraphVariableImpl3(string variableName, out bool @out) => NativeBindings.SF_Actor_GetGraphVariableImpl3(self.Address, variableName ?? throw new System.ArgumentNullException(nameof(variableName)), out @out);
         public NiAVObject? GetHeadPartObject(HeadPart.HeadPartType type) => NiAVObject.OrNull(NativeBindings.SF_Actor_GetHeadPartObject(self.Address, type));
         public float GetHeading(bool ignoreRaceSettings) => NativeBindings.SF_Actor_GetHeading(self.Address, ignoreRaceSettings);
         public HighProcessData? GetHighProcess() => HighProcessData.OrNull(NativeBindings.SF_Actor_GetHighProcess(self.Address));
@@ -127,6 +156,10 @@ public static class ActorBindings
         public bool GetMountedBy(out Actor? outRider) => BindingUtility.WriteBack(NativeBindings.SF_Actor_GetMountedBy(self.Address, out nint outRiderAddress), Actor.OrNull(outRiderAddress), out outRider);
         public double GetMoveDirectionRelativeToFacing() => NativeBindings.SF_Actor_GetMoveDirectionRelativeToFacing(self.Address);
         public ObjectReference? GetOccupiedFurniture() => ObjectReference.OrNull(NativeBindings.SF_Actor_GetOccupiedFurniture(self.Address));
+        public uint GetOccupiedFurnitureAnimType() => NativeBindings.SF_Actor_GetOccupiedFurnitureAnimType(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool GetPathLookAheadPoint(float minDistance, float maxDistance, float lookAheadTime, out NiPoint3 outPoint) => NativeBindings.SF_Actor_GetPathLookAheadPoint(self.Address, minDistance, maxDistance, lookAheadTime, out outPoint);
         public IReadOnlyList<BGSPerkEntry> GetPerkEntries(BGSEntryPoint.ENTRY_POINTS.ENTRY_POINT entryType) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_Actor_ForEachPerkEntry(self.Address, entryType, ref first, capacity), BGSPerkEntry.OrNull);
         public IReadOnlyList<PerkRankData> GetPerks() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_Actor_ForEachPerk(self.Address, ref first, capacity), PerkRankData.OrNull);
         public bool GetPlayerControls() => NativeBindings.SF_Actor_GetPlayerControls(self.Address);
@@ -162,9 +195,12 @@ public static class ActorBindings
         public bool HasPerkEntries(BGSEntryPoint.ENTRY_POINTS.ENTRY_POINT entryType) => NativeBindings.SF_Actor_HasPerkEntries(self.Address, entryType);
         public bool HasShout(Shout shout) => NativeBindings.SF_Actor_HasShout(self.Address, shout.Address);
         public bool HasSpell<TSpell>(TSpell spell) where TSpell : ISpell => NativeBindings.SF_Actor_HasSpell(self.Address, spell.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void InitPathRequest(nint request, nint location, float unkFloat, nint unk) => NativeBindings.SF_Actor_InitPathRequest(self.Address, request, location, unkFloat, unk);
         public void InitValues() => NativeBindings.SF_Actor_InitValues(self.Address);
         public void InitiateCannibalPackage<TActor>(TActor target) where TActor : IActor => NativeBindings.SF_Actor_InitiateCannibalPackage(self.Address, target.Address);
-        public void InitiateDialogue<TActor>(TActor target, PackageLocation loc1, PackageLocation loc2) where TActor : IActor => NativeBindings.SF_Actor_InitiateDialogue(self.Address, target.Address, loc1.Address, loc2.Address);
+        public bool InitiateDialogue<TActor>(TActor target, PackageLocation loc1, PackageLocation loc2) where TActor : IActor => NativeBindings.SF_Actor_InitiateDialogue(self.Address, target.Address, loc1.Address, loc2.Address);
         public void InitiateDoNothingPackage() => NativeBindings.SF_Actor_InitiateDoNothingPackage(self.Address);
         public void InitiateFlee<TFleeRef, TRef>(TFleeRef fleeRef, bool runOnce, bool knows, bool combatMode, Cell cell, TRef @ref, float fleeFromDist, float fleeToDist) where TFleeRef : IObjectReference where TRef : IObjectReference => NativeBindings.SF_Actor_InitiateFlee(self.Address, fleeRef.Address, runOnce, knows, combatMode, cell.Address, @ref.Address, fleeFromDist, fleeToDist);
         public void InitiateGetUpPackage() => NativeBindings.SF_Actor_InitiateGetUpPackage(self.Address);
@@ -179,6 +215,9 @@ public static class ActorBindings
         public bool IsAngryWithPlayer() => NativeBindings.SF_Actor_IsAngryWithPlayer(self.Address);
         public bool IsAnimationDriven() => NativeBindings.SF_Actor_IsAnimationDriven(self.Address);
         public bool IsAtPoint(NiPoint3 point, float radius, bool expandRadius, bool alwaysTestHeight) => NativeBindings.SF_Actor_IsAtPoint(self.Address, point, radius, expandRadius, alwaysTestHeight);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsAttackStateActive() => NativeBindings.SF_Actor_IsAttackStateActive(self.Address);
         public bool IsAttacking() => NativeBindings.SF_Actor_IsAttacking(self.Address);
         public bool IsBeingRidden() => NativeBindings.SF_Actor_IsBeingRidden(self.Address);
         public bool IsBlocking() => NativeBindings.SF_Actor_IsBlocking(self.Address);
@@ -193,6 +232,9 @@ public static class ActorBindings
         [System.Obsolete(HazardWarnings.AeAddressMissing, DiagnosticId = "SF0002")]
         public bool IsEssentialDown() => NativeBindings.SF_Actor_IsEssentialDown(self.Address);
         public bool IsFactionInCrimeGroup(Faction faction) => NativeBindings.SF_Actor_IsFactionInCrimeGroup(self.Address, faction.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsFallingFast() => NativeBindings.SF_Actor_IsFallingFast(self.Address);
         public bool IsGhost() => NativeBindings.SF_Actor_IsGhost(self.Address);
         public bool IsGuard() => NativeBindings.SF_Actor_IsGuard(self.Address);
         public bool IsHostileToActor<TActor>(TActor actor) where TActor : IActor => NativeBindings.SF_Actor_IsHostileToActor(self.Address, actor.Address);
@@ -224,11 +266,17 @@ public static class ActorBindings
         public bool IsStaggering() => NativeBindings.SF_Actor_IsStaggering(self.Address);
         public bool IsSummoned() => NativeBindings.SF_Actor_IsSummoned(self.Address);
         public bool IsSummonedByPlayer() => NativeBindings.SF_Actor_IsSummonedByPlayer(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsTakeOffPathRequestActive() => NativeBindings.SF_Actor_IsTakeOffPathRequestActive(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool IsTalking() => NativeBindings.SF_Actor_IsTalking(self.Address);
         public bool IsTrespassing() => NativeBindings.SF_Actor_IsTrespassing(self.Address);
         public void KillDying() => NativeBindings.SF_Actor_KillDying(self.Address);
         public void KillImmediate() => NativeBindings.SF_Actor_KillImmediate(self.Address);
         public void KillImpl<TActor>(TActor attacker, float damage, bool sendEvent, bool ragdollInstant) where TActor : IActor => NativeBindings.SF_Actor_KillImpl(self.Address, attacker.Address, damage, sendEvent, ragdollInstant);
-        public void ModCrimeGoldValue(Faction faction, bool violent, int amount) => NativeBindings.SF_Actor_ModCrimeGoldValue(self.Address, faction.Address, violent, amount);
+        public int ModCrimeGoldValue(Faction faction, bool violent, int amount) => NativeBindings.SF_Actor_ModCrimeGoldValue(self.Address, faction.Address, violent, amount);
         public void ModifyMovementData(float delta, ref NiPoint3 arg3, ref NiPoint3 arg4) => NativeBindings.SF_Actor_ModifyMovementData(self.Address, delta, ref arg3, ref arg4);
         public void ModifyRotationZ(float delta) => NativeBindings.SF_Actor_ModifyRotationZ(self.Address, delta);
         public bhkCharacterController? Move(float arg2, NiPoint3 position) => bhkCharacterController.OrNull(NativeBindings.SF_Actor_Move(self.Address, arg2, position));
@@ -237,12 +285,14 @@ public static class ActorBindings
         public bool MovetoLow() => NativeBindings.SF_Actor_MovetoLow(self.Address);
         public bool MovetoMiddleLow() => NativeBindings.SF_Actor_MovetoMiddleLow(self.Address);
         public bool NotShowOnStealthMeter() => NativeBindings.SF_Actor_NotShowOnStealthMeter(self.Address);
+        public bool NotifyAnimationGraph(string eventName) => NativeBindings.SF_Actor_NotifyAnimationGraph(self.Address, eventName ?? throw new System.ArgumentNullException(nameof(eventName)));
         public void OnArmorActorValueChanged() => NativeBindings.SF_Actor_OnArmorActorValueChanged(self.Address);
         public void OnItemEquipped(bool playAnim) => NativeBindings.SF_Actor_OnItemEquipped(self.Address, playAnim);
         public void PayFine(Faction faction, bool goToJail, bool removeStolenItems) => NativeBindings.SF_Actor_PayFine(self.Address, faction.Address, goToJail, removeStolenItems);
         public void PickUpObject<TObjectReference>(TObjectReference @object, int count, bool arg3 = false, bool playSound = true) where TObjectReference : IObjectReference => NativeBindings.SF_Actor_PickUpObject(self.Address, @object.Address, count, arg3, playSound);
         public void PlayASound(BSSoundHandle result, uint formID, bool unk03, uint flags) => NativeBindings.SF_Actor_PlayASound(self.Address, result.Address, formID, unk03, flags);
         public void PlayPickUpSound<TTESBoundObject>(TTESBoundObject @object, bool pickup, bool use) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_Actor_PlayPickUpSound(self.Address, @object.Address, pickup, use);
+        public void PostCreateAnimationGraphManager(BSAnimationGraphManager? animGraphMgr) => NativeBindings.SF_Actor_PostCreateAnimationGraphManager(self.Address, animGraphMgr?.Address ?? 0);
         public void PotentiallyFixRagdollState() => NativeBindings.SF_Actor_PotentiallyFixRagdollState(self.Address);
         public void PrecacheData() => NativeBindings.SF_Actor_PrecacheData(self.Address);
         public void ProcessTracking<TNiAVObject>(float delta, TNiAVObject obj3D) where TNiAVObject : INiAVObject => NativeBindings.SF_Actor_ProcessTracking(self.Address, delta, obj3D.Address);
@@ -251,9 +301,12 @@ public static class ActorBindings
         public void PutCreatedPackage<TPackage>(TPackage package, bool tempPackage, bool createdPackage, bool allowFromFurniture) where TPackage : IPackage => NativeBindings.SF_Actor_PutCreatedPackage(self.Address, package.Address, tempPackage, createdPackage, allowFromFurniture);
         public Actor? QLastRiddenMount() => Actor.OrNull(NativeBindings.SF_Actor_QLastRiddenMount(self.Address));
         public bool QSpeakingDone() => NativeBindings.SF_Actor_QSpeakingDone(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RefreshCombatOnProcessChange(uint arg1, int arg2) => NativeBindings.SF_Actor_RefreshCombatOnProcessChange(self.Address, arg1, arg2);
         public void RefreshEquippedActorValueCharge<TForm>(TForm @object, ExtraDataList extraList, bool isLeft) where TForm : IForm => NativeBindings.SF_Actor_RefreshEquippedActorValueCharge(self.Address, @object.Address, extraList.Address, isLeft);
         public void RemoveCastScroll<TSpell>(TSpell spell, MagicSystem.CastingSource source) where TSpell : ISpell => NativeBindings.SF_Actor_RemoveCastScroll(self.Address, spell.Address, source);
-        public void RemoveCharController() => NativeBindings.SF_Actor_RemoveCharController(self.Address);
+        public bool RemoveCharController() => NativeBindings.SF_Actor_RemoveCharController(self.Address);
         public void RemoveCrimeGoldValue(Faction faction, bool violent, int amount) => NativeBindings.SF_Actor_RemoveCrimeGoldValue(self.Address, faction.Address, violent, amount);
         public void RemoveExtraArrows3D() => NativeBindings.SF_Actor_RemoveExtraArrows3D(self.Address);
         public void RemoveFromFaction(Faction faction) => NativeBindings.SF_Actor_RemoveFromFaction(self.Address, faction.Address);
@@ -262,6 +315,9 @@ public static class ActorBindings
         public bool RemoveSpell<TSpell>(TSpell spell) where TSpell : ISpell => NativeBindings.SF_Actor_RemoveSpell(self.Address, spell.Address);
         public void RemoveTemporaryPerk(Perk perk) => NativeBindings.SF_Actor_RemoveTemporaryPerk(self.Address, perk.Address);
         public int RequestDetectionLevel<TActor>(TActor target, DETECTION_PRIORITY priority = DETECTION_PRIORITY.kNormal) where TActor : IActor => NativeBindings.SF_Actor_RequestDetectionLevel(self.Address, target.Address, priority);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RequestFlyTakeOff() => NativeBindings.SF_Actor_RequestFlyTakeOff(self.Address);
         public int RequestLOS<TActor>(TActor target, float viewCone) where TActor : IActor => NativeBindings.SF_Actor_RequestLOS(self.Address, target.Address, viewCone);
         public void Resurrect(bool resetInventory, bool attach3D) => NativeBindings.SF_Actor_Resurrect(self.Address, resetInventory, attach3D);
         public void ServePrisonTime() => NativeBindings.SF_Actor_ServePrisonTime(self.Address);
@@ -275,6 +331,9 @@ public static class ActorBindings
         public bool SetDefaultOutfit(Outfit outfit, bool update3D) => NativeBindings.SF_Actor_SetDefaultOutfit(self.Address, outfit.Address, update3D);
         public void SetEmotionType(EmotionType emotionType) => NativeBindings.SF_Actor_SetEmotionType(self.Address, emotionType);
         public void SetEmotionValue(uint emotionValue) => NativeBindings.SF_Actor_SetEmotionValue(self.Address, emotionValue);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool SetFlyState(uint flyState) => NativeBindings.SF_Actor_SetFlyState(self.Address, flyState);
         public void SetHeading(float angle) => NativeBindings.SF_Actor_SetHeading(self.Address, angle);
         public void SetLastRiddenMount(Actor? mount) => NativeBindings.SF_Actor_SetLastRiddenMount(self.Address, mount?.Address ?? 0);
         public void SetLifeState(ACTOR_LIFE_STATE lifeState) => NativeBindings.SF_Actor_SetLifeState(self.Address, lifeState);
@@ -286,7 +345,14 @@ public static class ActorBindings
         public bool SetSleepOutfit(Outfit outfit, bool update3D) => NativeBindings.SF_Actor_SetSleepOutfit(self.Address, outfit.Address, update3D);
         public void SetSpeakingDone(bool set) => NativeBindings.SF_Actor_SetSpeakingDone(self.Address, set);
         public void SetVampireFeed(bool set) => NativeBindings.SF_Actor_SetVampireFeed(self.Address, set);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool ShouldUseTorch() => NativeBindings.SF_Actor_ShouldUseTorch(self.Address);
+        public void Stagger<TActor>(float staggerMult, TActor aggressor) where TActor : IActor => NativeBindings.SF_Actor_Stagger(self.Address, staggerMult, aggressor.Address);
         public bool StartCombat<TActor>(TActor target, CombatGroup? combatGroup = null) where TActor : IActor => NativeBindings.SF_Actor_StartCombat(self.Address, target.Address, combatGroup?.Address ?? 0);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int StartPathToReference<TObjectReference>(TObjectReference target, float walkRunPercent) where TObjectReference : IObjectReference => NativeBindings.SF_Actor_StartPathToReference(self.Address, target.Address, walkRunPercent);
         public void StartPowerAttackCoolDown() => NativeBindings.SF_Actor_StartPowerAttackCoolDown(self.Address);
         public void StartSleeping(int hours) => NativeBindings.SF_Actor_StartSleeping(self.Address, hours);
         public void StealAlarm<TRef, TObject, TOwner>(TRef @ref, TObject @object, int num, int total, TOwner owner, bool allowWarning) where TRef : IObjectReference where TObject : IForm where TOwner : IForm => NativeBindings.SF_Actor_StealAlarm(self.Address, @ref.Address, @object.Address, num, total, owner.Address, allowWarning);
@@ -296,6 +362,9 @@ public static class ActorBindings
         public void StopMoving(float delta) => NativeBindings.SF_Actor_StopMoving(self.Address, delta);
         public void SwitchRace(Race race, bool player) => NativeBindings.SF_Actor_SwitchRace(self.Address, race.Address, player);
         public void TrespassAlarm<TObjectReference, TForm>(TObjectReference @ref, TForm ownership, int crime) where TObjectReference : IObjectReference where TForm : IForm => NativeBindings.SF_Actor_TrespassAlarm(self.Address, @ref.Address, ownership.Address, crime);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void TriggerBlockAnticipateAction<TActor>(TActor other) where TActor : IActor => NativeBindings.SF_Actor_TriggerBlockAnticipateAction(self.Address, other.Address);
         public void UnlockWord(WordOfPower power) => NativeBindings.SF_Actor_UnlockWord(self.Address, power.Address);
         public void Update(float delta) => NativeBindings.SF_Actor_Update(self.Address, delta);
         public void Update3DModel() => NativeBindings.SF_Actor_Update3DModel(self.Address);
@@ -306,25 +375,36 @@ public static class ActorBindings
         public void UpdateCharacterControllerSimulationSettings<TbhkCharacterController>(TbhkCharacterController controller) where TbhkCharacterController : IbhkCharacterController => NativeBindings.SF_Actor_UpdateCharacterControllerSimulationSettings(self.Address, controller.Address);
         public void UpdateCombat() => NativeBindings.SF_Actor_UpdateCombat(self.Address);
         public void UpdateCombatControllerSettings() => NativeBindings.SF_Actor_UpdateCombatControllerSettings(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateControllerNotPushableFlag() => NativeBindings.SF_Actor_UpdateControllerNotPushableFlag(self.Address);
         public void UpdateFadeSettings<TbhkCharacterController>(TbhkCharacterController controller) where TbhkCharacterController : IbhkCharacterController => NativeBindings.SF_Actor_UpdateFadeSettings(self.Address, controller.Address);
         public bool UpdateFeedbackGraphSpeedAndDirection(ActorMotionFeedbackOutput output) => NativeBindings.SF_Actor_UpdateFeedbackGraphSpeedAndDirection(self.Address, output.Address);
         public void UpdateHairColor() => NativeBindings.SF_Actor_UpdateHairColor(self.Address);
-        public bool UpdateNavPos(NiPoint3 pos, NiPoint3 newPos, float speed, float distance) => NativeBindings.SF_Actor_UpdateNavPos(self.Address, pos, newPos, speed, distance);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateLightingProperty<TNiAVObject>(TNiAVObject @object) where TNiAVObject : INiAVObject => NativeBindings.SF_Actor_UpdateLightingProperty(self.Address, @object.Address);
+        public void UpdateMovement(float delta) => NativeBindings.SF_Actor_UpdateMovement(self.Address, delta);
+        public bool UpdateNavPos(NiPoint3 start, ref NiPoint3 end, float speed, float distance) => NativeBindings.SF_Actor_UpdateNavPos(self.Address, start, ref end, speed, distance);
         public void UpdateNoAI(float delta) => NativeBindings.SF_Actor_UpdateNoAI(self.Address, delta);
         public void UpdateNonRenderSafe(float delta) => NativeBindings.SF_Actor_UpdateNonRenderSafe(self.Address, delta);
         public void UpdateRegenDelay(ActorValue actorValue, float regenDelay) => NativeBindings.SF_Actor_UpdateRegenDelay(self.Address, actorValue, regenDelay);
         public void UpdateSkinColor() => NativeBindings.SF_Actor_UpdateSkinColor(self.Address);
-        public void UpdateWeaponAbility<TForm>(TForm weapon, ExtraDataList extraData, bool leftHand) where TForm : IForm => NativeBindings.SF_Actor_UpdateWeaponAbility(self.Address, weapon.Address, extraData.Address, leftHand);
+        public void UpdateSprinting() => NativeBindings.SF_Actor_UpdateSprinting(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void UpdateVoiceTimer(bool forceEnd) => NativeBindings.SF_Actor_UpdateVoiceTimer(self.Address, forceEnd);
         public uint UseAmmo(uint shotCount) => NativeBindings.SF_Actor_UseAmmo(self.Address, shotCount);
-        /// <summary>
-        /// Passes an unset fifth argument on the player, due to a fault in CommonLib, so its effect is undefined. Does nothing on any other actor.
-        /// Use Papyrus <c>Game.AdvanceSkill</c> instead.
-        /// </summary>
-        [System.Obsolete(HazardWarnings.Actor_UseSkill, DiagnosticId = "SF0001")]
-        public void UseSkill<TForm>(ActorValue av, float points, TForm arg3) where TForm : IForm => NativeBindings.SF_Actor_UseSkill(self.Address, av, points, arg3.Address);
+        public void UseSkill(ActorValue av, float points, Form? advanceObject = null, SKILL_ACTION advanceAction = SKILL_ACTION.kNormalUse) => NativeBindings.SF_Actor_UseSkill(self.Address, av, points, advanceObject?.Address ?? 0, advanceAction);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public int WarpToRecord(nint record) => NativeBindings.SF_Actor_WarpToRecord(self.Address, record);
         public void WeaponSwingCallBack() => NativeBindings.SF_Actor_WeaponSwingCallBack(self.Address);
         public byte WhoIsCasting() => NativeBindings.SF_Actor_WhoIsCasting(self.Address);
-        public void WornArmorChanged() => NativeBindings.SF_Actor_WornArmorChanged(self.Address);
+        public void WornArmorChanged<TTESBoundObject>(TTESBoundObject item) where TTESBoundObject : ITESBoundObject => NativeBindings.SF_Actor_WornArmorChanged(self.Address, item.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public bool WouldAttackKill<TActor>(TActor target) where TActor : IActor => NativeBindings.SF_Actor_WouldAttackKill(self.Address, target.Address);
         public bool WouldBeStealing<TObjectReference>(TObjectReference target) where TObjectReference : IObjectReference => NativeBindings.SF_Actor_WouldBeStealing(self.Address, target.Address);
     }
 

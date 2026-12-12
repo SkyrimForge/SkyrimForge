@@ -9,8 +9,8 @@ public static class CombatInventoryItemMagicBindings
 {
     extension<T>(T self) where T : ICombatInventoryItemMagic
     {
+        public float Cost { get => NativeBindings.SF_CombatInventoryItemMagic_Cost_Get(self.Address); set => NativeBindings.SF_CombatInventoryItemMagic_Cost_Set(self.Address, value); }
         public nint CreateCaster() => NativeBindings.SF_CombatInventoryItemMagic_CreateCaster(self.Address);
-        public float CurrentAV { get => NativeBindings.SF_CombatInventoryItemMagic_CurrentAV_Get(self.Address); set => NativeBindings.SF_CombatInventoryItemMagic_CurrentAV_Set(self.Address, value); }
         public Effect? Effect { get => Effect.OrNull(NativeBindings.SF_CombatInventoryItemMagic_Effect_Get(self.Address)); set => NativeBindings.SF_CombatInventoryItemMagic_Effect_Set(self.Address, value?.Address ?? 0); }
         public MagicItem? GetMagic() => MagicItem.OrNull(NativeBindings.SF_CombatInventoryItemMagic_GetMagic(self.Address));
         public float MaxRange { get => NativeBindings.SF_CombatInventoryItemMagic_MaxRange_Get(self.Address); set => NativeBindings.SF_CombatInventoryItemMagic_MaxRange_Set(self.Address, value); }

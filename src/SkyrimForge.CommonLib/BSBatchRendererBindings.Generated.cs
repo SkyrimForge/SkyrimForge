@@ -11,7 +11,7 @@ public static class BSBatchRendererBindings
     extension(BSBatchRenderer self)
     {
         public AddOnlyGameList<uint> ActivePassIndexList => new(self.Address, static address => Sequences.Read((ref uint first, int capacity) => NativeBindings.SF_BSBatchRenderer_ActivePassIndexList(address, ref first, capacity), entry => (uint?)entry), static address => GameListUtility.Count<uint>(address, NativeBindings.SF_BSBatchRenderer_ActivePassIndexList), static (address, value) => NativeBindings.SF_BSBatchRenderer_ActivePassIndexList_PushBack(address, value)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref uint first, int capacity) => NativeBindings.SF_BSBatchRenderer_ActivePassIndexList(address, ref first, capacity), entry => (uint?)entry) };
-        public BSBatchRenderer.GeometryGroup? AlphaGroup { get => BSBatchRenderer.GeometryGroup.OrNull(NativeBindings.SF_BSBatchRenderer_AlphaGroup_Get(self.Address)); set => NativeBindings.SF_BSBatchRenderer_AlphaGroup_Set(self.Address, value?.Address ?? 0); }
+        public BSBatchRenderer.GeometryGroup AlphaGroup => BSBatchRenderer.GeometryGroup.FromAddress(NativeBindings.SF_BSBatchRenderer_GetAlphaGroup(self.Address));
         public bool AutoClearPasses { get => NativeBindings.SF_BSBatchRenderer_AutoClearPasses_Get(self.Address); set => NativeBindings.SF_BSBatchRenderer_AutoClearPasses_Set(self.Address, value); }
         public void ClearAllRenderPasses() => NativeBindings.SF_BSBatchRenderer_ClearAllRenderPasses(self.Address);
         public uint CurrentFirstPass { get => NativeBindings.SF_BSBatchRenderer_CurrentFirstPass_Get(self.Address); set => NativeBindings.SF_BSBatchRenderer_CurrentFirstPass_Set(self.Address, value); }

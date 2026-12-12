@@ -1,5 +1,5 @@
 diff --git a/include/RE/B/BGSPerk.h b/include/RE/B/BGSPerk.h
-index ac016bf..af1934f 100644
+index ac016bf3..af1934ff 100644
 --- a/include/RE/B/BGSPerk.h
 +++ b/include/RE/B/BGSPerk.h
 @@ -51,7 +51,7 @@ namespace RE
@@ -30,7 +30,7 @@ index ac016bf..af1934f 100644
  		static_assert(sizeof(AddPerkVisitor) == 0x8);
  
 diff --git a/include/RE/P/PerkRankVisitor.h b/include/RE/P/PerkRankVisitor.h
-index 666c87f..1490081 100644
+index 666c87f0..1490081d 100644
 --- a/include/RE/P/PerkRankVisitor.h
 +++ b/include/RE/P/PerkRankVisitor.h
 @@ -1,6 +1,7 @@

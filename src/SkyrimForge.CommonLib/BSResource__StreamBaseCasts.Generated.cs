@@ -16,9 +16,6 @@ internal static partial class NativeBindings
     internal static partial nint SF_BSResource__StreamBaseCast_BSResource__CompressedArchiveStream(nint self);
 
     [LibraryImport(library)]
-    internal static partial nint SF_BSResource__StreamBaseCast_BSResource__LooseFileStream(nint self);
-
-    [LibraryImport(library)]
     internal static partial nint SF_BSResource__StreamBaseCast_BSResource__Stream(nint self);
 }
 
@@ -38,7 +35,6 @@ public static class BSResource__StreamBaseCasts
     {
         public SkyrimForge.Game.BSResource.ArchiveStream? AsBSResourceArchiveStream() => SkyrimForge.Game.BSResource.ArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__ArchiveStream(self.Address));
         public SkyrimForge.Game.BSResource.CompressedArchiveStream? AsBSResourceCompressedArchiveStream() => SkyrimForge.Game.BSResource.CompressedArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__CompressedArchiveStream(self.Address));
-        public SkyrimForge.Game.BSResource.LooseFileStream? AsBSResourceLooseFileStream() => SkyrimForge.Game.BSResource.LooseFileStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__LooseFileStream(self.Address));
     }
 
     extension(SkyrimForge.Game.BSResource.StreamBase self)
@@ -46,7 +42,6 @@ public static class BSResource__StreamBaseCasts
         public SkyrimForge.Game.BSResource.ArchiveStream? AsBSResourceArchiveStream() => SkyrimForge.Game.BSResource.ArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__ArchiveStream(self.Address));
         public SkyrimForge.Game.BSResource.AsyncStream? AsBSResourceAsyncStream() => SkyrimForge.Game.BSResource.AsyncStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__AsyncStream(self.Address));
         public SkyrimForge.Game.BSResource.CompressedArchiveStream? AsBSResourceCompressedArchiveStream() => SkyrimForge.Game.BSResource.CompressedArchiveStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__CompressedArchiveStream(self.Address));
-        public SkyrimForge.Game.BSResource.LooseFileStream? AsBSResourceLooseFileStream() => SkyrimForge.Game.BSResource.LooseFileStream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__LooseFileStream(self.Address));
         public SkyrimForge.Game.BSResource.Stream? AsBSResourceStream() => SkyrimForge.Game.BSResource.Stream.OrNull(NativeBindings.SF_BSResource__StreamBaseCast_BSResource__Stream(self.Address));
     }
 

@@ -15,6 +15,9 @@ public static class ProcessListsBindings
         public uint CurrentLowActor { get => NativeBindings.SF_ProcessLists_CurrentLowActor_Get(self.Address); set => NativeBindings.SF_ProcessLists_CurrentLowActor_Set(self.Address, value); }
         public uint CurrentMiddleHighActor { get => NativeBindings.SF_ProcessLists_CurrentMiddleHighActor_Get(self.Address); set => NativeBindings.SF_ProcessLists_CurrentMiddleHighActor_Set(self.Address, value); }
         public uint CurrentMiddleLowActor { get => NativeBindings.SF_ProcessLists_CurrentMiddleLowActor_Get(self.Address); set => NativeBindings.SF_ProcessLists_CurrentMiddleLowActor_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void FinishHighActorFadeIns() => NativeBindings.SF_ProcessLists_FinishHighActorFadeIns(self.Address);
         public IReadOnlyList<Actor> GetActors() => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ProcessLists_ForAllActors(self.Address, ref first, capacity), Actor.OrNull);
         public IReadOnlyList<Actor> GetAllProcesses(int index) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ProcessLists_AllProcesses(self.Address, index, ref first, capacity), Actor.OrNull);
         public IReadOnlyList<Crime> GetGlobalCrimes(int index) => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ProcessLists_GlobalCrimes(self.Address, index, ref first, capacity), Crime.OrNull);
@@ -35,6 +38,9 @@ public static class ProcessListsBindings
         public BSSpinLock MagicEffectsLock => BSSpinLock.FromAddress(NativeBindings.SF_ProcessLists_MagicEffectsLock_Get(self.Address));
         public GameList<Actor> MiddleHighActorHandles => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ProcessLists_MiddleHighActorHandles(address, ref first, capacity), Actor.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ProcessLists_MiddleHighActorHandles), static (address, value) => NativeBindings.SF_ProcessLists_MiddleHighActorHandles_PushBack(address, value.Address), static address => NativeBindings.SF_ProcessLists_MiddleHighActorHandles_Clear(address), static (address, index) => NativeBindings.SF_ProcessLists_MiddleHighActorHandles_RemoveAt(address, index));
         public GameList<Actor> MiddleLowActorHandles => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ProcessLists_MiddleLowActorHandles(address, ref first, capacity), Actor.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ProcessLists_MiddleLowActorHandles), static (address, value) => NativeBindings.SF_ProcessLists_MiddleLowActorHandles_PushBack(address, value.Address), static address => NativeBindings.SF_ProcessLists_MiddleLowActorHandles_Clear(address), static (address, index) => NativeBindings.SF_ProcessLists_MiddleLowActorHandles_RemoveAt(address, index));
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void MoveAllActorsToPackageLocations() => NativeBindings.SF_ProcessLists_MoveAllActorsToPackageLocations(self.Address);
         public BSSemaphore MovementSyncSema => BSSemaphore.FromAddress(NativeBindings.SF_ProcessLists_MovementSyncSema_Get(self.Address));
         public int NumberHighActors { get => NativeBindings.SF_ProcessLists_NumberHighActors_Get(self.Address); set => NativeBindings.SF_ProcessLists_NumberHighActors_Set(self.Address, value); }
         public BSSpinLock PackageLocationsQueueLock => BSSpinLock.FromAddress(NativeBindings.SF_ProcessLists_PackageLocationsQueueLock_Get(self.Address));
@@ -44,6 +50,9 @@ public static class ProcessListsBindings
         public bool ProcessLow { get => NativeBindings.SF_ProcessLists_ProcessLow_Get(self.Address); set => NativeBindings.SF_ProcessLists_ProcessLow_Set(self.Address, value); }
         public bool ProcessMHigh { get => NativeBindings.SF_ProcessLists_ProcessMHigh_Get(self.Address); set => NativeBindings.SF_ProcessLists_ProcessMHigh_Set(self.Address, value); }
         public bool ProcessMLow { get => NativeBindings.SF_ProcessLists_ProcessMLow_Get(self.Address); set => NativeBindings.SF_ProcessLists_ProcessMLow_Set(self.Address, value); }
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void ProcessPackageLocationQueue() => NativeBindings.SF_ProcessLists_ProcessPackageLocationQueue(self.Address);
         public float RemoveExcessDeadTimer { get => NativeBindings.SF_ProcessLists_RemoveExcessDeadTimer_Get(self.Address); set => NativeBindings.SF_ProcessLists_RemoveExcessDeadTimer_Set(self.Address, value); }
         public short RequestHighestDetectionLevelAgainstActor<TActor>(TActor actor, ref uint lOSCount) where TActor : IActor => NativeBindings.SF_ProcessLists_RequestHighestDetectionLevelAgainstActor(self.Address, actor.Address, ref lOSCount);
         public bool RunAnimations { get => NativeBindings.SF_ProcessLists_RunAnimations_Get(self.Address); set => NativeBindings.SF_ProcessLists_RunAnimations_Set(self.Address, value); }
@@ -58,6 +67,7 @@ public static class ProcessListsBindings
         public void StopCombatAndAlarmOnActor<TActor>(TActor actor, bool notAlarm) where TActor : IActor => NativeBindings.SF_ProcessLists_StopCombatAndAlarmOnActor(self.Address, actor.Address, notAlarm);
         public RemoveOnlyGameList<SyncQueueObj> SyncPositionQueue => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ProcessLists_SyncPositionQueue(address, ref first, capacity), SyncQueueObj.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ProcessLists_SyncPositionQueue), static address => NativeBindings.SF_ProcessLists_SyncPositionQueue_Clear(address), static (address, index) => NativeBindings.SF_ProcessLists_SyncPositionQueue_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_ProcessLists_SyncPositionQueue(address, ref first, capacity), SyncQueueObj.OrNull) };
         public GameList<ObjectReference> TempShouldMoves => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_ProcessLists_TempShouldMoves(address, ref first, capacity), ObjectReference.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_ProcessLists_TempShouldMoves), static (address, value) => NativeBindings.SF_ProcessLists_TempShouldMoves_PushBack(address, value.Address), static address => NativeBindings.SF_ProcessLists_TempShouldMoves_Clear(address), static (address, index) => NativeBindings.SF_ProcessLists_TempShouldMoves_RemoveAt(address, index));
+        public void ToggleAI() => NativeBindings.SF_ProcessLists_ToggleAI(self.Address);
         public bool UpdateActorsInPlayerCell { get => NativeBindings.SF_ProcessLists_UpdateActorsInPlayerCell_Get(self.Address); set => NativeBindings.SF_ProcessLists_UpdateActorsInPlayerCell_Set(self.Address, value); }
     }
 }

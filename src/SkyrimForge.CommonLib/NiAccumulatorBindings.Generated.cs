@@ -10,7 +10,7 @@ public static class NiAccumulatorBindings
     extension<T>(T self) where T : INiAccumulator
     {
         public NiCamera? Camera => NiCamera.OrNull(NativeBindings.SF_NiAccumulator_Camera_Get(self.Address));
-        public void FinishAccumulating() => NativeBindings.SF_NiAccumulator_FinishAccumulating(self.Address);
+        public void FinishAccumulating(uint flags) => NativeBindings.SF_NiAccumulator_FinishAccumulating(self.Address, flags);
         public void RegisterObjectArray(NiVisibleArray visibleArray) => NativeBindings.SF_NiAccumulator_RegisterObjectArray(self.Address, visibleArray.Address);
         public void StartAccumulating<TNiCamera>(TNiCamera camera) where TNiCamera : INiCamera => NativeBindings.SF_NiAccumulator_StartAccumulating(self.Address, camera.Address);
         public BSBatchRenderer.GeometryGroup? StartGroupingAlphas(NiBound bound) => BSBatchRenderer.GeometryGroup.OrNull(NativeBindings.SF_NiAccumulator_StartGroupingAlphas(self.Address, bound.Address));

@@ -1,8 +1,8 @@
 diff --git a/include/REL/ID.h b/include/REL/ID.h
-index 6f0b2d2..eb4baa7 100644
+index bc8f2548..a085334d 100644
 --- a/include/REL/ID.h
 +++ b/include/REL/ID.h
-@@ -632,6 +632,23 @@ namespace REL
+@@ -166,6 +166,23 @@ namespace REL
  			}
  		}
  

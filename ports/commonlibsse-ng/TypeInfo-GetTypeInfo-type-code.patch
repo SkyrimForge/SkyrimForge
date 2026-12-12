@@ -1,5 +1,5 @@
 diff --git a/src/RE/T/TypeInfo.cpp b/src/RE/T/TypeInfo.cpp
-index 68b5d278..03a121a2 100644
+index 264cd3e9..c4ce969d 100644
 --- a/src/RE/T/TypeInfo.cpp
 +++ b/src/RE/T/TypeInfo.cpp
 @@ -80,7 +80,10 @@ namespace RE

@@ -65,7 +65,9 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
                 continue;
             }
             AppliedPackages? applied = appliedPackages.GetValueOrDefault(stack.Key) is { } previous && previous.ReferenceId == reference.FormId ? previous : null;
-            if (applied != null && selected.FirstOrDefault(package => applied.IsRetargeted(package) && package.Package.FormId == actor.GetCurrentPackage()?.FormId) is { } retargeted)
+            // While a run-once package runs, such as one of type kMovementBlocked, Actor.GetCurrentPackage returns it in place of the process's current package.
+            FormId<Package>? currentPackageId = actor.ActorRuntimeData.CurrentProcess?.CurrentPackage.Package?.FormId;
+            if (applied != null && selected.FirstOrDefault(package => applied.IsRetargeted(package) && package.Package.FormId == currentPackageId) is { } retargeted)
             {
                 Place(reference, actor, stack.Key, selected, applied, true);
                 log.Write($"The quest \"{questName}\" restarted, for {actor.FormId} of its alias \"{stack.Key.Name}\", {Describe([retargeted])}.");

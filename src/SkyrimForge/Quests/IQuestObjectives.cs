@@ -7,6 +7,14 @@ internal interface IQuestObjectives
 {
     IRuntimeQuest Quest { get; }
 
+    bool IsDisplayed(QuestObjective objective);
+
+    bool IsHidden(QuestObjective objective);
+
+    bool IsCompleted(QuestObjective objective);
+
+    bool IsFailed(QuestObjective objective);
+
     void Display(QuestObjective objective);
 
     void Complete(QuestObjective objective);

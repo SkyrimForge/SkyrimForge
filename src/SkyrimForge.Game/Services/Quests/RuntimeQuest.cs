@@ -142,6 +142,14 @@ internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStag
 
     void IQuestObjectives.Reopen(QuestObjective objective) => ChangeObjective(GetIndex(objective), savedObjective => savedObjective with { Completed = false, Failed = false });
 
+    bool IQuestObjectives.IsDisplayed(QuestObjective objective) => GetSavedObjective(objective) is { Hidden: false };
+
+    bool IQuestObjectives.IsHidden(QuestObjective objective) => GetSavedObjective(objective) is { Hidden: true };
+
+    bool IQuestObjectives.IsCompleted(QuestObjective objective) => GetSavedObjective(objective) is { Completed: true };
+
+    bool IQuestObjectives.IsFailed(QuestObjective objective) => GetSavedObjective(objective) is { Failed: true };
+
     public void Complete(bool completeObjectives = false) => Finish(completeObjectives, failed: false);
 
     public void Fail(bool failObjectives = false) => Finish(failObjectives, failed: true);
@@ -280,6 +288,12 @@ internal sealed class RuntimeQuest : IRuntimeQuest, IQuestObjectives, IQuestStag
     bool IQuestStages.IsDone(QuestStage stage) => store.Read().Stages.Contains(stage.Index);
 
     private ushort GetIndex(QuestObjective objective) => declaration.ObjectiveIndexes[objective];
+
+    private SavedObjective? GetSavedObjective(QuestObjective objective)
+    {
+        ushort index = GetIndex(objective);
+        return store.Read().Objectives.FirstOrDefault(savedObjective => savedObjective.Index == index);
+    }
 
     private string GetText(SavedQuest savedQuest, ushort index, QuestObjective objective) => savedQuest.ObjectiveTexts.GetValueOrDefault(index) ?? objective.GetText()
         ?? throw new InvalidOperationException($"Objective {index} of the quest \"{Name}\" has no text declared or set.");

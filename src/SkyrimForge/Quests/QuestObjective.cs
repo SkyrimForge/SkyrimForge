@@ -12,8 +12,8 @@ namespace SkyrimForge.Quests;
 /// The name Player means the player, whether or not the quest declares that alias.
 /// A token the game has no text for is replaced with the game setting sInvalidTagString, "[...]" in English.
 /// An alias converts to its token in an interpolated string: <c>$"Bring {friend} a sweetroll"</c>.
-/// Call <see cref="Display"/>, <see cref="Complete"/>, <see cref="Fail"/>, <see cref="Hide"/>, <see cref="Reopen"/>, <see cref="SetText"/>,
-/// and <see cref="SetTargetReferences"/> on the game's thread with a game loaded.
+/// Read <see cref="IsDisplayed"/>, <see cref="IsHidden"/>, <see cref="IsCompleted"/>, and <see cref="IsFailed"/>, and call <see cref="Display"/>, <see cref="Complete"/>,
+/// <see cref="Fail"/>, <see cref="Hide"/>, <see cref="Reopen"/>, <see cref="SetText"/>, and <see cref="SetTargetReferences"/> on the game's thread with a game loaded.
 /// </remarks>
 public sealed class QuestObjective
 {
@@ -58,6 +58,23 @@ public sealed class QuestObjective
     /// <summary>The quest the objective belongs to.</summary>
     /// <exception cref="InvalidOperationException">No quest whose stages display, complete, or fail the objective has been created.</exception>
     public IRuntimeQuest Quest => Owner.Quest;
+
+    /// <summary>Whether the objective is displayed in the loaded game, from each display until a call to <see cref="Hide"/>.</summary>
+    /// <remarks><see cref="Complete"/>, <see cref="Fail"/>, <see cref="Hide"/>, and <see cref="Reopen"/> throw while the objective is neither displayed nor hidden.</remarks>
+    /// <exception cref="InvalidOperationException">No quest declares the objective.</exception>
+    public bool IsDisplayed => Owner.IsDisplayed(this);
+
+    /// <summary>Whether the objective is hidden in the loaded game, from a call to <see cref="Hide"/> until it is displayed again.</summary>
+    /// <exception cref="InvalidOperationException">No quest declares the objective.</exception>
+    public bool IsHidden => Owner.IsHidden(this);
+
+    /// <summary>Whether the objective is completed in the loaded game.</summary>
+    /// <exception cref="InvalidOperationException">No quest declares the objective.</exception>
+    public bool IsCompleted => Owner.IsCompleted(this);
+
+    /// <summary>Whether the objective is failed in the loaded game.</summary>
+    /// <exception cref="InvalidOperationException">No quest declares the objective.</exception>
+    public bool IsFailed => Owner.IsFailed(this);
 
     internal IQuestObjectives? OwnerOrNull { get; set; }
 

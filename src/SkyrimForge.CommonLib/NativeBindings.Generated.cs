@@ -14649,6 +14649,9 @@ internal static partial class NativeBindings
     internal static partial void SF_BSLight_QueueLensFlare(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_BSLight_RemoveFromRoomsAndPortals(nint self);
+
+    [LibraryImport(library)]
     internal static partial int SF_BSLight_Rooms(nint self, ref nint buffer, int capacity);
 
     [LibraryImport(library)]
@@ -63128,10 +63131,19 @@ internal static partial class NativeBindings
     internal static partial float SF_ShadowSceneNode_GetWindMagnitude(nint self);
 
     [LibraryImport(library)]
+    internal static partial void SF_ShadowSceneNode_ProcessQueuedLights(nint self, nint cullingProcess);
+
+    [LibraryImport(library)]
+    internal static partial int SF_ShadowSceneNode_PurgeStaleLights(nint self, nint cullingProcess, ref nint buffer, int capacity);
+
+    [LibraryImport(library)]
     internal static partial void SF_ShadowSceneNode_RemoveAllLights(nint self);
 
     [LibraryImport(library)]
     internal static partial void SF_ShadowSceneNode_RemoveLight(nint self, nint light);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ShadowSceneNode_RemoveLightAssociations(nint self, nint root);
 
     [LibraryImport(library)]
     internal static partial void SF_ShadowSceneNode_RemoveLight_2(nint self, nint light);
@@ -63141,6 +63153,9 @@ internal static partial class NativeBindings
 
     [LibraryImport(library)]
     internal static partial void SF_ShadowSceneNode_SetShadowCasterLightArrayEntry(nint self, nint light, uint startIndex, uint count);
+
+    [LibraryImport(library)]
+    internal static partial void SF_ShadowSceneNode_UnlinkLight(nint self, nint light);
 
     [LibraryImport(library)]
     [return: MarshalAs(UnmanagedType.U1)]

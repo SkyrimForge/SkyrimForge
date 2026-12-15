@@ -5080,6 +5080,7 @@ SF_EXPORT void SF_BSLight_Portals_Clear(RE::BSLight* self) { self->portals.clear
 SF_EXPORT bool SF_BSLight_Portals_RemoveAt(RE::BSLight* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->portals.size()) { self->portals.erase(self->portals.begin() + index); return true; } return false; }
 SF_EXPORT void SF_BSLight_Portals_PushBack(RE::BSLight* self, RE::BSPortal * value) { self->portals.push_back(value); }
 SF_EXPORT void SF_BSLight_QueueLensFlare(RE::BSLight* self) { self->QueueLensFlare(); }
+SF_EXPORT void SF_BSLight_RemoveFromRoomsAndPortals(RE::BSLight* self) { self->RemoveFromRoomsAndPortals(); }
 SF_EXPORT std::int32_t SF_BSLight_Rooms(RE::BSLight* self, RE::BSMultiBoundRoom ** buffer, std::int32_t capacity) { return SF_CopyEntries(self->rooms, buffer, capacity); }
 SF_EXPORT void SF_BSLight_Rooms_Clear(RE::BSLight* self) { self->rooms.clear(); }
 SF_EXPORT bool SF_BSLight_Rooms_RemoveAt(RE::BSLight* self, std::int32_t index) { if (index >= 0 && static_cast<std::size_t>(index) < self->rooms.size()) { self->rooms.erase(self->rooms.begin() + index); return true; } return false; }
@@ -21061,12 +21062,20 @@ SF_EXPORT RE::BSLight* SF_ShadowSceneNode_GetLight(RE::ShadowSceneNode* self, RE
 SF_EXPORT RE::BSLight* SF_ShadowSceneNode_GetPointLight(RE::ShadowSceneNode* self, RE::NiLight* a0) { return self->GetPointLight(a0); }
 SF_EXPORT RE::BSLight* SF_ShadowSceneNode_GetShadowLight(RE::ShadowSceneNode* self, RE::NiLight* a0) { return self->GetShadowLight(a0); }
 SF_EXPORT float SF_ShadowSceneNode_GetWindMagnitude(RE::ShadowSceneNode* self) { return self->GetWindMagnitude(); }
+SF_EXPORT void SF_ShadowSceneNode_ProcessQueuedLights(RE::ShadowSceneNode* self, RE::BSGeometryListCullingProcess* a0) { self->ProcessQueuedLights(a0); }
+SF_EXPORT std::int32_t SF_ShadowSceneNode_PurgeStaleLights(RE::ShadowSceneNode* self, RE::BSGeometryListCullingProcess* a1, RE::BSLight** buffer, std::int32_t capacity) {
+    RE::BSTArray<RE::NiPointer<RE::BSLight>> filledContainer{};
+    self->PurgeStaleLights(filledContainer, a1);
+    return SF_CopyEntries(filledContainer, buffer, capacity, [](auto& slot, const auto& entry) { slot = entry.get(); });
+}
 SF_EXPORT void SF_ShadowSceneNode_RemoveAllLights(RE::ShadowSceneNode* self) { self->RemoveAllLights(); }
 SF_EXPORT void SF_ShadowSceneNode_RemoveLight(RE::ShadowSceneNode* self, RE::NiLight* a0) { self->RemoveLight(a0); }
 SF_EXPORT void SF_ShadowSceneNode_RemoveLight_2(RE::ShadowSceneNode* self, RE::BSLight* a0) { RE::NiPointer<RE::BSLight> local0; if (a0) { local0 = RE::NiPointer<RE::BSLight>(a0); } self->RemoveLight(local0); }
+SF_EXPORT void SF_ShadowSceneNode_RemoveLightAssociations(RE::ShadowSceneNode* self, void* a0) { self->RemoveLightAssociations(a0); }
 SF_EXPORT RE::ShadowSceneNode::RUNTIME_DATA& SF_ShadowSceneNode_GetRuntimeData(RE::ShadowSceneNode* self) { return self->GetRuntimeData(); }
 SF_EXPORT void SF_ShadowSceneNode_SetPortalGraph(RE::ShadowSceneNode* self, RE::BSPortalGraph* a0) { self->SetPortalGraph(a0); }
 SF_EXPORT void SF_ShadowSceneNode_SetShadowCasterLightArrayEntry(RE::ShadowSceneNode* self, RE::BSLight* a0, unsigned int a1, unsigned int a2) { self->SetShadowCasterLightArrayEntry(a0, a1, a2); }
+SF_EXPORT void SF_ShadowSceneNode_UnlinkLight(RE::ShadowSceneNode* self, RE::BSLight* a0) { RE::NiPointer<RE::BSLight> local0; if (a0) { local0 = RE::NiPointer<RE::BSLight>(a0); } self->UnlinkLight(local0); }
 SF_EXPORT bool SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectLand_Get(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self) { return self->affectLand; }
 SF_EXPORT void SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectLand_Set(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self, bool value) { self->affectLand = value; }
 SF_EXPORT bool SF_ShadowSceneNode__LIGHT_CREATE_PARAMS_AffectWater_Get(RE::ShadowSceneNode::LIGHT_CREATE_PARAMS* self) { return self->affectWater; }

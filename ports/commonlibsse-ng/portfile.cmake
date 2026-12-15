@@ -3,9 +3,9 @@
 vcpkg_from_github(
         OUT_SOURCE_PATH SOURCE_PATH
         REPO alandtse/CommonLibSSE-NG
-        # Release v20.0.0.
-        REF 98f770bff0b3ea4e3be5be4a12b2cf385c270554
-        SHA512 940cf651c3bcb0dc4ce7b20701c6d2e8330e3197ff4431bae714cde96300edb7ca0d74eeed8f1e39f96e4747a8ebdb7918a573df6a544dfdbe1e305c1ffc792e
+        # Release v20.1.0.
+        REF ea5d53a6422ac604d8dbfaf245c09775ea8a9445
+        SHA512 4529e4da7b673f47f7261d15bccbd631fcb03c84e5832591cda8111da8175e98407655bebf858436e2e885b37827adc6df447a9581aad2b350be1c0799681db1
         HEAD_REF ng
         PATCHES BGSSaveLoadManager-lastFileName-type.patch TESTriggerEvent-layouts.patch BSPointerHandle-VR-smart-pointer.patch BGSSaveLoadManager-Save-result.patch
                 TESObjectCELL-waterObjects-type.patch bhkCharacterController-GetRigidBody-type.patch

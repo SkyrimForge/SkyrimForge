@@ -33,6 +33,9 @@ public static class BSLightBindings
         /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
         [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
         public void QueueLensFlare() => NativeBindings.SF_BSLight_QueueLensFlare(self.Address);
+        /// <include file="Documentation.Generated.xml" path="docs/VrAddressMissing/*"/>
+        [System.Obsolete(HazardWarnings.VrAddressMissing, DiagnosticId = "SF0002")]
+        public void RemoveFromRoomsAndPortals() => NativeBindings.SF_BSLight_RemoveFromRoomsAndPortals(self.Address);
         public GameList<BSMultiBoundRoom> Rooms => new(self.Address, static address => Sequences.Read((ref nint first, int capacity) => NativeBindings.SF_BSLight_Rooms(address, ref first, capacity), BSMultiBoundRoom.OrNull), static address => GameListUtility.Count<nint>(address, NativeBindings.SF_BSLight_Rooms), static (address, value) => NativeBindings.SF_BSLight_Rooms_PushBack(address, value.Address), static address => NativeBindings.SF_BSLight_Rooms_Clear(address), static (address, index) => NativeBindings.SF_BSLight_Rooms_RemoveAt(address, index)) { SlotReader = static (nint address) => Sequences.ReadNullable((ref nint first, int capacity) => NativeBindings.SF_BSLight_Rooms(address, ref first, capacity), BSMultiBoundRoom.OrNull) };
         public bool SetLight<TNiLight>(TNiLight light) where TNiLight : INiLight => NativeBindings.SF_BSLight_SetLight(self.Address, light.Address);
         public NiPoint3 WorldTranslate { get => NativeBindings.SF_BSLight_WorldTranslate_Get(self.Address); set => NativeBindings.SF_BSLight_WorldTranslate_Set(self.Address, value); }

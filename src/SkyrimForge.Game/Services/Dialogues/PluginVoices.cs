@@ -17,7 +17,7 @@ internal sealed class PluginVoices
     private readonly string directory;
     private readonly IGameFileSystem gameFileSystem;
 
-    // Relative to the game's executable. Each path is checked once, since the game reads only the files present when it starts.
+    // Relative to the game's executable. Each path is checked once, so a response used again does not repeat the search for its file.
     private readonly ConcurrentDictionary<string, bool> foundVoicePaths = [with(StringComparer.OrdinalIgnoreCase)];
 
     // Keyed by speaker, whose voice type selects the voice file.

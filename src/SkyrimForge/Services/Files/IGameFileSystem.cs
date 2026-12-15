@@ -4,8 +4,8 @@
 /// <remarks>
 /// A path is relative to the Data folder, as in <c>Interface\Controls\PC\keyboard_english.txt</c>, and is not case-sensitive.
 /// Either separator is accepted.
-/// Members throw until <see cref="Events.IGameEvents.OnDataLoaded"/> is raised.
-/// Call members on the game's thread.
+/// Members throw until <see cref="Events.IGameEvents.OnDataLoaded"/> is raised, and can then be called on any thread until the game starts to exit.
+/// Each call takes a lock that the game also takes to look up its own files, so calls made continuously on multiple threads can delay the game's frames.
 /// </remarks>
 public interface IGameFileSystem
 {

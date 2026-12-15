@@ -204,10 +204,10 @@ internal sealed class DialogueBranch : IDialogueBranch
                         break;
                     }
                     DialogueLine line = lines[index];
-                    await SayExchangeLineAsync(topic, line, index, saidInRound, current, listenerHandle.Reference, newGameOrSaveLoading);
+                    bool isSaid = await SayExchangeLineAsync(topic, line, index, saidInRound, current, listenerHandle.Reference, newGameOrSaveLoading);
                     await timekeeper.WaitForGameThreadAsync();
                     newGameOrSaveLoading.ThrowIfCancellationRequested();
-                    if (topic != null ? DialogueBranchRules.EndsConversation(topic, line) : line.IsGoodbye)
+                    if (!isSaid || (topic != null ? DialogueBranchRules.EndsConversation(topic, line) : line.IsGoodbye))
                     {
                         break;
                     }
@@ -535,11 +535,12 @@ internal sealed class DialogueBranch : IDialogueBranch
     }
 
     // Marks the line said and runs its begin callbacks, and its topic's, as the speaker begins it, and runs the end callbacks once its responses and the begin callbacks end.
-    private async Task SayExchangeLineAsync(DialogueTopic? topic, DialogueLine line, int index, HashSet<int>? saidInRound, Actor speaker, Actor listener, CancellationToken newGameOrSaveLoading)
+    // Returns false if the game would not say one of its responses, and runs no callbacks if the line did not begin.
+    private async Task<bool> SayExchangeLineAsync(DialogueTopic? topic, DialogueLine line, int index, HashSet<int>? saidInRound, Actor speaker, Actor listener, CancellationToken newGameOrSaveLoading)
     {
         // Read before the awaits below, during which the game can free the speaker.
         ReferenceHandle<Actor> speakerHandle = speaker.Handle;
-        Task beginTask = Task.CompletedTask;
+        Task? beginTask = null;
         void Begin()
         {
             if (topic != null && topic.IsCreatedWithLines)
@@ -554,16 +555,22 @@ internal sealed class DialogueBranch : IDialogueBranch
             beginTask = RunExchangeCallbacksAsync(topic, topic?.BeginCallback, line.BeginCallback, speaker, newGameOrSaveLoading);
         }
         ReplyResponse[] replies = ToReplyResponses(line, speaker);
+        SayOutcome outcome = SayOutcome.Said;
         if (replies.Length == 0)
         {
             Begin();
         }
         else
         {
-            await speech.SayAsync(speaker, listener, replies, Begin);
+            SayResult result = await speech.TrySayAsync(speaker, listener, replies, Begin);
+            outcome = result.Outcome;
         }
-        await beginTask;
-        await RunExchangeCallbacksAsync(topic, topic?.EndCallback, line.EndCallback, speakerHandle.Reference, newGameOrSaveLoading);
+        if (beginTask != null)
+        {
+            await beginTask;
+            await RunExchangeCallbacksAsync(topic, topic?.EndCallback, line.EndCallback, speakerHandle.Reference, newGameOrSaveLoading);
+        }
+        return outcome == SayOutcome.Said;
     }
 
     // Runs the topic's callback, for a topic's line, and then the line's.

@@ -64,12 +64,13 @@ public interface IDialogueBranch
     /// with the speaker looking at the listener. As the speaker begins a line, the line counts as said, and its topic's <see cref="DialogueTopic.BeginCallback"/> runs,
     /// then its own <see cref="DialogueLine.BeginCallback"/>. The end callbacks run once the responses and the begin callbacks have ended.
     /// A line with no responses begins at once.
+    /// If the game would not say one of a line's responses, for a reason <see cref="SayOutcome"/> lists, the exchange ends, after the line's end callbacks if the line began.
     /// The game raises the story event ADIA for two actors near each other, naming them "Actor 1" and "Actor 2," and <see cref="IStoryEvents.OnStoryEvent"/> passes it on.
     /// </remarks>
     /// <returns>
     /// A task that completes when the exchange ends. It is canceled when a save starts loading or a new game begins.
     /// It faults with <see cref="ReferenceFreedException"/> if the game frees a line's speaker before the line's end callbacks run,
-    /// and with <see cref="InvalidOperationException"/> if the game does not begin a response within 2 seconds of unpaused time.
+    /// and with <see cref="InvalidOperationException"/> if the game does not say a response within 2 seconds of unpaused time for a reason <see cref="SayOutcome"/> does not list.
     /// </returns>
     /// <exception cref="ArgumentException"><paramref name="speaker"/> and <paramref name="listener"/> are the same actor.</exception>
     /// <exception cref="InvalidOperationException"><paramref name="speaker"/> or <paramref name="listener"/> is in an exchange already.</exception>

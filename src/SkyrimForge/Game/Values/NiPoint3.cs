@@ -5,9 +5,6 @@ namespace SkyrimForge.Game;
 /// <summary>A three-float position or vector, matching the game's NiPoint3.</summary>
 public readonly record struct NiPoint3(float X, float Y, float Z) : IFormattable
 {
-    // C's FLT_EPSILON, as in CommonLib's Unitize. float.Epsilon is a different, far smaller value.
-    private const float unitizeEpsilon = 1.1920929E-07f;
-
     /// <summary>The vector with every component zero.</summary>
     public static NiPoint3 Zero => default;
 
@@ -70,6 +67,8 @@ public readonly record struct NiPoint3(float X, float Y, float Z) : IFormattable
     /// <remarks>A vector whose length is at most C's FLT_EPSILON becomes the zero vector.</remarks>
     public NiPoint3 Unitize()
     {
+        // C's FLT_EPSILON, as in CommonLib's Unitize. float.Epsilon is a different, far smaller value.
+        const float unitizeEpsilon = 1.1920929E-07f;
         float length = Length;
         if (length == 1f)
         {

@@ -12,8 +12,6 @@ namespace SkyrimForge.ExamplePlugins;
 /// </remarks>
 public sealed class AnimationPlugin(GameTarget gameTarget, IGameEvents events, IAnimationEvents animationEvents, ILog log) : IPlugin
 {
-    private const int eventNameLimit = 24;
-
     private readonly HashSet<string> eventNames = [];
 
     private readonly HashSet<PositionPlayerEvent.EVENT_TYPE> phases = [];
@@ -39,6 +37,7 @@ public sealed class AnimationPlugin(GameTarget gameTarget, IGameEvents events, I
 
     private void OnAnimationEvent(AnimationEventArgs animationEvent)
     {
+        const int eventNameLimit = 24;
         // The game raises these on worker threads.
         int eventNameCount;
         int total;

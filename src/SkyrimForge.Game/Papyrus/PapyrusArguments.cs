@@ -11,8 +11,6 @@ namespace SkyrimForge.Papyrus;
 /// <remarks>Adding to an instance already passed to a call, or passing it to a second call, throws <see cref="InvalidOperationException"/>.</remarks>
 public sealed class PapyrusArguments
 {
-    private const int maxArrayLength = 128;
-
     private readonly List<Action<VirtualMachineArgumentList>> recordedArguments = [];
 
     private bool consumed;
@@ -25,6 +23,7 @@ public sealed class PapyrusArguments
 
     internal static void ThrowIfArrayTooLong(int length, string? paramName)
     {
+        const int maxArrayLength = 128;
         if (length > maxArrayLength)
         {
             throw new ArgumentOutOfRangeException(paramName, length, $"A Papyrus array stores at most {maxArrayLength} entries.");

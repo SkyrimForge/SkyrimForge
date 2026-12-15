@@ -10,14 +10,13 @@ namespace SkyrimForge.Events;
 
 internal sealed class KeyCombinationEvents(IGameEvent<InputEventArgs> input, IKeyboardReader keyboardReader, Action<Exception> reportFailure)
 {
-    private const ModifierKeys definedModifiers = ModifierKeys.Shift | ModifierKeys.Control | ModifierKeys.Alt;
-
     private readonly Lock eventsLock = new();
     private readonly Dictionary<Combination, GameEvent<InputEventArgs>> eventsByCombination = [];
     private bool inputSubscribed;
 
     internal IGameEvent<InputEventArgs> Get(BSKeyboardDevice.Keys.Key key, ModifierKeys modifiers)
     {
+        const ModifierKeys definedModifiers = ModifierKeys.Shift | ModifierKeys.Control | ModifierKeys.Alt;
         if ((modifiers & ~definedModifiers) != ModifierKeys.None)
         {
             throw new ArgumentOutOfRangeException(nameof(modifiers), modifiers, "The value includes a flag ModifierKeys does not define.");

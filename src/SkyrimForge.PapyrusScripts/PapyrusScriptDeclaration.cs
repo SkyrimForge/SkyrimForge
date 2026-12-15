@@ -14,9 +14,6 @@ internal sealed class PapyrusScriptDeclaration
 
     private const string category = "SkyrimForge.Papyrus";
 
-    // The game enforces this limit at registration.
-    private const int maximumParameterCount = 11;
-
     private static readonly DiagnosticDescriptor unsupportedType = new("SF1001", "Papyrus cannot declare the type",
         "{0} is {1}, which Papyrus cannot declare. Use int, float, bool, string, a view with a Papyrus script type, such as Actor, "
         + "or a one-dimensional array of one of those.",
@@ -119,6 +116,8 @@ internal sealed class PapyrusScriptDeclaration
 
     private static string? GetFunctionDeclaration(IMethodSymbol method, string scriptName, ITypeSymbol? extendedType, List<Diagnostic> errors)
     {
+        // The game enforces this limit at registration.
+        const int maximumParameterCount = 11;
         Location methodLocation = GetLocation(method);
         List<Diagnostic> methodErrors = [];
         if (method.IsGenericMethod)

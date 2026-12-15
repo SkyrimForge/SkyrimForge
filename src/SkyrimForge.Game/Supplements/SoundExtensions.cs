@@ -7,12 +7,6 @@ namespace SkyrimForge.Game;
 /// <summary>Provides extension members for <see cref="Sound"/>.</summary>
 public static class SoundExtensions
 {
-    // The flags Papyrus's Play passes to GetSoundHandle.
-    private const uint playFlags = 0x10;
-
-    // The flags Papyrus's PlayAndWait passes to GetSoundHandle.
-    private const uint playAndWaitFlags = 0x11;
-
     private static readonly TimeSpan startLimit = TimeSpan.FromSeconds(1);
 
     extension(Sound sound)
@@ -21,8 +15,12 @@ public static class SoundExtensions
         /// <returns>The playback, or <c>null</c> if the game did not start the sound.</returns>
         /// <exception cref="InvalidOperationException"><paramref name="source"/> has no 3D.</exception>
         /// <remarks>Call on the game's thread.</remarks>
-        public SoundInstance? Play<TSource>(BSAudioManager audioManager, TSource source) where TSource : IObjectReference =>
-            GetDescriptor(sound) is { } descriptor ? descriptor.Play(audioManager, source, playFlags) : null;
+        public SoundInstance? Play<TSource>(BSAudioManager audioManager, TSource source) where TSource : IObjectReference
+        {
+            // The flags Papyrus's Play passes to GetSoundHandle.
+            const uint playFlags = 0x10;
+            return GetDescriptor(sound) is { } descriptor ? descriptor.Play(audioManager, source, playFlags) : null;
+        }
 
         /// <summary>Plays the sound from <paramref name="source"/> and waits for it to finish, as Papyrus's PlayAndWait does.</summary>
         /// <returns>True once the sound has finished, and false if the game did not start it.</returns>
@@ -32,6 +30,8 @@ public static class SoundExtensions
         public Task<bool> PlayAndWaitAsync<TSource>(BSAudioManager audioManager, ITimekeeper timekeeper, TSource source, CancellationToken cancellationToken = default)
             where TSource : IObjectReference
         {
+            // The flags Papyrus's PlayAndWait passes to GetSoundHandle.
+            const uint playAndWaitFlags = 0x11;
             ArgumentNullException.ThrowIfNull(timekeeper);
             return Core();
 

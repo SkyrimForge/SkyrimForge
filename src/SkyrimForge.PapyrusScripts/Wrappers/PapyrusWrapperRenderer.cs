@@ -408,8 +408,6 @@ internal static class PapyrusWrapperRenderer
         return !property.IsWritable && RenderLiteral(property.Type, property.Value, types) != null;
     }
 
-    private const string deprecatedDiagnosticId = "SF0003";
-
     // The pattern matches capitals only, since Spell.psc writes "will likely be deprecated" of a function it has not deprecated. SKSE spells it DEPRECIATED.
     private static readonly Regex deprecationPattern = new(@"\bDEPRECI?ATED\b", RegexOptions.Compiled);
 
@@ -419,6 +417,7 @@ internal static class PapyrusWrapperRenderer
 
     private static string RenderPapyrusDeprecation(PapyrusScript script, PapyrusFunction function, PapyrusTypes types, string indent)
     {
+        const string deprecatedDiagnosticId = "SF0003";
         string message = GetForwardTarget(script, function, types) is { } target
             ? $"{script.Name}.psc deprecates {GetMethodName(function)}, which calls {GetMethodName(target)} with the same arguments. Use {GetMethodName(target)} instead."
             : $"{script.Name}.psc deprecates {GetMethodName(function)}.";

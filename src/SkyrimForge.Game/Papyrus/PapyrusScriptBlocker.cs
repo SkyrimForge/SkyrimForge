@@ -12,8 +12,6 @@ namespace SkyrimForge.Papyrus;
 // The game creates instances for records, plugin binds, and save loads only through these three, and calls them only through the table.
 internal sealed unsafe class PapyrusScriptBlocker(GameTarget gameTarget, IFrameworkFunctionHooks functionHooks) : IPapyrusScriptBlocker
 {
-    private const string virtualMachineType = "BSScript__Internal__VirtualMachine";
-
     // Written only during IPlugin.Start, before the virtual machine exists, so the replacements read them on any thread without a lock.
     private static readonly HashSet<string> blockedNames = [with(StringComparer.OrdinalIgnoreCase)];
     private static readonly HashSet<string>.AlternateLookup<ReadOnlySpan<char>> blockedNameLookup = blockedNames.GetAlternateLookup<ReadOnlySpan<char>>();
@@ -55,6 +53,7 @@ internal sealed unsafe class PapyrusScriptBlocker(GameTarget gameTarget, IFramew
 
     private void Install()
     {
+        const string virtualMachineType = "BSScript__Internal__VirtualMachine";
         delegate* unmanaged[Thiscall]<nint, nint, nint, nint, byte> createObject1 = &OnCreateObject1;
         originalCreateObject1 = (delegate* unmanaged[Thiscall]<nint, nint, nint, nint, byte>)functionHooks.ReplaceVirtualFunction(virtualMachineType, "CreateObject1", (nint)createObject1);
         delegate* unmanaged[Thiscall]<nint, nint, nint, byte> createObject2 = &OnCreateObject2;

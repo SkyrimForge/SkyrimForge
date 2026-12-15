@@ -9,8 +9,6 @@ namespace SkyrimForge.Game;
 
 internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDialogueLines addedDialogueLines, PluginVoices? voices, IPerPluginSavedState savedState, ITimekeeper timekeeper, IGameSession session, ILog log) : IDialogueLineReplacer
 {
-    private const string keyPrefix = "SkyrimForge.DialogueLineReplacer.";
-
     // The keys of the lines this plugin has added, including lines since removed.
     private readonly HashSet<string> keys = [with(StringComparer.Ordinal)];
 
@@ -61,6 +59,7 @@ internal sealed class DialogueLineReplacer(VoiceSilencer voiceSilencer, AddedDia
 
     public ISubscription Add(string key, DIALOGUE_DATA.Subtype subtype, IEnumerable<DialogueLine> lines, bool saysAllBeforeRepeating = false)
     {
+        const string keyPrefix = "SkyrimForge.DialogueLineReplacer.";
         ArgumentNullException.ThrowIfNull(key);
         ArgumentNullException.ThrowIfNull(lines);
         if (subtype is < AddedDialogueLines.FirstSubtype or > AddedDialogueLines.LastSubtype)

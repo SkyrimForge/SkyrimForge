@@ -10,16 +10,6 @@ namespace SkyrimForge.Game;
 /// <summary>Provides extension members for <see cref="IObjectReference"/>.</summary>
 public static class ObjectReferenceExtensions
 {
-    // The flags CommonLib passes for a sound handle.
-    private const uint soundHandleFlags = 0x1A;
-    private const uint soundPriority = 1;
-
-    // TESObjectREFR::ChangeFlags::kGameOnlyExtra, the change Papyrus's BlockActivation records before it sets the flag.
-    private const uint gameOnlyExtraChange = 0x80000000;
-
-    // TESObjectCELL::ChangeFlags::kFlags, the change Papyrus's Lock records on a cell.
-    private const uint cellFlagsChange = 2;
-
     // The game frees no BSResource.ID.
     private static readonly Dictionary<string, BSResource.ID> soundFiles = [with(StringComparer.OrdinalIgnoreCase)];
 
@@ -136,6 +126,8 @@ public static class ObjectReferenceExtensions
         /// <remarks>Call on the game's thread.</remarks>
         public void BlockActivation(bool block = true)
         {
+            // TESObjectREFR::ChangeFlags::kGameOnlyExtra, the change Papyrus's BlockActivation records before it sets the flag.
+            const uint gameOnlyExtraChange = 0x80000000;
             reference.AddChange(gameOnlyExtraChange);
             reference.ExtraList.SetExtraFlags(ExtraFlags.Flag.kBlockActivate, block);
         }
@@ -246,6 +238,9 @@ public static class ObjectReferenceExtensions
         /// <exception cref="InvalidOperationException">The reference has no 3D, or the game declares no sound output model that fades with distance.</exception>
         public SoundInstance? PlaySoundFile(TESDataHandler dataHandler, BSAudioManager audioManager, string path, float range = 2000f)
         {
+            // The flags CommonLib passes for a sound handle.
+            const uint soundHandleFlags = 0x1A;
+            const uint soundPriority = 1;
             ArgumentNullException.ThrowIfNull(path);
             if (reference.GetCurrent3D() is not { } node)
             {
@@ -453,6 +448,8 @@ public static class ObjectReferenceExtensions
     /// <summary>Sets kHandChanged to <paramref name="isPublic"/> and clears kWarnToLeave on a cell that has an owner, as Papyrus's Lock does on each side of a door.</summary>
     private static void SetOwnedCellPublic(Cell? cell, bool isPublic)
     {
+        // TESObjectCELL::ChangeFlags::kFlags, the change Papyrus's Lock records on a cell.
+        const uint cellFlagsChange = 2;
         if (cell is { } ownedCell && ownedCell.GetOwner() != null)
         {
             Cell.Flag flags = ownedCell.CellFlags & ~Cell.Flag.kWarnToLeave;

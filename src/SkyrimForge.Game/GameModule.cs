@@ -7,7 +7,6 @@ namespace SkyrimForge.Hooks;
 /// <summary>The running game's executable, as loaded in this process.</summary>
 public static unsafe partial class GameModule
 {
-    private const uint codeSegment = 0; // REL::Segment::textx
     private const int newHeaderOffset = 0x3C; // IMAGE_DOS_HEADER.e_lfanew
     private const int imageSizeOffset = 0x50; // IMAGE_NT_HEADERS64.OptionalHeader.SizeOfImage
 
@@ -25,6 +24,7 @@ public static unsafe partial class GameModule
     /// <exception cref="ArgumentNullException"><paramref name="pattern"/> is <c>null</c>.</exception>
     public static IReadOnlyList<nint> Find(BytePattern pattern)
     {
+        const uint codeSegment = 0; // REL::Segment::textx
         ArgumentNullException.ThrowIfNull(pattern);
         nint begin;
         nuint length;

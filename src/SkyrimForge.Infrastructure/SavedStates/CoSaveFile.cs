@@ -7,15 +7,13 @@ namespace SkyrimForge.Infrastructure;
 // Reads the format SKSE's Serialization.cpp writes.
 internal static class CoSaveFile
 {
-    private const uint signature = 0x45534B53; // "SKSE"
-
-    private const uint formatVersion = 1;
-
     // Matches the unique ID in Saving.cpp.
     internal const uint PluginId = 0x53464850; // "SFHP"
 
     internal static bool TryFindRecord(ReadOnlySpan<byte> file, out uint version, out byte[] data)
     {
+        const uint signature = 0x45534B53; // "SKSE"
+        const uint formatVersion = 1;
         if (ReadUInt32(ref file) != signature)
         {
             throw new InvalidDataException("The file is not an SKSE co-save.");

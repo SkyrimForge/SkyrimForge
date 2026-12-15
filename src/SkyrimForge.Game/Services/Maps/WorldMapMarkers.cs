@@ -12,9 +12,6 @@ internal sealed class WorldMapMarkers : IWorldMapMarkers
 
     internal const string SavedStateKey = "SkyrimForge.WorldMapMarkers";
 
-    // The size CommonLib asserts for MapMarkerData.
-    private const int mapMarkerDataSize = 0x18;
-
     private readonly GameTarget gameTarget;
     private readonly ILog log;
 
@@ -141,7 +138,12 @@ internal sealed class WorldMapMarkers : IWorldMapMarkers
     }
 
     // CommonLib declares MapMarkerData without a constructor. Its first member is a TESFullName, whose first word is that type's virtual table.
-    private MapMarkerData CreateData() => MapMarkerData.FromAddress(GameHeap.AllocateObject(gameTarget, mapMarkerDataSize, "TESFullName"));
+    private MapMarkerData CreateData()
+    {
+        // The size CommonLib asserts for MapMarkerData.
+        const int mapMarkerDataSize = 0x18;
+        return MapMarkerData.FromAddress(GameHeap.AllocateObject(gameTarget, mapMarkerDataSize, "TESFullName"));
+    }
 
     private Dictionary<string, SavedMapMarker> Read() => markersPair.Value ?? [];
 

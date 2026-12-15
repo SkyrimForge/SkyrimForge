@@ -22,6 +22,7 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
     private readonly List<RuntimeQuest> quests = [];
     private bool dataLoaded;
     private bool gameLoaded;
+    private bool gameStarted;
 
     private ISubscription? packageRunSubscription;
 
@@ -41,11 +42,14 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         linkedRefs = new LinkedRefChanges(events, savedState);
         events.OnNewGameOrSaveLoading.Subscribe(_ =>
         {
+            gameStarted = true;
             foreach (RuntimeQuest quest in quests)
             {
                 quest.Aliases.Packages.ClearAppliedPackages();
             }
         });
+        // A game the console's coc command begins at the main menu raises OnGameBegin and no OnNewGameOrSaveLoading.
+        events.OnGameBegin.Subscribe(_ => gameStarted = true);
         events.OnDataLoaded.Subscribe(_ =>
         {
             dataLoaded = true;
@@ -124,6 +128,12 @@ internal sealed class RuntimeQuestFactory : IRuntimeQuestFactory
         if (declaration.Scenes.FirstOrDefault(scene => scene.OwnerOrNull != null) is { } takenScene)
         {
             throw new ArgumentException($"The scene \"{takenScene.Name}\" already belongs to the quest \"{takenScene.Quest.Name}\". A scene belongs to one quest only.", nameof(scenes));
+        }
+        // The game reads the map of alias keywords on other threads without a lock, and an insertion that grows the map frees the entries a reader can be reading.
+        // Reads during a load are not ruled out, so the check applies from the first game that begins or starts loading.
+        if (gameStarted && declaration.Aliases.Any(alias => alias.Keywords.Count > 0))
+        {
+            throw new InvalidOperationException($"The quest \"{name}\" has an alias with keywords, so it has to be created before a game begins or starts loading.");
         }
         // Checked before the quest is built, because its scenes subscribe to game events, and nothing ends those subscriptions for a quest whose creation throws.
         if (voices != null)

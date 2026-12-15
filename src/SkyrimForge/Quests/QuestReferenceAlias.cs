@@ -44,6 +44,7 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     public IReadOnlyDictionary<ActorValue, float> ActorValues { get; init => field = new Dictionary<ActorValue, float>(value ?? throw new ArgumentNullException(nameof(value))); } = new Dictionary<ActorValue, float>();
 
     /// <summary>The keywords a reference filling the alias has, which conditions and <c>HasKeyword</c> read.</summary>
+    /// <remarks><see cref="IRuntimeQuestFactory.Create"/> throws for a quest with an alias that has keywords once a game has begun or started loading.</remarks>
     /// <exception cref="ArgumentNullException">The value is <c>null</c>.</exception>
     public IReadOnlyList<FormId<Keyword>> Keywords { get; init => field = [.. value ?? throw new ArgumentNullException(nameof(value))]; } = [];
 

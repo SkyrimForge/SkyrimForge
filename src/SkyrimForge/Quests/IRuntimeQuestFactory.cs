@@ -41,6 +41,7 @@ public interface IRuntimeQuestFactory
     /// or a stage both completes and fails one objective, or completes or fails an objective created with no index that no stage displays,
     /// or a scene or phase sets a stage the quest does not declare, or an alias, a scene, a stage, or an objective belongs to another quest.
     /// </exception>
+    /// <exception cref="InvalidOperationException">An alias has <see cref="QuestReferenceAlias.Keywords"/>, and a game has begun or started loading.</exception>
     /// <remarks>Callable from a plugin's start, before the game has data or a save, and from a handler of <see cref="Events.IGameEvents.OnDataLoaded"/>.</remarks>
     IRuntimeQuest Create(string key, string name, IEnumerable<QuestStage>? stages = null, QUEST_DATA.Type type = QUEST_DATA.Type.kSideQuest, IEnumerable<QuestScene>? scenes = null, IEnumerable<QuestAlias>? aliases = null,
         bool activeOnStart = false);

@@ -283,7 +283,7 @@ namespace
         static TESCombatEventSink* GetSingleton() { static TESCombatEventSink singleton; return &singleton; }
     };
 
-    using ContainerChangedHandler = void (*)(unsigned int oldContainer, unsigned int newContainer, unsigned int baseObj, int itemCount, void* reference, unsigned short uniqueID);
+    using ContainerChangedHandler = void (*)(unsigned int oldContainer, unsigned int newContainer, unsigned int baseObj, int itemCount, unsigned int reference, unsigned short uniqueID);
     ContainerChangedHandler g_ContainerChangedHandler = nullptr;
 
     class TESContainerChangedEventSink : public RE::BSTEventSink<RE::TESContainerChangedEvent>
@@ -293,7 +293,7 @@ namespace
         {
             if (g_ContainerChangedHandler != nullptr && a_event != nullptr)
             {
-                g_ContainerChangedHandler(a_event->oldContainer, a_event->newContainer, a_event->baseObj, a_event->itemCount, a_event->reference.get().get(), a_event->uniqueID);
+                g_ContainerChangedHandler(a_event->oldContainer, a_event->newContainer, a_event->baseObj, a_event->itemCount, a_event->reference, a_event->uniqueID);
             }
             return RE::BSEventNotifyControl::kContinue;
         }

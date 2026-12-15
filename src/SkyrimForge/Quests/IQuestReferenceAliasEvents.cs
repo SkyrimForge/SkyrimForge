@@ -40,6 +40,6 @@ public interface IQuestReferenceAliasEvents
     /// <summary>Raised when the reference's cell is detached.</summary>
     IGameEvent<CellAttachDetachEventArgs> OnCellDetach { get; }
 
-    /// <summary>Raised when the reference moves from one container to another.</summary>
+    /// <summary>Raised when the reference moves into a container or from one container to another.</summary>
     IGameEvent<ContainerChangedEventArgs> OnContainerChanged { get; }
 }

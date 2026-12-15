@@ -62,7 +62,8 @@ public readonly record struct ChestsLootedEventArgs;
 public readonly record struct CombatEventArgs(Actor? Actor, Actor? TargetActor, ACTOR_COMBAT_STATE NewState);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnContainerChanged"/>, the game's TESContainerChangedEvent.</summary>
-public readonly record struct ContainerChangedEventArgs(FormId<Form>? OldContainer, FormId<Form>? NewContainer, FormId<Form>? BaseObject, int ItemCount, ObjectReference? Reference, ushort UniqueID);
+/// <remarks><c>Reference</c> is the form ID of the moved item's reference, or null for an item that has no reference, such as gold added to an inventory.</remarks>
+public readonly record struct ContainerChangedEventArgs(FormId<Form>? OldContainer, FormId<Form>? NewContainer, FormId<Form>? BaseObject, int ItemCount, FormId<Form>? Reference, ushort UniqueID);
 
 /// <summary>Arguments for <see cref="IGameEvents.OnCriticalHit"/>, the game's CriticalHit::Event.</summary>
 public readonly record struct CriticalHitEventArgs(ObjectReference? Aggressor, Weapon? Weapon, bool SneakHit);

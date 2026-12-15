@@ -53,7 +53,7 @@ internal static partial class NativeGlobals
     internal static unsafe partial void SF_Events_RegisterCombat(delegate* unmanaged<nint, nint, uint, void> handler);
 
     [LibraryImport(library)]
-    internal static unsafe partial void SF_Events_RegisterContainerChanged(delegate* unmanaged<uint, uint, uint, int, nint, ushort, void> handler);
+    internal static unsafe partial void SF_Events_RegisterContainerChanged(delegate* unmanaged<uint, uint, uint, int, uint, ushort, void> handler);
 
     [LibraryImport(library)]
     internal static unsafe partial void SF_Events_RegisterCriticalHit(delegate* unmanaged<nint, nint, int, void> handler);

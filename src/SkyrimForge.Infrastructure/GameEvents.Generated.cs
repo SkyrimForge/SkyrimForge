@@ -582,7 +582,7 @@ internal sealed unsafe partial class GameEvents
     private static void OnCombatHook(nint actor, nint targetActor, uint newState) => instance!.onCombat.Raise(new CombatEventArgs(Actor.OrNull(actor), Actor.OrNull(targetActor), (ACTOR_COMBAT_STATE)newState));
 
     [UnmanagedCallersOnly]
-    private static void OnContainerChangedHook(uint oldContainer, uint newContainer, uint baseObj, int itemCount, nint reference, ushort uniqueID) => instance!.onContainerChanged.Raise(new ContainerChangedEventArgs(oldContainer != 0 ? new FormId<Form>(oldContainer) : null, newContainer != 0 ? new FormId<Form>(newContainer) : null, baseObj != 0 ? new FormId<Form>(baseObj) : null, itemCount, ObjectReference.OrNull(reference), uniqueID));
+    private static void OnContainerChangedHook(uint oldContainer, uint newContainer, uint baseObj, int itemCount, uint reference, ushort uniqueID) => instance!.onContainerChanged.Raise(new ContainerChangedEventArgs(oldContainer != 0 ? new FormId<Form>(oldContainer) : null, newContainer != 0 ? new FormId<Form>(newContainer) : null, baseObj != 0 ? new FormId<Form>(baseObj) : null, itemCount, reference != 0 ? new FormId<Form>(reference) : null, uniqueID));
 
     [UnmanagedCallersOnly]
     private static void OnCriticalHitHook(nint aggressor, nint weapon, int sneakHit) => instance!.onCriticalHit.Raise(new CriticalHitEventArgs(ObjectReference.OrNull(aggressor), Weapon.OrNull(weapon), sneakHit != 0));

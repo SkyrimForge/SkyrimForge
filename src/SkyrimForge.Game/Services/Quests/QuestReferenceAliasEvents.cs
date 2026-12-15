@@ -34,7 +34,7 @@ internal sealed class QuestReferenceAliasEvents(IGameEvents events, Func<FormId<
         new FilteredGameEvent<CellAttachDetachEventArgs>(events.OnCellAttachDetach, args => !args.Attached && IsFilledWith(reference, args.Reference));
 
     public IGameEvent<ContainerChangedEventArgs> OnContainerChanged { get; } =
-        new FilteredGameEvent<ContainerChangedEventArgs>(events.OnContainerChanged, args => IsFilledWith(reference, args.Reference));
+        new FilteredGameEvent<ContainerChangedEventArgs>(events.OnContainerChanged, args => args.Reference is { } referenceId && IsFilledWith(reference, referenceId.Value));
 
     private static bool IsFilledWith<TForm>(Func<FormId<ObjectReference>?> reference, TForm? eventForm) where TForm : struct, IForm =>
         eventForm is { } form && IsFilledWith(reference, form.FormID);

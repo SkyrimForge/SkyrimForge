@@ -1,0 +1,13 @@
+diff --git a/include/RE/T/TESContainerChangedEvent.h b/include/RE/T/TESContainerChangedEvent.h
+index 3642f81..129a4b3 100644
+--- a/include/RE/T/TESContainerChangedEvent.h
++++ b/include/RE/T/TESContainerChangedEvent.h
+@@ -12,7 +12,7 @@ namespace RE
+ 		FormID          newContainer;  // 04
+ 		FormID          baseObj;       // 08
+ 		std::int32_t    itemCount;     // 0C
+-		ObjectRefHandle reference;     // 10
++		FormID          reference;     // 10
+ 		std::uint16_t   uniqueID;      // 14
+ 		std::uint16_t   pad16;         // 16
+ 	};

@@ -5264,7 +5264,7 @@ namespace SkyrimForge.Game.LoginMenu
 
         /// <summary>
         /// The name the game registers this menu under,
-        /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+        /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
         /// </summary>
         public const string MenuName = "Login Menu";
 

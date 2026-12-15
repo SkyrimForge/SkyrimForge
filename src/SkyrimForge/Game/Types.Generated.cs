@@ -20206,7 +20206,7 @@ public readonly partial record struct BarterMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "BarterMenu";
 
@@ -20511,7 +20511,7 @@ public readonly partial record struct BookMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Book Menu";
 
@@ -25032,7 +25032,7 @@ public readonly partial record struct Console : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Console";
 
@@ -25163,7 +25163,7 @@ public readonly partial record struct ConsoleNativeUIMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Console Native UI Menu";
 
@@ -25416,7 +25416,7 @@ public readonly partial record struct ContainerMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "ContainerMenu";
 
@@ -25610,7 +25610,7 @@ public readonly partial record struct CraftingMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Crafting Menu";
 
@@ -25645,7 +25645,7 @@ public readonly partial record struct CreationClubMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Creation Club Menu";
 
@@ -25703,7 +25703,7 @@ public readonly partial record struct CreditsMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Credits Menu";
 
@@ -25833,7 +25833,7 @@ public readonly partial record struct CursorMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Cursor Menu";
 
@@ -27157,7 +27157,7 @@ public readonly partial record struct DialogueMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Dialogue Menu";
 
@@ -34355,7 +34355,7 @@ public readonly partial record struct FaderMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Fader Menu";
 
@@ -34515,7 +34515,7 @@ public readonly partial record struct FavoritesMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "FavoritesMenu";
 
@@ -37823,7 +37823,7 @@ public readonly partial record struct GiftMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "GiftMenu";
 
@@ -38235,7 +38235,7 @@ public readonly partial record struct HUDMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "HUD Menu";
 
@@ -44902,7 +44902,7 @@ public readonly partial record struct InventoryMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "InventoryMenu";
 
@@ -45151,7 +45151,7 @@ public readonly partial record struct JournalMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Journal Menu";
 
@@ -45506,7 +45506,7 @@ public readonly partial record struct KinectMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Kinect Menu";
 
@@ -45710,7 +45710,7 @@ public readonly partial record struct LevelUpMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "LevelUp Menu";
 
@@ -46021,7 +46021,7 @@ public readonly partial record struct LoadWaitSpinner : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "LoadWaitSpinner";
 
@@ -46152,7 +46152,7 @@ public readonly partial record struct LoadingMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Loading Menu";
 
@@ -46633,7 +46633,7 @@ public readonly partial record struct LockpickingMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Lockpicking Menu";
 
@@ -47499,7 +47499,7 @@ public readonly partial record struct MagicMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "MagicMenu";
 
@@ -47777,7 +47777,7 @@ public readonly partial record struct MainMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Main Menu";
 
@@ -47956,7 +47956,7 @@ public readonly partial record struct MapMarkerText3D : IWorldSpaceMenu
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "MapMarkerText3D";
 
@@ -48018,7 +48018,7 @@ public readonly partial record struct MapMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "MapMenu";
 
@@ -48280,7 +48280,7 @@ public readonly partial record struct MarketplaceMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Marketplace Menu";
 
@@ -48782,7 +48782,7 @@ public readonly partial record struct MessageBoxMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "MessageBoxMenu";
 
@@ -48983,7 +48983,7 @@ public readonly partial record struct MistMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Mist Menu";
 
@@ -49114,7 +49114,7 @@ public readonly partial record struct ModManagerMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Mod Manager Menu";
 
@@ -62307,7 +62307,7 @@ public readonly partial record struct RaceSexMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "RaceSex Menu";
 
@@ -63361,7 +63361,7 @@ public readonly partial record struct SafeZoneMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "SafeZoneMenu";
 
@@ -65115,7 +65115,7 @@ public readonly partial record struct SleepWaitMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Sleep/Wait Menu";
 
@@ -65813,7 +65813,7 @@ public readonly partial record struct StatsMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "StatsMenu";
 
@@ -65943,7 +65943,7 @@ public readonly partial record struct StatsMenuPerks : IStatsMenuExtension
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "StatsMenuPerks";
 
@@ -65984,7 +65984,7 @@ public readonly partial record struct StatsMenuSkillRing : IStatsMenuExtension
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "StatsMenuSkillRing";
 
@@ -69688,7 +69688,7 @@ public readonly partial record struct TitleSequenceMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "TitleSequence Menu";
 
@@ -69962,7 +69962,7 @@ public readonly partial record struct TrainingMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Training Menu";
 
@@ -70222,7 +70222,7 @@ public readonly partial record struct TutorialMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "Tutorial Menu";
 
@@ -70257,7 +70257,7 @@ public readonly partial record struct TweenMenu : IMenu_
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "TweenMenu";
 
@@ -71673,7 +71673,7 @@ public readonly partial record struct WSActivateRollover : IWorldSpaceMenu
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "WSActivateRollover";
 
@@ -71711,7 +71711,7 @@ public readonly partial record struct WSDebugOverlay : IWorldSpaceMenu
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "WSDebugOverlay";
 
@@ -71749,7 +71749,7 @@ public readonly partial record struct WSEnemyMeters : IWorldSpaceMenu
 
     /// <summary>
     /// The name the game registers this menu under,
-    /// which <see cref="MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
+    /// which <see cref="SkyrimForge.Events.MenuOpenCloseEventArgs.MenuName"/> reports and the UI members that take a menu name accept.
     /// </summary>
     public const string MenuName = "WSEnemyMeters";
 

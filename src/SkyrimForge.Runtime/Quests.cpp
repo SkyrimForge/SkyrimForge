@@ -163,3 +163,8 @@ SF_EXPORT void SF_AliasInstance_Remove(RE::TESObjectREFR* reference, const RE::T
 		RE::free(instance);
 	}
 }
+
+SF_EXPORT void SF_AliasKeywordForms_Add(RE::BSTHashMap<const RE::BGSRefAlias*, RE::BGSKeywordForm*>* keywordForms, const RE::BGSRefAlias* alias, RE::BGSKeywordForm* keywordForm)
+{
+	keywordForms->emplace(alias, keywordForm);
+}

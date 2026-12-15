@@ -54,7 +54,7 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
             {
                 continue;
             }
-            List<PreparedPackage> selected = Select(actor, stack);
+            List<PreparedPackage> selected = PreparePassingPackages(actor, stack);
             foreach (AliasPackage other in stack.Where(aliasPackage => !selected.Any(package => package.AliasPackage == aliasPackage)))
             {
                 linkedRefs.Release(other);
@@ -97,7 +97,7 @@ internal sealed class AliasPackages(string questName, Func<QuestReferenceAlias, 
     }
 
     // The packages whose conditions pass, in the order added, with only the first linked-ref package of each link keyword, since an actor's link is set per keyword.
-    private List<PreparedPackage> Select(Actor actor, IEnumerable<AliasPackage> stack)
+    private List<PreparedPackage> PreparePassingPackages(Actor actor, IEnumerable<AliasPackage> stack)
     {
         List<PreparedPackage> selected = [];
         foreach (AliasPackage aliasPackage in stack)

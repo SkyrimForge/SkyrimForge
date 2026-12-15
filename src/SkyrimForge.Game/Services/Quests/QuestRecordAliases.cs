@@ -1,4 +1,5 @@
-﻿using SkyrimForge.Quests;
+﻿using SkyrimForge.Hooks;
+using SkyrimForge.Quests;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,9 +26,27 @@ internal sealed class QuestRecordAliases
 
     internal QuestRecordAliases(GameTarget gameTarget, Quest record, QuestDeclaration declaration) : this(gameTarget, record, declaration.Aliases, declaration.LocationAliases, true)
     {
+        // The game's map from each reference alias to the keyword form that lists its keywords.
+        // BGSRefAlias::Load adds an entry as it reads an alias's keywords from a quest record, TESObjectREFR::HasKeyword looks up each alias the reference has an instance of,
+        // and the alias's destructor erases the alias's entry and deletes the form.
+        // The address library has identifiers for the map's fields from offset 8, the address the game's own functions receive, and Skyrim VR's library has none of them.
+        GameVariable keywordFormMapFields = new(502236, 369286, 0, 0x1E910F0);
+        const int keywordFormMapFieldsOffset = 8;
+        foreach ((QuestReferenceAlias alias, uint id) in referenceAliasIds)
+        {
+            Keyword[] keywords = [.. alias.Keywords.Select(keywordId => keywordId.FormOrNull).WhereNotNull()];
+            if (keywords.Length > 0)
+            {
+                // CommonLib asserts this size for BGSKeywordForm.
+                BGSKeywordForm keywordForm = BGSKeywordForm.FromAddress(GameHeap.AllocateObject(gameTarget, 0x18, "BGSKeywordForm"));
+                keywordForm.AddKeywords(keywords);
+                NativeSupplements.SF_AliasKeywordForms_Add(AddressLibrary.Resolve(keywordFormMapFields) - keywordFormMapFieldsOffset, aliasObjects[(int)id].Address,
+                    keywordForm.Address);
+            }
+        }
     }
 
-    // A scene's record sets no quest object, essential, or protected flag, since only the quest removes the instance as its alias empties.
+    // A scene's record sets no quest object, essential, or protected flag and no keywords, since only the quest removes the instance as its alias empties.
     internal QuestRecordAliases(GameTarget gameTarget, Quest record, IEnumerable<QuestReferenceAlias> aliases) : this(gameTarget, record, aliases, [], false)
     {
     }
@@ -139,4 +158,7 @@ internal static partial class NativeSupplements
 
     [LibraryImport(library)]
     internal static partial void SF_AliasInstance_Remove(nint reference, nint quest, nint alias);
+
+    [LibraryImport(library)]
+    internal static partial void SF_AliasKeywordForms_Add(nint keywordForms, nint alias, nint keywordForm);
 }

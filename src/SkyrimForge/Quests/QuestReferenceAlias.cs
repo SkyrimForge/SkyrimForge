@@ -43,6 +43,10 @@ public sealed class QuestReferenceAlias(string name) : QuestAlias(name)
     /// <exception cref="ArgumentNullException">The value is <c>null</c>.</exception>
     public IReadOnlyDictionary<ActorValue, float> ActorValues { get; init => field = new Dictionary<ActorValue, float>(value ?? throw new ArgumentNullException(nameof(value))); } = new Dictionary<ActorValue, float>();
 
+    /// <summary>The keywords a reference filling the alias has, which conditions and <c>HasKeyword</c> read.</summary>
+    /// <exception cref="ArgumentNullException">The value is <c>null</c>.</exception>
+    public IReadOnlyList<FormId<Keyword>> Keywords { get; init => field = [.. value ?? throw new ArgumentNullException(nameof(value))]; } = [];
+
     /// <summary>Fills the alias with the reference <paramref name="referenceId"/> identifies.</summary>
     /// <remarks>
     /// A reference the game does not have shows no marker, and is logged while an open objective targets the alias.
